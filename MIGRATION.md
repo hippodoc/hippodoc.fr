@@ -16340,7 +16340,14 @@ Deux articles n'avaient aucun lien entrant depuis le texte d'un autre article (a
   « RSPM ou régime classique, taux de 13,5 % et 21,2 %, réforme de l'assiette, paiement et
   régularisation : l'URSSAF du médecin remplaçant en 2026. » Chaque terme est repris du corps de
   l'article. Le titre est aussi le `<h1>`, et l'image de partage change d'adresse (son empreinte
-  suit le titre). Corps inchangé, donc pas d'`updatedDate`.
+  suit le titre).
+- **Contenu modifié, erreur de règle** dans le même article (demande du propriétaire) : le revenu
+  estimé à déclarer à l'URSSAF s'entend **après** l'abattement (26 % au réel, 34 % en micro-BNC),
+  et non avant. Source : webinaire URSSAF et DGFiP du 7 avril 2026, p. 43 (§ 9.ht), ajoutée aux
+  sources de l'article ; exemple au réel repris de `sortie-rspm` (37 740 €). Chemin dans l'espace :
+  « Moduler mes cotisations provisionnelles » remplacé par le chemin vu dans l'espace d'un médecin
+  (§ 9.gz), dans le corps et dans la réponse de la FAQ (schéma et écran, même texte). `updatedDate`
+  du 29 novembre 2026, reportée dans `blog-meta.json`.
 - Restent pour le propriétaire, dans Search Console : soumettre `sitemap-index.xml` à nouveau, et
   inspecter les pages sans visite Google en 28 jours (`/blog/tout-comprendre-urssaf` d'abord, les
   articles du 15 au 29 novembre, `/guide-declarations/dsfu-pamc`).

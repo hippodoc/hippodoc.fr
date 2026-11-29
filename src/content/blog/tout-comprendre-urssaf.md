@@ -2,7 +2,7 @@
 title: "URSSAF : cotisations 2026 du médecin remplaçant"
 description: "RSPM ou régime classique, taux de 13,5 % et 21,2 %, réforme de l'assiette, paiement et régularisation : l'URSSAF du médecin remplaçant en 2026."
 pubDate: "2025-10-21"
-updatedDate: "2026-11-15"
+updatedDate: "2026-11-29"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Fiche Fiscalité"
@@ -29,7 +29,7 @@ faq:
   - question: "Mes cotisations URSSAF se calculent-elles sur mon chiffre d'affaires ?"
     answer: "Au **PAMC, non** : l'URSSAF et la CARMF se calculent sur ton **revenu professionnel** (ton bénéfice, recalculé sans déduire tes cotisations sociales, puis diminué d'un abattement de 26 %) — jamais sur ton chiffre d'affaires. La confusion vient du **RSPM**, qui est un forfait libératoire appliqué au CA, et du **micro-BNC**, où le revenu est estimé à 66 % des recettes."
   - question: "Puis-je moduler mes cotisations provisionnelles en cours d'année ?"
-    answer: "Oui, à tout moment, depuis ton espace urssaf.fr (« Moduler mes cotisations provisionnelles ») en déclarant ton **revenu estimé** de l'année : tes échéances sont recalculées immédiatement. Et depuis la version en vigueur de l'article L131-6-2 du Code de la sécurité sociale, **aucune majoration** n'est appliquée si ton estimation s'avère trop basse — il n'y a qu'une régularisation classique l'année suivante."
+    answer: "Oui, à tout moment, depuis ton espace urssaf.fr (« Nouvelle demande », objet « Gérer mon moyen de paiement ou les informations relatives au paiement », puis « Réévaluer vos cotisations ») en déclarant ton **revenu estimé** de l'année : tes échéances sont recalculées immédiatement. Et depuis la version en vigueur de l'article L131-6-2 du Code de la sécurité sociale, **aucune majoration** n'est appliquée si ton estimation s'avère trop basse — il n'y a qu'une régularisation classique l'année suivante."
 relatedArticles:
   - "sortie-rspm"
   - "cotisations-sociales-vs-impots"
@@ -108,9 +108,9 @@ Les **taux ont été réajustés** pour viser une neutralité d'ensemble : les c
 
 ## 🎛️ Moduler tes cotisations provisionnelles
 
-Tes cotisations provisionnelles sont calculées sur ton revenu d'il y a deux ans, puis recalculées quand ton revenu N-1 est connu. Si ton activité baisse ou explose cette année, tu n'es pas obligé(e) d'attendre ([l'effet ciseaux](/blog/effet-ciseaux-regularisation-urssaf-medecin) te tomberait dessus à la déclaration suivante) : tu peux **déclarer un revenu estimé** pour l'année en cours depuis ton espace urssaf.fr (rubrique « Moduler mes cotisations provisionnelles »). Tes échéances sont recalculées immédiatement.\
+Tes cotisations provisionnelles sont calculées sur ton revenu d'il y a deux ans, puis recalculées quand ton revenu N-1 est connu. Si ton activité baisse ou explose cette année, tu n'es pas obligé(e) d'attendre ([l'effet ciseaux](/blog/effet-ciseaux-regularisation-urssaf-medecin) te tomberait dessus à la déclaration suivante) : tu peux **déclarer un revenu estimé** pour l'année en cours depuis ton espace urssaf.fr : « Nouvelle demande », objet « Gérer mon moyen de paiement ou les informations relatives au paiement », puis « Réévaluer vos cotisations ». Tes échéances sont recalculées immédiatement.\
 ✅ **Sans risque de pénalité** : la majoration qui sanctionnait autrefois une sous-estimation a disparu du texte en vigueur (art. L131-6-2 du Code de la sécurité sociale). Si ton estimation est trop basse, tu paieras simplement la différence à la régularisation suivante — comme d'habitude.\
-🎯 **Quel montant déclarer ?** Ton **revenu professionnel avant l'abattement de 26 %** — c'est l'URSSAF qui applique l'abattement, avec son plancher et son plafond, jamais toi. Concrètement : en régime réel, ton bénéfice attendu **sans déduire tes cotisations sociales** ; en micro-BNC, tes recettes attendues moins l'abattement de 34 %. Ne déclare jamais un montant auquel tu aurais toi-même retiré les 26 % : l'abattement serait appliqué deux fois et tes provisionnelles seraient trop basses, avec une régularisation salée à la clé.
+🎯 **Quel montant déclarer ?** Ton **revenu après l'abattement** : pour cette estimation, l'URSSAF demande « le revenu brut social […] après abattement forfaitaire ». Concrètement : en régime réel, ton bénéfice attendu **sans déduire tes cotisations sociales**, **puis moins 26 %** ; en micro-BNC, tes recettes attendues moins l'abattement de 34 %, sans retirer 26 % en plus. Exemple au réel : 60 000 € de rétros et 9 000 € de frais, soit (60 000 − 9 000) − 26 % = **37 740 €**.
 
 :::tip
 En cas de doute sur le montant à saisir pour **ta** situation, pose la question par la **messagerie de ton espace urssaf.fr** plutôt que par téléphone : tu obtiens une réponse écrite, opposable, adaptée à ta situation et à ton dossier.
@@ -148,4 +148,5 @@ Avec **Hippodoc**, tu peux suivre en temps réel ton revenu réel (**« super-ne
 • RSPM, conditions et portail : [urssaf.fr, « L'offre simplifiée médecins remplaçants »](https://www.urssaf.fr/accueil/services/services-independants/offre-medecin-remplacant.html) ; taux de 13,5 % et 21,2 % : Code de la sécurité sociale, [art. D. 642-4-2](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043656695) et [art. D. 642-4-3](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043656684).\
 • Réforme de l'assiette et abattement de 26 % : [urssaf.fr, « Réforme de l'assiette sociale et du barème des cotisations »](https://www.urssaf.fr/accueil/independant/comprendre-payer-cotisations/reforme-cotisations-independants.html).\
 • Invalidité-décès au RSPM (158 € ou 631 €) : urssaf.fr, page citée (mise à jour le 13 novembre 2026), et CARMF, dépliant « [Remplaçants, régulateurs adhérents au RSPM](https://www.carmf.fr/doc/documents/depliants/remplacants.pdf) », édition 2026.\
+• Revenu estimé à déclarer, après abattement : URSSAF et DGFiP, webinaire « Réforme de l'assiette des indépendants et professions de santé », 7 avril 2026, p. 43 (vérifié le 29 novembre 2026).\
 • Contacts : [urssaf.fr, « Vos contacts pour l'offre simplifiée médecin remplaçant »](https://www.urssaf.fr/accueil/contacter-urssaf/pam-medecin-remplacant.html).
