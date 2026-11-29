@@ -1,6 +1,6 @@
 ---
-title: "Tout comprendre sur l'URSSAF"
-description: "L'URSSAF reste un mystère ? Fiche claire et pratique pour comprendre et gérer tes cotisations dès tes premiers remplacements."
+title: "URSSAF : cotisations 2026 du médecin remplaçant"
+description: "RSPM ou régime classique, taux de 13,5 % et 21,2 %, réforme de l'assiette, paiement et régularisation : l'URSSAF du médecin remplaçant en 2026."
 pubDate: "2025-10-21"
 updatedDate: "2026-11-15"
 author: "Dr. Ryan Goburdhun"
