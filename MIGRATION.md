@@ -16306,9 +16306,9 @@ Description Google et mention « À jour au 29 novembre 2026 » : mot pour mot c
   60 000 €) : base CARMF 3 347 € contre 772 € au forfait (écart 2 575 €), URSSAF 3 047 €, soit environ
   5 500 € (et non 5 000) ; classique avec dispense moins cher que le RSPM au-dessus de 50 000 €, RSPM moins
   cher sous 40 000 € (« environ 50 000 » dans le texte fourni : l'écart est nul vers 45 000).
-- **PDF** : troisième version du propriétaire (29 novembre, 13 h 47), les frais à 34 %, le forfait annuel, les
-  provisions, le Guichet unique et « encaissées » corrigés. Reste une erreur p. 4 : « au réel […] pas les 26 % :
-  l'URSSAF les applique elle-même », contraire à la source ci-dessus ; à corriger avant diffusion.
+- **PDF** : quatrième version du propriétaire (29 novembre, 13 h 58), relue en entier : plus d'erreur de règle,
+  estimation au réel comprise. Reste une phrase imprécise p. 4 : « Hippodoc fait ce calcul après chaque
+  rempla », placée sous le revenu estimé (l'ancienne disait URSSAF, CARMF, impôts et Super-Net).
 - **Reste à décider** : le formulaire « Préviens-moi » n'est pas fait (lieu de stockage des adresses et mention
   dans la politique de confidentialité).
 - Maillage : `relatedArticles` de `rspm-exemples-concrets`, `tout-comprendre-urssaf`,
