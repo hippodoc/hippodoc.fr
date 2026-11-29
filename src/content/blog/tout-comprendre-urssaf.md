@@ -31,6 +31,7 @@ faq:
   - question: "Puis-je moduler mes cotisations provisionnelles en cours d'année ?"
     answer: "Oui, à tout moment, depuis ton espace urssaf.fr (« Moduler mes cotisations provisionnelles ») en déclarant ton **revenu estimé** de l'année : tes échéances sont recalculées immédiatement. Et depuis la version en vigueur de l'article L131-6-2 du Code de la sécurité sociale, **aucune majoration** n'est appliquée si ton estimation s'avère trop basse — il n'y a qu'une régularisation classique l'année suivante."
 relatedArticles:
+  - "sortie-rspm"
   - "cotisations-sociales-vs-impots"
   - "tout-comprendre-carmf"
   - "regime-fiscal-micro-bnc-vs-reel"

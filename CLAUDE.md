@@ -406,7 +406,7 @@ PRODUCT_DEFINITION réutilisée mot pour mot) : `src/lib/site.ts`.
 
 ## Blog
 
-- **La source de vérité est CE dépôt** : `src/content/blog/*.md` (54 articles au 22 novembre 2026), schéma dans
+- **La source de vérité est CE dépôt** : `src/content/blog/*.md` (55 articles au 29 novembre 2026), schéma dans
   `src/content.config.ts`. Nouvel article = nouveau `.md` (nom de fichier = slug d'URL), avec
   son `theme` (obligatoire : sans lui, ou avec un thème inconnu, la construction s'arrête ;
   voir « Thèmes », plus bas). Un article qui porte une `faq` fait monter le compte des questions : `verify-site.mjs`
@@ -614,6 +614,9 @@ PRODUCT_DEFINITION réutilisée mot pour mot) : `src/lib/site.ts`.
   ⚠️ Toute retouche de `src/lib/page-analytics.ts` renomme le script d'entrée de PostHog, donc
   change la balise `<script>` de toutes les pages (§ 9.fp) : prouver « pages inchangées » à ce
   nom près.
+- **Guide PDF d'un article** (§ 9.ht) : champ facultatif `guide` (`pdf`, `nom`, `aJour`) ; fichier dans
+  `public/guides/`, remplacé au même chemin, jamais renommé. Boutons haut et bas rendus par le gabarit ;
+  événement `telechargement_guide`, pixel Meta `Lead` seulement après consentement.
 - Écarts au contenu d'un article : « Contenu modifié » dans MIGRATION.md (§ 9.fj pour les
   antislashs : une ligne vide avant et après une liste, sinon « \ » s'affiche).
 - Frontmatter `faq`/`relatedArticles`/`slides`/`cta` rendus par `src/pages/blog/[slug].astro`
@@ -951,7 +954,7 @@ PRODUCT_DEFINITION réutilisée mot pour mot) : `src/lib/site.ts`.
 
 ## Vérification avant push
 
-1. `npm run build` (78 pages au 22 novembre 2026, dont 76 dans le sitemap : une de plus par
+1. `npm run build` (80 pages au 29 novembre 2026, dont 77 dans le sitemap : une de plus par
    nouvel article) puis `node scripts/verify-site.mjs`.
 2. Si les îlots ont changé : test navigateur (le pattern Playwright est dans l'historique
    de session ; Chromium : `/opt/pw-browsers/chromium`).

@@ -33,6 +33,10 @@ const blog = defineCollection({
       .array(z.object({ question: z.string(), answer: z.string() }))
       .optional(),
     relatedArticles: z.array(z.string()).optional(),
+    /** Guide PDF à télécharger (§ 9.ht) : un bouton sous le titre, le même en fin de texte. `pdf` :
+        adresse FIXE sous /guides/ (le fichier se remplace, l'adresse non) ; `nom` : identifiant envoyé
+        aux statistiques (`telechargement_guide`) ; `aJour` : mention affichée sous le titre. */
+    guide: z.object({ pdf: z.string().regex(/^\/guides\/[a-z0-9-]+\.pdf$/), nom: z.string(), aJour: z.string() }).optional(),
     slides: z.array(z.object({ src: z.string(), alt: z.string() })).optional(),
   }),
 });

@@ -99,7 +99,7 @@ const lignesDuLien = (slug: string) => {
 
 const {
   title, description, pubDate, updatedDate, author, authorRole, category,
-  seriesId, episodeNumber, readTime, cover, cta, ctaHref, faq, relatedArticles, slides, theme: themeId,
+  seriesId, episodeNumber, readTime, cover, cta, ctaHref, faq, relatedArticles, slides, guide, theme: themeId,
 } = post.data;
 const signupUrl = `${APP_URL}/auth?tab=signup`;
 
@@ -313,6 +313,8 @@ const misAJour = updatedDate && updatedDate.getTime() > pubDate.getTime() ? upda
    masqué à l'œil (classe `sr`). */
 const flecheDroite =
   '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+const iconeTelechargement =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>';
 /* Un mot et la ponctuation qui le suit après une espace (? ! : ; / »), ou le
    guillemet ouvrant et le mot qui le suit, tiennent ensemble dans un
    <span class="num"> : le signe ne commence ni ne finit jamais une ligne. Le
@@ -358,7 +360,7 @@ const croix =
   </Fragment>
   {/* La pastille survole le ciel du haut de la page, qui lui réserve la place. */}
   <Header />
-  <main id="top" class:list={['page', 'fiche', 'da-bloc', showToc && 'guidee']}>
+  <main id="top" class:list={['page', 'fiche', 'da-bloc', showToc && 'guidee', guide && 'avec-guide']}>
     {/* Fil de lecture (téléphone et tablette) : 3 px dans le bas de la pastille de l'en-tête, calé sur le corps. */}
     <div class="lecture-fil" aria-hidden="true"></div>
 
@@ -394,6 +396,16 @@ const croix =
     >
       <header class="tete">
         <h1 class="aff" set:html={nouer(echapper(title))} />
+        {/* Guide PDF (§ 9.ht) : la mention et le bouton, juste sous le titre. Nouvel onglet : la page reste
+            (mesure, retour depuis le navigateur d'Instagram). */}
+        {guide && (
+          <div class="guide-haut" data-blog-zone="guide">
+            <p class="guide-jour">{guide.aJour}</p>
+            <a href={guide.pdf} target="_blank" rel="noopener" type="application/pdf" data-telechargement-guide={guide.nom} data-placement="haut" data-ph="blog_guide_download_haut" class="btn btn-brand guide-btn">
+              <Fragment set:html={iconeTelechargement} />Télécharger le guide (PDF)
+            </a>
+          </div>
+        )}
         {/* La ligne de confiance : les mêmes mots, réordonnés par la feuille (date, durée,
             auteur). Le nom de l'auteur mène à sa fiche (§ 9.fj). Quand l'article a été mis
             à jour, la date de publication reste dans la page, masquée à l'œil. */}
@@ -504,6 +516,13 @@ const croix =
         style={`counter-reset: np-tot ${principal.length} np-pos`}
       >
         <Content />
+        {guide && (
+          <div class="guide-bas">
+            <a href={guide.pdf} target="_blank" rel="noopener" type="application/pdf" data-telechargement-guide={guide.nom} data-placement="bas" data-ph="blog_guide_download_bas" class="btn btn-brand guide-btn">
+              <Fragment set:html={iconeTelechargement} />Télécharger le guide (PDF)
+            </a>
+          </div>
+        )}
         {/* Fin réelle du TEXTE — et non le bas de la page : le partage, le bloc
             auteur et le pied de page viennent après. C'est ce repère qui déclenche
             blog_read_completed, ce qui explique qu'il soit historiquement plus
