@@ -96,7 +96,7 @@ S’y ajoute le forfait invalidité-décès du RSPM, choisi au premier paiement 
 
 Son revenu pour les cotisations, ce sont ses rétros moins l’abattement de 34 % : 60 000 € − 20 400 € = **39 600 €**.
 
-Or l’URSSAF prévient : « un forfait de début d’activité d’environ 9 000 € peut être appliqué automatiquement. Ce montant ne reflète pas nécessairement votre activité réelle ». Si son compte démarre sur ce revenu forfaitaire, il ne paie rien d’avance sur le reste (39 600 − 9 000 = 30 600 €). En 2028, une fois ses revenus 2027 déclarés, l’URSSAF lui réclame **environ 3 000 €** (secteur 1), surtout de la CSG-CRDS, les contributions sociales. La CARMF régularise aussi sa retraite de base.
+Or l’URSSAF prévient : « un forfait de début d’activité d’environ 9 000 € peut être appliqué automatiquement. Ce montant ne reflète pas nécessairement votre activité réelle ». Si son compte démarre sur ce revenu forfaitaire, il ne paie rien d’avance sur le reste (39 600 − 9 000 = 30 600 €). En 2028, une fois ses revenus 2027 déclarés, l’URSSAF lui réclame **environ 3 000 €** (secteur 1), surtout de la CSG-CRDS, les contributions sociales. La CARMF régularise aussi sa retraite de base : **environ 2 500 €** de plus si elle est partie de son forfait de début d’affiliation (erreur 3).
 
 ### Le régime classique à plein tarif
 
@@ -122,7 +122,7 @@ Au-delà de [83 600 € de recettes deux années de suite](/blog/micro-bnc-seuil
 
 ### 1. Laisser l’URSSAF deviner ton revenu
 
-Sans chiffre de ta part, elle peut prélever sur un revenu forfaitaire d’environ 9 000 €, puis réclamer la différence en 2028. Elle recommande elle-même de transmettre une estimation **dès l’ouverture de ton compte** au régime classique. Dans ton espace en ligne : « Nouvelle demande », objet « Gérer mon moyen de paiement ou les informations relatives au paiement », puis « Réévaluer vos cotisations ». Le chiffre à saisir est dans l’erreur 2.
+Sans chiffre de ta part, elle peut prélever sur un revenu forfaitaire d’environ 9 000 €, puis réclamer la différence en 2028. Avec la régularisation de la CARMF, cela peut faire **environ 5 500 €** pour 60 000 € de rétros. L’URSSAF recommande elle-même de transmettre une estimation **dès l’ouverture de ton compte** au régime classique. Dans ton espace en ligne : « Nouvelle demande », objet « Gérer mon moyen de paiement ou les informations relatives au paiement », puis « Réévaluer vos cotisations ». Le chiffre à saisir est dans l’erreur 2.
 
 Tu ne paies pas plus au total : **tu étales**. Tu préfères garder le forfait pour ta trésorerie ? C’est possible, à condition de mettre de côté **au moins 10 % de tes rétros en secteur 1, 15 % en secteur 2**.
 
@@ -132,7 +132,7 @@ En micro-BNC, ce sont tes rétros prévues moins 34 % : **39 600 € pour 60 000
 
 Au réel, ce sont tes rétros prévues moins tes frais, **puis moins 26 %** : pour cette estimation, l’URSSAF demande le montant après abattement. Avec 9 000 € de frais : (60 000 − 9 000) − 26 % = **37 740 €**.
 
-### 3. Ne pas demander la dispense CARMF
+### 3. Ne pas vérifier ta dispense CARMF
 
 La CARMF le rappelle : « Dispense totale de cotisation les 2 premières années d’affiliation si le médecin a moins de 40 ans » (régime complémentaire vieillesse). À 11,8 % du revenu, c’est **environ 4 700 € par an** pour 60 000 € de rétros en micro-BNC.
 
@@ -162,7 +162,7 @@ Tu t’installes ou deviens collaborateur en cours d’année ? Là, **rien n’
 
 Histoire vraie (anonymisée) : un confrère au RSPM encaisse 90 000 € de rétros de janvier à mai 2026, puis s’installe. On lui annonce une sortie au 1er juillet. Il écrit à l’URSSAF, qui lui répond le lendemain qu’il est **radié du RSPM au 1er janvier 2026** : toute son année passe au classique, avec, dans son cas, la dispense de complémentaire. Rien ne garantit que ce soit la règle.
 
-Et si tu sais déjà que tu t’installes en 2027, demande le classique **avant la fin de décembre 2026** : tu démarres 2027 directement au classique.
+Tu sais déjà que tu t’installes en 2027 ? **Compare avant la fin de décembre 2026** : demander le classique dès le 1er janvier, ou rester au RSPM jusqu’à l’installation (si tu n’en sors pas de toute façon). Sur une année pleine, en secteur 1, le classique avec dispense coûte un peu moins au-dessus de 50 000 € de rétros ; sous 40 000 €, c’est le RSPM.
 
 :::warning
 **Seulement si tu changes de régime en cours d’année** : en micro-BNC, une case de ta déclaration de revenus retire les rétros déjà cotisées au RSPM, pour ne pas les cotiser deux fois. C’est la **case DSCI**, montant brut, avant abattement. Au réel, aucune case équivalente n’est décrite : demande à l’URSSAF.
@@ -191,7 +191,7 @@ Dernier cas, plus rare : un remplaçant au classique qui gagne peu (revenu net i
 - additionne tes rétros encaissées en 2026 ;
 - note le secteur de ton titulaire (1 ou 2) ;
 - mets de côté de quoi payer tes dernières rétros au RSPM ; ensuite, sans revenu estimé, 10 % de tes rétros (15 % en secteur 2) ;
-- installation ou collaboration prévue en 2027, ou envie du classique : demande le régime classique à l’URSSAF avant la fin du mois.
+- installation ou collaboration prévue en 2027, ou envie du classique : compare, puis demande-le à l’URSSAF avant la fin du mois.
 
 **En janvier 2027 :**
 

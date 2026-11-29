@@ -16302,7 +16302,11 @@ Description Google et mention « À jour au 29 novembre 2026 » : mot pour mot c
 - **Estimation au réel** : ajoutée à l'erreur 2 (bénéfice avant cotisations, moins 26 %). Source : webinaire
   URSSAF et DGFiP du 7 avril 2026, p. 43 (indépendants et praticiens) : « saisir directement l'estimation de
   son assiette, c'est-à-dire le revenu brut social […] après abattement forfaitaire ».
-- **PDF** : deuxième version du propriétaire (29 novembre, 13 h 33), les frais à 34 %, le forfait annuel, les
+- **Ajouts de la troisième version du texte**, recalculés avec le moteur du simulateur (secteur 1, micro-BNC,
+  60 000 €) : base CARMF 3 347 € contre 772 € au forfait (écart 2 575 €), URSSAF 3 047 €, soit environ
+  5 500 € (et non 5 000) ; classique avec dispense moins cher que le RSPM au-dessus de 50 000 €, RSPM moins
+  cher sous 40 000 € (« environ 50 000 » dans le texte fourni : l'écart est nul vers 45 000).
+- **PDF** : troisième version du propriétaire (29 novembre, 13 h 47), les frais à 34 %, le forfait annuel, les
   provisions, le Guichet unique et « encaissées » corrigés. Reste une erreur p. 4 : « au réel […] pas les 26 % :
   l'URSSAF les applique elle-même », contraire à la source ci-dessus ; à corriger avant diffusion.
 - **Reste à décider** : le formulaire « Préviens-moi » n'est pas fait (lieu de stockage des adresses et mention
