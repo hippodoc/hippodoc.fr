@@ -16317,6 +16317,25 @@ Description Google et mention « À jour au 29 novembre 2026 » : mot pour mot c
   la feuille d'article près ; changées : l'accueil du blog, le thème, `/ig`, `/qui-sommes-nous` et les
   trois articles du maillage. La feuille commune garde son nom. Lighthouse mobile : 97, 100, 100, 100.
 
+### 9.hu Contenu modifié : deux liens entrants et la redirection de /sitemap.xml (29 novembre 2026)
+
+Audit d'indexation du 29 novembre 2026 (demandé par le propriétaire) : les 77 pages du sitemap répondent
+200 en ligne, canonique exacte, aucune en `noindex` ; sitemap en ligne identique au build ; visites
+venues de Google en hausse (environ 90 par semaine en août, 150 à 200 depuis octobre, PostHog).
+Deux articles n'avaient aucun lien entrant depuis le texte d'un autre article (avertissement de
+`verify-site.mjs`).
+
+- **Contenu modifié**, un lien posé sur des mots déjà présents, aucun mot ajouté (décision du
+  propriétaire) :
+  - `rspm-exemples-concrets` : « tu sors du RSPM » → `/blog/sortie-rspm` ;
+  - `choix-mode-exercice` : « tremplin vers l'installation » (collaboration) → `/blog/cout-cabinet-medical`.
+  `updatedDate` du 29 novembre 2026 pour les deux, reportée dans `blog-meta.json` (§ 9.ai).
+- **Redirection** : `/sitemap.xml` (404) → `/sitemap-index.xml`, permanente, dans `vercel.json`
+  (des outils SEO cherchent `/sitemap.xml` ; Google lit déjà l'adresse de robots.txt).
+- Restent pour le propriétaire, dans Search Console : soumettre `sitemap-index.xml` à nouveau, et
+  inspecter les pages sans visite Google en 28 jours (`/blog/tout-comprendre-urssaf` d'abord, les
+  articles du 15 au 29 novembre, `/guide-declarations/dsfu-pamc`).
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

@@ -2,7 +2,7 @@
 title: "Modes d'exercice du médecin : les 8 statuts"
 description: "Libéral, salariat, collaboration, mixte… découvre les 8 modes d'exercice pour bien débuter et choisir celui qui te correspond."
 pubDate: "2025-10-21"
-updatedDate: "2026-11-25"
+updatedDate: "2026-11-29"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Guide et Conseil"
@@ -83,7 +83,7 @@ Voici un panorama clair, rapide et concret des 8 modes d'exercice les plus fréq
 • **Statut** : Libéral (BNC)\
 • **Spécificité** : Redevance fixe ou % au titulaire
 
-✅ **+** : Développer sa patientèle, tremplin vers l'installation\
+✅ **+** : Développer sa patientèle, [tremplin vers l'installation](/blog/cout-cabinet-medical)\
 ⚠️ **-** : Pas de revenu garanti, redevance parfois élevée
 
 💡 La différence avec le remplacement : le collaborateur exerce **en même temps** que le titulaire, dans son cabinet, et se constitue **sa propre patientèle**. Il est conventionné, ce qui lui ouvre par exemple l'[aide maternité de l'Assurance Maladie](/blog/conge-maternite-paternite), fermée aux remplaçants.

@@ -2,7 +2,7 @@
 title: "RSPM médecin remplaçant : exemples chiffrés 2026"
 description: "RSPM du médecin remplaçant : qui y a droit, comment y entrer, et ce qu'il te reste à 19 000 € et 38 000 € d'honoraires, comparé au régime classique."
 pubDate: "2025-11-28T11:00:00Z"
-updatedDate: "2026-11-15"
+updatedDate: "2026-11-29"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Guide et Conseil"
@@ -140,7 +140,7 @@ Au régime classique, la CARMF facture des parts fixes (ASV, invalidité-décès
 
 :::warning
 **Dépassement ponctuel > 19 000 €** = OK ✅\
-**MAIS** : si tu dépasses 19 000 € **deux années de suite**, ou 38 000 € **une seule année**, tu sors du RSPM. La bascule vers le **régime classique PAMC** se fait au **1er janvier de l'année suivante** : tu finis l'année en cours au RSPM (cf. [la fiche micro-BNC en exemples concrets](/blog/micro-bnc-exemples-concrets))
+**MAIS** : si tu dépasses 19 000 € **deux années de suite**, ou 38 000 € **une seule année**, [tu sors du RSPM](/blog/sortie-rspm). La bascule vers le **régime classique PAMC** se fait au **1er janvier de l'année suivante** : tu finis l'année en cours au RSPM (cf. [la fiche micro-BNC en exemples concrets](/blog/micro-bnc-exemples-concrets))
 :::
 
 ## 🗂 Les autres cases de la DSFU
