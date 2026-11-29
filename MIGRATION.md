@@ -16275,6 +16275,8 @@ de la bio Instagram. Contenu nouveau (textes écrits pour la page, à relire par
   inscrits », « Créé par un médecin ») sont retirées (le propriétaire : « pas forcément stylé ») ;
   la scène reste le soleil, l’eau et la mascotte. Le titre de l’article garde un petit nombre avec
   le mot qui suit (« 5 erreurs ») et sa ponctuation haute.
+  L’affiche de l’article, qui dépassait du bas du module (rognée), y est maintenant entière,
+  penchée de 4°, à 20 px du bas (règle des affiches : jamais rognée).
 - `/instagram` et `/i` redirigent toujours vers `/essai` : inchangés.
 - Preuve : les 78 autres pages du build sont identiques à l'octet à celles de `main`, la feuille
   commune garde son nom.
