@@ -88,6 +88,14 @@
       ]
     },
     {
+      "source": "/guides/(.*\\.pdf)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" },
+        { "key": "Content-Disposition", "value": "inline" },
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
       "source": "/guide/partage.jpg",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
     },

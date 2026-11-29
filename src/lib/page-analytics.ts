@@ -96,6 +96,27 @@ function mesurerGuideRemplacant(emettre: Emetteur): void {
   }, undefined);
 }
 
+let leadEnvoye = false;
+/**
+ * « Lead » Meta au téléchargement d'un guide : seulement si le visiteur a accepté les
+ * cookies, une fois par page. Le pixel se charge après le premier geste (§ 9.dp) : au
+ * premier clic il n'est souvent pas encore là, on l'attend dix secondes au plus.
+ */
+function signalerLeadMeta(guide: string): void {
+  const w = window as unknown as { fbq?: (...a: unknown[]) => void; hippodocConsent?: () => string | null };
+  let essais = 0;
+  const essayer = (): void => {
+    safe(() => {
+      if (leadEnvoye || w.hippodocConsent?.() !== 'accepted') return;
+      if (w.fbq) {
+        leadEnvoye = true;
+        w.fbq('track', 'Lead', { content_name: guide, content_category: 'guide' });
+      } else if (essais++ < 20) setTimeout(essayer, 500);
+    }, undefined);
+  };
+  essayer();
+}
+
 function mesurerTarifs(emettre: Emetteur): void {
   // `instagram_10k_active` : la promo Instagram 10K était déjà dormante dans la
   // SPA source (isInstagram10kActive() === false) et n'a pas été reprise — la
@@ -236,6 +257,20 @@ function mesurerArticle(emettre: Emetteur, posthog?: PostHogLike): void {
         }
       }, undefined);
     }, { passive: true });
+  }, undefined);
+
+  // Guide PDF (§ 9.ht) : le CLIC sur le bouton (le PDF s'ouvre hors de la page). `utm_*` et la
+  // source viennent du contexte commun.
+  safe(() => {
+    const ua = safe(() => navigator.userAgent, '');
+    const inApp = /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV|FB_IAB/i.test(ua) ? 'facebook' : null;
+    for (const lien of document.querySelectorAll<HTMLAnchorElement>('a[data-telechargement-guide]')) {
+      lien.addEventListener('click', () => {
+        const guide = lien.dataset.telechargementGuide ?? '';
+        emettre('telechargement_guide', { ...meta, guide, placement: lien.dataset.placement, in_app_browser: inApp });
+        signalerLeadMeta(guide);
+      }, { passive: true });
+    }
   }, undefined);
 
   // FAQ : même principe que `faq_question_opened` sur /faq — seule l'ouverture compte.

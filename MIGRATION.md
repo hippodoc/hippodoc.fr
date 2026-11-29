@@ -16275,6 +16275,48 @@ de la bio Instagram. Contenu nouveau (textes écrits pour la page, à relire par
 - Preuve : les 78 autres pages du build sont identiques à l'octet à celles de `main`, la feuille
   commune garde son nom.
 
+### 9.ht Nouvel article : sortie du RSPM, avec un guide PDF (29 novembre 2026)
+
+Article `/blog/sortie-rspm` (thème `cotisations-protection`, cinq questions de FAQ), d'après le texte,
+l'affiche et le PDF du propriétaire. L'adresse est **figée** : ManyChat et le PDF pointent dessus.
+Description Google et mention « À jour au 29 novembre 2026 » : mot pour mot celles demandées.
+
+- **Corrections au texte fourni**, sur sources (listées dans l'article) : seuil du micro-BNC 83 600 €
+  deux années de suite (et non 77 700 €) ; « le réel si tes frais dépassent 34 % » retiré, faux parce
+  que les cotisations se déduisent aussi (environ 11 % de frais dans l'exemple à plein tarif, vers
+  19 % avec la dispense) ; comparaison des coûts du cabinet retirée (incomplète) ; forfait
+  d'invalidité-décès du RSPM choisi chaque année (158 ou 631 €) ; seuil en rétrocessions
+  **encaissées** ; installation : CPAM, Ordre et Guichet unique ; provision de 10 % en secteur 1,
+  15 % en secteur 2 ; base CARMF régularisée, complémentaire calculée sur N-2 ; ASV proportionnelle
+  (63 900 €, avant fin février) ; projet de seuil à 80 000 € attribué aux questions écrites.
+  Dispense de complémentaire en sortie de RSPM : écrite comme non confirmée (aucun texte trouvé).
+- **Guide** : champ facultatif `guide` du frontmatter (`pdf`, `nom`, `aJour`). Le gabarit rend la
+  mention et le bouton sous le titre, le même bouton en fin d'article. Le fichier est
+  `public/guides/sortie-rspm.pdf` : il se remplace **au même chemin**. En-têtes de `vercel.json` pour
+  `/guides/*.pdf` : `noindex`, affichage dans le navigateur, cache revalidé à chaque visite (un PDF
+  remplacé est servi tout de suite).
+- **Mesure** : événement PostHog `telechargement_guide` (`guide`, `placement` haut ou bas, les `utm_*`
+  de la visite, le slug) ; pixel Meta `Lead`, une fois par page, **seulement** après consentement.
+  Vérifié par un faux PostHog et un faux pixel (0 envoi sans consentement, 1 avec, même pixel chargé
+  après le clic) ; pas encore vu dans les outils en production.
+- **Estimation au réel** : ajoutée à l'erreur 2 (bénéfice avant cotisations, moins 26 %). Source : webinaire
+  URSSAF et DGFiP du 7 avril 2026, p. 43 (indépendants et praticiens) : « saisir directement l'estimation de
+  son assiette, c'est-à-dire le revenu brut social […] après abattement forfaitaire ».
+- **Ajouts de la troisième version du texte**, recalculés avec le moteur du simulateur (secteur 1, micro-BNC,
+  60 000 €) : base CARMF 3 347 € contre 772 € au forfait (écart 2 575 €), URSSAF 3 047 €, soit environ
+  5 500 € (et non 5 000) ; classique avec dispense moins cher que le RSPM au-dessus de 50 000 €, RSPM moins
+  cher sous 40 000 € (« environ 50 000 » dans le texte fourni : l'écart est nul vers 45 000).
+- **PDF** : quatrième version du propriétaire (29 novembre, 13 h 58), relue en entier : plus d'erreur de règle,
+  estimation au réel comprise. Reste une phrase imprécise p. 4 : « Hippodoc fait ce calcul après chaque
+  rempla », placée sous le revenu estimé (l'ancienne disait URSSAF, CARMF, impôts et Super-Net).
+- **Reste à décider** : le formulaire « Préviens-moi » n'est pas fait (lieu de stockage des adresses et mention
+  dans la politique de confidentialité).
+- Maillage : `relatedArticles` de `rspm-exemples-concrets`, `tout-comprendre-urssaf`,
+  `tout-comprendre-carmf`. `PLANCHER_FAQ` : 65 pages, 429 questions.
+- Preuve : 80 pages. Contre `main`, une page nouvelle, 72 identiques au nom du script de mesure et de
+  la feuille d'article près ; changées : l'accueil du blog, le thème, `/ig`, `/qui-sommes-nous` et les
+  trois articles du maillage. La feuille commune garde son nom. Lighthouse mobile : 97, 100, 100, 100.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

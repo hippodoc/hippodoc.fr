@@ -106,6 +106,17 @@
 
 .fiche .aff { --corps: 1.875rem; margin: 0; font-size: var(--corps); font-weight: var(--dw); line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); text-wrap-style: balance; }
 
+/* Guide PDF (§ 9.ht) : sous le titre, la mention « À jour au » et le bouton ; le même bouton en fin de texte.
+   Le titre monte dans la rangée 2, vide depuis § 9.fq : aucune rangée n'est renumérotée. */
+.fiche.avec-guide .aff { grid-row: 2; }
+.fiche .guide-haut { grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 16px; }
+.fiche .guide-jour { flex-basis: 100%; margin: 0; font-size: 0.9375rem; line-height: 1.4; color: var(--ink-2); }
+.fiche .guide-btn { gap: 10px; }
+.fiche .guide-btn svg { flex: none; }
+.fiche .corps .guide-bas { margin: 32px 0 8px; }
+.fiche .corps .guide-bas .guide-btn { color: var(--ink); text-decoration: none; font-weight: var(--tb); }
+@media (max-width: 559px) { .fiche .guide-btn { width: 100%; } }
+
 /* La ligne de confiance : date, durée, auteur, chacun précédé d'un petit dessin. Le nom de l'auteur
    mène à sa fiche ; sa cible fait 44 px de haut sans écarter la ligne. */
 .fiche .infos { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; align-self: center; margin-top: 16px; margin-bottom: 24px; font-size: 0.875rem; line-height: 1.4; color: var(--ink-2); }
