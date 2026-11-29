@@ -600,13 +600,21 @@ html:has(.da-fond) { scroll-padding-top: calc(84px + env(safe-area-inset-top, 0p
 .da #cookie-banner [data-cookie-action="essential"]:hover { background-color: var(--sky-soft); }
 .da #cookie-banner [data-cookie-action="accept"] { background-color: var(--ink); color: var(--paper); }
 .da #cookie-banner [data-cookie-action="accept"]:hover { background-color: #0C1838; }
-/* À partir de 900 px, la bannière se range en bas à gauche, en colonne : au
-   centre, elle tombait sur le visage de la mascotte du premier écran. Mêmes
-   textes, mêmes boutons, de même taille l'un que l'autre. */
-@media (min-width: 900px) {
-  .da #cookie-banner { left: 24px; right: auto; width: 268px; margin: 0; }
+/* À partir de 640 px, comme sur téléphone : le texte au-dessus, les deux boutons
+   dessous, de même largeur. Côte à côte (de 640 à 899 px), le texte du 29 novembre
+   2026 passait sur cinq lignes et « Essentiels uniquement » faisait deux fois la
+   largeur d'« Accepter » (MIGRATION.md § 9.hv). */
+@media (min-width: 640px) {
   .da #cookie-banner > div { flex-direction: column; align-items: stretch; gap: 12px; }
   .da #cookie-banner > div > div { display: grid; }
+}
+/* À partir de 900 px, la bannière se range en bas à gauche : au centre, elle
+   tombait sur le visage de la mascotte du premier écran. 376 px de large :
+   « Essentiels uniquement » demande 164 px pour tenir sur une ligne (à 268 px, il
+   passait sur deux) ; la carte ne touche toujours pas la tête de la mascotte,
+   de 900 × 700 à 1 920 × 1 080 et jusqu'à 1 024 × 1 366. */
+@media (min-width: 900px) {
+  .da #cookie-banner { left: 24px; right: auto; width: 376px; margin: 0; }
 }
 /* L'anneau blanc détache la bulle du pied, lui aussi bleu nuit. */
 .da #crisp-launcher { background-color: var(--ink); background-image: none; color: var(--paper); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.92), 0 10px 22px -10px rgba(9, 20, 52, 0.6); }
