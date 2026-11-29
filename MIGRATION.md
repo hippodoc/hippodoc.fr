@@ -16317,6 +16317,41 @@ Description Google et mention « À jour au 29 novembre 2026 » : mot pour mot c
   la feuille d'article près ; changées : l'accueil du blog, le thème, `/ig`, `/qui-sommes-nous` et les
   trois articles du maillage. La feuille commune garde son nom. Lighthouse mobile : 97, 100, 100, 100.
 
+### 9.hu Contenu modifié : deux liens entrants, le titre de l'article URSSAF et la redirection de /sitemap.xml (29 novembre 2026)
+
+Audit d'indexation du 29 novembre 2026 (demandé par le propriétaire) : les 77 pages du sitemap répondent
+200 en ligne, canonique exacte, aucune en `noindex` ; sitemap en ligne identique au build ; visites
+venues de Google en hausse (environ 90 par semaine en août, 150 à 200 depuis octobre, PostHog).
+Deux articles n'avaient aucun lien entrant depuis le texte d'un autre article (avertissement de
+`verify-site.mjs`).
+
+- **Contenu modifié**, un lien posé sur des mots déjà présents, aucun mot ajouté (décision du
+  propriétaire) :
+  - `rspm-exemples-concrets` : « tu sors du RSPM » → `/blog/sortie-rspm` ;
+  - `choix-mode-exercice` : « tremplin vers l'installation » (collaboration) → `/blog/cout-cabinet-medical`.
+  `updatedDate` du 29 novembre 2026 pour les deux, reportée dans `blog-meta.json` (§ 9.ai).
+- **Redirection** : `/sitemap.xml` (404) → `/sitemap-index.xml`, permanente, dans `vercel.json`
+  (des outils SEO cherchent `/sitemap.xml` ; Google lit déjà l'adresse de robots.txt).
+- **Contenu modifié**, titre et description de `tout-comprendre-urssaf` (accord du propriétaire,
+  29 novembre 2026). Search Console, 16 mois : 6 impressions, contre 2 180 pour l'article CARMF,
+  retitré lui aussi avec les mots cherchés. Avant : « Tout comprendre sur l'URSSAF » ; « L'URSSAF
+  reste un mystère ? Fiche claire et pratique pour comprendre et gérer tes cotisations dès tes
+  premiers remplacements. » Après : « URSSAF : cotisations 2026 du médecin remplaçant » ;
+  « RSPM ou régime classique, taux de 13,5 % et 21,2 %, réforme de l'assiette, paiement et
+  régularisation : l'URSSAF du médecin remplaçant en 2026. » Chaque terme est repris du corps de
+  l'article. Le titre est aussi le `<h1>`, et l'image de partage change d'adresse (son empreinte
+  suit le titre).
+- **Contenu modifié, erreur de règle** dans le même article (demande du propriétaire) : le revenu
+  estimé à déclarer à l'URSSAF s'entend **après** l'abattement (26 % au réel, 34 % en micro-BNC),
+  et non avant. Source : webinaire URSSAF et DGFiP du 7 avril 2026, p. 43 (§ 9.ht), ajoutée aux
+  sources de l'article ; exemple au réel repris de `sortie-rspm` (37 740 €). Chemin dans l'espace :
+  « Moduler mes cotisations provisionnelles » remplacé par le chemin vu dans l'espace d'un médecin
+  (§ 9.gz), dans le corps et dans la réponse de la FAQ (schéma et écran, même texte). `updatedDate`
+  du 29 novembre 2026, reportée dans `blog-meta.json`.
+- Restent pour le propriétaire, dans Search Console : soumettre `sitemap-index.xml` à nouveau, et
+  inspecter les pages sans visite Google en 28 jours (`/blog/tout-comprendre-urssaf` d'abord, les
+  articles du 15 au 29 novembre, `/guide-declarations/dsfu-pamc`).
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
