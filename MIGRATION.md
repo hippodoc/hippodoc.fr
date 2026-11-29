@@ -16271,6 +16271,12 @@ de la bio Instagram. Contenu nouveau (textes écrits pour la page, à relire par
 - Retouche du même jour : « l’eau » du titre prend le bleu de la vague du premier plan (`--w4`),
   comme sur l’accueil ; la plaque du haut devient un lien vers l’accueil (`ig_logo`), et le module
   d’essai gagne « Voir comment ça marche » vers l’accueil (`ig_accueil`, bouton blanc).
+- Retouche du 29 novembre 2026 : les deux pastilles flottantes de la scène (« 900+ médecins
+  inscrits », « Créé par un médecin ») sont retirées (le propriétaire : « pas forcément stylé ») ;
+  la scène reste le soleil, l’eau et la mascotte. Le titre de l’article garde un petit nombre avec
+  le mot qui suit (« 5 erreurs ») et sa ponctuation haute.
+  L’affiche de l’article, qui dépassait du bas du module (rognée), y est maintenant entière,
+  penchée de 4°, à 20 px du bas (règle des affiches : jamais rognée).
 - `/instagram` et `/i` redirigent toujours vers `/essai` : inchangés.
 - Preuve : les 78 autres pages du build sont identiques à l'octet à celles de `main`, la feuille
   commune garde son nom.
