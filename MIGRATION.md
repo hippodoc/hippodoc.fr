@@ -16358,6 +16358,30 @@ Deux articles n'avaient aucun lien entrant depuis le texte d'un autre article (a
   inspecter les pages sans visite Google en 28 jours (`/blog/tout-comprendre-urssaf` d'abord, les
   articles du 15 au 29 novembre, `/guide-declarations/dsfu-pamc`).
 
+### 9.hv Contenu modifié : le texte du bandeau cookies (29 novembre 2026)
+
+Décision du propriétaire, après l'audit du consentement : un texte qui dit à quoi servent les
+cookies, et les mêmes mots sur le site et dans l'application.
+
+- **Contenu modifié**, `src/components/ThirdPartyScripts.astro` :
+  - texte, avant : « En acceptant, vous autorisez des cookies publicitaires (Google, Meta). En
+    savoir plus » ; après : « Avec ton accord, des cookies nous aident à améliorer Hippodoc et à
+    mesurer nos publicités (Google, Meta). En savoir plus » (même lien vers
+    `/politique-confidentialite`) ;
+  - boutons, avant : « Tout refuser » et « Tout accepter » ; après : « Essentiels uniquement » et
+    « Accepter » (même taille, même forme, côte à côte) ;
+  - titre masqué du dialogue, avant : « Nous respectons votre vie privée » ; après : « Nous
+    respectons ta vie privée » (le texte tutoie).
+- Rien d'autre ne change : `data-cookie-action`, valeurs stockées (`accepted`, `essential-only`),
+  chargement des scripts, « Préférences cookies » du pied. Le bandeau est sur toutes les pages :
+  leur HTML change de ce bloc seulement.
+- Même texte et mêmes boutons dans le bandeau de l'application (`roshangbd/hippodocfinary`,
+  `src/components/cookies/CookieConsent.tsx`), avec le lien « En savoir plus » qu'il n'avait pas.
+- Mesure : le site n'envoie aucun événement nommé au choix ; les clics sur le bandeau ne se
+  lisent que par l'autocapture de PostHog, sur le texte du bouton. Une requête qui filtre sur
+  « Tout accepter » ou « Tout refuser » s'arrête au 29 novembre 2026 : y ajouter « Accepter » et
+  « Essentiels uniquement ».
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
