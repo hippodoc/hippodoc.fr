@@ -849,7 +849,8 @@ PRODUCT_DEFINITION réutilisée mot pour mot) : `src/lib/site.ts`.
   « Documents et démarches », qui est le menu d'autres professions. Un chemin dans un espace en
   ligne ne s'écrit que vu dans l'espace d'un médecin, pas d'après une page d'aide générale. Le
   montant à saisir ne s'affiche pas : le formulaire (« Revenus estimés conventionnés », « Autres
-  revenus estimés ») ne dit pas s'il s'entend avant ou après l'abattement de 26 %.
+  revenus estimés ») ne dit pas s'il s'entend avant ou après l'abattement de 26 %. Réponse de l'URSSAF (webinaire
+  avec la DGFiP, 7 avril 2026, p. 43) : après l'abattement (26 %, ou 34 % en micro) (§ 9.ht).
   Ligne de confiance (§ 9.gp) : sous les repères, « Barèmes 2026 vérifiés le … sur les sources
   officielles » et quatre liens. La date est `SIMULATEUR_LAST_UPDATED_ISO`
   (`src/lib/pages-lastmod.ts` ; aussi le `lastmod` de `/simulateur` et le `dateModified` de son

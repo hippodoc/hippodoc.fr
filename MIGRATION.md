@@ -16299,11 +16299,14 @@ Description Google et mention « À jour au 29 novembre 2026 » : mot pour mot c
   de la visite, le slug) ; pixel Meta `Lead`, une fois par page, **seulement** après consentement.
   Vérifié par un faux PostHog et un faux pixel (0 envoi sans consentement, 1 avec, même pixel chargé
   après le clic) ; pas encore vu dans les outils en production.
-- **Reste à décider** : le PDF contient une erreur (p. 3, « compare si tes frais dépassent 34 % ») et
-  quelques écarts avec l'article (forfait choisi « à ta première déclaration », « rétros 2026 » sans
-  « encaissées », 10 % sans secteur, installation sans Guichet unique, « le même chiffre à la CARMF »
-  qui n'agit que sur la base). Le formulaire « Préviens-moi » n'est pas fait : lieu de stockage des
-  adresses et mention dans la politique de confidentialité à décider.
+- **Estimation au réel** : ajoutée à l'erreur 2 (bénéfice avant cotisations, moins 26 %). Source : webinaire
+  URSSAF et DGFiP du 7 avril 2026, p. 43 (indépendants et praticiens) : « saisir directement l'estimation de
+  son assiette, c'est-à-dire le revenu brut social […] après abattement forfaitaire ».
+- **PDF** : deuxième version du propriétaire (29 novembre, 13 h 33), les frais à 34 %, le forfait annuel, les
+  provisions, le Guichet unique et « encaissées » corrigés. Reste une erreur p. 4 : « au réel […] pas les 26 % :
+  l'URSSAF les applique elle-même », contraire à la source ci-dessus ; à corriger avant diffusion.
+- **Reste à décider** : le formulaire « Préviens-moi » n'est pas fait (lieu de stockage des adresses et mention
+  dans la politique de confidentialité).
 - Maillage : `relatedArticles` de `rspm-exemples-concrets`, `tout-comprendre-urssaf`,
   `tout-comprendre-carmf`. `PLANCHER_FAQ` : 65 pages, 429 questions.
 - Preuve : 80 pages. Contre `main`, une page nouvelle, 72 identiques au nom du script de mesure et de

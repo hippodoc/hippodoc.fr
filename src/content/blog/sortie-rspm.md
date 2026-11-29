@@ -130,6 +130,8 @@ Tu ne paies pas plus au total : **tu étales**. Tu préfères garder le forfait 
 
 En micro-BNC, ce sont tes rétros prévues moins 34 % : **39 600 € pour 60 000 €**. Donner 60 000 € te fait avancer environ 2 000 € de trop à l’URSSAF en secteur 1 (bien plus en secteur 2), rendus en 2028.
 
+Au réel, ce sont tes rétros prévues moins tes frais, **puis moins 26 %** : pour cette estimation, l’URSSAF demande le montant après abattement. Avec 9 000 € de frais : (60 000 − 9 000) − 26 % = **37 740 €**.
+
 ### 3. Ne pas demander la dispense CARMF
 
 La CARMF le rappelle : « Dispense totale de cotisation les 2 premières années d’affiliation si le médecin a moins de 40 ans » (régime complémentaire vieillesse). À 11,8 % du revenu, c’est **environ 4 700 € par an** pour 60 000 € de rétros en micro-BNC.
@@ -222,6 +224,7 @@ Dernier cas, plus rare : un remplaçant au classique qui gagne peu (revenu net i
 - Code de la sécurité sociale, art. D642-4-1 à D642-4-3 et R642-6 (versions en vigueur, legifrance.gouv.fr)
 - URSSAF, « Le service simplifié pour les médecins », mis à jour le 13 novembre 2026 (urssaf.fr)
 - URSSAF, « Taux de cotisations, praticien ou auxiliaire médical », mis à jour le 20 mars 2026
+- URSSAF et DGFiP, webinaire « Réforme de l’assiette des indépendants et professions de santé », 7 avril 2026 (revenus estimés)
 - CARMF, « Radiation du RSPM », 27 novembre 2026 ; Mémento 2026 ; « La CARMF en 2026 » ; dépliant « Début d’exercice libéral » (février 2026) ; pages « cotisations de début », « réductions » et revenu estimé (25 novembre 2026)
 - CARMF, communiqué du 23 juin 2026, et questions écrites de députés (n° 17414 et 18365)
 - Service-public.fr, fiches F36740, F39739 et F11677 (ACRE)
