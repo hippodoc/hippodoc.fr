@@ -388,11 +388,25 @@
         if (!btn) return;
         choose(btn.getAttribute('data-cookie-action') === 'accept' ? 'accepted' : 'essential-only');
       });
-      if (!consent()) banner.hidden = false;
+      /* La bannière reste invisible jusqu'à la police du site, 3 s au plus. Avec la
+         police de repli, son texte n'a pas le même nombre de lignes à certaines
+         largeurs (412 et 768 px, mesuré le 29 novembre 2026) : à l'arrivée du woff2,
+         elle grandissait de 20 px (MIGRATION.md § 9.hv). `visibility` et pas
+         `hidden` : ôtée du rendu, elle laisserait paraître la bulle du chat, que sa
+         présence efface. */
+      var montrer = function () { banner.style.visibility = ''; };
+      if (!consent()) {
+        if (document.fonts && document.fonts.load) {
+          banner.style.visibility = 'hidden';
+          document.fonts.load('400 12px "Google Sans Flex"').then(montrer, montrer);
+          setTimeout(montrer, 3000);
+        }
+        banner.hidden = false;
+      }
       /* Bouton « Préférences cookies » du footer : rouvre la bannière */
       document.addEventListener('click', function (e) {
         var t = e.target && e.target.closest('[data-cookie-prefs]');
-        if (t) { e.preventDefault(); banner.hidden = false; }
+        if (t) { e.preventDefault(); montrer(); banner.hidden = false; }
       });
     }
   })();

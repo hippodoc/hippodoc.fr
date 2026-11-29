@@ -16372,9 +16372,14 @@ cookies, et les mêmes mots sur le site et dans l'application.
     « Accepter » (même taille, même forme, côte à côte) ;
   - titre masqué du dialogue, avant : « Nous respectons votre vie privée » ; après : « Nous
     respectons ta vie privée » (le texte tutoie).
+- Le texte est plus long : avec la police de repli, il n'a pas le même nombre de lignes à 412 et
+  768 px, et le bandeau, affiché avant l'arrivée du woff2, grandissait alors de 20 px. Il reste
+  désormais invisible (`visibility: hidden`, posé par le script) jusqu'à ce que
+  `document.fonts.load` rende la police, 3 s au plus ; `visibility` et pas `hidden`, pour que la
+  bulle du chat reste effacée pendant l'attente. « Préférences cookies » l'affiche tout de suite.
 - Rien d'autre ne change : `data-cookie-action`, valeurs stockées (`accepted`, `essential-only`),
-  chargement des scripts, « Préférences cookies » du pied. Le bandeau est sur toutes les pages :
-  leur HTML change de ce bloc seulement.
+  chargement des scripts. Le bandeau et son script sont sur toutes les pages : leur HTML change de
+  ce bloc seulement.
 - Même texte et mêmes boutons dans le bandeau de l'application (`roshangbd/hippodocfinary`,
   `src/components/cookies/CookieConsent.tsx`), avec le lien « En savoir plus » qu'il n'avait pas.
 - Mesure : le site n'envoie aucun événement nommé au choix ; les clics sur le bandeau ne se
