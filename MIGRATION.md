@@ -16382,10 +16382,19 @@ cookies, et les mêmes mots sur le site et dans l'application.
   ce bloc seulement.
 - Même texte et mêmes boutons dans le bandeau de l'application (`roshangbd/hippodocfinary`,
   `src/components/cookies/CookieConsent.tsx`), avec le lien « En savoir plus » qu'il n'avait pas.
-- Mesure : le site n'envoie aucun événement nommé au choix ; les clics sur le bandeau ne se
-  lisent que par l'autocapture de PostHog, sur le texte du bouton. Une requête qui filtre sur
-  « Tout accepter » ou « Tout refuser » s'arrête au 29 novembre 2026 : y ajouter « Accepter » et
-  « Essentiels uniquement ».
+- Mise en page (`src/styles/da.css`, même jour) : de 640 à 899 px, le texte passe au-dessus des
+  boutons, qui ont la même largeur, comme sur téléphone (côte à côte, le texte prenait cinq
+  lignes et « Essentiels uniquement » deux fois la largeur d'« Accepter ») ; à partir de 900 px,
+  la carte en bas à gauche passe de 268 à 376 px, pour que « Essentiels uniquement » (164 px)
+  tienne sur une ligne. Mesuré : elle ne touche pas la tête de la mascotte du premier écran, de
+  900 × 700 à 1 920 × 1 080 et à 1 024 × 1 366.
+- Mesure : le site n'envoie aucun événement nommé au choix ; les clics sur le bandeau se lisent
+  par l'autocapture de PostHog. Aucun graphique, action, cohorte ni tableau de bord enregistré ne
+  filtrait sur « Tout accepter » ou « Tout refuser » (vérifié le 29 novembre 2026). Deux actions
+  repèrent désormais les clics par l'attribut des boutons, quel que soit le libellé :
+  « Bandeau cookies (site) : accepter » (`[data-cookie-action="accept"]`) et « Bandeau cookies
+  (site) : essentiels uniquement » (`[data-cookie-action="essential"]`), avec le graphique
+  « Bandeau cookies (site) : choix par semaine ». `data-cookie-action` ne se renomme donc pas.
 
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
