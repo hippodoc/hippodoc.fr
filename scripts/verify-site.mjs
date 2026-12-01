@@ -608,11 +608,15 @@ if (motsAccueil < MOTS_ACCUEIL_MIN) {
 // mesurés, téléphone et e-mail passés des pastilles aux lignes d'« À propos »).
 // Tiroir refait en § 9.gk : le simulateur en carte, en tête (même data-ph),
 // les ressources avec leur ligne d'explication, l'essai puis « Se connecter ».
+// Logo et bouton « Ressources » nommés en § 9.hw (1er décembre 2026) : ils
+// étaient les deux seuls contrôles de l'en-tête relevés sans nom stable.
 const MESURE_ENTETE_PIED = [
+  'header : a | / | landing_nav_logo |  |  | Hippodoc',
   'header : a | /#sous-la-surface | landing_nav_comment_ca_marche |  |  | Comment ça marche',
   'header : a | /#parcours | landing_nav_pour_qui |  |  | Pour qui',
   'header : a | /simulateur | landing_nav_simulateur |  |  | Simulateur',
   'header : a | /tarifs | landing_nav_pricing |  |  | Tarifs',
+  'header : button |  | landing_nav_resources |  |  | Ressources',
   'header : a | /guide | landing_resource_guide-remplacant |  |  | Guide du remplaçant PDF offert : licence, contrat, cotisations',
   'header : a | /guide-declarations | landing_resource_guide-declarations |  |  | Guide des déclarations 2035, 2042-C PRO et DSFU expliquées',
   'header : a | /guide-declarations/calculette | landing_resource_calculette |  |  | Calculette fiscale Ta 2035 reportée en 2042-C PRO et DSFU',

@@ -161,7 +161,7 @@ const chiffres = [
             lecteur natif dessine un bouton trop discret : mesuré sur 120 jours,
             9,4 % de ceux qui voyaient le film le lançaient. `preload="none"` est
             gardé, d'où l'état d'attente : sans lui, on croit que rien ne se passe. */}
-        <button type="button" id="film-play" class="film-play" aria-label="Voir la vidéo, 1 min : présentation d’Hippodoc">
+        <button type="button" id="film-play" class="film-play" data-ph="landing_video_play_button" aria-label="Voir la vidéo, 1 min : présentation d’Hippodoc">
           <picture class="affiche">
             <source type="image/avif" srcset={afficheAvif.srcSet.attribute} sizes={SIZES_AFFICHE} />
             <img src={afficheWebp.src} srcset={afficheWebp.srcSet.attribute} sizes={SIZES_AFFICHE} alt="" width="360" height="640" loading="lazy" decoding="async" />

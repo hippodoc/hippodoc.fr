@@ -37,7 +37,7 @@ import Mascotte from './Mascotte.astro';
   {/* L'ordre des éléments fait l'ordre des plans : soleil, une vague, la
       mascotte, le mot devant elle, trois vagues devant le mot. */}
   <div class="pond">
-    <input type="checkbox" class="pause" aria-label="Mettre le décor animé en pause" />
+    <input type="checkbox" class="pause" aria-label="Mettre le décor animé en pause" data-ph="landing_final_pause" />
     <span class="sun" aria-hidden="true"></span>
     <span class="wave w1" aria-hidden="true"></span>
     <Mascotte pose="dos" class="hippo" largeurs={[172, 268, 344, 536]} sizes="(min-width: 900px) 268px, 172px" />

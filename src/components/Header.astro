@@ -87,7 +87,7 @@ const dansRessources = resourceItems.some((item) => currentPath === item.href ||
   <input type="checkbox" id="mobile-menu-toggle" class="hd-toggle" aria-label="Menu de navigation" />
 
   <div class="hd-bar">
-    <a href="/" class="hd-brand" aria-label="Hippodoc — accueil">
+    <a href="/" class="hd-brand" aria-label="Hippodoc — accueil" data-ph="landing_nav_logo">
       <span class="logo-word">Hippo<span>doc</span></span>
     </a>
 
@@ -100,6 +100,7 @@ const dansRessources = resourceItems.some((item) => currentPath === item.href ||
         <button
           type="button"
           class:list={['hd-res-btn', dansRessources && 'is-current']}
+          data-ph="landing_nav_resources"
         >
           Ressources
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>

@@ -10,6 +10,10 @@
  *   2. `landing_scroll_depth`   — profondeur atteinte (25/50/75/100)
  *   3. `landing_section_viewed` — sections réellement entrées dans le viewport
  *   4. `landing_video_*`        — lecture, progression, complétion, erreurs
+ *   5. `landing_fold_opened`    — pli ouvert (questions, offres), nommé par le
+ *                                 `data-ph` de son <summary> (1er décembre 2026)
+ *   6. `landing_carousel_swiped` — carte amenée à l'écran dans un carrousel
+ *                                 (témoignages, étapes de « Pour qui »), au doigt
  * `landing_cta_clicked` est déduit des `data-track` DÉJÀ présents.
  *
  * Le contexte commun, l'observation du défilement et celle des sections vivent
@@ -144,6 +148,74 @@ export function initLandingAnalytics(emettre: Emetteur): void {
       },
       { passive: true }
     );
+  }, undefined);
+
+  /* Plis ouverts (questions, offre interne, détail des offres, RSPM) ----------
+     L'autocapture voit le clic sur le <summary>, sans dire s'il ouvre ou ferme le
+     pli. `toggle` ne remonte pas : on l'écoute en phase de capture. Le nom du pli
+     est le `data-ph` déjà posé sur son <summary>. */
+  safe(() => {
+    document.addEventListener(
+      'toggle',
+      (ev) => {
+        const pli = ev.target as HTMLDetailsElement | null;
+        if (!pli || pli.tagName !== 'DETAILS' || !pli.open) return;
+        const section = pli.closest<HTMLElement>('[data-landing-section]')?.dataset.landingSection;
+        if (!section) return;
+        const nom =
+          pli.querySelector(':scope > summary')?.getAttribute('data-ph') || pli.getAttribute('data-ph');
+        if (nom) emettre('landing_fold_opened', { fold_id: nom, section_id: section });
+      },
+      true
+    );
+  }, undefined);
+
+  /* Carrousels (témoignages, étapes de « Pour qui ») --------------------------
+     Au téléphone, ces rangées défilent de côté : aucun clic, donc rien pour
+     l'autocapture. Un événement quand le visiteur amène une carte de plus à l'écran
+     (la plus lointaine vue à 60 % au moins), une fois par carte et par page. */
+  safe(() => {
+    const rails = document.querySelectorAll<HTMLElement>(
+      '[data-landing-section="testimonials"] .rail, [data-landing-section="practice-journeys"] .rail'
+    );
+    rails.forEach((rail) => {
+      const cartes = [...rail.querySelectorAll<HTMLElement>(':scope > ul > li, :scope > ol > li')];
+      if (cartes.length < 2) return;
+      const carrousel = rail.closest('[data-landing-section="testimonials"]') ? 'testimonials' : 'journey';
+      const profil = rail.closest<HTMLElement>('[data-panel]')?.dataset.panel;
+      const plusLointaine = (): number => {
+        const r = rail.getBoundingClientRect();
+        let n = 0;
+        cartes.forEach((c, i) => {
+          const b = c.getBoundingClientRect();
+          const vue = Math.min(b.right, r.right) - Math.max(b.left, r.left);
+          if (b.width > 0 && vue >= b.width * 0.6) n = i + 1;
+        });
+        return n;
+      };
+      // Cartes déjà à l'écran au chargement : elles ne comptent pas comme défilées.
+      let vue = Math.max(1, plusLointaine());
+      let minuterie: ReturnType<typeof setTimeout> | undefined;
+      rail.addEventListener(
+        'scroll',
+        () => {
+          clearTimeout(minuterie);
+          minuterie = setTimeout(() => {
+            if (rail.scrollWidth <= rail.clientWidth + 1) return;
+            const n = plusLointaine();
+            if (n <= vue) return;
+            vue = n;
+            emettre('landing_carousel_swiped', {
+              carousel: carrousel,
+              ...(carrousel === 'journey' && profil ? { profile: profil } : {}),
+              card: n,
+              total: cartes.length,
+            });
+          }, 250);
+        },
+        { passive: true }
+      );
+    });
   }, undefined);
 
   /* Vidéo de présentation --------------------------------------------------- */
