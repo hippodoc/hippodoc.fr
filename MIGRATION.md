@@ -16433,6 +16433,32 @@ données PostHog.
   « Funnel : Simulateur public → Signup » filtrait la propriété `path` (7 vues en 30 jours)
   au lieu de `$pathname` (445). Corrigés, et actions ajoutées : partenaires, chat.
 
+### 9.hx Contenu modifié : l'AIMGL Lille parmi les syndicats partenaires (1er décembre 2026)
+
+Demande du propriétaire. Convention signée le 30 novembre 2026 (skill `hippodoc-suivi-partenariats`),
+même offre que les autres syndicats (6 mois d'essai avec un code du syndicat) : la fiche « 6 mois »
+reste vraie telle quelle.
+
+- **Accueil** (`accueil/Partenaires.astro`) et **`/qui-sommes-nous`** : une cinquième tuile, « AIMGL »,
+  ville « Lille », texte alternatif « Association des Internes de Médecine Générale de Lille », lien
+  `https://www.aimgl.com`, mesure `landing_partner_aimgl_lille` (sur `/qui-sommes-nous`, un champ `ph`
+  la donne : `slug(name)` aurait rendu `landing_partner_aimgl`, le nom de Limoges).
+- **Logo** : celui du kit de partenariat validé (artifact « Modèle d'annonce de partenariat
+  Hippodoc », `img/exemple-logo-aimgl.png`, 240 × 91), rogné de sa marge blanche du bas (240 × 75),
+  `src/assets/accueil/partenaires/aimgl-lille-logo.png`. Le site de l'AIMGL n'a pas de version plus
+  grande (le logo de sa bannière fait la même taille, en JPEG). Fichiers servis : 170 et 240 px.
+  Part de la zone : `l: 80` (mot-symbole plein et large, plus lourd à surface égale, comme SIOI à 84
+  et CRP-IMG à 76).
+- **Grille** des syndicats, aux deux endroits : 2 par ligne sous 640 px, 3 de 640 à 899 px, 5 à
+  partir de 900 px ; une ligne incomplète est centrée (tuile sur deux pistes d'une grille de 4 ou 6
+  pistes). Mesuré à 320, 360, 390, 700, 960 et 1 280 px : aucun débordement, 5ᵉ tuile centrée au
+  téléphone, 2 tuiles centrées à 700 px.
+- **`/faq`** : « (SILR, CRP-IMG, SIOI, AIMGL Limoges) » devient « (SILR, CRP-IMG, SIOI, AIMGL
+  Limoges, AIMGL Lille) », dans deux réponses, à l'écran et dans le schéma.
+- `ACCUEIL_LAST_UPDATED_ISO` et `FAQ_LAST_UPDATED_ISO` au 1er décembre 2026.
+- Preuve : contre `main`, seuls `/`, `/faq`, `/qui-sommes-nous` et le sitemap changent ; la feuille
+  commune garde son nom. `verify-site.mjs` passe.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
