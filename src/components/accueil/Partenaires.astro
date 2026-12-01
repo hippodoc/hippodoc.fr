@@ -18,9 +18,10 @@
  *   accompagner leurs adhérents dans leurs premiers remplacements »).
  * - Décision du propriétaire (10 novembre 2026) : les syndicats d'internes ont
  *   une vraie place, pas une ligne discrète. Seuls les partenariats SIGNÉS sont
- *   affichés : SILR, CRP-IMG, SIOI, AIMGL (Limoges), HomeDoc, Doctripper. Deux
- *   autres sont en cours : ne pas les ajouter avant signature. La ville figure
- *   sur chaque tuile (un autre syndicat porte le sigle AIMGL).
+ *   affichés : SILR, CRP-IMG, SIOI, AIMGL (Limoges), AIMGL (Lille, signée le
+ *   30 novembre 2026, ajoutée le 1er décembre, MIGRATION.md § 9.hx), HomeDoc,
+ *   Doctripper. Ne pas ajouter un syndicat avant signature. La ville figure sur
+ *   chaque tuile : deux syndicats portent le sigle AIMGL.
  * - Textes repris de /qui-sommes-nous (titre, introduction, noms, villes,
  *   descriptions, textes alternatifs, liens).
  * - Essai de 6 mois : décision 13a du propriétaire (10 novembre 2026), TOUS les
@@ -66,6 +67,7 @@ import silr from '@/assets/accueil/partenaires/silr-logo.jpg';
 import crpImg from '@/assets/accueil/partenaires/crp-img-logo.png';
 import sioi from '@/assets/accueil/partenaires/sioi-logo.jpg';
 import aimgl from '@/assets/accueil/partenaires/aimgl-logo.png';
+import aimglLille from '@/assets/accueil/partenaires/aimgl-lille-logo.png';
 import homedoc from '@/assets/accueil/partenaires/homedoc-logo-160.webp';
 import doctripper from '@/assets/accueil/partenaires/doctripper-logo.png';
 import regionIdf from '@/assets/accueil/partenaires/region-idf.png';
@@ -81,6 +83,7 @@ const syndicats = [
   { ph: 'crp_img', nom: 'CRP-IMG', complet: 'Internes de médecine générale de Poitiers', ville: 'Poitiers', logo: crpImg, largeur: 168, h: 100, l: 76, url: 'https://www.isnar-img.com/villes/poitiers-crp-img/' },
   { ph: 'sioi', nom: 'SIOI', complet: "Syndicat des Internes de l'Océan Indien", ville: 'La Réunion', logo: sioi, largeur: 186, h: 100, l: 84, url: 'https://www.sioi974.fr/' },
   { ph: 'aimgl', nom: 'AIMGL', complet: 'Association des Internes de Médecine Générale de Limoges', ville: 'Limoges', logo: aimgl, largeur: 116, h: 100, l: 100, url: 'https://www.aimgl.fr' },
+  { ph: 'aimgl_lille', nom: 'AIMGL', complet: 'Association des Internes de Médecine Générale de Lille', ville: 'Lille', logo: aimglLille, largeur: 170, h: 100, l: 80, url: 'https://www.aimgl.com' },
 ];
 
 const partenaires = [
@@ -177,8 +180,13 @@ const partenaires = [
     .band-head { margin-bottom: 36px; }
   }
 
-  /* Les quatre syndicats : deux par ligne sur téléphone, quatre à partir de 640 px. */
-  .synd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  /* Les cinq syndicats : deux par ligne sur téléphone, trois de 640 à 899 px,
+     cinq sur une ligne à partir de 900 px. Une ligne incomplète est centrée :
+     chaque tuile prend deux pistes d'une grille de pistes moitié moins larges,
+     et la première de la dernière ligne commence une piste plus loin. */
+  .synd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .synd > li { grid-column: span 2; }
+  .synd > li:last-child:nth-child(odd) { grid-column: 2 / span 2; }
   .tile { display: flex; flex-direction: column; align-items: center; gap: 2px; height: 100%; box-sizing: border-box; padding: 14px 10px 15px; border-radius: 26px; background: var(--paper); box-shadow: var(--clay); color: var(--ink); text-align: center; text-decoration: none; transition: translate 200ms var(--ease); }
   .tile:hover { translate: 0 -3px; }
   .tile .logo { display: flex; align-items: center; justify-content: center; width: 100%; height: 58px; margin-bottom: 8px; }
@@ -251,7 +259,10 @@ const partenaires = [
     .plaque { height: auto; }
   }
   @media (min-width: 640px) {
-    .synd { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .synd { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+    .synd > li:last-child:nth-child(odd) { grid-column: span 2; }
+    .synd > li:nth-child(3n+1):nth-last-child(2) { grid-column: 2 / span 2; }
+    .synd > li:nth-child(3n+1):last-child { grid-column: 3 / span 2; }
     .plus { margin-top: 14px; }
     .feuille { margin-top: 14px; }
     .leg { font-size: 14.5px; }
@@ -261,7 +272,8 @@ const partenaires = [
   @media (min-width: 900px) {
     .plus { gap: 4px 28px; margin-top: 18px; padding: 20px 34px 22px; border-radius: 30px; font-size: 18px; }
     .plus b { --corps: 48px; }
-    .synd { gap: 18px; }
+    .synd { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+    .synd > li, .synd > li:last-child:nth-child(odd), .synd > li:nth-child(3n+1):nth-last-child(2), .synd > li:nth-child(3n+1):last-child { grid-column: auto; }
     .tile { gap: 3px; padding: 20px 20px 22px; border-radius: 32px; }
     .tile .logo { height: 88px; margin-bottom: 12px; }
     .nom { font-size: 21px; }
