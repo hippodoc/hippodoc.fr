@@ -308,7 +308,10 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   restent tels quels (→ ↓ ≈ ≠ ≥ ᵉ, émojis…) et sortent dans la police suivante de la
   pile : Arial par la face de repli, sinon la police du système. Les émojis des articles du
   blog restent dans le Markdown et le HTML, masqués ou dessinés au rendu (« Blog », plus bas).
-- **Mesure** : chaque section porte `data-landing-section`. `SECTIONS_LANDING`
+- **Mesure** : tout élément cliquable de l'accueil porte un nom de mesure (`data-ph`, `data-track`
+  ou `data-calendly`) ; un nouveau contrôle en reçoit un. Plis ouverts (`landing_fold_opened`) et
+  carrousels balayés (`landing_carousel_swiped`) ont leurs événements (MIGRATION.md § 9.hw).
+  Chaque section porte `data-landing-section`. `SECTIONS_LANDING`
   (verify-site) et `SECTIONS` (`src/lib/landing-analytics.ts`) changent dans le même
   commit quand une section apparaît ou disparaît ; `SECTIONS_LANDING` suit l'ordre de la
   page (vérifié), `SECTIONS` garde son rang historique. verify-site garde aussi les

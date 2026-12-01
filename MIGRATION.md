@@ -16396,6 +16396,43 @@ cookies, et les mêmes mots sur le site et dans l'application.
   (site) : essentiels uniquement » (`[data-cookie-action="essential"]`), avec le graphique
   « Bandeau cookies (site) : choix par semaine ». `data-cookie-action` ne se renomme donc pas.
 
+### 9.hw Mesure de l'accueil : audit, noms manquants, plis et carrousels (1er décembre 2026)
+
+Demande du propriétaire : « est-ce que la landing est trackée de bout en bout ? » (PostHog disait
+qu'on ne suivait pas les clics sur les partenaires). Audit fait sur le build et sur 90 jours de
+données PostHog.
+
+- **Constat.** L'autocapture relève tous les clics sur liens, boutons et libellés de la page. Les
+  partenaires étaient suivis (`landing_partner_*`, 34 clics depuis août) : il manquait seulement
+  une action à leur nom dans PostHog. Les rendez-vous Calendly envoient `calendly_clicked`
+  (`analytics-init.ts`, attribut `data-calendly`). Sans nom stable : le logo, le bouton
+  « Ressources » de l'ordinateur, la bulle du chat, le lien « Voir la page tarifs complète », les
+  deux cases de pause du décor, le bouton du film. Rien ne voyait les carrousels (témoignages,
+  étapes de « Pour qui ») balayés au doigt, ni l'ouverture d'un pli (l'autocapture voit le clic
+  sur le `<summary>`, ouverture et fermeture confondues).
+- **Noms ajoutés** (`data-ph`) : `landing_nav_logo`, `landing_nav_resources` (`Header.astro`,
+  donc toutes les pages ; `MESURE_ENTETE_PIED` mis à jour), `landing_chat_open`
+  (`ThirdPartyScripts.astro`, toutes les pages), `landing_pricing_full_page` (`accueil/Tarifs.astro`),
+  `landing_hero_pause` et `landing_final_pause` (`Hero.astro`, `SceneFinale.astro`),
+  `landing_video_play_button` (`Fondateur.astro` ; le script du film n'est pas touché).
+- **Événements ajoutés** (`src/lib/landing-analytics.ts`, accueil seulement) :
+  `landing_fold_opened` (`fold_id` = le `data-ph` du `<summary>`, `section_id`) à l'ouverture d'un
+  pli de l'accueil, pas à sa fermeture ; `landing_carousel_swiped` (`carousel` = `testimonials` ou
+  `journey`, `profile` pour « Pour qui », `card`, `total`) quand le visiteur amène une carte de
+  plus à l'écran (vue à 60 % au moins), une fois par carte et par page ; rien quand la rangée ne
+  défile pas (à partir de 640 px). Vérifié en local, envois interceptés.
+- `landing-analytics.ts` est dans le script de PostHog de toutes les pages : son nom change sur
+  toutes, comme pour `page-analytics.ts` (§ 9.fp). Les pages ne diffèrent de `main` que par ce nom
+  et les attributs ci-dessus (comparaison du build, fichier par fichier).
+- **Tableaux de bord** (PostHog, même jour) : six graphiques des tableaux « Landing » étaient faux
+  ou vides. « Contenu — Prises de rendez-vous » comptait `landing_calendly_scheduled`, que le site
+  n'a jamais envoyé ; « Contenu — Questions FAQ ouvertes », « Contenu — Navigation et ressources »
+  et « Landing — Toutes les interactions » lisaient `ui_interaction`, émis par l'ancienne landing
+  (Lovable) et arrêté sur hippodoc.fr le 7 août 2026 ; « Vidéo — Pauses, relectures et erreurs »
+  avait une courbe sur `landing_video_fallback_opened`, qui n'existe pas ; le premier pas de
+  « Funnel : Simulateur public → Signup » filtrait la propriété `path` (7 vues en 30 jours)
+  au lieu de `$pathname` (445). Corrigés, et actions ajoutées : partenaires, chat.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
