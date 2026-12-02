@@ -16506,6 +16506,23 @@ numéro de fiche inchangés ; l'article n'est donc ni à la une de `/blog`, ni l
   articles qui le citent en `relatedArticles` (nouvelle image de partage) ; feuille commune inchangée.
   Lighthouse mobile : 97, 100, 100, 100, CLS 0.
 
+### 9.hz La licence à la une, et la mascotte entière en fin d'article (2 décembre 2026)
+
+Demandes du propriétaire du 2 décembre 2026.
+
+- **À la une** : `featured: true` passe à `obtenir-sa-licence-de-remplacement` (aucun article ne le portait,
+  la une était le plus récent). `/ig` suit désormais la même règle : son module « Tu viens du carrousel ? »
+  montre l'article à la une, sinon le plus récent (`src/pages/ig.astro`) ; l'éventail du module blog prend
+  les trois suivants par date. La une de `/blog` affiche la date de publication de l'article (6 octobre 2025).
+- **Mascotte** (« tu as utilisé une image d'Hippodoc, mais tu l'as rognée ») : la carte d'essai de fin d'article
+  montrait `salue.webp`, une scène (soleil, eau) rognée en carré de 56 px. Elle montre maintenant la tête
+  entière, tournée vers le texte (`hippodoc-tete-trois-quarts-droite`, Drive du propriétaire « 01 · WebP pour
+  le site / 02 · Têtes et avatars », réduite à 168 px, fond transparent, `essai.webp`), sans coin arrondi
+  (`contain`). Les encadrés « Le conseil Hippodoc » (32 px) passent de la tête rognée dans un disque jaune à la
+  tête de face entière (`hippodoc-tete-face`, 96 px, `tete.webp`, même nom de fichier). `salue.webp` retiré.
+- Preuve : feuille commune inchangée ; contre `main`, `/blog` et `/ig` changent dans leur texte, les 55
+  articles seulement par le nom de leur feuille d'article (`blog-article.css`) et de ses images.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

@@ -21,7 +21,7 @@
  *   PostHog l'écrit en premier contact. Le lien d'essai et la connexion portent
  *   les UTM jusqu'à l'app ; Calendly les reçoit par `data-calendly`.
  * - Mesure : un `data-ph="ig_*"` par lien (autocapture).
- * - Le dernier article du blog se met à jour seul (le plus récent, byNewest).
+ * - L'article mis en avant se met à jour seul : la « une » de /blog (`featured`), sinon le plus récent.
  */
 import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
@@ -51,8 +51,10 @@ const mascotte = await Promise.all(
 );
 const mascotteSrcset = mascotte.map((m) => `${m.src} ${m.attributes.width}w`).join(', ');
 
-const articles = (await getCollection('blog')).sort(byNewest);
-const dernier = articles[0];
+const parDate = (await getCollection('blog')).sort(byNewest);
+/* L'article mis en avant : la « une » de /blog (`featured: true`), sinon le plus récent. */
+const dernier = parDate.find((p) => p.data.featured) ?? parDate[0];
+const articles = [dernier, ...parDate.filter((p) => p !== dernier)];
 const affiche = await resolveCover(dernier.data.cover, 320);
 const afficheSrcset = await srcsetAffiche(dernier.data.cover, [160, 240, 320, 400]);
 /* Le module du blog : les trois articles suivants, en éventail. */
