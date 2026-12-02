@@ -16459,6 +16459,53 @@ reste vraie telle quelle.
 - Preuve : contre `main`, seuls `/`, `/faq`, `/qui-sommes-nous` et le sitemap changent ; la feuille
   commune garde son nom. `verify-site.mjs` passe.
 
+### 9.hy Contenu modifié : la licence de remplacement refaite, avec un guide PDF (2 décembre 2026)
+
+Le propriétaire a fourni un nouvel article sur la licence de remplacement (internes et docteurs juniors),
+son affiche et son guide PDF de 4 pages, pour remplacer l'article existant. **Même adresse**
+(`/blog/obtenir-sa-licence-de-remplacement`, prévue par son texte) : l'adresse garde son indexation et
+les liens entrants, et le blog n'a pas deux pages sur la même question. `pubDate` inchangée
+(6 octobre 2025), `updatedDate` au 2 décembre 2026 (frontmatter et `blog-meta.json`). Thème, série et
+numéro de fiche inchangés ; l'article n'est donc ni à la une de `/blog`, ni l'article de `/ig`
+(les deux suivent la date de publication).
+
+- **Texte** : celui du propriétaire, mis au format du blog. Titre : « Licence de remplacement :
+  internes et docteurs juniors » (54 signes ; ses deux titres faisaient 62 et 73). Description : la
+  sienne, mot pour mot. Sommaire écrit à la main et ancres retirées (le gabarit le fait), numéros des
+  parties retirés (le repère « 02 / 12 » les garde : les renvois « partie 2 » et « partie 9 » restent
+  justes), « L'essentiel » en encadré, les 15 questions en `faq` (rendues sous l'article, dans le
+  `FAQPage`), « Articles liés » en `relatedArticles`, sources sous le titre maison. Lien Google Drive du
+  guide remplacé par le guide hébergé ; « l'épisode 2 / 3 de la série » (séries invisibles sur le site)
+  remplacé par les liens d'articles ; liens absolus rendus relatifs. Trois encadrés « Attention »
+  (renouvellement, tableau spécial des docteurs juniors, exercice illégal), un « Conseil » (Hippodoc).
+  Mots expliqués à leur première occurrence (relecture « interne novice ») : titulaire, conseil
+  départemental, tableau de l'Ordre, UFR, adjoint.
+- **Corrections** (relecture experte, sur Légifrance et les pages des conseils, 2 décembre 2026) :
+  adjoint sous L. 4131-2-1 et R. 4127-88 (trois cas, dont la carence ponctuelle constatée par le
+  conseil) ; exception de D. 4131-2 : « un report de ta date de soutenance […] attesté par le directeur
+  de l'UFR » (et non « du fait de ta faculté ») ; « la licence vaut partout » (aucune source ne l'écrit)
+  devenu « tu peux remplacer dans un autre département : l'autorisation se demande au conseil de ton
+  titulaire » ; repos de sécurité sous R. 6153-2 sans « l'arrêt de toute activité » (texte des
+  astreintes) ; R. 4127-65 : la dérogation en cas de carence ; 2e cycle sous L. 4131-2 (et non
+  D. 4131-1) ; « 3 mois au plus » sous D. 4131-2 ; non-réinstallation : l'accord du titulaire ou du
+  conseil la lève (R. 4127-86, décret n° 2026-691) ; « le 15 novembre ou le 31 octobre » (aucun conseil
+  cité ne le dit) devenu « parfois à une autre date » ; FAQ « Le contrat sert d'autorisation ? » :
+  « Pas à lui seul » (et non « Presque »). Tableau des semestres relu ligne par ligne contre l'annexe
+  41-1 : exact.
+- **Guide** : `public/guides/licence-remplacement.pdf` (champ `guide`, § 9.ht). Deux phrases du PDF
+  restent à corriger par le propriétaire : p. 3 « ta soutenance reportée par ta faculté » (voir plus haut),
+  p. 4 source « conseil 93 (validité nationale) », que la page du conseil ne dit pas.
+- **Affiche** : `obtenir-sa-licence-de-remplacement-cover.webp` (1 122 × 1 402, 0,80, sans métadonnées) ;
+  l'ancienne (`licence-remplacement-cover.png`) retirée.
+- **Autre article** : `trouver-facilement-tes-remplacements-medicaux` disait la licence expirée « souvent le
+  15 novembre » ; devenu « souvent le 30 novembre » (`updatedDate` du 2 décembre 2026).
+- `PLANCHER_FAQ` : 65 pages, 437 questions. Non vérifiés : l'instruction DGOS/RH2/DGESIP/2026/44
+  (introuvable en ligne) et « un médecin libéral qui exerce en clinique la demande lui-même », laissés tels
+  quels.
+- Preuve : contre `main`, seules changent l'article, `/blog`, le thème `statut-contrats-revenus` et les trois
+  articles qui le citent en `relatedArticles` (nouvelle image de partage) ; feuille commune inchangée.
+  Lighthouse mobile : 97, 100, 100, 100, CLS 0.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
