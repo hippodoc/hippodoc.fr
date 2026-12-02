@@ -1,0 +1,411 @@
+{
+  "date_releve": "2026-12-03",
+  "note": "Citations recopiées mot pour mot depuis le HTML ou le PDF officiel (espaces normalisées). null = non publié par le conseil. Aucune information déduite d'un autre conseil.",
+  "conseils": [
+    {
+      "departement": "37",
+      "nom_conseil": "Conseil départemental de l'Ordre des médecins d'Indre-et-Loire",
+      "site": "https://conseil37.ordre.medecin.fr/",
+      "page_licence": "https://conseil37.ordre.medecin.fr/1ere-demande-de-licence-de-remplacement",
+      "canal": {
+        "valeur": "E-mail (pièces jointes uniquement), courrier ou dépôt sur place. Pas de formulaire en ligne pour la licence.",
+        "citation": "« Vous avez la possibilité de nous transmettre le questionnaire et les documents par mail à cd.37@ordre.medecin.fr, par voie postale ou sur place. Afin de simplifier le traitement de votre demande, nous acceptons uniquement les documents en pièce jointe. »",
+        "url": "https://conseil37.ordre.medecin.fr/1ere-demande-de-licence-de-remplacement"
+      },
+      "email": {
+        "valeur": "cd.37@ordre.medecin.fr (adresse générale du conseil, donnée aussi pour la licence)",
+        "citation": "« par mail à cd.37@ordre.medecin.fr »",
+        "url": "https://conseil37.ordre.medecin.fr/1ere-demande-de-licence-de-remplacement",
+        "attention": "Sur la page de 1re demande, le texte affiché est cd.37@ordre.medecin.fr mais le lien mailto pointe vers « indre-et-loie@37.medecin.fr » (coquille probable). La page de renouvellement et la page contact donnent cd.37@ordre.medecin.fr : c'est l'adresse à publier."
+      },
+      "telephone": {
+        "valeur": "02 47 61 25 12",
+        "citation": "« 0247612512 »",
+        "url": "https://conseil37.ordre.medecin.fr/contactez-nous"
+      },
+      "adresse_postale": {
+        "valeur": "CS14206, 11 rue Constantine, 37042 Tours Cedex 1",
+        "citation": "« CS14206 11 RUE CONSTANTINE 37042 TOURS CEDEX 1 »",
+        "url": "https://conseil37.ordre.medecin.fr/contactez-nous",
+        "horaires": "« Lundi de 08h15 à 12h30 puis de 13h30 à 17h15 » (mardi et jeudi idem ; « Mercredi de 08h à 12h30 puis de 13h30 à 17h15 » ; « Vendredi de 08h15 à 12h30 puis de 13h30 à 16h15 »)"
+      },
+      "formulaire": {
+        "valeur": "https://conseil37.ordre.medecin.fr/sites/default/files/documents/demande_de_licence_de_remplacement.pdf",
+        "citation": "« Veuillez télécharger le questionnaire mis à votre disposition afin de réaliser votre demande pour une licence de remplacement »",
+        "detail": "Questionnaire national du CNOM (Édition 03/2012), 3 pages, à imprimer, remplir et signer ; page 3 : « J'atteste sur l'honneur la véracité des déclarations ci-dessus (reproduire à la main et signer). »"
+      },
+      "pieces": {
+        "premiere_demande": [
+          "« La photocopie du certificat de scolarité l'année universitaire en cours, délivrée par une Faculté de Médecine française ; »",
+          "« L'Attestation délivrée par la Faculté indiquant la validation des semestres exigés, soit 3 semestres pour un résident en Médecine Générale, dont celui chez le Généraliste. »",
+          "« Le détail des semestres accomplis dans les services agréés, leurs dates et lieux pour les D.E.S. Ce document constitue la preuve de la formation pratiquée certifiée par l'enseignant coordonnateur ou le service responsable du 3ème cycle ; »",
+          "« 2 Photos d'identité ; »",
+          "« Une photocopie de votre carte d'identité ou passeport en cours de validité ; »",
+          "« Le questionnaire, ci-dessous, dûment complété et signé. Merci de ne pas oublier en page 3 du questionnaire la mention à reproduire en manuscrit \"j'atteste sur l'honneur...\". »"
+        ],
+        "casier_judiciaire": "Non demandé sur la page (le questionnaire pose la question des condamnations pénales).",
+        "url": "https://conseil37.ordre.medecin.fr/1ere-demande-de-licence-de-remplacement"
+      },
+      "date_fin": {
+        "valeur": "30 novembre",
+        "citation": "« Elle est valable sur tout le territoire national et DOM-TOM jusqu'à la fin de l'année universitaire de référence, soit jusqu'au 30 Novembre, quelle que soit la date de délivrance. »",
+        "url": "https://conseil37.ordre.medecin.fr/1ere-demande-de-licence-de-remplacement"
+      },
+      "delai": null,
+      "delai_note": "Aucun délai de traitement annoncé.",
+      "frais": "aucun annoncé",
+      "renouvellement": {
+        "url": "https://conseil37.ordre.medecin.fr/renouvellement-licence",
+        "pieces": [
+          "« Certificat de scolarité de l'année universitaire en cours ; »",
+          "« Copie recto/verso de votre carte d'identité ou passeport en cours de validité ; »",
+          "« Une photo scannée en format JPEG (pièce jointe). »"
+        ],
+        "citations": [
+          "« Pour renouveler votre licence de remplacement, veuillez nous faire parvenir les documents suivants par mail (cd.37@ordre.medecin.fr), par voie postale ou sur place : »",
+          "« Afin de simplifier le traitement de votre demande, nous acceptons uniquement les documents en pièce jointe par e-mail. »",
+          "« Merci de nous signaler tout changement de coordonnées (numéro de portable, adresse e-mail ou adresse postale). »",
+          "« Cette autorisation est délivrée pour une durée limitée, jusqu'au 30 novembre de la 6ème année suivant votre entrée en 3ème cycle. »",
+          "« Aucune prolongation exceptionnelle de la licence de remplacement n'est possible, sauf en cas de report de la date de soutenance de thèse pour des raisons administratives, justifié par une attestation du directeur de l'UFR. »",
+          "« Une dérogation à ces règles peut être accordée si un étudiant obtient son diplôme de docteur en médecine et sollicite son inscription au Tableau de l'Ordre dans le mois qui suit l'obtention du diplôme. Dans ce cas, le CDOM peut l'autoriser à effectuer un remplacement jusqu'à ce qu'il statue sur la demande d'inscription, sous réserve d'un dossier complet déposé par l'étudiant. »",
+          "« La durée maximale pour renouveler une licence de remplacement est calculée en fonction de la durée de la formation médicale spécialisée préparée, avec un délai de 3 ans pour la soutenance de thèse. »"
+        ],
+        "attention": "La phrase « jusqu'au 30 novembre de la 6ème année suivant votre entrée en 3ème cycle » est écrite sans distinction de spécialité ; la page de 1re demande donne 6 ans (médecine générale), 7 ans (DES en 4 ans) et 8 ans (DES en 5 ans)."
+      },
+      "docteur_junior": {
+        "valeur": "La page licence cite le docteur junior parmi les bénéficiaires. Une page dédiée traite l'inscription au tableau spécial (en ligne, monespace.medecin.fr, dans les 3 mois suivant la nomination, entretien obligatoire, aucune cotisation).",
+        "citations": [
+          "« Un interne ou un docteur junior peut être autorisé à exercer la médecine soit à titre de remplaçant d'un médecin, soit comme adjoint d'un médecin. »",
+          "« Il vous faut initialiser votre demande d'inscription sur le Tableau Spécial des Docteurs Juniors dans les 3 mois qui suivent votre nomination. »",
+          "« Je dois déposer ma demande d'inscription dans le département du ressort de mon CHU de rattachement. »",
+          "« La circulaire n° 2026-027 prévoit des mesures transitoires permettant aux internes en DES de médecine générale, issus des promotions 2023, 2024 et 2025, de bénéficier de dispositions dérogatoires pour la soutenance de leur thèse lors de leur passage en année de Docteur Junior en 2026, 2027 et 2028. »",
+          "« Dois-je m'acquitter d'une cotisation pour l'année en cours ? » « Non. »"
+        ],
+        "url": "https://conseil37.ordre.medecin.fr/inscription-dr-junior"
+      },
+      "disponibilite": null,
+      "disponibilite_note": "Rien sur les internes en disponibilité sur les pages du conseil.",
+      "facs": {
+        "valeur": "Le conseil compétent est celui du lieu de la faculté d'inscription. Faculté du département : UFR de médecine de l'Université de Tours. Les internes de la région Centre-Val de Loire, y compris ceux en stage à Orléans, y sont inscrits à ce jour (voir conseil 45).",
+        "citation": "« La licence est délivrée par le Président du Conseil Départemental de l'Ordre des Médecins du lieu de la faculté où vous êtes inscrit pour l'année universitaire en cours. »",
+        "url": "https://conseil37.ordre.medecin.fr/1ere-demande-de-licence-de-remplacement"
+      },
+      "autres": [
+        "« Vous devez vous garantir d'une assurance de responsabilité professionnelle couvrant les risques de l'exercice de la médecine dans le cadre des remplacements. »",
+        "« La licence de remplacement est une simple attestation prouvant que vous remplissez les conditions légales requises pour effectuer un remplacement. Elle ne constitue pas une autorisation de remplacement. »",
+        "« Exercer sans licence de remplacement constitue un exercice illégal de la médecine. »",
+        "Formulaire de contact en ligne (SVE de l'Ordre) proposé sur la page contact, pour les questions : https://sve.ordre.medecin.fr/loc_fr/default/requests/contact"
+      ],
+      "sources": [
+        "https://conseil37.ordre.medecin.fr/",
+        "https://conseil37.ordre.medecin.fr/etudiant",
+        "https://conseil37.ordre.medecin.fr/1ere-demande-de-licence-de-remplacement",
+        "https://conseil37.ordre.medecin.fr/renouvellement-licence",
+        "https://conseil37.ordre.medecin.fr/inscription-dr-junior",
+        "https://conseil37.ordre.medecin.fr/contactez-nous",
+        "https://conseil37.ordre.medecin.fr/sites/default/files/documents/demande_de_licence_de_remplacement.pdf",
+        "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/indre-et-loire"
+      ]
+    },
+    {
+      "departement": "45",
+      "nom_conseil": "Conseil départemental de l'Ordre des médecins du Loiret",
+      "site": "https://conseil45.ordre.medecin.fr/",
+      "page_licence": null,
+      "page_licence_note": "Aucune page dédiée. Seul élément : sous l'intitulé « Etudiant » de la page d'accueil, le PDF « Je demande ou renouvelle une licence de remplacement à mon CDOM d'inscription.pdf » (questionnaire national, Édition 03/2012), sans liste de pièces ni consigne d'envoi.",
+      "canal": null,
+      "canal_note": "Non publié pour la licence. La page d'accueil impose aux médecins inscrits de passer par leur espace médecin pour leurs demandes : « Obligation de formuler votre demande via votre espace médecin concernant toutes demandes relatives à: changement de coordonnées / modification activité / demande attestation d'inscription / autres. » Rien ne dit que cela vaut pour une licence d'interne.",
+      "email": {
+        "valeur": "cd.45@ordre.medecin.fr (adresse générale du conseil ; aucune adresse propre à la licence)",
+        "citation": "« cd.45@ordre.medecin.fr »",
+        "url": "https://conseil45.ordre.medecin.fr/contactez-nous"
+      },
+      "telephone": {
+        "valeur": "02 38 88 50 13",
+        "citation": "« 0238885013 » ; « Permanences téléphoniques tous les jours de 10h00 à midi »",
+        "url": "https://conseil45.ordre.medecin.fr/contactez-nous"
+      },
+      "adresse_postale": {
+        "valeur": "122 bis rue du Faubourg Saint-Jean, 45000 Orléans",
+        "citation": "« 122 BIS RUE DU FG ST JEAN 45000 ORLEANS »",
+        "url": "https://conseil45.ordre.medecin.fr/contactez-nous",
+        "horaires": "« Lundi de 09h à 12h puis de 14h à 16h » (idem du mardi au vendredi)"
+      },
+      "formulaire": {
+        "valeur": "https://conseil45.ordre.medecin.fr/sites/default/files/documents/Je%20demande%20ou%20renouvelle%20une%20licence%20de%20remplacement%20%C3%A0%20mon%20CDOM%20d%27inscription.pdf",
+        "citation": "« Je demande ou renouvelle une licence de remplacement à mon CDOM d'inscription.pdf »",
+        "url": "https://conseil45.ordre.medecin.fr/"
+      },
+      "pieces": null,
+      "pieces_note": "Aucune liste publiée par le conseil. Le questionnaire renvoie en note à : « (3) Produire attestation d'inscription en 3e cycle, délivrée par la Faculté et attestation de l'enseignant coordonnateur ou de l'ARS comportant le détail des semestres validés avec les dates et les DES et DESC pour lesquels les services sont agréés. » et « (2) Produire toutes pièces justificatives : copie carte d'identité ou passeport en cours de validité ou à défaut, attestation de nationalité délivrée par une autorité compétente. »",
+      "date_fin": null,
+      "delai": null,
+      "frais": "aucun annoncé",
+      "renouvellement": null,
+      "renouvellement_note": "Seul le titre du PDF mentionne le renouvellement (« Je demande ou renouvelle »).",
+      "docteur_junior": null,
+      "disponibilite": null,
+      "facs": {
+        "valeur": "Pas de 3e cycle à Orléans à ce jour : la faculté de l'Université d'Orléans (créée en département de formation médicale, premiers DFGSM2 en septembre 2023, 2e cycle ouvert en septembre 2025) prévoit l'ouverture du 3e cycle en 2028. Les internes de la région, y compris ceux en stage au CHU d'Orléans, sont inscrits à l'UFR de médecine de Tours ; or le conseil 37 écrit que la licence est délivrée par le conseil « du lieu de la faculté où vous êtes inscrit ». Le conseil 45 ne dit rien du conseil compétent ; le titre de son PDF dit « mon CDOM d'inscription ».",
+        "citations": [
+          {
+            "texte": "« Ces étudiants sont à ce jour et en région inscrits à l'UFR médecine de l'Université de Tours. A l'intégration de l'Université de Poitiers et dès la création de l'UFR de santé de l'Université d'Orléans, de nouveaux contingents d'internes pourront [...] »",
+            "contexte": "Il s'agit des « internes en médecine (3ème cycle des études médicales) ».",
+            "url": "https://www.univ-orleans.fr/upload/public/2026-01/2025-85_D%C3%A9lib%C3%A9ration_CA_20251212_Cr%C3%A9ation%20DIU%20nutriton%20alimentation%20sant%C3%A9.pdf"
+          },
+          {
+            "texte": "« Ouverture du 2ème cycle des études de médecine à Orléans en septembre 2025 (objet de ce dossier) » ; « Ouverture du 3ème cycle en novembre 2028. » ; « Dépenses liées au troisième cycle (ouverture prévue en septembre 2028) » ; « Les étudiants de troisième cycle seront potentiellement au nombre de 530 par promotion à l'échelle de la région, sur une seule subdivision Tours / Orléans. »",
+            "contexte": "Délibération du CA de l'Université d'Orléans du 11 avril 2025 ; le même document donne deux mois d'ouverture (novembre et septembre 2028).",
+            "url": "https://www.univ-orleans.fr/upload/public/2025-05/2025-24_D%C3%A9lib%C3%A9ration_CA_20250411_dossier%20demande%20accr%C3%A9ditation%20second%20cycle%20formation%20sciences%20m%C3%A9dicales.pdf"
+          },
+          {
+            "texte": "« A la rentrée de septembre 2023, l'université d'Orléans a accueilli ses premiers étudiants en DFGSM 2 »",
+            "url": "https://www.chu-orleans.fr/app/uploads/1/2025/09/Livret-accueil-Interne.pdf"
+          }
+        ]
+      },
+      "autres": [
+        "Le site du conseil publie aussi le PDF « Je complète un contrat de remplacement.pdf » sous l'intitulé « Etudiant ».",
+        "À vérifier par téléphone : si le conseil 45 délivre la licence aux internes en stage dans le Loiret (son PDF est intitulé « à mon CDOM d'inscription ») ou s'il les renvoie au conseil 37."
+      ],
+      "sources": [
+        "https://conseil45.ordre.medecin.fr/",
+        "https://conseil45.ordre.medecin.fr/contactez-nous",
+        "https://conseil45.ordre.medecin.fr/installation-inscription",
+        "https://conseil45.ordre.medecin.fr/modalites-dinscription-au-tableau-dun-cd",
+        "https://conseil45.ordre.medecin.fr/taxonomy/term/36",
+        "https://conseil45.ordre.medecin.fr/sitemap",
+        "https://conseil45.ordre.medecin.fr/sites/default/files/documents/Je%20demande%20ou%20renouvelle%20une%20licence%20de%20remplacement%20%C3%A0%20mon%20CDOM%20d%27inscription.pdf",
+        "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/loiret",
+        "https://www.univ-orleans.fr/upload/public/2026-01/2025-85_D%C3%A9lib%C3%A9ration_CA_20251212_Cr%C3%A9ation%20DIU%20nutriton%20alimentation%20sant%C3%A9.pdf",
+        "https://www.univ-orleans.fr/upload/public/2025-05/2025-24_D%C3%A9lib%C3%A9ration_CA_20250411_dossier%20demande%20accr%C3%A9ditation%20second%20cycle%20formation%20sciences%20m%C3%A9dicales.pdf",
+        "https://www.chu-orleans.fr/app/uploads/1/2025/09/Livret-accueil-Interne.pdf"
+      ]
+    },
+    {
+      "departement": "971",
+      "nom_conseil": "Conseil départemental de l'Ordre des médecins de la Guadeloupe",
+      "site": "https://conseil971.ordre.medecin.fr/",
+      "page_licence": null,
+      "page_licence_note": "Le site (plan du site lu en entier) n'a aucune page sur la licence, les internes, les étudiants ou les docteurs juniors, et aucun formulaire de licence.",
+      "canal": null,
+      "email": {
+        "valeur": "cd.971@ordre.medecin.fr (adresse générale ; aucune adresse propre à la licence). La fiche « Infos utiles » du conseil donne aussi secretariat.971@ordre.medecin.fr.",
+        "citation": "« Mails: cd.971@ordre.medecin.fr et secretariat.971@ordre.medecin.fr »",
+        "url": "https://conseil971.ordre.medecin.fr/sites/default/files/documents/fiche_infos_utiles_2025.pdf"
+      },
+      "telephone": {
+        "valeur": "05 90 82 31 07",
+        "citation": "« 0590823107 »",
+        "url": "https://conseil971.ordre.medecin.fr/contactez-nous"
+      },
+      "adresse_postale": {
+        "valeur": "Espace Rocade, 97139 Les Abymes",
+        "citation": "« ESPACE ROCADE 97139 LES ABYMES »",
+        "url": "https://conseil971.ordre.medecin.fr/contactez-nous",
+        "horaires": "« Lundi de 08h à 16h » (mardi et jeudi idem) ; « Mercredi de 08h à 18h » ; « Vendredi de 08h à 12h »"
+      },
+      "formulaire": null,
+      "pieces": null,
+      "date_fin": null,
+      "delai": null,
+      "frais": "aucun annoncé",
+      "renouvellement": null,
+      "docteur_junior": null,
+      "disponibilite": null,
+      "facs": {
+        "valeur": "Le conseil n'en dit rien. Côté université : l'UFR Santé de l'Université des Antilles a son siège en Guadeloupe, et son 3e cycle (subdivision Antilles-Guyane) se déroule sur les trois sites, Guadeloupe, Martinique et Guyane. Aucune source officielle trouvée ne dit quel conseil (971 ou 972) délivre la licence aux internes de la subdivision. Le CNOM dit : en priorité le conseil du lieu de la faculté, « ou éventuellement du lieu du centre hospitalier universitaire où il assure ses fonctions ».",
+        "citations": [
+          {
+            "texte": "« L'UFR dont le siège en Guadeloupe est la seule composante transversale de l'Université des Antilles. Elle est conventionnée avec le CHU de Guadeloupe et le CHU de Martinique. »",
+            "url": "https://www2.univ-antilles.fr/sites/default/files/medias/deliberation_2023_18_organisation_2eme_cycle_medecine_modalites_cc.pdf"
+          },
+          {
+            "texte": "« Cet enseignement du troisième cycle se déroule sur les trois sites de la Guadeloupe, la Guyane et de la Martinique. » ; « Pour le 3ème cycle, la région Antilles Guyane est une subdivision d'internat à part entière »",
+            "url": "http://www2.univ-antilles.fr/sites/default/files/medias/la_faculte_de_medecine_hyacinthe_bastaraud.pdf",
+            "attention": "Document de présentation non daté (antérieur au nom actuel de l'UFR)."
+          },
+          {
+            "texte": "« Pour une question pratique, l'étudiant en médecine qui sollicite une licence de remplacement doit en priorité la demander au Conseil départemental l'Ordre du lieu de sa faculté de médecine ou éventuellement du lieu du centre hospitalier universitaire où il assure ses fonctions. »",
+            "url": "https://www.conseil-national.medecin.fr/etudiants-internes/linterne-docteur-junior-remplacant"
+          }
+        ]
+      },
+      "autres": [
+        "La fiche « Infos utiles aux nouveaux inscrits » (2025) parle des contrats de remplacement : « Les contrats de remplacement (modèles téléchargeables sur le site) doivent être rédigés en 3 exemplaires (remplacé, remplaçant et un exemplaire communiqué par le médecin remplacé au CDOM), avant le début du remplacement, sauf cas d'urgence. »",
+        "La fiche CNOM du conseil indique comme site « http://www.conseilgd.ordre.medecin.fr » ; le site qui répond est conseil971.ordre.medecin.fr.",
+        "À demander au conseil : s'il délivre la licence aux internes en stage en Guadeloupe, et quelles pièces il exige."
+      ],
+      "sources": [
+        "https://conseil971.ordre.medecin.fr/",
+        "https://conseil971.ordre.medecin.fr/sitemap",
+        "https://conseil971.ordre.medecin.fr/contactez-nous",
+        "https://conseil971.ordre.medecin.fr/le-conseil",
+        "https://conseil971.ordre.medecin.fr/actualites/mise-jour-fiche-infos-utiles",
+        "https://conseil971.ordre.medecin.fr/sites/default/files/documents/fiche_infos_utiles_2025.pdf",
+        "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/guadeloupe",
+        "https://www.conseil-national.medecin.fr/etudiants-internes/linterne-docteur-junior-remplacant",
+        "https://www2.univ-antilles.fr/sites/default/files/medias/deliberation_2023_18_organisation_2eme_cycle_medecine_modalites_cc.pdf",
+        "http://www2.univ-antilles.fr/sites/default/files/medias/la_faculte_de_medecine_hyacinthe_bastaraud.pdf"
+      ]
+    },
+    {
+      "departement": "972",
+      "nom_conseil": "Conseil départemental de l'Ordre des médecins de la Martinique",
+      "site": null,
+      "site_note": "conseil972.ordre.medecin.fr n'existe pas (le nom de domaine ne répond pas : NXDOMAIN, le 3 décembre 2026). La fiche du conseil sur le site du CNOM n'indique aucun site.",
+      "page_licence": null,
+      "canal": null,
+      "email": {
+        "valeur": "cd.972@ordre.medecin.fr (adresse générale publiée par le CNOM ; aucune adresse propre à la licence)",
+        "citation": "« cd.972@ordre.medecin.fr »",
+        "url": "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/martinique"
+      },
+      "telephone": {
+        "valeur": "05 96 69 60 89 (publié sous la forme « 5966960689 », sans le 0 initial)",
+        "citation": "« 5966960689 »",
+        "url": "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/martinique"
+      },
+      "adresse_postale": {
+        "valeur": "80 rue de la République, 97200 Fort-de-France",
+        "citation": "« 80, RUE DE LA REPUBLIQUE 97200 FORT-DE-FRANCE »",
+        "url": "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/martinique"
+      },
+      "formulaire": null,
+      "formulaire_note": "Le conseil ne publie pas de formulaire. Le questionnaire national est sur le site du CNOM : https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf",
+      "pieces": null,
+      "date_fin": null,
+      "date_fin_note": "Rien sur un site de l'Ordre. Un diaporama du conseil 972 (mars 2022, hébergé par l'URML Martinique, pas par l'Ordre) dit « Elle est valable jusqu'au 15 novembre de l'année en cours, quelle que soit sa date d'émission », date différente du 30 novembre des autres conseils : à ne pas publier sans confirmation du conseil.",
+      "delai": null,
+      "frais": "aucun annoncé",
+      "renouvellement": null,
+      "docteur_junior": null,
+      "disponibilite": null,
+      "facs": {
+        "valeur": "Aucune publication du conseil sur un site de l'Ordre. Le diaporama de 2022 du conseil 972 (source secondaire, hébergée par l'URML Martinique) dit : conseil du lieu de la faculté ou, le cas échéant, du département du stage hospitalier. Côté université, voir conseil 971 (UFR Santé des Antilles, siège en Guadeloupe, 3e cycle sur les trois sites).",
+        "citations": [
+          {
+            "texte": "« Pour effectuer un remplacement, l'étudiant en médecine doit d'abord obtenir une licence de remplacement auprès du conseil départemental de l'Ordre des médecins du lieu de sa faculté ou le cas échéant par le conseil du département dans lequel l'étudiant effectue un semestre de stage hospitalier. »",
+            "url": "https://urml-m.org/wp-content/uploads/2022/03/REMPLACEMENT-PAR-UN-ETUDIANT-EN-MEDECINE-Copie.pdf",
+            "attention": "Diaporama signé « ORDRE NATIONAL DES MEDECINS CONSEIL DEPARTEMENTAL DE LA MARTINIQUE » (« Docteur Eddy BRAFINE Président », président qui n'est plus celui que liste le CNOM), mis en ligne en mars 2022 sur le site de l'URML Martinique et non sur un site de l'Ordre. Source secondaire, possiblement périmée."
+          },
+          {
+            "texte": "« Pour une question pratique, l'étudiant en médecine qui sollicite une licence de remplacement doit en priorité la demander au Conseil départemental l'Ordre du lieu de sa faculté de médecine ou éventuellement du lieu du centre hospitalier universitaire où il assure ses fonctions. »",
+            "url": "https://www.conseil-national.medecin.fr/etudiants-internes/linterne-docteur-junior-remplacant"
+          }
+        ]
+      },
+      "autres": [
+        "Le même diaporama de 2022 liste comme pièces : « Preuve de la validation du 2ème cycle des études médicales ; Justificatif d'inscription en 3ème cycle ou de mise en disponibilité pour l'année universitaire en cours avec précision du motif ; Relevé des semestres de stage validés requis pour l'établissement d'une licence, délivré par la faculté de médecine… » (reprise de la liste du CNOM ; source secondaire).",
+        "Formulaire de contact en ligne du CNOM, qui route vers le conseil : https://sve.ordre.medecin.fr/loc_fr/default/requests/contact",
+        "À demander au conseil : canal, pièces, date de fin (15 ou 30 novembre ?), et s'il délivre la licence aux internes en stage en Martinique."
+      ],
+      "sources": [
+        "https://conseil972.ordre.medecin.fr/ (ne répond pas)",
+        "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/martinique",
+        "https://www.conseil-national.medecin.fr/etudiants-internes/linterne-docteur-junior-remplacant",
+        "https://urml-m.org/wp-content/uploads/2022/03/REMPLACEMENT-PAR-UN-ETUDIANT-EN-MEDECINE-Copie.pdf",
+        "https://www2.univ-antilles.fr/sites/default/files/medias/deliberation_2023_18_organisation_2eme_cycle_medecine_modalites_cc.pdf",
+        "http://www2.univ-antilles.fr/sites/default/files/medias/la_faculte_de_medecine_hyacinthe_bastaraud.pdf"
+      ]
+    },
+    {
+      "departement": "974",
+      "nom_conseil": "Conseil départemental de l'Ordre des médecins de La Réunion",
+      "site": "https://conseil974.ordre.medecin.fr/",
+      "page_licence": "https://conseil974.ordre.medecin.fr/licence-de-remplacement",
+      "canal": null,
+      "canal_note": "La page licence ne dit pas comment envoyer la demande (« en nous transmettant les pièces suivantes », sans canal). La page du secrétariat attribue les licences à l'adresse inscription.974@ordre.medecin.fr et invite les médecins (pas les internes) à passer par la messagerie de leur espace.",
+      "email": {
+        "valeur": "inscription.974@ordre.medecin.fr (adresse que le conseil attribue aux licences) ; adresse générale cd.974@ordre.medecin.fr",
+        "citation": "« inscription.974@ordre.medecin.fr Gestion du tableau - Inscriptions - Licences - Transferts - Commission de qualification »",
+        "url": "https://conseil974.ordre.medecin.fr/le-secretariat-administratif"
+      },
+      "telephone": {
+        "valeur": "02 62 20 11 58",
+        "citation": "« Vous pouvez le joindre par téléphone au 02 62 20 11 58 , du lundi au vendredi : 9h00 – 12h00 14h00 – 16h00 »",
+        "url": "https://conseil974.ordre.medecin.fr/le-secretariat-administratif"
+      },
+      "adresse_postale": {
+        "valeur": "Résidence Halley, Hall A, rez-de-chaussée, 4 rue Camille Vergoz, 97400 Saint-Denis",
+        "citation": "« Résidence Halley - Hall A - Rez-de-Chaussée - 4 rue Camille Vergoz 97400 SAINT DENIS »",
+        "url": "https://conseil974.ordre.medecin.fr/contactez-nous"
+      },
+      "formulaire": {
+        "valeur": "https://conseil974.ordre.medecin.fr/sites/default/files/documents/demande_de_licence_de_remplacement.pdf",
+        "citation": "« Le formulaire de demande de licence de remplacement dûment rempli et signé, »",
+        "detail": "Questionnaire national du CNOM (Édition 03/2012), à imprimer ; page 3 : mention « J'atteste sur l'honneur la véracité des déclarations ci-dessus (reproduire à la main et signer). » La page propose aussi le tableau des critères de remplacement par spécialité : https://conseil974.ordre.medecin.fr/sites/default/files/documents/tablcriteres_remplacements.pdf"
+      },
+      "pieces": {
+        "premiere_demande": [
+          "« Le formulaire de demande de licence de remplacement dûment rempli et signé, »",
+          "« Certificat de scolarité de l'année en cours, »",
+          "« Relevé de stage délivré par la Faculté, »",
+          "« Attestation de l'hôpital précisant votre rattachement. »",
+          "« 1 photographie d'identité, »",
+          "« Copie de la carte nationale d'identité ou du passeport en cours de validité »"
+        ],
+        "conditions": [
+          "« Avoir validé un 2ème cycle d'études médicales en France ou dans un Etat européen. »",
+          "« Être inscrit en 3ème cycle des études médicales en France. »",
+          "« Répondre aux conditions de formation fixées par décret. »"
+        ],
+        "casier_judiciaire": "Non demandé sur la page.",
+        "url": "https://conseil974.ordre.medecin.fr/licence-de-remplacement"
+      },
+      "date_fin": {
+        "valeur": "30 novembre",
+        "citation": "« La licence est valable uniquement jusqu'au 30 novembre de l'année en cours. »",
+        "url": "https://conseil974.ordre.medecin.fr/licence-de-remplacement"
+      },
+      "delai": null,
+      "delai_note": "Aucun délai annoncé.",
+      "frais": "aucun annoncé",
+      "renouvellement": {
+        "citation": "« Nous vous invitons à en demander le renouvellement, chaque année, en nous transmettant les pièces suivantes : Certificat de scolarité de la nouvelle année Copie d'une pièce d'identité Photo d'identité récente »",
+        "limite": "« Aucune autorisation ou aucun renouvellement ne peut être délivré au-delà de la 3ème année à compter de l'expiration de la durée normale de la formation prévue pour l'obtention d'un DES (ex : impossible au-delà de 6 ans pour un DES de médecine générale). »",
+        "derogations": [
+          "« Vous n'avez pas soutenu votre thèse car il y a eu un report de la date de soutenance initialement prévue : vous pouvez être autorisé à effectuer un remplacement en justifiant ce report par une attestation du Directeur de l'UFR. »",
+          "« Vous avez sollicité votre inscription au Tableau dans le mois qui a suivi l'obtention de votre diplôme de docteur en médecine : vous êtes autorisé à effectuer un remplacement, après accord, jusqu'à ce que le Conseil Départemental de l'Ordre des Médecins statue sur votre demande d'inscription. »"
+        ],
+        "url": "https://conseil974.ordre.medecin.fr/licence-de-remplacement"
+      },
+      "docteur_junior": {
+        "valeur": "La page licence ne parle pas des docteurs juniors. Une page dédiée traite l'inscription au tableau spécial : en ligne (monespace.medecin.fr, rubrique « INSCRIPTION DR JUNIOR »), fichiers PDF ou JPG, rendez-vous avec un conseiller puis séance plénière.",
+        "citations": [
+          "« dans les trois mois qui suivent sa nomination, le docteur junior demande à être inscrit pour la durée de la phase 3 restant à accomplir sur un tableau spécial établi et tenu à jour par le conseil départemental de l'ordre des médecins du département du centre hospitalier universitaire de rattachement. »",
+          "« Ce compte vous donne accès au portail : SERVICES/MES DEMARCHES/MON DOSSIER ORDINAL/INSCRIPTION DR JUNIOR »",
+          "« Après vérification de la complétude de votre dossier, un rendez-vous avec un conseiller de l'Ordre des Médecins vous sera proposé. »"
+        ],
+        "url": "https://conseil974.ordre.medecin.fr/docteur-junior"
+      },
+      "disponibilite": null,
+      "disponibilite_note": "Rien sur les internes en disponibilité.",
+      "facs": {
+        "valeur": "Le conseil ne dit pas qui est compétent ; il demande une « Attestation de l'hôpital précisant votre rattachement ». Faculté : UFR Santé de l'Université de La Réunion, subdivision « océan Indien ».",
+        "citation": "« Ne participent pas aux choix les étudiants en stage hors subdivision océan Indien, en disponibilité, en année de recherche. »",
+        "url": "https://ufr-sante.univ-reunion.fr/formation/medecine/troisieme-cycle/choix-des-internes"
+      },
+      "autres": [
+        "« Pour pouvoir effectuer un remplacement, l'étudiant doit être titulaire d'une licence de remplacement en cours de validité et avoir obtenu, avant le début du remplacement, l'autorisation du Conseil départemental de l'Ordre des médecins dont dépend le médecin remplacé. »",
+        "« L'étudiant doit se garantir d'une assurance de responsabilité professionnelle couvrant les risques de l'exercice de la médecine dans le cadre des remplacements. »",
+        "« La licence de remplacement est une attestation prouvant que l'intéressé se trouve dans les conditions légales requises pour faire un remplacement. Elle ne constitue pas une autorisation de remplacement. »",
+        "La page licence propose aussi un article du bulletin du CNOM sur l'enregistrement des internes au RPPS (2017) : https://conseil974.ordre.medecin.fr/sites/default/files/documents/RPPS%20ETUDIANTS.pdf"
+      ],
+      "sources": [
+        "https://conseil974.ordre.medecin.fr/",
+        "https://conseil974.ordre.medecin.fr/licence-de-remplacement",
+        "https://conseil974.ordre.medecin.fr/docteur-junior",
+        "https://conseil974.ordre.medecin.fr/demarches-en-ligne",
+        "https://conseil974.ordre.medecin.fr/contactez-nous",
+        "https://conseil974.ordre.medecin.fr/le-secretariat-administratif",
+        "https://conseil974.ordre.medecin.fr/sites/default/files/documents/demande_de_licence_de_remplacement.pdf",
+        "https://conseil974.ordre.medecin.fr/sites/default/files/documents/tablcriteres_remplacements.pdf",
+        "https://conseil974.ordre.medecin.fr/sites/default/files/documents/RPPS%20ETUDIANTS.pdf",
+        "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/reunion",
+        "https://ufr-sante.univ-reunion.fr/formation/medecine/troisieme-cycle/choix-des-internes",
+        "https://ufr-sante.univ-reunion.fr/formation/medecine/troisieme-cycle/filieres-de-linternat"
+      ]
+    }
+  ]
+}

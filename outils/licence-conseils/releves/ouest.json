@@ -1,0 +1,368 @@
+[
+  {
+    "departement": "44",
+    "nom_conseil": "Conseil départemental de la Loire-Atlantique de l'Ordre des médecins (CDM44)",
+    "site": "https://www.cdm44.org",
+    "page_licence": "https://www.cdm44.org/demande-de-licence-de-remplacement",
+    "canal": {
+      "valeur": null,
+      "precision": "Non publié. La page licence ne propose que deux PDF à télécharger (questionnaire et liste des pièces) et ne dit pas comment les envoyer (courrier, e-mail, dépôt). Aucun dépôt en ligne de la licence (le formulaire « Déposer un questionnaire » du site concerne les questionnaires de thèse). La liste des pièces demande en plus une mise à jour des coordonnées dans l'espace médecin.",
+      "citations": [
+        {
+          "texte": "De plus, vous devez impérativement mettre à jour vos coordonnées (adresse, mail, téléphone …) dans votre espace médecin sur le lien suivant : https://monespace.medecin.fr/user/login",
+          "url": "https://www.cdm44.org/media/document/Documents%20%C3%A0%20fournir%20pour%20Licence%20de%20remplacement.pdf"
+        },
+        {
+          "texte": "Le formulaire de demande de Licence de remplacement peut être téléchargé sur le site internet du Conseil départemental.",
+          "url": "https://www.cdm44.org/c-est-la-rentree-pensez-a-la-licence-de-remplacement"
+        }
+      ]
+    },
+    "email": {
+      "valeur": "cd.44@ordre.medecin.fr",
+      "precision": "Adresse générale du conseil (pas d'adresse propre à la licence). Sur cdm44.org, elle est écrite par un script dans le pied de page (« E-Mail : »), décodée ici ; la même adresse est publiée en clair sur la page contact du CNOM.",
+      "citations": [
+        { "texte": "cd.44@ordre.medecin.fr", "url": "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/loire-atlantique" }
+      ]
+    },
+    "telephone": {
+      "valeur": "02 40 20 18 50",
+      "citations": [
+        { "texte": "Tél : 02 40 20 18 50 du lundi au vendredi de 9h à 12h (tous les jours ouvrés) et de 14h à 17h (les jeudis ubiquement)", "url": "https://www.cdm44.org/contact" }
+      ]
+    },
+    "adresse_postale": {
+      "valeur": "8 Rue du Cherche Midi 44200 Nantes",
+      "precision": "Le CNOM publie la forme « 8, RUE DU CHERCHE MIDI 44275 NANTES CEDEX 2 ».",
+      "citations": [
+        { "texte": "CDM44 8 Rue du Cherche Midi 44200 Nantes", "url": "https://www.cdm44.org/contact" },
+        { "texte": "8, RUE DU CHERCHE MIDI 44275 NANTES CEDEX 2", "url": "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/loire-atlantique" }
+      ]
+    },
+    "formulaire": {
+      "valeur": "https://www.cdm44.org/media/document/Premiere%20Demande%20de%20licence%20de%20remplacement.pdf",
+      "precision": "Questionnaire national « Demande de licence de remplacement » (Ordre national des médecins, édition 03/2012), 3 pages, à imprimer. Cadre « Photographie » ; attestation sur l'honneur à reproduire à la main.",
+      "citations": [
+        { "texte": "Questionnaire à remplir pour demande d une première licence de remplacement", "url": "https://www.cdm44.org/demande-de-licence-de-remplacement" },
+        { "texte": "J'atteste sur l'honneur la véracité des déclarations ci-dessus (reproduire à la main et signer).", "url": "https://www.cdm44.org/media/document/Premiere%20Demande%20de%20licence%20de%20remplacement.pdf" }
+      ]
+    },
+    "pieces": {
+      "valeur": [
+        "Questionnaire de demande de licence (bien répondre à chacune des questions et ne pas oublier l'attestation sur l'honneur à reproduire à la main avant la signature et la date)",
+        "2 photos d'identité",
+        "Photocopie recto-verso de la carte d'identité en cours de validité (ou photocopie passeport)",
+        "Certificat de scolarité pour l'année universitaire en cours",
+        "Relevé de stages à demander au D.M.G. (département de MG) de la faculté de médecine de Nantes et /ou pour les spécialités à demander à la Direction des Affaires Médicales du CHU de Nantes)."
+      ],
+      "precision": "Liste « 1ère LICENCE – Médecine Générale et/ou spécialité ». Copies (photocopies) demandées ; aucun original ni casier judiciaire mentionné. Le questionnaire national ajoute en note : « Produire attestation d'inscription en 3e cycle, délivrée par la Faculté et attestation de l'enseignant coordonnateur ou de l'ARS comportant le détail des semestres validés avec les dates et les DES et DESC pour lesquels les services sont agréés. »",
+      "citations": [
+        { "texte": "Relevé de stages à demander au D.M.G. (département de MG) de la faculté de médecine de Nantes et /ou pour les spécialités à demander à la Direction des Affaires Médicales du CHU de Nantes).", "url": "https://www.cdm44.org/media/document/Documents%20%C3%A0%20fournir%20pour%20Licence%20de%20remplacement.pdf" }
+      ]
+    },
+    "date_fin": {
+      "valeur": "30 novembre de l'année en cours",
+      "precision": "D'anciens articles du site (2016, 2017) disent « 15 novembre » ; la liste des pièces actuelle dit 30 novembre.",
+      "citations": [
+        { "texte": "N.B. Toutes les licences de remplacement sont valables jusqu'au 30 novembre de l'année en cours", "url": "https://www.cdm44.org/media/document/Documents%20%C3%A0%20fournir%20pour%20Licence%20de%20remplacement.pdf" },
+        { "texte": "elle est valable jusqu'au 15 novembre suivant et renouvelable dans les mêmes conditions.", "url": "https://www.cdm44.org/c-est-la-rentree-pensez-a-la-licence-de-remplacement" }
+      ]
+    },
+    "delai": { "valeur": null, "precision": "Aucun délai annoncé." },
+    "frais": { "valeur": "aucun annoncé", "citations": [] },
+    "renouvellement": {
+      "valeur": {
+        "medecine_generale": ["Photos d'identité", "Certificat de scolarité pour l'année universitaire en cours", "Photocopie recto-verso de la carte d'identité en cours de validité (ou photocopie passeport)"],
+        "autres_specialites": ["1 photo d'identité", "Certificat de scolarité pour l'année universitaire en cours", "Photocopie recto-verso de la carte d'identité en cours de validité (ou photocopie passeport)", "Relevé de stages à demander à la Direction des Affaires Médicales du CHU de Nantes"]
+      },
+      "precision": "Pas de questionnaire au renouvellement ; mise à jour des coordonnées dans l'espace médecin demandée aussi. Quand renouveler : non publié. Limite : pas de renouvellement au-delà de la 3e année après la durée normale du DES (sauf report de thèse du fait de la faculté).",
+      "citations": [
+        { "texte": "De plus, vous devez mettre à jour de vos coordonnées (adresse, mail, téléphone …) dans votre espace médecin sur le lien suivant : https://monespace.medecin.fr/user/login", "url": "https://www.cdm44.org/media/document/Documents%20%C3%A0%20fournir%20pour%20Licence%20de%20remplacement.pdf" },
+        { "texte": "Il n'est donc pas en mesure de prolonger exceptionnellement une licence de remplacement.", "url": "https://www.cdm44.org/la-prolongation-dune-licence-de-remplacement-arrivant-a-echeance-peut-elle-etre-accordee-a-un-etudiant-par-le-conseil-departemental-ij" }
+      ]
+    },
+    "docteur_junior": {
+      "valeur": "Inscription sur un tableau spécial du CDOM du département du CHU de rattachement, en ligne sur monespace.medecin.fr (« Inscription Docteur Junior »), dans les 3 mois qui suivent la nomination, puis rendez-vous avec un conseiller ordinal ; reconduite chaque année. La page ne dit rien de la licence de remplacement pour un docteur junior.",
+      "citations": [
+        { "texte": "L'inscription en tant que Docteur Junior se fait sur un tableau spécial propre au Conseil Départemental de l'Ordre des Médecins du département du CHU de votre rattachement.", "url": "https://www.cdm44.org/media/document/Inscription%20Dr%20JUNIOR%20.pdf" },
+        { "texte": "Vous devez établir cette demande d'inscription sur le Tableau Spécial des Docteurs Juniors dans les 3 mois qui suivent votre nomination.", "url": "https://www.cdm44.org/media/document/Inscription%20Dr%20JUNIOR%20.pdf" },
+        { "texte": "A l'issue de votre démarche, le secrétariat prendra contact avec vous afin de fixer un rendez-vous avec un conseiller ordinal.", "url": "https://www.cdm44.org/media/document/Inscription%20Dr%20JUNIOR%20.pdf" },
+        { "texte": "Pour le renouvellement : il faut nous adresser une copie de votre nouveau certificat de scolarité de l'année en cours ainsi que votre pièce d'identité.", "url": "https://www.cdm44.org/media/document/Inscription%20Dr%20JUNIOR%20.pdf" }
+      ]
+    },
+    "disponibilite": { "valeur": null, "precision": "Rien de publié sur les internes en disponibilité." },
+    "facs": {
+      "valeur": "Faculté de médecine de Nantes (relevés au DMG de la faculté de Nantes ou à la Direction des affaires médicales du CHU de Nantes). Conseil compétent : celui du lieu de la faculté, ou de l'établissement où l'étudiant fait ses stages (article de 2015).",
+      "citations": [
+        { "texte": "Le médecin étudiant doit demander au Conseil départemental de l'Ordre du lieu de la Faculté ou de l'établissement de santé où il assure des semestres de stage, une licence de remplacement.", "url": "https://www.cdm44.org/rappel-sur-les-conditions-de-remplacement-dun-etudiant-en-medecine-ij" },
+        { "texte": "Cette licence de remplacement est délivrée par le Conseil départemental de l'Ordre des médecins du lieu de la faculté de médecine de l'étudiant", "url": "https://www.cdm44.org/c-est-la-rentree-pensez-a-la-licence-de-remplacement" }
+      ]
+    },
+    "autres": {
+      "valeur": "Articles « Questions / Réponses » (2015 à 2017) : un interne ne remplace pas son maître de stage pendant le stage, et ne remplace que sur des jours de congés déclarés au CHU ; pas de prolongation exceptionnelle de la licence. Les dates et la règle du 15 novembre de ces articles sont anciennes.",
+      "citations": [
+        { "texte": "Nous vous rappelons qu'un interne ne peut remplacer son maître de stage pendant son stage. En outre, il ne peut faire des remplacements que sur des jours de congés légaux déclarés à l'administration du CHU.", "url": "https://www.cdm44.org/rappel-sur-les-conditions-de-remplacement-dun-etudiant-en-medecine-ij" }
+      ]
+    },
+    "sources": [
+      "https://www.cdm44.org/demande-de-licence-de-remplacement",
+      "https://www.cdm44.org/media/document/Documents%20%C3%A0%20fournir%20pour%20Licence%20de%20remplacement.pdf",
+      "https://www.cdm44.org/media/document/Premiere%20Demande%20de%20licence%20de%20remplacement.pdf",
+      "https://www.cdm44.org/dr-junior",
+      "https://www.cdm44.org/media/document/Inscription%20Dr%20JUNIOR%20.pdf",
+      "https://www.cdm44.org/contact",
+      "https://www.cdm44.org/depot-questionnaire",
+      "https://www.cdm44.org/questions-reponses",
+      "https://www.cdm44.org/c-est-la-rentree-pensez-a-la-licence-de-remplacement",
+      "https://www.cdm44.org/la-prolongation-dune-licence-de-remplacement-arrivant-a-echeance-peut-elle-etre-accordee-a-un-etudiant-par-le-conseil-departemental-ij",
+      "https://www.cdm44.org/rappel-sur-les-conditions-de-remplacement-dun-etudiant-en-medecine-ij",
+      "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/loire-atlantique"
+    ],
+    "note_site": "conseil44.ordre.medecin.fr ne répond pas (nom de domaine inexistant) ; le CNOM renvoie vers https://cdm44.org."
+  },
+  {
+    "departement": "49",
+    "nom_conseil": "Conseil départemental du Maine-et-Loire de l'Ordre des médecins",
+    "site": "https://conseil49.ordre.medecin.fr/",
+    "page_licence": "https://conseil49.ordre.medecin.fr/formalites-avant-un-remplacement",
+    "canal": {
+      "valeur": "courrier",
+      "precision": "Dossier à retourner par courrier à l'adresse du conseil ; au renouvellement, l'original de la licence est à envoyer par courrier. Aucun dépôt en ligne mentionné.",
+      "citations": [
+        { "texte": "Merci de retourner ces documents à l'adresse suivante : Conseil de l'Ordre des Médecins du Maine et Loire 122 rue du Château d'Orgemont 49000Angers", "url": "https://conseil49.ordre.medecin.fr/formalites-avant-un-remplacement" }
+      ]
+    },
+    "email": {
+      "valeur": "CD.49@ordre.medecin.fr",
+      "precision": "Adresse générale publiée sur la page contact du conseil (pas d'adresse propre à la licence). La page contact du CNOM publie une autre adresse : maine-et-loire@49.medecin.fr.",
+      "citations": [
+        { "texte": "CD.49@ordre.medecin.fr", "url": "https://conseil49.ordre.medecin.fr/contactez-nous" },
+        { "texte": "maine-et-loire@49.medecin.fr", "url": "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/maine-et-loire" }
+      ]
+    },
+    "telephone": {
+      "valeur": "02.41.44.43.43",
+      "citations": [
+        { "texte": "Tel : 02.41.44.43.43", "url": "https://conseil49.ordre.medecin.fr/contactez-nous" },
+        { "texte": "Du lundi au vendredi de 9h à 16h", "url": "https://conseil49.ordre.medecin.fr/contactez-nous" }
+      ]
+    },
+    "adresse_postale": {
+      "valeur": "122, rue du château d'Orgemont, 49000 ANGERS",
+      "citations": [
+        { "texte": "122, rue du château d'Orgemont, 49000 ANGERS", "url": "https://conseil49.ordre.medecin.fr/contactez-nous" }
+      ]
+    },
+    "formulaire": {
+      "valeur": "https://conseil49.ordre.medecin.fr/sites/default/files/documents/demande_de_licence_de_remplacement.pdf",
+      "precision": "PDF identique (même fichier) au questionnaire national du CNOM (https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf), à imprimer.",
+      "citations": [
+        { "texte": "DEMANDE DE LICENCE DE REMPLACEMENT", "url": "https://conseil49.ordre.medecin.fr/formalites-avant-un-remplacement" }
+      ]
+    },
+    "pieces": {
+      "valeur": [
+        "Un questionnaire à remplir : Ne pas oublier d'écrire à la main et de signer la phrase: \"J'atteste sur l'honneur la véracité des déclarations ci-dessus\"",
+        "2 photos d'identité (format carte d'identité).",
+        "Photocopie de la carte d'identité nationale.",
+        "Une attestation de la Faculté de Médecine indiquant la date d'entrée en 3ème cycle et le nombre de stage validés",
+        "Le certificat de scolarité de l'année en cours.",
+        "Un état récapitulatif de vos stages.",
+        "Nous adresser dès que possible une attestation d'assurance responsabilité civile professionnelle pour l'année en cours, une attestation d'inscription à l'URSSAF (ou le document prouvant que vous avez bien fait les démarches d'inscription)"
+      ],
+      "precision": "Rubrique « 1 - UNE PREMIERE LICENCE DE REMPLACEMENT : (étudiants) ». Phrase manuscrite exigée ; RCP et URSSAF « dès que possible » ; pas de casier judiciaire mentionné.",
+      "citations": [
+        { "texte": "Ne pas oublier  d'écrire à la main et de signer la phrase:", "url": "https://conseil49.ordre.medecin.fr/formalites-avant-un-remplacement" }
+      ]
+    },
+    "date_fin": { "valeur": null, "precision": "Non publiée sur le site du conseil." },
+    "delai": { "valeur": null, "precision": "Aucun délai annoncé." },
+    "frais": { "valeur": "aucun annoncé", "citations": [] },
+    "renouvellement": {
+      "valeur": "L'original de la licence (par courrier) et le certificat de scolarité de l'année concernée.",
+      "precision": "Quand renouveler : non publié.",
+      "citations": [
+        { "texte": "Il faudra nous fournir L'ORIGINALE de votre licence (par courrier) ainsi que le certificat de scolarité de l'année concernée.", "url": "https://conseil49.ordre.medecin.fr/formalites-avant-un-remplacement" }
+      ]
+    },
+    "docteur_junior": { "valeur": null, "precision": "Rien de publié (aucune page ni mention trouvée, plan du site et recherche du site consultés)." },
+    "disponibilite": { "valeur": null, "precision": "Rien de publié." },
+    "facs": { "valeur": null, "precision": "Le site ne dit pas quelle faculté il couvre ni quel conseil est compétent ; il parle seulement d'une « attestation de la Faculté de Médecine »." },
+    "autres": {
+      "valeur": "Section « Cas particulier de l'adjoint/assistant » : l'adjoint est un étudiant avec licence ; autorisation du CDOM pour 3 mois renouvelable, à anticiper ; chacun doit avoir sa carte (CPF pour l'étudiant).",
+      "citations": [
+        { "texte": "L'adjoint (étudiant en médecine avec une licence de remplacement) et l'assistant (médecin thésé) peuvent exercer en même temps que le médecin installé sous certaines conditions", "url": "https://conseil49.ordre.medecin.fr/formalites-avant-un-remplacement" },
+        { "texte": "L'autorisation est délivrée par le CDOM pour 3 mois, renouvelable et vous devez anticiper votre demande d'autorisation.", "url": "https://conseil49.ordre.medecin.fr/formalites-avant-un-remplacement" }
+      ]
+    },
+    "sources": [
+      "https://conseil49.ordre.medecin.fr/",
+      "https://conseil49.ordre.medecin.fr/formalites-avant-un-remplacement",
+      "https://conseil49.ordre.medecin.fr/sites/default/files/documents/demande_de_licence_de_remplacement.pdf",
+      "https://conseil49.ordre.medecin.fr/inscription",
+      "https://conseil49.ordre.medecin.fr/contactez-nous",
+      "https://conseil49.ordre.medecin.fr/sitemap",
+      "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/maine-et-loire",
+      "https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf"
+    ]
+  },
+  {
+    "departement": "35",
+    "nom_conseil": "Conseil départemental d'Ille-et-Vilaine de l'Ordre des médecins (CDOM35)",
+    "site": "https://conseil35.ordre.medecin.fr/",
+    "page_licence": "https://conseil35.ordre.medecin.fr/licence-de-remplacement",
+    "canal": {
+      "valeur": "non précisé pour une première licence ; e-mail possible pour le renouvellement",
+      "precision": "Première demande : questionnaire « à nous retourner », sans dire par quel moyen. Renouvellement : envoi possible par e-mail.",
+      "citations": [
+        { "texte": "-> Questionnaire à télécharger (ci-contre) et à nous retourner complété et signé).", "url": "https://conseil35.ordre.medecin.fr/licence-de-remplacement" },
+        { "texte": "Il est possible de nous envoyer ces documents par mail (cd.35@ordre.medecin.fr)", "url": "https://conseil35.ordre.medecin.fr/licence-de-remplacement" }
+      ]
+    },
+    "email": {
+      "valeur": "cd.35@ordre.medecin.fr",
+      "precision": "Adresse générale du conseil, citée sur la page licence.",
+      "citations": [
+        { "texte": "Pour toute information complémentaire n'hésitez pas à nous contacter par téléphone (02.99.67.45.45) ou par mail (cd.35@ordre.medecin.fr)", "url": "https://conseil35.ordre.medecin.fr/licence-de-remplacement" }
+      ]
+    },
+    "telephone": {
+      "valeur": "02.99.67.45.45",
+      "citations": [
+        { "texte": "Téléphone : 02.99.67.45.45 (standard ouvert du lundi au vendredi, de 09h00 à 12h30)", "url": "https://conseil35.ordre.medecin.fr/nous-contacter" }
+      ]
+    },
+    "adresse_postale": {
+      "valeur": "4 Cours Raphaël Binet - CS 96551 - 35065 RENNES CEDEX",
+      "citations": [
+        { "texte": "Adresse postale : 4 Cours Raphaël Binet  - CS 96551 - 35065 RENNES CEDEX", "url": "https://conseil35.ordre.medecin.fr/nous-contacter" }
+      ]
+    },
+    "formulaire": {
+      "valeur": "https://conseil35.ordre.medecin.fr/sites/default/files/documents/QUESTIONNAIRE%20licence_de_remplacement.pdf",
+      "precision": "Questionnaire national (Ordre national des médecins, édition 03/2012), 3 pages, à imprimer ; attestation sur l'honneur à reproduire à la main.",
+      "citations": [
+        { "texte": "Questionnaire à remplir (licence de remplacement)", "url": "https://conseil35.ordre.medecin.fr/licence-de-remplacement" },
+        { "texte": "J'atteste sur l'honneur la véracité des déclarations ci-dessus (reproduire à la main et signer).", "url": "https://conseil35.ordre.medecin.fr/sites/default/files/documents/QUESTIONNAIRE%20licence_de_remplacement.pdf" }
+      ]
+    },
+    "pieces": {
+      "valeur": {
+        "medecine_generale": [
+          "1. Le questionnaire de demande de licence de remplacement",
+          "2. Deux photos d'identité (format 3.4cm X 4.5 cm)",
+          "3. La photocopie recto verso de votre pièce d'identité (carte d'identité ou passeport) en cours de validité",
+          "4. Le certificat de scolarité de l'année universitaire en cours",
+          "5. Le Tableau délivré par la faculté de Rennes prouvant que vous avez validé au moins 3 semestres de résidanat dont un chez le praticien Généraliste agréé, Maître de stage"
+        ],
+        "autres_specialites": [
+          "1. Le questionnaire de demande de licence de remplacement",
+          "2. Deux photos d'identité (format 3.4cm X 4.5 cm)",
+          "3. La photocopie recto verso de votre pièce d'identité (carte d'identité ou passeport) en cours de validité",
+          "4. Le certificat de scolarité de l'année universitaire en cours",
+          "5. Le tableau de la faculté précisant que vous avez accompli le(s) semestre(s) spécifique(s), le(s) semestre(s) dans un (des) service(s) agréé(s) (préciser la spécialité), le(s) semestre(s) libre(s)"
+        ]
+      },
+      "precision": "Copies (photocopie) ; pas de casier judiciaire mentionné ; attestation des semestres délivrée par la faculté (« faculté de Rennes » pour la médecine générale).",
+      "citations": [
+        { "texte": "5. Le Tableau délivré par la faculté de Rennes prouvant que vous avez validé au moins 3 semestres de résidanat dont un chez le praticien Généraliste agréé, Maître de stage", "url": "https://conseil35.ordre.medecin.fr/licence-de-remplacement" }
+      ]
+    },
+    "date_fin": {
+      "valeur": "30 novembre de l'année en cours",
+      "citations": [
+        { "texte": "A savoir : toutes les licences sont valables jusqu'au 30 novembre de l'année en cours", "url": "https://conseil35.ordre.medecin.fr/licence-de-remplacement" }
+      ]
+    },
+    "delai": { "valeur": null, "precision": "Aucun délai annoncé." },
+    "frais": { "valeur": "aucun annoncé", "citations": [] },
+    "renouvellement": {
+      "valeur": ["1. Une photo d'identité", "2. Le certificat de scolarité de l'année universitaire en cours"],
+      "precision": "Médecine générale et toutes spécialités ; envoi possible par e-mail. Quand renouveler : non publié.",
+      "citations": [
+        { "texte": "Pour le RENOUVELLEMENT de votre licence de remplacement (médecine générale + toutes spécialités)", "url": "https://conseil35.ordre.medecin.fr/licence-de-remplacement" },
+        { "texte": "Il est possible de nous envoyer ces documents par mail (cd.35@ordre.medecin.fr)", "url": "https://conseil35.ordre.medecin.fr/licence-de-remplacement" }
+      ]
+    },
+    "docteur_junior": {
+      "valeur": "Page dédiée : inscription au tableau spécial du CDOM du département du CHU de rattachement, en ligne sur monespace.medecin.fr (onglet « INSCRIPTION DR JUNIOR »), entretien obligatoire avec un conseiller ordinal, passage en séance plénière (une par mois) ; reconduite chaque année. Rien sur la licence de remplacement d'un docteur junior (renvoi à la page du CNOM). La page cite deux contacts nominatifs, non relevés ici (adresses de personnes).",
+      "citations": [
+        { "texte": "L'inscription en tant que Dr Junior se fait sur un Tableau spécial propre au Conseil Départemental de l'Ordre des médecins du département du CHU de rattachement de l'interne.", "url": "https://conseil35.ordre.medecin.fr/docteur-junior" },
+        { "texte": "Lorsque votre dossier d'inscription est complet et que vous avez réalisé l'entretien de présentation avec un conseiller ordinal (obligatoire pour valider votre inscription), votre dossier passera en séance plénière (1 par mois).", "url": "https://conseil35.ordre.medecin.fr/docteur-junior" }
+      ]
+    },
+    "disponibilite": { "valeur": null, "precision": "Rien de publié par le conseil." },
+    "facs": {
+      "valeur": "La page licence cite la « faculté de Rennes » (médecine générale). Rien sur le conseil compétent (faculté, stage ou domicile).",
+      "citations": [
+        { "texte": "Le Tableau délivré par la faculté de Rennes", "url": "https://conseil35.ordre.medecin.fr/licence-de-remplacement" }
+      ]
+    },
+    "autres": {
+      "valeur": "Rubrique « Espace étudiant / interne / Dr junior » sur le site. Lien vers la page du CNOM « L'interne ou le docteur junior remplaçant ». Une page « Les remplacements » existe mais est réservée aux membres (pages privées).",
+      "citations": [
+        { "texte": "L'interne ou le docteur junior remplaçant - cliquez ici", "url": "https://conseil35.ordre.medecin.fr/licence-de-remplacement" }
+      ]
+    },
+    "sources": [
+      "https://conseil35.ordre.medecin.fr/licence-de-remplacement",
+      "https://conseil35.ordre.medecin.fr/sites/default/files/documents/QUESTIONNAIRE%20licence_de_remplacement.pdf",
+      "https://conseil35.ordre.medecin.fr/docteur-junior",
+      "https://conseil35.ordre.medecin.fr/espace-etudiant-interne-dr-junior",
+      "https://conseil35.ordre.medecin.fr/nous-contacter",
+      "https://conseil35.ordre.medecin.fr/adresses-utiles-contacts",
+      "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/ille-et-vilaine"
+    ]
+  },
+  {
+    "departement": "29",
+    "nom_conseil": "Conseil départemental du Finistère de l'Ordre des médecins",
+    "site": null,
+    "page_licence": null,
+    "canal": { "valeur": null, "precision": "Non publié : le conseil n'a pas de site trouvé (conseil29.ordre.medecin.fr n'existe pas, la page contact du CNOM ne donne aucun site)." },
+    "email": {
+      "valeur": "cd.29@ordre.medecin.fr",
+      "precision": "Adresse générale publiée par le CNOM (et reprise par le CDOM 35), pas propre à la licence.",
+      "citations": [
+        { "texte": "cd.29@ordre.medecin.fr", "url": "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/finistere" },
+        { "texte": "Mail : cd.29@ordre.medecin.fr", "url": "https://conseil35.ordre.medecin.fr/adresses-utiles-contacts" }
+      ]
+    },
+    "telephone": {
+      "valeur": "02 98 80 06 16",
+      "precision": "Horaires publiés par le CNOM : 09h00 à 12h30 et 13h30 à 17h00 (lundi, mardi, mercredi lus).",
+      "citations": [
+        { "texte": "0298800616", "url": "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/finistere" },
+        { "texte": "Téléphone : 02.98.80.06.16", "url": "https://conseil35.ordre.medecin.fr/adresses-utiles-contacts" }
+      ]
+    },
+    "adresse_postale": {
+      "valeur": "355 rue de l'Elorn 29229 Brest Cedex 2",
+      "citations": [
+        { "texte": "355 RUE DE L'ELORN 29229 BREST CEDEX 2", "url": "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/finistere" }
+      ]
+    },
+    "formulaire": { "valeur": null, "precision": "Aucun formulaire publié par le conseil. Le CNOM publie un questionnaire national : https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf (non attribuable au CDOM 29)." },
+    "pieces": { "valeur": null, "precision": "Non publiées par le conseil." },
+    "date_fin": { "valeur": null, "precision": "Non publiée par le conseil." },
+    "delai": { "valeur": null, "precision": "Non publié." },
+    "frais": { "valeur": null, "precision": "Non publié (rien de lisible du conseil)." },
+    "renouvellement": { "valeur": null, "precision": "Non publié." },
+    "docteur_junior": { "valeur": null, "precision": "Non publié." },
+    "disponibilite": { "valeur": null, "precision": "Non publié." },
+    "facs": { "valeur": null, "precision": "Le conseil ne publie rien. Règle nationale (CNOM, pas le CDOM 29) : demande en priorité au conseil du lieu de la faculté ou du CHU." },
+    "autres": {
+      "valeur": "Règle nationale du CNOM, à citer comme telle et non comme une consigne du CDOM 29 : la demande se fait en priorité au conseil du lieu de la faculté (Brest, Université de Bretagne Occidentale) ou du CHU. Le livret des internes 2025 de la faculté de Brest a été ouvert mais son texte n'est pas lisible automatiquement : rien n'en a été relevé. À compléter par un appel ou un e-mail au conseil.",
+      "citations": [
+        { "texte": "Pour une question pratique, l'étudiant en médecine qui sollicite une licence de remplacement doit en priorité la demander au Conseil départemental l'Ordre du lieu de sa faculté de médecine ou éventuellement du lieu du centre hospitalier universitaire où il assure ses fonctions.", "url": "https://www.conseil-national.medecin.fr/etudiant-interne-docteur-junior/linterne-docteur-junior-remplacant" }
+      ]
+    },
+    "sources": [
+      "https://conseil29.ordre.medecin.fr/ (ne répond pas : nom de domaine inexistant)",
+      "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/finistere",
+      "https://conseil35.ordre.medecin.fr/adresses-utiles-contacts",
+      "https://www.conseil-national.medecin.fr/etudiant-interne-docteur-junior/linterne-docteur-junior-remplacant",
+      "https://www.univ-brest.fr/faculte-medecine/sites/faculte-medecine.www.univ-brest.fr/files/2026-04/Livret_2_InternesSubdivision_2025.pdf (texte non extrait)"
+    ]
+  }
+]

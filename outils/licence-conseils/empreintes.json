@@ -1,0 +1,134 @@
+{
+  "amiens": {
+    "url": "https://conseil80.ordre.medecin.fr/licence-de-remplacement",
+    "etat": "d2a409c8cda54389"
+  },
+  "angers": {
+    "url": "https://conseil49.ordre.medecin.fr/formalites-avant-un-remplacement",
+    "etat": "762b0792123116ab"
+  },
+  "besancon": {
+    "url": "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/doubs",
+    "etat": "f91e07d74fa9aebc"
+  },
+  "bobigny": {
+    "url": "https://conseil93.ordre.medecin.fr/",
+    "etat": "f6fc8e14e7ef99c4"
+  },
+  "bordeaux": {
+    "url": "https://conseil33.ordre.medecin.fr/la-licence-de-remplacement",
+    "etat": "8c85a4a0ac43af85"
+  },
+  "brest": {
+    "url": "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/finistere",
+    "etat": "5d65447488a75e39"
+  },
+  "caen": {
+    "url": "https://conseil14.ordre.medecin.fr/",
+    "etat": "be770585d0b43b54"
+  },
+  "clermont-ferrand": {
+    "url": "https://conseil63.ordre.medecin.fr/la-licence-de-remplacement",
+    "etat": "2db58eac8bfe078c"
+  },
+  "creteil": {
+    "url": "https://conseil94.ordre.medecin.fr/licence-de-remplacement",
+    "etat": "47f74d35677d1d04"
+  },
+  "dijon": {
+    "url": "https://conseil21.ordre.medecin.fr/licence",
+    "etat": "1ef2cd9586e96d94"
+  },
+  "martinique": {
+    "url": "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/martinique",
+    "etat": "7f6e99b0a0f5245d"
+  },
+  "grenoble": {
+    "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement",
+    "etat": "d0e083ead00a1d5e"
+  },
+  "la-reunion": {
+    "url": "https://conseil974.ordre.medecin.fr/licence-de-remplacement",
+    "etat": "f31d7b2e7048b503"
+  },
+  "lille": {
+    "url": "https://conseil59.ordre.medecin.fr/licence-de-remplacement",
+    "etat": "eaabbb0caad14a2b"
+  },
+  "limoges": {
+    "url": "https://conseil87.ordre.medecin.fr/licence-de-remplacement",
+    "etat": "52e86012217d25f2"
+  },
+  "lyon": {
+    "url": "https://conseil69.ordre.medecin.fr/licence-de-remplacement",
+    "etat": "e22814ae4fe981a1"
+  },
+  "marseille": {
+    "url": "https://conseil13.ordre.medecin.fr/demande-dune-licence-de-remplacement",
+    "etat": "3014033ea11d1e56"
+  },
+  "montpellier": {
+    "url": "https://conseil34.ordre.medecin.fr/licence-de-remplacement",
+    "etat": "079af8d39fb23244"
+  },
+  "nancy": {
+    "url": "https://conseil54.ordre.medecin.fr/remplacements",
+    "etat": "119b07c953c8aebb"
+  },
+  "nantes": {
+    "url": "https://www.cdm44.org/demande-de-licence-de-remplacement",
+    "etat": "2e26f69582026aa4"
+  },
+  "nice": {
+    "url": "https://conseil06.ordre.medecin.fr/premiere-licence-de-remplacement",
+    "etat": "90766313074adb48"
+  },
+  "nimes": {
+    "url": "https://conseil30.ordre.medecin.fr/licence-de-remplacement",
+    "etat": "fd9898ef1edf77f1"
+  },
+  "paris": {
+    "url": "https://conseil75.ordre.medecin.fr/le-remplacant-interne-et-docteur-junior",
+    "etat": "a7e08536185eb857"
+  },
+  "guadeloupe": {
+    "url": "https://conseil971.ordre.medecin.fr/",
+    "etat": "b2090fa209205eab"
+  },
+  "poitiers": {
+    "url": "https://conseil86.ordre.medecin.fr/licences",
+    "etat": "0450c86e17b731d4"
+  },
+  "reims": {
+    "url": "https://conseil51.ordre.medecin.fr/licence-de-remplacement",
+    "etat": "cd6b2c41cbb363d3"
+  },
+  "rennes": {
+    "url": "https://conseil35.ordre.medecin.fr/licence-de-remplacement",
+    "etat": "b58de4790ac55533"
+  },
+  "rouen": {
+    "url": "https://conseil76.ordre.medecin.fr/remplacementsinscriptions",
+    "etat": "2332d2275a33d8c9"
+  },
+  "saint-etienne": {
+    "url": "https://conseil42.ordre.medecin.fr/formalites",
+    "etat": "968e00834ab19d8f"
+  },
+  "strasbourg": {
+    "url": "https://www.conseil-departemental-67-medecin.fr/",
+    "etat": "aafdacb9bb2bf0da"
+  },
+  "toulouse": {
+    "url": "https://conseil31.ordre.medecin.fr/premiere-demande-de-licence-de-remplacement",
+    "etat": "9c5d2cb0bf43934e"
+  },
+  "tours": {
+    "url": "https://conseil37.ordre.medecin.fr/1ere-demande-de-licence-de-remplacement",
+    "etat": "5bda8835efc65351"
+  },
+  "versailles-saint-quentin": {
+    "url": "https://www.cdyom.org/votre-premier-remplacement/",
+    "etat": "c1b06984981a2678"
+  }
+}

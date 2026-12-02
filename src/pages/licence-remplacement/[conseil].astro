@@ -1,0 +1,309 @@
+---
+/**
+ * /licence-remplacement/<conseil> — la licence de remplacement, pour les internes d'une faculté
+ * (MIGRATION.md § 9.ia). Une fiche par conseil départemental de l'Ordre : où envoyer, les pièces,
+ * un e-mail prêt à envoyer (lien `mailto:`, aucun script), ce que le conseil publie de plus.
+ *
+ * Données : `src/data/licenceConseils.ts`, relevées sur le site de chaque conseil (citations dans
+ * `outils/licence-conseils/releves/`). Ce que le conseil ne publie pas n'est pas inventé : la fiche
+ * le dit et renvoie vers sa page. Hippodoc n'est pas l'Ordre : la fiche le dit aussi.
+ *
+ * Mesure (autocapture) : `licence_mail`, `licence_mail_renouvellement`, `licence_formulaire`,
+ * `licence_page_conseil`, `licence_site_conseil`, `licence_telephone`, `licence_guide_article`,
+ * `licence_guide_pdf`, `licence_autre_conseil`.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import '@/styles/licence.css';
+import { APP_URL, SITE_URL, CONTACT_EMAIL } from '@/lib/site';
+import { nouer, echapper } from '@/lib/typo';
+import {
+  CONSEILS_LICENCE,
+  LICENCE_HUB,
+  cheminConseil,
+  majuscule,
+  sansSite,
+  dateLongue,
+  faqConseil,
+  mailLicence,
+  PIECES_SOCLE,
+  type ConseilLicence,
+} from '@/lib/licence-conseils';
+
+export function getStaticPaths() {
+  return CONSEILS_LICENCE.map((c) => ({ params: { conseil: c.slug }, props: { c } }));
+}
+
+const { c } = Astro.props as { c: ConseilLicence };
+const path = cheminConseil(c);
+const verifie = dateLongue(c.verifieLe);
+const facsTexte = c.facs.join(', ');
+
+/* Titre de 60 signes au plus (« | Hippodoc » ne s'ajoute pas au-delà de 49). */
+const titreLong = `Licence de remplacement ${c.aVille} : conseil, pièces`;
+const title = titreLong.length <= 60 ? titreLong : `Licence de remplacement ${c.aVille}`;
+
+const faq = faqConseil(c);
+const premiere = mailLicence(c, 'premiere');
+const renouvellement = mailLicence(c, 'renouvellement');
+const pieces = c.pieces ?? PIECES_SOCLE;
+const voisins = CONSEILS_LICENCE.filter((v) => v.region === c.region && v.slug !== c.slug);
+
+const bonASavoir = [
+  c.dateFin && { t: 'Jusqu’à quand', p: c.dateFin },
+  c.delai && { t: 'Délai', p: c.delai },
+  c.frais && { t: 'Frais', p: c.frais },
+  c.renouvellement && { t: 'Renouvellement', p: c.renouvellement },
+  c.disponibilite && { t: 'En disponibilité', p: c.disponibilite },
+  ...c.aSavoir.map((p) => ({ t: 'Bon à savoir', p })),
+].filter(Boolean) as { t: string; p: string }[];
+
+const telHref = c.telephone ? `tel:${c.telephone.replace(/[^\d+]/g, '')}` : null;
+const action =
+  c.action === 'mail' && premiere.href
+    ? { href: premiere.href, texte: 'Écrire au conseil', ph: 'licence_mail', ext: false, icone: 'mail' }
+    : c.action === 'monespace'
+      ? { href: 'https://monespace.medecin.fr/', texte: 'Ouvrir Mon Espace Médecin', ph: 'licence_monespace', ext: true, icone: 'ext' }
+      : c.action === 'rdv' && telHref
+        ? { href: telHref, texte: `Prendre rendez-vous : ${c.telephone}`, ph: 'licence_telephone', ext: false, icone: 'tel' }
+        : c.action === 'courrier' && c.formulaire
+          ? { href: c.formulaire, texte: 'Télécharger le questionnaire', ph: 'licence_formulaire', ext: true, icone: 'ext' }
+          : { href: c.pageLicence ?? c.site, texte: c.pageLicence ? 'Voir la page licence du conseil' : sansSite(c) ? 'Voir ses coordonnées (Conseil national)' : 'Voir le site du conseil', ph: 'licence_page_conseil', ext: true, icone: 'ext' };
+/* Le message : un e-mail prérempli quand le conseil reçoit les demandes par e-mail ; à copier
+   dans la messagerie de Mon Espace Médecin quand c'est son canal. */
+const montrerMessage = (c.action === 'mail' && !!premiere.href) || c.action === 'monespace';
+const description = `Interne ${c.aVille} ? Où envoyer ta demande de licence de remplacement au conseil de l’Ordre ${c.duDepartement}, les pièces à joindre${montrerMessage ? ' et un message prêt à envoyer' : ' et comment le contacter'}.`;
+const pasDeSite = sansSite(c);
+const rienPublie = c.action === 'page' && !c.pieces;
+const iconeTel =
+  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Licence de remplacement', item: `${SITE_URL}${LICENCE_HUB}` },
+    { '@type': 'ListItem', position: 3, name: c.ville, item: `${SITE_URL}${path}` },
+  ],
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((q) => ({ '@type': 'Question', name: q.question, acceptedAnswer: { '@type': 'Answer', text: q.answer } })),
+};
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${SITE_URL}${path}`,
+  name: title,
+  description,
+  inLanguage: 'fr-FR',
+  dateModified: c.verifieLe,
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  audience: { '@type': 'Audience', audienceType: 'Internes en médecine' },
+  about: { '@type': 'GovernmentOrganization', name: c.nomConseil, url: c.site },
+};
+
+const fleche =
+  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+const iconeMail =
+  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+const iconeExterne =
+  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+const coche =
+  '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 9.5 3.2 3L14 5.5"/></svg>';
+---
+
+<BaseLayout {title} {description} {path} jsonLd={[pageSchema, breadcrumbSchema, faqSchema]} bodyClass="da-fond">
+  <Fragment slot="head">
+    <meta name="theme-color" content="#C9DEFF" />
+  </Fragment>
+  <Header />
+  <main class="li" data-licence-conseil={c.slug}>
+    <section class="li-tete da-bloc">
+      <div class="wrap">
+        <nav aria-label="Fil d'Ariane" class="li-fil">
+          <ol role="list">
+            <li><a href="/">Accueil</a></li>
+            <li aria-hidden="true">›</li>
+            <li><a href={LICENCE_HUB}>Licence de remplacement</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page">{c.ville}</li>
+          </ol>
+        </nav>
+
+        <div class="li-haut">
+          <div class="li-intro">
+            <p class="li-pastille">{c.departement}</p>
+            <h1 class="aff">Ta licence de remplacement {c.aVille}</h1>
+            <p class="lead">
+              Pour les internes {c.facs.length > 1 ? 'des facultés' : 'de la faculté'} : <strong>{facsTexte}</strong>. Le conseil qui la
+              délivre, comment lui écrire, les pièces à joindre{montrerMessage ? ', et un message prêt à envoyer' : ''}.
+            </p>
+            <p class="li-verifie">Relevé le {verifie} {pasDeSite ? 'sur la page du Conseil national qui donne ses coordonnées : le conseil n’a pas de site.' : 'sur le site du conseil.'}</p>
+          </div>
+
+          <div class="li-carte">
+            <p class="li-carte-sur">Où envoyer ta demande</p>
+            <p class="li-carte-nom">{majuscule(c.nomConseil)}</p>
+            <p class="li-carte-envoi" set:html={nouer(echapper(c.envoi))} />
+            <a
+              href={action.href}
+              class="btn btn-brand li-btn"
+              data-ph={action.ph}
+              {...(action.ext ? { target: '_blank', rel: 'noopener' } : {})}
+            >
+              <Fragment set:html={action.icone === 'mail' ? iconeMail : action.icone === 'tel' ? iconeTel : iconeExterne} />{action.texte}
+            </a>
+            <ul class="li-coord" role="list">
+              {c.email && (
+                <li><span class="li-coord-t">E-mail</span><a href={`mailto:${c.email}`} data-ph="licence_mail_simple">{c.email}</a></li>
+              )}
+              {c.telephone && (
+                <li><span class="li-coord-t">Téléphone</span><a href={telHref} data-ph="licence_telephone">{c.telephone}</a></li>
+              )}
+              {c.adresse && (
+                <li><span class="li-coord-t">Adresse</span><span>{c.adresse}</span></li>
+              )}
+              {c.formulaire && c.action !== 'courrier' && (
+                <li><span class="li-coord-t">Questionnaire</span><a href={c.formulaire} target="_blank" rel="noopener" data-ph="licence_formulaire">Le télécharger</a></li>
+              )}
+              {c.pageLicence && (
+                <li><span class="li-coord-t">Sa page</span><a href={c.pageLicence} target="_blank" rel="noopener" data-ph="licence_page_conseil">La licence, sur le site du conseil</a></li>
+              )}
+              {!c.pageLicence && (
+                <li><span class="li-coord-t">{pasDeSite ? 'Fiche' : 'Son site'}</span><a href={c.site} target="_blank" rel="noopener" data-ph="licence_site_conseil">{c.site.replace(/^https:\/\//, '').replace(/\/$/, '')}</a></li>
+              )}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band da-bloc" aria-labelledby="pieces">
+      <div class="wrap li-deux">
+        <div class="band-head">
+          <h2 id="pieces">Les pièces à joindre</h2>
+          <p class="lead">
+            {c.pieces
+              ? `La liste publiée par le conseil ${c.duDepartement}, reformulée sans rien retirer.`
+              : `Le conseil ${c.duDepartement} ne publie pas sa liste en ligne : voici les pièces demandées presque partout. Vérifie avec lui avant d’envoyer.`}
+          </p>
+        </div>
+        <ul class="li-pieces" role="list">
+          {pieces.map((p) => (
+            <li><Fragment set:html={coche} /><span set:html={nouer(echapper(p))} /></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    {montrerMessage && (
+      <section class="band li-ciel da-bloc" aria-labelledby="mail">
+        <div class="wrap li-deux">
+          <div class="band-head">
+            <h2 id="mail">{c.action === 'mail' ? 'L’e-mail, prêt à envoyer' : 'Le message, prêt à copier'}</h2>
+            <p class="lead">
+              {c.action === 'mail'
+                ? 'Le bouton ouvre ta messagerie avec l’adresse du conseil, l’objet et le message. Remplace les crochets, joins tes pièces, envoie.'
+                : 'Ton conseil reçoit les demandes par la messagerie de Mon Espace Médecin : copie ce message, remplace les crochets et joins tes pièces.'}
+            </p>
+          </div>
+          <div class="li-mails">
+            <div class="li-mail">
+              <p class="li-mail-t">Première demande</p>
+              <p class="li-mail-objet"><span>Objet :</span> {premiere.objet}</p>
+              <pre class="li-mail-corps">{premiere.corps}</pre>
+              {c.action === 'mail' && premiere.href && (
+                <a href={premiere.href} class="btn btn-brand li-btn" data-ph="licence_mail"><Fragment set:html={iconeMail} />Ouvrir dans ma messagerie</a>
+              )}
+            </div>
+            {c.action === 'mail' && c.renouvellementParMail && renouvellement.href && (
+              <div class="li-mail">
+                <p class="li-mail-t">Renouvellement</p>
+                <p class="li-mail-objet"><span>Objet :</span> {renouvellement.objet}</p>
+                <a href={renouvellement.href} class="btn btn-line li-btn" data-ph="licence_mail_renouvellement"><Fragment set:html={iconeMail} />Ouvrir le renouvellement</a>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {bonASavoir.length > 0 && (
+      <section class="band da-bloc" aria-labelledby="savoir">
+        <div class="wrap li-deux">
+          <div class="band-head">
+            <h2 id="savoir">{rienPublie ? `Ce qu’on sait du conseil ${c.duDepartement}` : `Ce que le conseil ${c.duDepartement} précise`}</h2>
+            {!rienPublie && <p class="lead">Ses consignes à lui, en plus des règles nationales.</p>}
+          </div>
+          <dl class="li-savoir">
+            {bonASavoir.map((b) => (
+              <div><dt>{b.t}</dt><dd set:html={nouer(echapper(b.p))} /></div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    )}
+
+    <section class="band li-ciel da-bloc" aria-labelledby="questions">
+      <div class="wrap li-deux">
+        <div class="band-head">
+          <h2 id="questions">Questions fréquentes</h2>
+        </div>
+        <div class="li-faq">
+          {faq.map((q) => (
+            <details class="qa">
+              <summary>
+                <span class="qa-t">{q.question}</span>
+                <svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg>
+              </summary>
+              <div class="qa-in"><p>{q.answer}</p></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band li-fin da-bloc" aria-labelledby="ensuite">
+      <div class="wrap li-deux">
+        <div class="band-head">
+          <h2 id="ensuite">Et la suite, partout pareil</h2>
+          <p class="lead">
+            La licence est une attestation, pas une autorisation : à chaque rempla, vous signez un contrat, et ton titulaire l’envoie à son
+            conseil avec ta licence. Elle vaut un an au plus : renouvelle-la avant la date écrite dessus.
+          </p>
+        </div>
+        <div class="li-suite">
+          <a href="/blog/obtenir-sa-licence-de-remplacement" class="li-lien" data-ph="licence_guide_article"><span>Le guide complet de la licence : semestres DES par DES, autorisation, docteurs juniors</span><Fragment set:html={fleche} /></a>
+          <a href="/guides/licence-remplacement.pdf" target="_blank" rel="noopener" type="application/pdf" class="li-lien" data-ph="licence_guide_pdf"><span>Le guide de 4 pages, en PDF</span><Fragment set:html={fleche} /></a>
+          <a href="/blog/signer-contrat-remplacement" class="li-lien"><span>Le contrat de remplacement : la checklist</span><Fragment set:html={fleche} /></a>
+          {voisins.map((v) => (
+            <a href={cheminConseil(v)} class="li-lien" data-ph="licence_autre_conseil"><span>La licence {v.aVille}</span><Fragment set:html={fleche} /></a>
+          ))}
+          <a href={LICENCE_HUB} class="li-lien" data-ph="licence_autre_conseil"><span>Toutes les facultés</span><Fragment set:html={fleche} /></a>
+        </div>
+        <p class="li-mention">
+          Hippodoc n’est pas l’Ordre des médecins. Ces informations ont été relevées le {verifie} {pasDeSite ? `sur la page du Conseil national qui donne les coordonnées du ${c.nomConseil}` : `sur le site du ${c.nomConseil}`}{' '}
+          (<a href={c.pageLicence ?? c.site} target="_blank" rel="noopener">la page</a>) : en cas de doute, c’est le conseil qui fait foi. Une
+          information a changé ? Écris-nous à <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Licence de remplacement ${c.aVille} : information à corriger`)}`} data-ph="licence_signaler">{CONTACT_EMAIL}</a>.
+        </p>
+        <div class="li-cta">
+          <aside class="li-appel" aria-label="Essayer Hippodoc">
+            <div>
+              <p class="li-appel-t">Licence en poche ?</p>
+              <p class="li-appel-p">Hippodoc prépare ton contrat de rempla, ta facture de rétrocession et calcule ce qu’il te reste vraiment.</p>
+            </div>
+            <div class="li-appel-actions">
+              <a href="/simulateur" data-track="cta_simulateur_licence_conseil" class="btn btn-line">Simule ton Super-Net</a>
+              <a href={`${APP_URL}/auth?tab=signup`} data-track="cta_signup_licence_conseil" class="li-appel-lien">Essai gratuit 30 jours</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

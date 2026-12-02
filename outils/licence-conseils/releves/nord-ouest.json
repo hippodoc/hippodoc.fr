@@ -1,0 +1,367 @@
+[
+  {
+    "departement": "59",
+    "nom_conseil": "Conseil départemental du Nord de l'Ordre des médecins",
+    "site": "https://conseil59.ordre.medecin.fr/",
+    "page_licence": "https://conseil59.ordre.medecin.fr/licence-de-remplacement",
+    "canal": {
+      "valeur": "Messagerie sécurisée de Mon Espace Médecin (monespace.medecin.fr), pièces scannées en un seul envoi ; procédure entièrement dématérialisée. Première demande et renouvellement par le même canal.",
+      "citations": [
+        "« LA PROCÉDURE DE LICENCE DE REMPLACEMENT EST ENTIÈREMENT DÉMATÉRIALISÉE »",
+        "« Le questionnaire complété et les pièces justificatives scannées sont à transmettre sur la messagerie sécurisée de MON ESPACE MEDECIN. »",
+        "« Merci de bien vouloir nous adresser en un seul envoi les pièces scannées et renommées de la façon suivante »",
+        "« DOCUMENTS A SCANNER ET TRANSMETTRE VIA LA MESSAGERIE DE VOTRE ESPACE MEDECIN: https://monespace.medecin.fr/user/login » (questionnaire PDF, p. 4)"
+      ],
+      "url": "https://conseil59.ordre.medecin.fr/licence-de-remplacement",
+      "note": "Sur la page licence, le lien « MON ESPACE MEDECIN » pointe vers une adresse de connexion qui porte l'identifiant « internal-cd69-connect » (conseil du Rhône) : lien probablement recopié. L'adresse à donner est celle que le questionnaire et la page docteur junior du même conseil citent : https://monespace.medecin.fr/user/login."
+    },
+    "email": {
+      "valeur": "licence.59@ordre.medecin.fr",
+      "citation": "Page contact, rubrique « Pôle Vie ordinale » : « Etudiants » → « licence.59@ordre.medecin.fr »",
+      "url": "https://conseil59.ordre.medecin.fr/contactez-nous",
+      "note": "Adresse du service « Etudiants » publiée sur la page contact ; la page licence ne cite aucune adresse e-mail et demande l'envoi par la messagerie de l'espace médecin. Adresse générale : cd.59@ordre.medecin.fr."
+    },
+    "telephone": {
+      "valeur": "03 59 54 10 22 (licence) ; 03 20 31 10 23 (standard)",
+      "citations": [
+        "« En cas de difficulté, contactez-nous au 03.59.54.10.22. » (page licence)",
+        "« 0320311023 » (page contact)"
+      ],
+      "url": "https://conseil59.ordre.medecin.fr/licence-de-remplacement"
+    },
+    "adresse_postale": {
+      "valeur": "2, rue de la Collégiale, 59043 Lille Cedex",
+      "citation": "« 2, RUE DE LA COLLÉGIALE 59043 LILLE CEDEX »",
+      "url": "https://conseil59.ordre.medecin.fr/contactez-nous",
+      "horaires": "« Lundi de 09h à 12h puis de 14h à 17h » (de même du lundi au vendredi)"
+    },
+    "formulaire": {
+      "valeur": "https://conseil59.ordre.medecin.fr/sites/default/files/documents/QUESTIONNAIRE%20DEMANDE%20DE%20LICENCE%20DE%20REMPLACEMENT_1.pdf",
+      "citation": "« QUESTIONNAIRE DEMANDE DE LICENCE DE REMPLACEMENT.pdf » ; titre du document : « Conseil départemental du Nord de l'Ordre des Médecins — DEMANDE DE LICENCE DE REMPLACEMENT »",
+      "note": "Questionnaire propre au Nord (4 pages), PDF à imprimer : case photo, phrase manuscrite, signature. Pas de formulaire en ligne."
+    },
+    "pieces": {
+      "premiere_demande_page": {
+        "citation": "« Questionnaire (*si envoi en 3 parties : Questionnaire_1 ; Questionnaire_2 ; Questionnaire_3) / Pièce d'identité (*si envoi en 2 parties : Pièce d'identité_recto ; Pièce d'identité_verso) / Diplôme FASM / Certificat de scolarité / Relevé de stages (*pour les spécialités autres que MG) / Attestation MG / Photo d'identité »",
+        "url": "https://conseil59.ordre.medecin.fr/licence-de-remplacement"
+      },
+      "premiere_demande_medecine_generale_questionnaire": {
+        "citation": "« Présent questionnaire. / Copie carte d'identité (recto/verso), ou passeport, en cours de validité. / 1 photo au format Identité. / Attestation de la faculté de vos 3 semestres validés dont 1 chez le praticien. / Copie du diplôme de formation approfondie en sciences médicales ou l'attestation de réussite délivrée par la faculté. / Certificat de scolarité de la faculté de médecine pour l'année universitaire en cours. »",
+        "url": "https://conseil59.ordre.medecin.fr/sites/default/files/documents/QUESTIONNAIRE%20DEMANDE%20DE%20LICENCE%20DE%20REMPLACEMENT_1.pdf"
+      },
+      "premiere_demande_autres_specialites_questionnaire": {
+        "citation": "« Présent questionnaire. / Copie carte d'identité (recto/verso), ou passeport, en cours de validité. / 1 photo au format identité. / Copie du diplôme de formation approfondie en sciences médicales ou l'attestation de réussite délivrée par la faculté. / Certificat de scolarité de la faculté de médecine pour l'année universitaire en cours. / Relevé de stages (ARS) »",
+        "url": "https://conseil59.ordre.medecin.fr/sites/default/files/documents/QUESTIONNAIRE%20DEMANDE%20DE%20LICENCE%20DE%20REMPLACEMENT_1.pdf"
+      },
+      "precisions": [
+        "Diplôme du 2e cycle : « La mention de 2nd cycle apparaissant sur l'attestation de la faculté n'est pas suffisante, ne justifiant pas de l'obtention de ce diplôme en France ou dans un état européen. »",
+        "Phrase manuscrite : « REPRODUIRE CI-DESSOUS DE FAÇON MANUSCRITE LA PHRASE SUIVANTE : « J'atteste sur l'honneur la véracité des déclarations ci-dessus » », puis signature « Précédée de la mention manuscrite « Lu et approuvé » ».",
+        "Thèse soutenue sans DES : « produire une attestaion sur l'honneur précisant que vous avez soutenu votre thèse le (date) mais n'êtes pas en possession du DES. »",
+        "Thèse prévue : « produire l'attestation de soutenance de thèse avec la date. »",
+        "Droit au remords : « Nous vous remercions de bien vouloir nous fournir votre justificatif de droit au remords afin de pouvoir modifier votre spécialité au fichier. »",
+        "Nombre de photos : une (« 1 photo au format Identité »). Copies scannées (pas d'originaux). Casier judiciaire : non demandé ; le questionnaire contient des déclarations sur les sanctions et condamnations."
+      ]
+    },
+    "date_fin": {
+      "valeur": "30 novembre",
+      "citation": "« Les licences de remplacements sont valides jusqu'au 30 novembre de chaque année. »",
+      "url": "https://conseil59.ordre.medecin.fr/licence-de-remplacement"
+    },
+    "delai": {
+      "valeur": "Aucun délai chiffré",
+      "citation": "« Votre licence vous sera délivrée par retour de mail dans les meilleurs délais. »",
+      "url": "https://conseil59.ordre.medecin.fr/licence-de-remplacement"
+    },
+    "frais": "aucun annoncé",
+    "renouvellement": {
+      "valeur": "Par la messagerie de l'espace médecin : certificat de scolarité de l'année, pièce d'identité recto/verso, une photo scannée ; à demander dès réception du nouveau certificat de scolarité, à la période du 30 novembre.",
+      "citations": [
+        "« Votre certificat de scolarité (année universitaire en cours) / La copie recto/verso de votre carte d'identité ou passeport (en cours de validité) / Une photo d'identité scannée »",
+        "« Veillez à en demander le renouvellement à cette même période dès obtention de votre nouveau certificat de scolarité. »"
+      ],
+      "url": "https://conseil59.ordre.medecin.fr/licence-de-remplacement"
+    },
+    "docteur_junior": {
+      "valeur": "Inscription au tableau spécial (démarche en ligne en 4 étapes, entretien confraternel obligatoire, renouvellement en novembre) ; la licence reste exigée pour remplacer.",
+      "citations": [
+        "« ATTENTION, votre statut de Docteur Junior ne vous dispense pas d'une licence de remplacement pour l'activité de remplacement. »",
+        "« Demandez votre enregistrement sur le Tableau spécial dans les 3 mois qui suivent votre nomination auprès du Conseil départemental de l'Ordre des médecins du département du Centre Hospitalier Universitaire qui vous a nominé, via l'onglet « Docteur Junior ». »"
+      ],
+      "url": "https://conseil59.ordre.medecin.fr/docteur-junior",
+      "email_tableau_special": "drj.59@ordre.medecin.fr (page contact, rubrique « Docteurs Juniors »)"
+    },
+    "disponibilite": null,
+    "disponibilite_note": "Rien de publié sur les internes en disponibilité.",
+    "facs": {
+      "valeur": null,
+      "note": "Le conseil ne dit pas quelles facultés il couvre ni quel conseil est compétent pour la licence (faculté, stage, domicile). Aucune mention de l'Université de Lille ni de la Faculté de médecine et maïeutique de l'Université catholique de Lille sur les pages lues. Seule mention liée : la page docteur junior cite le « CHU de Lille » (courriers de nomination et d'affectation). Le questionnaire demande l'« UNIVERSITE où vous effectuez vos études de médecine »."
+    },
+    "autres": [
+      "« Nous vous recommandons de ne pas vous engager pour un remplacement avant d'avoir obtenu la licence de remplacement. »",
+      "« La modification de vos coordonnées (postale, téléphonique et mail) est à réaliser directement via votre MON ESPACE MÉDECIN OU, à défaut, en vous déplaçant au Conseil muni d'une pièce d'identité. Aucune demande de modification ne sera prise en compte par mail ou par téléphone. »",
+      "Fichiers à renommer (Questionnaire, Pièce d'identité_recto/verso, Diplôme FASM…) et à envoyer en un seul envoi.",
+      "Questionnaire, « FORMALITES DU REMPLACANT » : « Contacter la CARMF pour une pré-affiliation », « Contacter la CPAM dont vous dépendez dès le 1er jour de remplacement », « Demander une immatriculation à l'URSSAF dans les 8 jours de remplacements consécutifs ou non », assurance RCP, « S'assurer que le médecin remplacé a bien effectué la démarche de demande de remplacement à son propre Conseil d'inscription ».",
+      "Questionnaire, limites : « Date limite d'obtention de licence de remplacement avant soutenance de thèse: Médecine générale : 6 ans après la 1ère année du 3ème cycle. Chirurgie : 8 ans à compter de la nomination au concours de l'Internat. Autres spécialités : 7 ans à compter de la nomination au concours de l'internat. »",
+      "Questionnaire : « Une fois la thèse passée et le DES obtenu, l'Inscription au Tableau de l'Ordre sera obligatoire et la licence ne sera plus utile pour pouvoir remplacer. »",
+      "Pas d'entretien annoncé pour la licence (l'entretien confraternel obligatoire concerne le tableau spécial des docteurs juniors)."
+    ],
+    "sources": [
+      "https://conseil59.ordre.medecin.fr/",
+      "https://conseil59.ordre.medecin.fr/licence-de-remplacement",
+      "https://conseil59.ordre.medecin.fr/sites/default/files/documents/QUESTIONNAIRE%20DEMANDE%20DE%20LICENCE%20DE%20REMPLACEMENT_1.pdf",
+      "https://conseil59.ordre.medecin.fr/docteur-junior",
+      "https://conseil59.ordre.medecin.fr/enregistrement-des-internes",
+      "https://conseil59.ordre.medecin.fr/contactez-nous",
+      "https://conseil59.ordre.medecin.fr/sitemap"
+    ]
+  },
+  {
+    "departement": "80",
+    "nom_conseil": "Conseil départemental de la Somme de l'Ordre des médecins",
+    "site": "https://conseil80.ordre.medecin.fr/",
+    "page_licence": "https://conseil80.ordre.medecin.fr/licence-de-remplacement",
+    "canal": {
+      "valeur": "Première demande : par e-mail à cd.80@ordre.medecin.fr (questionnaire et pièces scannés). Renouvellement : messagerie sécurisée de Mon Espace Médecin. Entretien confraternel souhaité par le Bureau (rendez-vous par téléphone).",
+      "citations": [
+        "« Le questionnaire complété et les pièces justificatives scannées sont à transmettre par mail à cd.80@ordre.medecin.fr »",
+        "« Le certificat de scolarité (année universitaire en cours) et une photo scannée sont à transmettre via la messagerie sécurisée de MON ESPACE MÉDECIN. »"
+      ],
+      "url": "https://conseil80.ordre.medecin.fr/licence-de-remplacement"
+    },
+    "email": {
+      "valeur": "cd.80@ordre.medecin.fr",
+      "citation": "« par mail à cd.80@ordre.medecin.fr »",
+      "url": "https://conseil80.ordre.medecin.fr/licence-de-remplacement",
+      "note": "Adresse générale du conseil, que la page licence désigne pour la première demande. Aucune adresse dédiée à la licence."
+    },
+    "telephone": {
+      "valeur": "03 22 33 07 42",
+      "citation": "« En cas de difficulté, contactez-nous au 03.22.33.07.42. »",
+      "url": "https://conseil80.ordre.medecin.fr/licence-de-remplacement"
+    },
+    "adresse_postale": {
+      "valeur": "Vallée des Vignes, bâtiment le Tanin, 34 avenue d'Allemagne, 80090 Amiens",
+      "citations": [
+        "« 34 AVENUE D'ALLEMAGNE 80090 AMIENS » (page contact)",
+        "« Vallée des Vignes- Bâtiment le Tanin 34, Avenue d'Allemagne 80090 AMIENS » (liste des pièces, PDF)"
+      ],
+      "url": "https://conseil80.ordre.medecin.fr/contactez-nous",
+      "horaires": "« Lundi de 10h à 16h » (de même du lundi au vendredi)"
+    },
+    "formulaire": {
+      "valeur": "https://conseil80.ordre.medecin.fr/sites/default/files/documents/QUESTIONNAIRE%20DEMANDE%20DE%20LICENCE.pdf",
+      "citation": "« QUESTIONNAIRE DEMANDE DE LICENCE.pdf »",
+      "note": "C'est le questionnaire national de l'Ordre (« Ordre National des Médecins — Demande de Licence de Remplacement », « Édition 03/2012 »), PDF à imprimer (photo, phrase manuscrite, signature). Liste des pièces : https://conseil80.ordre.medecin.fr/sites/default/files/documents/Documents%20pour%20demande%20licence.pdf"
+    },
+    "pieces": {
+      "premiere_demande": {
+        "citation": "« PIECES à FOURNIR pour une DEMANDE DE LICENCE DE REMPLACEMENT → 1 questionnaire → 2 photos → une photocopie certifiée conforme par vous-même de votre Carte d'identité ou de votre passeport, en cours de validité. → un certificat de scolarité → un Curriculum vitae → un relevé de stage de l'ARS comportant le détail des semestres accomplis avec les dates et les lieux → une photocopie de votre diplôme de fin de 2ème cycle français ou diplôme de base européen »",
+        "url": "https://conseil80.ordre.medecin.fr/sites/default/files/documents/Documents%20pour%20demande%20licence.pdf"
+      },
+      "precisions": [
+        "Deux photos.",
+        "Pièce d'identité : photocopie « certifiée conforme par vous-même ».",
+        "Attestation des semestres : relevé de stage de l'ARS. Le questionnaire national ajoute : « Produire attestation d'inscription en 3e cycle, délivrée par la Faculté et attestation de l'enseignant coordonnateur ou de l'ARS comportant le détail des semestres validés avec les dates et les DES et DESC pour lesquels les services sont agréés. »",
+        "Phrase manuscrite (questionnaire) : « J'atteste sur l'honneur la véracité des déclarations ci-dessus (reproduire à la main et signer). »",
+        "2e cycle dans l'Union européenne : « une copie du titre sanctionnant une formation médicale de base et sa traduction en langue française ou une attestation récente de l'établissement d'origine de l'étudiant certifiant qu'il a obtenu le diplôme et sa traduction en langue française ».",
+        "Casier judiciaire : non demandé."
+      ]
+    },
+    "date_fin": {
+      "valeur": "30 novembre",
+      "citation": "« Les licences de remplacements sont valides jusqu'au 30 novembre de chaque année. »",
+      "url": "https://conseil80.ordre.medecin.fr/licence-de-remplacement"
+    },
+    "delai": {
+      "valeur": "Aucun délai chiffré",
+      "citation": "« Votre licence vous sera délivrée via la messagerie sécurisée dans les meilleurs délais. »",
+      "url": "https://conseil80.ordre.medecin.fr/licence-de-remplacement"
+    },
+    "frais": "aucun annoncé",
+    "renouvellement": {
+      "valeur": "Certificat de scolarité de l'année et une photo scannée, par la messagerie de l'espace médecin ; vérifier ses coordonnées ; à demander à la période du 30 novembre, dès réception du nouveau certificat.",
+      "citations": [
+        "« Le certificat de scolarité (année universitaire en cours) et une photo scannée sont à transmettre via la messagerie sécurisée de MON ESPACE MÉDECIN. »",
+        "« Merci également de bien vouloir vérifier vos coordonnées (portable, mail et adresse de correspondance). »",
+        "« Veillez à en demander le renouvellement à cette même période dès obtention de votre nouveau certificat de scolarité. »"
+      ],
+      "url": "https://conseil80.ordre.medecin.fr/licence-de-remplacement"
+    },
+    "docteur_junior": {
+      "valeur": "Inscription au tableau spécial dans les 3 mois suivant la nomination, sur monespace.medecin.fr, entretien confraternel obligatoire ; la licence reste exigée pour remplacer.",
+      "citations": [
+        "« ATTENTION, votre statut de Docteur Junior ne vous dispense pas d'une licence de remplacement pour l'activité de remplacement. »",
+        "« Votre inscription en tant que Docteur Junior est une démarche administrative requise, sur un Tableau spécial établi et tenu par le Conseil Départemental de l'Ordre des Médecins du département du Centre Hospitalier Universitaire auquel vous êtes rattaché. »"
+      ],
+      "url": "https://conseil80.ordre.medecin.fr/docteur-junior"
+    },
+    "disponibilite": null,
+    "disponibilite_note": "Rien de publié sur les internes en disponibilité.",
+    "facs": {
+      "valeur": null,
+      "note": "Le conseil ne dit pas quelles facultés il couvre ni quel conseil est compétent pour la licence. L'Université de Picardie Jules Verne n'est pas citée sur les pages lues ; la page docteur junior cite le « CHU d'Amiens ». La page « Vous êtes étudiant » du fil d'Ariane (/%C3%A9tudiants) renvoie « Page non trouvée »."
+    },
+    "autres": [
+      "Entretien : « Le Bureau du Conseil départemental de l'Ordre des médecins de la Somme souhaite rencontrer, pour un entretien confraternel, les étudiants qui sollicitent une licence de remplacement : Veuillez prendre contact avec le secrétariat du Conseil départemental de l'Ordre des médecins de la Somme au 03 22 33 07 42. »",
+      "« Nous vous recommandons de ne pas vous engager dans un remplacement avant d'avoir obtenu la licence de remplacement. »",
+      "« La modification de vos coordonnées (postale, téléphonique et mail) est à réaliser directement via votre ESPACE MÉDECIN OU, à défaut, en vous déplaçant au Conseil muni d'une pièce d'identité. Aucune demande de modification ne sera prise en compte par mail ou par téléphone. »",
+      "« N'oubliez pas de demander votre immatriculation auprès de l'URSSAF et de contracter une Assurance en Responsabilité Civile Professionnelle. »",
+      "Questionnaire national : « Aucune autorisation ou aucun renouvellement d'autorisation ne peut être délivré au-delà de la troisième année à compter de l'expiration de la durée normale de la formation prévue pour obtenir le diplôme de troisième cycle de médecine, préparé par l'étudiant (article R.4131-2 du code de la santé publique). »",
+      "Écart à signaler : la page demande l'envoi des pièces « scannées » par e-mail, alors que la liste des pièces demande « 2 photos » et une photocopie « certifiée conforme par vous-même » (papier). À faire confirmer par le conseil."
+    ],
+    "sources": [
+      "https://conseil80.ordre.medecin.fr/",
+      "https://conseil80.ordre.medecin.fr/licence-de-remplacement",
+      "https://conseil80.ordre.medecin.fr/sites/default/files/documents/QUESTIONNAIRE%20DEMANDE%20DE%20LICENCE.pdf",
+      "https://conseil80.ordre.medecin.fr/sites/default/files/documents/Documents%20pour%20demande%20licence.pdf",
+      "https://conseil80.ordre.medecin.fr/docteur-junior",
+      "https://conseil80.ordre.medecin.fr/contactez-nous",
+      "https://conseil80.ordre.medecin.fr/%C3%A9tudiants"
+    ]
+  },
+  {
+    "departement": "76",
+    "nom_conseil": "Conseil départemental de la Seine-Maritime de l'Ordre des médecins",
+    "site": "https://conseil76.ordre.medecin.fr/",
+    "page_licence": "https://conseil76.ordre.medecin.fr/remplacementsinscriptions",
+    "canal": {
+      "valeur": "Messagerie sécurisée de l'espace médecin (première demande et renouvellement) ; à défaut, en cas de difficulté, e-mail à licencederemplacement.76@ordre.medecin.fr.",
+      "citations": [
+        "« Première demande de licence de remplacement : votre demande doit être envoyée via la messagerie sécurisée . (A défaut en cas de difficultés, l'adresse suivante peut être utilisée : licencederemplacement.76@ordre.medecin.fr ) »",
+        "« POUR LA DEMANDE DE RENOUVELLEMENT DE VOTRE LICENCE DE REMPLACEMENT : il convient de nous retourner les pièces suivantes depuis le service messagerie de votre espace Médecin accessible ici https://www.conseil-national.medecin.fr/ (Cliquer sur « espace médecin » en haut à droite) »"
+      ],
+      "url": "https://conseil76.ordre.medecin.fr/remplacementsinscriptions"
+    },
+    "email": {
+      "valeur": "licencederemplacement.76@ordre.medecin.fr",
+      "citation": "« l'adresse suivante peut être utilisée : licencederemplacement.76@ordre.medecin.fr »",
+      "url": "https://conseil76.ordre.medecin.fr/remplacementsinscriptions",
+      "note": "Adresse dédiée à la licence, à utiliser « A défaut en cas de difficultés ». Adresse générale : cd.76@ordre.medecin.fr. La page publie aussi des adresses et lignes directes nominatives d'agents, non reprises ici."
+    },
+    "telephone": {
+      "valeur": "02 35 71 02 18 (standard)",
+      "citation": "« 0235710218 » (pied de page du site)",
+      "url": "https://conseil76.ordre.medecin.fr/remplacementsinscriptions",
+      "note": "Pour les licences, la page donne deux lignes directes d'agents nommés (non reprises : coordonnées de personnes)."
+    },
+    "adresse_postale": {
+      "valeur": "44, rue Jeanne d'Arc, BP 135, 76002 Rouen",
+      "citation": "« 44, RUE JEANNE D'ARC - BP 135 76002 ROUEN »",
+      "url": "https://conseil76.ordre.medecin.fr/remplacementsinscriptions"
+    },
+    "formulaire": {
+      "valeur": "https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf",
+      "citation": "« le questionnaire dûment rempli (à télécharger) »",
+      "note": "Questionnaire national de l'Ordre (« Édition 03/2012 »), PDF à imprimer ; pas de formulaire en ligne."
+    },
+    "pieces": {
+      "premiere_demande": {
+        "citation": "« Pièces à retourner pour une 1ère demande de licence : le questionnaire dûment rempli (à télécharger) une attestation de la faculté ou de l'ARS validant vos semestres un certificat de scolarité de la faculté pour l'année universitaire en cours une copie de votre carte d'identité en cours de validité (recto-verso) ou une copie de votre passeport en cours de validité deux photographies »",
+        "url": "https://conseil76.ordre.medecin.fr/remplacementsinscriptions"
+      },
+      "precisions": [
+        "Deux photographies ; copies (pas d'originaux).",
+        "Attestation des semestres : faculté ou ARS.",
+        "Phrase manuscrite (questionnaire national) : « J'atteste sur l'honneur la véracité des déclarations ci-dessus (reproduire à la main et signer). »",
+        "Le diplôme du 2e cycle n'est pas dans la liste des pièces, bien que la page pose comme condition « Avoir validé un 2ème cycle d'études médicales en France ou dans un état européen ».",
+        "Casier judiciaire : non demandé."
+      ]
+    },
+    "date_fin": {
+      "valeur": "30 novembre",
+      "citation": "« Echéance de la licence au 30 novembre de chaque année. Il vous appartient de la faire renouveler pour chaque année universitaire. »",
+      "url": "https://conseil76.ordre.medecin.fr/remplacementsinscriptions"
+    },
+    "delai": null,
+    "delai_note": "Aucun délai publié.",
+    "frais": "aucun annoncé",
+    "renouvellement": {
+      "valeur": "Par la messagerie de l'espace médecin : questionnaire, une photo, certificat de scolarité de l'année, ancienne licence.",
+      "citation": "« Pièces à retourner pour un renouvellement de licence : le questionnaire dûment rempli (à télécharger) une photographie un certificat de scolarité de la faculté pour l'année universitaire en cours votre ancienne licence »",
+      "url": "https://conseil76.ordre.medecin.fr/remplacementsinscriptions"
+    },
+    "docteur_junior": {
+      "valeur": "Inscription au tableau spécial en ligne (monespace.medecin.fr) dans les 3 mois ; pour remplacer, licence obligatoire ; pas de remplacement sur son lieu de stage.",
+      "citations": [
+        "« Le docteur Junior qui souhaite réaliser des remplacements doit solliciter une licence de remplacement et ne peut être recruté sous un autre motif (le surcroît d'activité ou le remplacement sur poste vacant ne sont pas autorisés et constituent un exercice illégal de la médecine). »",
+        "« Le Docteur Junior ne peut pas effectuer de remplacement sur son lieu de stage. »",
+        "« Dans les trois mois qui suivent sa nomination, le docteur junior doit solliciter son inscription au Tableau Spécial Docteur Junior de l'ordre des médecins du département dont dépend le centre hospitalier universitaire de Rattachement. »"
+      ],
+      "url": "https://conseil76.ordre.medecin.fr/remplacementsinscriptions"
+    },
+    "disponibilite": null,
+    "disponibilite_note": "Rien de publié sur les internes en disponibilité.",
+    "facs": {
+      "valeur": null,
+      "note": "Le conseil ne dit pas quelle faculté il couvre (Rouen n'est pas nommée) ni quel conseil est compétent pour la licence. Conditions générales publiées : « Avoir validé un 2ème cycle d'études médicales en France ou dans un état européen / Etre inscrit en 3ème cycle des études médicales en France / Répondre aux conditions de formation fixées par décret »."
+    },
+    "autres": [
+      "« Avant de remplacer, n'oubliez pas de demander votre immatriculation à l'URSSAF et de contracter une assurance en Responsabilité Civile Professionnelle. »",
+      "« Vous ne pouvez être autorisé à effectuer des remplacements que dans la spécialité correspondant au DES que vous poursuivez. »",
+      "Licence : remplaçant d'un médecin libéral ou salarié, ou « Comme adjoint d'un médecin, exerçant en libéral uniquement ».",
+      "Remplacement salarié : « c'est à vous qu'il revient de communiquer le contrat au Conseil départemental de l'Ordre, avant le début de l'activité. » ; « Le contrat ne peut être établi pour une durée supérieure à 3 mois. »",
+      "Remplacement libéral : contrat-type à transmettre par le médecin remplacé à son conseil ; « vous devez vous affilier à l'URSSAF, et à la CARMF. »",
+      "Questionnaire national : « Aucune autorisation ou aucun renouvellement d'autorisation ne peut être délivré au-delà de la troisième année à compter de l'expiration de la durée normale de la formation prévue pour obtenir le diplôme de troisième cycle de médecine » (art. R.4131-2 CSP).",
+      "Pas d'entretien annoncé pour la licence."
+    ],
+    "sources": [
+      "https://conseil76.ordre.medecin.fr/",
+      "https://conseil76.ordre.medecin.fr/remplacementsinscriptions",
+      "https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf",
+      "https://conseil76.ordre.medecin.fr/medecins",
+      "https://conseil76.ordre.medecin.fr/sitemap"
+    ]
+  },
+  {
+    "departement": "14",
+    "nom_conseil": "Conseil départemental du Calvados de l'Ordre des médecins",
+    "site": "https://conseil14.ordre.medecin.fr/",
+    "page_licence": null,
+    "page_licence_note": "Aucune page sur la licence, le remplacement, les internes, les docteurs juniors ou les étudiants. Le plan du site n'en contient aucune ; la recherche du site renvoie « Votre recherche n'a retourné aucun résultat. » pour « licence » et pour « remplacement ».",
+    "canal": null,
+    "canal_note": "Non publié.",
+    "email": {
+      "valeur": "cd.14@ordre.medecin.fr",
+      "citation": "« cd.14@ordre.medecin.fr »",
+      "url": "https://conseil14.ordre.medecin.fr/contactez-nous",
+      "note": "Adresse générale du conseil ; aucune adresse publiée pour la licence."
+    },
+    "telephone": {
+      "valeur": "02 31 86 38 28 ; 02 31 38 29 01",
+      "citation": "« 0231863828 » « 0231382901 »",
+      "url": "https://conseil14.ordre.medecin.fr/contactez-nous",
+      "note": "Numéros généraux ; aucun numéro publié pour la licence."
+    },
+    "adresse_postale": {
+      "valeur": "13, rue Leverrier, 14000 Caen",
+      "citation": "« 13, RUE LEVERRIER 14000 CAEN »",
+      "url": "https://conseil14.ordre.medecin.fr/contactez-nous",
+      "horaires": "« Lundi de 09h à 12h puis de 13h30 à 16h » ; « Mercredi de 09h à 12h » (mardi, jeudi, vendredi comme lundi)"
+    },
+    "formulaire": null,
+    "formulaire_note": "Aucun questionnaire publié par ce conseil. Le questionnaire national existe (https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf), mais rien ne dit que le Calvados l'utilise.",
+    "pieces": null,
+    "pieces_note": "Non publiées.",
+    "date_fin": null,
+    "delai": null,
+    "frais": null,
+    "frais_note": "Rien de publié.",
+    "renouvellement": null,
+    "docteur_junior": null,
+    "disponibilite": null,
+    "facs": null,
+    "facs_note": "Le site ne dit rien de la faculté de Caen ni du conseil compétent.",
+    "autres": [
+      "Rien de publié sur la licence : à demander au conseil (cd.14@ordre.medecin.fr ou par téléphone) avant de rédiger la fiche de Caen."
+    ],
+    "sources": [
+      "https://conseil14.ordre.medecin.fr/",
+      "https://conseil14.ordre.medecin.fr/sitemap",
+      "https://conseil14.ordre.medecin.fr/contactez-nous",
+      "https://conseil14.ordre.medecin.fr/adresses-utiles",
+      "https://conseil14.ordre.medecin.fr/search/node?keys=licence",
+      "https://conseil14.ordre.medecin.fr/search/node?keys=remplacement",
+      "https://conseil14.ordre.medecin.fr/recherche?search_api_fulltext=licence"
+    ]
+  }
+]

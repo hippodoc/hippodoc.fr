@@ -1,0 +1,842 @@
+{
+  "releve": "Licence de remplacement - conseils de Rhône-Alpes-Auvergne",
+  "date_releve": "2026-12-03",
+  "format": "Chaque champ : {valeur, citations:[{texte (mot pour mot), url}], note?} ; valeur null = information non publiée.",
+  "conseils": [
+    {
+      "departement": "69",
+      "nom_conseil": "Conseil départemental de l'Ordre des médecins du Rhône",
+      "site": "https://conseil69.ordre.medecin.fr/",
+      "page_licence": "https://conseil69.ordre.medecin.fr/licence-de-remplacement",
+      "canal": {
+        "valeur": "Dossier papier en ORIGINAUX, par courrier postal ou remis en main propre à l'accueil (lundi-vendredi 9 h-17 h). Pas de dépôt en ligne annoncé pour la licence.",
+        "citations": [
+          {
+            "texte": "TOUTE PHOTOCOPIE SERA REFUSEE. MERCI DE FOURNIR DES ORIGINAUX par courrier postal au CDOM du RHONE 3 rue de la Part-Dieu 69003 Lyon ou en main propre à l'accueil, du lundi au vendredi de 9h00 à 17h00.",
+            "url": "https://conseil69.ordre.medecin.fr/licence-de-remplacement"
+          }
+        ]
+      },
+      "email": {
+        "valeur": "remplacement-licence.69@ordre.medecin.fr (adresse dédiée, publiée en pied de la page licence sous « Une question ? Contactez-nous ») ; adresse générale : cd.69@ordre.medecin.fr",
+        "citations": [
+          {
+            "texte": "Une question ? Contactez-nous : remplacement-licence.69@ordre.medecin.fr",
+            "url": "https://conseil69.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "cd.69@ordre.medecin.fr",
+            "url": "https://conseil69.ordre.medecin.fr/contactez-nous"
+          }
+        ],
+        "note": "L'adresse dédiée sert aux questions ; la page ne dit pas que la demande peut être envoyée par e-mail (originaux exigés)."
+      },
+      "telephone": {
+        "valeur": "04 72 84 95 60",
+        "citations": [
+          {
+            "texte": "0472849560",
+            "url": "https://conseil69.ordre.medecin.fr/contactez-nous"
+          }
+        ]
+      },
+      "adresse_postale": {
+        "valeur": "3 rue de la Part-Dieu, 69003 Lyon",
+        "citations": [
+          {
+            "texte": "3 RUE DE LA PART-DIEU 69003 LYON",
+            "url": "https://conseil69.ordre.medecin.fr/contactez-nous"
+          }
+        ]
+      },
+      "horaires_accueil": {
+        "valeur": "Lundi à vendredi 9 h-12 h 30 et 13 h 30-17 h (page contact) ; la page licence dit 9 h-17 h pour la remise en main propre.",
+        "citations": [
+          {
+            "texte": "Lundi de 09h à 12h30 puis de 13h30 à 17h",
+            "url": "https://conseil69.ordre.medecin.fr/contactez-nous"
+          }
+        ]
+      },
+      "formulaire": {
+        "valeur": "https://conseil69.ordre.medecin.fr/sites/default/files/documents/Questionnaire%20demande%20de%20licence%20de%20remplacement.pdf",
+        "citations": [
+          {
+            "texte": "Questionnaire demande de licence de remplacement.pdf",
+            "url": "https://conseil69.ordre.medecin.fr/licence-de-remplacement"
+          }
+        ],
+        "note": "PDF à imprimer (questionnaire CNOM, édition 03/2012), pas de formulaire en ligne."
+      },
+      "pieces": {
+        "valeur": [
+          "Le questionnaire rempli",
+          "2 photos d'identité récentes et cartonnées",
+          "1 copie certifiée conforme de la carte d'identité ou du passeport, de la main de l'interne, datée et signée",
+          "L'original du certificat de scolarité",
+          "DES de médecine générale : attestation originale de la faculté (3e cycle de MG, 3 semestres validés dont un chez un praticien maître de stage, avec dates ; date de nomination)",
+          "Autres DES : attestation originale actualisée du coordonnateur inter-régional (semestres, dates, lieux) + relevé individuel actualisé des stages délivré par la faculté avec les codes des DES",
+          "Phrase manuscrite sur le questionnaire (attestation sur l'honneur reproduite à la main)"
+        ],
+        "citations": [
+          {
+            "texte": "Nous retourner le questionnaire rempli et obligatoirement accompagné de :",
+            "url": "https://conseil69.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "2 photos d’identité récentes et cartonnées (1 pour le questionnaire et 1 pour la licence)",
+            "url": "https://conseil69.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "1 copie certifiée conforme à l’original de votre main, datée et signée de votre carte d’identité (ou passeport) en cours de validité",
+            "url": "https://conseil69.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "L'original de votre certificat de scolarité d'inscription",
+            "url": "https://conseil69.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "Pour les DES médecine générale : Une attestation originale de la faculté mentionnant : que vous êtes inscrit en 3ème cycle de médecine générale, que vous avez effectué 3 semestres dans les services agréés comme formateurs pour le 3ème cycle de médecine générale, dont un (avec les dates précises) chez un praticien agréé Maître de stage la date de nomination d’interne en médecine générale",
+            "url": "https://conseil69.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "Pour les autres DES : Une attestation originale actualisée de l’enseignant coordonnateur inter-régional de la spécialité demandée, précisant que l’interne a accompli la formation requise dans les services agréés pour la formation en …. (devront être précisés sur cette attestation, le détail des semestres accomplis avec les dates et les lieux).",
+            "url": "https://conseil69.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "Un relevé individuel actualisé des stages délivrés par votre faculté avec les codes des DES pour chaque semestre validé",
+            "url": "https://conseil69.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "J’atteste sur l’honneur la véracité des déclarations ci-dessus (reproduire à la main et signer).",
+            "url": "https://conseil69.ordre.medecin.fr/sites/default/files/documents/Questionnaire%20demande%20de%20licence%20de%20remplacement.pdf"
+          }
+        ],
+        "note": "Casier judiciaire : non demandé sur la page (le questionnaire contient une question sur les condamnations pénales)."
+      },
+      "date_fin": {
+        "valeur": "30 novembre de l'année du certificat de scolarité",
+        "citations": [
+          {
+            "texte": "Validité : les licences sont établies avec le certificat de scolarité de l’année en cours et valables jusqu’au 30 novembre de cette même année.",
+            "url": "https://conseil69.ordre.medecin.fr/licence-de-remplacement"
+          }
+        ]
+      },
+      "delai": {
+        "valeur": null,
+        "citations": [],
+        "note": "Aucun délai de traitement publié."
+      },
+      "frais": {
+        "valeur": "aucun annoncé",
+        "citations": [],
+        "note": "La page ne mentionne aucun frais."
+      },
+      "renouvellement": {
+        "valeur": "Avant le 30 novembre : original du nouveau certificat de scolarité, original de l'ancienne licence, une nouvelle photo.",
+        "citations": [
+          {
+            "texte": "Renouvellement d’une licence de remplacement : Merci de nous faire parvenir avant le 30 novembre : - L'original du certificat de scolarité d'inscription de l’année en cours - L’original de la licence de remplacement à renouveler - Une photo d’identité récente (merci de nous fournir une nouvelle photo, et non pas de nous proposer celle déjà présente sur votre ancienne licence)",
+            "url": "https://conseil69.ordre.medecin.fr/licence-de-remplacement"
+          }
+        ]
+      },
+      "docteur_junior": {
+        "valeur": "La page licence n'en parle pas. Page séparée : inscription au Tableau spécial des docteurs juniors, dans les 3 mois de la nomination (HCL), via Mon Espace Médecin, réunion d'inscription obligatoire. Rien sur la licence pour un docteur junior.",
+        "citations": [
+          {
+            "texte": "Votre demande d’inscription sur le Tableau Spécial des Docteurs Juniors doit être effectuée dans les 3 mois qui suivent votre nomination (par les HCL).",
+            "url": "https://conseil69.ordre.medecin.fr/inscription-dr-junior"
+          },
+          {
+            "texte": "Pour cela, il est indispensable de créer votre espace ou de vous connecter à votre espace médecin en allant sur MON ESPACE MEDECIN.",
+            "url": "https://conseil69.ordre.medecin.fr/inscription-dr-junior"
+          },
+          {
+            "texte": "Votre participation à cette réunion est obligatoire pour valider votre inscription sur le Tableau Spécial des Docteurs Juniors.",
+            "url": "https://conseil69.ordre.medecin.fr/inscription-dr-junior"
+          }
+        ]
+      },
+      "disponibilite": {
+        "valeur": null,
+        "citations": [],
+        "note": "Rien de publié sur les internes en disponibilité."
+      },
+      "facs": {
+        "valeur": null,
+        "citations": [],
+        "note": "La page ne dit pas quelle(s) faculté(s) le conseil couvre ni quel est le conseil compétent (faculté, stage ou domicile). Le questionnaire demande l'« UFR où vous effectuez vos études de médecine ». Lyon Est / Lyon Sud (Lyon 1) non nommées sur le site."
+      },
+      "autres": {
+        "valeur": [
+          "Originaux exigés : toute photocopie refusée.",
+          "Le questionnaire (édition 03/2012) rappelle la limite de l'article R.4131-2 : pas d'autorisation au-delà de la 3e année après la fin normale de la formation.",
+          "Le questionnaire indique que l'interne qui a soutenu sa thèse et validé tout son internat doit s'inscrire au Tableau et ne peut pas obtenir de licence."
+        ],
+        "citations": [
+          {
+            "texte": "TOUTE PHOTOCOPIE SERA REFUSEE.",
+            "url": "https://conseil69.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "N.B. : Aucune autorisation ou aucun renouvellement d’autorisation ne peut être délivré au-delà de la troisième année à compter de l’expiration de la durée normale de la formation prévue pour obtenir le diplôme de troisième cycle de médecine, préparé par l’étudiant (article R.4131-2 du code de la santé publique).",
+            "url": "https://conseil69.ordre.medecin.fr/sites/default/files/documents/Questionnaire%20demande%20de%20licence%20de%20remplacement.pdf"
+          },
+          {
+            "texte": "Si vous avez répondu par l’affirmative à ces deux questions, vous devez être inscrit au Tableau. En conséquence, vous ne pouvez pas obtenir une licence de remplacement.",
+            "url": "https://conseil69.ordre.medecin.fr/sites/default/files/documents/Questionnaire%20demande%20de%20licence%20de%20remplacement.pdf"
+          }
+        ]
+      },
+      "sources": [
+        "https://conseil69.ordre.medecin.fr/licence-de-remplacement",
+        "https://conseil69.ordre.medecin.fr/sites/default/files/documents/Questionnaire%20demande%20de%20licence%20de%20remplacement.pdf",
+        "https://conseil69.ordre.medecin.fr/inscription-dr-junior",
+        "https://conseil69.ordre.medecin.fr/contactez-nous",
+        "https://conseil69.ordre.medecin.fr/remplacement",
+        "https://conseil69.ordre.medecin.fr/etudiants",
+        "https://conseil69.ordre.medecin.fr/sitemap"
+      ]
+    },
+    {
+      "departement": "42",
+      "nom_conseil": "Conseil départemental de l'Ordre des médecins de la Loire",
+      "site": "https://conseil42.ordre.medecin.fr/",
+      "page_licence": "https://conseil42.ordre.medecin.fr/formalites",
+      "canal": {
+        "valeur": "Première demande : sur rendez-vous pris par téléphone au secrétariat (04 77 59 11 11), dépôt et vérification des pièces lors du rendez-vous. Renouvellement : par courrier postal.",
+        "citations": [
+          {
+            "texte": "Pour déposer une demande de licence de remplacement, merci de prendre rendez-vous auprès du secrétariat au 04 77 59 11 11.",
+            "url": "https://conseil42.ordre.medecin.fr/formalites"
+          },
+          {
+            "texte": "Un rendez-vous sera alors fixé pour collecter et vérifier les pièces administratives.",
+            "url": "https://conseil42.ordre.medecin.fr/formalites"
+          },
+          {
+            "texte": "Pour renouveler votre licence de remplacement, merci de nous adresser par courrier postal :",
+            "url": "https://conseil42.ordre.medecin.fr/sites/default/files/documents/Formalit%C3%A9s%20Licence%20de%20remplacement.pdf"
+          }
+        ],
+        "note": "Pas de page dédiée : la licence est une rubrique de la page « Formalités ». Le PDF des formalités nomme une personne du secrétariat (nom non repris ici) et donne des créneaux : lundi, mercredi, jeudi 9 h-17 h, vendredi 9 h-12 h."
+      },
+      "email": {
+        "valeur": "cd.42@ordre.medecin.fr (adresse générale ; aucune adresse dédiée à la licence publiée)",
+        "citations": [
+          {
+            "texte": "cd.42@ordre.medecin.fr",
+            "url": "https://conseil42.ordre.medecin.fr/contactez-nous"
+          }
+        ]
+      },
+      "telephone": {
+        "valeur": "04 77 59 11 11 (fax publié : 04 77 57 04 27)",
+        "citations": [
+          {
+            "texte": "0477591111",
+            "url": "https://conseil42.ordre.medecin.fr/contactez-nous"
+          },
+          {
+            "texte": "Fax 04 77 57 04 27",
+            "url": "https://conseil42.ordre.medecin.fr/sites/default/files/documents/Formalit%C3%A9s%20Licence%20de%20remplacement.pdf"
+          }
+        ]
+      },
+      "adresse_postale": {
+        "valeur": "8 rue de l'Artisanat, 42270 Saint-Priest-en-Jarez",
+        "citations": [
+          {
+            "texte": "8 RUE DE L'ARTISANAT 42270 SAINT-PRIEST-EN-JAREZ",
+            "url": "https://conseil42.ordre.medecin.fr/contactez-nous"
+          }
+        ]
+      },
+      "horaires_accueil": {
+        "valeur": "Lundi à jeudi 9 h-17 h, vendredi 9 h-12 h",
+        "citations": [
+          {
+            "texte": "Lundi de 09h à 17h",
+            "url": "https://conseil42.ordre.medecin.fr/contactez-nous"
+          },
+          {
+            "texte": "Vendredi de 09h à 12h",
+            "url": "https://conseil42.ordre.medecin.fr/contactez-nous"
+          }
+        ]
+      },
+      "formulaire": {
+        "valeur": "https://conseil42.ordre.medecin.fr/sites/default/files/documents/Questionnaire%20demande%20licence%20de%20remplacement.pdf",
+        "citations": [
+          {
+            "texte": "Questionnaire demande licence de remplacement.pdf",
+            "url": "https://conseil42.ordre.medecin.fr/formalites"
+          }
+        ],
+        "note": "PDF à imprimer (questionnaire CNOM, édition 03/2012)."
+      },
+      "pieces": {
+        "valeur": [
+          "L'original de l'attestation de la faculté de médecine de Saint-Étienne mentionnant la validation des semestres",
+          "2 photos d'identité identiques 35 x 45 mm",
+          "Copie du certificat de scolarité de l'année en cours",
+          "Copie recto-verso de la carte d'identité ou du passeport",
+          "Formulaire de demande complété",
+          "Phrase manuscrite sur le questionnaire (attestation sur l'honneur reproduite à la main)",
+          "Diplôme de base UE/EEE : copie du titre et traduction (ou attestation récente) + attestation article 24 de la directive 2005/36/CE"
+        ],
+        "citations": [
+          {
+            "texte": "L’original de l’attestation délivrée par la Faculté de Médecine de Saint-Etienne mentionnant la validation de vos semestres",
+            "url": "https://conseil42.ordre.medecin.fr/sites/default/files/documents/Formalit%C3%A9s%20Licence%20de%20remplacement.pdf"
+          },
+          {
+            "texte": "2 photographies d’identité identiques format 35 x 45 mm",
+            "url": "https://conseil42.ordre.medecin.fr/sites/default/files/documents/Formalit%C3%A9s%20Licence%20de%20remplacement.pdf"
+          },
+          {
+            "texte": "Copie de votre certificat de scolarité pour l’année universitaire en cours",
+            "url": "https://conseil42.ordre.medecin.fr/sites/default/files/documents/Formalit%C3%A9s%20Licence%20de%20remplacement.pdf"
+          },
+          {
+            "texte": "Copie recto-verso de votre carte d’identité ou de votre passeport en cours de validité",
+            "url": "https://conseil42.ordre.medecin.fr/sites/default/files/documents/Formalit%C3%A9s%20Licence%20de%20remplacement.pdf"
+          },
+          {
+            "texte": "Formulaire de demande de licence de remplacement complété",
+            "url": "https://conseil42.ordre.medecin.fr/sites/default/files/documents/Formalit%C3%A9s%20Licence%20de%20remplacement.pdf"
+          },
+          {
+            "texte": "J’atteste sur l’honneur la véracité des déclarations ci-dessus (reproduire à la main et signer).",
+            "url": "https://conseil42.ordre.medecin.fr/sites/default/files/documents/Questionnaire%20demande%20licence%20de%20remplacement.pdf"
+          }
+        ],
+        "note": "Casier judiciaire : non demandé pour la licence (les formulaires de casier de la page concernent l'inscription au Tableau)."
+      },
+      "date_fin": {
+        "valeur": null,
+        "citations": [],
+        "note": "Aucune date de fin de validité publiée par le conseil de la Loire."
+      },
+      "delai": {
+        "valeur": null,
+        "citations": [],
+        "note": "Aucun délai publié."
+      },
+      "frais": {
+        "valeur": "aucun annoncé",
+        "citations": []
+      },
+      "renouvellement": {
+        "valeur": "Par courrier postal : original de la licence périmée + certificat de scolarité de l'année en cours. Pas de date limite annoncée.",
+        "citations": [
+          {
+            "texte": "Pour renouveler votre licence de remplacement, merci de nous adresser par courrier postal : L’original de votre licence de remplacement périmée Votre certificat de scolarité pour l’année universitaire en cours",
+            "url": "https://conseil42.ordre.medecin.fr/sites/default/files/documents/Formalit%C3%A9s%20Licence%20de%20remplacement.pdf"
+          }
+        ]
+      },
+      "docteur_junior": {
+        "valeur": "Inscription au Tableau spécial dématérialisée via Mon Espace Médecin, puis entretien confraternel avec le conseiller rapporteur et passage en séance plénière. Rien sur la licence d'un docteur junior.",
+        "citations": [
+          {
+            "texte": "L’inscription sur le Tableau spécial de l’Ordre des médecins en qualité de Docteur Junior est totalement dématérialisée.",
+            "url": "https://conseil42.ordre.medecin.fr/formalites"
+          },
+          {
+            "texte": "Une fois votre dossier complet, vous serez convié(e) à un entretien confraternel avec le Conseiller rapporteur.",
+            "url": "https://conseil42.ordre.medecin.fr/formalites"
+          }
+        ]
+      },
+      "disponibilite": {
+        "valeur": null,
+        "citations": [],
+        "note": "Rien de publié."
+      },
+      "facs": {
+        "valeur": "Faculté de médecine de Saint-Étienne (seule faculté citée, dans la liste des pièces). Rien sur le conseil compétent (faculté, stage, domicile).",
+        "citations": [
+          {
+            "texte": "L’original de l’attestation délivrée par la Faculté de Médecine de Saint-Etienne mentionnant la validation de vos semestres",
+            "url": "https://conseil42.ordre.medecin.fr/sites/default/files/documents/Formalit%C3%A9s%20Licence%20de%20remplacement.pdf"
+          }
+        ]
+      },
+      "autres": {
+        "valeur": [
+          "Rendez-vous obligatoire pour une première demande (pièces vérifiées sur place).",
+          "Déclaration des remplacements : en ligne via Mon Espace / Mon dossier ordinal / module Remplacement ; plus de papier depuis le 1er mai 2026.",
+          "En cas de déménagement : mettre à jour ses coordonnées dans l'espace médecin.",
+          "Le PDF des formalités cite encore un ancien site, www.ordre-medecins-loire.com."
+        ],
+        "citations": [
+          {
+            "texte": "A partir du 1er Mai 2026, plus aucun remplacement en version papier ne sera accepté.",
+            "url": "https://conseil42.ordre.medecin.fr/formalites"
+          },
+          {
+            "texte": "Rendez-vous sur \"Mon espace\", puis dans \"Mon dossier ordinal\", puis sur le module \"Remplacement\".",
+            "url": "https://conseil42.ordre.medecin.fr/formalites"
+          },
+          {
+            "texte": "N.B. : Aucune autorisation ou aucun renouvellement d’autorisation ne peut être délivré au-delà de la troisième année à compter de l’expiration de la durée normale de la formation prévue pour obtenir le diplôme de troisième cycle de médecine, préparé par l’étudiant (article R.4131-2 du code de la santé publique).",
+            "url": "https://conseil42.ordre.medecin.fr/sites/default/files/documents/Questionnaire%20demande%20licence%20de%20remplacement.pdf"
+          }
+        ]
+      },
+      "sources": [
+        "https://conseil42.ordre.medecin.fr/formalites",
+        "https://conseil42.ordre.medecin.fr/sites/default/files/documents/Formalit%C3%A9s%20Licence%20de%20remplacement.pdf",
+        "https://conseil42.ordre.medecin.fr/sites/default/files/documents/Questionnaire%20demande%20licence%20de%20remplacement.pdf",
+        "https://conseil42.ordre.medecin.fr/contactez-nous",
+        "https://conseil42.ordre.medecin.fr/",
+        "https://conseil42.ordre.medecin.fr/sitemap"
+      ],
+      "note_site": "Les adresses /licence-de-remplacement, /remplacement et /etudiants renvoient une 404 sur ce site : la seule page est /formalites."
+    },
+    {
+      "departement": "38",
+      "nom_conseil": "Conseil départemental de l'Ordre des médecins de l'Isère",
+      "site": "https://conseil38.ordre.medecin.fr/",
+      "page_licence": "https://conseil38.ordre.medecin.fr/licence-de-remplacement",
+      "canal": {
+        "valeur": "Entièrement dématérialisé : messagerie sécurisée de Mon Espace Médecin (monespace.medecin.fr), première demande comme renouvellement.",
+        "citations": [
+          {
+            "texte": "LA PROCÉDURE DE LICENCE DE REMPLACEMENT EST ENTIÈREMENT DÉMATÉRIALISÉE",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "à transmettre via la messagerie sécurisée de MON ESPACE MÉDECIN.",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          }
+        ]
+      },
+      "email": {
+        "valeur": "cd.38@ordre.medecin.fr (adresse générale ; aucune adresse dédiée à la licence publiée)",
+        "citations": [
+          {
+            "texte": "cd.38@ordre.medecin.fr",
+            "url": "https://conseil38.ordre.medecin.fr/contactez-nous"
+          }
+        ],
+        "note": "Le dépôt se fait par la messagerie de Mon Espace Médecin, pas par e-mail."
+      },
+      "telephone": {
+        "valeur": "04 76 51 56 00",
+        "citations": [
+          {
+            "texte": "0476515600",
+            "url": "https://conseil38.ordre.medecin.fr/contactez-nous"
+          }
+        ]
+      },
+      "adresse_postale": {
+        "valeur": "1 A boulevard de la Chantourne, CS 20100, 38701 La Tronche Cedex",
+        "citations": [
+          {
+            "texte": "1 A BOULEVARD DE LA CHANTOURNE CS20100 38701 LA TRONCHE CEDEX",
+            "url": "https://conseil38.ordre.medecin.fr/contactez-nous"
+          }
+        ]
+      },
+      "horaires_accueil": {
+        "valeur": "Lundi à jeudi 8 h 30-12 h 30 et 13 h 15-17 h, vendredi 8 h 30-12 h 30",
+        "citations": [
+          {
+            "texte": "Lundi de 08h30 à 12h30 puis de 13h15 à 17h",
+            "url": "https://conseil38.ordre.medecin.fr/contactez-nous"
+          },
+          {
+            "texte": "Vendredi de 08h30 à 12h30",
+            "url": "https://conseil38.ordre.medecin.fr/contactez-nous"
+          }
+        ]
+      },
+      "formulaire": {
+        "valeur": "https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf",
+        "citations": [
+          {
+            "texte": "le questionnaire de demande de licence de remplacement rempli et signé ⚠ Pensez bien à reproduire la phrase manuscrite.",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          }
+        ],
+        "note": "Le lien de la page pointe vers le questionnaire PDF du Conseil national (http, redirigé en https)."
+      },
+      "pieces": {
+        "valeur": [
+          "2 photos d'identité aux normes, au format PDF",
+          "1 photocopie de pièce d'identité certifiée conforme par l'interne",
+          "1 certificat de scolarité de la faculté de médecine de Grenoble pour l'année en cours",
+          "Le questionnaire rempli et signé, avec la phrase manuscrite",
+          "1 attestation de la faculté de médecine mentionnant les semestres validés"
+        ],
+        "citations": [
+          {
+            "texte": "- 2 photos d’identité conformes aux normes en vigueur au format pdf",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "- 1 photocopie d’une pièce d’identité en cours de validité, certifiée conforme à l’original par l’intéressé",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "- 1 certificat de scolarité par la faculté de médecine de Grenoble pour l’année universitaire en cours",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "- le questionnaire de demande de licence de remplacement rempli et signé ⚠ Pensez bien à reproduire la phrase manuscrite.",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "- 1 attestation de la Faculté de Médecine mentionnant vos semestres validés.",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          }
+        ],
+        "note": "Casier judiciaire : non demandé."
+      },
+      "date_fin": {
+        "valeur": "30 novembre de chaque année",
+        "citations": [
+          {
+            "texte": "Les licences de remplacements sont valides jusqu’au 30 novembre de chaque année.",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          }
+        ]
+      },
+      "delai": {
+        "valeur": null,
+        "citations": [],
+        "note": "Aucun délai de traitement publié."
+      },
+      "frais": {
+        "valeur": "aucun annoncé",
+        "citations": []
+      },
+      "renouvellement": {
+        "valeur": "Certificat de scolarité de l'année en cours + une photo scannée en PDF, via la messagerie de Mon Espace Médecin, dès réception du nouveau certificat.",
+        "citations": [
+          {
+            "texte": "VOUS DEMANDEZ LE RENOUVELLEMENT DE VOTRE LICENCE Documents à fournir : - le certificat de scolarité de l'année universitaire en cours - une photo d'identité scannée au format pdf",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "Veillez à en demander le renouvellement dès obtention de votre nouveau certificat de scolarité.",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          }
+        ]
+      },
+      "docteur_junior": {
+        "valeur": "Tableau spécial au CDOM du département du CHU de rattachement, dans les 3 mois de la nomination, via Mon Espace Médecin ; inscription à renouveler chaque année. Le statut de docteur junior ne dispense pas de la licence pour remplacer.",
+        "citations": [
+          {
+            "texte": "ATTENTION, votre statut de Docteur Junior ne vous dispense pas d’une licence de remplacement pour l’activité de remplacement.",
+            "url": "https://conseil38.ordre.medecin.fr/docteur-junior"
+          },
+          {
+            "texte": "La demande d’inscription doit être IMPERATIVEMENT faite dans les 3 mois de la nomination en qualité de docteur junior.",
+            "url": "https://conseil38.ordre.medecin.fr/docteur-junior"
+          },
+          {
+            "texte": "Cette inscription vaut pour une année, et devra être reconduite tous les ans jusqu’à la validation de la phase de consolidation du 3e cycle.",
+            "url": "https://conseil38.ordre.medecin.fr/docteur-junior"
+          }
+        ]
+      },
+      "disponibilite": {
+        "valeur": null,
+        "citations": [],
+        "note": "Rien de publié."
+      },
+      "facs": {
+        "valeur": "Conseil compétent : celui du lieu de la faculté ou de l'hôpital où l'étudiant a des fonctions hospitalières. Faculté citée : Grenoble.",
+        "citations": [
+          {
+            "texte": "Le remplaçant étudiant doit demander une licence de remplacement au président du Conseil départemental de l'Ordre du lieu de la faculté ou de l'hôpital où il remplit des fonctions hospitalières.",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "1 certificat de scolarité par la faculté de médecine de Grenoble pour l’année universitaire en cours",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          }
+        ]
+      },
+      "autres": {
+        "valeur": [
+          "Licence remise par recommandé avec AR ou en main propre au siège sur présentation d'une pièce d'identité.",
+          "Ne pas s'engager dans un remplacement avant d'avoir la licence.",
+          "Changement de coordonnées : seulement via Mon Espace Médecin ou sur place, pas par e-mail ni téléphone.",
+          "Contrats de remplacement à établir sur Mon Espace Médecin.",
+          "Types de remplacements permis : même spécialité, occasionnels ou de longue durée jusqu'à 3 mois renouvelable une fois, réguliers de courte durée, salariés.",
+          "Licence caduque une fois thésé et titulaire du DES : inscription au Tableau (département de résidence personnelle si exercice limité aux remplacements)."
+        ],
+        "citations": [
+          {
+            "texte": "Votre licence vous sera délivrée par courrier recommandé avec AR ou remis en main propre au siège de notre Conseil après présentation de votre pièce d'identité.",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "Nous vous recommandons de ne pas vous engager dans un remplacement avant d'avoir obtenu la licence de remplacement.",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "Aucune demande de modification ne sera prise en compte par mail ou par téléphone.",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "Des remplacements occasionnels ou de longue durée pour une période pouvant aller jusqu'à 3 mois éventuellement renouvelable une fois.",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          },
+          {
+            "texte": "dans le département de votre résidence personnelle, si vous avez un exercice libéral limité aux remplacements",
+            "url": "https://conseil38.ordre.medecin.fr/licence-de-remplacement"
+          }
+        ]
+      },
+      "sources": [
+        "https://conseil38.ordre.medecin.fr/licence-de-remplacement",
+        "https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf",
+        "https://conseil38.ordre.medecin.fr/docteur-junior",
+        "https://conseil38.ordre.medecin.fr/contactez-nous",
+        "https://conseil38.ordre.medecin.fr/vous-etes-etudiants",
+        "https://conseil38.ordre.medecin.fr/1ere-inscription-au-cdom38"
+      ]
+    },
+    {
+      "departement": "63",
+      "nom_conseil": "Conseil départemental de l'Ordre des médecins du Puy-de-Dôme",
+      "site": "https://conseil63.ordre.medecin.fr/",
+      "page_licence": "https://conseil63.ordre.medecin.fr/la-licence-de-remplacement",
+      "canal": {
+        "valeur": null,
+        "citations": [
+          {
+            "texte": "Il faut remplir un certain nombre de critères (voir tableau critères) et prendre contact avec le Conseil départemental de l'Ordre situé dans le même département que la faculté dans laquelle l'étudiant est inscrit.",
+            "url": "https://conseil63.ordre.medecin.fr/la-licence-de-remplacement"
+          },
+          {
+            "texte": "Le conseil de l'Ordre fait alors remplir à l'étudiant un questionnaire.",
+            "url": "https://conseil63.ordre.medecin.fr/la-licence-de-remplacement"
+          }
+        ],
+        "note": "Canal d'envoi NON publié : la page dit seulement « prendre contact » avec le conseil (ni courrier, ni en ligne, ni rendez-vous précisés). Le PDF des pièces renvoie au secrétariat par téléphone pour tout renseignement."
+      },
+      "email": {
+        "valeur": "cd.63@ordre.medecin.fr (adresse générale ; aucune adresse dédiée à la licence publiée)",
+        "citations": [
+          {
+            "texte": "cd.63@ordre.medecin.fr",
+            "url": "https://conseil63.ordre.medecin.fr/contactez-nous"
+          }
+        ]
+      },
+      "telephone": {
+        "valeur": "04 73 92 88 74",
+        "citations": [
+          {
+            "texte": "0473928874",
+            "url": "https://conseil63.ordre.medecin.fr/contactez-nous"
+          },
+          {
+            "texte": "Nous vous rappelons que notre secrétariat est à votre disposition pour tout renseignement complémentaire au 04 73 92 88 74",
+            "url": "https://conseil63.ordre.medecin.fr/sites/default/files/documents/Liste%20des%20documents%20pour%20licence.pdf"
+          }
+        ]
+      },
+      "adresse_postale": {
+        "valeur": "655 avenue de l'Europe, 63110 Beaumont (la fiche docteur junior ajoute : CS 90007, 63110 Beaumont Cedex)",
+        "citations": [
+          {
+            "texte": "655 avenue de l'Europe 63110 BEAUMONT",
+            "url": "https://conseil63.ordre.medecin.fr/contactez-nous"
+          },
+          {
+            "texte": "655 avenue de l’Europe CS 90007 63110 BEAUMONT CEDEX",
+            "url": "https://conseil63.ordre.medecin.fr/sites/default/files/documents/T%C3%A9l%C3%A9chargement%20de%20la%20fiche%20explicative.pdf"
+          }
+        ]
+      },
+      "horaires_accueil": {
+        "valeur": "Lundi, mercredi, jeudi 9 h-17 h 30 ; mardi 9 h-18 h ; vendredi 9 h-12 h 30 et 14 h-17 h",
+        "citations": [
+          {
+            "texte": "Lundi de 09h à 17h30",
+            "url": "https://conseil63.ordre.medecin.fr/contactez-nous"
+          },
+          {
+            "texte": "Mardi de 09h à 18h",
+            "url": "https://conseil63.ordre.medecin.fr/contactez-nous"
+          },
+          {
+            "texte": "Vendredi de 09h à 12h30 puis de 14h à 17h",
+            "url": "https://conseil63.ordre.medecin.fr/contactez-nous"
+          }
+        ]
+      },
+      "formulaire": {
+        "valeur": "https://conseil63.ordre.medecin.fr/sites/default/files/documents/Questionnaire%20de%20demande%20de%20licence%20de%20remplacement.pdf",
+        "citations": [
+          {
+            "texte": "Questionnaire de demande de licence de remplacement.pdf",
+            "url": "https://conseil63.ordre.medecin.fr/la-licence-de-remplacement"
+          }
+        ],
+        "note": "PDF à imprimer (questionnaire CNOM, édition 03/2012). Également publiés : liste des pièces (PDF scanné) et tableau des critères par DES (CNOM, maj. oct. 2014)."
+      },
+      "pieces": {
+        "valeur": [
+          "Le questionnaire complété et signé, avec la mention manuscrite au-dessus de la signature",
+          "Un document prouvant la validation du 2e cycle (DFASM) délivré par la faculté",
+          "Un certificat de scolarité de l'année en cours",
+          "La validation des semestres (document de la faculté)",
+          "Une copie de la carte d'identité (recto-verso) ou du passeport",
+          "2 photos",
+          "2e cycle validé dans l'UE/EEE : copie du titre de formation de base et traduction (ou attestation récente) + attestation article 24 de la directive 2005/36/CE"
+        ],
+        "citations": [
+          {
+            "texte": ". Le questionnaire de demande de licence dûment complété et signé (attention à bien inscrire la mention manuscrite au-dessus de la signature)",
+            "url": "https://conseil63.ordre.medecin.fr/sites/default/files/documents/Liste%20des%20documents%20pour%20licence.pdf"
+          },
+          {
+            "texte": ". Un document prouvant la validation du 2ème cycle des études médicales délivré par la Faculté (diplôme de formation approfondie en sciences médicales)",
+            "url": "https://conseil63.ordre.medecin.fr/sites/default/files/documents/Liste%20des%20documents%20pour%20licence.pdf"
+          },
+          {
+            "texte": ". Un certificat de scolarité délivré par la Faculté pour l’année en cours",
+            "url": "https://conseil63.ordre.medecin.fr/sites/default/files/documents/Liste%20des%20documents%20pour%20licence.pdf"
+          },
+          {
+            "texte": ". La validation des semestres (document délivré par la Faculté)",
+            "url": "https://conseil63.ordre.medecin.fr/sites/default/files/documents/Liste%20des%20documents%20pour%20licence.pdf"
+          },
+          {
+            "texte": ". Une copie de votre carte d’identité (recto-verso) ou de votre passeport",
+            "url": "https://conseil63.ordre.medecin.fr/sites/default/files/documents/Liste%20des%20documents%20pour%20licence.pdf"
+          },
+          {
+            "texte": ". et 2 photos",
+            "url": "https://conseil63.ordre.medecin.fr/sites/default/files/documents/Liste%20des%20documents%20pour%20licence.pdf"
+          }
+        ],
+        "note": "Liste lue sur un PDF scanné (image), citations transcrites. Casier judiciaire : non demandé."
+      },
+      "date_fin": {
+        "valeur": "15 novembre de chaque année (année universitaire)",
+        "citations": [
+          {
+            "texte": "Elle est valable pour l'année universitaire (jusqu'au 15 novembre de chaque année).",
+            "url": "https://conseil63.ordre.medecin.fr/la-licence-de-remplacement"
+          }
+        ],
+        "note": "Date différente du 30 novembre affiché par d'autres conseils : à confirmer auprès du conseil."
+      },
+      "delai": {
+        "valeur": null,
+        "citations": [],
+        "note": "Aucun délai publié."
+      },
+      "frais": {
+        "valeur": "aucun annoncé",
+        "citations": []
+      },
+      "renouvellement": {
+        "valeur": "À chaque nouvelle inscription à la fac, auprès du conseil qui a délivré la première licence, en signalant tout changement de coordonnées. La liste des pièces du renouvellement n'est PAS publiée (la phrase annonce « les pièces suivantes » sans les lister).",
+        "citations": [
+          {
+            "texte": "ATTENTION : il est impératif de renouveler votre licence à chaque nouvelle inscription à la fac",
+            "url": "https://conseil63.ordre.medecin.fr/la-licence-de-remplacement"
+          },
+          {
+            "texte": "Pour obtenir le renouvellement d'une licence de remplacement, il faut adresser au Conseil départemental de l'Ordre qui vous a délivré votre première licence, les pièces suivantes en précisant si vous avez changé de coordonnées (postale et téléphoniques).",
+            "url": "https://conseil63.ordre.medecin.fr/la-licence-de-remplacement"
+          }
+        ]
+      },
+      "docteur_junior": {
+        "valeur": "Inscription au Tableau spécial uniquement au CDOM du département du CHU de nomination (Puy-de-Dôme pour Clermont), dans les 3 mois de la nomination, pré-inscription en ligne sur Mon Espace puis rendez-vous et entretien avec un conseiller rapporteur ; à reconduire tous les ans. Rien sur la licence d'un docteur junior.",
+        "citations": [
+          {
+            "texte": "Nous vous rappelons que l'inscription en qualité de Docteur Junior ne doit se faire uniquement auprès du Conseil Départemental de l'Ordre des Médecins du département de votre CHU de nomination.",
+            "url": "https://conseil63.ordre.medecin.fr/inscription-dr-junior"
+          },
+          {
+            "texte": "L'inscription Docteur Junior vaut pour une année dès la nomination Dr Junior par le CHU.",
+            "url": "https://conseil63.ordre.medecin.fr/inscription-dr-junior"
+          },
+          {
+            "texte": "Elle doit être faite dans les 3 mois suivant votre nomination.",
+            "url": "https://conseil63.ordre.medecin.fr/sites/default/files/documents/T%C3%A9l%C3%A9chargement%20de%20la%20fiche%20explicative.pdf"
+          },
+          {
+            "texte": "b) Vous serez reçu en entretien par un conseiller « rapporteur » qui présentera ensuite votre dossier au prochain Conseil Plénier.",
+            "url": "https://conseil63.ordre.medecin.fr/sites/default/files/documents/T%C3%A9l%C3%A9chargement%20de%20la%20fiche%20explicative.pdf"
+          }
+        ]
+      },
+      "disponibilite": {
+        "valeur": null,
+        "citations": [],
+        "note": "Rien de publié."
+      },
+      "facs": {
+        "valeur": "Conseil compétent : celui du département de la faculté où l'étudiant est inscrit. Faculté de Clermont-Ferrand nommée seulement dans la fiche docteur junior.",
+        "citations": [
+          {
+            "texte": "prendre contact avec le Conseil départemental de l'Ordre situé dans le même département que la faculté dans laquelle l'étudiant est inscrit.",
+            "url": "https://conseil63.ordre.medecin.fr/la-licence-de-remplacement"
+          },
+          {
+            "texte": "c'est la faculté de Médecine de Clermont qui vous donnera votre DES",
+            "url": "https://conseil63.ordre.medecin.fr/sites/default/files/documents/T%C3%A9l%C3%A9chargement%20de%20la%20fiche%20explicative.pdf"
+          }
+        ]
+      },
+      "autres": {
+        "valeur": [
+          "Numéro de licence = numéro du questionnaire ; il figure sur le contrat de remplacement (3 exemplaires : remplacé, étudiant, conseil où l'on remplace).",
+          "Immatriculation Urssaf dans les 8 jours du premier remplacement et assurance RCP.",
+          "Perte ou vol : contacter le conseil pour un duplicata.",
+          "Période maximale de remplacement : durée du DES + 3 ans.",
+          "Remplacements salariés en établissement privé possibles avec licence en cours de validité ; contrat à communiquer au conseil du médecin remplacé."
+        ],
+        "citations": [
+          {
+            "texte": "Il devra comporter un certain nombre d'informations dont le numéro de licence, qui correspond au numéro de questionnaire rempli.",
+            "url": "https://conseil63.ordre.medecin.fr/la-licence-de-remplacement"
+          },
+          {
+            "texte": "demander son immatriculation dans les 8 jours qui suivent le premier remplacement et s'adresser au Centre de formation des entreprises (CFE) de l'Urssaf,",
+            "url": "https://conseil63.ordre.medecin.fr/la-licence-de-remplacement"
+          },
+          {
+            "texte": "Il faut immédiatement contacter le conseil de l'Ordre qui vous délivrera un duplicata de votre licence.",
+            "url": "https://conseil63.ordre.medecin.fr/la-licence-de-remplacement"
+          },
+          {
+            "texte": "A cette durée, s’ajoute un délai de 3 ans qui correspond au délai maximal imparti pour la soutenance de la thèse.",
+            "url": "https://conseil63.ordre.medecin.fr/la-licence-de-remplacement"
+          },
+          {
+            "texte": "Le contrat doit être communiqué par l'étudiant au Conseil départemental où est inscrit le médecin remplacé, dès lors qu'en vertu de la réglementation en vigueur c'est ce Conseil qui autorise le remplacement.",
+            "url": "https://conseil63.ordre.medecin.fr/activite-salariee-des-etudiants"
+          }
+        ]
+      },
+      "sources": [
+        "https://conseil63.ordre.medecin.fr/la-licence-de-remplacement",
+        "https://conseil63.ordre.medecin.fr/sites/default/files/documents/Liste%20des%20documents%20pour%20licence.pdf",
+        "https://conseil63.ordre.medecin.fr/sites/default/files/documents/Questionnaire%20de%20demande%20de%20licence%20de%20remplacement.pdf",
+        "https://conseil63.ordre.medecin.fr/sites/default/files/documents/Tableau%20des%20crit%C3%A8res%20pour%20obtenir%20une%20licence%20de%20remplacement.pdf",
+        "https://conseil63.ordre.medecin.fr/inscription-dr-junior",
+        "https://conseil63.ordre.medecin.fr/sites/default/files/documents/T%C3%A9l%C3%A9chargement%20de%20la%20fiche%20explicative.pdf",
+        "https://conseil63.ordre.medecin.fr/contactez-nous",
+        "https://conseil63.ordre.medecin.fr/activite-salariee-des-etudiants",
+        "https://conseil63.ordre.medecin.fr/sitemap"
+      ]
+    }
+  ]
+}
