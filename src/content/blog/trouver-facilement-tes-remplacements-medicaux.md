@@ -2,7 +2,7 @@
 title: "Trouver un remplacement médical : où chercher"
 description: "Licence en poche ? Où chercher tes remplacements, quels critères vérifier, et les démarches à faire avant de dire oui puis après ton premier rempla."
 pubDate: "2025-10-06"
-updatedDate: "2026-09-25"
+updatedDate: "2026-12-02"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Fiche Pratique"
@@ -62,7 +62,7 @@ Bravo, tu as ta [licence de remplacement](/blog/obtenir-sa-licence-de-remplaceme
 
 Tu as trouvé la bonne annonce ? Quatre vérifications avant de t'engager :
 
-✅ **Ta licence est à jour** : elle expire à une date fixée par ton conseil départemental, souvent le 15 novembre — [tout sur la licence](/blog/obtenir-sa-licence-de-remplacement).\
+✅ **Ta licence est à jour** : elle expire à une date fixée par ton conseil départemental, souvent le 30 novembre — [tout sur la licence](/blog/obtenir-sa-licence-de-remplacement).\
 ✅ **Un contrat écrit**, signé avant le premier jour, avec la rétrocession, les dates et la clause de non-réinstallation — [la checklist du contrat](/blog/signer-contrat-remplacement).\
 ✅ **Le remplacé prévient l'Ordre** avant le remplacement ; si tu n'es pas thésé(e), il demande aussi l'autorisation.\
 ✅ **Ton assurance RCP** est active : elle est obligatoire dès que tu exerces en libéral.
