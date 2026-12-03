@@ -313,6 +313,9 @@ const misAJour = updatedDate && updatedDate.getTime() > pubDate.getTime() ? upda
    masqué à l'œil (classe `sr`). */
 const flecheDroite =
   '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+/* Le bouton d'outil (§ 9.ib) : un repère de lieu (« ta fac »). */
+const iconeOutil =
+  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
 const iconeTelechargement =
   '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>';
 /* Un mot et la ponctuation qui le suit après une espace (? ! : ; / »), ou le
@@ -404,6 +407,11 @@ const croix =
             <a href={guide.pdf} target="_blank" rel="noopener" type="application/pdf" data-telechargement-guide={guide.nom} data-placement="haut" data-ph="blog_guide_download_haut" class="btn btn-brand guide-btn">
               <Fragment set:html={iconeTelechargement} />Télécharger le guide (PDF)
             </a>
+            {guide.outil && (
+              <a href={guide.outil.href} data-placement="haut" data-ph="blog_outil_haut" class="btn btn-line guide-btn">
+                <Fragment set:html={iconeOutil} />{guide.outil.texte}
+              </a>
+            )}
           </div>
         )}
         {/* La ligne de confiance : les mêmes mots, réordonnés par la feuille (date, durée,
@@ -521,6 +529,11 @@ const croix =
             <a href={guide.pdf} target="_blank" rel="noopener" type="application/pdf" data-telechargement-guide={guide.nom} data-placement="bas" data-ph="blog_guide_download_bas" class="btn btn-brand guide-btn">
               <Fragment set:html={iconeTelechargement} />Télécharger le guide (PDF)
             </a>
+            {guide.outil && (
+              <a href={guide.outil.href} data-placement="bas" data-ph="blog_outil_bas" class="btn btn-line guide-btn">
+                <Fragment set:html={iconeOutil} />{guide.outil.texte}
+              </a>
+            )}
           </div>
         )}
         {/* Fin réelle du TEXTE — et non le bas de la page : le partage, le bloc

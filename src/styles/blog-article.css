@@ -113,7 +113,7 @@
 .fiche .guide-jour { flex-basis: 100%; margin: 0; font-size: 0.9375rem; line-height: 1.4; color: var(--ink-2); }
 .fiche .guide-btn { gap: 10px; }
 .fiche .guide-btn svg { flex: none; }
-.fiche .corps .guide-bas { margin: 32px 0 8px; }
+.fiche .corps .guide-bas { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 32px 0 8px; }
 .fiche .corps .guide-bas .guide-btn { color: var(--ink); text-decoration: none; font-weight: var(--tb); }
 @media (max-width: 559px) { .fiche .guide-btn { width: 100%; } }
 
