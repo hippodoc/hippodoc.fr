@@ -255,7 +255,10 @@ export function ConclusionCard({ comparison, formData, bascule, marge, partie = 
       alerts.push({
         type: 'info',
         icon: CalendarClock,
-        message: `Tes deux premières années, la complémentaire de la CARMF n'est pas due. Elle arrive la 3e année, calculée sur tes revenus de l'avant-dernière année\u00a0: environ ${euros(aVenir)}/an à ces revenus.`,
+        // § 9.if : la règle entière (CARMF, « La CARMF en 2026 » : « sauf si vous êtes âgé de plus de
+        // 40 ans au début de votre activité libérale »), et pourquoi le simulateur de l'Urssaf, qui
+        // ne l'applique pas, trouve plus de cotisations.
+        message: `Tes deux premières années, la complémentaire de la CARMF n'est pas due (sauf si tu as commencé après 40\u00a0ans). Elle arrive la 3e année, calculée sur tes revenus de l'avant-dernière année\u00a0: environ ${euros(aVenir)}/an à ces revenus. Le simulateur de l'Urssaf n'applique pas cette règle\u00a0: il trouve plus de cotisations.`,
       });
     }
   }

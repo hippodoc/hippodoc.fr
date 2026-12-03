@@ -16697,6 +16697,32 @@ pu se faire ce jour (Vercel répondait par sa vérification anti-robots, `x-verc
 challenge`, aux requêtes en série) : les deux textes modifiés ne sont dans aucun HTML du build,
 seulement dans le script de l'îlot (`SimulateurApp.*.js`), comme le reste de la conclusion.
 
+### 9.if Simulateur : pourquoi le simulateur de l'Urssaf trouve plus en début d'activité (3 décembre 2026)
+
+Le propriétaire a comparé le simulateur de l'Urssaf et le nôtre avec les mêmes chiffres (40 000 €
+de recettes, 2 000 € de charges) : 11 712 € de cotisations chez l'Urssaf, 8 000 € chez nous au réel.
+Son essai était le profil type « Jeune remplaçant » (1re année d'activité). Mesures du jour :
+- même saisie chez nous, « plus de 2 ans » : 11 571 € (écart de 141 €, environ 1 %) ;
+- le modèle de l'Urssaf interrogé directement (médecin de secteur 1, réel) : 11 565 € en
+  remplaçant, 11 668 € en installé, et 11 565 € encore pour une entreprise créée en 2026 : il
+  n'applique pas la règle des deux premières années de la complémentaire CARMF (déjà noté en
+  § 9.hl) ;
+- dans le profil, la CARMF passe de 8 612 € à 5 041 € (3 571 € de moins).
+`controle-modele-urssaf.mjs`, relancé ce jour : modèle inchangé, les surcharges de la réforme de
+l'assiette restent nécessaires.
+
+**Contenu modifié** (« go » du propriétaire, « si ça reste discret ») : la piste « À savoir »
+existante sur les deux premières années. Avant : « Tes deux premières années, la complémentaire de
+la CARMF n'est pas due. Elle arrive la 3e année, calculée sur tes revenus de l'avant-dernière
+année : environ X €/an à ces revenus. » Après : « Tes deux premières années, la complémentaire de
+la CARMF n'est pas due (sauf si tu as commencé après 40 ans). Elle arrive la 3e année, calculée sur
+tes revenus de l'avant-dernière année : environ X €/an à ces revenus. Le simulateur de l'Urssaf
+n'applique pas cette règle : il trouve plus de cotisations. » La condition d'âge vient de « La
+CARMF en 2026 » (« Les cotisations des deux premières années d'affiliation ne sont pas dues, sauf si
+vous êtes âgé de plus de 40 ans au début de votre activité libérale ») ; elle était déjà dans la
+bulle du champ « Début d'activité », pas dans cette phrase (règle entière, § 9.go). Le profil type
+garde son nom ; sa description dit déjà « Première année en libéral ».
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
