@@ -16740,6 +16740,24 @@ de cotisations, 11 571 € pour un remplaçant (contribution aux URPS à 0, 141 
 simulateur de l'Urssaf n'applique pas cette règle : il trouve plus de cotisations. » Après : « Le
 simulateur de l'Urssaf n'en tient compte que si tu lui donnes ta date de début d'activité. »
 
+### 9.ig Contenu modifié : HomeDoc retiré des partenaires (3 décembre 2026)
+
+Demande du propriétaire : « enlever HomeDoc de la landing page, et partout où c'est mentionné ».
+
+- **Accueil** (`accueil/Partenaires.astro`) et **`/qui-sommes-nous`** : la ligne HomeDoc
+  (« Le logement des internes en médecine », lien `https://homedoc.fr`, mesure
+  `landing_partner_homedoc`) est retirée. Il reste Doctripper : le titre « Et des partenaires pensés
+  pour les jeunes médecins » passe au singulier, « Et un partenaire pensé pour les jeunes médecins »,
+  aux deux endroits.
+- **Fichiers** : `src/assets/accueil/partenaires/homedoc-logo-160.webp` et
+  `public/lovable-uploads/homedoc-logo-160.webp` supprimés (plus aucune source ne les citait).
+- HomeDoc n'apparaissait nulle part ailleurs sur le site (FAQ, articles, JSON-LD, pied) ; dans le
+  dépôt de l'application, seul un plan Lovable d'août 2026 le nomme (code promo « CLUB/HOMEDOC »),
+  hors du site public.
+- `ACCUEIL_LAST_UPDATED_ISO` au 3 décembre 2026. Preuve : contre `main`, seuls `/`, `/qui-sommes-nous`
+  et le sitemap changent ; aucun fichier du build ne contient « homedoc » ; la feuille commune garde
+  son nom ; `verify-site.mjs` passe.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

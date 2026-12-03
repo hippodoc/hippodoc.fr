@@ -19,8 +19,8 @@
  * - Décision du propriétaire (10 novembre 2026) : les syndicats d'internes ont
  *   une vraie place, pas une ligne discrète. Seuls les partenariats SIGNÉS sont
  *   affichés : SILR, CRP-IMG, SIOI, AIMGL (Limoges), AIMGL (Lille, signée le
- *   30 novembre 2026, ajoutée le 1er décembre, MIGRATION.md § 9.hx), HomeDoc,
- *   Doctripper. Ne pas ajouter un syndicat avant signature. La ville figure sur
+ *   30 novembre 2026, ajoutée le 1er décembre, MIGRATION.md § 9.hx),
+ *   Doctripper (HomeDoc retiré le 3 décembre 2026, § 9.ig). Ne pas ajouter un syndicat avant signature. La ville figure sur
  *   chaque tuile : deux syndicats portent le sigle AIMGL.
  * - Textes repris de /qui-sommes-nous (titre, introduction, noms, villes,
  *   descriptions, textes alternatifs, liens).
@@ -40,9 +40,9 @@
  *   à suivre : rien d'autre n'est confirmé (et verify-site.mjs, garde
  *   « 4 octies », refuse un code promo affiché). « au lieu de 30 jours » et non
  *   plus « d'un mois » : la durée dite partout ailleurs sur la page.
- * - Mesure : `data-landing-section="partners"` (la série continue) ; les cinq
- *   `data-ph="landing_partner_*"` de l'ancienne section sont gardés,
- *   `landing_partner_homedoc` est nouveau sur l'accueil.
+ * - Mesure : `data-landing-section="partners"` (la série continue) ; les
+ *   `data-ph="landing_partner_*"` de l'ancienne section sont gardés
+ *   (`landing_partner_homedoc` est retiré avec HomeDoc, § 9.ig).
  * - Soutiens : Région Île-de-France et Bpifrance sont UNE seule aide
  *   (Innov'Up, § 9.dq), d'où leurs deux logos au-dessus de la même légende.
  * - Logos : les fichiers de public/lovable-uploads/, copiés dans
@@ -68,7 +68,6 @@ import crpImg from '@/assets/accueil/partenaires/crp-img-logo.png';
 import sioi from '@/assets/accueil/partenaires/sioi-logo.jpg';
 import aimgl from '@/assets/accueil/partenaires/aimgl-logo.png';
 import aimglLille from '@/assets/accueil/partenaires/aimgl-lille-logo.png';
-import homedoc from '@/assets/accueil/partenaires/homedoc-logo-160.webp';
 import doctripper from '@/assets/accueil/partenaires/doctripper-logo.png';
 import regionIdf from '@/assets/accueil/partenaires/region-idf.png';
 import bpifrance from '@/assets/accueil/partenaires/bpifrance.png';
@@ -87,7 +86,6 @@ const syndicats = [
 ];
 
 const partenaires = [
-  { ph: 'homedoc', nom: 'HomeDoc', texte: 'Le logement des internes en médecine', logo: homedoc, largeur: 52, url: 'https://homedoc.fr' },
   { ph: 'doctripper', nom: 'Doctripper', texte: 'Plateforme de remplacements médicaux', logo: doctripper, largeur: 54, url: 'https://doctripper.com' },
 ];
 ---
@@ -119,7 +117,7 @@ const partenaires = [
 
     <div class="feuille">
       <div class="jeunes">
-        <h3>Et des partenaires pensés pour les jeunes médecins</h3>
+        <h3>Et un partenaire pensé pour les jeunes médecins</h3>
         <ul class="parts" role="list">
           {partenaires.map((p) => (
             <li>
