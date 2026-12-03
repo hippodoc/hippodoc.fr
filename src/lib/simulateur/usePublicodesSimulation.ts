@@ -401,6 +401,7 @@ export async function simulerRegime(
     chargesReelles: chargesAnnuelles,
     optimisationsAppliquees: breakdown.optimisationsAppliquees as SimulationResult['optimisationsAppliquees'],
     cotisationsDetail: cotisationsPamcRegime ? cotisationsPamcRegime.detail : breakdown.cotisationsDetail,
+    rspmTranches: useRspm ? breakdown.cotisationsRspmDetail : undefined,
     missingVariables: {},
     isRSPM: useRspm,
     domTomInfo: domInfo ? { territoire: domInfo.nom, tauxAbattement: domInfo.tauxAbattement, plafond: domInfo.plafond } : null,

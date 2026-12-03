@@ -16598,6 +16598,39 @@ de lieu), à côté du bouton du PDF, sous le titre et en fin de texte. Mesure :
 `blog_outil_bas`. Seul l'article sur la licence le porte ; les autres articles ne changent que par le nom de
 la feuille d'article (règle `.guide-bas` en flex, pour deux boutons).
 
+### 9.ic Simulateur : la bulle des cotisations du RSPM montre le calcul (3 décembre 2026)
+
+Le propriétaire, après un essai sur téléphone (profil type de l'interne, RSPM dans les deux
+régimes) : « c'est dommage que le calcul ne soit pas expliqué (les 13,5 % puis 21,2 % etc.) ». La
+bulle de la ligne « Cotisations Urssaf (RSPM) » donnait deux montants, « Cotisation RSPM (taux
+global) » et « Invalidité-décès (part de la CARMF) », sans dire comment le premier se calcule.
+
+Elle montre maintenant le calcul, avec les chiffres du médecin :
+- « 13,5 % sur 12 500 € » et son montant (jusqu'à 19 000 € de recettes) ;
+- au-delà, « 21,2 % sur 6 000 € au-delà de 19 000 € » et son montant ;
+- « Invalidité-décès (25 %) » ou « (100 %) », 158 € ou 631 € ;
+- le total, égal à la ligne du détail.
+
+La ligne de la seconde tranche prend le reste des arrondis : les lignes font le total affiché à
+l'euro près (règle des montants affichés, § 9.gh). Note du bas, avant : « Au RSPM, tout se paie à
+l'Urssaf, part de la CARMF comprise : taux global selon tes recettes, plus l'invalidité-décès. » ;
+après : « Sur tes recettes brutes, sans déduire tes charges : 13,5 % jusqu'à 19 000 €, 21,2 % sur la
+part au-delà, plus l'invalidité-décès (158 € par an à 25 %, 631 € à 100 %). Tout se paie à
+l'Urssaf, part de la CARMF comprise. »
+
+Code : le moteur passe les deux tranches au résultat (`rspmTranches` de `SimulationResult`, lu de
+`cotisationsRspmDetail`) ; la bulle les lit (`calculRspm` de `RegimeComparisonCards.tsx`). Sans
+elles (ancien calcul), elle garde les deux lignes d'avant.
+
+**Contrôles.** Chromium, cinq cas : profil type de l'interne (12 500 € : 1 688 € + 158 € = 1 846 €,
+comme la capture du propriétaire), 15 000 € (2 025 € + 158 €), 25 000 € au RSPM (2 565 € + 1 272 € +
+158 € = 3 995 €), le même à 100 % (… + 631 € = 4 468 €), 50 000 € au RSPM (2 565 € + 6 572 € + 158 € =
+9 295 €) ; chaque fois, lignes = total de la bulle = ligne du détail. Tiroir à 390 px sans
+débordement. Essais des § 9.gh, 9.go et 9.gz repassés (celui de § 9.gp attend encore la date du
+15 novembre : elle est passée au 22 novembre depuis, rien d'autre). `verify-site.mjs` sans
+erreur ; comparé à la production, aucun fichier du build ne diffère (la bulle est rendue dans
+l'îlot, après le calcul).
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

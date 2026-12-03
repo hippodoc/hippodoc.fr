@@ -651,14 +651,27 @@ export function RegimeComparisonCards({ reel, microBnc, recommande, economie, pe
       </div>
     );
 
+    // Au RSPM, le calcul avec les chiffres du médecin (§ 9.ic) : chaque tranche, son taux et sa
+    // base, puis l'invalidité-décès. La dernière tranche prend le reste des arrondis, pour que les
+    // lignes fassent le total affiché, à l'euro près (règle des montants affichés, § 9.gh).
+    const calculRspm = () => {
+      const t = result.rspmTranches;
+      const rid = Math.round(detail?.retraiteRid ?? detail?.retraite ?? 0);
+      const taux = urssafLigne - rid;
+      if (!t) return lignesCotisations([['Cotisation RSPM (taux global)', taux], ['Invalidité-décès (part de la CARMF)', rid]], urssafLigne, 'Autres contributions');
+      const pourcent = (v: number) => `${String(v).replace('.', ',')}\u00a0%`;
+      const t1 = t.tranche2.montant > 0 ? Math.round(t.tranche1.cotisation) : taux;
+      const lignes: Array<[string, number]> = [[`${pourcent(t.tranche1.taux)} sur ${formatMontant(t.tranche1.montant)}`, t1]];
+      if (t.tranche2.montant > 0) lignes.push([`${pourcent(t.tranche2.taux)} sur ${formatMontant(t.tranche2.montant)} au-delà de 19\u00a0000\u00a0€`, taux - t1]);
+      lignes.push([`Invalidité-décès (${rid >= 600 ? '100' : '25'}\u00a0%)`, rid]);
+      return <div className="space-y-1 text-xs">{lignes.map(([l, v]) => ligneCotisation(l, v))}</div>;
+    };
+
     const getUrssafTooltipContent = () => (
       <div className="space-y-2.5">
         {enTeteCotisations(isRSPM ? 'Cotisations Urssaf (RSPM)' : 'Cotisations Urssaf')}
         {isRSPM
-          ? lignesCotisations([
-              ['Cotisation RSPM (taux global)', urssafLigne - (detail?.retraiteRid ?? detail?.retraite ?? 0)],
-              ['Invalidité-décès (part de la CARMF)', detail?.retraiteRid ?? detail?.retraite ?? 0],
-            ], urssafLigne, 'Autres contributions')
+          ? calculRspm()
           : lignesCotisations([
               ['Maladie, indemnités journalières', detail?.maladie ?? 0],
               ['Allocations familiales', detail?.allocationsFamiliales ?? 0],
@@ -669,7 +682,7 @@ export function RegimeComparisonCards({ reel, microBnc, recommande, economie, pe
         {deductibiliteCotisations(true)}
         <p className="text-[10px] text-muted-foreground italic">
           {isRSPM
-            ? "Au RSPM, tout se paie à l'Urssaf, part de la CARMF comprise : taux global selon tes recettes, plus l'invalidité-décès."
+            ? "Sur tes recettes brutes, sans déduire tes charges : 13,5 % jusqu'à 19 000 €, 21,2 % sur la part au-delà, plus l'invalidité-décès (158 € par an à 25 %, 631 € à 100 %). Tout se paie à l'Urssaf, part de la CARMF comprise."
             : carmfLigne === 0
               ? "Calculées par le modèle de l'Urssaf. CARMF : dispense d'affiliation, aucune cotisation."
               : "Calculées par le modèle de l'Urssaf. La retraite est appelée par la CARMF : ligne suivante."}
