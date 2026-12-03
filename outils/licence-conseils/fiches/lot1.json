@@ -256,7 +256,8 @@
   "docteurJunior": "Le conseil ne dit rien de la licence d’un docteur junior. L’inscription au tableau spécial se fait en ligne sur Mon Espace Médecin, puis par un entretien confraternel avec le conseiller rapporteur.",
   "disponibilite": null,
   "aSavoir": [
-   "Depuis le 1er mai 2026, le conseil n’accepte plus de remplacement déclaré sur papier : il se déclare sur Mon Espace Médecin, dans « Mon dossier ordinal », module « Remplacement »."
+   "Depuis le 1er mai 2026, le conseil n’accepte plus de remplacement déclaré sur papier : il se déclare sur Mon Espace Médecin, dans « Mon dossier ordinal », module « Remplacement ».",
+   "2e cycle validé dans un autre pays de l’Union européenne ou de l’Espace économique européen : le conseil demande en plus une copie de ton titre de formation de base, traduit en français, et l’attestation de conformité à l’article 24 de la directive 2005/36/CE."
   ],
   "sources": [
    "https://conseil42.ordre.medecin.fr/",
@@ -349,7 +350,8 @@
   "aSavoir": [
    "Le conseil compétent est celui du département de la faculté où tu es inscrit.",
    "Ton numéro de licence est celui de ton questionnaire : il figure sur tes contrats de remplacement.",
-   "Perte ou vol : contacte tout de suite le conseil, qui te délivre un duplicata."
+   "Perte ou vol : contacte tout de suite le conseil, qui te délivre un duplicata.",
+   "2e cycle validé dans un autre pays de l’Union européenne ou de l’Espace économique européen : le conseil demande en plus une copie de ton titre de formation de base, traduit en français, et l’attestation de conformité à l’article 24 de la directive 2005/36/CE."
   ],
   "sources": [
    "https://conseil63.ordre.medecin.fr/la-licence-de-remplacement",
@@ -798,7 +800,7 @@
    "2 photos format d’identité",
    "Une attestation de validation du 2e cycle des études médicales en France ou dans un État européen"
   ],
-  "dateFin": null,
+  "dateFin": "Le conseil écrit qu’elle est valable pendant un an, sans donner de date de fin.",
   "delai": null,
   "frais": null,
   "renouvellement": "Envoie le questionnaire du Conseil national, une photo d’identité et ton certificat de scolarité de la faculté de médecine de Nancy pour l’année en cours. La date du renouvellement n’est pas publiée.",
@@ -854,11 +856,11 @@
    "Adresse-toi au conseil du département de la faculté où tu es principalement inscrit.",
    "Ton numéro de licence doit figurer sur ton contrat et sur la demande d’autorisation de remplacement.",
    "En médecine générale, la licence ne se renouvelle plus au-delà de six ans après le début du 3e cycle.",
-   "Thésé et inscrit au Tableau, tu n’as plus besoin de licence, sauf si tu es encore en cours de DES de chirurgie."
+   "Thésé et inscrit au Tableau, tu n’as plus besoin de licence, sauf si tu es encore en cours de DES de chirurgie.",
+   "Le conseil publie deux numéros : le 03 26 06 52 33 et le 03 26 09 04 37."
   ],
   "sources": [
    "https://conseil51.ordre.medecin.fr/licence-de-remplacement",
-   "https://conseil51.ordre.medecin.fr/vous-etes-etudiant",
    "https://conseil51.ordre.medecin.fr/inscription-dr-junior",
    "https://conseil51.ordre.medecin.fr/contactez-nous",
    "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/marne"
@@ -984,7 +986,7 @@
   "aSavoir": [
    "Mets à jour tes coordonnées (adresse, e-mail, téléphone) dans Mon Espace Médecin, à la première demande comme au renouvellement.",
    "La licence est délivrée par le conseil du lieu de ta faculté ; un article plus ancien du conseil cite aussi celui de l’établissement où tu fais tes stages.",
-   "Le conseil ne prolonge pas exceptionnellement une licence qui arrive à échéance.",
+   "Le conseil ne prolonge pas exceptionnellement une licence qui arrive à échéance, sauf si la faculté a reporté ta soutenance de thèse : il faut alors une attestation du directeur de l’UFR.",
    "D’anciens articles du site parlent du 15 novembre : la liste actuelle des pièces dit 30 novembre."
   ],
   "sources": [
@@ -1087,7 +1089,8 @@
    "https://conseil35.ordre.medecin.fr/espace-etudiant-interne-dr-junior",
    "https://conseil35.ordre.medecin.fr/nous-contacter"
   ],
-  "verifieLe": "2026-12-03"
+  "verifieLe": "2026-12-03",
+  "renouvellementParMail": true
  },
  {
   "slug": "brest",
