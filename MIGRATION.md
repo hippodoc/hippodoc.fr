@@ -16665,6 +16665,38 @@ parle que des cotisations et n'en dit rien ; plusieurs cabinets comptables écri
 déclaration contrôlée reste possible sur option. Au RSPM, le simulateur montre et peut recommander
 le régime réel : à revoir selon la réponse de l'Urssaf ou du service des impôts.
 
+### 9.ie Simulateur : une mise en garde quand le réel l'emporte au RSPM (3 décembre 2026)
+
+Question du propriétaire : « on peut être en RSPM mais régime réel ? ». Les sources se contredisent
+(§ 9.id) : la page de l'Urssaf « Le service simplifié pour les médecins » écrit « Vous êtes
+automatiquement rattachés au régime fiscal « micro BNC » » ; l'article L642-4-2 du code de la
+sécurité sociale n'en dit rien ; des cabinets comptables écrivent que la déclaration contrôlée
+reste possible sur option. Or le simulateur peut recommander le réel au RSPM. Essai en ligne avant
+correction : remplaçant à 18 000 € de recettes, 9 000 € de charges et 28 000 € de salaire, RSPM
+retenu, conclusion « Le régime réel te fait garder 137 €/mois de plus (1 640 €/an). » Sans autre
+revenu ni fortes charges, l'impôt est nul au RSPM et les deux régimes se valent.
+
+Ce qui change (« go » du propriétaire) : quand le RSPM est retenu et que le réel l'emporte, la
+conclusion porte, avant tout autre avertissement, « Au RSPM, l'Urssaf indique que tu relèves du
+micro-BNC : vérifie auprès d'elle avant d'opter pour le régime réel. » (`ConclusionCard.tsx`). Les
+calculs ne changent pas. Dans le même cas, la ligne « Passer au réel » de la conclusion, qui disait
+« Il suffit de déposer ta déclaration 2035 dans les délais : l'option vaut un an et se renouvelle
+d'elle-même. », devient « Si l'Urssaf confirme que le RSPM le permet, en déposant ta déclaration
+2035 dans les délais : l'option vaut un an et se renouvelle d'elle-même. » (inchangée en PAMC). À retirer ou à changer quand l'Urssaf (« Nouvelle demande » dans
+l'espace en ligne) ou le service des impôts aura répondu.
+
+CLAUDE.md précise aussi la règle « Ne pas écrire « Tu es au RSPM » » (§ 9.gi) : elle vaut quand le
+simulateur retient le RSPM ; « Tu es déjà au RSPM » s'écrit quand le médecin a répondu « Oui »
+(§ 9.gz).
+
+**Contrôles.** Chromium : le cas ci-dessus porte la mise en garde ; trois cas au RSPM où les
+régimes se valent (15 000 € et 1 000 € ; 15 000 € et 5 000 € ; 18 000 € et 8 000 €) et un cas en
+PAMC où le réel l'emporte (60 000 € et 15 000 €) ne la portent pas. Essais des § 9.gh, 9.go, 9.gz,
+9.ic et 9.id repassés ; `verify-site.mjs` sans erreur. La comparaison avec la production n'a pas
+pu se faire ce jour (Vercel répondait par sa vérification anti-robots, `x-vercel-mitigated:
+challenge`, aux requêtes en série) : les deux textes modifiés ne sont dans aucun HTML du build,
+seulement dans le script de l'îlot (`SimulateurApp.*.js`), comme le reste de la conclusion.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
