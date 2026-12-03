@@ -310,6 +310,27 @@ export function RegimeComparisonCards({ reel, microBnc, recommande, economie, pe
     // ✅ Tooltip JSX "Revenu imposable" - Composition détaillée avec optimisations
     const getRevenuImposableTooltipContent = () => {
       const liberal = result.impotDetails?.revenuImposableLiberal || 0;
+      // Au réel, le calcul avec les chiffres du médecin (§ 9.id) : recettes, moins les charges et les
+      // cotisations déductibles, moins les déductions listées dessous. Affiché seulement s'il retombe
+      // sur le revenu imposable à l'euro près ; sinon, la formule d'avant.
+      const calculReel = (() => {
+        if (type !== 'reel') return null;
+        const d = result.impotDetails as (typeof result.impotDetails & { revenuBrutLiberal?: number; chargesLiberales?: number }) | undefined;
+        const brut = Math.round(d?.revenuBrutLiberal ?? 0);
+        const charges = Math.round(d?.chargesLiberales ?? 0);
+        const cotis = Math.round(d?.cotisationsDeduites ?? 0);
+        if (!d || brut <= 0 || d.chargesLiberales === undefined || d.cotisationsDeduites === undefined) return null;
+        const o = result.optimisationsAppliquees;
+        const autres = [o?.forfait2pct, o?.deductionsS1, o?.cotisationsVolontaires, o?.chequesVacances, o?.exonerationZone]
+          .reduce<number>((t, v) => t + Math.round(v || 0), 0);
+        if (brut - charges - cotis - autres !== Math.round(liberal)) return null;
+        return (
+          <>
+            {formatMontant(brut)} − {formatMontant(charges)} de charges<br />− {formatMontant(cotis)} de cotisations déductibles
+            {autres > 0 && <><br />− {formatMontant(autres)} de déductions (détail dessous)</>}
+          </>
+        );
+      })();
       const salarie = result.impotDetails?.revenuImposableSalarie || 0;
       const conjoint = result.impotDetails?.revenuImposableConjoint || 0;
       const optim = result.optimisationsAppliquees;
@@ -335,7 +356,7 @@ export function RegimeComparisonCards({ reel, microBnc, recommande, economie, pe
                 <div className="text-[10px] text-muted-foreground">
                   {type === 'micro-bnc' 
                     ? `${formatMontant(recettesAnnuelles || 0)} × 66%`
-                    : "CA − charges − cotis."
+                    : calculReel ?? "CA − charges − cotis."
                   }
                 </div>
               </div>
