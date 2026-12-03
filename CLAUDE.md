@@ -881,6 +881,10 @@ changée se relève de nouveau. Une adresse de fiche est figée comme les autres
   Bulle « Cotisations Urssaf (RSPM) » (§ 9.ic) : le calcul avec les chiffres du médecin, 13,5 %
   sur la tranche jusqu'à 19 000 €, 21,2 % au-delà, puis l'invalidité-décès ; tranches passées par
   `rspmTranches` du résultat, la seconde prend le reste des arrondis (lignes = total affiché).
+  Bulle « Revenu imposable » au réel (§ 9.id) : recettes − charges − cotisations déductibles (− les
+  déductions listées dessous), avec les chiffres du médecin, affiché seulement s'il retombe sur le
+  revenu imposable à l'euro près. Le Super-Net n'a pas de calcul chiffré : ses montants sont arrondis
+  un à un et la somme manquerait la tuile d'un euro (§ 9.id).
   « Es-tu déjà au RSPM ? » (§ 9.gz) : sous les revenus, pour un remplaçant en mode Auto au-dessus
   de 19 000 € (`dejaRspm`, `oui` ou `non`, sans réponse par défaut). « Oui » : calcul au RSPM, à
   tout montant (on y reste au moins jusqu'au 31 décembre). « Non » : PAMC, sans fiche miroir. Sans

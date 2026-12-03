@@ -16631,6 +16631,40 @@ débordement. Essais des § 9.gh, 9.go et 9.gz repassés (celui de § 9.gp atten
 erreur ; comparé à la production, aucun fichier du build ne diffère (la bulle est rendue dans
 l'îlot, après le calcul).
 
+### 9.id Simulateur : le revenu imposable au réel montre le calcul (3 décembre 2026)
+
+Suite de § 9.ic. Le propriétaire : « la même pédagogie pour le maximum de chiffres (sans rien
+casser […] si c'est compliqué on fait pas) ». Inventaire proposé : revenu imposable au réel et
+Super-Net (simples), impôt par tranche (plus long, à part), cotisations Urssaf et CARMF en PAMC (non :
+ce serait réécrire le modèle de l'Urssaf). « Go » pour les deux premiers.
+
+**Fait : le revenu imposable au réel.** Dans la bulle « Revenu imposable » du régime réel, la
+ligne « Libéral » disait « CA − charges − cotis. ». Elle donne maintenant le calcul avec les chiffres
+du médecin : « 40 000 € − 2 000 € de charges − 7 185 € de cotisations déductibles », et, s'il y en a,
+« − 11 050 € de déductions (détail dessous) » (forfait 2 %, déductions du secteur 1, PER, chèques-
+vacances, zone exonérée, déjà listés sous la ligne). Recettes imposables, charges et cotisations
+déduites viennent du moteur (`revenuBrutLiberal`, `chargesLiberales`, `cotisationsDeduites` des
+détails de l'impôt : la CSG-CRDS non déductible n'y est pas). Le calcul ne s'affiche que s'il
+retombe sur le revenu imposable à l'euro près ; sinon, la formule d'avant reste. Mesuré sur neuf
+cas (trois profils types, six saisies) : affiché dans huit ; pas pour le profil de l'interne, où
+les cotisations arrondies (1 846 €, pour 1 845,50 €) donnent 9 354 € au lieu de 9 355 €.
+
+**Pas fait : le Super-Net.** Une bulle « revenus − charges − cotisations − impôt = Super-Net »,
+avec les montants affichés, ne retombe pas toujours sur la tuile : chaque montant est arrondi à
+part (profil de l'interne : 12 500 + 28 000 − 1 300 − 1 846 − 3 139 = 34 215 €, tuile 34 216 €). La
+rendre exacte demande d'arrondir autrement le Super-Net, que la conclusion, les écarts et la fiche
+« RSPM ou PAMC ? » lisent aussi : laissé, comme convenu (« si c'est compliqué on fait pas »).
+
+**Contrôles.** Chromium, les neuf cas ci-dessus ; essais des § 9.gh, 9.go, 9.gz et 9.ic repassés ;
+`verify-site.mjs` sans erreur ; comparé à la production, aucun fichier du build ne diffère.
+
+**Question ouverte, pour le propriétaire : peut-on être au RSPM et au régime réel ?** La page de
+l'Urssaf « Le service simplifié pour les médecins » dit : « Vous êtes automatiquement rattachés au
+régime fiscal « micro BNC » ». L'article L642-4-2 du code de la sécurité sociale (lu en entier) ne
+parle que des cotisations et n'en dit rien ; plusieurs cabinets comptables écrivent que la
+déclaration contrôlée reste possible sur option. Au RSPM, le simulateur montre et peut recommander
+le régime réel : à revoir selon la réponse de l'Urssaf ou du service des impôts.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
