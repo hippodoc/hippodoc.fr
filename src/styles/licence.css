@@ -67,6 +67,7 @@
 .li-savoir > div:first-child { border-top: 0; }
 .li-savoir dt { font-weight: var(--tb); color: var(--ink); }
 .li-savoir dd { margin: 4px 0 0; line-height: 1.55; color: var(--ink-2); }
+.li-savoir dd + dd { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
 
 /* Les plis : les questions. */
 .li-faq .qa-in p { max-width: none; }
