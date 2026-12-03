@@ -878,6 +878,9 @@ changée se relève de nouveau. Une adresse de fiche est figée comme les autres
   dépassement (urssaf.fr ; la sortie n'est dans aucun article du code). Ne pas écrire « le RSPM
   s'arrête à 19 000 € ». Un remplaçant en mode Auto au-dessus de 19 000 € voit la fiche miroir
   « PAMC ou RSPM ? » (`comparison.alternativeRspm`, calcul local, rendu avec le résultat).
+  Bulle « Cotisations Urssaf (RSPM) » (§ 9.ic) : le calcul avec les chiffres du médecin, 13,5 %
+  sur la tranche jusqu'à 19 000 €, 21,2 % au-delà, puis l'invalidité-décès ; tranches passées par
+  `rspmTranches` du résultat, la seconde prend le reste des arrondis (lignes = total affiché).
   « Es-tu déjà au RSPM ? » (§ 9.gz) : sous les revenus, pour un remplaçant en mode Auto au-dessus
   de 19 000 € (`dejaRspm`, `oui` ou `non`, sans réponse par défaut). « Oui » : calcul au RSPM, à
   tout montant (on y reste au moins jusqu'au 31 décembre). « Non » : PAMC, sans fiche miroir. Sans

@@ -85,6 +85,12 @@ export interface SimulationResult {
     csgCrds: number;
     formation: number;
   };
+
+  // Au RSPM : les deux tranches du taux global, pour montrer le calcul (§ 9.ic).
+  rspmTranches?: {
+    tranche1: { montant: number; taux: number; cotisation: number };
+    tranche2: { montant: number; taux: number; cotisation: number };
+  };
   
   // ✅ Informations DOM-TOM si applicable
   domTomInfo?: DomTomResultInfo | null;
