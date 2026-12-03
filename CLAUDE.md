@@ -828,7 +828,14 @@ changée se relève de nouveau. Une adresse de fiche est figée comme les autres
   calcul passe par l'API de l'Urssaf, il n'en a pas besoin).
   RSPM (§ 9.gi) : c'est une option (CSS L642-4-2, D642-4-1 « peuvent opter ») ; « RSPM ou PAMC ? »
   dit « Le simulateur retient le RSPM » (« Tu as choisi le RSPM » s'il est choisi à la main) et
-  « sans elle, tu es en PAMC ». Ne pas écrire « Tu es au RSPM ».
+  « sans elle, tu es en PAMC ». Ne pas écrire « Tu es au RSPM » quand c'est le simulateur qui le
+  retient ; « Tu es déjà au RSPM » s'écrit quand le médecin a répondu « Oui » à « Es-tu déjà au
+  RSPM ? » (§ 9.gz) : c'est sa réponse. RSPM et régime réel (§ 9.ie) : l'Urssaf écrit qu'au service
+  simplifié on est « automatiquement rattachés au régime fiscal « micro BNC » » ; la loi (L642-4-2)
+  n'en dit rien. Tant que ce n'est pas tranché, quand le réel l'emporte au RSPM, la conclusion porte
+  la mise en garde « Au RSPM, l'Urssaf indique que tu relèves du micro-BNC : vérifie auprès d'elle
+  avant d'opter pour le régime réel. » (`ConclusionCard.tsx`) ; la retirer ou la changer selon la
+  réponse de l'Urssaf.
   Couple (§ 9.gi) : quand le conjoint a des revenus, la conclusion dit l'écart du foyer (« à ton
   foyer »), qui décide du régime ; les tuiles, le Super-Net du médecin (sa part de l'impôt). Quand
   les deux écarts diffèrent (médecin qui gagne moins que son conjoint), une phrase sous les tuiles

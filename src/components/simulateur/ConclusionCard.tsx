@@ -141,7 +141,10 @@ export function ConclusionCard({ comparison, formData, bascule, marge, partie = 
   } else if (microBnc && recommande === 'reel' && !depassePlafond) {
     gestion = {
       titre: 'Passer au réel',
-      texte: "Il suffit de déposer ta déclaration 2035 dans les délais\u00a0: l'option vaut un an et se renouvelle d'elle-même.",
+      // § 9.ie : au RSPM, « il suffit » contredirait la mise en garde de l'Urssaf (micro-BNC).
+      texte: comparison.isRSPMUsed
+        ? "Si l'Urssaf confirme que le RSPM le permet, en déposant ta déclaration 2035 dans les délais\u00a0: l'option vaut un an et se renouvelle d'elle-même."
+        : "Il suffit de déposer ta déclaration 2035 dans les délais\u00a0: l'option vaut un an et se renouvelle d'elle-même.",
     };
   }
 
@@ -206,6 +209,18 @@ export function ConclusionCard({ comparison, formData, bascule, marge, partie = 
   // ============ ALERTES CONTEXTUELLES ============
   const alerts: ContextAlert[] = [];
   const plafondTexte = euros(plafond);
+
+  // § 9.ie : au RSPM, l'Urssaf écrit « Vous êtes automatiquement rattachés au régime fiscal
+  // « micro BNC » » (« Le service simplifié pour les médecins ») ; la loi (CSS L642-4-2) n'en dit
+  // rien et des cabinets écrivent que la déclaration contrôlée reste possible sur option. Tant que
+  // ce n'est pas tranché, quand le réel l'emporte au RSPM, la conclusion le dit avant tout le reste.
+  if (comparison.isRSPMUsed && recommande === 'reel' && !equivalents) {
+    alerts.push({
+      type: 'warning',
+      icon: AlertTriangle,
+      message: "Au RSPM, l'Urssaf indique que tu relèves du micro-BNC\u00a0: vérifie auprès d'elle avant d'opter pour le régime réel.",
+    });
+  }
 
   if (depassePlafond) {
     alerts.push({
