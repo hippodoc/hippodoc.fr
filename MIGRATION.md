@@ -16723,6 +16723,23 @@ vous êtes âgé de plus de 40 ans au début de votre activité libérale ») ; 
 bulle du champ « Début d'activité », pas dans cette phrase (règle entière, § 9.go). Le profil type
 garde son nom ; sa description dit déjà « Première année en libéral ».
 
+**Correction du même jour** (« go » du propriétaire). La dernière phrase était fausse pour le
+simulateur public. Elle avait été tirée de l'API, pas de l'écran. Le simulateur « Médecin » de
+mon-entreprise.urssaf.fr, essayé à l'écran (40 000 € de recettes, 2 000 € de charges), applique la
+règle quand on lui donne une date de début d'activité :
+- sans date, il suppose un début en 2021 et compte la complémentaire (CARMF 8 612 €) ;
+- avec un début le 2 janvier ou le 1er juin 2025, ou en 2026, la CARMF tombe à 5 294 € (3 318 € de
+  complémentaire en moins) ;
+- avec un début le 1er janvier 2025 pile ou fin 2024, il la compte encore en 2026. Pourtant,
+  d'après la CARMF, 2026 serait alors la 2e année d'affiliation.
+
+Seule la route de l'API (`/api/v1/modeles/ti/evaluate`) ne l'applique pas, même avec une date. Elle
+signale elle-même une erreur d'unités (jours comparés à des années). § 9.hl et CLAUDE.md restent
+justes pour elle. Elle compte aussi la réforme de l'assiette, comme le simulateur public : 11 712 €
+de cotisations, 11 571 € pour un remplaçant (contribution aux URPS à 0, 141 €). Avant : « Le
+simulateur de l'Urssaf n'applique pas cette règle : il trouve plus de cotisations. » Après : « Le
+simulateur de l'Urssaf n'en tient compte que si tu lui donnes ta date de début d'activité. »
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
