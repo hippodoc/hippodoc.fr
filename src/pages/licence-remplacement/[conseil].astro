@@ -51,13 +51,14 @@ const pieces = c.pieces ?? PIECES_SOCLE;
 const voisins = CONSEILS_LICENCE.filter((v) => v.region === c.region && v.slug !== c.slug);
 
 const bonASavoir = [
-  c.dateFin && { t: 'Jusqu’à quand', p: c.dateFin },
-  c.delai && { t: 'Délai', p: c.delai },
-  c.frais && { t: 'Frais', p: c.frais },
-  c.renouvellement && { t: 'Renouvellement', p: c.renouvellement },
-  c.disponibilite && { t: 'En disponibilité', p: c.disponibilite },
-  ...c.aSavoir.map((p) => ({ t: 'Bon à savoir', p })),
-].filter(Boolean) as { t: string; p: string }[];
+  c.dateFin && { t: 'Jusqu’à quand', p: [c.dateFin] },
+  c.delai && { t: 'Délai', p: [c.delai] },
+  c.frais && { t: 'Frais', p: [c.frais] },
+  c.renouvellement && { t: 'Renouvellement', p: [c.renouvellement] },
+  c.disponibilite && { t: 'En disponibilité', p: [c.disponibilite] },
+  /* Un seul intitulé pour toutes les remarques : « Bon à savoir » répété se lisait comme une erreur. */
+  c.aSavoir.length > 0 && { t: 'Bon à savoir', p: c.aSavoir },
+].filter(Boolean) as { t: string; p: string[] }[];
 
 const telHref = c.telephone ? `tel:${c.telephone.replace(/[^\d+]/g, '')}` : null;
 const action =
@@ -241,7 +242,7 @@ const coche =
           </div>
           <dl class="li-savoir">
             {bonASavoir.map((b) => (
-              <div><dt>{b.t}</dt><dd set:html={nouer(echapper(b.p))} /></div>
+              <div><dt>{b.t}</dt>{b.p.map((p) => <dd set:html={nouer(echapper(p))} />)}</div>
             ))}
           </dl>
         </div>
