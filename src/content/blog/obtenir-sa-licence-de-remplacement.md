@@ -20,6 +20,9 @@ guide:
   pdf: "/guides/licence-remplacement.pdf"
   nom: "licence-remplacement"
   aJour: "À jour au 2 décembre 2026"
+  outil:
+    href: "/licence-remplacement"
+    texte: "Ta licence, fac par fac"
 faq:
   - question: "Je peux remplacer dans toute la France avec ma licence ?"
     answer: "Oui. Tu la demandes en priorité au conseil départemental de ta faculté, puis tu peux remplacer dans un autre département : l’autorisation se demande au conseil de ton titulaire."

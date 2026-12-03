@@ -36,7 +36,14 @@ const blog = defineCollection({
     /** Guide PDF à télécharger (§ 9.ht) : un bouton sous le titre, le même en fin de texte. `pdf` :
         adresse FIXE sous /guides/ (le fichier se remplace, l'adresse non) ; `nom` : identifiant envoyé
         aux statistiques (`telechargement_guide`) ; `aJour` : mention affichée sous le titre. */
-    guide: z.object({ pdf: z.string().regex(/^\/guides\/[a-z0-9-]+\.pdf$/), nom: z.string(), aJour: z.string() }).optional(),
+    /* `outil` (§ 9.ib) : un second bouton, à côté du PDF, vers une page du site (ex. la licence fac
+       par fac) ; `texte` : son libellé, court. */
+    guide: z.object({
+      pdf: z.string().regex(/^\/guides\/[a-z0-9-]+\.pdf$/),
+      nom: z.string(),
+      aJour: z.string(),
+      outil: z.object({ href: z.string().regex(/^\/[a-z0-9\/-]*$/), texte: z.string() }).optional(),
+    }).optional(),
     slides: z.array(z.object({ src: z.string(), alt: z.string() })).optional(),
   }),
 });

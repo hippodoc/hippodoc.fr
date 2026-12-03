@@ -16590,6 +16590,14 @@ faculté de médecine : 33 fiches, 36 facultés.
 - **À décider** : un lien dans le menu « Ressources » de l'en-tête ou dans le pied (à mesurer aux largeurs de
   CLAUDE.md) ; appeler les conseils muets (Caen, Strasbourg, Besançon, Brest, Antilles) pour compléter.
 
+### 9.ib Un bouton « Ta licence, fac par fac » en tête de l'article sur la licence (3 décembre 2026)
+
+Demande du propriétaire : un accès rapide à la rubrique (§ 9.ia), en haut, « comme pour le PDF ». Le champ
+`guide` reçoit un `outil` facultatif (`href` vers une page du site, `texte`) : un second bouton (blanc, repère
+de lieu), à côté du bouton du PDF, sous le titre et en fin de texte. Mesure : `blog_outil_haut`,
+`blog_outil_bas`. Seul l'article sur la licence le porte ; les autres articles ne changent que par le nom de
+la feuille d'article (règle `.guide-bas` en flex, pour deux boutons).
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

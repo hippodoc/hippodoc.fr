@@ -630,7 +630,8 @@ changée se relève de nouveau. Une adresse de fiche est figée comme les autres
   nom près.
 - **Guide PDF d'un article** (§ 9.ht) : champ facultatif `guide` (`pdf`, `nom`, `aJour`) ; fichier dans
   `public/guides/`, remplacé au même chemin, jamais renommé. Boutons haut et bas rendus par le gabarit ;
-  événement `telechargement_guide`, pixel Meta `Lead` seulement après consentement.
+  événement `telechargement_guide`, pixel Meta `Lead` seulement après consentement. `guide.outil` (`href`, `texte`) : un second
+  bouton à côté du PDF, vers une page du site (§ 9.ib).
 - Écarts au contenu d'un article : « Contenu modifié » dans MIGRATION.md (§ 9.fj pour les
   antislashs : une ligne vide avant et après une liste, sinon « \ » s'affiche).
 - Frontmatter `faq`/`relatedArticles`/`slides`/`cta` rendus par `src/pages/blog/[slug].astro`
