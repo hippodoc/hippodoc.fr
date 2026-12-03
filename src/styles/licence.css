@@ -1,0 +1,134 @@
+/* La licence de remplacement, fac par fac (MIGRATION.md § 9.ia) : la page d'accueil
+   /licence-remplacement et les fiches /licence-remplacement/<conseil>. Tout sous `.li`
+   (le <main>). Un ciel (fil d'Ariane, titre, la carte « Où envoyer » ou la liste des
+   facultés), des feuilles sable et ciel en alternance, la fin. Aucune classe utilitaire. */
+
+.li { overflow-wrap: break-word; }
+.li .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Corps de texte en rem (la feuille de la DA les pose en px). */
+.li .da-bloc { font-size: 1.0625rem; }
+.li .lead { font-size: 1.125rem; line-height: 1.55; }
+.li h2 { --corps: clamp(min(1.875rem, 9vw), 4vw, 3rem); }
+
+/* Le ciel : il passe sous la pastille de l'en-tête et lui réserve le haut. */
+.li .li-tete { position: relative; padding: 100px 0 92px; background: linear-gradient(var(--sky-1) 0, var(--sky) 460px); }
+.li-fil { font-size: 0.90625rem; color: var(--ink-2); }
+.li-fil ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin: 0; padding: 0; list-style: none; }
+.li-fil a { display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0; border-radius: 6px; color: inherit; text-decoration: underline; text-decoration-color: rgba(58, 75, 120, 0.4); text-underline-offset: 4px; }
+.li-fil a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.li-fil [aria-current] { font-weight: var(--tb); color: var(--ink); }
+
+.li-haut { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 18px; }
+.li-intro > * { margin: 0; }
+.li-intro-hub { margin-top: 18px; max-width: 46rem; }
+.li .li-intro .li-pastille { display: inline-block; margin-bottom: 14px; padding: 5px 14px; border-radius: 18px; background: var(--paper); box-shadow: var(--clay-sm); font-size: 0.84375rem; font-weight: var(--tb); line-height: 1.5; color: var(--ink); }
+.li .li-intro h1 { --corps: var(--h1-page); text-wrap-style: balance; }
+.li .li-intro .lead { margin-top: 14px; }
+.li .lead strong { color: var(--ink); }
+.li .li-intro .li-verifie { margin-top: 12px; font-size: 0.9375rem; color: var(--ink-2); }
+
+/* « Où envoyer ta demande » : une carte blanche, le bouton jaune. */
+.li-carte { align-self: start; padding: 22px 22px 18px; border-radius: 28px; background: var(--paper); box-shadow: var(--clay); color: var(--ink); }
+.li-carte > p { margin: 0; }
+.li-carte-sur { font-size: 0.8125rem; font-weight: var(--tb); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.li .li-carte .li-carte-nom { margin-top: 6px; font-family: var(--display); font-size: 1.25rem; font-weight: var(--dw); line-height: 1.25; letter-spacing: -0.012em; text-wrap-style: balance; }
+.li .li-carte .li-carte-envoi { margin-top: 8px; font-size: 1rem; line-height: 1.55; color: var(--ink-2); }
+.li .li-btn { display: flex; gap: 10px; box-sizing: border-box; width: 100%; min-height: 54px; margin-top: 18px; padding: 8px 16px; font-size: 1.0625rem; text-align: center; }
+.li .li-btn svg { flex: none; }
+.li-coord { display: grid; gap: 0; margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.li-coord li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.96875rem; line-height: 1.45; }
+.li-coord li:last-child { border-bottom: 0; }
+.li-coord-t { font-weight: var(--tb); color: var(--ink-2); }
+.li-coord a { overflow-wrap: anywhere; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Deux colonnes à partir de 900 px : le titre de la feuille à gauche, le contenu à droite. */
+.li-deux { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.li .li-deux .band-head { margin-bottom: 22px; }
+
+/* Les pièces : une fiche blanche, une coche par ligne. */
+.li-pieces { margin: 0; padding: 6px 20px; border-radius: 26px; background: var(--paper); box-shadow: var(--clay-sm); list-style: none; }
+.li-pieces li { display: flex; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); line-height: 1.5; color: var(--ink); }
+.li-pieces li:first-child { border-top: 0; }
+.li-pieces svg { flex: none; width: 26px; height: 26px; margin-top: -1px; padding: 4px; border-radius: 50%; background: var(--sky); color: var(--brand); }
+
+/* L'e-mail : le texte à copier, puis le bouton. */
+.li-ciel { background: var(--sky-soft, #EEF4FF); }
+.li-mails { display: grid; gap: 14px; }
+.li-mail { padding: 20px 20px 18px; border-radius: 26px; background: var(--paper); box-shadow: var(--clay-sm); }
+.li-mail > * { margin: 0; }
+.li-mail-t { font-weight: var(--tb); color: var(--ink); }
+.li .li-mail .li-mail-objet { margin-top: 6px; font-size: 0.96875rem; color: var(--ink-2); }
+.li-mail-objet span { font-weight: var(--tb); }
+.li .li-mail .li-mail-corps { margin-top: 12px; padding: 14px 16px; border-radius: 16px; background: var(--sand); font-family: var(--text); font-size: 0.9375rem; line-height: 1.55; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Ce que le conseil précise : une fiche, un intitulé par ligne. */
+.li-savoir { margin: 0; padding: 6px 20px; border-radius: 26px; background: var(--paper); box-shadow: var(--clay-sm); }
+.li-savoir > div { padding: 14px 0; border-top: 1px solid var(--line); }
+.li-savoir > div:first-child { border-top: 0; }
+.li-savoir dt { font-weight: var(--tb); color: var(--ink); }
+.li-savoir dd { margin: 4px 0 0; line-height: 1.55; color: var(--ink-2); }
+
+/* Les plis : les questions. */
+.li-faq .qa-in p { max-width: none; }
+
+/* La suite : des lignes fléchées. */
+.li-suite { display: grid; margin: 0; padding: 4px 20px; border-radius: 26px; background: var(--paper); box-shadow: var(--clay-sm); }
+.li-lien { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 0; border-top: 1px solid var(--line); font-weight: 560; line-height: 1.4; color: var(--ink); text-decoration: none; }
+.li-lien:first-child { border-top: 0; }
+.li-lien:hover { color: var(--brand); }
+.li-lien svg { flex: none; color: var(--brand); }
+.li .li-mention { margin: 18px 0 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-2); }
+.li-mention a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.li-cta { margin-top: 22px; }
+
+/* L'appel : une fiche blanche, le simulateur et l'essai. */
+.li-appel { display: flex; flex-direction: column; gap: 18px; padding: 24px 22px 26px; border-radius: 28px; background: var(--paper); box-shadow: var(--clay); }
+.li-appel p { margin: 0; }
+.li-appel-t { font-size: 1.1875rem; font-weight: var(--tb); line-height: 1.3; color: var(--ink); }
+.li .li-appel .li-appel-p { margin-top: 4px; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+.li-appel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding-bottom: 5px; }
+.li-appel .btn { min-height: 48px; padding: 6px 22px; font-size: 1rem; text-align: center; }
+.li-appel-lien { display: inline-flex; align-items: center; min-height: 44px; font-weight: var(--tb); color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+
+/* L'accueil : les facultés par région. */
+.li-regions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 30px; }
+.li-region { padding: 16px 18px 8px; border-radius: 24px; background: var(--paper); box-shadow: var(--clay-sm); }
+.li .li-region .li-region-t { margin: 0 0 4px; font-family: var(--text); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; color: var(--ink-3); }
+.li-region ul { margin: 0; padding: 0; list-style: none; }
+.li-region a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; min-height: 52px; padding: 8px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.li-region li:first-child a { border-top: 0; }
+.li-region a:hover .li-ville { color: var(--brand); }
+.li-ville { font-weight: var(--tb); font-size: 1.0625rem; line-height: 1.3; }
+.li-facs { grid-column: 1; font-size: 0.875rem; line-height: 1.4; color: var(--ink-2); }
+.li-region a svg { grid-column: 2; grid-row: 1 / 3; color: var(--brand); }
+
+/* Les étapes : des pastilles numérotées. */
+.li-etapes { margin: 0; padding: 6px 20px; border-radius: 26px; background: var(--paper); box-shadow: var(--clay-sm); list-style: none; }
+.li-etapes li { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); line-height: 1.55; color: var(--ink-2); }
+.li-etapes li:first-child { border-top: 0; }
+.li-etapes strong { color: var(--ink); }
+.li-n { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 0.9375rem; font-weight: var(--tb); line-height: 1; }
+
+/* La fin rejoint le pied de page sans filet clair. */
+.li .li-fin { margin-bottom: -1px; }
+
+@media (max-width: 559px) {
+  .li .li-tete { padding-bottom: 76px; }
+  .li-carte, .li-mail { padding-inline: 18px; }
+  .li-coord li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media (min-width: 560px) {
+  .li .li-btn { width: auto; justify-content: center; padding-inline: 26px; }
+  .li-regions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .li .li-tete { padding: 148px 0 124px; }
+  .li-haut { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: start; gap: 48px; }
+  .li-deux { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 28px 56px; align-items: start; }
+  .li-deux > .band-head { position: sticky; top: 104px; }
+  .li-deux > .li-mention, .li-deux > .li-cta { grid-column: 2; }
+  .li-regions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (forced-colors: active) {
+  .li-appel, .li-carte, .li-pieces, .li-mail, .li-savoir, .li-suite, .li-region, .li-etapes, .li-pastille, .li-n { border: 1px solid CanvasText; }
+}

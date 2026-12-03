@@ -1,0 +1,206 @@
+---
+/**
+ * /licence-remplacement — la licence de remplacement, fac par fac (MIGRATION.md § 9.ia).
+ * L'interne choisit sa faculté : une fiche par conseil départemental de l'Ordre
+ * (`[conseil].astro`). Ici : la liste des facultés (par région, puis de A à Z), les étapes
+ * communes, les questions. Zéro JS : des liens.
+ *
+ * Mesure (autocapture) : `licence_choix_fac`, `licence_guide_article`, `licence_guide_pdf`.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import '@/styles/licence.css';
+import { APP_URL, SITE_URL } from '@/lib/site';
+import {
+  CONSEILS_LICENCE,
+  LICENCE_HUB,
+  LICENCE_LAST_UPDATED_ISO,
+  REGIONS,
+  cheminConseil,
+  dateLongue,
+} from '@/lib/licence-conseils';
+
+const path = LICENCE_HUB;
+const title = 'Licence de remplacement : ton conseil, fac par fac';
+const description =
+  'Interne en médecine ? Choisis ta faculté : le conseil de l’Ordre qui délivre ta licence de remplacement, les pièces à joindre et un e-mail prêt à envoyer.';
+const verifie = dateLongue(LICENCE_LAST_UPDATED_ISO);
+const nbFacs = CONSEILS_LICENCE.reduce((n, c) => n + c.facs.length, 0);
+
+const parRegion = REGIONS.map((r) => ({
+  region: r,
+  conseils: CONSEILS_LICENCE.filter((c) => c.region === r).sort((a, b) => a.ville.localeCompare(b.ville, 'fr')),
+})).filter((g) => g.conseils.length > 0);
+
+const etapes = [
+  { t: 'Trouve ta ligne dans le tableau des semestres', p: 'Ton 2e cycle validé, puis 3 semestres en médecine générale (dont le stage chez le praticien), 5 dans la plupart des DES, 7 le plus souvent en chirurgie.' },
+  { t: 'Demande l’attestation de tes semestres validés', p: 'À ta faculté, à ton coordonnateur ou à l’ARS, selon ce que demande ton conseil : ta fiche le dit quand il le publie.' },
+  { t: 'Remplis le questionnaire de ton conseil', p: 'Souvent avec une phrase sur l’honneur à recopier à la main. Le lien est dans ta fiche.' },
+  { t: 'Envoie ton dossier', p: 'Comme ton conseil le demande : e-mail, formulaire, Mon Espace Médecin ou courrier. Compte environ un mois.' },
+  { t: 'Note la date de fin', p: 'Le plus souvent le 30 novembre, quelle que soit la date de délivrance. Garde ta licence en PDF : chaque titulaire te la demandera.' },
+];
+
+const faq = [
+  {
+    question: 'À quel conseil de l’Ordre demander sa licence de remplacement ?',
+    answer: 'Au conseil départemental de l’Ordre des médecins, en priorité celui du département de ta faculté. Choisis ta faculté dans la liste : sa fiche donne le conseil, comment lui écrire et les pièces qu’il demande.',
+  },
+  {
+    question: 'Ma faculté n’est pas dans la liste : je fais comment ?',
+    answer: 'Écris au conseil départemental de l’Ordre du département de ta faculté : son site est conseilXX.ordre.medecin.fr, où XX est le numéro du département. Et dis-le-nous, nous ajouterons ta faculté.',
+  },
+  {
+    question: 'Les informations des fiches sont-elles à jour ?',
+    answer: `Elles ont été relevées le ${verifie} sur le site de chaque conseil, avec le lien vers sa page. Les conseils changent parfois leurs consignes : en cas de doute, c’est la page du conseil qui fait foi.`,
+  },
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Licence de remplacement', item: `${SITE_URL}${path}` },
+  ],
+};
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${SITE_URL}${path}`,
+  name: title,
+  description,
+  inLanguage: 'fr-FR',
+  dateModified: LICENCE_LAST_UPDATED_ISO,
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: CONSEILS_LICENCE.length,
+    itemListElement: CONSEILS_LICENCE.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${SITE_URL}${cheminConseil(c)}`,
+      name: `Licence de remplacement ${c.aVille}`,
+    })),
+  },
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((q) => ({ '@type': 'Question', name: q.question, acceptedAnswer: { '@type': 'Answer', text: q.answer } })),
+};
+
+const fleche =
+  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+---
+
+<BaseLayout {title} {description} {path} jsonLd={[collectionSchema, breadcrumbSchema, faqSchema]} bodyClass="da-fond">
+  <Fragment slot="head">
+    <meta name="theme-color" content="#C9DEFF" />
+  </Fragment>
+  <Header />
+  <main class="li">
+    <section class="li-tete da-bloc">
+      <div class="wrap">
+        <nav aria-label="Fil d'Ariane" class="li-fil">
+          <ol role="list">
+            <li><a href="/">Accueil</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page">Licence de remplacement</li>
+          </ol>
+        </nav>
+        <div class="li-intro li-intro-hub">
+          <p class="li-pastille">{nbFacs} facultés · {CONSEILS_LICENCE.length} conseils de l’Ordre</p>
+          <h1 class="aff">Ta licence de remplacement, fac par fac</h1>
+          <p class="lead">
+            Choisis ta faculté : le conseil de l’Ordre qui délivre ta licence, comment lui écrire, <strong>les pièces qu’il demande</strong>, et
+            un e-mail prêt à envoyer.
+          </p>
+          <p class="li-verifie">Relevé le {verifie} sur le site de chaque conseil.</p>
+        </div>
+
+        <nav aria-label="Les facultés, par région" class="li-regions">
+          {parRegion.map((g) => (
+            <div class="li-region">
+              <h2 class="li-region-t">{g.region}</h2>
+              <ul role="list">
+                {g.conseils.map((c) => (
+                  <li>
+                    <a href={cheminConseil(c)} data-ph="licence_choix_fac">
+                      <span class="li-ville">{c.ville}</span>
+                      <span class="li-facs">{c.facs.join(' · ')}</span>
+                      <Fragment set:html={fleche} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </div>
+    </section>
+
+    <section class="band da-bloc" aria-labelledby="etapes">
+      <div class="wrap li-deux">
+        <div class="band-head">
+          <h2 id="etapes">Partout, les mêmes cinq étapes</h2>
+          <p class="lead">Ce qui change d’un conseil à l’autre, c’est le canal, la liste exacte des pièces et parfois la date de fin : c’est ce que donne ta fiche.</p>
+        </div>
+        <ol class="li-etapes" role="list">
+          {etapes.map((e, i) => (
+            <li><span class="li-n">{i + 1}</span><span><strong>{e.t}</strong> {e.p}</span></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="band li-ciel da-bloc" aria-labelledby="questions">
+      <div class="wrap li-deux">
+        <div class="band-head">
+          <h2 id="questions">Questions fréquentes</h2>
+        </div>
+        <div class="li-faq">
+          {faq.map((q) => (
+            <details class="qa">
+              <summary>
+                <span class="qa-t">{q.question}</span>
+                <svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg>
+              </summary>
+              <div class="qa-in"><p>{q.answer}</p></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band li-fin da-bloc" aria-labelledby="ensuite">
+      <div class="wrap li-deux">
+        <div class="band-head">
+          <h2 id="ensuite">Pour aller plus loin</h2>
+        </div>
+        <div class="li-suite">
+          <a href="/blog/obtenir-sa-licence-de-remplacement" class="li-lien" data-ph="licence_guide_article"><span>Le guide complet de la licence : semestres DES par DES, autorisation, docteurs juniors</span><Fragment set:html={fleche} /></a>
+          <a href="/guides/licence-remplacement.pdf" target="_blank" rel="noopener" type="application/pdf" class="li-lien" data-ph="licence_guide_pdf"><span>Le guide de 4 pages, en PDF</span><Fragment set:html={fleche} /></a>
+          <a href="/blog/checklist-administrative-medecin-remplacant" class="li-lien"><span>Après la licence : la checklist administrative du remplaçant</span><Fragment set:html={fleche} /></a>
+        </div>
+        <p class="li-mention">
+          Hippodoc n’est pas l’Ordre des médecins : ces fiches reprennent ce que chaque conseil publie sur son site, avec le lien vers sa page.
+          En cas de doute, c’est elle qui fait foi.
+        </p>
+        <div class="li-cta">
+          <aside class="li-appel" aria-label="Essayer Hippodoc">
+            <div>
+              <p class="li-appel-t">Licence en poche ?</p>
+              <p class="li-appel-p">Hippodoc prépare ton contrat de rempla, ta facture de rétrocession et calcule ce qu’il te reste vraiment.</p>
+            </div>
+            <div class="li-appel-actions">
+              <a href="/simulateur" data-track="cta_simulateur_licence" class="btn btn-line">Simule ton Super-Net</a>
+              <a href={`${APP_URL}/auth?tab=signup`} data-track="cta_signup_licence" class="li-appel-lien">Essai gratuit 30 jours</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

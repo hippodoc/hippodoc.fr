@@ -1,0 +1,834 @@
+[
+  {
+    "departement": "75",
+    "nom_conseil": "Conseil départemental de la Ville de Paris de l'Ordre des médecins",
+    "site": "https://conseil75.ordre.medecin.fr/",
+    "page_licence": {
+      "valeur": "https://conseil75.ordre.medecin.fr/le-remplacant-interne-et-docteur-junior",
+      "citations": [
+        {
+          "texte": "Le remplaçant : interne et docteur junior",
+          "url": "https://conseil75.ordre.medecin.fr/le-remplacant-interne-et-docteur-junior"
+        }
+      ]
+    },
+    "canal": {
+      "valeur": "Courrier postal uniquement (dossier papier)",
+      "citations": [
+        {
+          "texte": "UNIQUEMENT PAR VOIE POSTALE",
+          "url": "https://conseil75.ordre.medecin.fr/sites/default/files/documents/LICENCE%20DE%20REMPLACEMENT%20MEDECINE%20LIBERALE%20%282023-2024%29.pdf"
+        },
+        {
+          "texte": "UNIQUEMENT PAR VOIE POSTALE",
+          "url": "https://conseil75.ordre.medecin.fr/sites/default/files/documents/LICENCE%20DE%20REMPLACEMENT%20SPECIALITE%20%282023-2024%29.pdf"
+        }
+      ],
+      "note": "Mention en tête des deux fiches de pièces (millésime 2023-2024). La page web elle-même dit seulement « à renvoyer avec des justificatifs », sans préciser le canal."
+    },
+    "email": {
+      "valeur": "cd.75@ordre.medecin.fr (adresse générale du conseil ; aucune adresse propre à la licence publiée)",
+      "citations": [
+        {
+          "texte": "MAIL cd.75@ordre.medecin.fr",
+          "url": "https://conseil75.ordre.medecin.fr/contactez-nous"
+        }
+      ]
+    },
+    "telephone": {
+      "valeur": "01 44 43 47 00 (standard, page contact) ; 01 44 43 15 02 (numéro imprimé en tête des fiches licence 2023-2024)",
+      "citations": [
+        {
+          "texte": "TELEPHONE 01 44 43 47 00",
+          "url": "https://conseil75.ordre.medecin.fr/contactez-nous"
+        },
+        {
+          "texte": "105 Boulevard Pereire - 75017 PARIS 01 44 43 15 02",
+          "url": "https://conseil75.ordre.medecin.fr/sites/default/files/documents/LICENCE%20DE%20REMPLACEMENT%20MEDECINE%20LIBERALE%20%282023-2024%29.pdf"
+        }
+      ]
+    },
+    "adresse_postale": {
+      "valeur": "Conseil départemental de la Ville de Paris de l'Ordre des médecins, 105 boulevard Pereire, 75017 Paris",
+      "citations": [
+        {
+          "texte": "CONSEIL DEPARTEMENTAL DE LA VILLE DE PARIS DE L'ORDRE DES MEDECINS 105 BOULEVARD PÉREIRE 75017 PARIS",
+          "url": "https://conseil75.ordre.medecin.fr/contactez-nous"
+        }
+      ]
+    },
+    "formulaire": {
+      "valeur": [
+        "https://conseil75.ordre.medecin.fr/sites/default/files/documents/LICENCE%20DE%20REMPLACEMENT%20MEDECINE%20LIBERALE%20%282023-2024%29.pdf",
+        "https://conseil75.ordre.medecin.fr/sites/default/files/documents/LICENCE%20DE%20REMPLACEMENT%20SPECIALITE%20%282023-2024%29.pdf",
+        "https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf"
+      ],
+      "citations": [
+        {
+          "texte": "Demande d'une licence de remplacement : médecine libérale",
+          "url": "https://conseil75.ordre.medecin.fr/le-remplacant-interne-et-docteur-junior"
+        },
+        {
+          "texte": "Demande d'une licence de remplacement : autre spécialité",
+          "url": "https://conseil75.ordre.medecin.fr/le-remplacant-interne-et-docteur-junior"
+        },
+        {
+          "texte": "l’étudiant doit remplir un questionnaire remis par le conseil départemental ou à télécharger ici à renvoyer avec des justificatifs",
+          "url": "https://conseil75.ordre.medecin.fr/le-remplacant-interne-et-docteur-junior"
+        }
+      ],
+      "note": "Deux PDF propres à Paris (liste des pièces + questionnaire), intitulés « (2023-2024) » : millésime non mis à jour sur le site au 3 décembre 2026. Le lien « télécharger ici » de la page pointe vers le questionnaire national du CNOM."
+    },
+    "pieces": {
+      "valeur": {
+        "premiere_demande_medecine_liberale": [
+          "Questionnaire dûment rempli et signé",
+          "1 Copie certifiée conforme par l'intéressé(e) lui-même (datée et signée), de la Carte Nationale d'identité (recto verso) en cours de validité Ou du passeport en cours de validité Ou du Livret de famille portant mention du nom marital",
+          "2 photographies d'identité (agrafer avec le nom et prénom au dos)",
+          "1 certificat de scolarité 2023/2024 : pas de copie de la carte électronique « Etudiant de Paris »",
+          "1 relevé Individuel des Stages de l'AP-HP délivré par le Chef du Bureau des Internes de l'AP-HP* {Interne DES - Discipline Médicale ou Chirurgicale}, ou par votre faculté, indiquant le détail des semestres accomplis avec les dates et les lieux, la date de nomination au concours de l'internat.",
+          "1 certificat de validation du DCEM4 (le diplôme ou l'attestation de réussite de fin de 2ème cycle). L'attestation CNG n'est pas suffisante !",
+          "Pour les diplômes européens, des pièces complémentaires seront demandées.",
+          "Si vous avez fait un droit au remord : 1 attestation justifiant votre droit au remord",
+          "Si vous êtes en master ou en disponibilité : 1 arrêté de mise en disponibilité délivré par l'AP-HP. (en plus du certificat de scolarité)."
+        ],
+        "premiere_demande_specialite_en_plus": [
+          "1 attestation de l'Enseignant coordonnateur indiquant le détail des semestres qui ont été validés dans la discipline et généralement accompagnée de la phrase « ceci autorise l'étudiant à effectuer un remplacement dans cette discipline »."
+        ],
+        "questionnaire_phrase_manuscrite": "J'atteste sur l'honneur la véracité des déclarations ci-dessus (reproduire à la main et signer)"
+      },
+      "citations": [
+        {
+          "texte": "2 photographies d'identité (avec le nom et prénom au dos)",
+          "url": "https://conseil75.ordre.medecin.fr/sites/default/files/documents/LICENCE%20DE%20REMPLACEMENT%20SPECIALITE%20%282023-2024%29.pdf"
+        },
+        {
+          "texte": "1 attestation de l'Enseignant coordonnateur indiquant le détail des semestres qui ont été validés dans la discipline",
+          "url": "https://conseil75.ordre.medecin.fr/sites/default/files/documents/LICENCE%20DE%20REMPLACEMENT%20SPECIALITE%20%282023-2024%29.pdf"
+        },
+        {
+          "texte": "L'attestation CNG n'est pas suffisante !",
+          "url": "https://conseil75.ordre.medecin.fr/sites/default/files/documents/LICENCE%20DE%20REMPLACEMENT%20MEDECINE%20LIBERALE%20%282023-2024%29.pdf"
+        }
+      ],
+      "note": "Texte des PDF lu par extraction (le PDF médecine libérale est en partie scanné : « agrafer » restitué d'après le PDF spécialité, qui dit « avec le nom et prénom au dos »). La page web donne en plus la liste générale du CNOM : « preuve de la validation du 2e cycle », « justificatif d’inscription en 3e cycle ou de mise en disponibilité pour l’année universitaire en cours avec précision du motif », « relevé des semestres de stage validés délivré par la faculté de médecine ou l’Agence régionale de santé »."
+    },
+    "date_fin": {
+      "valeur": null,
+      "citations": [
+        {
+          "texte": "licence de remplacement, valable pendant un an.",
+          "url": "https://conseil75.ordre.medecin.fr/le-remplacant-interne-et-docteur-junior"
+        }
+      ],
+      "note": "Aucune date d'échéance fixe (30 novembre ou autre) publiée ; seulement « valable pendant un an »."
+    },
+    "delai": {
+      "valeur": null,
+      "citations": [],
+      "note": "Aucun délai de traitement publié."
+    },
+    "frais": {
+      "valeur": "aucun annoncé",
+      "citations": [],
+      "note": "Aucune mention de frais sur la page ni dans les PDF."
+    },
+    "renouvellement": {
+      "valeur": {
+        "pieces": [
+          "Questionnaire dument rempli et signé,",
+          "1 photographie d'identité,",
+          "1 certificat de scolarité 2023/2024 : pas de copie de la carte électronique « Etudiant de Paris ».",
+          "Si vous êtes en master ou en disponibilité : 1 arrêté de mise en disponibilité délivré par l'AP-HP (en plus du certificat de scolarité)"
+        ],
+        "quand": null
+      },
+      "citations": [
+        {
+          "texte": "Celle-ci pourra être renouvelée chaque année si le candidat apporte la preuve qu'il poursuit effectivement ses études médicales et sous condition de respect du délai maximal réglementaire.",
+          "url": "https://conseil75.ordre.medecin.fr/le-remplacant-interne-et-docteur-junior"
+        },
+        {
+          "texte": "RENOUVELLEMENT Questionnaire dument rempli et signé, 1 photographie d'identité,",
+          "url": "https://conseil75.ordre.medecin.fr/sites/default/files/documents/LICENCE%20DE%20REMPLACEMENT%20SPECIALITE%20%282023-2024%29.pdf"
+        }
+      ],
+      "note": "Aucune date conseillée pour déposer le renouvellement."
+    },
+    "docteur_junior": {
+      "valeur": "Le docteur junior inscrit sur le tableau spécial peut remplacer et obtient la licence comme l'interne ; son inscription au tableau spécial se fait sur monespace.medecin.fr auprès du CDOM du département du CHU de rattachement.",
+      "citations": [
+        {
+          "texte": "En tant qu’étudiant en médecine (interne ou docteur junior inscrit sur le tableau spécial des docteurs juniors), vous pouvez être autorisé à exercer la médecine",
+          "url": "https://conseil75.ordre.medecin.fr/le-remplacant-interne-et-docteur-junior"
+        },
+        {
+          "texte": "La licence de remplacement est une attestation, sans valeur juridique, qui constate qu’un étudiant en médecine (interne ou docteur junior) remplit les critères de formation requis",
+          "url": "https://conseil75.ordre.medecin.fr/le-remplacant-interne-et-docteur-junior"
+        },
+        {
+          "texte": "L’inscription en tant que Docteur Junior se fait sur un tableau spécial au Conseil départemental de l’Ordre des Médecins du département du CHU de votre rattachement.",
+          "url": "https://conseil75.ordre.medecin.fr/docteur-junior"
+        }
+      ]
+    },
+    "disponibilite": {
+      "valeur": "Licence possible en disponibilité ou en master : fournir l'arrêté de mise en disponibilité délivré par l'AP-HP, en plus du certificat de scolarité.",
+      "citations": [
+        {
+          "texte": "justificatif d’inscription en 3e cycle ou de mise en disponibilité pour l’année universitaire en cours avec précision du motif",
+          "url": "https://conseil75.ordre.medecin.fr/le-remplacant-interne-et-docteur-junior"
+        },
+        {
+          "texte": "Si vous êtes en master ou en disponibilité : 1 arrêté de mise en disponibilité délivré par l'AP-HP (en plus du certificat de scolarité)",
+          "url": "https://conseil75.ordre.medecin.fr/sites/default/files/documents/LICENCE%20DE%20REMPLACEMENT%20SPECIALITE%20%282023-2024%29.pdf"
+        }
+      ]
+    },
+    "facs": {
+      "valeur": "Le CDOM de Paris ne délivre la licence qu'aux étudiants des facultés Paris V, Paris VI et Paris VII, soit aujourd'hui Université Paris Cité (ex-Paris V et Paris VII) et Sorbonne Université (ex-Paris VI). Règle générale : conseil du lieu de la faculté, ou éventuellement du CHU.",
+      "citations": [
+        {
+          "texte": "Le Conseil Départemental de la Ville de Paris de l'Ordre des Médecins délivre seulement des licences aux étudiants inscrits dans les facultés : PARIS V - PARIS VI - PARIS VII",
+          "url": "https://conseil75.ordre.medecin.fr/sites/default/files/documents/LICENCE%20DE%20REMPLACEMENT%20SPECIALITE%20%282023-2024%29.pdf"
+        },
+        {
+          "texte": "Tous les Conseils départementaux de l’Ordre des médecins peuvent délivrer une licence de remplacement à un étudiant en médecine. Pour une question pratique, l’étudiant en médecine qui sollicite une licence de remplacement doit en priorité la demander au Conseil départemental l’Ordre du lieu de sa faculté de médecine ou éventuellement du lieu du centre hospitalier universitaire où il assure ses fonctions.",
+          "url": "https://conseil75.ordre.medecin.fr/le-remplacant-interne-et-docteur-junior"
+        }
+      ],
+      "note": "La phrase « délivre seulement des licences… » est imprimée sur un questionnaire scanné : citation restituée après correction de l'OCR (texte brut lu : « PARIX V- PAR S yr- PARIS Vll » / « PARIX V - PARIS Vt - PARIS Vll »). La correspondance Paris V + VII = Université Paris Cité, Paris VI = Sorbonne Université est une connaissance générale, non écrite par le conseil. Paris XIII (Sorbonne Paris Nord) n'est pas dans la liste."
+    },
+    "autres": {
+      "valeur": null,
+      "citations": [
+        {
+          "texte": "Après examen du questionnaire, et au vu des pièces justificatives, le conseil départemental de l’Ordre des médecins s'assure que le candidat remplit bien les conditions de moralité nécessaires et ne présente pas d'infirmité ou d'état pathologique incompatible avec l'exercice de la profession",
+          "url": "https://conseil75.ordre.medecin.fr/le-remplacant-interne-et-docteur-junior"
+        },
+        {
+          "texte": "Si vous avez répondu par l'affirmative à ces deux questions, vous devez être inscrit au Tableau. En conséquence, vous ne pouvez pas obtenir une licence de remplacement.",
+          "url": "https://conseil75.ordre.medecin.fr/sites/default/files/documents/LICENCE%20DE%20REMPLACEMENT%20SPECIALITE%20%282023-2024%29.pdf"
+        }
+      ],
+      "note": "Pas d'entretien ni de remise en main propre annoncés. Fiches de pièces datées 2023-2024 : le certificat de scolarité demandé est en pratique celui de l'année en cours (non écrit)."
+    },
+    "sources": [
+      "https://conseil75.ordre.medecin.fr/le-remplacant-interne-et-docteur-junior",
+      "https://conseil75.ordre.medecin.fr/sites/default/files/documents/LICENCE%20DE%20REMPLACEMENT%20MEDECINE%20LIBERALE%20%282023-2024%29.pdf",
+      "https://conseil75.ordre.medecin.fr/sites/default/files/documents/LICENCE%20DE%20REMPLACEMENT%20SPECIALITE%20%282023-2024%29.pdf",
+      "https://conseil75.ordre.medecin.fr/contactez-nous",
+      "https://conseil75.ordre.medecin.fr/docteur-junior",
+      "https://conseil75.ordre.medecin.fr/",
+      "https://conseil75.ordre.medecin.fr/exercice-en-tant-que-docteur-junior",
+      "https://conseil75.ordre.medecin.fr/etudiant-interne-en-medecine",
+      "https://conseil75.ordre.medecin.fr/sitemap"
+    ]
+  },
+  {
+    "departement": "94",
+    "nom_conseil": "Conseil départemental du Val-de-Marne de l'Ordre des médecins",
+    "site": "https://conseil94.ordre.medecin.fr/",
+    "page_licence": {
+      "valeur": "https://conseil94.ordre.medecin.fr/licence-de-remplacement",
+      "citations": [
+        {
+          "texte": "Licence de remplacement",
+          "url": "https://conseil94.ordre.medecin.fr/licence-de-remplacement"
+        }
+      ]
+    },
+    "canal": {
+      "valeur": "Dossier papier « retourné » au conseil (mode d'envoi non précisé), puis rendez-vous obligatoire dans les locaux du conseil avec un conseiller ordinal.",
+      "citations": [
+        {
+          "texte": "Retourner le dossier au Conseil Départemental dont votre faculté dépend (CDOM 94 pour les Facultés UPEC et UPSaclay)",
+          "url": "https://conseil94.ordre.medecin.fr/licence-de-remplacement"
+        },
+        {
+          "texte": "A réception de votre dossier (si celui -ci est complet ), un rendez -vous obligatoire vous sera fixé avec un conseiller ordinal dans les locaux du conseil départemental.",
+          "url": "https://conseil94.ordre.medecin.fr/sites/default/files/documents/liste_pieces_a_fournir_licence_2.pdf"
+        }
+      ],
+      "note": "Ni courrier, ni e-mail, ni dépôt explicitement nommés : seulement « Retourner le dossier »."
+    },
+    "email": {
+      "valeur": "cd.94@ordre.medecin.fr (adresse générale, page contact) ; la fiche des pièces imprime une autre adresse, val-de-marne@94.medecin.fr (probablement ancienne). Aucune adresse propre à la licence.",
+      "citations": [
+        {
+          "texte": "cd.94@ordre.medecin.fr",
+          "url": "https://conseil94.ordre.medecin.fr/contactez-nous"
+        },
+        {
+          "texte": "www.conseil94.ordre.medecin.fr – val-de-marne@94.medecin.fr",
+          "url": "https://conseil94.ordre.medecin.fr/sites/default/files/documents/liste_pieces_a_fournir_licence_2.pdf"
+        }
+      ]
+    },
+    "telephone": {
+      "valeur": "01 42 07 78 66 (fax : 01 49 81 06 96)",
+      "citations": [
+        {
+          "texte": "Tél : 01 42 07 78 66 – Fax : 01 49 81 06 96",
+          "url": "https://conseil94.ordre.medecin.fr/sites/default/files/documents/liste_pieces_a_fournir_licence_2.pdf"
+        },
+        {
+          "texte": "0142077866",
+          "url": "https://conseil94.ordre.medecin.fr/contactez-nous"
+        }
+      ]
+    },
+    "adresse_postale": {
+      "valeur": "4 rue Octave du Mesnil, 94048 Créteil Cedex",
+      "citations": [
+        {
+          "texte": "4 RUE OCTAVE DU MESNIL 94048 CRETEIL CEDEX",
+          "url": "https://conseil94.ordre.medecin.fr/contactez-nous"
+        },
+        {
+          "texte": "4 rue Octave du Mesnil - 94000 CRETEIL",
+          "url": "https://conseil94.ordre.medecin.fr/sites/default/files/documents/liste_pieces_a_fournir_licence_2.pdf"
+        }
+      ],
+      "note": "Horaires publiés : lundi, mardi, jeudi, vendredi 9 h-12 h et 14 h-17 h (le mercredi affiche « de 00h à 00h », vraisemblablement fermé)."
+    },
+    "formulaire": {
+      "valeur": [
+        "https://conseil94.ordre.medecin.fr/sites/default/files/documents/demande_de_licence_de_remplacement_0.pdf",
+        "https://conseil94.ordre.medecin.fr/sites/default/files/documents/liste_pieces_a_fournir_licence_2.pdf",
+        "https://conseil94.ordre.medecin.fr/sites/default/files/documents/criteres_remplacements.pdf"
+      ],
+      "citations": [
+        {
+          "texte": "Télécharger le formulaire de demande de licence de remplacement",
+          "url": "https://conseil94.ordre.medecin.fr/licence-de-remplacement"
+        },
+        {
+          "texte": "Formulaire de demande de licence de remplacement",
+          "url": "https://conseil94.ordre.medecin.fr/licence-de-remplacement"
+        },
+        {
+          "texte": "Liste des pièces à fournir",
+          "url": "https://conseil94.ordre.medecin.fr/licence-de-remplacement"
+        },
+        {
+          "texte": "Critères de remplacement",
+          "url": "https://conseil94.ordre.medecin.fr/licence-de-remplacement"
+        }
+      ],
+      "note": "Le formulaire est le questionnaire national (« Édition 03/2012 »)."
+    },
+    "pieces": {
+      "valeur": {
+        "premiere_demande": [
+          "1 questionnaire : dossier à télécharger sur le site internet du CD94 et à retourner complété, daté et signé",
+          "1 copie certifiée conforme par l’intéressé(e) lui-même (datée et signée) de la carte nationale d’identité en cours de validité, OU du passeport en cours de validité OU du livret de famille tenu à jour",
+          "2 photos d’identité (Attention pas de photocopie)",
+          "1 certificat de scolarité de l’année en cours original (coupon cartonné remis par faculté)",
+          "1 relevé individuel de stage : Etudiant au KB : Ce document est à demander à l’adresse suivante service-etudes-vie-etudiante.medecine@u-psud.fr ; Etudiant à l’UPEC : Ce document est à demander à l’adresse suivante : scolarite.medecine.specialite@u-pec.fr ; Attention ! Cas particulier pour les étudiants en Médecine Générale à l’UPEC (Paris 12) : le relevé attendu est le document officiel remis par la faculté (UPEC) précisant les stages effectués (Hôpital et chez le praticien). Ce document est émis, daté et signé par [deux signataires nommés, noms omis]. Il doit être demandé à l’adresse suivante : scolarite.medecine.generale@u-pec.fr (pour les étudiants en médecine générale exclusivement) ; Autre : Ce document est à demander auprès du bureau des internes, il doit être émis, daté, tamponné et signé par l’APHP (bdi.aphp@sap.aphp.fr).",
+          "1 copie du diplôme du 2ème cycle des études médicales ou une copie de l’attestation de réussite de ce diplôme.",
+          "1 copie de l’attestation d’assurance professionnelle (RCP) mentionnant les dates de prise en charge ou, au minima la date d’effet du contrat."
+        ],
+        "questionnaire_phrase_manuscrite": "J’atteste sur l’honneur la véracité des déclarations ci-dessus (reproduire à la main et signer)."
+      },
+      "citations": [
+        {
+          "texte": "2 photos d’identité (Attention pas de photocopie)",
+          "url": "https://conseil94.ordre.medecin.fr/sites/default/files/documents/liste_pieces_a_fournir_licence_2.pdf"
+        },
+        {
+          "texte": "1 copie de l’attestation d’assurance professionnelle (RCP) mentionnant les dates de prise en charge ou, au minima la date d’effet du contrat.",
+          "url": "https://conseil94.ordre.medecin.fr/sites/default/files/documents/liste_pieces_a_fournir_licence_2.pdf"
+        }
+      ],
+      "note": "Pas d'attestation du coordonnateur dans la liste du CD94 (le questionnaire national la mentionne en note : « attestation de l’enseignant coordonnateur ou de l’ARS comportant le détail des semestres validés »). Adresses universitaires citées = boîtes de service publiées par le conseil ; l'adresse u-psud.fr (ancienne Paris-Sud) est à vérifier auprès de Paris-Saclay. Noms des deux signataires de l'UPEC volontairement omis."
+    },
+    "date_fin": {
+      "valeur": "30 novembre de chaque année",
+      "citations": [
+        {
+          "texte": "échéance des licence au 30 novembre de chaque année",
+          "url": "https://conseil94.ordre.medecin.fr/licence-de-remplacement"
+        },
+        {
+          "texte": "Une licence n'est valable qu'une année, jusqu'au 30 novembre de celle-ci.",
+          "url": "https://conseil94.ordre.medecin.fr/licence-de-remplacement"
+        }
+      ]
+    },
+    "delai": {
+      "valeur": null,
+      "citations": [],
+      "note": "Aucun délai publié ; la licence est délivrée à l'issue du rendez-vous obligatoire."
+    },
+    "frais": {
+      "valeur": "aucun annoncé",
+      "citations": []
+    },
+    "renouvellement": {
+      "valeur": {
+        "pieces": [
+          "l'original de la licence de remplacement antérieure",
+          "votre coupon original d'inscription à la faculté de l'année à venir (coupon cartonné)",
+          "1 nouvelle photo d'identité",
+          "copie de votre assurance RCP en cours de validité"
+        ],
+        "quand": null
+      },
+      "citations": [
+        {
+          "texte": "Renouvellement de la licence de remplacement : Vous devez fournir au Conseil Départemental : - l'original de la licence de remplacement antérieure - votre coupon original d'inscription à la faculté de l'année à venir (coupon cartonné) - 1 nouvelle photo d'identité - copie de votre assurance RCP en cours de validité",
+          "url": "https://conseil94.ordre.medecin.fr/licence-de-remplacement"
+        },
+        {
+          "texte": "Votre licence de remplacement est délivrée pour un maximum de 6 ans en Médecine générale et de 8 ans selon les spécialités.",
+          "url": "https://conseil94.ordre.medecin.fr/licence-de-remplacement"
+        }
+      ],
+      "note": "Pas de date conseillée de dépôt ; rien ne dit si un nouveau rendez-vous est exigé au renouvellement."
+    },
+    "docteur_junior": {
+      "valeur": null,
+      "citations": [],
+      "note": "La page licence du CD94 ne parle pas des docteurs juniors."
+    },
+    "disponibilite": {
+      "valeur": null,
+      "citations": [],
+      "note": "Rien sur les internes en disponibilité sur la page ni dans la liste des pièces du CD94."
+    },
+    "facs": {
+      "valeur": "UPEC (Créteil) et Université Paris-Saclay (Kremlin-Bicêtre) : licence au CDOM 94, règle « conseil dont votre faculté dépend ».",
+      "citations": [
+        {
+          "texte": "Retourner le dossier au Conseil Départemental dont votre faculté dépend (CDOM 94 pour les Facultés UPEC et UPSaclay)",
+          "url": "https://conseil94.ordre.medecin.fr/licence-de-remplacement"
+        }
+      ]
+    },
+    "autres": {
+      "valeur": null,
+      "citations": [
+        {
+          "texte": "Un rendez-vous obligatoire vous sera fixé avec un conseiller ordinal si tous les documents sont conformes.",
+          "url": "https://conseil94.ordre.medecin.fr/licence-de-remplacement"
+        },
+        {
+          "texte": "Aucune licence n’est accordée au delà des 3 ans suivant la fin théorique de l’internat.",
+          "url": "https://conseil94.ordre.medecin.fr/contrat-de-remplacement-sous-licence"
+        },
+        {
+          "texte": "Ceux-ci doivent obligatoirement être transmis par le médecin remplacé avant la date d'exécution.",
+          "url": "https://conseil94.ordre.medecin.fr/licence-de-remplacement"
+        }
+      ],
+      "note": "L'attestation RCP est exigée dès la première demande (particularité du CD94)."
+    },
+    "sources": [
+      "https://conseil94.ordre.medecin.fr/licence-de-remplacement",
+      "https://conseil94.ordre.medecin.fr/sites/default/files/documents/liste_pieces_a_fournir_licence_2.pdf",
+      "https://conseil94.ordre.medecin.fr/sites/default/files/documents/demande_de_licence_de_remplacement_0.pdf",
+      "https://conseil94.ordre.medecin.fr/sites/default/files/documents/criteres_remplacements.pdf",
+      "https://conseil94.ordre.medecin.fr/contactez-nous",
+      "https://conseil94.ordre.medecin.fr/contrat-de-remplacement-sous-licence",
+      "https://conseil94.ordre.medecin.fr/",
+      "https://conseil94.ordre.medecin.fr/FAQ",
+      "https://conseil94.ordre.medecin.fr/actualites/modification-des-conditions-de-remplacements"
+    ]
+  },
+  {
+    "departement": "93",
+    "nom_conseil": "Conseil départemental de Seine-Saint-Denis de l'Ordre des médecins",
+    "site": "https://conseil93.ordre.medecin.fr/",
+    "page_licence": {
+      "valeur": null,
+      "citations": [
+        {
+          "texte": "Remplacements",
+          "url": "https://conseil93.ordre.medecin.fr/remplacements"
+        }
+      ],
+      "note": "Pas de page dédiée à la licence : la section « Obtenir une licence de remplacement » est dans la page générale « Remplacements » (texte repris de la page nationale du CNOM)."
+    },
+    "canal": {
+      "valeur": null,
+      "citations": [
+        {
+          "texte": "Pour l’obtenir, l’étudiant doit remplir un questionnaire remis par le conseil départemental à renvoyer avec des justificatifs",
+          "url": "https://conseil93.ordre.medecin.fr/remplacements"
+        },
+        {
+          "texte": "Pour obtenir une LR l’étudiant doit se rapprocher du conseil départemental de l’Ordre du lieu de la faculté ou de l’établissement de santé où il assure des semestres de stage et lui communiquer :",
+          "url": "https://conseil93.ordre.medecin.fr/sites/default/files/documents/Les%20remplacements.pdf"
+        }
+      ],
+      "note": "Mode d'envoi (courrier, e-mail, en ligne, sur place) non publié."
+    },
+    "email": {
+      "valeur": "cd.93@ordre.medecin.fr (adresse générale ; aucune adresse propre à la licence)",
+      "citations": [
+        {
+          "texte": "cd.93@ordre.medecin.fr",
+          "url": "https://conseil93.ordre.medecin.fr/contactez-nous"
+        }
+      ]
+    },
+    "telephone": {
+      "valeur": "01 45 28 08 64",
+      "citations": [
+        {
+          "texte": "0145280864",
+          "url": "https://conseil93.ordre.medecin.fr/contactez-nous"
+        }
+      ]
+    },
+    "adresse_postale": {
+      "valeur": "2 rue Adèle, 93250 Villemomble",
+      "citations": [
+        {
+          "texte": "2 RUE ADELE 93250 VILLEMOMBLE",
+          "url": "https://conseil93.ordre.medecin.fr/contactez-nous"
+        }
+      ],
+      "note": "Horaires publiés : lundi à jeudi 9 h-12 h 30 et 13 h 30-17 h, vendredi 9 h-12 h 30."
+    },
+    "formulaire": {
+      "valeur": null,
+      "citations": [
+        {
+          "texte": "le questionnaire à remplir qui lui sera remis par le conseil départemental ou téléchargeable sur le site internet du Conseil national",
+          "url": "https://conseil93.ordre.medecin.fr/sites/default/files/documents/Les%20remplacements.pdf"
+        }
+      ],
+      "note": "Aucun formulaire propre au CD93 en ligne ; le guide renvoie au questionnaire du CNOM (https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf)."
+    },
+    "pieces": {
+      "valeur": [
+        "preuve de la validation du 2e cycle des études médicales en France ou dans un État membre de l’Union européenne ou partie à l’accord sur l’Espace économique européen ;",
+        "justificatif d’inscription en 3e cycle ou de mise en disponibilité pour l’année universitaire en cours avec précision du motif ;",
+        "relevé des semestres de stage validés délivré par la faculté de médecine ou l’Agence régionale de santé…"
+      ],
+      "citations": [
+        {
+          "texte": "relevé des semestres de stage validés délivré par la faculté de médecine ou l’Agence régionale de santé…",
+          "url": "https://conseil93.ordre.medecin.fr/remplacements"
+        },
+        {
+          "texte": "La preuve qu’il remplit les conditions de niveau d’études telles qu’elles figurent à l’annexe 41-1 du code de la santé publique en produisant une attestation de l’enseignant coordonnateur ou de l’ARS comportant le détail des semestres accomplis avec les agréments des services, dates et lieux.",
+          "url": "https://conseil93.ordre.medecin.fr/sites/default/files/documents/Les%20remplacements.pdf"
+        }
+      ],
+      "note": "Liste générique (celle du CNOM). Aucun nombre de photos, aucune copie de pièce d'identité, aucun casier judiciaire, aucune phrase manuscrite publiés par le CD93."
+    },
+    "date_fin": {
+      "valeur": null,
+      "citations": [
+        {
+          "texte": "licence de remplacement, valable pendant un an.",
+          "url": "https://conseil93.ordre.medecin.fr/remplacements"
+        }
+      ],
+      "note": "Aucune date d'échéance fixe publiée."
+    },
+    "delai": {
+      "valeur": null,
+      "citations": [],
+      "note": "Aucun délai publié."
+    },
+    "frais": {
+      "valeur": "aucun annoncé",
+      "citations": []
+    },
+    "renouvellement": {
+      "valeur": null,
+      "citations": [
+        {
+          "texte": "Celle-ci pourra être renouvelée chaque année si le candidat apporte la preuve qu'il poursuit effectivement ses études médicales et sous condition de respect du délai maximal réglementaire.",
+          "url": "https://conseil93.ordre.medecin.fr/remplacements"
+        }
+      ],
+      "note": "Pièces et date du renouvellement non publiées."
+    },
+    "docteur_junior": {
+      "valeur": "Le docteur junior inscrit sur le tableau spécial peut remplacer avec une licence, comme l'interne.",
+      "citations": [
+        {
+          "texte": "En tant qu’étudiant en médecine (interne ou docteur junior inscrit sur le tableau spécial des docteurs juniors), vous pouvez être autorisé à exercer la médecine :",
+          "url": "https://conseil93.ordre.medecin.fr/remplacements"
+        },
+        {
+          "texte": "Un étudiant en 3e cycle des études de médecine (interne ou docteur junior) remplissant les conditions légales et titulaire d’une « licence de remplacement »",
+          "url": "https://conseil93.ordre.medecin.fr/remplacements"
+        }
+      ]
+    },
+    "disponibilite": {
+      "valeur": "Licence possible en disponibilité : justificatif de mise en disponibilité avec le motif (décision du directeur du CHR de rattachement).",
+      "citations": [
+        {
+          "texte": "justificatif d’inscription en 3e cycle ou de mise en disponibilité pour l’année universitaire en cours avec précision du motif",
+          "url": "https://conseil93.ordre.medecin.fr/remplacements"
+        },
+        {
+          "texte": "Une attestation d’inscription en 3ème cycle des études médicales, ou la décision du directeur du Centre hospitalier régional de rattachement concernant la mise en disponibilité précisant le motif ;",
+          "url": "https://conseil93.ordre.medecin.fr/sites/default/files/documents/Les%20remplacements.pdf"
+        }
+      ]
+    },
+    "facs": {
+      "valeur": "Règle publiée : conseil du lieu de la faculté (ou du CHU / établissement de stage). Pour l'Université Sorbonne Paris Nord (UFR SMBH, Bobigny, en Seine-Saint-Denis), cela désigne le CD93 ; le CD93 ne nomme toutefois aucune faculté.",
+      "citations": [
+        {
+          "texte": "Pour une question pratique, l’étudiant en médecine qui sollicite une licence de remplacement doit en priorité la demander au Conseil départemental l’Ordre du lieu de sa faculté de médecine ou éventuellement du lieu du centre hospitalier universitaire où il assure ses fonctions.",
+          "url": "https://conseil93.ordre.medecin.fr/remplacements"
+        },
+        {
+          "texte": "l’étudiant doit se rapprocher du conseil départemental de l’Ordre du lieu de la faculté ou de l’établissement de santé où il assure des semestres de stage",
+          "url": "https://conseil93.ordre.medecin.fr/sites/default/files/documents/Les%20remplacements.pdf"
+        }
+      ],
+      "note": "L'application à USPN est une déduction de la règle générale. Le CDOM de Paris limite expressément ses licences à Paris V, VI et VII : un interne de Sorbonne Paris Nord ne relève donc pas de Paris. À confirmer par téléphone au CD93."
+    },
+    "autres": {
+      "valeur": null,
+      "citations": [
+        {
+          "texte": "Rencontrer si possible l’étudiant demandeur afin de vérifier qu’il ne présente pas d’infirmité ou d’état pathologique incompatible avec l’exercice de la profession (article D. 4131-3 du code de la santé publique).",
+          "url": "https://conseil93.ordre.medecin.fr/sites/default/files/documents/Les%20remplacements.pdf"
+        },
+        {
+          "texte": "A titre informatif, l’accès de la plateforme est limité aux remplaçants étudiants",
+          "url": "https://conseil93.ordre.medecin.fr/plateforme-pour-les-remplacements-liberaux"
+        }
+      ],
+      "note": "Entretien « si possible » (guide PDF du CD93). Une plateforme en ligne existe pour les contrats de remplacement libéral (vidéos « Valider sa participation (étudiant) »), pas pour la demande de licence."
+    },
+    "sources": [
+      "https://conseil93.ordre.medecin.fr/remplacements",
+      "https://conseil93.ordre.medecin.fr/sites/default/files/documents/Les%20remplacements.pdf",
+      "https://conseil93.ordre.medecin.fr/contactez-nous",
+      "https://conseil93.ordre.medecin.fr/",
+      "https://conseil93.ordre.medecin.fr/sitemap",
+      "https://conseil93.ordre.medecin.fr/search/node?keys=licence",
+      "https://conseil93.ordre.medecin.fr/actualites/tout-ce-que-vous-voulez-savoir-sur-le-docteur-junior",
+      "https://conseil93.ordre.medecin.fr/plateforme-pour-les-remplacements-liberaux",
+      "https://conseil93.ordre.medecin.fr/actualites/remise-de-stethoscope-aux-etudiants"
+    ]
+  },
+  {
+    "departement": "78",
+    "nom_conseil": "Conseil départemental des Yvelines de l'Ordre des médecins",
+    "site": "https://www.cdyom.org/",
+    "page_licence": {
+      "valeur": "https://www.cdyom.org/votre-premier-remplacement/",
+      "citations": [
+        {
+          "texte": "Obtention de votre licence de remplacement",
+          "url": "https://www.cdyom.org/votre-premier-remplacement/"
+        }
+      ],
+      "note": "conseil78.ordre.medecin.fr n'existe pas (NXDOMAIN le 3 décembre 2026). Le site du conseil est www.cdyom.org, lien donné par la fiche Yvelines du CNOM."
+    },
+    "canal": {
+      "valeur": "E-mail ou courrier postal pour le dossier, puis prise de contact obligatoire avec le secrétariat pour fixer un rendez-vous où la licence est obtenue.",
+      "citations": [
+        {
+          "texte": "Pour obtenir une licence de remplacement, vous devez me renvoyer par mail ou par courrier postal tous les documents ci-dessous :",
+          "url": "https://www.cdyom.org/wp-content/uploads/2023/05/Pieces-a-fournir-Licence-de-remplacement.pdf"
+        },
+        {
+          "texte": "Pour toute demande de licence vous devez fournir les documents précisés ci-dessous et prendre obligatoirement contact auprès de notre secrétariat pour fixer un rendez-vous et obtenir votre licence de remplacement.",
+          "url": "https://www.cdyom.org/votre-premier-remplacement/"
+        }
+      ]
+    },
+    "email": {
+      "valeur": "cd.78@ordre.medecin.fr (adresse générale publiée ; aucune adresse propre à la licence)",
+      "citations": [
+        {
+          "texte": "cd.78@ordre.medecin.fr",
+          "url": "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/yvelines"
+        },
+        {
+          "texte": "Tél : 01 30 80 82 82 cd.78@ordre.medecin.fr",
+          "url": "https://www.cdyom.org/wp-content/uploads/2025/04/Guide-du-remplacement-v2025.pdf"
+        }
+      ]
+    },
+    "telephone": {
+      "valeur": "01 30 80 82 82",
+      "citations": [
+        {
+          "texte": "Tél : 01 30 80 82 82",
+          "url": "https://www.cdyom.org/wp-content/uploads/2025/04/Guide-du-remplacement-v2025.pdf"
+        },
+        {
+          "texte": "0130808282",
+          "url": "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/yvelines"
+        }
+      ]
+    },
+    "adresse_postale": {
+      "valeur": "1 rue de Verdun, bâtiment A, 78590 Noisy-le-Roi",
+      "citations": [
+        {
+          "texte": "1 RUE DE VERDUN - BÂTIMENT A 78590 NOISY LE ROI",
+          "url": "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/yvelines"
+        }
+      ]
+    },
+    "formulaire": {
+      "valeur": [
+        "https://www.cdyom.org/wp-content/uploads/2023/05/Formulaire-de-demande-de-LICENCE-DE-REMPLACEMENT-a-imprimer.pdf",
+        "https://www.cdyom.org/wp-content/uploads/2023/05/Formulaire-de-demande-de-LICENCE-DE-REMPLACEMENT-a-remplir-en-ligne.pdf",
+        "https://www.cdyom.org/wp-content/uploads/2023/05/Pieces-a-fournir-Licence-de-remplacement.pdf"
+      ],
+      "citations": [
+        {
+          "texte": "Formulaire de demande de licence de remplacement (à imprimer)",
+          "url": "https://www.cdyom.org/votre-premier-remplacement/"
+        },
+        {
+          "texte": "Formulaire de demande de licence de remplacement (à remplir en ligne)",
+          "url": "https://www.cdyom.org/votre-premier-remplacement/"
+        },
+        {
+          "texte": "Liste des pièces à fournir",
+          "url": "https://www.cdyom.org/votre-premier-remplacement/"
+        }
+      ],
+      "note": "« À remplir en ligne » = PDF remplissable, pas un téléservice."
+    },
+    "pieces": {
+      "valeur": {
+        "page_web_specialite": [
+          "Document délivré par la Faculté intitulé « Situation universitaire »,",
+          "Relevé de stage délivré par la Faculté,",
+          "Attestation de l’enseignant coordonnateur inter-régional comportant le détail des semestres accomplis avec les dates et les lieux et certifiant que l’étudiant est, dès lors, en mesure d’effectuer un remplacement dans la discipline concernée (sauf médecine générale),",
+          "En cas de suivi d’un master, le courrier du directeur de votre centre hospitalier régional de rattachement précisant le motif de la mise en disponibilité,",
+          "2 photographies d’identité,",
+          "Certificat de scolarité, de l’année en cours, dûment visé par la Faculté,",
+          "1 copie certifiée conforme à l’originale par l’intéressé(e) lui-même (datée et signée) : de la Carte Nationale d’Identité (recto verso) en cours de validité ou du passeport en cours de validité ou du Livret de famille portant mention du nom marital"
+        ],
+        "fiche_pdf_pieces": [
+          "1. Le formulaire de demande de licence de remplacement dûment rempli, merci de bien recopier la mention manuscrite avant la signature,",
+          "2. Un document délivré par la faculté intitulé « Situation universitaire »,",
+          "3. Le relevé de stages délivré par la faculté,",
+          "4. Le certificat de scolarité de l’année en cours (2022-2023) dûment visé par la faculté,",
+          "5. L’attestation de l’enseignant coordonnateur inter-régional comportant le détail des semestres accomplis avec les dates et les lieux et certifiant que l’étudiant est, dès lors, en mesure d’effectuer un remplacement dans la discipline concernée, (pour les spécialités autre que la médecine générale),",
+          "6. Une photo au format .jpg de bonne qualité et sur fond neutre,",
+          "7. La photocopie d’une pièce d’identité (recto-verso si carte d’identité) avec la mention « Copie certifiée conforme à l’originale », datée et signée,",
+          "8. En cas de droit au remords, le document transmis par l’ARS justifiant des semestres validés dotn vous gardez l’ancienneté."
+        ],
+        "questionnaire_phrase_manuscrite": "« J’atteste sur l’honneur la véracité des déclarations ci-dessus » (Réécrire cette phrase manuellement, dater et signer le formulaire)."
+      },
+      "citations": [
+        {
+          "texte": "2 photographies d’identité,",
+          "url": "https://www.cdyom.org/votre-premier-remplacement/"
+        },
+        {
+          "texte": "6. Une photo au format .jpg de bonne qualité et sur fond neutre,",
+          "url": "https://www.cdyom.org/wp-content/uploads/2023/05/Pieces-a-fournir-Licence-de-remplacement.pdf"
+        }
+      ],
+      "note": "Écart entre sources : la page web demande 2 photographies d'identité, la fiche PDF (millésime 2022-2023) une photo .jpg (envoi par mail). Rien sur le casier judiciaire. Coquille « dotn » d'origine."
+    },
+    "date_fin": {
+      "valeur": "15 novembre de l'année en cours",
+      "citations": [
+        {
+          "texte": "ATTENTION la licence est valable UNIQUEMENT jusqu’au 15 novembre de l’année en cours.",
+          "url": "https://www.cdyom.org/votre-premier-remplacement/"
+        },
+        {
+          "texte": "La licence est à renouveler au 15 novembre de chaque année, jusqu’à validation du DES et soutenance de la thèse.",
+          "url": "https://www.cdyom.org/wp-content/uploads/2025/04/Guide-du-remplacement-v2025.pdf"
+        }
+      ]
+    },
+    "delai": {
+      "valeur": null,
+      "citations": [],
+      "note": "Aucun délai de traitement publié."
+    },
+    "frais": {
+      "valeur": "aucun annoncé",
+      "citations": [
+        {
+          "texte": "demandant le paiement de frais d’enregistrement (168€ au 20/11/2019). Il ne s’agit en aucun cas d’un organisme officiel et vous n’avez pas à régler ces frais.",
+          "url": "https://www.cdyom.org/wp-content/uploads/2025/04/Guide-du-remplacement-v2025.pdf"
+        }
+      ],
+      "note": "Pas de frais ordinaux annoncés ; le guide met en garde contre un faux registre SIRET payant."
+    },
+    "renouvellement": {
+      "valeur": {
+        "pieces": [
+          "L’original de l’ancienne licence,",
+          "Une nouvelle photo d’identité,",
+          "Le certificat de scolarité de la nouvelle année,",
+          "En cas de suivi d’un master, le courrier du directeur de votre centre hospitalier régional de rattachement précisant le motif de la mise en disponibilité,",
+          "Votre adresse postale si elle a changé depuis l’établissement de votre dernière licence."
+        ],
+        "quand": "environ un mois avant le 15 novembre"
+      },
+      "citations": [
+        {
+          "texte": "Nous vous invitons à en demander le renouvellement environ un mois avant la fin de celle-ci, afin de ne pas interrompre votre exercice.",
+          "url": "https://www.cdyom.org/votre-premier-remplacement/"
+        }
+      ]
+    },
+    "docteur_junior": {
+      "valeur": null,
+      "citations": [
+        {
+          "texte": "Les étudiants remplaçants ou adjoints, les internes et les docteurs juniors doivent faire la démarche de s’enregistrer auprès de leur Ordre.",
+          "url": "https://www.cdyom.org/wp-content/uploads/2025/04/Guide-du-remplacement-v2025.pdf"
+        }
+      ],
+      "note": "Rien de spécifique sur la licence du docteur junior ; seulement l'obligation d'enregistrement à l'Ordre (RPPS). La page de l'UVSQ écrit, elle : « Il faut pour cela être inscrit sur le tableau de l'Ordre des Médecins des Docteurs Juniors » à propos de la licence, ce qui contredit le CNOM (la licence vaut aussi pour l'interne) : probable erreur de la page universitaire, à ne pas reprendre."
+    },
+    "disponibilite": {
+      "valeur": "En master / disponibilité : courrier du directeur du CHR de rattachement précisant le motif.",
+      "citations": [
+        {
+          "texte": "En cas de suivi d’un master, le courrier du directeur de votre centre hospitalier régional de rattachement précisant le motif de la mise en disponibilité,",
+          "url": "https://www.cdyom.org/votre-premier-remplacement/"
+        }
+      ]
+    },
+    "facs": {
+      "valeur": null,
+      "citations": [],
+      "note": "Le site du CD78 ne nomme aucune faculté et ne dit pas quel conseil est compétent. Règle du CNOM (citée par les CD75 et CD93) : conseil du lieu de la faculté, soit les Yvelines pour l'UFR Simone Veil-Santé (UVSQ, Montigny-le-Bretonneux). Déduction à confirmer auprès du CD78. Côté faculté : l'UVSQ fournit « relevé d'internat » et « situation universitaire » à faire signer par le gestionnaire de scolarité (3ecyclemedspe.sssv@uvsq.fr, 01 70 42 94 80, spécialités hors MG) : « Pour faire la demande, vous aurez besoin d'un relevé d'internat et d'une situation universitaire à faire signer auprès de votre gestionnaire de scolarité. » (https://www.sante.uvsq.fr/des-autres-specialites-hors-mg)"
+    },
+    "autres": {
+      "valeur": null,
+      "citations": [
+        {
+          "texte": "Vous devez préalablement et obligatoirement vérifier votre adresse postale sur votre espace médecin",
+          "url": "https://www.cdyom.org/wp-content/uploads/2023/05/Pieces-a-fournir-Licence-de-remplacement.pdf"
+        },
+        {
+          "texte": "prendre obligatoirement contact auprès de notre secrétariat pour fixer un rendez-vous et obtenir votre licence de remplacement.",
+          "url": "https://www.cdyom.org/votre-premier-remplacement/"
+        }
+      ],
+      "note": "Rendez-vous obligatoire. Fiche PDF des pièces au millésime 2022-2023, page web non datée."
+    },
+    "sources": [
+      "https://www.cdyom.org/votre-premier-remplacement/",
+      "https://www.cdyom.org/wp-content/uploads/2023/05/Pieces-a-fournir-Licence-de-remplacement.pdf",
+      "https://www.cdyom.org/wp-content/uploads/2023/05/Formulaire-de-demande-de-LICENCE-DE-REMPLACEMENT-a-imprimer.pdf",
+      "https://www.cdyom.org/wp-content/uploads/2023/05/Formulaire-de-demande-de-LICENCE-DE-REMPLACEMENT-a-remplir-en-ligne.pdf",
+      "https://www.cdyom.org/wp-content/uploads/2025/04/Guide-du-remplacement-v2025.pdf",
+      "https://www.cdyom.org/",
+      "https://www.cdyom.org/les-remplacements/",
+      "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/yvelines",
+      "https://www.sante.uvsq.fr/des-autres-specialites-hors-mg",
+      "https://conseil78.ordre.medecin.fr/ (NXDOMAIN)"
+    ]
+  }
+]

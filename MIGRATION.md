@@ -16523,6 +16523,73 @@ Demandes du propriétaire du 2 décembre 2026.
 - Preuve : feuille commune inchangée ; contre `main`, `/blog` et `/ig` changent dans leur texte, les 55
   articles seulement par le nom de leur feuille d'article (`blog-article.css`) et de ses images.
 
+### 9.ia Nouvelle rubrique : la licence de remplacement, fac par fac (3 décembre 2026)
+
+Demande du propriétaire : « il met le nom de sa fac, et on lui mâche complètement le travail ». Une page
+d'accueil et une fiche par conseil départemental de l'Ordre qui délivre la licence aux internes d'une
+faculté de médecine : 33 fiches, 36 facultés.
+
+- **Adresses** (figées) : `/licence-remplacement` (les facultés par région, les cinq étapes communes,
+  trois questions) et `/licence-remplacement/<ville>` (`lille`, `lyon`, `paris`, `creteil` pour l'UPEC et
+  Paris-Saclay, `bobigny`, `versailles-saint-quentin`, `nimes`, `guadeloupe`, `martinique`, `la-reunion`…).
+  Pas de fiche Orléans : pas encore d'internes (ceux de la région sont inscrits à Tours, dit sa fiche).
+- **Une fiche** : « Où envoyer ta demande » (le conseil, une phrase sur le canal, un bouton selon le canal :
+  e-mail prérempli, Mon Espace Médecin, numéro pour le rendez-vous, questionnaire, ou la page du conseil ;
+  e-mail, téléphone, adresse, questionnaire, page) ; les pièces telles que le conseil les écrit (sinon le
+  socle de l'article, en le disant) ; le message prêt à envoyer (lien `mailto:` quand le conseil reçoit les
+  demandes par e-mail, texte à coller quand c'est Mon Espace Médecin ; première personne, pièces listées,
+  faculté remplie quand il n'y en a qu'une) ; ce que le conseil précise (date de fin, délai, renouvellement,
+  disponibilité, consignes) ; quatre ou cinq questions (`FAQPage`, mêmes chaînes) ; la suite (article, PDF,
+  contrat, conseils de la même région) ; la mention « Hippodoc n'est pas l'Ordre », la date du relevé et un
+  lien pour signaler une information changée. Zéro JS.
+- **Données** : `src/data/licenceConseils.ts` (format `ConseilLicence`). Relevées le 3 décembre 2026 sur le
+  site de chaque conseil (huit relevés en parallèle, citations et URL : `outils/licence-conseils/releves/`,
+  consigne : `consigne-releve.md`), mises en fiches (`fiches/`, consigne : `consigne-fiches.md`), puis
+  assemblées par `node outils/licence-conseils/assembler.mjs`, qui refuse une fiche dont un e-mail, un
+  téléphone ou une URL n'est dans aucun relevé. Une information non publiée reste `null` : la fiche le dit.
+  Adresses nominatives écartées. Noms d'universités vérifiés (Université Marie et Louis Pasteur, Université
+  Bourgogne Europe, Université de Toulouse : noms de 2025).
+- **Ce que le relevé a trouvé** : canaux très différents (originaux par courrier à Lyon et à Paris, Mon
+  Espace Médecin à Lille, Rouen, Grenoble, Dijon, entretien à Amiens, Poitiers, Créteil, Nancy, Reims) ;
+  dates de fin publiées autres que le 30 novembre : Clermont-Ferrand et Versailles-Saint-Quentin (15
+  novembre), Poitiers (31 octobre), Limoges (« 31 novembre », sic), écrites telles quelles avec « à lui faire
+  confirmer » quand elles sont douteuses ; rien de publié pour Caen, Strasbourg, Besançon, Brest, la
+  Guadeloupe et la Martinique (coordonnées seulement) ; aucune faculté nommée par les conseils de
+  Seine-Saint-Denis et des Yvelines (déduits de la règle du Conseil national, la fiche le dit) ; Nîmes :
+  Gard ou Hérault, la fiche dit les deux.
+- **Surveillance** : `node outils/licence-conseils/controle-pages.mjs` compare le texte de chaque page de
+  conseil à son empreinte du 3 décembre 2026 (`empreintes.json`, stable sur deux passages) ; une page
+  changée est à relever de nouveau. À lancer chaque mois, et en octobre avant les renouvellements.
+- **SEO** : titre et description par ville (titre court quand « : conseil, pièces » dépasse 60 signes), fil
+  d'Ariane et `BreadcrumbList`, `FAQPage`, `WebPage` (`about` : le conseil, `GovernmentOrganization`),
+  `CollectionPage` et `ItemList` pour l'accueil ; image de partage par page (`PARTAGE_PAGES`, lui et elle
+  en alternance) ; `lastmod` = date du relevé (`astro.config.mjs`) ; `llms.txt`. Lien entrant : l'article
+  sur la licence (partie « Où et comment la demander », `updatedDate` du 3 décembre 2026). `PLANCHER_FAQ` :
+  99 pages, 595 questions.
+- **Mesure** (autocapture) : `licence_choix_fac`, `licence_mail`, `licence_mail_renouvellement`,
+  `licence_mail_simple`, `licence_monespace`, `licence_formulaire`, `licence_telephone`,
+  `licence_page_conseil`, `licence_site_conseil`, `licence_autre_conseil`, `licence_guide_article`,
+  `licence_guide_pdf`, `licence_signaler` ; appel final : `cta_simulateur_licence(_conseil)`,
+  `cta_signup_licence(_conseil)`.
+- **Feuille** : `src/styles/licence.css` (pages seules). Le bandeau d'appel de `/guide` (`BlogCtaBand`) n'est
+  pas réutilisé : partagé, son style sortait de la feuille de `/guide` et changeait son HTML ; les pages de
+  la licence ont le leur (`.li-appel`).
+- **Relecture** (les 33 fiches contre leurs relevés, et le HTML de trois fiches) : aucune pièce inventée,
+  aucune coordonnée hors relevé. Corrigé : le message prérempli ne recopie plus la liste des pièces (elle
+  porte des consignes écrites pour l'interne : « par courrier, pas par e-mail »…) ; le bouton
+  « renouvellement » seulement là où le conseil le reçoit par e-mail (`renouvellementParMail` : Tours,
+  Marseille) ; l'accroche et la description ne promettent un message que si la fiche en a un ; « relevé sur le
+  site du conseil » devient « sur la page du Conseil national » pour les conseils sans site (Besançon, Brest,
+  Martinique) ; la section des consignes s'intitule « Ce qu'on sait du conseil » quand il ne publie rien ;
+  questions générées reformulées (ville, faculté, date de fin, docteur junior : la règle nationale quand le
+  conseil n'en dit rien) ; vingt phrases reprises fiche par fiche (Lyon : la seule copie admise ; Limoges : le
+  « 31 novembre » signalé ; Toulouse : la mention périmée sur les internes de médecine générale signalée…).
+- Preuve : 114 pages, 111 dans le sitemap. Contre `main` : 34 pages nouvelles, une seule changée (l'article
+  sur la licence, le lien ajouté) ; feuille commune inchangée. Lighthouse mobile (accueil de la rubrique et
+  fiche de Lyon) : 99, 100, 100, 100, CLS 0.
+- **À décider** : un lien dans le menu « Ressources » de l'en-tête ou dans le pied (à mesurer aux largeurs de
+  CLAUDE.md) ; appeler les conseils muets (Caen, Strasbourg, Besançon, Brest, Antilles) pour compléter.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

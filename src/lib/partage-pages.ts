@@ -25,6 +25,7 @@ import { nomImagePartage } from './image-partage.mjs';
 import { BLOG_THEMES, themePath } from './blog-themes';
 import { GUIDE_REMPLACANT } from './guide-remplacant';
 import { SITE_URL } from './site';
+import { CONSEILS_LICENCE } from '../data/licenceConseils';
 
 export interface PartagePage {
   /** La pastille, au-dessus du titre. */
@@ -82,6 +83,15 @@ export const PARTAGE_PAGES: Record<string, PartagePage> = {
   '/guide-declarations/dsfu-pamc': { libelle: DECLARATIONS, titre: 'DSFU (ex DS-PAMC) : les 15 cases décryptées', fond: 'sable', pose: 'par-ici', hauteur: 0.66, ...EN_PIED },
   '/guide-declarations/2042-c-pro': { libelle: DECLARATIONS, titre: '2042-C-PRO du médecin : les 5 cases qui comptent', fond: 'sable', pose: 'f-par-ici', hauteur: 0.66, ...EN_PIED },
   '/guide-declarations/calculette': { libelle: 'Calculette fiscale', titre: 'Ta 2042-C PRO et ta DSFU pré-remplies en 2 minutes', fond: 'eau', pose: 'calcul' },
+  /* La licence, fac par fac (§ 9.ia) : une image par fiche, la ville dans le titre ; lui et elle
+     alternent (la liste de contrôle : le dossier). */
+  '/licence-remplacement': { libelle: 'Licence de remplacement', titre: 'Ton conseil de l’Ordre, fac par fac', fond: 'sable', pose: 'f-checklist' },
+  ...Object.fromEntries(
+    CONSEILS_LICENCE.map((c, i) => [
+      `/licence-remplacement/${c.slug}`,
+      { libelle: 'Licence de remplacement', titre: `Ta licence de remplacement ${c.aVille}`, fond: 'sable', pose: i % 2 ? 'checklist' : 'f-checklist' } satisfies PartagePage,
+    ]),
+  ),
   '/blog': { libelle: 'Blog', titre: 'Le blog des médecins remplaçants', fond: 'ciel', pose: 'lecture', hauteur: 0.66, garde: 0.78 },
   ...Object.fromEntries(
     BLOG_THEMES.map((t) => [themePath(t.slug), { libelle: 'Blog', titre: t.nom, fond: t.partage, ...POSE_THEME[t.slug] } satisfies PartagePage]),

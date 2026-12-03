@@ -12,6 +12,7 @@ import { createHash } from 'node:crypto';
 import blogMeta from './src/generated/blog-meta.json' with { type: 'json' };
 import { STATIC_LASTMOD } from './src/lib/pages-lastmod.ts';
 import { themePath } from './src/lib/blog-themes.ts';
+import { CONSEILS_LICENCE } from './src/data/licenceConseils.ts';
 import { readdirSync, readFileSync } from 'node:fs';
 import pkg from './package.json' with { type: 'json' };
 
@@ -40,7 +41,12 @@ for (const fichier of readdirSync('./src/content/blog').filter((f) => f.endsWith
   if (theme) LIST_LASTMOD.set(themePath(theme), plusRecente(LIST_LASTMOD.get(themePath(theme)), pub));
 }
 
-const LASTMOD = new Map([...BLOG_LASTMOD, ...Object.entries(STATIC_LASTMOD), ...LIST_LASTMOD]);
+/* La licence, fac par fac (§ 9.ia) : chaque fiche porte la date de son relevé ; l'accueil de la
+   rubrique, le plus récent. */
+const LICENCE_LASTMOD = new Map(CONSEILS_LICENCE.map((c) => [`/licence-remplacement/${c.slug}`, c.verifieLe]));
+for (const c of CONSEILS_LICENCE) LICENCE_LASTMOD.set('/licence-remplacement', plusRecente(LICENCE_LASTMOD.get('/licence-remplacement'), c.verifieLe));
+
+const LASTMOD = new Map([...BLOG_LASTMOD, ...Object.entries(STATIC_LASTMOD), ...LIST_LASTMOD, ...LICENCE_LASTMOD]);
 
 /* Empreinte du rendu des articles (MIGRATION.md § 9.fj). Astro garde en cache le HTML rendu
    de chaque article (node_modules/.astro, que Vercel garde aussi entre deux constructions)

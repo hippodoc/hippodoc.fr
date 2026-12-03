@@ -1,0 +1,368 @@
+[
+ {
+  "slug": "paris",
+  "ville": "Paris",
+  "aVille": "à Paris",
+  "region": "Île-de-France",
+  "departement": "Paris (75)",
+  "duDepartement": "de Paris",
+  "nomConseil": "conseil départemental de la Ville de Paris de l’Ordre des médecins",
+  "facs": [
+   "Université Paris Cité",
+   "Sorbonne Université"
+  ],
+  "site": "https://conseil75.ordre.medecin.fr/",
+  "pageLicence": "https://conseil75.ordre.medecin.fr/le-remplacant-interne-et-docteur-junior",
+  "envoi": "Envoie ton dossier papier par la poste, et seulement par la poste : les fiches de pièces du conseil l’écrivent en tête.",
+  "action": "courrier",
+  "email": "cd.75@ordre.medecin.fr",
+  "formulaire": "https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf",
+  "telephone": "01 44 43 47 00",
+  "adresse": "105 boulevard Pereire, 75017 Paris",
+  "pieces": [
+   "Le questionnaire, rempli et signé, avec la phrase « J’atteste sur l’honneur la véracité des déclarations ci-dessus » recopiée à la main",
+   "Copie de ta carte d’identité (recto verso) ou de ton passeport en cours de validité, ou de ton livret de famille portant ton nom marital, certifiée conforme de ta main, datée et signée",
+   "2 photos d’identité, ton nom et ton prénom au dos",
+   "Certificat de scolarité : pas de copie de la carte électronique « Étudiant de Paris »",
+   "Relevé individuel des stages, délivré par le bureau des internes de l’AP-HP ou par ta faculté : semestres accomplis avec dates et lieux, et date de nomination au concours de l’internat",
+   "Certificat de validation du DCEM4 (diplôme ou attestation de réussite de fin de 2e cycle) : l’attestation du CNG ne suffit pas",
+   "Fiche « autre spécialité » (hors médecine libérale) : en plus, l’attestation de ton enseignant coordonnateur détaillant les semestres validés dans la discipline",
+   "Droit au remords : l’attestation qui le justifie",
+   "En master ou en disponibilité : l’arrêté de mise en disponibilité délivré par l’AP-HP, en plus du certificat de scolarité",
+   "Diplôme européen : des pièces complémentaires te seront demandées"
+  ],
+  "dateFin": "Le conseil écrit qu’elle est valable pendant un an, sans donner de date de fin.",
+  "delai": null,
+  "frais": null,
+  "renouvellement": "Chaque année, si tu prouves que tu poursuis tes études, dans la limite de la durée réglementaire. Envoie le questionnaire rempli et signé, 1 photo d’identité et ton certificat de scolarité (en master ou en disponibilité, l’arrêté de l’AP-HP en plus).",
+  "docteurJunior": "Interne ou docteur junior inscrit au tableau spécial, tu peux obtenir la licence. L’inscription au tableau spécial se fait au conseil du département de ton CHU de rattachement.",
+  "disponibilite": "En master ou en disponibilité, tu peux la demander : joins l’arrêté de mise en disponibilité délivré par l’AP-HP, en plus du certificat de scolarité.",
+  "aSavoir": [
+   "Le conseil de Paris écrit qu’il ne délivre la licence qu’aux étudiants inscrits dans les facultés Paris V, Paris VI et Paris VII.",
+   "Sa page propose deux fiches de pièces, « médecine libérale » et « autre spécialité » : prends celle de ta discipline.",
+   "Ces fiches sont datées 2023-2024 : demande au conseil si la liste a changé avant d’envoyer."
+  ],
+  "sources": [
+   "https://conseil75.ordre.medecin.fr/le-remplacant-interne-et-docteur-junior",
+   "https://conseil75.ordre.medecin.fr/sites/default/files/documents/LICENCE%20DE%20REMPLACEMENT%20MEDECINE%20LIBERALE%20%282023-2024%29.pdf",
+   "https://conseil75.ordre.medecin.fr/sites/default/files/documents/LICENCE%20DE%20REMPLACEMENT%20SPECIALITE%20%282023-2024%29.pdf",
+   "https://conseil75.ordre.medecin.fr/contactez-nous",
+   "https://conseil75.ordre.medecin.fr/docteur-junior"
+  ],
+  "verifieLe": "2026-12-03"
+ },
+ {
+  "slug": "creteil",
+  "ville": "Créteil et Kremlin-Bicêtre",
+  "aVille": "à Créteil et au Kremlin-Bicêtre",
+  "region": "Île-de-France",
+  "departement": "Val-de-Marne (94)",
+  "duDepartement": "du Val-de-Marne",
+  "nomConseil": "conseil départemental de l’Ordre des médecins du Val-de-Marne",
+  "facs": [
+   "UPEC (Créteil)",
+   "Université Paris-Saclay (Kremlin-Bicêtre)"
+  ],
+  "site": "https://conseil94.ordre.medecin.fr/",
+  "pageLicence": "https://conseil94.ordre.medecin.fr/licence-de-remplacement",
+  "envoi": "Retourne ton dossier au conseil (il ne précise pas par quel moyen). S’il est complet, il te fixe un rendez-vous obligatoire avec un conseiller ordinal, dans ses locaux.",
+  "action": "page",
+  "email": "cd.94@ordre.medecin.fr",
+  "formulaire": "https://conseil94.ordre.medecin.fr/sites/default/files/documents/demande_de_licence_de_remplacement_0.pdf",
+  "telephone": "01 42 07 78 66",
+  "adresse": "4 rue Octave du Mesnil, 94048 Créteil Cedex",
+  "pieces": [
+   "Le questionnaire du site du conseil, rempli, daté et signé, avec la phrase « J’atteste sur l’honneur la véracité des déclarations ci-dessus » recopiée à la main",
+   "Copie de ta carte d’identité ou de ton passeport en cours de validité, ou de ton livret de famille à jour, certifiée conforme de ta main, datée et signée",
+   "2 photos d’identité (pas de photocopie)",
+   "Certificat de scolarité de l’année en cours, en original : le coupon cartonné remis par la faculté",
+   "Relevé individuel de stage : au Kremlin-Bicêtre, à demander à service-etudes-vie-etudiante.medecine@u-psud.fr ; à l’UPEC, à scolarite.medecine.specialite@u-pec.fr ; en médecine générale à l’UPEC, le document officiel de la faculté (stages à l’hôpital et chez le praticien), à demander à scolarite.medecine.generale@u-pec.fr ; sinon, au bureau des internes de l’AP-HP (bdi.aphp@sap.aphp.fr), daté, tamponné et signé",
+   "Copie de ton diplôme de 2e cycle, ou de l’attestation de réussite",
+   "Copie de ton attestation d’assurance responsabilité civile professionnelle (RCP), avec les dates de prise en charge ou au moins la date d’effet du contrat"
+  ],
+  "dateFin": "Jusqu’au 30 novembre de chaque année.",
+  "delai": null,
+  "frais": null,
+  "renouvellement": "Envoie l’original de ta licence précédente, ton coupon cartonné original d’inscription à la faculté pour l’année à venir, 1 nouvelle photo d’identité et la copie de ton assurance RCP en cours de validité.",
+  "docteurJunior": null,
+  "disponibilite": null,
+  "aSavoir": [
+   "La licence est délivrée pour 6 ans au plus en médecine générale, et 8 ans selon les spécialités.",
+   "Aucune licence n’est accordée au-delà des 3 ans qui suivent la fin théorique de l’internat.",
+   "L’adresse e-mail du Kremlin-Bicêtre donnée par le conseil (en @u-psud.fr) est une ancienne adresse de Paris-Sud : vérifie-la auprès de ta scolarité."
+  ],
+  "sources": [
+   "https://conseil94.ordre.medecin.fr/licence-de-remplacement",
+   "https://conseil94.ordre.medecin.fr/sites/default/files/documents/liste_pieces_a_fournir_licence_2.pdf",
+   "https://conseil94.ordre.medecin.fr/sites/default/files/documents/demande_de_licence_de_remplacement_0.pdf",
+   "https://conseil94.ordre.medecin.fr/contactez-nous",
+   "https://conseil94.ordre.medecin.fr/contrat-de-remplacement-sous-licence"
+  ],
+  "verifieLe": "2026-12-03"
+ },
+ {
+  "slug": "bobigny",
+  "ville": "Bobigny",
+  "aVille": "à Bobigny",
+  "region": "Île-de-France",
+  "departement": "Seine-Saint-Denis (93)",
+  "duDepartement": "de la Seine-Saint-Denis",
+  "nomConseil": "conseil départemental de l’Ordre des médecins de la Seine-Saint-Denis",
+  "facs": [
+   "Université Sorbonne Paris Nord"
+  ],
+  "site": "https://conseil93.ordre.medecin.fr/",
+  "pageLicence": "https://conseil93.ordre.medecin.fr/remplacements",
+  "envoi": "Le conseil ne précise pas comment envoyer la demande : appelle-le ou écris-lui avant.",
+  "action": "page",
+  "email": "cd.93@ordre.medecin.fr",
+  "formulaire": "https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf",
+  "telephone": "01 45 28 08 64",
+  "adresse": "2 rue Adèle, 93250 Villemomble",
+  "pieces": [
+   "Le questionnaire, remis par le conseil ou à télécharger sur le site du Conseil national",
+   "Preuve de la validation du 2e cycle des études médicales, en France ou dans un pays de l’Union européenne ou de l’Espace économique européen",
+   "Justificatif d’inscription en 3e cycle, ou de mise en disponibilité pour l’année universitaire en cours avec son motif",
+   "Relevé des semestres de stage validés, délivré par la faculté ou l’Agence régionale de santé"
+  ],
+  "dateFin": "Le conseil écrit qu’elle est valable pendant un an, sans donner de date de fin.",
+  "delai": null,
+  "frais": null,
+  "renouvellement": "Chaque année, si tu prouves que tu poursuis tes études, dans la limite de la durée réglementaire. Le conseil ne publie pas les pièces à fournir.",
+  "docteurJunior": "Interne ou docteur junior inscrit au tableau spécial, tu peux remplacer avec une licence.",
+  "disponibilite": "En disponibilité, tu peux la demander : joins la décision du directeur du centre hospitalier régional de rattachement qui en précise le motif.",
+  "aSavoir": [
+   "Le conseil ne nomme aucune faculté. La règle qu’il publie : la licence se demande en priorité au conseil du lieu de ta faculté, ici la Seine-Saint-Denis pour Sorbonne Paris Nord. Fais-le-lui confirmer en l’appelant.",
+   "Son guide des remplacements prévoit de te rencontrer, si possible, avant de délivrer la licence."
+  ],
+  "sources": [
+   "https://conseil93.ordre.medecin.fr/remplacements",
+   "https://conseil93.ordre.medecin.fr/sites/default/files/documents/Les%20remplacements.pdf",
+   "https://conseil93.ordre.medecin.fr/contactez-nous"
+  ],
+  "verifieLe": "2026-12-03"
+ },
+ {
+  "slug": "versailles-saint-quentin",
+  "ville": "Versailles-Saint-Quentin",
+  "aVille": "à Versailles-Saint-Quentin",
+  "region": "Île-de-France",
+  "departement": "Yvelines (78)",
+  "duDepartement": "des Yvelines",
+  "nomConseil": "conseil départemental de l’Ordre des médecins des Yvelines",
+  "facs": [
+   "UVSQ, Simone Veil-Santé (Montigny-le-Bretonneux)"
+  ],
+  "site": "https://www.cdyom.org/",
+  "pageLicence": "https://www.cdyom.org/votre-premier-remplacement/",
+  "envoi": "Envoie ton dossier par e-mail ou par courrier, puis appelle le secrétariat du conseil pour fixer le rendez-vous obligatoire où tu obtiendras ta licence.",
+  "action": "mail",
+  "email": "cd.78@ordre.medecin.fr",
+  "formulaire": "https://www.cdyom.org/wp-content/uploads/2023/05/Formulaire-de-demande-de-LICENCE-DE-REMPLACEMENT-a-imprimer.pdf",
+  "telephone": "01 30 80 82 82",
+  "adresse": "1 rue de Verdun, bâtiment A, 78590 Noisy-le-Roi",
+  "pieces": [
+   "Le formulaire de demande rempli, avec la phrase « J’atteste sur l’honneur la véracité des déclarations ci-dessus » recopiée à la main, daté et signé",
+   "Le document « Situation universitaire » délivré par ta faculté",
+   "Le relevé de stages délivré par ta faculté",
+   "Le certificat de scolarité de l’année en cours, visé par ta faculté",
+   "Hors médecine générale : l’attestation de ton enseignant coordonnateur interrégional, avec le détail des semestres (dates et lieux), qui certifie que tu peux remplacer dans ta discipline",
+   "2 photos d’identité selon la page du conseil ; sa fiche de pièces demande, elle, une photo .jpg de bonne qualité sur fond neutre",
+   "Copie de ta pièce d’identité (recto verso pour une carte d’identité), avec la mention « Copie certifiée conforme à l’originale », datée et signée",
+   "En master : le courrier du directeur de ton centre hospitalier régional de rattachement qui précise le motif de la mise en disponibilité",
+   "Droit au remords : le document de l’ARS qui justifie les semestres validés dont tu gardes l’ancienneté"
+  ],
+  "dateFin": "Jusqu’au 15 novembre de l’année en cours.",
+  "delai": null,
+  "frais": null,
+  "renouvellement": "Demande-le environ un mois avant le 15 novembre : l’original de ton ancienne licence, une nouvelle photo d’identité, le certificat de scolarité de la nouvelle année, et ta nouvelle adresse postale si elle a changé (en master, le courrier du directeur du centre hospitalier régional de rattachement).",
+  "docteurJunior": null,
+  "disponibilite": "En master, joins le courrier du directeur de ton centre hospitalier régional de rattachement qui précise le motif de la mise en disponibilité.",
+  "aSavoir": [
+   "Le conseil ne nomme aucune faculté. Selon la règle du Conseil national, la licence se demande en priorité au conseil du lieu de ta faculté : pour l’UVSQ (Montigny-le-Bretonneux), celui des Yvelines. Fais-le-lui confirmer en l’appelant.",
+   "Avant d’envoyer ton dossier, vérifie ton adresse postale dans ton espace médecin : le conseil le demande.",
+   "Sa fiche de pièces date de 2022-2023 : demande-lui si la liste a changé."
+  ],
+  "sources": [
+   "https://www.cdyom.org/votre-premier-remplacement/",
+   "https://www.cdyom.org/wp-content/uploads/2023/05/Pieces-a-fournir-Licence-de-remplacement.pdf",
+   "https://www.cdyom.org/wp-content/uploads/2023/05/Formulaire-de-demande-de-LICENCE-DE-REMPLACEMENT-a-imprimer.pdf",
+   "https://www.cdyom.org/wp-content/uploads/2025/04/Guide-du-remplacement-v2025.pdf",
+   "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/yvelines"
+  ],
+  "verifieLe": "2026-12-03"
+ },
+ {
+  "slug": "tours",
+  "ville": "Tours",
+  "aVille": "à Tours",
+  "region": "Centre-Val de Loire et Nouvelle-Aquitaine",
+  "departement": "Indre-et-Loire (37)",
+  "duDepartement": "d’Indre-et-Loire",
+  "nomConseil": "conseil départemental de l’Ordre des médecins d’Indre-et-Loire",
+  "facs": [
+   "Université de Tours"
+  ],
+  "site": "https://conseil37.ordre.medecin.fr/",
+  "pageLicence": "https://conseil37.ordre.medecin.fr/1ere-demande-de-licence-de-remplacement",
+  "envoi": "Envoie le questionnaire et tes pièces par e-mail (documents en pièces jointes uniquement), par la poste, ou dépose-les sur place.",
+  "action": "mail",
+  "email": "cd.37@ordre.medecin.fr",
+  "formulaire": "https://conseil37.ordre.medecin.fr/sites/default/files/documents/demande_de_licence_de_remplacement.pdf",
+  "telephone": "02 47 61 25 12",
+  "adresse": "CS14206, 11 rue Constantine, 37042 Tours Cedex 1",
+  "pieces": [
+   "Photocopie de ton certificat de scolarité de l’année universitaire en cours, délivré par une faculté de médecine française",
+   "Attestation de la faculté de validation des semestres exigés (en médecine générale, 3 semestres dont celui chez le généraliste)",
+   "Pour un DES : le détail des semestres accomplis en services agréés (dates et lieux), certifié par l’enseignant coordonnateur ou le service du 3e cycle",
+   "2 photos d’identité",
+   "Photocopie de ta carte d’identité ou de ton passeport en cours de validité",
+   "Le questionnaire rempli et signé, sans oublier en page 3 la phrase « J’atteste sur l’honneur… » recopiée à la main"
+  ],
+  "dateFin": "Jusqu’au 30 novembre, quelle que soit la date de délivrance.",
+  "delai": null,
+  "frais": null,
+  "renouvellement": "Envoie par e-mail (en pièces jointes), par la poste ou sur place : ton certificat de scolarité de l’année, la copie recto verso de ta pièce d’identité et une photo scannée en JPEG.",
+  "docteurJunior": "Interne ou docteur junior, tu peux obtenir la licence. Ton inscription au tableau spécial des docteurs juniors se demande dans les 3 mois qui suivent ta nomination, au conseil du département de ton CHU de rattachement.",
+  "disponibilite": null,
+  "aSavoir": [
+   "La licence est délivrée par le conseil du lieu de la faculté où tu es inscrit cette année : les internes en stage à Orléans sont inscrits à Tours.",
+   "La licence ne se renouvelle plus au-delà de 6 ans après ton entrée en 3e cycle en médecine générale, de 7 ans pour un DES en 4 ans et de 8 ans pour un DES en 5 ans.",
+   "Assure-toi en responsabilité civile professionnelle pour tes remplacements : le conseil le demande.",
+   "Signale-lui tout changement de coordonnées (portable, e-mail, adresse postale)."
+  ],
+  "sources": [
+   "https://conseil37.ordre.medecin.fr/1ere-demande-de-licence-de-remplacement",
+   "https://conseil37.ordre.medecin.fr/renouvellement-licence",
+   "https://conseil37.ordre.medecin.fr/inscription-dr-junior",
+   "https://conseil37.ordre.medecin.fr/contactez-nous",
+   "https://conseil37.ordre.medecin.fr/sites/default/files/documents/demande_de_licence_de_remplacement.pdf"
+  ],
+  "verifieLe": "2026-12-03",
+  "renouvellementParMail": true
+ },
+ {
+  "slug": "guadeloupe",
+  "ville": "Pointe-à-Pitre (Guadeloupe)",
+  "aVille": "en Guadeloupe",
+  "region": "Outre-mer",
+  "departement": "Guadeloupe (971)",
+  "duDepartement": "de la Guadeloupe",
+  "nomConseil": "conseil départemental de l’Ordre des médecins de la Guadeloupe",
+  "facs": [
+   "Université des Antilles"
+  ],
+  "site": "https://conseil971.ordre.medecin.fr/",
+  "pageLicence": null,
+  "envoi": "Le conseil ne précise pas comment envoyer la demande : appelle-le ou écris-lui avant.",
+  "action": "page",
+  "email": "cd.971@ordre.medecin.fr",
+  "formulaire": null,
+  "telephone": "05 90 82 31 07",
+  "adresse": "Espace Rocade, 97139 Les Abymes",
+  "pieces": null,
+  "dateFin": null,
+  "delai": null,
+  "frais": null,
+  "renouvellement": null,
+  "docteurJunior": null,
+  "disponibilite": null,
+  "aSavoir": [
+   "Le conseil ne publie pas sa démarche en ligne : appelle-le avant d’envoyer ton dossier.",
+   "Ni le conseil de Guadeloupe ni celui de Martinique ne disent s’ils délivrent la licence aux internes des Antilles. La règle nationale : en priorité le conseil du lieu de ta faculté (l’UFR Santé a son siège en Guadeloupe), ou celui du CHU où tu exerces. Appelle avant d’envoyer ton dossier."
+  ],
+  "sources": [
+   "https://conseil971.ordre.medecin.fr/",
+   "https://conseil971.ordre.medecin.fr/contactez-nous",
+   "https://conseil971.ordre.medecin.fr/sites/default/files/documents/fiche_infos_utiles_2025.pdf",
+   "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/guadeloupe",
+   "https://www.conseil-national.medecin.fr/etudiants-internes/linterne-docteur-junior-remplacant",
+   "https://www2.univ-antilles.fr/sites/default/files/medias/deliberation_2023_18_organisation_2eme_cycle_medecine_modalites_cc.pdf"
+  ],
+  "verifieLe": "2026-12-03"
+ },
+ {
+  "slug": "martinique",
+  "ville": "Fort-de-France (Martinique)",
+  "aVille": "en Martinique",
+  "region": "Outre-mer",
+  "departement": "Martinique (972)",
+  "duDepartement": "de la Martinique",
+  "nomConseil": "conseil départemental de l’Ordre des médecins de la Martinique",
+  "facs": [
+   "Université des Antilles"
+  ],
+  "site": "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/martinique",
+  "pageLicence": null,
+  "envoi": "Le conseil ne précise pas comment envoyer la demande : appelle-le ou écris-lui avant.",
+  "action": "page",
+  "email": "cd.972@ordre.medecin.fr",
+  "formulaire": null,
+  "telephone": "05 96 69 60 89",
+  "adresse": "80 rue de la République, 97200 Fort-de-France",
+  "pieces": null,
+  "dateFin": null,
+  "delai": null,
+  "frais": null,
+  "renouvellement": null,
+  "docteurJunior": null,
+  "disponibilite": null,
+  "aSavoir": [
+   "Le conseil n’a pas de site et ne publie pas sa démarche en ligne : appelle-le avant d’envoyer ton dossier.",
+   "Ni le conseil de Guadeloupe ni celui de Martinique ne disent s’ils délivrent la licence aux internes des Antilles. La règle nationale : en priorité le conseil du lieu de ta faculté (l’UFR Santé a son siège en Guadeloupe), ou celui du CHU où tu exerces. Appelle avant d’envoyer ton dossier."
+  ],
+  "sources": [
+   "https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins/martinique",
+   "https://www.conseil-national.medecin.fr/etudiants-internes/linterne-docteur-junior-remplacant",
+   "https://www2.univ-antilles.fr/sites/default/files/medias/deliberation_2023_18_organisation_2eme_cycle_medecine_modalites_cc.pdf"
+  ],
+  "verifieLe": "2026-12-03"
+ },
+ {
+  "slug": "la-reunion",
+  "ville": "La Réunion",
+  "aVille": "à La Réunion",
+  "region": "Outre-mer",
+  "departement": "La Réunion (974)",
+  "duDepartement": "de La Réunion",
+  "nomConseil": "conseil départemental de l’Ordre des médecins de La Réunion",
+  "facs": [
+   "Université de La Réunion"
+  ],
+  "site": "https://conseil974.ordre.medecin.fr/",
+  "pageLicence": "https://conseil974.ordre.medecin.fr/licence-de-remplacement",
+  "envoi": "Le conseil ne précise pas comment envoyer la demande : appelle-le ou écris-lui avant.",
+  "action": "page",
+  "email": "inscription.974@ordre.medecin.fr",
+  "formulaire": "https://conseil974.ordre.medecin.fr/sites/default/files/documents/demande_de_licence_de_remplacement.pdf",
+  "telephone": "02 62 20 11 58",
+  "adresse": "Résidence Halley, Hall A, rez-de-chaussée, 4 rue Camille Vergoz, 97400 Saint-Denis",
+  "pieces": [
+   "Le formulaire de demande rempli et signé, avec en page 3 la phrase « J’atteste sur l’honneur la véracité des déclarations ci-dessus » recopiée à la main",
+   "Certificat de scolarité de l’année en cours",
+   "Relevé de stage délivré par la faculté",
+   "Attestation de l’hôpital précisant ton rattachement",
+   "1 photo d’identité",
+   "Copie de ta carte d’identité ou de ton passeport en cours de validité"
+  ],
+  "dateFin": "Jusqu’au 30 novembre de l’année en cours.",
+  "delai": null,
+  "frais": null,
+  "renouvellement": "Chaque année : ton certificat de scolarité de la nouvelle année, la copie d’une pièce d’identité et une photo d’identité récente.",
+  "docteurJunior": "La page licence du conseil ne parle pas des docteurs juniors. Ton inscription au tableau spécial se demande sur Mon Espace Médecin (« Inscription Dr Junior »), dans les 3 mois qui suivent ta nomination, puis un rendez-vous avec un conseiller t’est proposé.",
+  "disponibilite": null,
+  "aSavoir": [
+   "Avant chaque remplacement, il te faut aussi l’autorisation du conseil dont dépend le médecin remplacé.",
+   "Assure-toi en responsabilité civile professionnelle pour tes remplacements : le conseil le demande.",
+   "Aucune licence ni aucun renouvellement au-delà de la 3e année qui suit la durée normale de ton DES (par exemple, pas au-delà de 6 ans pour un DES de médecine générale). Si ta soutenance a été reportée, tu peux être autorisé à remplacer avec une attestation du directeur de l’UFR."
+  ],
+  "sources": [
+   "https://conseil974.ordre.medecin.fr/licence-de-remplacement",
+   "https://conseil974.ordre.medecin.fr/docteur-junior",
+   "https://conseil974.ordre.medecin.fr/le-secretariat-administratif",
+   "https://conseil974.ordre.medecin.fr/contactez-nous",
+   "https://conseil974.ordre.medecin.fr/sites/default/files/documents/demande_de_licence_de_remplacement.pdf"
+  ],
+  "verifieLe": "2026-12-03"
+ }
+]

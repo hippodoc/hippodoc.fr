@@ -1,0 +1,355 @@
+[
+  {
+    "departement": "13",
+    "nom_conseil": "Conseil départemental de l'Ordre des médecins des Bouches-du-Rhône",
+    "site": "https://conseil13.ordre.medecin.fr/",
+    "page_licence": "https://conseil13.ordre.medecin.fr/demande-dune-licence-de-remplacement",
+    "canal": {
+      "valeur": [
+        "courrier recommandé avec AR",
+        "e-mail",
+        "dépôt sur place"
+      ],
+      "citation": "« Pour nous faire parvenir votre dossier, vous pouvez l'adresser : par courrier recommandé avec demande d'accusé de réception : Ordre des Médecins, 555 Avenue du Prado - CS 10035 13295 MARSEILLE CEDEX 08 / par mail : […] / ou le déposer directement sur place : 555 Avenue du Prado 13008 Marseille »",
+      "url": "https://conseil13.ordre.medecin.fr/demande-dune-licence-de-remplacement",
+      "note": "La check-list du conseil dit : « Envoyez votre demande par mail à cd.13@ordre.medecin.fr ». Remise de la licence : « Une fois votre licence éditée et signée, elle vous est envoyée sur la messagerie sécurisée Mon Espace Médecin » (check-list)."
+    },
+    "email": {
+      "valeur": "cd.13@ordre.medecin.fr",
+      "citation": "« Envoyez votre demande par mail à cd.13@ordre.medecin.fr »",
+      "url": "https://conseil13.ordre.medecin.fr/sites/default/files/documents/Check%20List%20-%20Licence%20de%20remplacement.pdf",
+      "note": "Adresse générale du conseil, donnée pour la licence par la check-list. La page licence publie, elle, l'adresse nominative d'une agente : non reprise (consigne : jamais l'adresse d'une personne)."
+    },
+    "telephone": {
+      "valeur": [
+        "04 96 10 10 20",
+        "04 96 10 10 26"
+      ],
+      "url": "https://conseil13.ordre.medecin.fr/contactez-nous",
+      "note": "Page contact : « 0496101020 », « 0496101026 » ; check-list : « 04 96 10 10 20 »."
+    },
+    "adresse_postale": {
+      "valeur": "Ordre des Médecins, 555 Avenue du Prado - CS 10035, 13295 Marseille Cedex 08 (sur place : 555 Avenue du Prado, 13008 Marseille)",
+      "url": "https://conseil13.ordre.medecin.fr/demande-dune-licence-de-remplacement",
+      "horaires": "Lundi à jeudi 9 h-12 h et 14 h-17 h ; vendredi 9 h-12 h (page contact)"
+    },
+    "formulaire": {
+      "valeur": "https://conseil13.ordre.medecin.fr/sites/default/files/documents/CDOM%20-%20questionnaire%20licence%20remplacement.pdf",
+      "note": "PDF à imprimer : « Les documents sont à imprimer, à compléter et à signer. » C'est le questionnaire national de l'Ordre (édition 03/2012), à remplir avec la mention manuscrite « J'atteste sur l'honneur la véracité des déclarations ci-dessus (reproduire à la main et signer) »."
+    },
+    "pieces": {
+      "citation_page": [
+        "« Le questionnaire de demande de licence de remplacement dûment rempli et signé »",
+        "« 2 photos d’identité (format 35 x 45) »",
+        "« Une photocopie (recto verso) d’une pièce d’identité mentionnant votre nationalité (CNI ou passeport en cours de validité) »",
+        "« Une attestation d’inscription en 3ème cycle pour l'année en cours »",
+        "« Une attestation sur l’honneur certifiant qu’aucune instance pouvant donner lieu à condamnation n’est en cours à votre encontre »",
+        "« Une attestation nous autorisant à communiquer vos coordonnées aux médecins à la recherche d’un remplaçant (facultatif) »",
+        "« Une fiche de situation universitaire (document émanant de la Faculté de Médecine précisant les semestres validés) »"
+      ],
+      "url": "https://conseil13.ordre.medecin.fr/demande-dune-licence-de-remplacement",
+      "modeles": [
+        "https://conseil13.ordre.medecin.fr/sites/default/files/documents/modele%20-%20attestation%20inscription%203eme%20cycle.pdf",
+        "https://conseil13.ordre.medecin.fr/sites/default/files/documents/mod%C3%A8le%20-%20fiche%20situation%20universitaire.pdf",
+        "https://conseil13.ordre.medecin.fr/sites/default/files/documents/CDOM%20-%20attestation%20non%20condamnation_0.pdf",
+        "https://conseil13.ordre.medecin.fr/sites/default/files/documents/CDOM%20-%20autorisation%20parution%20liste%20rempla%C3%A7ants.pdf"
+      ],
+      "ecart": "La check-list dit « 1 photo d’identité (format 45 x 35 mm) », « Certificat de scolarité 2026-2027 » et « Fiche de situation universitaire (moins de 3 mois, avec détail des semestres validés) » : 1 photo contre 2 sur la page. Aucun casier judiciaire demandé (attestation sur l'honneur à la place). Le questionnaire (note 3) demande aussi l'« attestation de l’enseignant coordonnateur ou de l’ARS comportant le détail des semestres validés »."
+    },
+    "date_fin": {
+      "valeur": "30 novembre",
+      "citation": "« La licence de remplacement est valable à partir de la date de réception de votre dossier complet, jusqu’au 30 novembre de l’année universitaire. »",
+      "url": "https://conseil13.ordre.medecin.fr/sites/default/files/documents/Check%20List%20-%20Licence%20de%20remplacement.pdf"
+    },
+    "delai": null,
+    "delai_note": "Aucun délai publié.",
+    "frais": "aucun annoncé",
+    "renouvellement": {
+      "citation": "« Pour l'obtention d'une 1ère licence de remplacement ou son renouvellement : » (même liste de pièces) ; check-list : « Elle doit être renouvelée chaque année. » et « Les étudiants qui n’ont pas obtenu leur diplôme 3 ans au-delà de la durée de formation du 3ème cycle ne pourront plus renouveler leur licence de remplacement. »",
+      "url": [
+        "https://conseil13.ordre.medecin.fr/demande-dune-licence-de-remplacement",
+        "https://conseil13.ordre.medecin.fr/sites/default/files/documents/Check%20List%20-%20Licence%20de%20remplacement.pdf"
+      ]
+    },
+    "docteur_junior": {
+      "citation": "« L'inscription en tant que Docteur Junior se fait sur un tableau spécial propre au Conseil Départemental de l'Ordre des Médecins du département du CHU de votre rattachement. » ; « Cette inscription vaut pour une année, et devra être reconduite tous les ans jusqu'à la validation de la phase de consolidation du 3ème cycle. » ; démarche par Mon Espace Médecin, onglet « Inscription Docteur Junior ».",
+      "url": "https://conseil13.ordre.medecin.fr/docteur-junior",
+      "note": "La page ne dit rien de la licence de remplacement du docteur junior."
+    },
+    "disponibilite": null,
+    "disponibilite_note": "Rien de publié sur les internes en disponibilité.",
+    "facs": {
+      "valeur": "Aix-Marseille Université (non nommée par le conseil)",
+      "citation": "Check-list : « La licence de remplacement peut être délivrée par tout Conseil départemental de l’Ordre des médecins. » ; mémento (même PDF) : « S'il est étudiant, fournir une licence de remplacement en cours de validité, délivrée par le Conseil départemental du lieu de la faculté où il est inscrit »",
+      "url": "https://conseil13.ordre.medecin.fr/sites/default/files/documents/Check%20List%20-%20Licence%20de%20remplacement.pdf"
+    },
+    "autres": [
+      "« Vous devez avoir TERMINÉ et VALIDÉ votre dernier stage nécessaire pour obtenir votre première demande de licence de remplacement. » (page licence)",
+      "Check-list : « Un nombre minimum de semestres validés (3 pour les étudiants en médecine générale). » et « Vous ne pouvez remplacer que dans la spécialité de votre DES »",
+      "Check-list : « Contrat de remplacement : doit être rédigé, signé et soumis au Conseil de l’Ordre pour validation. »",
+      "Page licence et check-list : la licence est envoyée sur la messagerie sécurisée Mon Espace Médecin."
+    ],
+    "sources": [
+      "https://conseil13.ordre.medecin.fr/demande-dune-licence-de-remplacement",
+      "https://conseil13.ordre.medecin.fr/sites/default/files/documents/Check%20List%20-%20Licence%20de%20remplacement.pdf",
+      "https://conseil13.ordre.medecin.fr/sites/default/files/documents/CDOM%20-%20questionnaire%20licence%20remplacement.pdf",
+      "https://conseil13.ordre.medecin.fr/docteur-junior",
+      "https://conseil13.ordre.medecin.fr/contactez-nous"
+    ]
+  },
+  {
+    "departement": "06",
+    "nom_conseil": "Conseil départemental de l'Ordre des médecins des Alpes-Maritimes",
+    "site": "https://conseil06.ordre.medecin.fr/",
+    "page_licence": "https://conseil06.ordre.medecin.fr/premiere-licence-de-remplacement",
+    "canal": {
+      "valeur": [
+        "e-mail (pièces)",
+        "courrier ou dépôt en boîte aux lettres (photos)",
+        "rendez-vous ensuite"
+      ],
+      "citation": "« la liste des documents à nous transmettre par retour de courriel a l'adresse suivante cd.06@ordre.medecin.fr » ; « 5 \"vraies\" photos d'identité (à nous faire parvenir par courrier ou à déposer directement dans notre boite aux lettres au 20 Avenue des fleurs, Villa Armenonville, 06000 NICE) » ; « Nous reprendrons contact avec vous dés réception des pièces pour convenir d'un rendez vous. »",
+      "url": "https://conseil06.ordre.medecin.fr/premiere-licence-de-remplacement"
+    },
+    "email": {
+      "valeur": "cd.06@ordre.medecin.fr",
+      "note": "Adresse générale du conseil, donnée sur la page licence pour l'envoi des pièces.",
+      "url": "https://conseil06.ordre.medecin.fr/premiere-licence-de-remplacement"
+    },
+    "telephone": {
+      "valeur": "04 93 81 78 78",
+      "url": "https://conseil06.ordre.medecin.fr/contactez-nous",
+      "horaires": "Lundi à vendredi 9 h-12 h (page contact)"
+    },
+    "adresse_postale": {
+      "valeur": "Villa Armenonville, 20 avenue des Fleurs, 06000 Nice",
+      "url": "https://conseil06.ordre.medecin.fr/contactez-nous"
+    },
+    "formulaire": {
+      "valeur": "https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf",
+      "citation": "« le questionnaire téléchargeable ici : Lien de téléchargement »",
+      "note": "Questionnaire national du CNOM (PDF), avec la mention manuscrite « J'atteste sur l'honneur la véracité des déclarations ci-dessus (reproduire à la main et signer) »."
+    },
+    "pieces": {
+      "citation_page": [
+        "« Carte d'identité recto verso ou Passeport »",
+        "« L'attestation de stages validés (précisant le nombre de semestres hospitaliers effectués dans la spécialité) Signée par le Coordinateur de D.E.S et la faculté de Médecine de NICE »",
+        "« L'attestation de validation du 2ème cycle des études médicales en France (attestation de réussite au Diplôme) OU Diplôme français du 2ème cycle des études médicales (diplôme de fin de 2ème cycle des études médicales) OU Diplôme équivalent délivré par un Etat de l'union européenne »",
+        "« Justificatif d'inscription en 3ème cycle pour l'année universitaire en cours (attestation d'inscription ou copie de la carte d'étudiant ou certificat de scolarité ou décision du directeur du Centre Hospitalier Régional de rattachement concernant la mise en disponibilité précisant le motif) »",
+        "« 5 \"vraies\" photos d'identité »",
+        "« 1 Curriculum Vitae »",
+        "« le questionnaire »"
+      ],
+      "url": "https://conseil06.ordre.medecin.fr/premiere-licence-de-remplacement",
+      "note": "Aucun casier judiciaire ni attestation sur l'honneur séparée demandés sur la page (la déclaration sur l'honneur est dans le questionnaire)."
+    },
+    "date_fin": null,
+    "date_fin_note": "Non publiée par le conseil. Le CNOM (page nationale liée par le conseil) dit seulement que la licence est « valable pendant un an ».",
+    "delai": null,
+    "delai_note": "Aucun délai publié.",
+    "frais": "aucun annoncé",
+    "renouvellement": null,
+    "renouvellement_note": "Le site n'a qu'une page « Première licence de remplacement » ; rien sur le renouvellement.",
+    "docteur_junior": {
+      "citation": "Page licence : « En tant qu’étudiant en médecine (interne ou docteur junior inscrit sur le tableau spécial des docteurs juniors), vous pouvez être autorisé à exercer la médecine : - soit à titre de remplaçant d’un médecin […] » ; page Dr Junior : « Cette inscription vaut pour une année, et devra être reconduite EN ENVOYANT UN CERTIFICAT DE SCOLARITÉ DE L’ANNÉE CONCERNÉE tous les ans jusqu'à la validation de la phase de consolidation du 3ème cycle. »",
+      "url": [
+        "https://conseil06.ordre.medecin.fr/premiere-licence-de-remplacement",
+        "https://conseil06.ordre.medecin.fr/dr-junior"
+      ]
+    },
+    "disponibilite": {
+      "citation": "« décision du directeur du Centre Hospitalier Régional de rattachement concernant la mise en disponibilité précisant le motif » (accepté comme justificatif d'inscription en 3e cycle)",
+      "url": "https://conseil06.ordre.medecin.fr/premiere-licence-de-remplacement"
+    },
+    "facs": {
+      "valeur": "Université Côte d'Azur (faculté de médecine de Nice)",
+      "citation": "« Signée par le Coordinateur de D.E.S et la faculté de Médecine de NICE »",
+      "url": "https://conseil06.ordre.medecin.fr/premiere-licence-de-remplacement",
+      "note": "Rien sur le « conseil compétent » ; la page renvoie à la page nationale du CNOM, qui dit : « doit en priorité la demander au Conseil départemental l’Ordre du lieu de sa faculté de médecine »."
+    },
+    "autres": [
+      "Rendez-vous fixé par le conseil après réception des pièces (citation dans canal).",
+      "Les photos ne partent pas par e-mail : courrier ou boîte aux lettres du conseil."
+    ],
+    "sources": [
+      "https://conseil06.ordre.medecin.fr/premiere-licence-de-remplacement",
+      "https://conseil06.ordre.medecin.fr/dr-junior",
+      "https://conseil06.ordre.medecin.fr/etudiant",
+      "https://conseil06.ordre.medecin.fr/remplacement",
+      "https://conseil06.ordre.medecin.fr/contactez-nous",
+      "https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf",
+      "https://www.conseil-national.medecin.fr/etudiant-interne-docteur-junior/linterne-docteur-junior-remplacant"
+    ]
+  },
+  {
+    "departement": "34",
+    "nom_conseil": "Conseil départemental de l'Ordre des médecins de l'Hérault",
+    "site": "https://conseil34.ordre.medecin.fr/",
+    "page_licence": "https://conseil34.ordre.medecin.fr/licence-de-remplacement",
+    "canal": {
+      "valeur": [
+        "dépôt au siège",
+        "e-mail",
+        "courrier (ancienne licence, au renouvellement)"
+      ],
+      "citation": "« Une fois tous ces documents réunis, vous déposez le dossier au siège du Conseil de l'Ordre des Médecins où vous l'envoyez par mail. (sauf l'ancienne licence dans le cadre d'un renouvellement à déposer ou envoyer par courrier) »",
+      "url": "https://conseil34.ordre.medecin.fr/licence-de-remplacement",
+      "note": "Le « où » de la page se lit « ou » : dépôt OU e-mail."
+    },
+    "email": {
+      "valeur": "cd.34@ordre.medecin.fr",
+      "note": "Adresse générale du conseil (page contact et en-tête du questionnaire) ; la page licence ne cite pas d'adresse propre.",
+      "url": "https://conseil34.ordre.medecin.fr/contactez-nous"
+    },
+    "telephone": {
+      "valeur": [
+        "04 67 15 66 70",
+        "04 67 22 49 69"
+      ],
+      "url": "https://conseil34.ordre.medecin.fr/contactez-nous",
+      "horaires": "Lundi à vendredi 9 h-16 h (page contact)"
+    },
+    "adresse_postale": {
+      "valeur": "285 rue Alfred Nobel, 34000 Montpellier",
+      "url": "https://conseil34.ordre.medecin.fr/contactez-nous"
+    },
+    "formulaire": {
+      "valeur": {
+        "premiere": "https://conseil34.ordre.medecin.fr/sites/default/files/documents/questionnaire%20de%20DEMANDE%20DE%20LICENCE%20DE%20REMPLACEMENT.pdf",
+        "renouvellement": "https://conseil34.ordre.medecin.fr/sites/default/files/documents/questionnaire%20de%20DEMANDE%20DE%20LICENCE%20DE%20REMPLACEMENT_0.pdf"
+      },
+      "note": "Questionnaire propre au conseil de l'Hérault (1 page, PDF ; les deux liens servent le même fichier). Phrase manuscrite : « Reproduire la phrase suivante à la main et signer : \"J'atteste sur l'honneur que les déclarations ci-dessus sont conformes à la vérité.\" » Cadre du conseil : « Valable jusqu'au … »."
+    },
+    "pieces": {
+      "premiere": [
+        "« Une photographie d'identité »",
+        "« Photocopie d'une pièce d'identité »",
+        "« Le relevé des semestres de stage validés délivré par la faculté de médecine »",
+        "« Inscription à la FAC pour l'année en cours (certificat de scolarité) »"
+      ],
+      "renouvellement": [
+        "« Une photographie d'identité »",
+        "« Inscription à la FAC pour l'année en cours (certificat de scolarité) »",
+        "« L'original de l'ancienne licence »"
+      ],
+      "url": "https://conseil34.ordre.medecin.fr/licence-de-remplacement",
+      "note": "Aucun casier judiciaire demandé ; condamnations déclarées dans le questionnaire."
+    },
+    "date_fin": null,
+    "date_fin_note": "Non publiée (le questionnaire a une case « Valable jusqu'au … » remplie par le conseil).",
+    "delai": {
+      "citation": "« votre licence vous sera délivrée dans les meilleurs délais. »",
+      "url": "https://conseil34.ordre.medecin.fr/licence-de-remplacement"
+    },
+    "frais": "aucun annoncé",
+    "renouvellement": {
+      "citation": "« Pour obtenir un renouvellement de licence de remplacement / Joindre au questionnaire : - Une photographie d'identité - Inscription à la FAC pour l'année en cours (certificat de scolarité) - L'original de l'ancienne licence » ; l'ancienne licence est « à déposer ou envoyer par courrier ». Questionnaire : « Il est rappelé aux étudiants qu'ils disposent d'un délai maximum de trois ans au delà de la durée normale des études du troisième cycle (nouveaux régimes) pour l'obtention d'une licence de remplacement. »",
+      "url": [
+        "https://conseil34.ordre.medecin.fr/licence-de-remplacement",
+        "https://conseil34.ordre.medecin.fr/sites/default/files/documents/questionnaire%20de%20DEMANDE%20DE%20LICENCE%20DE%20REMPLACEMENT.pdf"
+      ]
+    },
+    "docteur_junior": {
+      "citation": "« Je suis étudiant, interne ou docteur junior / Toutes les formalités sur le site du CNOM : https://www.conseil-national.medecin.fr/etudiant-interne-docteur-junior »",
+      "url": "https://conseil34.ordre.medecin.fr/docteur-junior",
+      "note": "Rien de propre au conseil."
+    },
+    "disponibilite": null,
+    "disponibilite_note": "Rien de publié.",
+    "facs": {
+      "valeur": "Faculté de médecine Montpellier-Nîmes (non nommée par le conseil)",
+      "citation": null,
+      "note": "Le conseil ne dit rien du conseil compétent pour la licence. Questionnaire : « Faculté où vous avez fait vos études ». La page « etudiant » répond « Page non trouvée »."
+    },
+    "autres": [
+      "Conditions : « avoir validé un 2ème cycle d’études médicales en France ou dans un Etat européen, - être inscrit en 3ème cycle des études médicales en France - et répondre aux conditions de formation fixées par décret »",
+      "Questionnaire : « Souhaitez-vous apparaitre dans le fichier des médecins remplaçants…OUI-NON » ; trois adresses à donner (CDOM, personnelle, RPPS).",
+      "« nous vous recommandons de procéder aux démarches obligatoires deux mois avant l’obtention de vos diplômes, en vue de votre inscription au Tableau » (vise l'inscription au Tableau, pas la licence).",
+      "Page « Les remplacements » : « Votre contrat de remplacement doit être soumis au conseil départemental de l’Ordre. »"
+    ],
+    "sources": [
+      "https://conseil34.ordre.medecin.fr/licence-de-remplacement",
+      "https://conseil34.ordre.medecin.fr/sites/default/files/documents/questionnaire%20de%20DEMANDE%20DE%20LICENCE%20DE%20REMPLACEMENT.pdf",
+      "https://conseil34.ordre.medecin.fr/sites/default/files/documents/questionnaire%20de%20DEMANDE%20DE%20LICENCE%20DE%20REMPLACEMENT_0.pdf",
+      "https://conseil34.ordre.medecin.fr/docteur-junior",
+      "https://conseil34.ordre.medecin.fr/les-remplacements",
+      "https://conseil34.ordre.medecin.fr/contactez-nous",
+      "https://conseil34.ordre.medecin.fr/etudiant"
+    ]
+  },
+  {
+    "departement": "30",
+    "nom_conseil": "Conseil départemental de l'Ordre des médecins du Gard",
+    "site": "https://conseil30.ordre.medecin.fr/",
+    "page_licence": "https://conseil30.ordre.medecin.fr/licence-de-remplacement",
+    "canal": null,
+    "canal_note": "Non publié : la page licence ne contient que le formulaire ; la page « Remplacer avant sa thèse » dit seulement que le formulaire « est à envoyer au Conseil départemental » sans dire comment.",
+    "email": {
+      "valeur": "cd.30@ordre.medecin.fr",
+      "note": "Adresse générale du conseil (page contact) ; aucune adresse publiée pour la licence.",
+      "url": "https://conseil30.ordre.medecin.fr/contactez-nous"
+    },
+    "telephone": {
+      "valeur": "04 66 04 91 13",
+      "url": "https://conseil30.ordre.medecin.fr/contactez-nous",
+      "horaires": "Lundi à jeudi 9 h-18 h, vendredi 9 h-17 h (page contact)"
+    },
+    "adresse_postale": {
+      "valeur": "MPLS - 85 allée Norbert Wiener, 30000 Nîmes",
+      "url": "https://conseil30.ordre.medecin.fr/contactez-nous",
+      "note": "Une fiche PDF du conseil (21/11/2026) donne : « Maison des Professions libérales et de Santé, Parc Georges Besse, 30000 NIMES »."
+    },
+    "formulaire": {
+      "valeur": "https://conseil30.ordre.medecin.fr/sites/default/files/documents/Formulaire%20de%20demande%20de%20licence%20de%20remplacement.pdf",
+      "note": "Fichier identique (même empreinte) au questionnaire national du CNOM, édition 03/2012 ; mention manuscrite « J'atteste sur l'honneur la véracité des déclarations ci-dessus (reproduire à la main et signer) »."
+    },
+    "pieces": {
+      "citation_page": null,
+      "questionnaire": [
+        "Note 2 : « Produire toutes pièces justificatives : copie carte d’identité ou passeport en cours de validité ou à défaut, attestation de nationalité délivrée par une autorité compétente. »",
+        "Note 3 : « Produire attestation d’inscription en 3e cycle, délivrée par la Faculté et attestation de l’enseignant coordonnateur ou de l’ARS comportant le détail des semestres validés avec les dates et les DES et DESC pour lesquels les services sont agréés. »",
+        "Note 4 : « Produire attestation d’inscription en année de thèse, »",
+        "Case « Photographie » sur la première page"
+      ],
+      "url": "https://conseil30.ordre.medecin.fr/sites/default/files/documents/Formulaire%20de%20demande%20de%20licence%20de%20remplacement.pdf",
+      "note": "Le conseil ne publie aucune liste de pièces ; seules les notes du questionnaire en citent. Nombre de photos non publié."
+    },
+    "date_fin": null,
+    "date_fin_note": "Non publiée.",
+    "delai": null,
+    "delai_note": "Non publié.",
+    "frais": "aucun annoncé",
+    "renouvellement": {
+      "citation": "Questionnaire : « Aucune autorisation ou aucun renouvellement d’autorisation ne peut être délivré au-delà de la troisième année à compter de l’expiration de la durée normale de la formation prévue pour obtenir le diplôme de troisième cycle de médecine, préparé par l’étudiant (article R.4131-2 du code de la santé publique). »",
+      "url": "https://conseil30.ordre.medecin.fr/sites/default/files/documents/Formulaire%20de%20demande%20de%20licence%20de%20remplacement.pdf",
+      "note": "Rien d'autre sur le renouvellement."
+    },
+    "docteur_junior": {
+      "citation": "« les internes entrant en phase d’approfondissement du 3e cycle et remplissant les conditions, vont devoir solliciter leur inscription au Tableau spécial des docteurs juniors du département de leur CHU de rattachement. Cette demande d’inscription se fera de manière complètement dématérialisée à l’adresse : https://monespace.medecin.fr »",
+      "url": "https://conseil30.ordre.medecin.fr/docteur-junior",
+      "note": "Fiche PDF du conseil : un interne ou docteur junior ne peut pas remplacer dans l'entité où il est en stage (CSP D. 6153-1-27 et D. 6153-6-2)."
+    },
+    "disponibilite": null,
+    "disponibilite_note": "Rien de publié.",
+    "facs": {
+      "valeur": "Site de Nîmes de la faculté de médecine Montpellier-Nîmes",
+      "citation": "« Le formulaire de demande de licence de remplacement est à envoyer au Conseil départemental de l’Ordre des médecins dans le ressort duquel se situe votre faculté ou le centre hospitalier universitaire où vous assurez vos fonctions. »",
+      "url": "https://conseil30.ordre.medecin.fr/remplacer-avant-sa-these",
+      "nimes_30_ou_34": "Aucune source officielle ne tranche pour les internes rattachés à Nîmes. Le conseil du Gard admet deux critères : le lieu de la faculté (une seule faculté, Montpellier-Nîmes, que le conseil du Gard décrit avec « les sites montpellierain et nîmois », page Jeunes médecins) ou le CHU où l'interne exerce (le CHU de Nîmes est dans le Gard). Le CNOM dit : « doit en priorité la demander au Conseil départemental l’Ordre du lieu de sa faculté de médecine », « ou éventuellement du lieu du centre hospitalier universitaire où il assure ses fonctions », et « Tous les Conseils départementaux de l’Ordre des médecins peuvent délivrer une licence de remplacement ». Lecture prudente : un interne en poste au CHU de Nîmes peut s'adresser au 30, et le 34 reste compétent ; le conseil de l'Hérault ne dit rien. À faire confirmer par le 30 au 04 66 04 91 13."
+    },
+    "autres": [
+      "« La licence de remplacement est le sésame indispensable pour effectuer des remplacements avant d'avoir passé sa thèse » (page Remplacer avant sa thèse).",
+      "Fiche PDF du 21/11/2026 : « Il n'est donc pas possible pour un maître de stage de se faire remplacer par l'étudiant de troisième cycle qu'il accueille dans son cabinet. »"
+    ],
+    "sources": [
+      "https://conseil30.ordre.medecin.fr/licence-de-remplacement",
+      "https://conseil30.ordre.medecin.fr/remplacer-avant-sa-these",
+      "https://conseil30.ordre.medecin.fr/sites/default/files/documents/Formulaire%20de%20demande%20de%20licence%20de%20remplacement.pdf",
+      "https://conseil30.ordre.medecin.fr/docteur-junior",
+      "https://conseil30.ordre.medecin.fr/jeunes-medecins",
+      "https://conseil30.ordre.medecin.fr/contactez-nous",
+      "https://conseil30.ordre.medecin.fr/sites/default/files/documents/Remplacement%20%C3%A9tudiant%203%C3%A8me%20cycle%20et%20lieu%20de%20stage.pdf",
+      "https://www.conseil-national.medecin.fr/etudiant-interne-docteur-junior/linterne-docteur-junior-remplacant"
+    ]
+  }
+]

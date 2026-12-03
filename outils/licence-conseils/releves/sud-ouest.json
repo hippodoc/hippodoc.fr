@@ -1,0 +1,435 @@
+[
+  {
+    "departement": "31",
+    "nom_conseil": "Conseil départemental de la Haute-Garonne de l'Ordre des médecins",
+    "site": "https://conseil31.ordre.medecin.fr/",
+    "page_licence": "https://conseil31.ordre.medecin.fr/premiere-demande-de-licence-de-remplacement",
+    "canal": {
+      "premiere_demande": null,
+      "renouvellement": "courriel ou courrier",
+      "citations": [
+        {
+          "texte": "Pour un simple renouvellement, merci de bien vouloir nous adresser par courriel ou par courrier :",
+          "url": "https://conseil31.ordre.medecin.fr/renouveler-sa-licence"
+        }
+      ],
+      "note": "Pour la première demande, ni la page ni le PDF « Procédure de demande de licence » ne disent comment envoyer le dossier (courrier, e-mail, dépôt) : non publié. Aucune mention de Mon Espace Médecin pour la licence (seulement pour le docteur junior)."
+    },
+    "email": {
+      "valeur": "cd.31@ordre.medecin.fr",
+      "precision": "Adresse générale publiée (page Contact) ; c'est aussi l'adresse du lien « courriel » de la page Renouveler sa licence. Aucune adresse propre à la licence.",
+      "url": "https://conseil31.ordre.medecin.fr/contactez-nous",
+      "ecart": "Le PDF « Procédure de demande de licence » donne encore « haute-garonne@31.medecin.fr » et « www.ordmed31.org » (coordonnées anciennes, différentes du site actuel) : ne pas les reprendre sans vérification."
+    },
+    "telephone": {
+      "valeur": "05 62 71 65 50",
+      "citation": "0562716550",
+      "url": "https://conseil31.ordre.medecin.fr/contactez-nous"
+    },
+    "adresse_postale": {
+      "valeur": "9 avenue Jean Gonord, 31500 Toulouse",
+      "citation": "9 AVENUE JEAN GONORD 31500 TOULOUSE",
+      "url": "https://conseil31.ordre.medecin.fr/contactez-nous",
+      "variante_pdf": "Le PDF de procédure donne « ZAC DE LA PLAINE - 9 AVENUE JEAN GONORD CS 95871 - 31506 TOULOUSE CEDEX »."
+    },
+    "horaires": {
+      "citation": "Lundi de 09h à 17h / Mardi de 09h à 17h / Mercredi de 09h à 17h / Jeudi de 09h à 17h / Vendredi de 09h à 12h",
+      "url": "https://conseil31.ordre.medecin.fr/contactez-nous"
+    },
+    "formulaire": {
+      "url": "https://conseil31.ordre.medecin.fr/sites/default/files/documents/FORMULAIRE%20DEMANDE%20DE%20LICENCE.pdf",
+      "note": "Questionnaire national de l'Ordre (« Édition 03/2012 »), à imprimer ; pas de formulaire en ligne. Documents liés : https://conseil31.ordre.medecin.fr/sites/default/files/documents/PROCEDURE%20DE%20DEMANDE%20DE%20LICENCE.pdf"
+    },
+    "pieces": {
+      "citations": [
+        "« La photocopie de votre carte d’étudiant 2025/2026 délivrée par la Faculté de Médecine de TOULOUSE avec mention d’inscription en 3ème cycle des études médicales ou photocopie du certificat de scolarité. »",
+        "« L’ Attestation délivrée par la Faculté indiquant la validation des semestres exigés, soit 3 semestres pour un étudiant en Médecine Générale, dont celui chez le Praticien généraliste agrée. Le détail des semestres accomplis dans les services agréés, leurs dates et lieux pour les D E S. Ce document constitue la preuve de la formation pratiquée certifiée par l’enseignant coordonnateur ou le service responsable du 3ème cycle. »",
+        "« 1 Photographie d’identité »",
+        "« Photocopie de votre carte d’identité ou passeport en cours de validité. »",
+        "« Le questionnaire, ci-joint, dûment complété. »"
+      ],
+      "url": "https://conseil31.ordre.medecin.fr/sites/default/files/documents/PROCEDURE%20DE%20DEMANDE%20DE%20LICENCE.pdf",
+      "phrase_manuscrite": "Le questionnaire demande : « J’atteste sur l’honneur la véracité des déclarations ci-dessus (reproduire à la main et signer). »",
+      "casier_judiciaire": "Non demandé ; le questionnaire pose la question « avez-vous subi des condamnations pénales ? »",
+      "note": "La procédure date encore de l'année 2025/2026 (« carte d’étudiant 2025/2026 »). Photos : une seule. Copies (photocopies), pas d'originaux."
+    },
+    "date_fin": {
+      "valeur": "30 novembre",
+      "citation": "« Elle est valable sur tout le territoire national et DOM TOM jusqu’à la fin de l’année universitaire de référence, soit jusqu’au 30 Novembre, quelle que soit la date de délivrance. »",
+      "url": "https://conseil31.ordre.medecin.fr/premiere-demande-de-licence-de-remplacement"
+    },
+    "delai": null,
+    "delai_note": "Aucun délai publié.",
+    "frais": "aucun annoncé",
+    "renouvellement": {
+      "citations": [
+        "« Pour un simple renouvellement, merci de bien vouloir nous adresser par courriel ou par courrier : - L’ancienne licence (en précisant si vos informations sont à jour, adresse notamment) - La copie de la carte d’étudiant de l’année en cours (2025 - 2026 pour cette année) »",
+        "« Elle pourra être renouvelée si le candidat apporte la preuve qu’il poursuit effectivement ses études médicales (production de la nouvelle carte d’étudiant ou d’un certificat de scolarité). »",
+        "« Pour un résident en Médecine Générale, l’autorisation ne pourra être renouvelée au-delà d’une période de 6 ans à compter de son inscription en 3ème cycle ; Pour un interne effectuant un DES en 4 ans, l’autorisation ne pourra être renouvelée au-delà d’une période de 7 ans à compter de sa nomination au concours de l’internat ; Pour un interne effectuant un DES en 5 ans, l’autorisation ne pourra être renouvelée au-delà de 8 ans ; Ces périodes comprennent pour les femmes les maternités. »"
+      ],
+      "urls": [
+        "https://conseil31.ordre.medecin.fr/renouveler-sa-licence",
+        "https://conseil31.ordre.medecin.fr/premiere-demande-de-licence-de-remplacement"
+      ]
+    },
+    "docteur_junior": {
+      "citations": [
+        "« Cette demande d’inscription se réalise de manière complètement dématérialisée à l’adresse : https://monespace.medecin.fr »",
+        "« Une fois validée, votre demande d'inscription est envoyée directement au CDOM31. »",
+        "« Les étudiants en 3ème cycle des études médicales dans le D.E.S de médecine générale ne peuvent donc solliciter leur inscription sur le tableau spécial, dédié au Docteur junior. »"
+      ],
+      "url": "https://conseil31.ordre.medecin.fr/docteur-junior",
+      "note": "La page traite de l'inscription au tableau spécial (dans les trois mois suivant la nomination, auprès du conseil du CHU de rattachement) ; elle ne dit rien de la licence de remplacement pour un docteur junior."
+    },
+    "disponibilite": null,
+    "disponibilite_note": "Rien de publié sur les internes en disponibilité.",
+    "facs": {
+      "citation": "« La licence est délivrée par le Président du Conseil Départemental de l’Ordre des Médecins du lieu de la faculté où l’étudiant est inscrit pour l’année universitaire en cours. »",
+      "url": "https://conseil31.ordre.medecin.fr/premiere-demande-de-licence-de-remplacement",
+      "note": "La procédure vise la « Faculté de Médecine de TOULOUSE » ; Purpan et Rangueil ne sont pas nommés séparément."
+    },
+    "autres": [
+      {
+        "citation": "« Il convient de conserver l’original de la licence de remplacement dont il ne sera pas délivré de duplicata »",
+        "url": "https://conseil31.ordre.medecin.fr/premiere-demande-de-licence-de-remplacement"
+      },
+      {
+        "citation": "« L’étudiant doit se garantir d’une assurance de responsabilité professionnelle couvrant les risques de l’exercice de la médecine dans le cadre des remplacements. »",
+        "url": "https://conseil31.ordre.medecin.fr/premiere-demande-de-licence-de-remplacement"
+      },
+      {
+        "citation": "« Attention : un interne ne peut se voir délivrer une licence de remplacement que dans la spécialité correspondant à son DES, et le cas échéant, à son option. »",
+        "url": "https://conseil31.ordre.medecin.fr/conditions-legales-de-remplacement"
+      },
+      {
+        "citation": "Note du questionnaire (3) : « Produire attestation d’inscription en 3e cycle, délivrée par la Faculté et attestation de l’enseignant coordonnateur ou de l’ARS comportant le détail des semestres validés avec les dates et les DES et DESC pour lesquels les services sont agréés. »",
+        "url": "https://conseil31.ordre.medecin.fr/sites/default/files/documents/FORMULAIRE%20DEMANDE%20DE%20LICENCE.pdf"
+      }
+    ],
+    "sources": [
+      "https://conseil31.ordre.medecin.fr/",
+      "https://conseil31.ordre.medecin.fr/premiere-demande-de-licence-de-remplacement",
+      "https://conseil31.ordre.medecin.fr/renouveler-sa-licence",
+      "https://conseil31.ordre.medecin.fr/docteur-junior",
+      "https://conseil31.ordre.medecin.fr/enregistrement-des-internes",
+      "https://conseil31.ordre.medecin.fr/conditions-legales-de-remplacement",
+      "https://conseil31.ordre.medecin.fr/le-remplacement",
+      "https://conseil31.ordre.medecin.fr/contactez-nous",
+      "https://conseil31.ordre.medecin.fr/sites/default/files/documents/FORMULAIRE%20DEMANDE%20DE%20LICENCE.pdf",
+      "https://conseil31.ordre.medecin.fr/sites/default/files/documents/PROCEDURE%20DE%20DEMANDE%20DE%20LICENCE.pdf"
+    ]
+  },
+  {
+    "departement": "33",
+    "nom_conseil": "Conseil départemental de la Gironde de l'Ordre des médecins",
+    "site": "https://conseil33.ordre.medecin.fr/",
+    "page_licence": "https://conseil33.ordre.medecin.fr/la-licence-de-remplacement",
+    "canal": {
+      "valeur": null,
+      "citations": [
+        {
+          "texte": "« Document à envoyer au Conseil départemental de l’Ordre des médecins dans le ressort duquel se situe votre faculté ou le centre hospitalier universitaire où vous assurez vos fonctions. »",
+          "url": "https://conseil33.ordre.medecin.fr/la-licence-de-remplacement"
+        }
+      ],
+      "note": "« À envoyer », sans préciser courrier ou e-mail. Aucune mention de Mon Espace Médecin pour la licence (seulement pour les contrats et le docteur junior)."
+    },
+    "email": {
+      "valeur": "remplacement.33@ordre.medecin.fr",
+      "precision": "Publiée comme « Secrétariat des remplacements » dans la FAQ (contact pour questions ou problèmes) ; la page licence ne cite aucune adresse. Adresse générale : cd.33@ordre.medecin.fr.",
+      "citation": "« Secrétariat des remplacements : remplacement.33@ordre.medecin.fr »",
+      "url": "https://conseil33.ordre.medecin.fr/faq-remplacements",
+      "exclu": "La FAQ publie aussi l'adresse nominative du président de la commission des remplacements : non reprise (adresse d'une personne)."
+    },
+    "telephone": {
+      "valeur": "05 56 00 02 10",
+      "citation": "« Tél. : 05 56 00 02 10 »",
+      "url": "https://conseil33.ordre.medecin.fr/faq-remplacements"
+    },
+    "adresse_postale": {
+      "valeur": "5 bis rue Raymond Lavigne, 33100 Bordeaux",
+      "citation": "« 5 bis rue Raymond Lavigne - 33100 BORDEAUX »",
+      "url": "https://conseil33.ordre.medecin.fr/faq-remplacements"
+    },
+    "horaires": {
+      "citation": "Lundi à jeudi « de 09h à 12h puis de 14h à 16h30 », vendredi « de 09h à 15h »",
+      "url": "https://conseil33.ordre.medecin.fr/contactez-nous"
+    },
+    "formulaire": {
+      "url": "https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf",
+      "citation": "« Pour télécharger le formulaire de demande de licence de remplacement : La demande de licence de remplacement »",
+      "note": "Questionnaire national du CNOM (Édition 03/2012), PDF à imprimer."
+    },
+    "pieces": {
+      "valeur": null,
+      "note": "La page du conseil ne liste aucune pièce. Seul le questionnaire national (lien de la page) en mentionne en notes : copie de la carte d'identité ou du passeport ; « attestation d’inscription en 3e cycle, délivrée par la Faculté et attestation de l’enseignant coordonnateur ou de l’ARS comportant le détail des semestres validés avec les dates et les DES et DESC pour lesquels les services sont agréés » ; une photographie (case « Photographie ») ; phrase « (reproduire à la main et signer) ». Nombre de photos, originaux ou copies : non publiés.",
+      "url": "https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf"
+    },
+    "date_fin": null,
+    "date_fin_note": "Aucune date de fin publiée sur le site du conseil.",
+    "delai": null,
+    "frais": "aucun annoncé",
+    "renouvellement": null,
+    "renouvellement_note": "Rien de publié sur le renouvellement.",
+    "docteur_junior": {
+      "citations": [
+        "« Votre inscription en tant que Docteur Junior est une démarche administrative requise, sur un Tableau spécial établi et tenu par le Conseil Départemental de l’Ordre des Médecins du département du Centre Hospitalier Universitaire auquel vous êtes rattaché . »",
+        "« Votre demande d’inscription sur le Tableau Spécial des Docteurs Juniors doit être effectuée dans les 3 mois qui suivent votre nomination (par les HCL). »",
+        "« Un étudiant en 3e cycle des études de médecine (interne ou docteur junior) remplissant les conditions légales et titulaire d’une « licence de remplacement » dans la discipline exercée par le médecin remplacé. »"
+      ],
+      "urls": [
+        "https://conseil33.ordre.medecin.fr/linscription-au-tableau",
+        "https://conseil33.ordre.medecin.fr/les-remplacements"
+      ],
+      "note": "La page du conseil de la Gironde écrit « (par les HCL) » (Hospices civils de Lyon), probable reprise d'un autre conseil : à ne pas reprendre. Demande par Mon Espace Médecin. La page Les remplacements dit qu'un docteur junior remplace avec une licence."
+    },
+    "disponibilite": null,
+    "disponibilite_note": "Rien de publié.",
+    "facs": {
+      "citation": "« Document à envoyer au Conseil départemental de l’Ordre des médecins dans le ressort duquel se situe votre faculté ou le centre hospitalier universitaire où vous assurez vos fonctions. »",
+      "url": "https://conseil33.ordre.medecin.fr/la-licence-de-remplacement",
+      "note": "Faculté ou CHU d'exercice ; Bordeaux non nommé."
+    },
+    "autres": [
+      {
+        "citation": "FAQ, question 8 : « Le jour où vous serez Thésé(e), titulaire du diplôme de Docteur en Médecine et d’une Qualification (M.G., D.E.S.), votre licence sera caduque »",
+        "url": "https://conseil33.ordre.medecin.fr/faq-remplacements"
+      },
+      {
+        "citation": "FAQ, question 7 : la partie « site professionnel » (annonces de remplacements) « est accessible aux étudiants en Médecine titulaire d’une licence de remplacement en cours de validité » avec « un identifiant et d’un mot de passe délivrés à la demande par nos services. »",
+        "url": "https://conseil33.ordre.medecin.fr/faq-remplacements"
+      }
+    ],
+    "sources": [
+      "https://conseil33.ordre.medecin.fr/",
+      "https://conseil33.ordre.medecin.fr/la-licence-de-remplacement",
+      "https://conseil33.ordre.medecin.fr/faq-remplacements",
+      "https://conseil33.ordre.medecin.fr/les-remplacements",
+      "https://conseil33.ordre.medecin.fr/letudiant-en-medecine",
+      "https://conseil33.ordre.medecin.fr/linscription-au-tableau",
+      "https://conseil33.ordre.medecin.fr/inscription-au-tableau",
+      "https://conseil33.ordre.medecin.fr/contactez-nous",
+      "https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf"
+    ]
+  },
+  {
+    "departement": "87",
+    "nom_conseil": "Conseil départemental de la Haute-Vienne de l'Ordre des médecins",
+    "site": "https://conseil87.ordre.medecin.fr/",
+    "page_licence": "https://conseil87.ordre.medecin.fr/licence-de-remplacement",
+    "canal": {
+      "valeur": "dépôt sur place (apporter les pièces), après prise de contact avec le secrétariat",
+      "citations": [
+        {
+          "texte": "« Pour la première licence: prendre contact avec notre secrétariat et nous apporter l'ensemble des pièces mentionnées ci-dessus. »",
+          "url": "https://conseil87.ordre.medecin.fr/licence-de-remplacement"
+        },
+        {
+          "texte": "Renouvellement : « Reprendre contact avec notre secrétariat avant la fin de validité et nous fournir : »",
+          "url": "https://conseil87.ordre.medecin.fr/licence-de-remplacement"
+        }
+      ],
+      "note": "Pas de formulaire en ligne ni d'envoi par e-mail mentionné ; mode d'envoi du renouvellement non précisé."
+    },
+    "email": {
+      "valeur": "cd.87@ordre.medecin.fr",
+      "precision": "Adresse générale publiée ; aucune adresse propre à la licence.",
+      "url": "https://conseil87.ordre.medecin.fr/contactez-nous"
+    },
+    "telephone": {
+      "valeur": "05 55 77 17 82",
+      "citation": "« Téléphone: 05 55 77 17 82 »",
+      "url": "https://conseil87.ordre.medecin.fr/contactez-nous"
+    },
+    "adresse_postale": {
+      "valeur": "19 rue Cruveilhier, 87000 Limoges",
+      "citation": "« 19 rue Cruveilhier 87000 LIMOGES »",
+      "url": "https://conseil87.ordre.medecin.fr/contactez-nous"
+    },
+    "horaires": {
+      "citation": "« Lundi au vendredi de 9h00 à 12h30 et de 13h30 à 17h00 » ; « Fermé le mardi après-midi »",
+      "url": "https://conseil87.ordre.medecin.fr/contactez-nous"
+    },
+    "formulaire": {
+      "url": "https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf",
+      "citation": "« 1.Questionnaire remis par le Conseil départemental et complété par l'étudiant https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf »"
+    },
+    "pieces": {
+      "citations": [
+        "« 1.Questionnaire remis par le Conseil départemental et complété par l'étudiant »",
+        "« 2.Une attestation de la Faculté de Médecine de Limoges reprenant les semestres validés (seul ce document sera accepté) »",
+        "« 3.Un certificat de scolarité pour l’année en cours »",
+        "« 4.Une photocopie certifiée conforme par l’intéressé (sous sa responsabilité) de la carte d’identité nationale ou du passeport en cours de validité ou du livret de famille »",
+        "« 5.Deux photos format carte d’identité non scannées, non photocopiées »"
+      ],
+      "url": "https://conseil87.ordre.medecin.fr/licence-de-remplacement",
+      "note": "Deux photos originales ; casier judiciaire non demandé ; attestation de semestres par la faculté seule."
+    },
+    "date_fin": {
+      "valeur": "30 novembre (la page écrit « 31 novembre », date qui n'existe pas)",
+      "citation": "« La licence est valable l'année universitaire en cours. Elle est valable jusqu’au 31 novembre de l’année en cours quelle que soit sa date d’émission »",
+      "url": "https://conseil87.ordre.medecin.fr/licence-de-remplacement",
+      "note": "Coquille du conseil : à faire confirmer par téléphone avant de publier une date."
+    },
+    "delai": null,
+    "delai_note": "Aucun délai publié ; la licence et son numéro sont « remis » par le conseil (« Le Conseil départemental vous remettra votre licence et un numéro de licence vous sera attribué. »).",
+    "frais": "aucun annoncé",
+    "renouvellement": {
+      "citations": [
+        "« Reprendre contact avec notre secrétariat avant la fin de validité et nous fournir : Un certificat de scolarité de la faculté de médecine pour l'année universitaire en cours L'ancienne licence ou une photo d'identité. »",
+        "« Les étudiants qui partent en année de recherche sur une autre faculté, devront justifier en plus des documents habituels, d'une attestation de la faculté qui précise que cette année s'inscrit dans une année de recherche. »",
+        "« On ne peut donc renouveler une licence de médecine générale au-delà de la période de six ans qui suit le début du troisième cycle . »"
+      ],
+      "url": "https://conseil87.ordre.medecin.fr/licence-de-remplacement"
+    },
+    "docteur_junior": {
+      "citations": [
+        "« le Docteur junior demande dans les trois mois qui suivent sa nomination, à être inscrit, pour la durée de la phase restant à accomplir, sur un tableau spécial établi et tenu à jour par le Conseil départemental de l'Ordre des médecins du département du CHU de rattachement. »",
+        "« 1/ Déposer la demande d'inscription Docteur Junior sur : monespace.medecin.fr »"
+      ],
+      "url": "https://conseil87.ordre.medecin.fr/inscription",
+      "note": "Rien sur la licence d'un docteur junior. La page licence ajoute une exception pour les thésés inscrits « toujours en cours d'obtention de leur DES de spécialité chirurgicale », qui « restent sous le régime des licences jusqu'à l'obtention du DES de leur discipline chirurgicale »."
+    },
+    "disponibilite": null,
+    "disponibilite_note": "Rien sur la disponibilité ; seul le cas de l'année de recherche dans une autre faculté est traité (voir renouvellement).",
+    "facs": {
+      "citation": "« Il faut vous adresser au Conseil de l'Ordre du département de la faculté de médecine dans laquelle vous êtes principalement inscrit. »",
+      "url": "https://conseil87.ordre.medecin.fr/licence-de-remplacement",
+      "note": "Faculté de médecine de Limoges (citée pour l'attestation des semestres)."
+    },
+    "autres": [
+      {
+        "citation": "« Votre numéro de licence doit figurer sur votre contrat de remplacement et sur la demande d'autorisation de remplacement vous concernant. »",
+        "url": "https://conseil87.ordre.medecin.fr/licence-de-remplacement"
+      },
+      {
+        "citation": "« La demande d'autorisation doit émaner du médecin remplacé et doit être effectuée AVANT la date de début du remplacement. »",
+        "url": "https://conseil87.ordre.medecin.fr/licence-de-remplacement"
+      },
+      {
+        "citation": "« Demander votre immatriculation aux URSSAF du département de votre domicile. Cette inscription est obligatoire dès le 1er jour de remplacement et au plus tard dans les 8 jours qui suivent le début d'exercice. »",
+        "url": "https://conseil87.ordre.medecin.fr/licence-de-remplacement"
+      }
+    ],
+    "sources": [
+      "https://conseil87.ordre.medecin.fr/",
+      "https://conseil87.ordre.medecin.fr/licence-de-remplacement",
+      "https://conseil87.ordre.medecin.fr/etudiants",
+      "https://conseil87.ordre.medecin.fr/remplacement-0",
+      "https://conseil87.ordre.medecin.fr/inscription",
+      "https://conseil87.ordre.medecin.fr/faq",
+      "https://conseil87.ordre.medecin.fr/contactez-nous",
+      "https://www.conseil-national.medecin.fr/sites/default/files/demande_de_licence_de_remplacement.pdf",
+      "https://conseil87.ordre.medecin.fr/content/etudes-faculte (404)"
+    ]
+  },
+  {
+    "departement": "86",
+    "nom_conseil": "Conseil départemental de la Vienne de l'Ordre des médecins",
+    "site": "https://conseil86.ordre.medecin.fr/",
+    "page_licence": "https://conseil86.ordre.medecin.fr/licences",
+    "canal": {
+      "valeur": "rendez-vous pour un entretien avec un conseiller ordinal (première demande) ; dépôt ou voie postale (renouvellement)",
+      "citations": [
+        {
+          "texte": "« Vous devez rencontrer un conseiller ordinal : Contacter le Conseil Départemental afin de convenir d'un rendez-vous pour un entretien au 05 49 61 61 00 . »",
+          "url": "https://conseil86.ordre.medecin.fr/licences"
+        },
+        {
+          "texte": "« Déposer ou envoyer par voie postale : »",
+          "url": "https://conseil86.ordre.medecin.fr/renouvellement-de-la-licence"
+        }
+      ],
+      "note": "Pour la première demande, l'entretien est exigé ; la page ne dit pas explicitement si le dossier est remis lors de ce rendez-vous."
+    },
+    "email": {
+      "valeur": "cd.86@ordre.medecin.fr",
+      "precision": "Adresse générale publiée ; aucune adresse propre à la licence.",
+      "url": "https://conseil86.ordre.medecin.fr/contactez-nous"
+    },
+    "telephone": {
+      "valeur": "05 49 61 61 00",
+      "citation": "« 0549616100 » (second numéro publié sur la page Contact : « 0549616101 », sans libellé)",
+      "url": "https://conseil86.ordre.medecin.fr/contactez-nous"
+    },
+    "adresse_postale": {
+      "valeur": "14 rue de Beaupré, 86280 Saint-Benoît",
+      "citation": "« 14, RUE DE BEAUPRÉ 86280 SAINT-BENOIT »",
+      "url": "https://conseil86.ordre.medecin.fr/contactez-nous"
+    },
+    "horaires": {
+      "citation": "« Lundi de 10h à 12h / Mardi de 10h à 17h / Mercredi de 14h à 17h / Jeudi de 10h à 17h / Vendredi de 10h à 17h »",
+      "url": "https://conseil86.ordre.medecin.fr/contactez-nous"
+    },
+    "formulaire": {
+      "url": null,
+      "lien_publie": "https://conseil86.ordre.medecin.fr/sites/default/files/domain-526/1/dossier_licence_de_remplacement.pdf",
+      "note": "Le lien « Dossier licence de remplacement » de la page renvoie une erreur 404 (relevé du 3 décembre 2026) : le questionnaire n'est pas téléchargeable sur le site du conseil."
+    },
+    "pieces": {
+      "citations": [
+        "« remplir un questionnaire de demande de licence »",
+        "« une pièce d’identité en cours de validité (+ une photocopie) »",
+        "« 2 photos d’identité »",
+        "« un justificatif précisant la date de validation du 2ème cycle ainsi que la date du concours d’internat (diplôme ou notification du CNG) »",
+        "« certificat, daté, signé et tamponné par la Faculté validant les semestres effectués sur lequel sont mentionnés les dates, le nom des chefs de services et le nom des établissements »",
+        "« certificat de scolarité de l’année universitaire en cours »",
+        "« Contacter la faculté avant de retirer ces documents afin qu’ils soient signés. »"
+      ],
+      "url": "https://conseil86.ordre.medecin.fr/licences",
+      "note": "Original de la pièce d'identité + photocopie ; deux photos ; casier judiciaire non demandé."
+    },
+    "date_fin": {
+      "valeur": "31 octobre",
+      "citation": "« Elle est valable sur tout le territoire national et DOM TOM jusqu’à la fin de l’année universitaire de référence, soit jusqu’au 31 octobre, quelle que soit la date de délivrance. »",
+      "url": "https://conseil86.ordre.medecin.fr/licences",
+      "note": "Différent du 30 novembre d'autres conseils : à faire confirmer."
+    },
+    "delai": null,
+    "frais": "aucun annoncé",
+    "renouvellement": {
+      "citations": [
+        "« Déposer ou envoyer par voie postale : Demande écrite de renouvellement ( préciser si votre adresse a changé ) 1 photo d’identité certificat de scolarité de l’année universitaire en cours »",
+        "« Conserver l’ancienne licence qui pourra vous être demandée par la suite. »"
+      ],
+      "url": "https://conseil86.ordre.medecin.fr/renouvellement-de-la-licence",
+      "note": "Pas d'entretien mentionné au renouvellement."
+    },
+    "docteur_junior": null,
+    "docteur_junior_note": "Rien de publié sur les docteurs juniors (pages Inscription et Inscription au tableau vides de contenu sur ce point).",
+    "disponibilite": {
+      "citation": "« Aucune autorisation ou aucun renouvellement d’autorisation ne peut être délivré au-delà de la troisième année à compter de l’expiration de la durée normale de la formation prévue pour obtenir le diplôme de troisième cycle de médecine, préparé par l’étudiant (article R.4131-2 du code de la santé publique). Ce délai comprend les maternités pour les femmes et les disponibilités. »",
+      "url": "https://conseil86.ordre.medecin.fr/renouvellement-de-la-licence",
+      "note": "Seule mention : les disponibilités comptent dans le délai maximal."
+    },
+    "facs": {
+      "citation": "« La licence est délivrée par le Président du Conseil Départemental de l’Ordre des Médecins du lieu de la faculté où l’étudiant est inscrit pour l’année universitaire en cours toutefois tous les Conseils Départementaux peuvent remettre une licence de remplacement. »",
+      "url": "https://conseil86.ordre.medecin.fr/licences",
+      "note": "Poitiers non nommé."
+    },
+    "autres": [
+      {
+        "citation": "« L’étudiant doit se garantir d’une assurance de responsabilité professionnelle [...] et demander son immatriculation dans les 8 jours qui suivent le premier remplacement auprès de l'Urssaf du lieu d'activité. »",
+        "url": "https://conseil86.ordre.medecin.fr/licences"
+      },
+      {
+        "citation": "Dérogation (art. D.4131-2) : « Vous n’avez pas soutenu votre thèse car il y a eu un report de la date de soutenance initialement prévue : vous pouvez être autorisé à effectuer un remplacement en justifiant ce report par une attestation du Directeur de l’UFR. »",
+        "url": "https://conseil86.ordre.medecin.fr/licences"
+      },
+      {
+        "citation": "« Il faut conserver l’original dont il ne sera pas délivré de duplicata »",
+        "url": "https://conseil86.ordre.medecin.fr/licences"
+      }
+    ],
+    "sources": [
+      "https://conseil86.ordre.medecin.fr/",
+      "https://conseil86.ordre.medecin.fr/licences",
+      "https://conseil86.ordre.medecin.fr/renouvellement-de-la-licence",
+      "https://conseil86.ordre.medecin.fr/remplacements",
+      "https://conseil86.ordre.medecin.fr/inscription",
+      "https://conseil86.ordre.medecin.fr/inscription-au-tableau",
+      "https://conseil86.ordre.medecin.fr/contactez-nous",
+      "https://conseil86.ordre.medecin.fr/sites/default/files/domain-526/1/dossier_licence_de_remplacement.pdf (404)"
+    ]
+  }
+]

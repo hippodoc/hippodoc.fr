@@ -2,7 +2,7 @@
 title: "Licence de remplacement : internes et docteurs juniors"
 description: "Licence de remplacement interne ou docteur junior : semestres DES par DES, dossier, délai, piège du 30 novembre, renouvellement. À jour décembre 2026."
 pubDate: "2025-10-06"
-updatedDate: "2026-12-02"
+updatedDate: "2026-12-03"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Fiche Pratique"
@@ -133,7 +133,7 @@ Le résumé, du plus court au plus long :
 
 **À qui ?** Au **conseil départemental de l’Ordre des médecins**, en priorité celui du lieu de ta faculté. Tous les conseils départementaux peuvent la délivrer, et tu peux ensuite **remplacer dans un autre département** : l’autorisation se demande au conseil de ton titulaire.
 
-**Comment ?** Cela dépend du conseil : formulaire en ligne, dépôt dématérialisé, mail, courrier, parfois un rendez-vous. Le questionnaire, la liste exacte des pièces et le mode d’envoi sont sur le site de ton conseil départemental : conseilXX.ordre.medecin.fr, où XX est le numéro du département.
+**Comment ?** Cela dépend du conseil : formulaire en ligne, dépôt dématérialisé, mail, courrier, parfois un rendez-vous. Le questionnaire, la liste exacte des pièces et le mode d’envoi sont sur le site de ton conseil départemental : conseilXX.ordre.medecin.fr, où XX est le numéro du département. Pour ta faculté, tout est réuni ici : [ta licence, fac par fac](/licence-remplacement), avec les pièces de ton conseil et un message prêt à envoyer.
 
 **Les pièces demandées presque partout :**
 
