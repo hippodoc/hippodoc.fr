@@ -420,7 +420,7 @@ changée se relève de nouveau. Une adresse de fiche est figée comme les autres
 
 ## Blog
 
-- **La source de vérité est CE dépôt** : `src/content/blog/*.md` (55 articles au 29 novembre 2026), schéma dans
+- **La source de vérité est CE dépôt** : `src/content/blog/*.md` (56 articles au 6 décembre 2026), schéma dans
   `src/content.config.ts`. Nouvel article = nouveau `.md` (nom de fichier = slug d'URL), avec
   son `theme` (obligatoire : sans lui, ou avec un thème inconnu, la construction s'arrête ;
   voir « Thèmes », plus bas). Un article qui porte une `faq` fait monter le compte des questions : `verify-site.mjs`
@@ -984,7 +984,7 @@ changée se relève de nouveau. Une adresse de fiche est figée comme les autres
 
 ## Vérification avant push
 
-1. `npm run build` (114 pages au 3 décembre 2026, dont 111 dans le sitemap : une de plus par
+1. `npm run build` (115 pages au 6 décembre 2026, dont 112 dans le sitemap : une de plus par
    nouvel article) puis `node scripts/verify-site.mjs`.
 2. Si les îlots ont changé : test navigateur (le pattern Playwright est dans l'historique
    de session ; Chromium : `/opt/pw-browsers/chromium`).

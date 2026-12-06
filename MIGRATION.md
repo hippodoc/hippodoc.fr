@@ -16758,6 +16758,47 @@ Demande du propriétaire : « enlever HomeDoc de la landing page, et partout où
   et le sitemap changent ; aucun fichier du build ne contient « homedoc » ; la feuille commune garde
   son nom ; `verify-site.mjs` passe.
 
+### 9.ih Nouvel article : acheter son logement en remplaçant, avec un guide PDF (6 décembre 2026)
+
+Article `/blog/acheter-logement-medecin-remplacant` (thème `budget-patrimoine` : un achat de logement est
+une affaire de budget et de patrimoine, comme `super-net-budget` et `base-financiere-rempla` ; six
+questions de FAQ), d'après le texte du kit, l'affiche et le guide PDF du propriétaire (6 décembre 2026).
+L'adresse est **figée** dès la mise en ligne.
+
+- **Affiche** : `Le rêve immobilier d'Hippodoc.png` (la plus récente des deux du dossier, 1 122 × 1 402,
+  4:5), enregistrée en WebP qualité 90 sans métadonnées (`acheter-logement-medecin-remplacant-cover.webp`,
+  248 Ko au lieu de 2,5 Mo). L'autre affiche (« La première clé du jeune médecin », clé à la main) reste
+  au propriétaire s'il la préfère.
+- **Guide** : `public/guides/acheter-logement-remplacant.pdf` (6 pages, relu en entier), boutons haut et bas
+  par le champ `guide` (§ 9.ht). Les 19 images du carrousel ne sont pas mises en diaporama (aucun article
+  du kit récent ne l'a fait).
+- **Écarts au texte fourni** :
+  - titre de page raccourci (79 signes) : « Prêt immobilier du remplaçant : ce que la banque regarde » ;
+    description écrite ici ; accroche « Un dossier propre pour ta banque, sans tableur » ;
+  - titre `#` et ligne « À jour au 6 décembre 2026 » sortis du corps ; « Sources » devenu le titre du pli ;
+  - émojis des intertitres retirés (🏦 🛡️ 🔍 💡 🤝 📦 ✅, règle « sans émojis » du propriétaire) ;
+  - « L'essentiel » composé de phrases de l'article ; FAQ de six questions, réponses reprises du texte ;
+  - passe « agréable à lire » : encadrés sur des passages existants (35 % plafond, PTZ six ans, condition
+    suspensive, changement d'assurance, l'astuce, Et Hippodoc ?), deux paragraphes coupés (HCSF, frais de
+    notaire à deux), gras ajouté sur seuils et montants (34 passages pour 1 000 mots) ; dans les deux encadrés « Attention »,
+    le mot « Attention » du texte est retiré (l'étiquette de l'encadré le dit déjà) ;
+  - liens : `/blog/rspm-exemples-concrets` (RSPM), `/blog/micro-bnc-exemples-concrets` (micro-BNC),
+    `/blog/remplir-declaration-2035` (2035), `/blog/super-net-budget` (Super-Net) ; liens vers hippodoc.fr
+    rendus relatifs.
+- **Vérifications** : calculs refaits (219 000, 69 000, 179 000 € et le repère de 100 € avec une assurance de
+  0,16 % par an) ; réponse ministérielle à la QE n° 17146 lue (JO du 1er décembre 2026, p. 11218 : 35 %,
+  25 ans, 27 ans, 20 %) ; 3,72 % sur 25 ans en novembre 2026 retrouvé ; 17,5 % au 1er trimestre 2026 dans le
+  communiqué du HCSF du 9 juin 2026. **Non retrouvé** : 18,1 % au 2e trimestre (MySweetImmo, 20 novembre
+  2026, cité par le texte) ; laissé, signalé au propriétaire.
+- **PDF, point signalé** : p. 1, « RSPM (…, sous 19 000 € de rétros) » donne le seuil sans la règle de sortie
+  (38 000 €, ou deux années au-dessus de 19 000 €) : règle entière (§ 9.go), à corriger dans le kit.
+- Maillage : `relatedArticles` de `super-net-budget`, `base-financiere-rempla`,
+  `enveloppes-investissement-pea-assurance-vie-per-cto` (en tête). `PLANCHER_FAQ` : 100 pages, 601 questions.
+- Preuve : 115 pages, 112 dans le sitemap (lastmod 2026-12-06). Contre `main`, une page nouvelle ; changées :
+  `/blog`, le thème, `/ig` (affiches récentes, « 56 articles »), `/qui-sommes-nous` et les trois articles du
+  maillage. Aucun mot du texte fourni perdu (comparaison mot à mot). La feuille commune garde son nom.
+  Lighthouse mobile : 100, 100, 100, 100, CLS 0.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
