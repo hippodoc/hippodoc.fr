@@ -13,7 +13,6 @@ episodeNumber: 1
 readTime: "19 min"
 cta: "Licence en poche ? Prépare tes premiers remplas"
 cover: "/blog/obtenir-sa-licence-de-remplacement-cover.webp"
-featured: true
 tags:
   - "Fiche Pratique"
 guide:

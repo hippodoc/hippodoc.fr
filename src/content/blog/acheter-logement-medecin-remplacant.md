@@ -10,6 +10,7 @@ theme: "budget-patrimoine"
 episodeNumber: 23
 readTime: "18 min"
 cover: "/blog/acheter-logement-medecin-remplacant-cover.webp"
+featured: true
 tags:
   - "Guide et Conseil"
 cta: "Un dossier propre pour ta banque, sans tableur"
