@@ -16816,6 +16816,32 @@ plus. Au-delà : régime classique au 1er janvier suivant. » (conforme à la r�
 de l'apport resserrée ; sources complétées (CARMF, service-public.fr F36740). Texte des pages 2 à 6 identique
 (comparé par extraction). Mention « À jour au 6 décembre 2026 » inchangée.
 
+### 9.ik Contenu modifié : la vue « Et aussi » suit le menu de l'app (6 décembre 2026)
+
+Décision du fondateur du 6 décembre 2026 (lot « finitions » du menu épuré de l'application, `roshangbd/hippodocfinary`,
+`docs/superpowers/specs/2026-12-06-menu-epure-finitions-design.md`). L'application a retiré le forum (archivé) et le
+guide des cotations (en préparation) de son menu, et rangé ses pages par tâche ; elle a ajouté les indemnités (arrêts
+maladie, maternité, paternité, prévoyance). La vue « Et aussi » de la fenêtre produit (`FenetreProduit.astro`, § 9.hd)
+annonçait encore les deux premiers.
+
+- Avant : cinq groupes, 18 outils. Activité (Contrats, Lieux d'exercice, Documents, Google Agenda) ; Revenus (Factures,
+  PDSA, Revenus salariés) ; Charges (Charges, Échéances, Rétrocessions, Aide 2035) ; Analyses (Statistiques, Revenus par
+  structure, Prévisionnel, Budget, Exports) ; Ressources (Forum, Cotations).
+- Après : quatre groupes, aux mots du menu de l'application, dans son ordre ; 17 outils (le compte reste calculé).
+  Activité (inchangé) ; Revenus (Revenus salariés, PDSA, Indemnités, Factures, Exports) ; Dépenses et impôts (Charges,
+  Rétrocessions, Échéances, Aide 2035) ; Statistiques et simulateurs (Statistiques, Revenus par structure,
+  Prévisionnel, Budget). Indemnités : « Indemnités » en pastille, « Indemnités et arrêts » à partir de 900 px, icône
+  `heart-pulse` de Lucide. Les icônes du forum et des cotations sont retirées.
+- La ligne « Forum » des offres (`src/data/inclusOffres.ts`, `/tarifs`, `/faq`) ne change pas : décision du fondateur,
+  hors de ce lot.
+- Hauteur : quatre groupes en trois colonnes, l'une en porte deux. De 900 à 929 px, deux noms longs y passent à la
+  ligne et la vue dépassait les quatre autres de 2 px : l'écart entre deux groupes passe de 16 à 12 px à partir de
+  900 px. Mesuré à 320, 360, 390, 600, 900, 1 024 et 1 920 px (et de 900 à 1 180 px), police chargée et bloquée : la
+  fenêtre garde au pixel près la hauteur du build de `main` à chaque largeur (571, 550, 550, 511, 662, 662 et 662 px),
+  et « Et aussi » ne dépasse aucune autre vue.
+- Feuille commune et feuille de l'accueil : mêmes noms qu'avant (aucun mot du composant ne crée de classe). Accueil :
+  `ACCUEIL_LAST_UPDATED_ISO` au 6 décembre 2026.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
