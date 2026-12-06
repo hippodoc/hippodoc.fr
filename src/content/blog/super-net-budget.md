@@ -26,6 +26,7 @@ faq:
   - question: "Le simulateur budget donne-t-il des conseils financiers ?"
     answer: "Non, le simulateur fournit des **observations informatives** (taux d'investissement, points d'attention). Ce n'est pas un conseil financier personnalisé — pour ça, consulte un professionnel."
 relatedArticles:
+  - "acheter-logement-medecin-remplacant"
   - "base-financiere-rempla"
   - "pieges-debut-carriere-remplacant"
   - "interets-composes-meilleur-remplacement"

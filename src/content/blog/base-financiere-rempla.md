@@ -25,6 +25,7 @@ faq:
   - question: "Comment gérer les mois où je gagne moins ?"
     answer: "Applique la même règle, mais **ajuste uniquement l'enveloppe Plaisir**. Ne touche jamais à Futur : c'est ta sécurité. Les mois irréguliers sont normaux en rempla, c'est pourquoi il faut raisonner en année."
 relatedArticles:
+  - "acheter-logement-medecin-remplacant"
   - "salariat-vs-liberal"
   - "choix-mode-exercice"
   - "pieges-debut-carriere-remplacant"

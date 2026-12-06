@@ -24,6 +24,7 @@ faq:
   - question: "Le PER est-il toujours intéressant pour un médecin libéral ?"
     answer: "Pas automatiquement. Le PER permet de **déduire les versements du revenu imposable**, mais la sortie sera fiscalisée. L'intérêt est réel si tu déduis dans une **tranche élevée aujourd'hui** et que tu sors avec une pression fiscale plus faible à la retraite. Si tu es peu imposé, l'avantage peut être faible voire nul. **Le PER se calcule, il ne s'achète pas au feeling.**"
 relatedArticles:
+  - "acheter-logement-medecin-remplacant"
   - "base-financiere-rempla"
   - "super-net-budget"
   - "simulateur-super-net-combien-reste"
