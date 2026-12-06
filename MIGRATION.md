@@ -16806,6 +16806,16 @@ Demande du propriétaire : « il faut le mettre à la une dans le blog ». `feat
 article le porte. La une de `/blog` et le module « Tu viens du carrousel ? » de `/ig` suivent. La licence
 retrouve sa place par date dans la liste. Procédure `nouvel-article` mise à jour (nom de l'article à la une).
 
+### 9.ij Le guide PDF de l'article logement, règle du RSPM complétée (6 décembre 2026)
+
+Le propriétaire a corrigé la page 1 du kit (point signalé en § 9.ih) et envoyé le nouveau PDF, remplacé au même
+chemin (`public/guides/acheter-logement-remplacant.pdf`, 559 505 octets, 6 pages) : l'adresse et les boutons ne
+changent pas. Page 1 : « RSPM : jusqu'à 19 000 € de rétros par an, toléré jusqu'à 38 000 € deux ans de suite au
+plus. Au-delà : régime classique au 1er janvier suivant. » (conforme à la règle de CLAUDE.md : sortie au
+1er janvier qui suit une année au-dessus de 38 000 €, ou la deuxième de suite au-dessus de 19 000 €) ; définition
+de l'apport resserrée ; sources complétées (CARMF, service-public.fr F36740). Texte des pages 2 à 6 identique
+(comparé par extraction). Mention « À jour au 6 décembre 2026 » inchangée.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
