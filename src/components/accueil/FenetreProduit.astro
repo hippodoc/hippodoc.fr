@@ -11,8 +11,9 @@
  *   et les cinq vues s'affichent l'une sous l'autre.
  * - Les cinq panneaux sont toujours dans le HTML.
  * - Vue « Et aussi » (§ 9.hd) : les autres outils du compte, rangés comme le
- *   menu de l'application (AppSidebar de app.hippodoc.fr, relevé le 15 novembre
- *   2026) ; ce que les quatre autres vues montrent déjà n'y est pas. Un outil
+ *   menu de l'application (AppSidebar de app.hippodoc.fr, relevé le 6 décembre
+ *   2026, après l'épure du menu : ni forum ni guide des cotations, les indemnités
+ *   en plus ; § 9.ik) ; ce que les quatre autres vues montrent déjà n'y est pas. Un outil
  *   ajouté ou retiré de l'application se reporte dans AUSSI. Google Agenda
  *   reçoit un export .ics : ne pas écrire « synchronisé ». Exports : Excel et
  *   PDF (pas de CSV dans le code de l'application). Le compte est calculé.
@@ -88,8 +89,7 @@ const ICONES: Record<string, string> = {
   calcul: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
   camembert: '<path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>',
   export: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
-  forum: '<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>',
-  cotations: '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
+  indemnites: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
 };
 /* `mini` : nom plus court encore, sous 360 px seulement (deux outils). */
 const AUSSI: { nom: string; outils: { court: string; mini?: string; long: string; icone: string }[] }[] = [
@@ -105,35 +105,29 @@ const AUSSI: { nom: string; outils: { court: string; mini?: string; long: string
   {
     nom: 'Revenus',
     outils: [
-      { court: 'Factures', long: 'Factures en PDF', icone: 'facture' },
-      { court: 'PDSA', long: 'PDSA et revenus exonérés', icone: 'garde' },
       { court: 'Revenus salariés', mini: 'Salariat', long: 'Revenus salariés', icone: 'salarie' },
+      { court: 'PDSA', long: 'PDSA et revenus exonérés', icone: 'garde' },
+      { court: 'Indemnités', long: 'Indemnités et arrêts', icone: 'indemnites' },
+      { court: 'Factures', long: 'Factures en PDF', icone: 'facture' },
+      { court: 'Exports', long: 'Exports Excel et PDF', icone: 'export' },
     ],
   },
   {
-    nom: 'Charges',
+    nom: 'Dépenses et impôts',
     outils: [
       { court: 'Charges', long: 'Charges et amortissements', icone: 'charges' },
-      { court: 'Échéances', long: 'Cotisations et échéances', icone: 'echeances' },
       { court: 'Rétrocessions', long: 'Rétrocessions versées', icone: 'retro' },
+      { court: 'Échéances', long: 'Cotisations et échéances', icone: 'echeances' },
       { court: 'Aide 2035', long: 'Aide à la 2035', icone: 'tableur' },
     ],
   },
   {
-    nom: 'Analyses',
+    nom: 'Statistiques et simulateurs',
     outils: [
       { court: 'Statistiques', long: 'Statistiques', icone: 'courbe' },
       { court: 'Revenus par structure', mini: 'Par structure', long: 'Revenus par structure', icone: 'structure' },
       { court: 'Prévisionnel', long: 'Prévisionnel', icone: 'calcul' },
       { court: 'Budget', long: 'Budget', icone: 'camembert' },
-      { court: 'Exports', long: 'Exports Excel et PDF', icone: 'export' },
-    ],
-  },
-  {
-    nom: 'Ressources',
-    outils: [
-      { court: 'Forum', long: 'Forum entre médecins', icone: 'forum' },
-      { court: 'Cotations', long: 'Guide des cotations', icone: 'cotations' },
     ],
   },
 ];
@@ -582,7 +576,10 @@ const nbCases = formulaires.reduce((n, f) => n + f.cases.length, 0);
     .aussi-sum .aussi-cap { align-self: end; }
     .aussi-sum .v { grid-row: 1 / span 2; --corps: 66px; }
     .groupes { column-count: 3; column-gap: 32px; }
-    .groupe { display: block; break-inside: avoid; padding-bottom: 16px; }
+    /* 12 px entre deux groupes (16 jusqu'au § 9.ik) : quatre groupes en trois
+       colonnes, l'une en porte deux ; de 900 à 929 px, deux noms longs y passent à
+       la ligne et la vue dépassait les autres de 2 px. */
+    .groupe { display: block; break-inside: avoid; padding-bottom: 12px; }
     .aussi .groupe-t { position: static; width: auto; height: auto; margin: 0 0 4px; overflow: visible; clip-path: none; white-space: normal; font-size: 14px; font-weight: var(--tb); color: var(--ink-3); }
     .outils { display: block; }
     .outil { display: flex; gap: 10px; min-height: 36px; margin: 0; padding: 3px 0; border-radius: 0; background: none; font-size: 15.5px; }

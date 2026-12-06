@@ -37,8 +37,9 @@ export const GUIDE_SOUS_PAGES_LAST_UPDATED_ISO = '2026-08-23';
  *  2026 (§ 9.gw) ; fenêtre produit :
  *  onglet « Et aussi » le 15 novembre 2026 (§ 9.hd) ; détail des offres
  *  rangé par famille le 15 novembre 2026 (§ 9.hh) ; question du régime fiscal : la
- *  règle des 34 % avec les cotisations, le 25 novembre 2026 (§ 9.hq). */
-export const ACCUEIL_LAST_UPDATED_ISO = '2026-12-03';
+ *  règle des 34 % avec les cotisations, le 25 novembre 2026 (§ 9.hq) ; vue « Et aussi »
+ *  alignée sur le menu épuré de l'application le 6 décembre 2026 (§ 9.ik). */
+export const ACCUEIL_LAST_UPDATED_ISO = '2026-12-06';
 
 /** /faq : douze réponses du schéma FAQPage alignées sur le texte affiché
  *  (MIGRATION.md § 9.fa, PR 146), mises en ligne le 13 novembre 2026 ; le
