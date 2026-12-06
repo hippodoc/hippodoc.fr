@@ -16799,6 +16799,13 @@ L'adresse est **figée** dès la mise en ligne.
   maillage. Aucun mot du texte fourni perdu (comparaison mot à mot). La feuille commune garde son nom.
   Lighthouse mobile : 100, 100, 100, 100, CLS 0.
 
+### 9.ii L'article logement à la une (6 décembre 2026)
+
+Demande du propriétaire : « il faut le mettre à la une dans le blog ». `featured: true` passe de
+`obtenir-sa-licence-de-remplacement` (à la une depuis § 9.hz) à `acheter-logement-medecin-remplacant` ; un seul
+article le porte. La une de `/blog` et le module « Tu viens du carrousel ? » de `/ig` suivent. La licence
+retrouve sa place par date dans la liste. Procédure `nouvel-article` mise à jour (nom de l'article à la une).
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
