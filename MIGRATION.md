@@ -16765,10 +16765,10 @@ une affaire de budget et de patrimoine, comme `super-net-budget` et `base-financ
 questions de FAQ), d'après le texte du kit, l'affiche et le guide PDF du propriétaire (6 décembre 2026).
 L'adresse est **figée** dès la mise en ligne.
 
-- **Affiche** : `Le rêve immobilier d'Hippodoc.png` (la plus récente des deux du dossier, 1 122 × 1 402,
-  4:5), enregistrée en WebP qualité 90 sans métadonnées (`acheter-logement-medecin-remplacant-cover.webp`,
-  248 Ko au lieu de 2,5 Mo). L'autre affiche (« La première clé du jeune médecin », clé à la main) reste
-  au propriétaire s'il la préfère.
+- **Affiche** : « La première clé du jeune médecin » (clé à la main, 1 122 × 1 402, 4:5), enregistrée en
+  WebP qualité 90 sans métadonnées (`acheter-logement-medecin-remplacant-cover.webp`, 248 Ko au lieu de
+  2,4 Mo). Publié d'abord avec l'autre affiche du dossier (le plan d'appartement) ; remplacée le jour même
+  à la demande du propriétaire (« je me suis trompé d'illustration »), même nom de fichier.
 - **Guide** : `public/guides/acheter-logement-remplacant.pdf` (6 pages, relu en entier), boutons haut et bas
   par le champ `guide` (§ 9.ht). Les 19 images du carrousel ne sont pas mises en diaporama (aucun article
   du kit récent ne l'a fait).
