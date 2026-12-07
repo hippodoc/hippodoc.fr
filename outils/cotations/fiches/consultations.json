@@ -2354,23 +2354,11 @@
                 ]
               },
               {
-                "un": [
-                  {
-                    "q": "hospitMotif",
-                    "egal": "autre"
-                  },
-                  {
-                    "tous": [
-                      {
-                        "q": "hospitMotif",
-                        "egal": "severe"
-                      },
-                      {
-                        "q": "hospitDelai",
-                        "egal": "45j"
-                      }
-                    ]
-                  }
+                "q": "hospitMotif",
+                "dans": [
+                  "autre",
+                  "severe",
+                  "insuffisance-cardiaque"
                 ]
               }
             ]
@@ -2443,23 +2431,11 @@
                 ]
               },
               {
-                "un": [
-                  {
-                    "q": "hospitMotif",
-                    "egal": "autre"
-                  },
-                  {
-                    "tous": [
-                      {
-                        "q": "hospitMotif",
-                        "egal": "severe"
-                      },
-                      {
-                        "q": "hospitDelai",
-                        "egal": "45j"
-                      }
-                    ]
-                  }
+                "q": "hospitMotif",
+                "dans": [
+                  "autre",
+                  "severe",
+                  "insuffisance-cardiaque"
                 ]
               }
             ]
@@ -2540,23 +2516,11 @@
                 ]
               },
               {
-                "un": [
-                  {
-                    "q": "hospitMotif",
-                    "egal": "autre"
-                  },
-                  {
-                    "tous": [
-                      {
-                        "q": "hospitMotif",
-                        "egal": "severe"
-                      },
-                      {
-                        "q": "hospitDelai",
-                        "egal": "45j"
-                      }
-                    ]
-                  }
+                "q": "hospitMotif",
+                "dans": [
+                  "autre",
+                  "severe",
+                  "insuffisance-cardiaque"
                 ]
               }
             ]

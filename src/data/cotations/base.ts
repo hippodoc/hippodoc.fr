@@ -1219,6 +1219,29 @@ export const BASE: Base = {
       ]
     },
     {
+      "code": "RQD",
+      "nomenclature": "NGAP",
+      "libelle": "acte de demande d’une téléexpertise par un professionnel de santé auprès d’un médecin ou d’une sage-femme",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 10,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-172-annexe-1-art-1-rqd",
+            "ameli-tarifs-mg-p-7-rqd"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-172-annexe-1-art-1-rqd",
+        "ameli-tarifs-mg-p-7-rqd"
+      ]
+    },
+    {
       "code": "TCG",
       "nomenclature": "NGAP",
       "libelle": "Consultation à distance réalisée entre un patient et un médecin généraliste ou une sage-femme dit « téléconsultant »",
@@ -1237,6 +1260,31 @@ export const BASE: Base = {
       ],
       "sources": [
         "ameli-ngap-p-229-annexe-2-tcg"
+      ]
+    },
+    {
+      "code": "TE2",
+      "nomenclature": "NGAP",
+      "libelle": "Acte de téléexpertise d’un médecin ou d’une sage-femme sollicité par un autre professionnel de santé",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 23,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-187-annexe-1-art-2-te2",
+            "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+            "ameli-tarifs-mg-p-6-te2"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-187-annexe-1-art-2-te2",
+        "ameli-ngap-p-229-annexe-2-te2",
+        "ameli-tarifs-mg-p-6-te2"
       ]
     },
     {
@@ -1311,6 +1359,56 @@ export const BASE: Base = {
       ]
     },
     {
+      "code": "MCG",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration de coordination généraliste",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-173-annexe-1-art-1-mcg",
+            "ameli-tarifs-mg-p-15-mcg"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-173-annexe-1-art-1-mcg",
+        "ameli-tarifs-mg-p-15-mcg",
+        "jo-decision-uncam-2024-10-29-art-7-i"
+      ]
+    },
+    {
+      "code": "MCU",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration du médecin correspondant hors psychiatre sollicité par le médecin traitant dans les 4 jours ouvrés",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 15,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-187-annexe-1-art-2-mcu",
+            "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+            "jo-convention-2024-06-04-p-78-art-49-4-mcu",
+            "ameli-tarifs-mg-p-15-mcu"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-187-annexe-1-art-2-mcu",
+        "ameli-tarifs-mg-p-15-mcu",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
       "code": "MD",
       "nomenclature": "NGAP",
       "libelle": "Majoration de déplacement pour visite à domicile justifiée",
@@ -1363,6 +1461,134 @@ export const BASE: Base = {
       ]
     },
     {
+      "code": "MEG",
+      "nomenclature": "NGAP",
+      "libelle": "majoration enfant pour les médecins généralistes",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg",
+            "ameli-tarifs-mg-p-14-meg",
+            "ameli-memo-facturation-mg-p-1-meg"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-31-art-14-7",
+        "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg"
+      ]
+    },
+    {
+      "code": "MIC",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration pour une consultation longue et complexe par le médecin traitant d’un patient insuffisant cardiaque après hospitalisation pour décompensation cardiaque",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 23,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-174-annexe-1-art-1-mic",
+            "ameli-tarifs-mg-p-15-16-mic"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-174-annexe-1-art-1-mic",
+        "ameli-tarifs-mg-p-15-16-mic",
+        "ameli-ngap-p-52-art-15-5-a"
+      ]
+    },
+    {
+      "code": "MIS",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration pour consultation initiale d’information du patient et de mise en place d’une stratégie thérapeutique pour les patients atteints de cancer ou de pathologie neurologique grave ou neurodégénérative ou d’un trouble du neuro-développement",
+      "nature": "majoration",
+      "saisie": {
+        "codePrestation": "MTX"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 30,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-177-annexe-1-art-1-mis",
+            "ameli-memo-facturation-mg-p-5-mis",
+            "ameli-tarifs-mg-p-18-19-mis",
+            "ameli-memo-facturation-mg-p-5-note",
+            "ameli-ngap-p-72-art-15-9-b-secteur"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-177-annexe-1-art-1-mis",
+        "jo-convention-2024-06-04-p-177-annexe-1-art-1-mtx",
+        "ameli-ngap-p-72-art-15-9-b-mtx",
+        "ameli-ngap-p-74-art-15-9-b-mis"
+      ]
+    },
+    {
+      "code": "MOP",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration personnes âgées du médecin non traitant",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-172-annexe-1-art-1-mop",
+            "ameli-tarifs-mg-p-14-15-mop",
+            "ameli-tarifs-mg-p-24-note-6",
+            "ameli-ngap-p-48-art-15-2-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-229-annexe-2-mop",
+        "jo-convention-2024-06-04-p-172-annexe-1-art-1-mop",
+        "ameli-tarifs-mg-p-14-15-mop"
+      ]
+    },
+    {
+      "code": "MSH",
+      "nomenclature": "NGAP",
+      "libelle": "majoration de sortie d’hospitalisation",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 23,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-174-annexe-1-art-1-msh",
+            "ameli-tarifs-mg-p-16-msh"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-52-53-art-15-5-b",
+        "jo-convention-2024-06-04-p-174-annexe-1-art-1-msh",
+        "ameli-tarifs-mg-p-16-msh"
+      ]
+    },
+    {
       "code": "MU",
       "nomenclature": "NGAP",
       "libelle": "Majoration d’urgence du médecin généraliste",
@@ -1384,6 +1610,62 @@ export const BASE: Base = {
         "jo-convention-2024-06-04-p-180-annexe-1-art-1-mu",
         "ameli-tarifs-mg-p-23-mu",
         "ameli-ngap-p-25-art-14-1"
+      ]
+    },
+    {
+      "code": "MUT",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration d’urgence du médecin traitant pour adressage vers le médecin correspondant dans les 4 jours ouvrés",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-187-annexe-1-art-2-mut",
+            "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+            "jo-convention-2024-06-04-p-78-art-49-4-mut",
+            "ameli-tarifs-mg-p-15-mut"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-187-annexe-1-art-2-mut",
+        "ameli-tarifs-mg-p-15-mut",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "code": "PIV",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration pour consultation initiale d’information et organisation de la prise en charge en cas d’infection par le VIH",
+      "nature": "majoration",
+      "saisie": {
+        "codePrestation": "MTX"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 30,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-177-annexe-1-art-1-piv",
+            "ameli-memo-facturation-mg-p-5-piv",
+            "ameli-tarifs-mg-p-19-piv",
+            "ameli-memo-facturation-mg-p-5-note",
+            "ameli-ngap-p-72-art-15-9-b-secteur"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-177-annexe-1-art-1-piv",
+        "jo-convention-2024-06-04-p-177-annexe-1-art-1-mtx",
+        "ameli-ngap-p-72-art-15-9-b-mtx",
+        "ameli-ngap-p-75-art-15-9-b-piv"
       ]
     },
     {
@@ -1649,6 +1931,81 @@ export const BASE: Base = {
       "sources": [
         "jo-decision-uncam-2024-10-29-art-7-viii-a",
         "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "ajout-gl1-sans-msh-mic",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "80",
+              "81-plus"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "30j"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "insuffisance-cardiaque"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          },
+          {
+            "q": "c2s",
+            "egal": false
+          }
+        ]
+      },
+      "code": "GL1",
+      "raison": "Sortie d’hospitalisation depuis 45 jours au plus",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-a",
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-ngap-p-51-art-15-5-c2s"
       ]
     },
     {
@@ -3960,6 +4317,297 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-mcg",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "adresseParMt",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MCG",
+      "raison": "Adressé par son médecin traitant, retour écrit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-i",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "ajout-mcg-hors-plage",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "jour",
+                  "dans": [
+                    "ouvre",
+                    "samedi-matin"
+                  ]
+                },
+                {
+                  "q": "heure",
+                  "dans": [
+                    "jour",
+                    "19-20"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "q": "adresseParMt",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MCG",
+      "raison": "Adressé par son médecin traitant, retour écrit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-i",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "ajout-mcg-teleconsultation",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "adresseParMt",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MCG",
+      "raison": "Adressé par son médecin traitant, retour écrit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-i",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "ajout-mcg-teleconsultation-hors-plage",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "jour",
+                  "dans": [
+                    "ouvre",
+                    "samedi-matin"
+                  ]
+                },
+                {
+                  "q": "heure",
+                  "dans": [
+                    "jour",
+                    "19-20"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "q": "adresseParMt",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MCG",
+      "raison": "Adressé par son médecin traitant, retour écrit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-i",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "ajout-mcu",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          },
+          {
+            "q": "sollicite4j",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MCU",
+      "raison": "Sollicité, reçu dans les 4 jours ouvrés",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
+        "ameli-ngap-p-27-28-art-14-1-6",
+        "jo-convention-2024-06-04-p-78-art-49-4-mcu"
+      ]
+    },
+    {
       "id": "ajout-md-etablissement",
       "type": "ajout",
       "si": {
@@ -5286,6 +5934,416 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-meg",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "age",
+            "egal": "0-5"
+          }
+        ]
+      },
+      "code": "MEG",
+      "raison": "Enfant de moins de 6 ans",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-31-art-14-7"
+      ]
+    },
+    {
+      "id": "ajout-meg-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "a-preciser",
+                  "premier",
+                  "famille",
+                  "etablissement",
+                  "etablissement-au-dela"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "age",
+            "egal": "0-5"
+          }
+        ]
+      },
+      "code": "MEG",
+      "raison": "Enfant de moins de 6 ans",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-31-art-14-7"
+      ]
+    },
+    {
+      "id": "ajout-meg-teleconsultation",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "age",
+            "egal": "0-5"
+          }
+        ]
+      },
+      "code": "MEG",
+      "raison": "Enfant de moins de 6 ans",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-31-art-14-7",
+        "ameli-memo-telemedecine-p-1-meg",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "ajout-mic",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "hospitMotif",
+                "egal": "insuffisance-cardiaque"
+              },
+              {
+                "q": "hospitDelai",
+                "dans": [
+                  "30j",
+                  "45j",
+                  "2mois"
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "secteur",
+                "egal": "s1"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MIC",
+      "raison": "Insuffisant cardiaque, avant la fin du 2e mois",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-52-art-15-5-a",
+        "ameli-ngap-p-51-art-15-5-c2s",
+        "ameli-ngap-p-51-art-15-5-tarif-opposable"
+      ]
+    },
+    {
+      "id": "ajout-mic-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "a-preciser",
+                  "premier",
+                  "famille",
+                  "etablissement",
+                  "etablissement-au-dela"
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "hospitMotif",
+                "egal": "insuffisance-cardiaque"
+              },
+              {
+                "q": "hospitDelai",
+                "dans": [
+                  "30j",
+                  "45j",
+                  "2mois"
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "secteur",
+                "egal": "s1"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MIC",
+      "raison": "Insuffisant cardiaque, avant la fin du 2e mois",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-52-art-15-5-a",
+        "ameli-ngap-p-51-art-15-5-c2s",
+        "ameli-ngap-p-51-art-15-5-tarif-opposable"
+      ]
+    },
+    {
+      "id": "ajout-mis",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          },
+          {
+            "q": "annonceMotif",
+            "egal": "mis"
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "code": "MIS",
+      "raison": "Après l’annonce d’une pathologie grave",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-74-art-15-9-b-mis",
+        "ameli-ngap-p-74-art-15-9-b-mis-une-fois",
+        "ameli-ngap-p-72-art-15-9-b-secteur"
+      ]
+    },
+    {
+      "id": "ajout-mop",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "age",
+            "egal": "81-plus"
+          },
+          {
+            "q": "relation",
+            "egal": "sans-mt"
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "code": "MOP",
+      "raison": "Plus de 80 ans, sans médecin traitant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5",
+        "ameli-tarifs-mg-p-24-note-6"
+      ]
+    },
+    {
+      "id": "ajout-mop-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "a-preciser",
+                  "premier",
+                  "famille",
+                  "etablissement",
+                  "etablissement-au-dela"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "age",
+            "egal": "81-plus"
+          },
+          {
+            "q": "relation",
+            "egal": "sans-mt"
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "code": "MOP",
+      "raison": "Plus de 80 ans, sans médecin traitant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5",
+        "ameli-tarifs-mg-p-24-note-6"
+      ]
+    },
+    {
+      "id": "ajout-mop-teleconsultation",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "age",
+            "egal": "81-plus"
+          },
+          {
+            "q": "relation",
+            "egal": "sans-mt"
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "code": "MOP",
+      "raison": "Plus de 80 ans, sans médecin traitant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5",
+        "ameli-tarifs-mg-p-24-note-6"
+      ]
+    },
+    {
       "id": "ajout-mph-apa",
       "type": "ajout",
       "si": {
@@ -5390,6 +6448,142 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-68-art-15-9-a-mph-1",
         "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "ajout-msh",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "hospitMotif",
+                "egal": "severe"
+              },
+              {
+                "q": "hospitDelai",
+                "egal": "30j"
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "secteur",
+                "egal": "s1"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MSH",
+      "raison": "Sortie d’hospitalisation depuis 30 jours au plus",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-52-53-art-15-5-b",
+        "ameli-ngap-p-51-art-15-5-c2s",
+        "ameli-ngap-p-51-art-15-5-tarif-opposable"
+      ]
+    },
+    {
+      "id": "ajout-msh-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "a-preciser",
+                  "premier",
+                  "famille",
+                  "etablissement",
+                  "etablissement-au-dela"
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "hospitMotif",
+                "egal": "severe"
+              },
+              {
+                "q": "hospitDelai",
+                "egal": "30j"
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "secteur",
+                "egal": "s1"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MSH",
+      "raison": "Sortie d’hospitalisation depuis 30 jours au plus",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-52-53-art-15-5-b",
+        "ameli-ngap-p-51-art-15-5-c2s",
+        "ameli-ngap-p-51-art-15-5-tarif-opposable"
       ]
     },
     {
@@ -5883,6 +7077,179 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-mut",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "adressage-4j"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MUT",
+      "raison": "Adressé à un spécialiste sous 4 jours ouvrés",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
+        "ameli-ngap-p-27-28-art-14-1-6",
+        "jo-convention-2024-06-04-p-78-art-49-4-mut"
+      ]
+    },
+    {
+      "id": "ajout-mut-hors-plage",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "adressage-4j"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "jour",
+                  "dans": [
+                    "ouvre",
+                    "samedi-matin"
+                  ]
+                },
+                {
+                  "q": "heure",
+                  "dans": [
+                    "jour",
+                    "19-20"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "q": "garde",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MUT",
+      "raison": "Adressé à un spécialiste sous 4 jours ouvrés",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
+        "ameli-ngap-p-27-28-art-14-1-6",
+        "jo-convention-2024-06-04-p-78-art-49-4-mut"
+      ]
+    },
+    {
+      "id": "ajout-piv",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          },
+          {
+            "q": "annonceMotif",
+            "egal": "piv"
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "code": "PIV",
+      "raison": "Après l’annonce d’une infection par le VIH",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-75-art-15-9-b-piv",
+        "ameli-ngap-p-75-art-15-9-b-piv-une-fois",
+        "ameli-ngap-p-72-art-15-9-b-secteur"
+      ]
+    },
+    {
+      "id": "ajout-rqd",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "teleexpertise-demandee"
+          }
+        ]
+      },
+      "code": "RQD",
+      "raison": "Demande de téléexpertise, consentement recueilli",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-40-art-14-9-6-derogation",
+        "ameli-ngap-p-39-40-art-14-9-6-limite"
+      ]
+    },
+    {
+      "id": "ajout-te2",
+      "type": "ajout",
+      "si": {
+        "q": "actes",
+        "contient": "teleexpertise-donnee"
+      },
+      "code": "TE2",
+      "raison": "Téléexpertise donnée, hors de la présence du patient",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-36-art-14-9-4-hors-presence",
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
       "id": "ajout-vl-80-ald",
       "type": "ajout",
       "si": {
@@ -6141,6 +7508,93 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "base-gl1-ou-msh-mic",
+      "type": "base",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "80",
+              "81-plus"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "30j"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "insuffisance-cardiaque"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "secteur",
+                "egal": "s1"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "GL1",
+      "raison": "Sortie d’hospitalisation depuis 45 jours au plus",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-a",
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-ngap-p-51-art-15-5-c2s"
+      ]
+    },
+    {
       "id": "base-gl3-apa",
       "type": "base",
       "si": {
@@ -6348,6 +7802,84 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-ccp-meg",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "CCP",
+      "retire": "MEG",
+      "raison": "Consultation complexe : pas de MEG",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-32-art-14-8-consultation-complexe",
+        "ameli-ngap-p-54-art-15-8-a-a-meg-coordination"
+      ]
+    },
+    {
+      "id": "exclusion-ccp-mic",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "CCP",
+      "retire": "MIC",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
+        "ameli-ngap-p-67-art-15-9-a-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-ccp-mis",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "CCP",
+      "retire": "MIS",
+      "raison": "Pas avec une consultation complexe ou très complexe",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-ccp-msh",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "CCP",
+      "retire": "MSH",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
+        "ameli-ngap-p-67-art-15-9-a-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-ccp-piv",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "CCP",
+      "retire": "PIV",
+      "raison": "Pas avec une consultation complexe ou très complexe",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-non-cumul"
+      ]
+    },
+    {
       "id": "exclusion-cob-g",
       "type": "exclusion",
       "si": {
@@ -6375,6 +7907,21 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "exclusion-cod-meg",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "COD",
+      "retire": "MEG",
+      "raison": "Examen obligatoire : pas de MEG",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-33-art-14-9-meg"
       ]
     },
     {
@@ -6411,6 +7958,21 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-coe-meg",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "COE",
+      "retire": "MEG",
+      "raison": "Examen obligatoire : pas de MEG",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-33-art-14-9-meg"
+      ]
+    },
+    {
       "id": "exclusion-gl1-g",
       "type": "exclusion",
       "si": {
@@ -6423,6 +7985,38 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "jo-decision-uncam-2024-10-29-art-7-viii-a"
+      ]
+    },
+    {
+      "id": "exclusion-gl1-mic",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "GL1",
+      "retire": "MIC",
+      "raison": "GL1, MIC ou MSH : une seule par séjour",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-a",
+        "ameli-memo-facturation-mg-p-6-gl1"
+      ]
+    },
+    {
+      "id": "exclusion-gl1-msh",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "GL1",
+      "retire": "MSH",
+      "raison": "GL1, MIC ou MSH : une seule par séjour",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-a",
+        "ameli-memo-facturation-mg-p-6-gl1"
       ]
     },
     {
@@ -6511,6 +8105,51 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-83-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-imt-meg",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "IMT",
+      "retire": "MEG",
+      "raison": "Consultation IMT : pas de MEG",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-83-art-18-2-tres-complexe"
+      ]
+    },
+    {
+      "id": "exclusion-imt-mis",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "IMT",
+      "retire": "MIS",
+      "raison": "Pas avec une consultation complexe ou très complexe",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-imt-piv",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "IMT",
+      "retire": "PIV",
+      "raison": "Pas avec une consultation complexe ou très complexe",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-non-cumul"
       ]
     },
     {
@@ -6603,6 +8242,565 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mph-meg",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MPH",
+      "retire": "MEG",
+      "raison": "Consultation très complexe : pas de MEG",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-67-art-15-9-a-meg-coordination"
+      ]
+    },
+    {
+      "id": "exclusion-mph-mic",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MPH",
+      "retire": "MIC",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
+        "ameli-ngap-p-67-art-15-9-a-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-mph-mis",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MPH",
+      "retire": "MIS",
+      "raison": "Pas avec une consultation complexe ou très complexe",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-mph-msh",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MPH",
+      "retire": "MSH",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
+        "ameli-ngap-p-67-art-15-9-a-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-mph-piv",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MPH",
+      "retire": "PIV",
+      "raison": "Pas avec une consultation complexe ou très complexe",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-ccp",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "CCP",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-cob",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "COB",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-cod",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "COD",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-coe",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "COE",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "G",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-gl1",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "GL1",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-gl2",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "GL2",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-gl3",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "GL3",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-ik",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "IK",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-ikm",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "IKM",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-imt",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "IMT",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-mcg",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "MCG",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-mcu",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "MCU",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-md",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "MD",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-mdm",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "MDM",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-meg",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "MEG",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-mic",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "MIC",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-mis",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "MIS",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-mop",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "MOP",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-mph",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "MPH",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-msh",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "MSH",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-mu",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "MU",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-mut",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "MUT",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-piv",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "PIV",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-rqd",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "RQD",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-tcg",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "TCG",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-vg",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "VG",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-vl",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "VL",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-te2-vsp",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "TE2",
+      "retire": "VSP",
+      "raison": "La téléexpertise se cote seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-vl-meg",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "VL",
+      "retire": "MEG",
+      "raison": "Visite très complexe : pas de MEG",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-45-art-15-2-3-meg"
+      ]
+    },
+    {
+      "id": "exclusion-vl-mic",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "VL",
+      "retire": "MIC",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
+        "ameli-ngap-p-67-art-15-9-a-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-vl-msh",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "VL",
+      "retire": "MSH",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
+        "ameli-ngap-p-67-art-15-9-a-non-cumul"
+      ]
+    },
+    {
       "id": "exclusion-vl-vg",
       "type": "exclusion",
       "si": {
@@ -6616,6 +8814,54 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-44-art-15-2-3-a-c-trimestre",
         "ameli-ngap-p-44-art-15-2-3-d-une-seule"
+      ]
+    },
+    {
+      "id": "exclusion-vsp-meg",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "VSP",
+      "retire": "MEG",
+      "raison": "Visite très complexe : pas de MEG",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-45-art-15-2-3-meg",
+        "ameli-ngap-p-44-art-15-2-3-b-vsp"
+      ]
+    },
+    {
+      "id": "exclusion-vsp-mic",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "VSP",
+      "retire": "MIC",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
+        "ameli-ngap-p-67-art-15-9-a-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-vsp-msh",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "VSP",
+      "retire": "MSH",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
+        "ameli-ngap-p-67-art-15-9-a-non-cumul"
       ]
     },
     {
@@ -6872,23 +9118,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "un": [
-                  {
-                    "q": "hospitMotif",
-                    "egal": "autre"
-                  },
-                  {
-                    "tous": [
-                      {
-                        "q": "hospitMotif",
-                        "egal": "severe"
-                      },
-                      {
-                        "q": "hospitDelai",
-                        "egal": "45j"
-                      }
-                    ]
-                  }
+                "q": "hospitMotif",
+                "dans": [
+                  "autre",
+                  "severe",
+                  "insuffisance-cardiaque"
                 ]
               }
             ]
@@ -6961,23 +9195,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "un": [
-                  {
-                    "q": "hospitMotif",
-                    "egal": "autre"
-                  },
-                  {
-                    "tous": [
-                      {
-                        "q": "hospitMotif",
-                        "egal": "severe"
-                      },
-                      {
-                        "q": "hospitDelai",
-                        "egal": "45j"
-                      }
-                    ]
-                  }
+                "q": "hospitMotif",
+                "dans": [
+                  "autre",
+                  "severe",
+                  "insuffisance-cardiaque"
                 ]
               }
             ]
@@ -7058,23 +9280,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "un": [
-                  {
-                    "q": "hospitMotif",
-                    "egal": "autre"
-                  },
-                  {
-                    "tous": [
-                      {
-                        "q": "hospitMotif",
-                        "egal": "severe"
-                      },
-                      {
-                        "q": "hospitDelai",
-                        "egal": "45j"
-                      }
-                    ]
-                  }
+                "q": "hospitMotif",
+                "dans": [
+                  "autre",
+                  "severe",
+                  "insuffisance-cardiaque"
                 ]
               }
             ]
@@ -7552,6 +9762,1230 @@ export const BASE: Base = {
         "ameli-ngap-p-67-art-15-9-a-non-cumul",
         "ameli-ngap-p-83-art-18-2-tres-complexe",
         "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "hors-champ-mcg-et-mcu",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "q": "adresseParMt",
+            "egal": true
+          },
+          {
+            "q": "sollicite4j",
+            "egal": true
+          }
+        ]
+      },
+      "raison": "MCG et MCU ensemble : la MCU ne se cumule pas avec les majorations de la permanence des soins, et aucun texte ne dit si elle se cumule avec la MCG (NGAP, articles 2 bis et 14.1.6). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-i",
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "hors-champ-mis-piv-et-cob",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "annonce"
+                  },
+                  {
+                    "q": "annonceMotif",
+                    "egal": "mis"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "annonce"
+                  },
+                  {
+                    "q": "annonceMotif",
+                    "egal": "piv"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "examen-enfant"
+                  },
+                  {
+                    "q": "examenEnfant",
+                    "egal": "autre"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "6-15"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "examen-enfant"
+                  },
+                  {
+                    "q": "examenEnfant",
+                    "egal": "autre"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "16-25"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "MIS ou PIV avec la consultation COB : aucun texte ne dit si elles s’y ajoutent. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-non-cumul",
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-mis-piv-et-cod",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "annonce"
+                  },
+                  {
+                    "q": "annonceMotif",
+                    "egal": "mis"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "annonce"
+                  },
+                  {
+                    "q": "annonceMotif",
+                    "egal": "piv"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "examenEnfant",
+                "egal": "autre"
+              },
+              {
+                "q": "age",
+                "egal": "0-5"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "MIS ou PIV avec la consultation COD : aucun texte ne dit si elles s’y ajoutent. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-non-cumul",
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-mis-piv-et-coe",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "annonce"
+                  },
+                  {
+                    "q": "annonceMotif",
+                    "egal": "mis"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "annonce"
+                  },
+                  {
+                    "q": "annonceMotif",
+                    "egal": "piv"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "examenEnfant",
+                "dans": [
+                  "coe-8j",
+                  "coe-8-10m",
+                  "coe-23-25m"
+                ]
+              },
+              {
+                "q": "age",
+                "egal": "0-5"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "MIS ou PIV avec la consultation COE : aucun texte ne dit si elles s’y ajoutent. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-non-cumul",
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-mis-piv-et-gl1",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "annonce"
+                  },
+                  {
+                    "q": "annonceMotif",
+                    "egal": "mis"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "annonce"
+                  },
+                  {
+                    "q": "annonceMotif",
+                    "egal": "piv"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "80",
+                      "81-plus"
+                    ]
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "autre"
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "45j"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "80",
+                      "81-plus"
+                    ]
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  },
+                  {
+                    "q": "hospitMotif",
+                    "dans": [
+                      "autre",
+                      "severe",
+                      "insuffisance-cardiaque"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "MIS ou PIV avec la consultation GL1 : aucun texte ne dit si elles s’y ajoutent. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-non-cumul",
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-mis-piv-et-gl2",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "annonce"
+                  },
+                  {
+                    "q": "annonceMotif",
+                    "egal": "mis"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "annonce"
+                  },
+                  {
+                    "q": "annonceMotif",
+                    "egal": "piv"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "MIS ou PIV avec la consultation GL2 : aucun texte ne dit si elles s’y ajoutent. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-non-cumul",
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-mis-piv-et-gl3",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "annonce"
+                  },
+                  {
+                    "q": "annonceMotif",
+                    "egal": "mis"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "annonce"
+                  },
+                  {
+                    "q": "annonceMotif",
+                    "egal": "piv"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "dossier"
+                  },
+                  {
+                    "q": "dossier",
+                    "egal": "apa"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "80",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "MIS ou PIV avec la consultation GL3 : aucun texte ne dit si elles s’y ajoutent. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-non-cumul",
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-msh-mic-et-cob",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "30j"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "hospitMotif",
+                    "egal": "insuffisance-cardiaque"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j",
+                      "2mois"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "secteur",
+                "egal": "s1"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "examen-enfant"
+                  },
+                  {
+                    "q": "examenEnfant",
+                    "egal": "autre"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "6-15"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "examen-enfant"
+                  },
+                  {
+                    "q": "examenEnfant",
+                    "egal": "autre"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "16-25"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "MSH ou MIC avec la consultation COB : aucun texte ne dit si elles s’y ajoutent. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-52-art-15-5-a",
+        "ameli-ngap-p-52-53-art-15-5-b",
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-msh-mic-et-cod",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "30j"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "hospitMotif",
+                    "egal": "insuffisance-cardiaque"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j",
+                      "2mois"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "secteur",
+                "egal": "s1"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "examenEnfant",
+                "egal": "autre"
+              },
+              {
+                "q": "age",
+                "egal": "0-5"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "MSH ou MIC avec la consultation COD : aucun texte ne dit si elles s’y ajoutent. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-52-art-15-5-a",
+        "ameli-ngap-p-52-53-art-15-5-b",
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-msh-mic-et-coe",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "30j"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "hospitMotif",
+                    "egal": "insuffisance-cardiaque"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j",
+                      "2mois"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "secteur",
+                "egal": "s1"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "examenEnfant",
+                "dans": [
+                  "coe-8j",
+                  "coe-8-10m",
+                  "coe-23-25m"
+                ]
+              },
+              {
+                "q": "age",
+                "egal": "0-5"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "MSH ou MIC avec la consultation COE : aucun texte ne dit si elles s’y ajoutent. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-52-art-15-5-a",
+        "ameli-ngap-p-52-53-art-15-5-b",
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-msh-mic-et-gl2",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "30j"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "hospitMotif",
+                    "egal": "insuffisance-cardiaque"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j",
+                      "2mois"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "secteur",
+                "egal": "s1"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "MSH ou MIC avec la consultation GL2 : aucun texte ne dit si elles s’y ajoutent. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-52-art-15-5-a",
+        "ameli-ngap-p-52-53-art-15-5-b",
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-msh-mic-et-gl3",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "30j"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "hospitMotif",
+                    "egal": "insuffisance-cardiaque"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j",
+                      "2mois"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "secteur",
+                "egal": "s1"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "dossier"
+                  },
+                  {
+                    "q": "dossier",
+                    "egal": "apa"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "80",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "MSH ou MIC avec la consultation GL3 : aucun texte ne dit si elles s’y ajoutent. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-52-art-15-5-a",
+        "ameli-ngap-p-52-53-art-15-5-b",
+        "ameli-ngap-p-15-art-11-a"
       ]
     },
     {
@@ -8146,6 +11580,279 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-mcg-ccp",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ccp"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15",
+              "16-25"
+            ]
+          }
+        ]
+      },
+      "code": "MCG",
+      "raison": "Consultation complexe : pas de majoration de coordination",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-32-art-14-8-consultation-complexe",
+        "jo-decision-uncam-2024-10-29-art-7-i"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mcg-imt",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "imt"
+          },
+          {
+            "q": "relation",
+            "egal": "choisit"
+          },
+          {
+            "q": "imtAld",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MCG",
+      "raison": "Consultation IMT : pas de majoration de coordination",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-83-art-18-2-tres-complexe",
+        "jo-decision-uncam-2024-10-29-art-7-i"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mcg-mph",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "un": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "dossier",
+                "egal": "mdph"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "dossier",
+                "egal": "changement-mt"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "dossier",
+                "egal": "apa"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "associe",
+                      "autre-mt",
+                      "sans-mt",
+                      "choisit"
+                    ]
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "0-5",
+                      "6-15",
+                      "16-25",
+                      "26-79"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MCG",
+      "raison": "Consultation très complexe : pas de majoration de coordination",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-67-art-15-9-a-meg-coordination",
+        "jo-decision-uncam-2024-10-29-art-7-i"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mcg-vl",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "un": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "premier",
+                  "etablissement",
+                  "etablissement-au-dela"
+                ]
+              },
+              {
+                "q": "vlContexte",
+                "egal": "neurodegeneratif"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "premier",
+                  "etablissement",
+                  "etablissement-au-dela"
+                ]
+              },
+              {
+                "q": "vlContexte",
+                "egal": "80-ald"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "premier",
+                  "etablissement",
+                  "etablissement-au-dela"
+                ]
+              },
+              {
+                "q": "relation",
+                "egal": "choisit"
+              },
+              {
+                "un": [
+                  {
+                    "q": "vlContexte",
+                    "egal": "premiere-visite-ald"
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "vlContexte",
+                        "egal": "premiere-visite-80"
+                      },
+                      {
+                        "q": "age",
+                        "egal": "81-plus"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MCG",
+      "raison": "Visite longue : pas de majoration de coordination",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-44-art-15-2-3-coordination",
+        "jo-decision-uncam-2024-10-29-art-7-i"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-md-etablissement-au-dela",
       "type": "ne-pas-ajouter",
       "si": {
@@ -8193,6 +11900,216 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-mic-delai",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "hospitDelai",
+            "egal": "plus"
+          }
+        ]
+      },
+      "code": "MIC",
+      "raison": "Au-delà du 2e mois suivant la sortie",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-52-art-15-5-a"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mic-relation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "MIC",
+      "raison": "Réservée au médecin traitant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-52-art-15-5-a"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mic-secteur-2",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "hospitMotif",
+                "egal": "insuffisance-cardiaque"
+              },
+              {
+                "q": "hospitDelai",
+                "dans": [
+                  "30j",
+                  "45j",
+                  "2mois"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          },
+          {
+            "q": "c2s",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MIC",
+      "raison": "Secteur 2 sans OPTAM : seulement avec la C2S",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-51-art-15-5-c2s"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mis-secteur-2",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          },
+          {
+            "q": "annonceMotif",
+            "egal": "mis"
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "code": "MIS",
+      "raison": "Code MTX : secteur 1 ou OPTAM seulement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-secteur",
+        "ameli-memo-facturation-mg-p-5-note"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mis-teleconsultation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          }
+        ]
+      },
+      "code": "MIS",
+      "raison": "Très complexe : hors du champ de la téléconsultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-memo-telemedecine-p-1-consultations-complexes",
+        "ameli-ngap-p-74-art-15-9-b-mis",
+        "ameli-ngap-p-72-art-15-9-b-mtx"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mop-secteur-2",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "age",
+            "dans": [
+              "80",
+              "81-plus"
+            ]
+          },
+          {
+            "q": "relation",
+            "egal": "sans-mt"
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "code": "MOP",
+      "raison": "Réservée au secteur 1 ou à l’OPTAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5",
+        "ameli-tarifs-mg-p-24-note-6"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-mph-teleconsultation",
       "type": "ne-pas-ajouter",
       "si": {
@@ -8214,6 +12131,286 @@ export const BASE: Base = {
       "sources": [
         "ameli-memo-telemedecine-p-1-consultations-complexes",
         "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-msh-delai",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "45j",
+                      "2mois"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "hospitDelai",
+                "egal": "plus"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MSH",
+      "raison": "Au-delà de 30 jours après l’hospitalisation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-52-53-art-15-5-b"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-msh-relation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "MSH",
+      "raison": "Réservée au médecin traitant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-52-53-art-15-5-b"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-msh-secteur-2",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "hospitMotif",
+                "egal": "severe"
+              },
+              {
+                "q": "hospitDelai",
+                "egal": "30j"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          },
+          {
+            "q": "c2s",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MSH",
+      "raison": "Secteur 2 sans OPTAM : seulement avec la C2S",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-51-art-15-5-c2s"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mut-garde",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "adressage-4j"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "jour",
+                  "dans": [
+                    "ouvre",
+                    "samedi-matin"
+                  ]
+                },
+                {
+                  "q": "heure",
+                  "dans": [
+                    "jour",
+                    "19-20"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MUT",
+      "raison": "Pas avec la permanence des soins régulée",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
+        "ameli-ngap-p-27-28-art-14-1-6",
+        "jo-convention-2024-06-04-p-78-art-49-4-mut"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mut-relation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "adressage-4j"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "MUT",
+      "raison": "Réservée au médecin traitant qui adresse",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
+        "ameli-ngap-p-27-28-art-14-1-6",
+        "jo-convention-2024-06-04-p-78-art-49-4-mut"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-piv-secteur-2",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          },
+          {
+            "q": "annonceMotif",
+            "egal": "piv"
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "code": "PIV",
+      "raison": "Code MTX : secteur 1 ou OPTAM seulement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-secteur",
+        "ameli-memo-facturation-mg-p-5-note"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-piv-teleconsultation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          }
+        ]
+      },
+      "code": "PIV",
+      "raison": "Très complexe : hors du champ de la téléconsultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-memo-telemedecine-p-1-consultations-complexes",
+        "ameli-ngap-p-75-art-15-9-b-piv",
+        "ameli-ngap-p-72-art-15-9-b-mtx"
       ]
     },
     {
@@ -8819,6 +13016,21 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-mcu",
+      "type": "verification",
+      "si": {
+        "ligne": "MCU"
+      },
+      "raison": "MCU : patient reçu dans les 4 jours ouvrés qui suivent la sollicitation, au tarif opposable.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
+        "ameli-ngap-p-27-28-art-14-1-6",
+        "jo-convention-2024-06-04-p-78-art-49-4-mcu"
+      ]
+    },
+    {
       "id": "verification-md-etablissement",
       "type": "verification",
       "si": {
@@ -8869,6 +13081,321 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-28-art-14-2-motif",
         "ameli-memo-visites-longues-vsp-p-2-note"
+      ]
+    },
+    {
+      "id": "verification-mis",
+      "type": "verification",
+      "si": {
+        "ligne": "MIS"
+      },
+      "raison": "MIS : après une consultation d’annonce ; une seule fois par patient.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-74-art-15-9-b-mis",
+        "ameli-ngap-p-74-art-15-9-b-mis-une-fois",
+        "ameli-memo-facturation-mg-p-5-mis"
+      ]
+    },
+    {
+      "id": "verification-mop-80-ans",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              }
+            ]
+          },
+          {
+            "q": "age",
+            "egal": "80"
+          },
+          {
+            "q": "relation",
+            "egal": "sans-mt"
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81 : la MOP vaut pour les patients « âgés de plus de 80 ans » (NGAP, article 15.2.5), dès 80 ans ou à partir de 81 ans : le texte se lit des deux façons. L’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "verification-mop-associe",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              }
+            ]
+          },
+          {
+            "q": "age",
+            "dans": [
+              "80",
+              "81-plus"
+            ]
+          },
+          {
+            "q": "relation",
+            "egal": "associe"
+          }
+        ]
+      },
+      "raison": "Patient d’un associé : l’associé n’est assimilé au médecin traitant que « dans le cadre du parcours de soins », quand celui-ci est indisponible (convention, article 18-3). La MOP, réservée aux patients dont tu n’es pas le médecin traitant, t’est-elle ouverte ? Le texte se lit des deux façons : l’outil ne l’ajoute pas. Elle est réservée au secteur 1 et à l’OPTAM.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5",
+        "jo-convention-2024-06-04-p-18-19-art-18-3"
+      ]
+    },
+    {
+      "id": "verification-mop-autre-medecin-traitant",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              }
+            ]
+          },
+          {
+            "q": "age",
+            "dans": [
+              "80",
+              "81-plus"
+            ]
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          }
+        ]
+      },
+      "raison": "Patient d’un autre médecin traitant : la MOP « bénéficie aux médecins pour les patients dont ils ne sont pas le médecin traitant et pour les médecins généralistes en l’absence du médecin traitant » (NGAP, article 15.2.5). Le généraliste la facture-t-il pour tout patient dont il n’est pas le médecin traitant, ou seulement en l’absence de celui-ci ? Le texte se lit des deux façons : l’outil ne l’ajoute pas. Elle est réservée au secteur 1 et à l’OPTAM.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "verification-mop-choisit",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              }
+            ]
+          },
+          {
+            "q": "age",
+            "dans": [
+              "80",
+              "81-plus"
+            ]
+          },
+          {
+            "q": "relation",
+            "egal": "choisit"
+          }
+        ]
+      },
+      "raison": "Le patient te choisit aujourd’hui comme médecin traitant : la MOP vaut pour les patients dont tu n’es pas le médecin traitant, et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si elle t’est encore ouverte : l’outil ne l’ajoute pas. Elle est réservée au secteur 1 et à l’OPTAM.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "verification-mop-remplacant",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              }
+            ]
+          },
+          {
+            "q": "age",
+            "dans": [
+              "80",
+              "81-plus"
+            ]
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "raison": "Si tu remplaces son médecin traitant : la MOP « bénéficie aux médecins pour les patients dont ils ne sont pas le médecin traitant et pour les médecins généralistes en l’absence du médecin traitant » (NGAP, article 15.2.5), mais le remplaçant « adopte la situation du remplacé » (convention, article 10-4). Le texte se lit des deux façons : l’outil ne l’ajoute pas. Ton propre patient : pas de MOP. Elle est réservée au secteur 1 et à l’OPTAM.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5",
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "jo-convention-2024-06-04-p-18-19-art-18-3"
       ]
     },
     {
@@ -9043,6 +13570,168 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-msh-mic-associe",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "egal": "associe"
+          }
+        ]
+      },
+      "raison": "Patient d’un associé : MSH et MIC sont celles du médecin traitant, et l’associé n’y est assimilé que « dans le cadre du parcours de soins », quand le médecin traitant est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne les ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "ameli-ngap-p-52-art-15-5-a",
+        "ameli-ngap-p-52-53-art-15-5-b"
+      ]
+    },
+    {
+      "id": "verification-msh-mic-consultation-complexe",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "CCP"
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "30j"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "hospitMotif",
+                    "egal": "insuffisance-cardiaque"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j",
+                      "2mois"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "MSH ou MIC avec une consultation complexe ou très complexe (VL, VSP, MPH, CCP) : celles-ci « ne sont pas facturables avec une majoration complexe ou très complexe » (NGAP, articles 15.8 et 15.9) ; MSH et MIC accompagnent une « consultation longue et complexe » (article 15.5) sans figurer dans les listes de ces articles. Le texte se lit des deux façons : l’outil ne les ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
+        "ameli-ngap-p-67-art-15-9-a-non-cumul",
+        "ameli-ngap-p-52-art-15-5-a",
+        "ameli-ngap-p-52-53-art-15-5-b"
+      ]
+    },
+    {
+      "id": "verification-msh-mic-teleconsultation",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "raison": "Après une hospitalisation, en téléconsultation : la TCG ouvre droit aux majorations d’une consultation de référence (NGAP, article 14.9.3), mais MSH et MIC accompagnent une consultation « longue et complexe » (article 15.5), et les consultations complexes ne rentrent pas dans le champ de la téléconsultation (mémo d’ameli). Le texte se lit des deux façons : l’outil ne les ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-35-art-14-9-3-a-majorations",
+        "ameli-memo-telemedecine-p-1-consultations-complexes",
+        "ameli-ngap-p-52-art-15-5-a",
+        "ameli-ngap-p-52-53-art-15-5-b"
+      ]
+    },
+    {
+      "id": "verification-msh-mic-un-sejour",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "ligne": "MSH"
+          },
+          {
+            "ligne": "MIC"
+          }
+        ]
+      },
+      "raison": "Aucune GL1, ni autre MIC ou MSH, déjà facturée pour ce séjour ? Une seule de GL1, MIC ou MSH par hospitalisation.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-a",
+        "ameli-ngap-p-51-art-15-5-un-sejour"
+      ]
+    },
+    {
       "id": "verification-mu-visite-longue",
       "type": "verification",
       "si": {
@@ -9102,6 +13791,93 @@ export const BASE: Base = {
         "ameli-memo-visites-longues-vsp-p-2-note",
         "ameli-ngap-p-44-art-15-2-3-a-c-trimestre",
         "ameli-ngap-p-44-art-15-2-3-b-vsp"
+      ]
+    },
+    {
+      "id": "verification-mut",
+      "type": "verification",
+      "si": {
+        "ligne": "MUT"
+      },
+      "raison": "MUT : adressage à un autre spécialiste pour une intervention dans les 4 jours ouvrés, au tarif opposable.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
+        "ameli-ngap-p-27-28-art-14-1-6",
+        "jo-convention-2024-06-04-p-78-art-49-4-mut"
+      ]
+    },
+    {
+      "id": "verification-mut-associe",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "adressage-4j"
+          },
+          {
+            "q": "relation",
+            "egal": "associe"
+          }
+        ]
+      },
+      "raison": "Patient d’un associé : la MUT est celle du médecin traitant, et l’associé n’y est assimilé que « dans le cadre du parcours de soins », quand le médecin traitant est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
+        "ameli-ngap-p-27-28-art-14-1-6",
+        "jo-convention-2024-06-04-p-78-art-49-4-mut",
+        "jo-convention-2024-06-04-p-18-19-art-18-3"
+      ]
+    },
+    {
+      "id": "verification-piv",
+      "type": "verification",
+      "si": {
+        "ligne": "PIV"
+      },
+      "raison": "PIV : lors de l’initiation de la prise en charge, après une consultation d’annonce ; une seule fois par patient.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-75-art-15-9-b-piv",
+        "ameli-ngap-p-75-art-15-9-b-piv-une-fois",
+        "ameli-memo-facturation-mg-p-5-piv"
+      ]
+    },
+    {
+      "id": "verification-precise-annonce",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          },
+          {
+            "q": "annonceMotif",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Précise la pathologie annoncée : cancer, pathologie neurologique grave ou neurodégénérative, trouble du neuro-développement, ou infection par le VIH ?",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-74-art-15-9-b-mis",
+        "ameli-ngap-p-75-art-15-9-b-piv"
       ]
     },
     {
@@ -9633,6 +14409,34 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-rqd-cumul",
+      "type": "verification",
+      "si": {
+        "ligne": "RQD"
+      },
+      "raison": "RQD avec la consultation : la NGAP permet de facturer la demande « en complément de l’acte durant lequel le consentement du patient a été recueilli », « par dérogation à l’article 11 B » (article 14.9.6) ; l’article 11 A, celui des consultations, n’est pas nommé. L’outil suit la phrase : à confirmer.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-40-art-14-9-6-derogation",
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "verification-rqd-limite",
+      "type": "verification",
+      "si": {
+        "ligne": "RQD"
+      },
+      "raison": "RQD : quatre par an au plus, au tarif opposable, par médecin requérant pour un même patient ; demande rapportée au dossier médical du patient et à son DMP s’il est ouvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-39-40-art-14-9-6-limite",
+        "ameli-ngap-p-39-art-14-9-6-dossier"
+      ]
+    },
+    {
       "id": "verification-tcg-seuil-20",
       "type": "verification",
       "si": {
@@ -9671,6 +14475,22 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-34-art-14-9-3-a-territorialite",
         "jo-convention-2024-06-04-p-135-art-87-6"
+      ]
+    },
+    {
+      "id": "verification-te2",
+      "type": "verification",
+      "si": {
+        "ligne": "TE2"
+      },
+      "raison": "Téléexpertise : hors de la présence du patient ; quatre par an au plus pour un même patient (par médecin requis) ; réponse dans un délai de 7 jours ; compte-rendu au professionnel qui l’a demandée et au médecin traitant.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-36-art-14-9-4-hors-presence",
+        "ameli-ngap-p-37-art-14-9-4-limite",
+        "ameli-ngap-p-37-art-14-9-4-delai",
+        "ameli-ngap-p-37-art-14-9-4-compte-rendu"
       ]
     },
     {
@@ -10185,6 +15005,14 @@ export const BASE: Base = {
       "extrait": "Consultation du médecin traitant | 6 ans et plus | G (30 €) | C (23€)",
       "version": "2026-01-01"
     },
+    "ameli-memo-facturation-mg-p-1-meg": {
+      "document": "ameli-memo-facturation-mg",
+      "titreDocument": "Convention médicale 2024, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (« Facturation au 01 janvier 2026 »)",
+      "localisation": "Page 1, tableau « Médecin généraliste ou spécialiste en médecine générale », ligne « Consultation du médecin traitant », de 0 à 6 ans, colonnes (sans intitulé) | (sans intitulé) | Médecin S1 ou S2 OPTAM ou S2 sans OPTAM si respect des tarifs opposables | Médecin S2 sans OPTAM (si non application des tarifs opposables)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "Consultation du médecin traitant | De 0 à 6 ans | G (30 €) + MEG (5 €) = 35 € | C (23€) + MEG (5€) = 28€",
+      "version": "2026-01-01"
+    },
     "ameli-memo-facturation-mg-p-2-ccp": {
       "document": "ameli-memo-facturation-mg",
       "titreDocument": "Convention médicale 2024, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (« Facturation au 01 janvier 2026 »)",
@@ -10223,6 +15051,30 @@ export const BASE: Base = {
       "localisation": "Page 4, tableau, ligne MPH « Remplissage complet du premier certificat médical de la MDPH », colonnes Code facturation | (sans intitulé) | Tarif",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=4",
       "extrait": "MPH Consultation très complexe dans le cadre de l’amélioration de la prise en charge des personnes avec handicap ou en perte d'autonomie Remplissage complet du premier certificat médical de la MDPH | Quel patient ? Patient demandant le remplissage du certificat médical pour son premier dépôt de dossier MDPH Comment ? Un certificat est considéré comme complet lorsqu’il contient les informations sur le retentissement de la pathologie concernée dans la vie quotidienne, familiale, sociale et professionnelle ou scolaire. +/- Les différents comptes rendus médicaux, paramédicaux ainsi que des informations complémentaires au certificat avec l’accord du patient + En cas de déficiences sensorielles les volets CERFA ORL ou ophtalmologique doivent être joints Quand ? Facturable une seule fois par patient au titre du remplissage du certificat médical complet au premier dépôt de dossier MDPH du patient. Non facturable pour le remplissage du certificat médical simplifié ou pour les volets CERFA ORL ou ophtalmologique. | 60 € Facturée à tarif opposable (code CCE pour FSP)",
+      "version": "2026-01-01"
+    },
+    "ameli-memo-facturation-mg-p-5-mis": {
+      "document": "ameli-memo-facturation-mg",
+      "titreDocument": "Convention médicale 2024, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (« Facturation au 01 janvier 2026 »)",
+      "localisation": "Page 5, tableau, ligne MIS, colonnes Code facturation | Tarif (sans intitulé : description) | Tarif (montant) | (sans intitulé : âges) | Exemple (l’intitulé « Tarif » couvre les trois colonnes du milieu ; la note « *non facturable pour les S2 non OPTAM » est sous le tableau)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=5",
+      "extrait": "MIS* Majoration pour information Initiale et mise en place Stratégie thérapeutique | Quel patient ? Après consultation d’annonce pour une pathologie grave : cancer, pathologie neurologique avec potentiel évolutif et/ou à caractère chronique, pathologie neurodégénérative, ou d’un trouble du neuro-développement Comment ? Information et organisation de la prise en charge / orientations thérapeutiques inscrites dans le dossier médical Quand ? Possibilité de facturer une seule fois par patient | 30 € | 0 à moins de 6 ans 6 ans et plus | G + MEG + MIS = 65 € G + MIS = 60 € (code MTX pour FSP)",
+      "version": "2026-01-01"
+    },
+    "ameli-memo-facturation-mg-p-5-note": {
+      "document": "ameli-memo-facturation-mg",
+      "titreDocument": "Convention médicale 2024, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (« Facturation au 01 janvier 2026 »)",
+      "localisation": "Page 5, note sous le tableau",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=5",
+      "extrait": "*non facturable pour les S2 non OPTAM",
+      "version": "2026-01-01"
+    },
+    "ameli-memo-facturation-mg-p-5-piv": {
+      "document": "ameli-memo-facturation-mg",
+      "titreDocument": "Convention médicale 2024, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (« Facturation au 01 janvier 2026 »)",
+      "localisation": "Page 5, tableau, ligne PIV, colonnes Code facturation | Tarif (sans intitulé : description) | Tarif (montant) | (sans intitulé : âges) | Exemple (l’intitulé « Tarif » couvre les trois colonnes du milieu ; la note « *non facturable pour les S2 non OPTAM » est sous le tableau)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=5",
+      "extrait": "PIV* Prise en charge Infection VIH | Quel patient ? Après consultation d’annonce d’un patient ayant une infection VIH Comment ? Information et organisation de la prise en charge / orientations thérapeutiques inscrites dans le dossier médical Quand ? Possibilité de facturer une seule fois par patient lors de l’initiation de la prise en charge | 30€ | 0 à moins de 6 ans 6 ans et plus | G + MEG + PIV = 65 € G + PIV = 60 € (code MTX pour FSP)",
       "version": "2026-01-01"
     },
     "ameli-memo-facturation-mg-p-6-gl1": {
@@ -10271,6 +15123,14 @@ export const BASE: Base = {
       "localisation": "Page 1, texte sous le titre, deuxième phrase",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
       "extrait": "Les consultations complexes, très complexes et l’avis ponctuel de consultant, par leur nature, ne rentrent pas dans le champ de la téléconsultation.",
+      "version": "2026-01-01"
+    },
+    "ameli-memo-telemedecine-p-1-meg": {
+      "document": "ameli-memo-telemedecine",
+      "titreDocument": "Télémédecine, facturation en métropole (« Facturation : actualisation au 01 janvier 2026 »)",
+      "localisation": "Page 1, tableau « Médecin généraliste ou spécialiste en médecine générale », ligne « Téléconsultation du médecin traitant », de 0 à 6 ans, colonnes (sans intitulé) | (sans intitulé) | Médecin S1 ou S2 OPTAM ou S2 sans OPTAM si respect des tarifs opposables | Médecin S2 sans OPTAM (si non application des tarifs opposables)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "Téléconsultation du médecin traitant | De 0 à 6 ans | TCG (25 €) + MEG (5 €) = 30 € | TC (23 €) + MEG (5 €) = 28 €",
       "version": "2026-01-01"
     },
     "ameli-memo-telemedecine-p-1-tcg": {
@@ -10465,12 +15325,28 @@ export const BASE: Base = {
       "extrait": "IMT – Consultation initiale d’inscription d’un médecin en tant que médecin traitant pour un patient relevant d’une ALD exonérante",
       "version": "2026-11-16"
     },
+    "ameli-ngap-p-229-annexe-2-mop": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Annexe 2 (lettres clés), ligne MOP, p. 229",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=229",
+      "extrait": "MOP – Majoration personnes âgées du médecin non traitant",
+      "version": "2026-11-16"
+    },
     "ameli-ngap-p-229-annexe-2-tcg": {
       "document": "ameli-ngap",
       "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
       "localisation": "Annexe 2 (lettres clés), ligne TCG, p. 229",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=229",
       "extrait": "TCG – Consultation à distance réalisée entre un patient et un médecin généraliste ou une sage-femme dit « téléconsultant »",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-229-annexe-2-te2": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Annexe 2 (lettres clés), ligne TE2, p. 229",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=229",
+      "extrait": "TE2 – Acte de téléexpertise d’un médecin ou d’une sage-femme sollicitée par un autre professionnel de santé",
       "version": "2026-11-16"
     },
     "ameli-ngap-p-229-annexe-2-vl": {
@@ -10527,6 +15403,14 @@ export const BASE: Base = {
       "localisation": "Première partie, article 14.1.3, premier et deuxième alinéas, p. 26",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=26",
       "extrait": "La consultation réalisée sous 48 heures par la sage-femme ou le médecin correspondant non médecin traitant sollicité par le médecin régulateur du Service d'accès aux soins, ouvre droit, en sus des honoraires, à une majoration, dénommée \"soins non programmés (SNP)\". Lorsque cette consultation a lieu entre 19h et 21h le médecin correspondant facture en sus de la cotation SNP la majoration SHE.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-27-28-art-14-1-6": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.1.6, p. 27 et 28",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=27",
+      "extrait": "La consultation du médecin traitant adressant le patient à un autre spécialiste pour une intervention dans les 4 jours ouvrés est valorisée par la majoration MUT. La consultation réalisée dans les 4 jours ouvrés par le médecin correspondant sollicité par le médecin traitant, le médecin urgentiste exerçant au sein d’un service d’urgence autorisé ou le médecin régulateur du Centre 15 est valorisée par la majoration MCU. Les majorations ne sont pas cumulables avec les autres majorations applicables dans le cadre de la permanence des soins (article 22-3). Ces majorations ne peuvent être facturées qu’en cas de respect des tarifs opposables.",
       "version": "2026-11-16"
     },
     "ameli-ngap-p-28-art-14-2": {
@@ -10633,6 +15517,14 @@ export const BASE: Base = {
       "extrait": "Conformément aux articles L.160-9 du Code de la sécurité sociale et L.2132-2 du code de la santé publique, la première consultation dans les huit jours suivant la naissance est prise en charge au titre de l’assurance maternité et les suivantes sont prises en charge au titre de l’assurance maladie.",
       "version": "2026-11-16"
     },
+    "ameli-ngap-p-33-art-14-9-meg": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.9, cinquième alinéa, p. 33",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=33",
+      "extrait": "Les trois consultations COE sont facturées à tarif opposable. Les consultations obligatoires de l’enfant ne sont pas cumulables avec la majoration NFE des pédiatres, ni avec la majoration MEG du médecin généraliste, décrites aux articles 14.6 et 14.7 de la NGAP.",
+      "version": "2026-11-16"
+    },
     "ameli-ngap-p-34-art-14-9-3-a-territorialite": {
       "document": "ameli-ngap",
       "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
@@ -10641,12 +15533,84 @@ export const BASE: Base = {
       "extrait": "La téléconsultation s’inscrit également dans le principe d’une réponse territorialisée, c’est-à-dire que seul un médecin du même territoire que le patient peut réaliser la téléconsultation. Il existe des exceptions à ce principe de territorialité lorsque le patient est orienté par le régulateur du service d’accès aux soins en cas d’échec d’une prise de rendez-vous sur le territoire ou lorsque le patient réside dans une zone caractérisée par une insuffisance de l’offre de soins. Ces exceptions sont mentionnées à la convention médicale en vigueur.",
       "version": "2026-11-16"
     },
+    "ameli-ngap-p-35-art-14-9-3-a-majorations": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.9.3, A, alinéa « Les actes respectivement nommés… », p. 35",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=35",
+      "extrait": "Les actes respectivement nommés TCG, TCS, TCH, TCK et TC ne sont pas facturables avec la majoration MCS et les majorations d’urgence de l’article 14 (F, MM, MN). Ces actes ouvrent droit aux autres majorations applicables à une consultation de référence ou coordonnée définie à la convention médicale en vigueur.",
+      "version": "2026-11-16"
+    },
     "ameli-ngap-p-35-art-14-9-3-a-tc": {
       "document": "ameli-ngap",
       "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
       "localisation": "Première partie, article 14.9.3, A, p. 35",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=35",
       "extrait": "La téléconsultation est facturable, avec le code TC, par les médecins téléconsultants généralistes ou spécialistes non adhérents aux dispositifs de pratique tarifaire maîtrisée lorsqu'ils ne respectent pas les tarifs opposables.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-36-art-14-9-4-hors-presence": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.9.4, troisième alinéa, p. 36",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=36",
+      "extrait": "La téléexpertise est réalisée en dehors de la présence du patient concerné. Elle est réalisée avec un équipement adapté dans des conditions garantissant le respect du secret médical et la sécurité des informations transmises, en émission et en réception.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-37-art-14-9-4-compte-rendu": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.9.4, alinéa « L'acte de téléexpertise doit faire l'objet d'un compte-rendu… », p. 37",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=37",
+      "extrait": "L'acte de téléexpertise doit faire l'objet d'un compte-rendu, établi par la sage-femme, le médecin ou le chirurgien-dentiste requis, conformément aux obligations légales et réglementaires, qu'il archive dans son propre dossier patient et qui doit être transmis au professionnel de santé requérant ayant sollicité l'acte et au médecin traitant.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-37-art-14-9-4-delai": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.9.4, alinéa « Le médecin requis doit répondre… », p. 37",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=37",
+      "extrait": "Le médecin requis doit répondre à la demande de téléexpertise dans un délai de 7 jours.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-37-art-14-9-4-limite": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.9.4, alinéa « Les téléexpertises sont effectuées… » et sa liste, p. 37",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=37",
+      "extrait": "Les téléexpertises sont effectuées de manière ponctuelle et sont facturables avec le code TE2 dans la limite de : - 4 actes par an, par médecin ou par chirurgien-dentiste requis, pour un même patient ; - 2 actes par an, par sage-femme requise, pour un même patient.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-37-art-14-9-4-non-cumul": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.9.4, alinéa « L'acte TE2 est facturable… », p. 37",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=37",
+      "extrait": "L'acte TE2 est facturable à tarif opposable, sans cumul possible avec aucun acte ou majoration de la NGAP, majoration conventionnelle ou acte de la CCAM.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-39-40-art-14-9-6-limite": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.9.6, alinéa « Cette demande est facturable… » et sa liste, p. 39 et 40",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=39",
+      "extrait": "Cette demande est facturable par le professionnel de santé requérant par la lettre clé RQD dans la limite : - 4 actes par an et à tarif opposable, par médecin requérant pour un même patient. - 4 actes par an, par un chirurgien-dentiste requérant pour un même patient. - 2 actes par an par orthophoniste, masseur-kinésithérapeute, sage-femme ou pédicure- podologue requérant, pour un même patient. - 4 actes par an par infirmier requérant, pour un même patient.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-39-art-14-9-6-dossier": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.9.6, alinéa « La téléexpertise est réalisée dans les conditions… », p. 39",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=39",
+      "extrait": "La téléexpertise est réalisée dans les conditions définies à l'article 14.9.4 de la NGAP. La demande de téléexpertise doit être rapportée dans le dossier médical du patient tenu par le professionnel de santé requérant ainsi que dans le dossier médical partagé (DMP) du patient si celui est ouvert. Les patients doivent être informés sur les conditions de réalisation de la téléexpertise et avoir donné leur consentement après avoir reçu ces informations.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-40-art-14-9-6-derogation": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.9.6, dernier alinéa, p. 40",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=40",
+      "extrait": "Par dérogation à l'article 11 B des dispositions Générales de la NGAP, cette demande peut être facturée au patient en complément de l'acte durant lequel le consentement du patient a été recueilli.",
       "version": "2026-11-16"
     },
     "ameli-ngap-p-43-art-15-2-3-a": {
@@ -10689,6 +15653,14 @@ export const BASE: Base = {
       "extrait": "c) Consultation réalisée au domicile du patient de 80 ans et plus en ALD par le médecin traitant",
       "version": "2026-11-16"
     },
+    "ameli-ngap-p-44-art-15-2-3-coordination": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.2.3, alinéa « La visite très complexe est facturable par le code prestation VL… », p. 44",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=44",
+      "extrait": "La visite très complexe est facturable par le code prestation VL ne se cumule pas avec la facturation d'une majoration de coordination au sens de l'article 2bis.",
+      "version": "2026-11-16"
+    },
     "ameli-ngap-p-44-art-15-2-3-d": {
       "document": "ameli-ngap",
       "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
@@ -10713,6 +15685,14 @@ export const BASE: Base = {
       "extrait": "Au maximum 4 VL sont facturables par an et par patient quel que soit le contexte de facturation a), c) et d).",
       "version": "2026-11-16"
     },
+    "ameli-ngap-p-45-art-15-2-3-meg": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.2.3, dernier alinéa, p. 45",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=45",
+      "extrait": "La visite très complexe n'ouvre pas droit aux majorations pédiatriques (article 14.6 de la NGAP) et à la majoration pour la prise en charge des enfants jusqu'à 6 ans par le médecin généraliste (article 14.7 de la NGAP).",
+      "version": "2026-11-16"
+    },
     "ameli-ngap-p-48-art-15-2-5": {
       "document": "ameli-ngap",
       "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
@@ -10727,6 +15707,22 @@ export const BASE: Base = {
       "localisation": "Première partie, article 15.5, premier alinéa, p. 51",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=51",
       "extrait": "Ces majorations peuvent être cotée dès lors que le médecin est en secteur à honoraires opposables ou en secteur à honoraires différents adhérant aux dispositifs de pratique tarifaire maîtrisée tels que définis aux articles 40 et suivants de la convention nationale organisant les rapports entre les médecins libéraux et l’Assurance Maladie approuvée par arrêté du 20 octobre 2016. Par dérogation, le médecin traitant en secteur à honoraires différents n’ayant pas adhéré aux dispositifs de pratique tarifaire maîtrisée précités, peut coter la MIC ou la MSH pour les bénéficiaires du droit à complémentaire santé solidaire dans le respect des articles L. 861-1 du code de la sécurité sociale et suivants.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-51-art-15-5-tarif-opposable": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.5, deuxième alinéa, p. 51",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=51",
+      "extrait": "Pour appliquer la MIC ou la MSH la consultation doit être réalisée à tarif opposable.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-51-art-15-5-un-sejour": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.5, troisième alinéa, p. 51",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=51",
+      "extrait": "De plus, pour un même séjour hospitalier du patient une seule des deux majorations est facturable. Les consultations à domicile avec MSH ou MIC ne sont pas facturables avec les majorations MDN et MDD décrites à l’article 14.2 point IV.",
       "version": "2026-11-16"
     },
     "ameli-ngap-p-52-53-art-15-5-b": {
@@ -10745,6 +15741,14 @@ export const BASE: Base = {
       "extrait": "Dans le cadre du parcours de soins d’un patient insuffisant cardiaque, la consultation longue et complexe à domicile ou au cabinet, réalisée par le médecin traitant, en présence des aidants habituels, concerne les patients insuffisants cardiaques polypathologiques et polymédicamentés, ayant été hospitalisés en unité de court séjour, pour un épisode de décompensation de leur pathologie. Au cours de cette consultation à réaliser avant la fin du 2ème mois suivant la sortie d’hospitalisation, le médecin traitant : - évalue le niveau d’information du patient et sa compréhension de la pathologie, des signes d’alarme et de son traitement, - réévalue et apprécie l’efficacité ainsi que la tolérance du traitement, - met en œuvre un plan de soins en concertation avec le cardiologue correspondant, sur la nécessité de consultations spécialisées complémentaires, sur toute action permettant d’éviter une réhospitalisation en urgence, - veille à l’adéquation entre les besoins du patient et les moyens mis en place.",
       "version": "2026-11-16"
     },
+    "ameli-ngap-p-54-art-15-8-a-a-meg-coordination": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.8, A, a (consultations complexes), alinéas « Ces consultations complexes doivent être facturées à tarif opposable… », « Elles n’ouvrent pas droit… » et « Elles ne sont pas cumulables… », p. 54",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=54",
+      "extrait": "Ces consultations complexes doivent être facturées à tarif opposable. Elles n’ouvrent pas droit aux majorations pédiatriques (article 14.6 de la NGAP) et à la majoration pour la prise en charge des enfants jusqu’à 6 ans par le médecin généraliste (article 14.7 de la NGAP). Elles ne sont pas cumulables avec les majorations de coordination mentionnées à l’article 2bis.",
+      "version": "2026-11-16"
+    },
     "ameli-ngap-p-54-art-15-8-a-a-non-cumul": {
       "document": "ameli-ngap",
       "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
@@ -10759,6 +15763,14 @@ export const BASE: Base = {
       "localisation": "Première partie, article 15.9, a, consultation MPH, p. 67 et 68",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=67",
       "extrait": "- Consultation très complexe dans le cadre de l’amélioration de la prise en charge des personnes avec handicap ou en perte d’autonomie : MPH Cette consultation très complexe réalisée par un médecin doit donner lieu à l’inscription dans le dossier médical du patient du code consultation MPH. Afin de facturer la consultation très complexe le code prestation à transmettre à l’Assurance Maladie sur la feuille de soins (électronique ou papier) est CCE. Elle est facturable dans les trois contextes suivants (1), (2) et (3).",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-67-art-15-9-a-meg-coordination": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.9, a (consultations très complexes), alinéas « Ces consultations très complexes doivent être facturées à tarif opposable… » et « Elles ne sont pas cumulables… », p. 67",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=67",
+      "extrait": "Ces consultations très complexes doivent être facturées à tarif opposable. Elles n’ouvrent pas droit aux majorations pédiatriques (article 14.6 de la NGAP) et à la majoration MEG (article 14.7 de la NGAP). Elles ne sont pas cumulables avec les majorations de coordination mentionnées à l’article 2bis.",
       "version": "2026-11-16"
     },
     "ameli-ngap-p-67-art-15-9-a-non-cumul": {
@@ -10801,6 +15813,30 @@ export const BASE: Base = {
       "extrait": "3) Remplissage du dossier pour l’obtention de l’allocation personnalisée d’autonomie (APA) La MPH est facturable une seule fois par patient au titre du remplissage du dossier pour l’obtention de l’APA. Pour un même patient une seule cotation MPH ou GL3 (article 15-2) peut être facturée.",
       "version": "2026-11-16"
     },
+    "ameli-ngap-p-72-art-15-9-b-mtx": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.9, b (majorations pour consultations très complexes), premier alinéa, p. 72",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=72",
+      "extrait": "Les codes majorations IGR, CPM, MMM, MIS, PIV, MPB, MAV et MIA listés dans la convention nationale organisant les rapports entre les médecins libéraux et l’Assurance Maladie approuvée par arrêté du 20 octobre 2016 doivent être inscrits dans le dossier médical du patient. Afin de facturer la majoration pour consultation très complexe correspondante, le code prestation à transmettre sur la feuille des soins (électronique ou papier) à l’Assurance Maladie est MTX.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-72-art-15-9-b-non-cumul": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.9, b, troisième alinéa, p. 72",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=72",
+      "extrait": "Les majorations complexes et/ou très complexes ne se cumulent pas entre elles et ne sont pas facturables avec une consultation complexe ou très complexe. Elles ne peuvent pas être facturées pour un patient hospitalisé.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-72-art-15-9-b-secteur": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.9, b, deuxième alinéa, p. 72",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=72",
+      "extrait": "Ce code prestation MTX peut être facturé dès lors que le médecin est en secteur à honoraires opposables ou en secteur à honoraires différents adhérant aux dispositifs de pratique tarifaire maîtrisée tels que définis aux articles 40 et suivants de la convention nationale organisant les rapports entre les médecins libéraux et l’Assurance Maladie approuvée par arrêté du 20 octobre 2016.",
+      "version": "2026-11-16"
+    },
     "ameli-ngap-p-74-art-15-9-b-mis": {
       "document": "ameli-ngap",
       "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
@@ -10809,12 +15845,28 @@ export const BASE: Base = {
       "extrait": "- Majoration MIS pour une consultation initiale, très complexe, d’information et d’organisation de la prise en charge d’un patient atteint d’un cancer, d’une pathologie neurologique grave, d’une pathologie neurodégénérative ou d’un trouble du neuro-développement Dans le cadre du parcours coordonné de soins, la consultation initiale d’information et d’organisation de la prise en charge d’un patient intervient après une consultation d’annonce pour : - une pathologie grave. Par pathologie grave, on entend : cancer, pathologie neurologique avec potentiel évolutif et/ou à caractère chronique, pathologie neuro dégénérative. - un trouble du neuro-développement selon la définition dans les recommandations de la HAS.",
       "version": "2026-11-16"
     },
+    "ameli-ngap-p-74-art-15-9-b-mis-une-fois": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.9, b, majoration MIS, trois dernières phrases, p. 74",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=74",
+      "extrait": "Cette consultation doit donner lieu à l’inscription dans le dossier médical du patient du code majoration MIS. Afin de facturer la majoration pour consultation très complexe correspondante, le code prestation à transmettre sur la feuille des soins (électronique ou papier) à l’Assurance Maladie est MTX. La majoration correspondante peut être facturée une seule fois par patient, via le code prestation agrégé MTX.",
+      "version": "2026-11-16"
+    },
     "ameli-ngap-p-75-art-15-9-b-piv": {
       "document": "ameli-ngap",
       "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
       "localisation": "Première partie, article 15.9, b, majoration PIV, p. 75",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=75",
       "extrait": "- Majoration PIV pour la consultation initiale, très complexe, d’information et d’organisation de la prise en charge d’un patient ayant une infection par le virus de l’immunodéficience humaine Dans le cadre du parcours coordonné de soins, la consultation initiale d’information et d’organisation de la prise en charge d’un patient intervient après une consultation d’annonce pour une infection par le virus de l’immunodéficience humaine.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-75-art-15-9-b-piv-une-fois": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.9, b, majoration PIV, alinéas « Cette consultation facturable par un médecin généraliste… » et « Afin de facturer… », p. 75",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=75",
+      "extrait": "Cette consultation facturable par un médecin généraliste, un médecin spécialiste des maladies infectieuses et tropicales ou un autre spécialiste doit donner lieu à l’inscription dans le dossier médical du patient du code majoration PIV. Afin de facturer la majoration pour consultation très complexe correspondante, le code prestation à transmettre sur la feuille des soins (électronique ou papier) à l’Assurance Maladie est MTX. La majoration correspondante peut être facturée une seule fois par patient, lors de l’initiation de la prise en charge via le code prestation agrégé MTX.",
       "version": "2026-11-16"
     },
     "ameli-ngap-p-77-art-16": {
@@ -10840,6 +15892,78 @@ export const BASE: Base = {
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=83",
       "extrait": "Cette consultation très complexe ne se cumule pas avec la facturation d'une majoration de coordination au sens de l’article 2bis. Elle n'ouvre pas droit aux majorations pédiatriques (article 14.6 de la NGAP) et à la majoration pour la prise en charge des enfants jusqu'à 6 ans par le médecin généraliste (article 14.7 de la NGAP).",
       "version": "2026-11-16"
+    },
+    "ameli-tarifs-mg-p-14-15-mop": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Pages 14 et 15 (la ligne passe d’une page à l’autre : « (prévue à l’article 15.2.5 de la NGAP) (6) » en haut de la page 15 ; la note (6) est à la page 24), tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=14",
+      "extrait": "MOP : majoration personnes âgées du médecin non traitant (prévue à l’article 15.2.5 de la NGAP) (6) | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-14-meg": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 14, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=14",
+      "extrait": "MEG : majoration enfant du médecin généraliste pour la prise en charge des enfants jusqu’à 6 ans (prévue à l’article 14.7 de la NGAP) | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-15-16-mic": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Pages 15 et 16 (la ligne passe d’une page à l’autre : « 15.5 de la NGAP) » en haut de la page 16), tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=15",
+      "extrait": "MIC : majoration pour une consultation longue et complexe par le médecin traitant d’un patient insuffisant cardiaque après hospitalisation pour décompensation cardiaque (prévue à l’article 15.5 de la NGAP) | 23,00 | 27,60 | 27,60 | 27,60",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-15-mcg": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 15, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (la note (1) est à la page 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=15",
+      "extrait": "MCG : majoration de coordination généraliste (1) | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-15-mcu": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 15, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=15",
+      "extrait": "MCU : majoration du médecin correspondant hors psychiatre sollicité par le médecin traitant dans les 4 jours ouvrés | 15,00 | 15,00 | 15,00 | 15,00",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-15-mut": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 15, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=15",
+      "extrait": "MUT : majoration d’urgence du médecin traitant pour adressage vers le médecin correspondant dans les 4 jours ouvrés | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-16-msh": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 16, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=16",
+      "extrait": "MSH : majoration pour la consultation de suivi de sortie d’hospitalisation de court séjour des patients à forte comorbidité par le médecin traitant (prévue à l’article 15.5-B de la NGAP) | 23,00 | 27,60 | 27,60 | 27,60",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-18-19-mis": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Pages 18 et 19 (la ligne passe d’une page à l’autre : « atteints de cancer… » et les montants en haut de la page 19), tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=18",
+      "extrait": "MIS : majoration pour consultation initiale d’information du patient et de mise en place d’une stratégie thérapeutique pour les patients atteints de cancer ou de pathologie neurologique grave ou neurodégénérative ou d’un trouble du neurodéveloppement | 30,00 | 30,00 | 30,00 | 30,00",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-19-piv": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 19, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=19",
+      "extrait": "PIV : majoration pour consultation initiale d’information et organisation de la prise en charge en cas d’infection par le VIH | 30,00 | 30,00 | 30,00 | 30,00",
+      "version": "2026-12-03"
     },
     "ameli-tarifs-mg-p-2-g": {
       "document": "ameli-tarifs-mg",
@@ -10913,12 +16037,36 @@ export const BASE: Base = {
       "extrait": "(4) La majoration F s’applique à partir du samedi midi uniquement pour les consultations réalisées par le médecin généraliste de garde au cabinet. La majoration s’applique à partir du samedi midi pour la visite à domicile justifiée des spécialistes.",
       "version": "2026-12-03"
     },
+    "ameli-tarifs-mg-p-24-note-6": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 24, note (6) des tableaux",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=24",
+      "extrait": "(6) Médecin en secteur à tarif opposable ou ayant adhéré à l’option pratique tarifaire.",
+      "version": "2026-12-03"
+    },
     "ameli-tarifs-mg-p-24-notes-1-2": {
       "document": "ameli-tarifs-mg",
       "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
       "localisation": "Page 24, notes (1) et (2) des tableaux",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=24",
       "extrait": "(1) Médecin en secteur à tarif opposable ou ayant adhéré à l’option pratique tarifaire maîtrisée ou pour les médecins en secteur à honoraires différents en cas de respect du tarif opposable. (2) Médecin secteur 2 non optam en cas de non respect du tarif opposable (avec dépassement)",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-6-te2": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 6, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=6",
+      "extrait": "TE2 : acte de téléexpertise d’un médecin ou d’une sage-femme sollicité par un autre professionnel de santé (prévu à l’article 14.9.4 de la NGAP) | 23,00 | 27,60 | 27,60 | 27,60",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-7-rqd": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 7, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (tableau sans titre d’unité)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=7",
+      "extrait": "RQD : acte de demande d’une téléexpertise par un professionnel de santé auprès d’un médecin ou d’une sage-femme (prévue à l’article 14.9.6 de la NGAP) | 10 | 12 | 12 | 12",
       "version": "2026-12-03"
     },
     "ameli-tarifs-mg-p-8-vl": {
@@ -11025,6 +16173,54 @@ export const BASE: Base = {
       "extrait": "L’exigence du respect du principe de territorialité pour recourir à la téléconsultation ne s’applique pas : Pour les patients résidant dans les zones d’intervention prioritaire (ZIP) ; En l’absence d’organisation territoriale de télémédecine telle que prévue au X ; Pour les téléconsultations de médecine générale, pour les patients n’ayant pas de médecin traitant désigné. Ces conditions sont cumulatives. Par ailleurs, ce principe de territorialité ne s’applique pas pour les patients orientés par le régulateur du service d’accès aux soins (SAS) en cas d’échec d’une prise de rendez-vous en présentiel sur le territoire.",
       "version": "2024-06-04"
     },
+    "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne sous « Majorations liées à l’âge du patient », page 172 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=172",
+      "extrait": "Majoration Enfant du médecin généraliste pour la prise en charge des enfants jusqu’à 6 ans : MEG (prévue à l’article 14.7 de la NGAP) | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-172-annexe-1-art-1-mop": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, dernière ligne de la page 172 (la suite du libellé, « (prévue à l’article 15.2.5 de la NGAP) », est en tête de la page 173, dans une cellule sans montant), page 172 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=172",
+      "extrait": "Majoration personnes âgées du médecin non traitant : MOP | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-172-annexe-1-art-1-rqd": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (le titre « Article 1 Tarifs en vigueur en euros » est à la page 170), page 172 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=172",
+      "extrait": "RQD : acte de demande d’une téléexpertise par un professionnel de santé auprès d’un médecin ou d’une sage-femme (prévue à l’article 14.9.6 de la NGAP) | 10 | 12 | 12 | 12",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-173-annexe-1-art-1-mcg": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne sous « Majorations de coordination dans le cadre du parcours de soins coordonnés (prévue dans la convention médicale) » (p. 173), page 173 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=173",
+      "extrait": "Majoration de coordination généraliste : MCG | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-174-annexe-1-art-1-mic": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 174 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=174",
+      "extrait": "Majoration pour une consultation longue et complexe par le médecin traitant d’un patient insuffisant cardiaque après hospitalisation pour décompensation cardiaque : MIC (prévue à l’article 15.5 de la NGAP) | 23,00 | 27,60 | 27,60 | 27,60",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-174-annexe-1-art-1-msh": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 174 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=174",
+      "extrait": "Majoration pour la consultation de suivi de sortie d’hospitalisation de court séjour des patients à forte comorbidité par le médecin traitant : MSH (prévue à l’article 15.6 de la NGAP) | 23,00 | 27,60 | 27,60 | 27,60",
+      "version": "2024-06-04"
+    },
     "jo-convention-2024-06-04-p-176-annexe-1-art-1-vl": {
       "document": "jo-convention-2024-06-04",
       "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
@@ -11039,6 +16235,30 @@ export const BASE: Base = {
       "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 176 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
       "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=176",
       "extrait": "Consultation très complexe réalisée au domicile du patient pour soins palliatifs par le médecin traitant : VSP (prévue à l’article 15.2.3 de la NGAP) | 60,00 | 72,00 | 72,00 | 72,00",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-177-annexe-1-art-1-mis": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne sous l’en-tête « Majorations très complexes MIS, PIV, MAV, MPB, MMM, CPM, IGR, MIA (prévue à l’article 15.9 de la NGAP)… », page 177 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=177",
+      "extrait": "Majoration pour consultation initiale d’information du patient et de mise en place d’une stratégie thérapeutique pour les patients atteints de cancer ou de pathologie neurologique grave ou neurodégénérative ou d’un trouble du neuro-développement : MIS | 30,00 | 30,00 | 30,00 | 30,00",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-177-annexe-1-art-1-mtx": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne d’en-tête d’un groupe (sans montant), page 177 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=177",
+      "extrait": "Majorations très complexes MIS, PIV, MAV, MPB, MMM, CPM, IGR, MIA (prévue à l’article 15.9 de la NGAP) Pour des raisons de confidentialité, l’acte est facturé aux organismes d’Assurance maladie sous le code prestation agrégé MTX",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-177-annexe-1-art-1-piv": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne sous l’en-tête « Majorations très complexes MIS, PIV, MAV, MPB, MMM, CPM, IGR, MIA (prévue à l’article 15.9 de la NGAP)… », page 177 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=177",
+      "extrait": "Majoration pour consultation initiale d’information et organisation de la prise en charge en cas d’infection par le VIH : PIV | 30,00 | 30,00 | 30,00 | 30,00",
       "version": "2024-06-04"
     },
     "jo-convention-2024-06-04-p-179-annexe-1-art-1-md": {
@@ -11113,6 +16333,30 @@ export const BASE: Base = {
       "extrait": "Les mesures tarifaires ci-après entre en vigueur le 1 janvier 2026 sous réserve de la modification de la liste des actes et prestations définies à l’article L. 162-1-7 du code de la sécurité sociale :",
       "version": "2024-06-04"
     },
+    "jo-convention-2024-06-04-p-187-annexe-1-art-2-mcu": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 187 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=187",
+      "extrait": "Majoration du médecin correspondant hors psychiatre sollicité par le médecin traitant dans les 4 jours ouvrés : MCU (prévue dans la convention médicale) | 15,00 | 15,00 | 15,00 | 15,00",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-187-annexe-1-art-2-mut": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 187 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=187",
+      "extrait": "Majoration d’urgence du médecin traitant pour adressage vers le médecin correspondant dans les 4 jours ouvrés : MUT (prévue dans la convention médicale) | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-187-annexe-1-art-2-te2": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 187 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=187",
+      "extrait": "Acte de téléexpertise d’un médecin ou d’une sage-femme sollicité par un autre professionnel de santé : TE2 (prévu à l’article 14.9.4 de la NGAP et à l’article 28.6.2.3 de la convention) | 23,00 | 27,60 | 27,60 | 27,60",
+      "version": "2024-06-04"
+    },
     "jo-convention-2024-06-04-p-188-annexe-1-art-2-ik-plaine": {
       "document": "jo-convention-2024-06-04",
       "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
@@ -11135,6 +16379,22 @@ export const BASE: Base = {
       "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
       "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
       "extrait": "Majoration de déplacement pour visite à domicile justifiée en montagne : MDM | 15,00 | 15,00 | 15,00 | 15,00",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-78-art-49-4-mcu": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 49-4 (l’accès aux soins non programmés en dehors de la régulation du SAS), alinéa « À compter du 1er janvier 2026, la consultation réalisée dans les 4 jours ouvrés… », page 78 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=78",
+      "extrait": "À compter du 1er janvier 2026, la consultation réalisée dans les 4 jours ouvrés par le médecin correspondant sollicité par le médecin traitant, le médecin urgentiste exerçant au sein d’un service d’urgence autorisé ou le médecin régulateur du Centre 15 est valorisée par la majoration spécifique dénommée MCU (Majoration Correspondant Urgence). Ce même délai s’applique à la consultation du psychiatre MCY prévue à l’article 15.2.4 de la NGAP.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-78-art-49-4-mut": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 49-4 (l’accès aux soins non programmés en dehors de la régulation du SAS), alinéa « À compter du 1er janvier 2026, la consultation du médecin traitant… », page 78 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=78",
+      "extrait": "À compter du 1er janvier 2026, la consultation du médecin traitant adressant le patient à un autre spécialiste pour une intervention dans les 4 jours ouvrés est valorisée par la majoration spécifique, dénommée MUT (Majoration d’Urgence du médecin Traitant).",
       "version": "2024-06-04"
     },
     "jo-convention-2024-06-04-p-9-art-10-4": {

@@ -109,6 +109,42 @@
       "extrait": "VL VSP | 60 € | 72 € | 72€",
       "version": "2026-01-01",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-facturation-mg-p-1-meg",
+      "document": "ameli-memo-facturation-mg",
+      "localisation": "Page 1, tableau « Médecin généraliste ou spécialiste en médecine générale », ligne « Consultation du médecin traitant », de 0 à 6 ans, colonnes (sans intitulé) | (sans intitulé) | Médecin S1 ou S2 OPTAM ou S2 sans OPTAM si respect des tarifs opposables | Médecin S2 sans OPTAM (si non application des tarifs opposables)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "Consultation du médecin traitant | De 0 à 6 ans | G (30 €) + MEG (5 €) = 35 € | C (23€) + MEG (5€) = 28€",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-facturation-mg-p-5-mis",
+      "document": "ameli-memo-facturation-mg",
+      "localisation": "Page 5, tableau, ligne MIS, colonnes Code facturation | Tarif (sans intitulé : description) | Tarif (montant) | (sans intitulé : âges) | Exemple (l’intitulé « Tarif » couvre les trois colonnes du milieu ; la note « *non facturable pour les S2 non OPTAM » est sous le tableau)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=5",
+      "extrait": "MIS* Majoration pour information Initiale et mise en place Stratégie thérapeutique | Quel patient ? Après consultation d’annonce pour une pathologie grave : cancer, pathologie neurologique avec potentiel évolutif et/ou à caractère chronique, pathologie neurodégénérative, ou d’un trouble du neuro-développement Comment ? Information et organisation de la prise en charge / orientations thérapeutiques inscrites dans le dossier médical Quand ? Possibilité de facturer une seule fois par patient | 30 € | 0 à moins de 6 ans 6 ans et plus | G + MEG + MIS = 65 € G + MIS = 60 € (code MTX pour FSP)",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-facturation-mg-p-5-piv",
+      "document": "ameli-memo-facturation-mg",
+      "localisation": "Page 5, tableau, ligne PIV, colonnes Code facturation | Tarif (sans intitulé : description) | Tarif (montant) | (sans intitulé : âges) | Exemple (l’intitulé « Tarif » couvre les trois colonnes du milieu ; la note « *non facturable pour les S2 non OPTAM » est sous le tableau)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=5",
+      "extrait": "PIV* Prise en charge Infection VIH | Quel patient ? Après consultation d’annonce d’un patient ayant une infection VIH Comment ? Information et organisation de la prise en charge / orientations thérapeutiques inscrites dans le dossier médical Quand ? Possibilité de facturer une seule fois par patient lors de l’initiation de la prise en charge | 30€ | 0 à moins de 6 ans 6 ans et plus | G + MEG + PIV = 65 € G + PIV = 60 € (code MTX pour FSP)",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-facturation-mg-p-5-note",
+      "document": "ameli-memo-facturation-mg",
+      "localisation": "Page 5, note sous le tableau",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=5",
+      "extrait": "*non facturable pour les S2 non OPTAM",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
     }
   ]
 }

@@ -586,6 +586,222 @@
       "extrait": "Au maximum 4 VL sont facturables par an et par patient quel que soit le contexte de facturation a), c) et d).",
       "version": "2026-11-16",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-229-annexe-2-mop",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne MOP, p. 229",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=229",
+      "extrait": "MOP – Majoration personnes âgées du médecin non traitant",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-229-annexe-2-te2",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne TE2, p. 229",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=229",
+      "extrait": "TE2 – Acte de téléexpertise d’un médecin ou d’une sage-femme sollicitée par un autre professionnel de santé",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-33-art-14-9-meg",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.9, cinquième alinéa, p. 33",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=33",
+      "extrait": "Les trois consultations COE sont facturées à tarif opposable. Les consultations obligatoires de l’enfant ne sont pas cumulables avec la majoration NFE des pédiatres, ni avec la majoration MEG du médecin généraliste, décrites aux articles 14.6 et 14.7 de la NGAP.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-35-art-14-9-3-a-majorations",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.9.3, A, alinéa « Les actes respectivement nommés… », p. 35",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=35",
+      "extrait": "Les actes respectivement nommés TCG, TCS, TCH, TCK et TC ne sont pas facturables avec la majoration MCS et les majorations d’urgence de l’article 14 (F, MM, MN). Ces actes ouvrent droit aux autres majorations applicables à une consultation de référence ou coordonnée définie à la convention médicale en vigueur.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-36-art-14-9-4-hors-presence",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.9.4, troisième alinéa, p. 36",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=36",
+      "extrait": "La téléexpertise est réalisée en dehors de la présence du patient concerné. Elle est réalisée avec un équipement adapté dans des conditions garantissant le respect du secret médical et la sécurité des informations transmises, en émission et en réception.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-37-art-14-9-4-compte-rendu",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.9.4, alinéa « L'acte de téléexpertise doit faire l'objet d'un compte-rendu… », p. 37",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=37",
+      "extrait": "L'acte de téléexpertise doit faire l'objet d'un compte-rendu, établi par la sage-femme, le médecin ou le chirurgien-dentiste requis, conformément aux obligations légales et réglementaires, qu'il archive dans son propre dossier patient et qui doit être transmis au professionnel de santé requérant ayant sollicité l'acte et au médecin traitant.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-37-art-14-9-4-limite",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.9.4, alinéa « Les téléexpertises sont effectuées… » et sa liste, p. 37",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=37",
+      "extrait": "Les téléexpertises sont effectuées de manière ponctuelle et sont facturables avec le code TE2 dans la limite de : - 4 actes par an, par médecin ou par chirurgien-dentiste requis, pour un même patient ; - 2 actes par an, par sage-femme requise, pour un même patient.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-37-art-14-9-4-non-cumul",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.9.4, alinéa « L'acte TE2 est facturable… », p. 37",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=37",
+      "extrait": "L'acte TE2 est facturable à tarif opposable, sans cumul possible avec aucun acte ou majoration de la NGAP, majoration conventionnelle ou acte de la CCAM.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-37-art-14-9-4-delai",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.9.4, alinéa « Le médecin requis doit répondre… », p. 37",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=37",
+      "extrait": "Le médecin requis doit répondre à la demande de téléexpertise dans un délai de 7 jours.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-39-art-14-9-6-dossier",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.9.6, alinéa « La téléexpertise est réalisée dans les conditions… », p. 39",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=39",
+      "extrait": "La téléexpertise est réalisée dans les conditions définies à l'article 14.9.4 de la NGAP. La demande de téléexpertise doit être rapportée dans le dossier médical du patient tenu par le professionnel de santé requérant ainsi que dans le dossier médical partagé (DMP) du patient si celui est ouvert. Les patients doivent être informés sur les conditions de réalisation de la téléexpertise et avoir donné leur consentement après avoir reçu ces informations.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-39-40-art-14-9-6-limite",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.9.6, alinéa « Cette demande est facturable… » et sa liste, p. 39 et 40",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=39",
+      "extrait": "Cette demande est facturable par le professionnel de santé requérant par la lettre clé RQD dans la limite : - 4 actes par an et à tarif opposable, par médecin requérant pour un même patient. - 4 actes par an, par un chirurgien-dentiste requérant pour un même patient. - 2 actes par an par orthophoniste, masseur-kinésithérapeute, sage-femme ou pédicure- podologue requérant, pour un même patient. - 4 actes par an par infirmier requérant, pour un même patient.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-40-art-14-9-6-derogation",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.9.6, dernier alinéa, p. 40",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=40",
+      "extrait": "Par dérogation à l'article 11 B des dispositions Générales de la NGAP, cette demande peut être facturée au patient en complément de l'acte durant lequel le consentement du patient a été recueilli.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-44-art-15-2-3-coordination",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.2.3, alinéa « La visite très complexe est facturable par le code prestation VL… », p. 44",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=44",
+      "extrait": "La visite très complexe est facturable par le code prestation VL ne se cumule pas avec la facturation d'une majoration de coordination au sens de l'article 2bis.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-45-art-15-2-3-meg",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.2.3, dernier alinéa, p. 45",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=45",
+      "extrait": "La visite très complexe n'ouvre pas droit aux majorations pédiatriques (article 14.6 de la NGAP) et à la majoration pour la prise en charge des enfants jusqu'à 6 ans par le médecin généraliste (article 14.7 de la NGAP).",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-51-art-15-5-tarif-opposable",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.5, deuxième alinéa, p. 51",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=51",
+      "extrait": "Pour appliquer la MIC ou la MSH la consultation doit être réalisée à tarif opposable.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-51-art-15-5-un-sejour",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.5, troisième alinéa, p. 51",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=51",
+      "extrait": "De plus, pour un même séjour hospitalier du patient une seule des deux majorations est facturable. Les consultations à domicile avec MSH ou MIC ne sont pas facturables avec les majorations MDN et MDD décrites à l’article 14.2 point IV.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-54-art-15-8-a-a-meg-coordination",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.8, A, a (consultations complexes), alinéas « Ces consultations complexes doivent être facturées à tarif opposable… », « Elles n’ouvrent pas droit… » et « Elles ne sont pas cumulables… », p. 54",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=54",
+      "extrait": "Ces consultations complexes doivent être facturées à tarif opposable. Elles n’ouvrent pas droit aux majorations pédiatriques (article 14.6 de la NGAP) et à la majoration pour la prise en charge des enfants jusqu’à 6 ans par le médecin généraliste (article 14.7 de la NGAP). Elles ne sont pas cumulables avec les majorations de coordination mentionnées à l’article 2bis.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-67-art-15-9-a-meg-coordination",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.9, a (consultations très complexes), alinéas « Ces consultations très complexes doivent être facturées à tarif opposable… » et « Elles ne sont pas cumulables… », p. 67",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=67",
+      "extrait": "Ces consultations très complexes doivent être facturées à tarif opposable. Elles n’ouvrent pas droit aux majorations pédiatriques (article 14.6 de la NGAP) et à la majoration MEG (article 14.7 de la NGAP). Elles ne sont pas cumulables avec les majorations de coordination mentionnées à l’article 2bis.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-72-art-15-9-b-mtx",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.9, b (majorations pour consultations très complexes), premier alinéa, p. 72",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=72",
+      "extrait": "Les codes majorations IGR, CPM, MMM, MIS, PIV, MPB, MAV et MIA listés dans la convention nationale organisant les rapports entre les médecins libéraux et l’Assurance Maladie approuvée par arrêté du 20 octobre 2016 doivent être inscrits dans le dossier médical du patient. Afin de facturer la majoration pour consultation très complexe correspondante, le code prestation à transmettre sur la feuille des soins (électronique ou papier) à l’Assurance Maladie est MTX.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-72-art-15-9-b-secteur",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.9, b, deuxième alinéa, p. 72",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=72",
+      "extrait": "Ce code prestation MTX peut être facturé dès lors que le médecin est en secteur à honoraires opposables ou en secteur à honoraires différents adhérant aux dispositifs de pratique tarifaire maîtrisée tels que définis aux articles 40 et suivants de la convention nationale organisant les rapports entre les médecins libéraux et l’Assurance Maladie approuvée par arrêté du 20 octobre 2016.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-72-art-15-9-b-non-cumul",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.9, b, troisième alinéa, p. 72",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=72",
+      "extrait": "Les majorations complexes et/ou très complexes ne se cumulent pas entre elles et ne sont pas facturables avec une consultation complexe ou très complexe. Elles ne peuvent pas être facturées pour un patient hospitalisé.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-74-art-15-9-b-mis-une-fois",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.9, b, majoration MIS, trois dernières phrases, p. 74",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=74",
+      "extrait": "Cette consultation doit donner lieu à l’inscription dans le dossier médical du patient du code majoration MIS. Afin de facturer la majoration pour consultation très complexe correspondante, le code prestation à transmettre sur la feuille des soins (électronique ou papier) à l’Assurance Maladie est MTX. La majoration correspondante peut être facturée une seule fois par patient, via le code prestation agrégé MTX.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-75-art-15-9-b-piv-une-fois",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.9, b, majoration PIV, alinéas « Cette consultation facturable par un médecin généraliste… » et « Afin de facturer… », p. 75",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=75",
+      "extrait": "Cette consultation facturable par un médecin généraliste, un médecin spécialiste des maladies infectieuses et tropicales ou un autre spécialiste doit donner lieu à l’inscription dans le dossier médical du patient du code majoration PIV. Afin de facturer la majoration pour consultation très complexe correspondante, le code prestation à transmettre sur la feuille des soins (électronique ou papier) à l’Assurance Maladie est MTX. La majoration correspondante peut être facturée une seule fois par patient, lors de l’initiation de la prise en charge via le code prestation agrégé MTX.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-27-28-art-14-1-6",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.1.6, p. 27 et 28",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=27",
+      "extrait": "La consultation du médecin traitant adressant le patient à un autre spécialiste pour une intervention dans les 4 jours ouvrés est valorisée par la majoration MUT. La consultation réalisée dans les 4 jours ouvrés par le médecin correspondant sollicité par le médecin traitant, le médecin urgentiste exerçant au sein d’un service d’urgence autorisé ou le médecin régulateur du Centre 15 est valorisée par la majoration MCU. Les majorations ne sont pas cumulables avec les autres majorations applicables dans le cadre de la permanence des soins (article 22-3). Ces majorations ne peuvent être facturées qu’en cas de respect des tarifs opposables.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
     }
   ]
 }
