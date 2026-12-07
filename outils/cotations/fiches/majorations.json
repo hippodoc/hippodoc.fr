@@ -630,6 +630,14 @@
       "si": {
         "tous": [
           {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
             "q": "age",
             "dans": [
               "80",
@@ -661,36 +669,48 @@
       "si": {
         "tous": [
           {
-            "un": [
+            "tous": [
               {
-                "ligne": "G"
+                "q": "lieu",
+                "dans": [
+                  "cabinet",
+                  "domicile",
+                  "teleconsultation"
+                ]
               },
               {
-                "ligne": "VG"
-              },
-              {
-                "ligne": "TCG"
-              },
-              {
-                "ligne": "IMT"
-              },
-              {
-                "ligne": "MPH"
-              },
-              {
-                "ligne": "VL"
-              },
-              {
-                "ligne": "VSP"
-              },
-              {
-                "ligne": "GL1"
-              },
-              {
-                "ligne": "GL2"
-              },
-              {
-                "ligne": "GL3"
+                "un": [
+                  {
+                    "ligne": "G"
+                  },
+                  {
+                    "ligne": "VG"
+                  },
+                  {
+                    "ligne": "TCG"
+                  },
+                  {
+                    "ligne": "IMT"
+                  },
+                  {
+                    "ligne": "MPH"
+                  },
+                  {
+                    "ligne": "VL"
+                  },
+                  {
+                    "ligne": "VSP"
+                  },
+                  {
+                    "ligne": "GL1"
+                  },
+                  {
+                    "ligne": "GL2"
+                  },
+                  {
+                    "ligne": "GL3"
+                  }
+                ]
               }
             ]
           },
@@ -721,36 +741,48 @@
       "si": {
         "tous": [
           {
-            "un": [
+            "tous": [
               {
-                "ligne": "G"
+                "q": "lieu",
+                "dans": [
+                  "cabinet",
+                  "domicile",
+                  "teleconsultation"
+                ]
               },
               {
-                "ligne": "VG"
-              },
-              {
-                "ligne": "TCG"
-              },
-              {
-                "ligne": "IMT"
-              },
-              {
-                "ligne": "MPH"
-              },
-              {
-                "ligne": "VL"
-              },
-              {
-                "ligne": "VSP"
-              },
-              {
-                "ligne": "GL1"
-              },
-              {
-                "ligne": "GL2"
-              },
-              {
-                "ligne": "GL3"
+                "un": [
+                  {
+                    "ligne": "G"
+                  },
+                  {
+                    "ligne": "VG"
+                  },
+                  {
+                    "ligne": "TCG"
+                  },
+                  {
+                    "ligne": "IMT"
+                  },
+                  {
+                    "ligne": "MPH"
+                  },
+                  {
+                    "ligne": "VL"
+                  },
+                  {
+                    "ligne": "VSP"
+                  },
+                  {
+                    "ligne": "GL1"
+                  },
+                  {
+                    "ligne": "GL2"
+                  },
+                  {
+                    "ligne": "GL3"
+                  }
+                ]
               }
             ]
           },
@@ -782,36 +814,48 @@
       "si": {
         "tous": [
           {
-            "un": [
+            "tous": [
               {
-                "ligne": "G"
+                "q": "lieu",
+                "dans": [
+                  "cabinet",
+                  "domicile",
+                  "teleconsultation"
+                ]
               },
               {
-                "ligne": "VG"
-              },
-              {
-                "ligne": "TCG"
-              },
-              {
-                "ligne": "IMT"
-              },
-              {
-                "ligne": "MPH"
-              },
-              {
-                "ligne": "VL"
-              },
-              {
-                "ligne": "VSP"
-              },
-              {
-                "ligne": "GL1"
-              },
-              {
-                "ligne": "GL2"
-              },
-              {
-                "ligne": "GL3"
+                "un": [
+                  {
+                    "ligne": "G"
+                  },
+                  {
+                    "ligne": "VG"
+                  },
+                  {
+                    "ligne": "TCG"
+                  },
+                  {
+                    "ligne": "IMT"
+                  },
+                  {
+                    "ligne": "MPH"
+                  },
+                  {
+                    "ligne": "VL"
+                  },
+                  {
+                    "ligne": "VSP"
+                  },
+                  {
+                    "ligne": "GL1"
+                  },
+                  {
+                    "ligne": "GL2"
+                  },
+                  {
+                    "ligne": "GL3"
+                  }
+                ]
               }
             ]
           },
@@ -842,36 +886,48 @@
       "si": {
         "tous": [
           {
-            "un": [
+            "tous": [
               {
-                "ligne": "G"
+                "q": "lieu",
+                "dans": [
+                  "cabinet",
+                  "domicile",
+                  "teleconsultation"
+                ]
               },
               {
-                "ligne": "VG"
-              },
-              {
-                "ligne": "TCG"
-              },
-              {
-                "ligne": "IMT"
-              },
-              {
-                "ligne": "MPH"
-              },
-              {
-                "ligne": "VL"
-              },
-              {
-                "ligne": "VSP"
-              },
-              {
-                "ligne": "GL1"
-              },
-              {
-                "ligne": "GL2"
-              },
-              {
-                "ligne": "GL3"
+                "un": [
+                  {
+                    "ligne": "G"
+                  },
+                  {
+                    "ligne": "VG"
+                  },
+                  {
+                    "ligne": "TCG"
+                  },
+                  {
+                    "ligne": "IMT"
+                  },
+                  {
+                    "ligne": "MPH"
+                  },
+                  {
+                    "ligne": "VL"
+                  },
+                  {
+                    "ligne": "VSP"
+                  },
+                  {
+                    "ligne": "GL1"
+                  },
+                  {
+                    "ligne": "GL2"
+                  },
+                  {
+                    "ligne": "GL3"
+                  }
+                ]
               }
             ]
           },
@@ -901,36 +957,48 @@
       "si": {
         "tous": [
           {
-            "un": [
+            "tous": [
               {
-                "ligne": "G"
+                "q": "lieu",
+                "dans": [
+                  "cabinet",
+                  "domicile",
+                  "teleconsultation"
+                ]
               },
               {
-                "ligne": "VG"
-              },
-              {
-                "ligne": "TCG"
-              },
-              {
-                "ligne": "IMT"
-              },
-              {
-                "ligne": "MPH"
-              },
-              {
-                "ligne": "VL"
-              },
-              {
-                "ligne": "VSP"
-              },
-              {
-                "ligne": "GL1"
-              },
-              {
-                "ligne": "GL2"
-              },
-              {
-                "ligne": "GL3"
+                "un": [
+                  {
+                    "ligne": "G"
+                  },
+                  {
+                    "ligne": "VG"
+                  },
+                  {
+                    "ligne": "TCG"
+                  },
+                  {
+                    "ligne": "IMT"
+                  },
+                  {
+                    "ligne": "MPH"
+                  },
+                  {
+                    "ligne": "VL"
+                  },
+                  {
+                    "ligne": "VSP"
+                  },
+                  {
+                    "ligne": "GL1"
+                  },
+                  {
+                    "ligne": "GL2"
+                  },
+                  {
+                    "ligne": "GL3"
+                  }
+                ]
               }
             ]
           },
@@ -1520,6 +1588,83 @@
       ]
     },
     {
+      "id": "ajout-mcu-teleconsultation",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          },
+          {
+            "q": "sollicite4j",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MCU",
+      "raison": "Sollicité, reçu dans les 4 jours ouvrés",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
+        "ameli-ngap-p-27-28-art-14-1-6",
+        "jo-convention-2024-06-04-p-78-art-49-4-mcu",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
       "id": "verification-mcu",
       "type": "verification",
       "si": {
@@ -1540,8 +1685,35 @@
       "si": {
         "tous": [
           {
-            "q": "lieu",
-            "egal": "cabinet"
+            "un": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "teleconsultation"
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      },
+                      {
+                        "q": "tcParcours",
+                        "dans": [
+                          "oriente",
+                          "exception"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           {
             "tous": [
@@ -1689,6 +1861,61 @@
       ]
     },
     {
+      "id": "ajout-mut-teleconsultation",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "actes",
+            "contient": "adressage-4j"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "code": "MUT",
+      "raison": "Adressé à un spécialiste sous 4 jours ouvrés",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
+        "ameli-ngap-p-27-28-art-14-1-6",
+        "jo-convention-2024-06-04-p-78-art-49-4-mut",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mut-domicile",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "adressage-4j"
+          }
+        ]
+      },
+      "code": "MUT",
+      "raison": "Majoration d’une consultation, pas d’une visite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
+        "ameli-ngap-p-27-28-art-14-1-6",
+        "jo-convention-2024-06-04-p-78-art-49-4-mut"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-mut-garde",
       "type": "ne-pas-ajouter",
       "si": {
@@ -1748,7 +1975,10 @@
         "tous": [
           {
             "q": "lieu",
-            "egal": "cabinet"
+            "dans": [
+              "cabinet",
+              "teleconsultation"
+            ]
           },
           {
             "q": "actes",
@@ -1781,7 +2011,10 @@
         "tous": [
           {
             "q": "lieu",
-            "egal": "cabinet"
+            "dans": [
+              "cabinet",
+              "teleconsultation"
+            ]
           },
           {
             "q": "actes",
@@ -2157,7 +2390,8 @@
             "q": "lieu",
             "dans": [
               "cabinet",
-              "domicile"
+              "domicile",
+              "teleconsultation"
             ]
           },
           {
@@ -2245,7 +2479,8 @@
             "q": "lieu",
             "dans": [
               "cabinet",
-              "domicile"
+              "domicile",
+              "teleconsultation"
             ]
           },
           {
@@ -2366,7 +2601,8 @@
             "q": "lieu",
             "dans": [
               "cabinet",
-              "domicile"
+              "domicile",
+              "teleconsultation"
             ]
           },
           {
@@ -2765,6 +3001,14 @@
       "type": "verification",
       "si": {
         "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
           {
             "un": [
               {
@@ -3547,6 +3791,59 @@
       ]
     },
     {
+      "id": "ne-pas-ajouter-mis-domicile",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          }
+        ]
+      },
+      "code": "MIS",
+      "raison": "Majoration d’une consultation, pas d’une visite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-74-art-15-9-b-mis"
+      ]
+    },
+    {
+      "id": "exclusion-mis-msh",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MIS",
+      "retire": "MSH",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-mis-mic",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MIS",
+      "retire": "MIC",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-non-cumul"
+      ]
+    },
+    {
       "id": "exclusion-ccp-mis",
       "type": "exclusion",
       "si": {
@@ -3649,6 +3946,59 @@
       ]
     },
     {
+      "id": "ne-pas-ajouter-piv-domicile",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          }
+        ]
+      },
+      "code": "PIV",
+      "raison": "Majoration d’une consultation, pas d’une visite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-75-art-15-9-b-piv"
+      ]
+    },
+    {
+      "id": "exclusion-piv-msh",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "PIV",
+      "retire": "MSH",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-piv-mic",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "PIV",
+      "retire": "MIC",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-non-cumul"
+      ]
+    },
+    {
       "id": "exclusion-ccp-piv",
       "type": "exclusion",
       "si": {
@@ -3691,6 +4041,88 @@
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-72-art-15-9-b-non-cumul"
+      ]
+    },
+    {
+      "id": "verification-msh-mic-avec-mis-piv",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "ligne": "MIS"
+              },
+              {
+                "ligne": "PIV"
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "30j"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "hospitMotif",
+                    "egal": "insuffisance-cardiaque"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j",
+                      "2mois"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "MSH ou MIC avec MIS ou PIV : les majorations complexes et très complexes « ne se cumulent pas entre elles » (NGAP, article 15.9 b) ; MSH et MIC accompagnent une « consultation longue et complexe » (article 15.5) sans figurer dans les listes des articles 15.8 et 15.9. Le texte se lit des deux façons : l’outil garde MIS ou PIV, sans MSH ni MIC.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-non-cumul",
+        "ameli-ngap-p-52-art-15-5-a",
+        "ameli-ngap-p-52-53-art-15-5-b"
       ]
     },
     {
@@ -4340,11 +4772,19 @@
       ]
     },
     {
-      "id": "ajout-te2",
-      "type": "ajout",
+      "id": "base-te2",
+      "type": "base",
       "si": {
-        "q": "actes",
-        "contient": "teleexpertise-donnee"
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "sans-patient"
+          },
+          {
+            "q": "actes",
+            "contient": "teleexpertise-donnee"
+          }
+        ]
       },
       "code": "TE2",
       "raison": "Téléexpertise donnée, hors de la présence du patient",
@@ -4356,437 +4796,30 @@
       ]
     },
     {
-      "id": "exclusion-te2-g",
-      "type": "exclusion",
+      "id": "ne-pas-ajouter-te2",
+      "type": "ne-pas-ajouter",
       "si": {
-        "toujours": true
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "teleexpertise-donnee"
+          }
+        ]
       },
-      "garde": "TE2",
-      "retire": "G",
-      "raison": "La téléexpertise se cote seule",
+      "code": "TE2",
+      "raison": "Téléexpertise : en dehors de la présence du patient",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-tcg",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "TCG",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-coe",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "COE",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-cod",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "COD",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-cob",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "COB",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-gl1",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "GL1",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-gl2",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "GL2",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-gl3",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "GL3",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-imt",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "IMT",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-mph",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "MPH",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-ccp",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "CCP",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-vg",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "VG",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-vl",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "VL",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-vsp",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "VSP",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-md",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "MD",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-mdm",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "MDM",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-mu",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "MU",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-ik",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "IK",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-ikm",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "IKM",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-meg",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "MEG",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-mop",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "MOP",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-mcg",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "MCG",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-mut",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "MUT",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-mcu",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "MCU",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-msh",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "MSH",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-mic",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "MIC",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-mis",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "MIS",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-piv",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "PIV",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-37-art-14-9-4-non-cumul"
-      ]
-    },
-    {
-      "id": "exclusion-te2-rqd",
-      "type": "exclusion",
-      "si": {
-        "toujours": true
-      },
-      "garde": "TE2",
-      "retire": "RQD",
-      "raison": "La téléexpertise se cote seule",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
+        "ameli-ngap-p-36-art-14-9-4-hors-presence",
         "ameli-ngap-p-37-art-14-9-4-non-cumul"
       ]
     },
@@ -4796,14 +4829,37 @@
       "si": {
         "ligne": "TE2"
       },
-      "raison": "Téléexpertise : hors de la présence du patient ; quatre par an au plus pour un même patient (par médecin requis) ; réponse dans un délai de 7 jours ; compte-rendu au professionnel qui l’a demandée et au médecin traitant.",
+      "raison": "Téléexpertise : quatre par an au plus pour un même patient (par médecin requis) ; réponse dans un délai de 7 jours ; compte-rendu au professionnel qui l’a demandée et au médecin traitant.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-36-art-14-9-4-hors-presence",
         "ameli-ngap-p-37-art-14-9-4-limite",
         "ameli-ngap-p-37-art-14-9-4-delai",
         "ameli-ngap-p-37-art-14-9-4-compte-rendu"
+      ]
+    },
+    {
+      "id": "base-rqd",
+      "type": "base",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "sans-patient"
+          },
+          {
+            "q": "actes",
+            "contient": "teleexpertise-demandee"
+          }
+        ]
+      },
+      "code": "RQD",
+      "raison": "Demande de téléexpertise",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-39-40-art-14-9-6-limite",
+        "ameli-ngap-p-39-art-14-9-6-dossier"
       ]
     },
     {
@@ -4831,12 +4887,226 @@
       ]
     },
     {
+      "id": "ajout-rqd-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "a-preciser",
+                  "premier",
+                  "famille",
+                  "etablissement",
+                  "etablissement-au-dela"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "teleexpertise-demandee"
+          }
+        ]
+      },
+      "code": "RQD",
+      "raison": "Demande de téléexpertise, consentement recueilli",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-40-art-14-9-6-derogation",
+        "ameli-ngap-p-39-40-art-14-9-6-limite"
+      ]
+    },
+    {
+      "id": "ajout-rqd-teleconsultation",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "teleexpertise-demandee"
+          }
+        ]
+      },
+      "code": "RQD",
+      "raison": "Demande de téléexpertise, consentement recueilli",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-40-art-14-9-6-derogation",
+        "ameli-ngap-p-39-40-art-14-9-6-limite"
+      ]
+    },
+    {
+      "id": "hors-champ-te2-et-rqd",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "sans-patient"
+          },
+          {
+            "q": "actes",
+            "contient": "teleexpertise-donnee"
+          },
+          {
+            "q": "actes",
+            "contient": "teleexpertise-demandee"
+          }
+        ]
+      },
+      "raison": "Téléexpertise donnée et demande de téléexpertise : la TE2 se facture « sans cumul possible avec aucun acte ou majoration de la NGAP » (article 14.9.4) : coche l’un des deux.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "hors-champ-sans-patient-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "sans-patient"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "ecg"
+              },
+              {
+                "q": "actes",
+                "contient": "frottis"
+              },
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Sans le patient, seules la téléexpertise et la demande de téléexpertise se cotent : les autres actes cochés se font en présence du patient. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-36-art-14-9-4-hors-presence",
+        "ameli-ngap-p-39-art-14-9-6-dossier"
+      ]
+    },
+    {
       "id": "verification-rqd-cumul",
       "type": "verification",
       "si": {
-        "ligne": "RQD"
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "ligne": "RQD"
+          }
+        ]
       },
-      "raison": "RQD avec la consultation : la NGAP permet de facturer la demande « en complément de l’acte durant lequel le consentement du patient a été recueilli », « par dérogation à l’article 11 B » (article 14.9.6) ; l’article 11 A, celui des consultations, n’est pas nommé. L’outil suit la phrase : à confirmer.",
+      "raison": "RQD avec la consultation, la visite ou la téléconsultation : la NGAP permet de facturer la demande « en complément de l’acte durant lequel le consentement du patient a été recueilli », « par dérogation à l’article 11 B » (article 14.9.6) ; l’article 11 A, celui des consultations, n’est pas nommé. L’outil suit la phrase : à confirmer.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [

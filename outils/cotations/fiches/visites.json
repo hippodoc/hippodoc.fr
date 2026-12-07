@@ -5387,6 +5387,60 @@
       ]
     },
     {
+      "id": "ne-pas-ajouter-vl-hors-domicile",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          }
+        ]
+      },
+      "code": "VL",
+      "raison": "Visite réalisée au domicile du patient",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-229-annexe-2-vl",
+        "ameli-ngap-p-43-art-15-2-3-a"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-vsp-hors-domicile",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "soins-palliatifs"
+          }
+        ]
+      },
+      "code": "VSP",
+      "raison": "Visite réalisée au domicile du patient",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-43-art-15-2-3-b",
+        "ameli-ngap-p-229-annexe-2-vsp"
+      ]
+    },
+    {
       "id": "verification-precise-vl-contexte",
       "type": "verification",
       "si": {

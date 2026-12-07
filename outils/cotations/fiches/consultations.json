@@ -910,7 +910,10 @@
         "tous": [
           {
             "q": "lieu",
-            "egal": "cabinet"
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
           },
           {
             "q": "actes",
@@ -950,7 +953,10 @@
         "tous": [
           {
             "q": "lieu",
-            "egal": "cabinet"
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
           },
           {
             "q": "actes",
@@ -1095,7 +1101,10 @@
         "tous": [
           {
             "q": "lieu",
-            "egal": "cabinet"
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
           },
           {
             "q": "actes",
@@ -1127,7 +1136,10 @@
         "tous": [
           {
             "q": "lieu",
-            "egal": "cabinet"
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
           },
           {
             "q": "actes",
@@ -1146,7 +1158,10 @@
               },
               {
                 "q": "hospitDelai",
-                "egal": "plus"
+                "dans": [
+                  "2mois",
+                  "plus"
+                ]
               }
             ]
           }
@@ -1293,6 +1308,14 @@
       "si": {
         "tous": [
           {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
             "q": "relation",
             "egal": "a-preciser"
           },
@@ -1394,10 +1417,11 @@
       "si": {
         "tous": [
           {
-            "non": {
-              "q": "lieu",
-              "egal": "teleconsultation"
-            }
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
           },
           {
             "q": "actes",
@@ -1437,10 +1461,11 @@
       "si": {
         "tous": [
           {
-            "non": {
-              "q": "lieu",
-              "egal": "teleconsultation"
-            }
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
           },
           {
             "q": "actes",
@@ -1662,6 +1687,14 @@
       "type": "verification",
       "si": {
         "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
           {
             "q": "age",
             "egal": "80"
@@ -2998,6 +3031,355 @@
         "ameli-ngap-p-67-art-15-9-a-non-cumul",
         "ameli-ngap-p-83-art-18-2-tres-complexe",
         "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-cob-adulte",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          },
+          {
+            "q": "examenEnfant",
+            "egal": "autre"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "26-79",
+              "80",
+              "81-plus"
+            ]
+          }
+        ]
+      },
+      "code": "COB",
+      "raison": "Examens obligatoires de l’enfant, pas de l’adulte",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-227-annexe-2-cob",
+        "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "hors-champ-examen-enfant-hors-cabinet",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          }
+        ]
+      },
+      "raison": "Examen obligatoire de l’enfant à domicile ou en téléconsultation : le texte parle des « consultations » du nourrisson et des examens de l’enfant (NGAP, article 14.9). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-32-art-14-9-coe",
+        "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "hors-champ-gl1-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "80",
+              "81-plus"
+            ]
+          },
+          {
+            "q": "hospitDelai",
+            "dans": [
+              "30j",
+              "45j"
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "hospitMotif",
+                "egal": "autre"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "45j"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Consultation de sortie d’hospitalisation (GL1) à domicile : le texte parle d’une consultation et ne dit rien du lieu ; à domicile, la visite longue existe. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-a"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-gl2-relation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "deprescription"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "GL2",
+      "raison": "Réservée au médecin traitant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-b"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-gl2-moins-de-80-ans",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "deprescription"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15",
+              "16-25",
+              "26-79"
+            ]
+          }
+        ]
+      },
+      "code": "GL2",
+      "raison": "Réservée aux patients de plus de 80 ans",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-b",
+        "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "verification-gl2-associe",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "deprescription"
+          },
+          {
+            "q": "relation",
+            "egal": "associe"
+          }
+        ]
+      },
+      "raison": "Patient d’un associé : la GL2 est celle du médecin traitant, et l’associé n’y est assimilé que « dans le cadre du parcours de soins », quand le médecin traitant est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-decision-uncam-2024-10-29-art-7-viii-b"
+      ]
+    },
+    {
+      "id": "hors-champ-gl2-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "deprescription"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "80",
+              "81-plus"
+            ]
+          }
+        ]
+      },
+      "raison": "Consultation de déprescription (GL2) à domicile : le texte parle d’une consultation et ne dit rien du lieu ; à domicile, la visite longue existe. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-b"
+      ]
+    },
+    {
+      "id": "hors-champ-dossier-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "dans": [
+              "mdph",
+              "apa",
+              "changement-mt"
+            ]
+          }
+        ]
+      },
+      "raison": "Dossier MDPH ou APA, ou passage de dossier, à domicile : MPH et GL3 sont des consultations, et le texte ne dit rien du lieu. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-67-68-art-15-9-a-mph",
+        "jo-decision-uncam-2024-10-29-art-7-viii-c"
+      ]
+    },
+    {
+      "id": "hors-champ-imt-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "imt"
+          },
+          {
+            "q": "relation",
+            "egal": "choisit"
+          },
+          {
+            "q": "imtAld",
+            "egal": true
+          }
+        ]
+      },
+      "raison": "Consultation IMT à domicile : le texte parle d’une consultation et ne dit rien du lieu. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-83-art-18-2"
+      ]
+    },
+    {
+      "id": "hors-champ-ccp-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "ccp"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15",
+              "16-25"
+            ]
+          }
+        ]
+      },
+      "raison": "Consultation CCP à domicile : le texte parle d’une consultation et ne dit rien du lieu. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-31-art-14-8"
       ]
     }
   ]

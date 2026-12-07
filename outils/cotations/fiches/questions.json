@@ -42,6 +42,10 @@
         {
           "valeur": "teleconsultation",
           "libelle": "en téléconsultation"
+        },
+        {
+          "valeur": "sans-patient",
+          "libelle": "sans le patient (téléexpertise, demande d'avis)"
         }
       ],
       "defaut": "cabinet",
@@ -49,7 +53,9 @@
         "ameli-ngap-p-226-annexe-2-g",
         "ameli-ngap-p-226-annexe-2-vg",
         "ameli-ngap-p-229-annexe-2-tcg",
-        "ameli-ngap-p-23-art-13-1"
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-36-art-14-9-4-hors-presence",
+        "ameli-ngap-p-39-art-14-9-6-dossier"
       ]
     },
     {
