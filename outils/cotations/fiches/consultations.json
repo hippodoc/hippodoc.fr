@@ -1320,6 +1320,30 @@
                   "80",
                   "81-plus"
                 ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "soins-palliatifs"
+                  }
+                ]
               }
             ]
           }
@@ -1335,7 +1359,9 @@
         "jo-decision-uncam-2024-10-29-art-7-viii",
         "ameli-ngap-p-83-art-18-2",
         "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
-        "ameli-ngap-p-48-art-15-2-5"
+        "ameli-ngap-p-48-art-15-2-5",
+        "ameli-ngap-p-43-art-15-2-3-a",
+        "ameli-ngap-p-43-art-15-2-3-b"
       ]
     },
     {

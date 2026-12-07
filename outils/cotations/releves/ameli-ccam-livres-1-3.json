@@ -28,6 +28,33 @@
       "extrait": "Le paragraphe A - Actes effectués dans la même séance qu’une consultation est remplacé par : Les honoraires de la consultation et de la visite ne se cumulent pas avec ceux d'autres actes exécutés au cours de la même séance, sauf exception prévue ci-dessous. Par extension, les majorations prévues à la NGAP ne peuvent pas être appliquées à des actes techniques figurant à la CCAM et les modificateurs prévus au chapitre 19.03 de la CCAM ne peuvent pas être appliqués aux actes relevant de la NGAP. Seul l'acte dont les honoraires sont les plus élevés est noté sur la feuille de maladie.",
       "version": "2026-11-16",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-4, X (l’arrêté du 27 mars 1972 modifié pour toutes les professions), article 13, C, titre et premier alinéa, p. 175 ; dates en marge du titre « C) Indemnité kilométrique (IK) » : 10/09/15, 28/06/24",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=175",
+      "extrait": "C) Indemnité kilométrique (IK) Lorsque la résidence du malade et le domicile professionnel du professionnel de santé ne sont pas situés dans la même agglomération, et lorsque la distance qui les sépare est supérieure à 2 km en plaine ou 1 km en montagne, les frais de déplacement sont remboursés sur la base d'une indemnité horokilométrique dont la valeur unitaire est déterminée dans les mêmes conditions que celles des lettres clés prévues à l'article 2. Elle est facturée en plaine avec le code IK et en montagne avec le code IKM. Pour l'indemnité kilométrique « à pied ou à ski » le code à facturer est IKS.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-4, X (l’arrêté du 27 mars 1972 modifié pour toutes les professions), article 13, C, deuxième alinéa, p. 175 ; aucune date en marge du passage",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=175",
+      "extrait": "Pour les visites réalisées par les médecins généralistes, l'indemnité horokilométrique mentionnée ci-dessus est remboursée à la condition que la visite ouvre droit à la majoration d'urgence (MU) prévue à l'article 14-1 ou à la majoration de déplacement prévue à l'article 14-2.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-4, X (l’arrêté du 27 mars 1972 modifié pour toutes les professions), article 13, C, 1°, premier alinéa, p. 176 ; aucune date en marge du passage",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=176",
+      "extrait": "1° L'indemnité due au professionnel de santé est calculée pour chaque déplacement à partir de son domicile professionnel et en fonction de la distance parcourue sous déduction d'un nombre de kilomètres fixé à 2 sur le trajet tant aller que retour. Cet abattement est réduit à 1 km en montagne et en haute montagne dont les zones sont définies par la Loi n°85-30 du 9 janvier 1985 relative au développement et à la protection de la montagne.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
     }
   ]
 }

@@ -460,6 +460,132 @@
       "extrait": "Cette consultation dénommée [IMT] est facturable lorsque le médecin est déclaré médecin traitant d'un patient relevant d'une affection longue durée ouvrant droit à une exonération du ticket modérateur. L'IMT doit être facturée à tarif opposable et n'est facturable qu'une seule fois par patient.",
       "version": "2026-11-16",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-229-annexe-2-vl",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne VL, p. 229",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=229",
+      "extrait": "VL – Visite très complexe réalisée au domicile du patient",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-229-annexe-2-vsp",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne VSP, p. 229",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=229",
+      "extrait": "VSP – Visite Soins Palliatifs",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-18-art-13-a-visite",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 13, A (indemnité forfaitaire de déplacement), alinéa « Toutefois… » et sa liste, p. 18",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=18",
+      "extrait": "A) Indemnité forfaitaire de déplacement (IFD) Lorsque la résidence du malade et le domicile professionnel du médecin généraliste ou spécialiste qualifié, du chirurgien-dentiste omnipraticien ou spécialiste qualifié, de la sage-femme ou de l'auxiliaire médical sont situés dans la même agglomération, ou lorsque la distance qui les sépare est inférieure à deux kilomètres en plaine ou à un kilomètre en montagne, l'indemnité de déplacement est forfaitaire. La valeur de cette indemnité forfaitaire de déplacement est fixée dans les mêmes conditions que celles des lettres clés prévues à l'article 2. Toutefois, cette indemnité forfaitaire de déplacement ne s'applique pas : - à la visite au domicile du malade effectuée par le médecin généraliste et désignée par la lettre clé V ; si au sein du même domicile, l’infirmier intervient au cours du même passage sur un ou plusieurs patients ayant des soins relevant d’une prise en charge définie dans l’article 23.3 des dispositions générales.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-20-art-13-c-3",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 13, C, 3°, premier alinéa, p. 20",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=20",
+      "extrait": "3° Le remboursement accordé par la caisse pour le déplacement d’un professionnel de santé ne peut excéder le montant de l’indemnité calculé par rapport au professionnel de santé de la même discipline, se trouvant dans la même situation à l’égard de la convention, dont le domicile professionnel est le plus proche de la résidence du malade.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-20-art-13-c-3-derogation",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 13, C, 3°, deuxième alinéa et sa liste, p. 20",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=20",
+      "extrait": "Par dérogation, peuvent facturer des indemnités kilométriques à condition que le domicile du professionnel du praticien soit situé à une distance raisonnable du malade, soit dans la limite de 10 km en zone urbaine, et de 30 km en zone rurale, les professionnels suivants : - le médecin traitant ; - la sage-femme ayant pris en charge la parturiente en ante-partum et qui intervient pour le suivi en post-partum. - l'infirmier qui intervient à la demande de la régulation de la permanence des soins ambulatoires (PDSA) ou de la filière ambulatoire du Service d'Accès aux Soins (SAS) dans les conditions fixées par la convention infirmière et les textes en vigueur.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-21-art-13-c-4",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 13, C, 4°, p. 21",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=21",
+      "extrait": "4° L'indemnité horokilométrique prend une valeur unitaire spécifique pour le professionnel de santé dans les territoires définis par la Loi Montagne sous réserve de dispositions conventionnelles dérogatoires.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-25-art-14-1-cumul",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.1, phrase « La majoration forfaitaire d’urgence ne se cumule pas… », p. 25",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=25",
+      "extrait": "La majoration forfaitaire d'urgence ne se cumule pas avec les majorations prévues à l'article 14 ci-dessus pour les actes effectués la nuit ou le dimanche.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-28-art-14-2-motif",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.2, alinéa « Dans tous les cas… », p. 28",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=28",
+      "extrait": "Dans tous les cas le médecin communique le motif de la visite mentionnée ci-dessus au service médical, à sa demande.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-29-art-14-2-5",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.2, 5, p. 29",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=29",
+      "extrait": "5- Si l’un ou l’autre des domiciles du patient ou du cabinet du médecin se situe en zone montagne (au sens de la loi Montagne et de ses évolutions en vigueur), le médecin généraliste ou le gériatre facture le code MDM.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-43-art-15-2-3-b",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.2.3, b, p. 43",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=43",
+      "extrait": "b) Consultation réalisée au domicile du patient pour soins palliatifs par le médecin traitant Un patient en soins palliatifs au sens de l’article L.1110.10 du code de la santé publique peut nécessiter une consultation longue et complexe réalisée au domicile du patient par le médecin traitant.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-44-art-15-2-3-a-c-trimestre",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.2.3, alinéa « Dans le cas (a) et (c)… », p. 44",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=44",
+      "extrait": "Dans le cas (a) et (c) la visite peut être facturée par patient 1 fois par trimestre de chaque année civile via la facturation du code prestation VL.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-44-art-15-2-3-b-vsp",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.2.3, alinéa « Dans le cas (b)… », p. 44",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=44",
+      "extrait": "Dans le cas (b) la visite est facturée via la facturation du code prestation VSP.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-44-art-15-2-3-d-une-seule",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.2.3, alinéa « Dans le cas (d)… », p. 44",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=44",
+      "extrait": "Dans le cas (d) une seule VL est facturable par patient au titre de cette première consultation du médecin réalisée au domicile d’un patient n’ayant pas ou changeant de médecin traitant et souhaitant déclarer celui-ci comme médecin traitant via la facturation du code prestation VL.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-44-art-15-2-3-quatre-vl",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.2.3, alinéa « Au maximum 4 VL… », p. 44",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=44",
+      "extrait": "Au maximum 4 VL sont facturables par an et par patient quel que soit le contexte de facturation a), c) et d).",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
     }
   ]
 }

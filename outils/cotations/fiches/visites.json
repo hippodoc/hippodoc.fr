@@ -1,0 +1,2411 @@
+{
+  "codes": [
+    {
+      "code": "VG",
+      "nomenclature": "NGAP",
+      "libelle": "visite au domicile du patient du médecin généraliste",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 30,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+            "ameli-tarifs-mg-p-2-vg"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-226-annexe-2-vg",
+        "jo-decision-uncam-2024-10-29-art-6-ii-g-vg"
+      ]
+    },
+    {
+      "code": "VL",
+      "nomenclature": "NGAP",
+      "libelle": "Visite très complexe réalisée au domicile du patient",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 60,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-7-vl-vsp",
+            "ameli-tarifs-mg-p-8-vl",
+            "jo-convention-2024-06-04-p-176-annexe-1-art-1-vl",
+            "ameli-memo-visites-longues-vsp-p-1-a"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-229-annexe-2-vl"
+      ]
+    },
+    {
+      "code": "VSP",
+      "nomenclature": "NGAP",
+      "libelle": "Visite Soins Palliatifs",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 60,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-7-vl-vsp",
+            "ameli-tarifs-mg-p-8-vsp",
+            "jo-convention-2024-06-04-p-176-annexe-1-art-1-vsp",
+            "ameli-memo-visites-longues-vsp-p-1-b"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-229-annexe-2-vsp"
+      ]
+    },
+    {
+      "code": "MD",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration de déplacement pour visite à domicile justifiée",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 10,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+            "ameli-tarifs-mg-p-21-22-md",
+            "ameli-memo-visites-longues-vsp-p-2-note"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+        "ameli-tarifs-mg-p-21-22-md",
+        "ameli-ngap-p-28-art-14-2"
+      ]
+    },
+    {
+      "code": "MDM",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration de déplacement pour visite à domicile justifiée en montagne",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 15,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdm",
+            "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+            "jo-convention-2024-06-04-p-128-art-80-1-mdm",
+            "ameli-tarifs-mg-p-22-mdm",
+            "jo-decision-uncam-2024-10-29-art-8-ii"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdm",
+        "ameli-tarifs-mg-p-22-mdm",
+        "ameli-ngap-p-29-art-14-2-5"
+      ]
+    },
+    {
+      "code": "MU",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration d’urgence du médecin généraliste",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 22.6,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-180-annexe-1-art-1-mu",
+            "ameli-tarifs-mg-p-23-mu"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-mu",
+        "ameli-tarifs-mg-p-23-mu",
+        "ameli-ngap-p-25-art-14-1"
+      ]
+    },
+    {
+      "code": "IK",
+      "nomenclature": "NGAP",
+      "libelle": "indemnité kilométrique en plaine",
+      "nature": "indemnite",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 0.61,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-188-annexe-1-art-2-ik-plaine",
+            "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+            "jo-convention-2024-06-04-p-180-annexe-1-art-1-ik-plaine",
+            "ameli-tarifs-mg-p-23-ik"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-tarifs-mg-p-23-ik",
+        "ameli-ngap-p-19-art-13-c"
+      ]
+    },
+    {
+      "code": "IKM",
+      "nomenclature": "NGAP",
+      "libelle": "indemnité kilométrique en montagne",
+      "nature": "indemnite",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 1,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-188-annexe-1-art-2-ikm",
+            "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+            "jo-convention-2024-06-04-p-128-art-80-1-ikm",
+            "ameli-tarifs-mg-p-23-ikm"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-tarifs-mg-p-23-ikm",
+        "ameli-ngap-p-19-art-13-c"
+      ]
+    },
+    {
+      "code": "ID",
+      "nomenclature": "NGAP",
+      "libelle": "indemnité forfaitaire de déplacement pour des actes effectués à domicile autre que la visite pour le médecin généraliste",
+      "nature": "indemnite",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 3.5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+            "ameli-tarifs-mg-p-23-id"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-tarifs-mg-p-23-id",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    }
+  ],
+  "regles": [
+    {
+      "id": "base-vg-domicile",
+      "type": "base",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "a-preciser",
+              "premier",
+              "etablissement",
+              "etablissement-au-dela"
+            ]
+          }
+        ]
+      },
+      "code": "VG",
+      "raison": "Visite à domicile",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-226-annexe-2-vg",
+        "jo-decision-uncam-2024-10-29-art-6-ii-g-vg",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-23-art-13-1"
+      ]
+    },
+    {
+      "id": "base-g-domicile-famille",
+      "type": "base",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "famille",
+              "famille-au-dela"
+            ]
+          }
+        ]
+      },
+      "code": "G",
+      "raison": "Patient suivant de la même famille : consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-g-famille-au-dela",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "famille-au-dela"
+          }
+        ]
+      },
+      "code": "G",
+      "raison": "Deux consultations au plus après la visite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-vg-famille",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "famille"
+          }
+        ]
+      },
+      "code": "VG",
+      "raison": "Les patients suivants comptent comme des consultations",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-md-famille",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "famille"
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Seul le premier patient compte comme une visite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-28-art-14-2"
+      ]
+    },
+    {
+      "id": "verification-precise-rang-domicile",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Précise : premier patient vu lors de ce déplacement, ou patient suivant ?",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-29-art-14-2-4",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite"
+      ]
+    },
+    {
+      "id": "ajout-md-premier",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "q": "mu",
+                "egal": false
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Le patient ne peut pas venir au cabinet",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-29-art-14-2-4",
+        "ameli-memo-visites-longues-vsp-p-2-note"
+      ]
+    },
+    {
+      "id": "ajout-mdm-premier",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "q": "mu",
+                "egal": false
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          },
+          {
+            "q": "montagne",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MDM",
+      "raison": "Visite justifiée, cabinet ou domicile en montagne",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii",
+        "jo-convention-2024-06-04-p-128-art-80-1-mdm",
+        "jo-convention-2024-06-04-p-128-art-80-3",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-29-art-14-2-4"
+      ]
+    },
+    {
+      "id": "ajout-md-etablissement",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "etablissement"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Le patient ne peut pas venir au cabinet",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-29-art-14-2-4",
+        "ameli-memo-visites-longues-vsp-p-2-note"
+      ]
+    },
+    {
+      "id": "ajout-mdm-etablissement",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "etablissement"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "montagne",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MDM",
+      "raison": "Visite justifiée, cabinet ou domicile en montagne",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii",
+        "jo-convention-2024-06-04-p-128-art-80-1-mdm",
+        "jo-convention-2024-06-04-p-128-art-80-3",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-29-art-14-2-4"
+      ]
+    },
+    {
+      "id": "ajout-md-pont",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Le patient ne peut pas venir au cabinet",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-29-art-14-2-4",
+        "ameli-memo-visites-longues-vsp-p-2-note"
+      ]
+    },
+    {
+      "id": "ajout-mdm-pont",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "montagne",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MDM",
+      "raison": "Visite justifiée, cabinet ou domicile en montagne",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii",
+        "jo-convention-2024-06-04-p-128-art-80-1-mdm",
+        "jo-convention-2024-06-04-p-128-art-80-3",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-29-art-14-2-4"
+      ]
+    },
+    {
+      "id": "exclusion-mdm-md",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MDM",
+      "retire": "MD",
+      "raison": "En zone de montagne, MDM remplace MD",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "ajout-mu",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MU",
+      "raison": "Consultations interrompues pour partir sur-le-champ",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-25-art-14-1",
+        "ameli-ngap-p-25-art-14-1-cumul",
+        "ameli-ngap-p-29-art-14-2-3"
+      ]
+    },
+    {
+      "id": "verification-precise-choix-majoration",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Deux majorations possibles, qui ne se cumulent pas : l’urgence (MU) ou le déplacement (MD, ou MDM en montagne). Laquelle factures-tu ?",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-25-art-14-1",
+        "ameli-ngap-p-28-art-14-2"
+      ]
+    },
+    {
+      "id": "verification-md-motif",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "ligne": "MD"
+          },
+          {
+            "ligne": "MDM"
+          }
+        ]
+      },
+      "raison": "Le motif de la visite se communique au service médical, à sa demande.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2-motif",
+        "ameli-memo-visites-longues-vsp-p-2-note"
+      ]
+    },
+    {
+      "id": "verification-md-etablissement",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "etablissement"
+          },
+          {
+            "un": [
+              {
+                "ligne": "MD"
+              },
+              {
+                "ligne": "MDM"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Deuxième ou troisième patient de l’établissement ? La majoration de déplacement se facture pour trois patients au plus par déplacement.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-4"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-md-etablissement-au-dela",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "etablissement-au-dela"
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Trois majorations au plus par déplacement en établissement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-4"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-visite",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "mu",
+            "egal": false
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Pas d’indemnité forfaitaire pour la visite du généraliste",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-18-art-13-a-visite",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+        "ameli-tarifs-mg-p-23-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-visite-pont",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Pas d’indemnité forfaitaire pour la visite du généraliste",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-18-art-13-a-visite",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+        "ameli-tarifs-mg-p-23-id"
+      ]
+    },
+    {
+      "id": "ajout-ik-plaine-md-ou-mu",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "justifiee",
+                    "egal": true
+                  },
+                  {
+                    "q": "mu",
+                    "egal": false
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "justifiee",
+                    "egal": false
+                  },
+                  {
+                    "q": "mu",
+                    "egal": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": false
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Plaine : aller et retour, 2 km déduits chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ajout-ikm-montagne-md-ou-mu",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "justifiee",
+                    "egal": true
+                  },
+                  {
+                    "q": "mu",
+                    "egal": false
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "justifiee",
+                    "egal": false
+                  },
+                  {
+                    "q": "mu",
+                    "egal": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": true
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 1,
+        "allerRetour": true
+      },
+      "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ajout-ik-plaine-choix",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "dans": [
+              "urgence",
+              "deplacement"
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": false
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Plaine : aller et retour, 2 km déduits chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ajout-ikm-montagne-choix",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "dans": [
+              "urgence",
+              "deplacement"
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": true
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 1,
+        "allerRetour": true
+      },
+      "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ajout-ik-plaine-pont",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": false
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Plaine : aller et retour, 2 km déduits chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ajout-ikm-montagne-pont",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": true
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 1,
+        "allerRetour": true
+      },
+      "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-medecin-le-plus-proche",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "ligne": "IK"
+          },
+          {
+            "ligne": "IKM"
+          }
+        ]
+      },
+      "raison": "Es-tu le médecin le plus proche du patient ? Sinon, le remboursement ne dépasse pas l’indemnité calculée pour ce médecin, sauf pour le médecin traitant, dans la limite de 10 km en zone urbaine et de 30 km en zone rurale.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-20-art-13-c-3",
+        "ameli-ngap-p-20-art-13-c-3-derogation"
+      ]
+    },
+    {
+      "id": "verification-ik-retour",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "ligne": "IK"
+          },
+          {
+            "ligne": "IKM"
+          }
+        ]
+      },
+      "raison": "Le retour fait-il la même distance que l’aller ? Le calcul le suppose.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-1"
+      ]
+    },
+    {
+      "id": "verification-ik-remplacant",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "ligne": "IK"
+          },
+          {
+            "ligne": "IKM"
+          }
+        ]
+      },
+      "raison": "Remplaçant : la distance se compte-t-elle depuis le cabinet où tu remplaces ? Tu adoptes la situation du remplacé : lecture à confirmer.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-1",
+        "jo-convention-2024-06-04-p-9-art-10-4"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne",
+      "type": "verification",
+      "si": {
+        "ligne": "IKM"
+      },
+      "raison": "Montagne : le texte ne dit pas si c’est le cabinet, le domicile du patient ou la route qui compte ; l’outil suit ta réponse sur le déplacement.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-plaine-cabinet-montagne",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "ligne": "MDM"
+          },
+          {
+            "ligne": "IK"
+          }
+        ]
+      },
+      "raison": "Ton cabinet ou le domicile du patient est en zone de montagne, et le déplacement est compté en plaine (IK) : le texte ne dit pas quel point du trajet compte.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "ameli-ngap-p-29-art-14-2-5"
+      ]
+    },
+    {
+      "id": "ajout-vl-neurodegeneratif",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement",
+              "etablissement-au-dela"
+            ]
+          },
+          {
+            "q": "vlContexte",
+            "egal": "neurodegeneratif"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "code": "VL",
+      "raison": "Maladie neurodégénérative en ALD, médecin traitant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-43-art-15-2-3-a",
+        "ameli-ngap-p-44-art-15-2-3-a-c-trimestre",
+        "ameli-memo-visites-longues-vsp-p-1-a"
+      ]
+    },
+    {
+      "id": "ajout-vl-80-ald",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement",
+              "etablissement-au-dela"
+            ]
+          },
+          {
+            "q": "vlContexte",
+            "egal": "80-ald"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "80",
+              "81-plus"
+            ]
+          }
+        ]
+      },
+      "code": "VL",
+      "raison": "80 ans et plus en ALD, médecin traitant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-44-art-15-2-3-c",
+        "ameli-ngap-p-44-art-15-2-3-a-c-trimestre",
+        "ameli-memo-visites-longues-vsp-p-2-c"
+      ]
+    },
+    {
+      "id": "ajout-vl-premiere-visite",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement",
+              "etablissement-au-dela"
+            ]
+          },
+          {
+            "q": "vlContexte",
+            "egal": "premiere-visite"
+          },
+          {
+            "q": "relation",
+            "egal": "choisit"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15",
+              "16-25",
+              "26-79",
+              "81-plus"
+            ]
+          }
+        ]
+      },
+      "code": "VL",
+      "raison": "Première visite, le patient te déclare médecin traitant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-44-art-15-2-3-d",
+        "ameli-ngap-p-44-art-15-2-3-d-une-seule",
+        "ameli-memo-visites-longues-vsp-p-2-d"
+      ]
+    },
+    {
+      "id": "ajout-vsp",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "soins-palliatifs"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement",
+              "etablissement-au-dela"
+            ]
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "code": "VSP",
+      "raison": "Soins palliatifs, par le médecin traitant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-43-art-15-2-3-b",
+        "ameli-ngap-p-44-art-15-2-3-b-vsp",
+        "ameli-memo-visites-longues-vsp-p-1-b"
+      ]
+    },
+    {
+      "id": "exclusion-vl-vg",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "VL",
+      "retire": "VG",
+      "raison": "La visite longue VL remplace la visite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-44-art-15-2-3-a-c-trimestre",
+        "ameli-ngap-p-44-art-15-2-3-d-une-seule"
+      ]
+    },
+    {
+      "id": "exclusion-vsp-vg",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "VSP",
+      "retire": "VG",
+      "raison": "La visite VSP remplace la visite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-44-art-15-2-3-b-vsp"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-vl-relation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "q": "vlContexte",
+            "dans": [
+              "neurodegeneratif",
+              "80-ald"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "VL",
+      "raison": "Réservée au médecin traitant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-43-art-15-2-3-a",
+        "ameli-ngap-p-44-art-15-2-3-c"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-vl-80-ans",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "q": "vlContexte",
+            "egal": "80-ald"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15",
+              "16-25",
+              "26-79"
+            ]
+          }
+        ]
+      },
+      "code": "VL",
+      "raison": "Ce contexte vaut à partir de 80 ans",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-44-art-15-2-3-c",
+        "ameli-memo-visites-longues-vsp-p-2-c"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-vsp-relation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "soins-palliatifs"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "VSP",
+      "raison": "Réservée au médecin traitant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-43-art-15-2-3-b",
+        "ameli-memo-visites-longues-vsp-p-1-b"
+      ]
+    },
+    {
+      "id": "verification-precise-vl-contexte",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "q": "vlContexte",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Précise la raison de la visite longue : maladie neurodégénérative en ALD, 80 ans et plus en ALD, ou première visite ?",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-43-art-15-2-3-a",
+        "ameli-ngap-p-44-art-15-2-3-c",
+        "ameli-ngap-p-44-art-15-2-3-d"
+      ]
+    },
+    {
+      "id": "verification-vl-contexte-relation",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "vlContexte",
+                    "dans": [
+                      "neurodegeneratif",
+                      "80-ald"
+                    ]
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "choisit"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "vlContexte",
+                    "egal": "premiere-visite"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "mt",
+                      "autre-mt",
+                      "sans-mt"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Visite longue : la maladie neurodégénérative et les 80 ans et plus en ALD sont des contextes du médecin traitant ; la première visite, celui d’un patient qui n’a pas de médecin traitant ou en change, et te déclare médecin traitant (« il me choisit aujourd’hui »). Vérifie la relation et la raison.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-43-art-15-2-3-a",
+        "ameli-ngap-p-44-art-15-2-3-c",
+        "ameli-ngap-p-44-art-15-2-3-d",
+        "ameli-memo-visites-longues-vsp-p-2-d"
+      ]
+    },
+    {
+      "id": "verification-vl-vsp-associe",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              }
+            ]
+          },
+          {
+            "q": "relation",
+            "egal": "associe"
+          }
+        ]
+      },
+      "raison": "Patient d’un associé : la VL et la VSP sont réservées au médecin traitant, et l’associé n’y est assimilé que « dans le cadre du parcours de soins », quand le médecin traitant est indisponible. Cela vaut-il pour ces codes ? Le texte se lit des deux façons.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "ameli-ngap-p-43-art-15-2-3-a",
+        "ameli-ngap-p-43-art-15-2-3-b",
+        "ameli-ngap-p-44-art-15-2-3-c"
+      ]
+    },
+    {
+      "id": "verification-vsp-choisit",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "soins-palliatifs"
+          },
+          {
+            "q": "relation",
+            "egal": "choisit"
+          }
+        ]
+      },
+      "raison": "Le patient te choisit aujourd’hui comme médecin traitant : la VSP est celle du médecin traitant, et le choix vaut à la date de signature du formulaire. Le texte ne dit pas si la VSP t’est ouverte dès cette visite.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-43-art-15-2-3-b",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "verification-vl-premiere-visite-80-ans",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "q": "vlContexte",
+            "egal": "premiere-visite"
+          },
+          {
+            "q": "relation",
+            "egal": "choisit"
+          },
+          {
+            "q": "age",
+            "egal": "80"
+          }
+        ]
+      },
+      "raison": "À 80 ans : la VL de première visite se facture pour un patient en ALD ; sans ALD, « âgé de plus de 80 ans » se lit dès 80 ans ou à partir de 81 ans. Le texte se lit des deux façons.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-44-art-15-2-3-d",
+        "ameli-memo-visites-longues-vsp-p-2-d"
+      ]
+    },
+    {
+      "id": "verification-vl-trimestre",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "q": "vlContexte",
+            "dans": [
+              "neurodegeneratif",
+              "80-ald"
+            ]
+          },
+          {
+            "ligne": "VL"
+          }
+        ]
+      },
+      "raison": "Pas déjà de VL ce trimestre pour ce patient ? Quatre VL par an au plus.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-44-art-15-2-3-a-c-trimestre",
+        "ameli-ngap-p-44-art-15-2-3-quatre-vl",
+        "ameli-memo-visites-longues-vsp-p-1-a"
+      ]
+    },
+    {
+      "id": "verification-vl-premiere-une-seule",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "q": "vlContexte",
+            "egal": "premiere-visite"
+          },
+          {
+            "ligne": "VL"
+          }
+        ]
+      },
+      "raison": "Première VL à ce titre pour ce patient ? Une seule est facturable, et quatre VL par an au plus.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-44-art-15-2-3-d-une-seule",
+        "ameli-ngap-p-44-art-15-2-3-quatre-vl"
+      ]
+    },
+    {
+      "id": "verification-vl-incapacite",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "q": "vlContexte",
+            "egal": "premiere-visite"
+          },
+          {
+            "ligne": "VL"
+          }
+        ]
+      },
+      "raison": "Le patient est-il dans l’incapacité de se déplacer pour raison médicale ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-44-art-15-2-3-d",
+        "ameli-memo-visites-longues-vsp-p-2-d"
+      ]
+    },
+    {
+      "id": "hors-champ-visite-longue-patient-suivant-famille",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "famille",
+              "famille-au-dela"
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Visite longue ou de soins palliatifs d’un patient suivant de la même famille : les patients suivants comptent comme des consultations (NGAP, article 16). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "hors-champ-vl-et-vsp",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "neurodegeneratif"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "80-ald"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "80",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "premiere-visite"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "choisit"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "0-5",
+                      "6-15",
+                      "16-25",
+                      "26-79",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "premier",
+                  "etablissement",
+                  "etablissement-au-dela"
+                ]
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "VL et VSP ne se cumulent pas (NGAP, articles 11 A, 15.2.3 et 15.9), au même tarif : coche l’un des deux.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a",
+        "ameli-ngap-p-67-art-15-9-a-non-cumul",
+        "jo-convention-2024-06-04-p-176-annexe-1-art-1-vl",
+        "jo-convention-2024-06-04-p-176-annexe-1-art-1-vsp",
+        "ameli-ngap-p-44-art-15-2-3-a-c-trimestre",
+        "ameli-ngap-p-44-art-15-2-3-b-vsp"
+      ]
+    }
+  ]
+}

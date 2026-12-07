@@ -118,6 +118,123 @@
       "extrait": "Les partenaires conventionnels s’accordent pour considérer un seuil maximal d’actes réalisés en téléconsultation à hauteur de 20% du volume d’activité globale conventionnée du médecin, sur une année civile. Pour les psychiatres, ce seuil est porté à 40%. N’entrent pas dans le champ de l’encadrement de l’activité réalisée à distance, les téléconsultations du médecin traitant auprès de sa patientèle médecin traitant, ni les téléexpertises.",
       "version": "2024-06-04",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-176-annexe-1-art-1-vl",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 176 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=176",
+      "extrait": "Consultation très complexe réalisée au domicile du patient : VL (prévue à l’article 15.2.3 de la NGAP) | 60,00 | 72,00 | 72,00 | 72,00",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-176-annexe-1-art-1-vsp",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 176 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=176",
+      "extrait": "Consultation très complexe réalisée au domicile du patient pour soins palliatifs par le médecin traitant : VSP (prévue à l’article 15.2.3 de la NGAP) | 60,00 | 72,00 | 72,00 | 72,00",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 179 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=179",
+      "extrait": "Majoration de déplacement pour visite à domicile justifiée : MD (prévue à l’article 14.2 de la NGAP) | 10,00 | 10,00 | 10,00 | 10,00",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-180-annexe-1-art-1-mu",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 180 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=180",
+      "extrait": "Majoration d’urgence du médecin généraliste : MU (prévue à l’article 14.1 de la NGAP) | 22,60 | 22,91 | 23,26 | 23,26",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 180 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=180",
+      "extrait": "Valeur de l’indemnité forfaitaire de déplacement pour des actes effectués à domicile autre que la visite pour le médecin généraliste : ID (prévue à l’article 13 de la NGAP) | 3,50 | 3,85 | 4,20 | 4,20",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-180-annexe-1-art-1-ik-plaine",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne « - plaine » sous « Valeur de l’indemnité kilométrique : IK (prévue à l’article 13 de la NGAP) : », page 180 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=180",
+      "extrait": "- plaine | 0,61 | 0,67 | 0,73 | 0,73",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), premier tableau (« Les mesures tarifaires ci-après entre en vigueur sous réserve de la modification de la liste des actes et prestations… »), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne « pour les médecins généralistes : G ou VG » sous « Consultation au cabinet ou visite au domicile pour les secteur 1 et secteur 2 ayant adhéré à l’OPTAM/OPTAM- ACO, ou n’ayant pas adhéré à l’ OPTAM/OPTAM-ACO dans le cas du respect des tarifs opposables (prévue à l’article 2.1 et 15 de la NGAP) », page 181 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=181",
+      "extrait": "pour les médecins généralistes : G ou VG | 30,00 | 36,00 | 36,00 | 36,00",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), phrase qui ouvre le tableau des mesures du 1er janvier 2026, page 187 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=187",
+      "extrait": "Les mesures tarifaires ci-après entre en vigueur le 1 janvier 2026 sous réserve de la modification de la liste des actes et prestations définies à l’article L. 162-1-7 du code de la sécurité sociale :",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdm",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "Majoration de déplacement pour visite à domicile justifiée en montagne : MDM | 15,00 | 15,00 | 15,00 | 15,00",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-188-annexe-1-art-2-ik-plaine",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne « - plaine » sous « Valeur de l’indemnité kilométrique : IK (prévue à l’article 13 de la NGAP) : », page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "- plaine | 0,61 | 0,75 | 0,80 | 0,80",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-188-annexe-1-art-2-ikm",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne « - montagne IKM » sous « Valeur de l’indemnité kilométrique : IK (prévue à l’article 13 de la NGAP) : », page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "- montagne IKM | 1,00 | 1,20 | 1,30 | 1,30",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-128-art-80-1-mdm",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 80-1 (les visites réalisées dans les zones de Montagne), premier alinéa, page 128 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=128",
+      "extrait": "Afin de prendre en compte les spécificités territoriales, les partenaires conventionnels proposent la création d'une nouvelle majoration de déplacement MDM valorisée à 15€ le 1er janvier 2026, si l'un ou l'autre des domiciles du patient ou du cabinet du médecin se situe en zone montagne (au sens de la loi Montagne et de ses évolutions en vigueur).",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-128-art-80-1-ikm",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 80-1 (les visites réalisées dans les zones de Montagne), deuxième alinéa, page 128 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=128",
+      "extrait": "Par ailleurs, les tarifs des indemnités kilométriques prévue à l'article 13 de la NGAP en zone montagne sont revalorisés à 1€ en métropole le 1er janvier 2026.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
     }
   ]
 }

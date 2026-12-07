@@ -100,6 +100,15 @@
       "extrait": "GL3* Consultation longue d’orientation vers un parcours médico-social | Quel patient ? Patient de 80 ans ou plus Comment ? Remplissage du dossier pour l’obtention de l’allocation personnalisée d’autonomie (APA) Quand ? La GL3 est facturable une seule fois par patient au titre du remplissage du dossier pour l’obtention de l’APA. Pour un même patient une seule cotation : MPH ou GL3 (article 15.2) peut être facturée au titre du remplissage de l’APA. | 60 € Facturée à tarif opposable",
       "version": "2026-01-01",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-facturation-mg-p-7-vl-vsp",
+      "document": "ameli-memo-facturation-mg",
+      "localisation": "Page 7, tableau, ligne « VL VSP », colonnes (sans intitulé) | MÉTROPOLE | GUADELOUPE MARTINIQUE GUYANE RÉUNION (une seule cellule) | MAYOTTE",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=7",
+      "extrait": "VL VSP | 60 € | 72 € | 72€",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
     }
   ]
 }

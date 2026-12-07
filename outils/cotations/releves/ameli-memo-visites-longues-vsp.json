@@ -1,0 +1,51 @@
+{
+  "document": "ameli-memo-visites-longues-vsp",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "ameli-memo-visites-longues-vsp-p-1-a",
+      "document": "ameli-memo-visites-longues-vsp",
+      "localisation": "Page 1, tableau « MÉDECIN TRAITANT TOUS SECTEURS D’EXERCICE », colonnes CONSULTATION TRÈS COMPLEXE RÉALISÉE AU DOMICILE DU PATIENT | DESCRIPTIF | FACTURATION (la note * est en bas de la page 2), ligne a)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "a) \u0007Consultation réalisée au domicile du patient atteint de maladie neurodégénérative par le médecin traitant | Quel patient ? Patients en ALD pour une pathologie neurodégénérative identifiée Comment ? Si possible en présence des aidants habituels : réalisation d’une évaluation de l’état du patient : autonomie, capacités restantes, évolution des déficiences / évaluation de la situation familiale et sociale / formalisation de la coordination nécessaire avec les autres professionnels de santé et les structures accompagnantes / information du patient et des aidants sur les structures d’accueil / inscription des conclusions de cette visite dans le dossier médical du patient Quand ? Une fois par trimestre de chaque année civile par patient (dans la limite de 4 VL max par an quel que soit le contexte de facturation) | VL* = 60 €",
+      "version": "2024-12-22",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-visites-longues-vsp-p-1-b",
+      "document": "ameli-memo-visites-longues-vsp",
+      "localisation": "Page 1, tableau « MÉDECIN TRAITANT TOUS SECTEURS D’EXERCICE », colonnes CONSULTATION TRÈS COMPLEXE RÉALISÉE AU DOMICILE DU PATIENT | DESCRIPTIF | FACTURATION (la note * est en bas de la page 2), ligne b)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "b) \u0007Consultation réalisée au domicile du patient pour soins palliatifs par le médecin traitant | Quel patient ? Patient en soins palliatifs au sens de l’article L.1110.10 du code de la santé publique Comment ? Réalisation de l’évaluation médicale du patient dans le but d’atteindre les objectifs des soins palliatifs au sens de l’article L.1110.10 du code de la santé publique / organisation et coordination de la prise en charge des soins en lien avec l’équipe pluridisciplinaire de soins palliatifs / inscription des conclusions de cette visite dans le dossier médical du patient | VSP* = 60 €",
+      "version": "2024-12-22",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-visites-longues-vsp-p-2-c",
+      "document": "ameli-memo-visites-longues-vsp",
+      "localisation": "Page 2, tableau « MÉDECIN TRAITANT TOUS SECTEURS D’EXERCICE », colonnes CONSULTATION TRÈS COMPLEXE RÉALISÉE AU DOMICILE DU PATIENT | DESCRIPTIF | FACTURATION (la note * est en bas de la page 2), ligne c)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=2",
+      "extrait": "c) \u0007Consultation réalisée au domicile du patient de 80 ans et plus en ALD par le médecin traitant | Quel patient ? Patient de 80 ans et plus bénéficiaire d’une exonération du ticket modérateur au titre de l’ALD Comment ? Interrogatoire du malade, examen clinique et s’il y a lieu, une prescription thérapeutique Quand ? Une fois par trimestre de chaque année civile par patient (dans la limite de 4 VL max par an quel que soit le contexte de facturation) | VL* = 60 €",
+      "version": "2024-12-22",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-visites-longues-vsp-p-2-d",
+      "document": "ameli-memo-visites-longues-vsp",
+      "localisation": "Page 2, tableau « MÉDECIN TRAITANT TOUS SECTEURS D’EXERCICE », colonnes CONSULTATION TRÈS COMPLEXE RÉALISÉE AU DOMICILE DU PATIENT | DESCRIPTIF | FACTURATION (la note * est en bas de la page 2), ligne d)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=2",
+      "extrait": "d) \u0007Première consultation du médecin réalisée au domicile d’un patient n’ayant pas ou devant changer de médecin traitant et souhaitant déclarer celui-ci comme médecin traitant | Quel patient ? En incapacité de se déplacer pour raison médicale et : - soit bénéficiaire d’une exonération du ticket modérateur au titre de l’ALD - soit âgé de plus de 80 ans Comment ? Recueil de toutes les informations permettant de retracer l’histoire médicale et les antécédents du patient / réalisation de l’évaluation médicale du patient / organisation de la prise en charge coordonnée des soins / Inscription des conclusions de cette visite dans le dossier médical du patient / recueil du choix de déclaration de médecin traitant du patient Quand ? Lorsque le médecin se déplace pour la première fois au domicile d’un patient qui va entrer dans sa patientèle médecin traitant (patient n’ayant pas ou devant changer de médecin traitant) | VL* = 60 €",
+      "version": "2024-12-22",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-visites-longues-vsp-p-2-note",
+      "document": "ameli-memo-visites-longues-vsp",
+      "localisation": "Page 2, note * du tableau",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=2",
+      "extrait": "* Pour le médecin généraliste traitant, la MD à 10 € est facturable dès lors que la situation de la personne ne permet pas d’envisager une consultation au cabinet. Dans tous les cas le médecin communique le motif de la visite mentionnée ci-dessus au service médical, à sa demande.",
+      "version": "2024-12-22",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}
