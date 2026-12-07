@@ -55,7 +55,7 @@ const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
     { '@type': 'ListItem', position: 2, name: 'Guide Déclarations', item: `${SITE_URL}/guide-declarations` },
     { '@type': 'ListItem', position: 3, name: breadcrumb, item: `${SITE_URL}${path}` },
   ],

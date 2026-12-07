@@ -448,6 +448,9 @@ construction par le générateur des articles ; l'accueil a un fichier rendu ave
 ajoute : `verify-site.mjs` (« 4 octodecies ») échoue sinon. Planche à regarder avant de pousser :
 `node scripts/apercu-partage.mjs`. Constantes partagées (URLs, tarifs, schémas Organization/SoftwareApplication,
 PRODUCT_DEFINITION réutilisée mot pour mot) : `src/lib/site.ts`.
+**Fil d'Ariane** (§ 9.in) : dans tout `BreadcrumbList`, « Accueil » est `SITE_URL`, la canonique de
+l'accueil, sans barre finale (jamais `` `${SITE_URL}/` ``), et aucun maillon n'a de barre finale ;
+`verify-site.mjs` le vérifie sur chaque page du sitemap.
 `/essai` est noindex et exclu du sitemap (filtre dans `astro.config.mjs`).
 
 ## La licence de remplacement, fac par fac (§ 9.ia)
@@ -1051,7 +1054,11 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   kilométrique ou de nouvelles limites de repas (chaque février) : mettre à jour ce module et les
   textes qui les citent (pied du pli, articles du blog).
 - `/guide-declarations/calculette` → `src/components/calculette/CalculetteApp.tsx`,
-  100 % local (moteur `src/lib/calc/dsPamc.ts`), persistance localStorage. Habillage DA
+  100 % local (moteur `src/lib/calc/dsPamc.ts`), persistance localStorage. Nom (§ 9.in, décision
+  du propriétaire) : « HippoCalc » à l'écran et dans `name` du JSON-LD, « Calculette fiscale » dans
+  le menu, le pied, `/outils` (§ 9.il) et `alternateName`. `lastmod` : `CALCULETTE_LAST_UPDATED_ISO`
+  (`src/lib/pages-lastmod.ts`), à relever quand un texte de la page ou de l'îlot, ou un calcul du
+  moteur, change ; jamais pour un habillage. Habillage DA
   (§ 9.el) : `.calc` de `src/styles/calculette.css` (page seule), posée sur la racine de
   l'îlot et sur ce que Radix rend dans `<body>`. Les `.tsx` gardent leurs utilitaires ;
   leurs couleurs sont recouvertes une par une dans cette feuille : une nouvelle classe de
