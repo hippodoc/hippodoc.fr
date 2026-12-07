@@ -1,0 +1,43 @@
+{
+  "codes": [
+    {
+      "code": "Q15",
+      "nomenclature": "NGAP",
+      "libelle": "Visite longue fictive",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 36,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "exemple-texte-officiel-art-46"
+          ]
+        }
+      ],
+      "sources": [
+        "exemple-texte-officiel-art-46"
+      ]
+    }
+  ],
+  "regles": [
+    {
+      "id": "exclusion-v1-q15",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "V1",
+      "retire": "Q15",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est facturé",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "exemple-texte-officiel-art-46"
+      ]
+    }
+  ]
+}

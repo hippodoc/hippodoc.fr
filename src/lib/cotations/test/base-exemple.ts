@@ -29,6 +29,12 @@
  *   T2 reste à plein tarif ; T2 à 50 % porte le code d'association « 2 ».
  * - « double » rend vraies les deux bases ; « teleconsultation » n'en rend aucune ; « drom » est hors
  *   champ.
+ *
+ * `BASE_EXEMPLE_DISTANCE` (tâche 4b) : la même, plus une question numérique et une ligne à quantité,
+ * à part pour que les attentes sur la base d'exemple ne changent pas :
+ * - `distance` (nombre entier de 0 à 300, défaut 0), juste sous l'urgence ;
+ * - IKX (indemnité fictive) 0,61 € l'unité, ajoutée à domicile en quantité 2 × (distance − 2) : 7 donne
+ *   10, soit 6,10 € ; 2 ou moins, aucune ligne.
  */
 import type { Base } from '../types.ts';
 
@@ -404,6 +410,41 @@ export const BASE_EXEMPLE: Base = {
       depuis: DEPUIS,
       statut: 'en-vigueur',
       sources: ['exemple-verification-enfant'],
+    },
+  ],
+};
+
+export const BASE_EXEMPLE_DISTANCE: Base = {
+  ...BASE_EXEMPLE,
+  questions: [
+    ...BASE_EXEMPLE.questions.slice(0, 4),
+    { id: 'distance', libelle: 'Distance, aller', type: 'nombre', min: 0, max: 300, defaut: 0, sources: ['exemple-distance'] },
+    ...BASE_EXEMPLE.questions.slice(4),
+  ],
+  codes: [
+    ...BASE_EXEMPLE.codes,
+    {
+      code: 'IKX',
+      sources: ['exemple-libelle-ikx'],
+      nomenclature: 'NGAP',
+      libelle: 'Indemnité de déplacement (fictive)',
+      nature: 'indemnite',
+      saisie: {},
+      tarifs: [{ secteur: 'tous', montant: 0.61, depuis: '2024-01-01', statut: 'en-vigueur', sources: ['exemple-tarif-ikx'] }],
+    },
+  ],
+  regles: [
+    ...BASE_EXEMPLE.regles,
+    {
+      id: 'ajout-ikx',
+      type: 'ajout',
+      si: { q: 'lieu', egal: 'domicile' },
+      code: 'IKX',
+      quantite: { q: 'distance', moins: 2, allerRetour: true },
+      raison: 'Déplacement (fictif)',
+      depuis: DEPUIS,
+      statut: 'en-vigueur',
+      sources: ['exemple-ikx'],
     },
   ],
 };

@@ -93,6 +93,33 @@
       "releveLe": "2026-12-07"
     },
     {
+      "id": "exemple-texte-officiel-art-40",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 40",
+      "adresse": "https://exemple.invalid/texte-officiel#article-40",
+      "extrait": "Article 40. L’indemnité de déplacement fictive IKX est valorisée à 0,61 € par kilomètre.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "exemple-texte-officiel-art-41",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 41",
+      "adresse": "https://exemple.invalid/texte-officiel#article-41",
+      "extrait": "Article 41. Au-delà de 2 kilomètres, l’indemnité est calculée sur la distance parcourue, sous déduction de 2 kilomètres sur le trajet tant aller que retour.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "exemple-texte-officiel-art-42",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 42",
+      "adresse": "https://exemple.invalid/texte-officiel#article-42",
+      "extrait": "Article 42. À pied, l’indemnité est calculée sous déduction de 2 kilomètres.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    },
+    {
       "id": "exemple-texte-officiel-art-20",
       "document": "exemple-texte-officiel",
       "localisation": "Article 20",

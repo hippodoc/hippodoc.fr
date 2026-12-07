@@ -21,7 +21,10 @@
  *   temps (s'ils le faisaient, le plus récent l'emporterait) ;
  * - le moteur lève une erreur sur une base mal formée (identifiant de règle en double, exclusions en
  *   cycle, règle sans `code` ou sans `taux`, condition « ligne » hors d'une association ou d'une
- *   vérification) ; l'assembleur refuse tout cela avant, chevauchements et décimales compris.
+ *   vérification, quantité lue sur une question qui n'est pas un nombre) ; l'assembleur refuse tout
+ *   cela avant, chevauchements et décimales compris.
+ * Une ligne à quantité (tâche 4b) : une règle d'ajout qui porte `quantite` compte son code autant de
+ * fois que le dit une réponse numérique, abattement retiré ; le moteur ne sait pas ce qu'elle compte.
  */
 import { evaluePartielle, questionsLues, vraie } from './conditions.ts';
 import type { Base, Code, Datee, Iso, Ligne, Question, Regle, Reponses, Resultat, Tarif, Valeur } from './types.ts';
@@ -79,12 +82,20 @@ export function reponseValide(q: Question, v: Valeur | undefined): Valeur | unde
       // Un acte inconnu (adresse ancienne) tombe ; les autres restent, dans l'ordre des options.
       if (!Array.isArray(v)) return undefined;
       return valeurs ? valeurs.filter((x) => v.includes(x)) : sansDoublon(v);
+    case 'nombre':
+      // Un entier, bornes comprises : ni 2,5, ni « 12 » écrit en texte, ni NaN.
+      return typeof v === 'number' && Number.isInteger(v) && q.min !== undefined && q.max !== undefined && v >= q.min && v <= q.max
+        ? v
+        : undefined;
   }
   return undefined;
 }
 
-/** Le tarif du code le jour de l'acte : celui du secteur répondu, sinon celui de « tous ». */
-function tarifDe(c: Code, secteur: Valeur | undefined, date: Iso): Tarif | undefined {
+/**
+ * Le tarif du code le jour de l'acte : celui du secteur répondu, sinon celui de « tous ». L'assembleur
+ * s'en sert aussi pour comparer deux tarifs comme le moteur les lit (`plusEleve`).
+ */
+export function tarifDe(c: Code, secteur: Valeur | undefined, date: Iso): Tarif | undefined {
   const enCours = c.tarifs.filter((t) => enVigueur(t, date));
   // Deux tarifs du même secteur le même jour : la base se contredit (l'assembleur le refuse) ; le
   // plus récent l'emporte, pour que le résultat reste déterminé.
@@ -94,12 +105,26 @@ function tarifDe(c: Code, secteur: Valeur | undefined, date: Iso): Tarif | undef
 }
 
 /**
- * Arrondi au centime, demi vers le haut, sans dérive des flottants : le tarif en centimes et le taux
- * en millionièmes sont des entiers, leur produit est exact (33,41 € × 0,5 = 16,705 € → 16,71 €).
+ * Arrondi au centime, demi vers le haut, sans dérive des flottants : le tarif en centimes, le taux en
+ * millionièmes et la quantité sont des entiers, leur produit est exact (33,41 € × 0,5 = 16,705 € →
+ * 16,71 € ; 0,61 € × 7 × 0,5 = 2,135 € → 2,14 €).
  */
-function centimes(euros: number, taux: number): number {
-  const produit = Math.round(euros * 100) * Math.round(taux * 1_000_000);
+function centimes(euros: number, taux: number, quantite = 1): number {
+  const produit = Math.round(euros * 100) * Math.round(taux * 1_000_000) * quantite;
   return Math.floor((produit + 500_000) / 1_000_000);
+}
+
+/**
+ * La quantité d'une règle d'ajout à quantité : (réponse − `moins`), deux fois pour un aller et retour ;
+ * `undefined` pour toute autre règle. Nulle ou négative, la règle ne met rien sur la ligne. La réponse
+ * est l'effective (une question cachée vaut son défaut). L'assembleur s'en sert aussi (cas exercés).
+ */
+export function quantiteDe(r: Regle, reponses: Reponses): number | undefined {
+  if (r.type !== 'ajout' || r.quantite === undefined) return undefined;
+  const { q, moins, allerRetour } = r.quantite;
+  const reponse = reponses[q];
+  if (typeof reponse !== 'number') throw new Error(`Cotations : la règle ${r.id} compte une quantité sur « ${q} », qui n'est pas un nombre`);
+  return (allerRetour ? 2 : 1) * (reponse - moins);
 }
 
 interface Analyse {
@@ -120,6 +145,8 @@ interface Analyse {
  * - une règle en vigueur le jour de l'acte la lit et n'est pas encore décidée (`evaluePartielle` rend
  *   `null`) : on dit cette règle « accessible ». Une règle déjà vraie ou déjà fausse par les réponses
  *   du dessus ne dépend plus de la question ;
+ * - ou une règle d'ajout en vigueur la lit comme quantité (`quantite.q`) et n'est pas encore fausse :
+ *   déjà vraie, sa ligne dépend encore de la réponse ;
  * - ou c'est le secteur, et un code qu'une règle de base ou d'ajout pas encore fausse mettrait sur la
  *   ligne n'a pas le même tarif en secteur 1 et en secteur 2.
  * Une question inutile vaut sa valeur par défaut, pour la suite comme pour le calcul : une réponse
@@ -154,6 +181,7 @@ function analyser(base: Base, reponses: Reponses): Analyse {
     const aucuneBase = regles.filter((r) => r.type === 'base').every((r) => etat(r) === false);
     if (aucuneBase && horsChamp.every((v) => v === false)) return false;
     if (lues.some((l) => l.lues.includes(q.id) && etat(l.regle) === null)) return true;
+    if (regles.some((r) => r.type === 'ajout' && r.quantite?.q === q.id && etat(r) !== false)) return true;
     if (q.id !== Q_SECTEUR || dateActe === undefined) return false;
     return regles.some((r) => {
       if ((r.type !== 'base' && r.type !== 'ajout') || r.code === undefined || etat(r) === false) return false;
@@ -265,9 +293,15 @@ function calculer(
   vraies: Regle[],
   surLaLigne: Regle[],
 ): Resultat {
-  // 4. Ajouts : un code n'apparaît qu'une fois, avec la raison de la première règle qui le pose.
+  // 4. Ajouts : un code n'apparaît qu'une fois, avec la raison de la première règle qui le pose. Une
+  // règle à quantité nulle ou négative ne pose rien : pas de ligne, rien dans « Ne pas ajouter », et
+  // son code n'est pas sur la ligne (il ne retire rien, une condition « ligne » ne le voit pas).
   const origine = new Map<string, Regle>([[codeDe(regleBase), regleBase]]);
-  for (const r of vraies) if (r.type === 'ajout' && !origine.has(codeDe(r))) origine.set(codeDe(r), r);
+  for (const r of vraies) {
+    if (r.type !== 'ajout' || origine.has(codeDe(r))) continue;
+    const quantite = quantiteDe(r, effectives);
+    if (quantite === undefined || quantite > 0) origine.set(codeDe(r), r);
+  }
 
   // 5. « Ne pas ajouter » : le code va dans la liste, qu'une règle l'ait ajouté ou non ; s'il était
   // sur la ligne, il en sort avant les exclusions, et ne retire donc plus rien.
@@ -322,12 +356,14 @@ function calculer(
     const regle = origine.get(code) as Regle;
     const assoc = association.get(code);
     const taux = assoc?.taux ?? 1;
-    const montant = centimes(tarif.montant, taux);
+    const quantite = quantiteDe(regle, effectives);
+    const montant = centimes(tarif.montant, taux, quantite);
     total += montant;
     lignes.push({
       code,
       libelle: c.libelle,
       taux,
+      ...(quantite === undefined ? {} : { quantite }),
       montant: montant / 100,
       raison: regle.raison,
       sources: sansDoublon([...regle.sources, ...(assoc?.sources ?? []), ...tarif.sources]),

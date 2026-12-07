@@ -22,7 +22,7 @@
  */
 
 export type Iso = string; // 'AAAA-MM-JJ'
-export type Valeur = string | boolean | string[];
+export type Valeur = string | boolean | number | string[];
 /** Les réponses du médecin, par identifiant de question, dont 'dateActe' (Iso) et 'actes' (ids). */
 export type Reponses = Record<string, Valeur>;
 
@@ -38,20 +38,22 @@ export interface Datee { depuis: Iso; jusquAu?: Iso; statut: 'en-vigueur' | 'pre
  * n'est utile que selon les réponses AU-DESSUS d'elle (`questionsUtiles`, dans `moteur.ts`). Deux
  * identifiants sont lus par le moteur lui-même : 'dateActe' (la date de l'acte, toujours utile) et
  * 'secteur' ('s1' ou 's2', qui choisit le tarif). `defaut` : la valeur d'une question cachée, et
- * celle qui n'ajoute jamais d'argent.
+ * celle qui n'ajoute jamais d'argent. Une question `nombre` attend un nombre entier de `min` à `max`
+ * (bornes comprises, entières ; elle seule les porte) ; son défaut est entre les deux.
  */
-export interface Question { id: string; libelle: string; type: 'choix' | 'oui-non' | 'date' | 'actes';
-  options?: { valeur: string; libelle: string }[]; defaut: Valeur; aide?: string; sources: string[] }
+export interface Question { id: string; libelle: string; type: 'choix' | 'oui-non' | 'date' | 'actes' | 'nombre';
+  options?: { valeur: string; libelle: string }[]; min?: number; max?: number; defaut: Valeur; aide?: string; sources: string[] }
 
 /**
  * Une condition sur les réponses. `egal` : même valeur (une liste : mêmes éléments, sans ordre) ;
- * `dans` : une réponse texte parmi la liste ; `contient` : une réponse liste qui contient la valeur.
- * Une question sans réponse ne vérifie aucune de ces trois formes.
+ * `dans` : une réponse texte parmi la liste ; `contient` : une réponse liste qui contient la valeur ;
+ * `plusDe` : une réponse nombre strictement supérieure. Une question sans réponse (ou d'une autre
+ * forme) ne vérifie aucune de ces quatre formes.
  * `ligne` : le code est sur la ligne, exclusions faites. Elle ne se lit qu'après les exclusions,
  * donc seulement dans une règle d'association ou de vérification ; elle ne lit aucune question.
  */
 export type Condition =
-  | { q: string; egal: Valeur } | { q: string; dans: string[] } | { q: string; contient: string }
+  | { q: string; egal: Valeur } | { q: string; dans: string[] } | { q: string; contient: string } | { q: string; plusDe: number }
   | { tous: Condition[] } | { un: Condition[] } | { non: Condition } | { toujours: true }
   | { ligne: string };
 
@@ -72,9 +74,13 @@ export interface Code { code: string; nomenclature: 'NGAP' | 'CCAM'; libelle: st
 /**
  * Une règle datée, qui s'applique quand `si` est vraie :
  * - `base` : le code de la ligne (`code`) ; deux bases vraies donnent deux résultats (alternatives) ;
- * - `ajout` : un code de plus (`code`) ;
+ * - `ajout` : un code de plus (`code`). Avec `quantite`, une ligne à quantité : la réponse à la
+ *   question `nombre` `q`, moins `moins`, deux fois si `allerRetour` ; une quantité nulle ou négative
+ *   ne fait pas de ligne (et rien dans « Ne pas ajouter ») ;
  * - `exclusion` : quand `garde` et `retire` sont tous deux sur la ligne, `retire` en sort et va dans
- *   « Ne pas ajouter » ;
+ *   « Ne pas ajouter ». `plusEleve` (« seul l'acte le plus élevé ») ne change rien au calcul : il
+ *   demande à l'assembleur de vérifier que le tarif de `garde` n'est jamais plus bas que celui de
+ *   `retire` ;
  * - `ne-pas-ajouter` : `code` va dans « Ne pas ajouter » avec `raison`, qu'une règle l'ajoute ou non
  *   (s'il est sur la ligne, il en sort, et ne retire plus rien) ;
  * - `association` : le code `code`, s'il est sur la ligne, est compté au `taux` donné (0,5 : à
@@ -87,8 +93,8 @@ export interface Code { code: string; nomenclature: 'NGAP' | 'CCAM'; libelle: st
  */
 export interface Regle extends Datee { id: string;
   type: 'base' | 'ajout' | 'exclusion' | 'ne-pas-ajouter' | 'association' | 'verification' | 'hors-champ';
-  si: Condition; code?: string; garde?: string; retire?: string; taux?: number; codeAssociation?: string;
-  raison: string; priorite?: number }
+  si: Condition; code?: string; quantite?: { q: string; moins: number; allerRetour: boolean }; garde?: string; retire?: string;
+  plusEleve?: true; taux?: number; codeAssociation?: string; raison: string; priorite?: number }
 
 /**
  * Un relevé, tel que la base le porte pour l'afficher : l'extrait mot pour mot, l'endroit, la version
@@ -104,8 +110,12 @@ export interface Releve { document: string; titreDocument: string; localisation:
  */
 export interface Base { questions: Question[]; codes: Code[]; regles: Regle[]; releves: Record<string, Releve>; verifieLe: Iso }
 
-/** Une ligne du résultat : montant en euros, arrondi au centime (demi vers le haut) de tarif × taux. */
-export interface Ligne { code: string; libelle: string; taux: number; montant: number; raison: string; sources: string[]; saisie: Code['saisie'] }
+/**
+ * Une ligne du résultat : montant en euros, arrondi au centime (demi vers le haut) de tarif × taux, et
+ * × `quantite` pour une ligne à quantité (seule à porter ce champ).
+ */
+export interface Ligne { code: string; libelle: string; taux: number; quantite?: number; montant: number; raison: string; sources: string[];
+  saisie: Code['saisie'] }
 
 /**
  * Le résultat de `coter`. `ok` : des lignes et leur total. `hors-champ` : aucune ligne, la raison dans

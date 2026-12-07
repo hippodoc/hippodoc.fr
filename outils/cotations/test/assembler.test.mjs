@@ -7,7 +7,9 @@
  *   compris ; la base écrite se charge et le moteur la cote sans erreur ;
  * - chaque `mauvais-…` : c'est `bon/` à un fichier près. Le test recopie `bon/` dans un dossier
  *   temporaire, pose par-dessus les fichiers de `mauvais-*`, retire les chemins que liste son
- *   éventuel `supprimer.json`, puis attend exactement UN refus, celui du tableau `REFUS`.
+ *   éventuel `supprimer.json`, puis attend exactement UN refus, celui du tableau `REFUS` ;
+ * - `bon-quantite/` (tâche 4b) : `bon/` plus une question « nombre » et une règle à quantité (une
+ *   indemnité fictive au kilomètre), exercées par leurs cas ; accepté comme `bon/`.
  */
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,7 +17,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, wri
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { assembler, contientLibelle, contientMontant, contientTaux } from '../assembler.mjs';
+import { assembler, contientEntier, contientLibelle, contientMontant, contientTaux } from '../assembler.mjs';
 import { coter } from '../../../src/lib/cotations/moteur.ts';
 
 const ici = dirname(fileURLToPath(import.meta.url));
@@ -103,6 +105,20 @@ const REFUS = {
   'mauvais-montant-nombre-nu': [{ sansCas: true }, `cotations : code « Q10 », tarif 1 (${F}) : montant 30 absent des extraits de ses relevés de rang 1 à 3 (« ${ART(31)} ») : ${REGLE_2}`],
   'mauvais-sans-fiche': [{ sansCas: true }, 'cotations : aucune fiche dans fiches/ : rien à assembler'],
   'mauvais-sans-cas-du-tout': [{ sansCas: false }, "cotations : aucun cas dans cas/ : rien n'exerce les règles (lancer avec --sans-cas tant que les cas ne sont pas écrits)"],
+  // Tâche 4b : question « nombre », condition « plusDe », règle à quantité, « seul l'acte le plus élevé ».
+  'mauvais-nombre-sans-bornes': [{ sansCas: true }, `cotations : question « distance » (${F}) : max manque`],
+  'mauvais-nombre-defaut-hors-bornes': [{ sansCas: true }, `cotations : question « distance » (${F}) : defaut doit être un nombre entier de 0 à 300`],
+  'mauvais-plus-de-pas-nombre': [{ sansCas: true }, `cotations : règle « verification-plus-de » (${F}) : plusDe sur « lieu », une question « choix » : il faut une question « nombre »`],
+  'mauvais-quantite-hors-ajout': [{ sansCas: true }, `cotations : règle « verification-quantite » (${F}) : « quantite » ne sert pas à une règle « verification »`],
+  'mauvais-quantite-pas-nombre': [{ sansCas: true }, `cotations : règle « ajout-mt-quantite » (${F}) : quantite lit « age », une question « choix » : il faut une question « nombre »`],
+  'mauvais-quantite-moins-hors-extrait': [{ sansCas: true }, `cotations : règle « ajout-ikx-trois » (${F}) : moins 3 (quantite) absent des extraits de ses relevés de rang 1 à 3 (« ${ART(40)} », « ${ART(41)} ») : l'abattement s'y lit en nombre entier`],
+  'mauvais-quantite-aller-retour': [{ sansCas: true }, `cotations : règle « ajout-ikx-a-pied » (${F}) : allerRetour (quantite) : aucun extrait de ses relevés de rang 1 à 3 (« ${ART(40)} », « ${ART(42)} ») n'écrit « aller » et « retour »`],
+  'mauvais-cas-nombre-hors-bornes': [{ sansCas: false }, `cotations : cas « domicile-loin », reponses (${CZ}) : valeur impossible pour la question « distance » : 301`],
+  'mauvais-quantite-sans-cas-positif': [{ sansCas: false }, `cotations : règle « ajout-ikx-domicile » (${F}) : aucun cas ne fait sortir sa ligne, avec une quantité positive (cas positif)`],
+  'mauvais-quantite-sans-cas-negatif': [{ sansCas: false }, `cotations : règle « ajout-ikx-toujours » (${F}) : aucun cas ne la laisse sans ligne (cas négatif) : quantité nulle ou négative en répondant à « distance »`],
+  'mauvais-plus-eleve-tarif-futur': [{ sansCas: true }, `cotations : règle « exclusion-q14-m1 » (${F}) : plusEleve : « Q14 » (gardé, 5,50 €) vaut moins que « M1 » (retiré, 6,00 €) le 2026-07-01 en secteur 1`],
+  'mauvais-plus-eleve-secteur': [{ sansCas: true }, `cotations : règle « exclusion-v1-q15 » (${F}) : plusEleve : « V1 » (gardé, 35,00 €) vaut moins que « Q15 » (retiré, 36,00 €) le 2026-01-01 en secteur 2`],
+  'mauvais-plus-eleve-garde-sans-tarif': [{ sansCas: true }, `cotations : règle « exclusion-q14-m1 » (${F}) : plusEleve : « Q14 » (gardé) n'a pas de tarif le 2026-04-01 en secteur 1, et « M1 » (retiré) en a un (5,00 €)`],
 };
 
 test('chaque fixture mauvais-* a son refus attendu, et réciproquement', () => {
@@ -200,30 +216,38 @@ test('bon : relancé sans changement, le fichier écrit est identique à l\'octe
   assert.equal(Buffer.compare(premier, readFileSync(sortie)), 0);
 });
 
-test("bon : l'ordre des clés, des codes, des tarifs et des règles dans les fiches ne change pas la base", () => {
-  const d = dossier();
-  const sortie = join(d, 'base.ts');
-  assembler({ dossier: d, sortie, sansCas: false });
-  const avant = readFileSync(sortie, 'utf8');
-  const renverser = (v) => {
-    if (Array.isArray(v)) return v.map(renverser);
-    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).reverse().map(([k, x]) => [k, renverser(x)]));
-    return v;
-  };
-  for (const f of readdirSync(join(d, 'fiches'))) {
-    const chemin = join(d, 'fiches', f);
-    const fiche = JSON.parse(readFileSync(chemin, 'utf8'));
-    const melangee = renverser(fiche);
-    // L'ordre des questions est celui d'affichage : il compte, on ne le touche pas.
-    if (fiche.questions) melangee.questions = fiche.questions.map((q) => renverser(q));
-    if (melangee.codes) melangee.codes = melangee.codes.reverse().map((c) => ({ ...c, tarifs: [...c.tarifs].reverse() }));
-    if (melangee.regles) melangee.regles.reverse();
-    writeFileSync(chemin, JSON.stringify(melangee));
-  }
-  const { erreurs } = assembler({ dossier: d, sortie, sansCas: false });
-  assert.deepEqual(erreurs, []);
-  assert.equal(readFileSync(sortie, 'utf8'), avant);
-});
+for (const nom of ['bon', 'bon-quantite']) {
+  test(`${nom} : l'ordre des clés, des codes, des tarifs et des règles dans les fiches ne change pas la base`, () => {
+    const d = dossier(nom);
+    const sortie = join(d, 'base.ts');
+    assembler({ dossier: d, sortie, sansCas: false });
+    const avant = readFileSync(sortie, 'utf8');
+    const renverser = (v) => {
+      if (Array.isArray(v)) return v.map(renverser);
+      if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).reverse().map(([k, x]) => [k, renverser(x)]));
+      return v;
+    };
+    for (const f of readdirSync(join(d, 'fiches'))) {
+      const chemin = join(d, 'fiches', f);
+      const fiche = JSON.parse(readFileSync(chemin, 'utf8'));
+      const melangee = renverser(fiche);
+      // L'ordre des questions est celui d'affichage : il compte, on ne le touche pas.
+      if (fiche.questions) melangee.questions = fiche.questions.map((q) => renverser(q));
+      if (melangee.codes) melangee.codes = melangee.codes.reverse().map((c) => ({ ...c, tarifs: [...c.tarifs].reverse() }));
+      if (melangee.regles) melangee.regles.reverse();
+      writeFileSync(chemin, JSON.stringify(melangee));
+    }
+    const { erreurs } = assembler({ dossier: d, sortie, sansCas: false });
+    assert.deepEqual(erreurs, []);
+    assert.equal(readFileSync(sortie, 'utf8'), avant);
+  });
+}
+
+/** La question « nombre » et une règle datée et sourcée, pour les variantes de la tâche 4b. */
+const DISTANCE = { id: 'distance', libelle: 'Distance, aller (km)', type: 'nombre', min: 0, max: 300, defaut: 0, sources: [] };
+function regle4b(r) {
+  return { ...r, depuis: '2026-01-01', statut: 'en-vigueur', sources: [ART(41)] };
+}
 
 /**
  * Les variantes de forme (« … doit être … », « … manque ») qui n'ont pas leur dossier d'essai : chacune
@@ -258,6 +282,15 @@ const VARIANTES = [
   ['cas : acte inconnu', (d) => modifier(d, 'cas/cas.json', (c) => (c[0].reponses.actes = ['t3'])), 'cotations : cas « cabinet-adulte-suivi », reponses (cas/cas.json) : valeur impossible pour la question « actes » : ["t3"]', { sansCas: false }],
   ['cas : code inconnu dans « Ne pas ajouter »', (d) => modifier(d, 'cas/cas.json', (c) => (c[1].attendu.nePasAjouter = ['M1', 'Q9'])), 'cotations : cas « domicile-enfant-remplace-deux-actes », attendu (cas/cas.json) : code inconnu « Q9 » (nePasAjouter)', { sansCas: false }],
   ['fichier de cas qui n\'est pas une liste', (d) => writeFileSync(join(d, 'cas/zz.json'), '{}'), 'cotations : cas/zz.json : doit être une liste de cas', { sansCas: false }],
+  // Tâche 4b.
+  ['bornes sur une question oui-non', (d) => writeFileSync(join(d, F), JSON.stringify({ questions: [{ id: 'urgence', libelle: 'Urgence ?', type: 'oui-non', min: 0, defaut: false, sources: [] }] })), `cotations : question « urgence » (${F}) : min ne sert pas à une question « oui-non »`],
+  ['borne qui n\'est pas un entier', (d) => writeFileSync(join(d, F), JSON.stringify({ questions: [{ ...DISTANCE, min: 0.5 }] })), `cotations : question « distance » (${F}) : min doit être un nombre entier`],
+  ['plusDe au-delà du maximum : jamais vraie', (d) => writeFileSync(join(d, F), JSON.stringify({ questions: [DISTANCE], regles: [regle4b({ id: 'verification-loin', type: 'verification', si: { q: 'distance', plusDe: 300 }, raison: 'Le trajet est-il le plus court ?' })] })), `cotations : règle « verification-loin » (${F}) : valeur impossible pour la question « distance » : {"q":"distance","plusDe":300}`],
+  ['quantite mal écrite', (d) => writeFileSync(join(d, F), JSON.stringify({ questions: [DISTANCE], regles: [regle4b({ id: 'ajout-mt-quantite', type: 'ajout', si: { q: 'lieu', egal: 'domicile' }, code: 'MT', quantite: { q: 'distance', moins: -1, allerRetour: true }, raison: 'Patient suivi, à domicile' })] })), `cotations : règle « ajout-mt-quantite » (${F}) : quantite doit être { q, moins, allerRetour } : q une question, moins un nombre entier positif ou nul, allerRetour oui ou non (true, false)`],
+  ['quantite sur une question non déclarée', (d) => writeFileSync(join(d, F), JSON.stringify({ regles: [regle4b({ id: 'ajout-mt-quantite', type: 'ajout', si: { q: 'lieu', egal: 'domicile' }, code: 'MT', quantite: { q: 'distance', moins: 2, allerRetour: true }, raison: 'Patient suivi, à domicile' })] })), `cotations : règle « ajout-mt-quantite » (${F}) : question non déclarée « distance » (quantite)`],
+  ['plusEleve à false', (d) => writeFileSync(join(d, F), JSON.stringify({ regles: [regle4b({ id: 'exclusion-v1-a1', type: 'exclusion', si: { toujours: true }, garde: 'V1', retire: 'A1', plusEleve: false, raison: "Seul l'acte le plus élevé est facturé" })] })), `cotations : règle « exclusion-v1-a1 » (${F}) : plusEleve doit être true (sinon, ne pas l'écrire)`],
+  ['plusEleve hors d\'une exclusion', (d) => writeFileSync(join(d, F), JSON.stringify({ regles: [regle4b({ id: 'ajout-mt-plus-eleve', type: 'ajout', si: { q: 'lieu', egal: 'domicile' }, code: 'MT', plusEleve: true, raison: 'Patient suivi, à domicile' })] })), `cotations : règle « ajout-mt-plus-eleve » (${F}) : « plusEleve » ne sert pas à une règle « ajout »`],
+  ['cas : distance qui n\'est pas un entier', (d) => { writeFileSync(join(d, F), JSON.stringify({ questions: [DISTANCE] })); modifier(d, 'cas/cas.json', (c) => (c[0].reponses.distance = 2.5)); }, 'cotations : cas « cabinet-adulte-suivi », reponses (cas/cas.json) : valeur impossible pour la question « distance » : 2.5', { sansCas: false }],
 ];
 
 function modifier(d, fichier, change) {
@@ -331,5 +364,105 @@ test('montant : les formes écrites acceptées, et un nombre seulement en entier
   assert.equal(contientMontant('1\u202f250,00 €', 1250), true);
   for (const [extrait, montant] of [['112,73 €', 12.73], ['30,50 €', 30], ['130 €', 30], ['30,001 €', 30], ['3,00 €', 30], ['1 250,00 €', 250], ['47,73', 47.7]]) {
     assert.equal(contientMontant(extrait, montant), false, `${extrait} / ${montant}`);
+  }
+});
+
+// ——— Tâche 4b : question « nombre », ligne à quantité, « seul l'acte le plus élevé » ———
+
+test('bon-quantite : accepté, cas compris ; la base garde la question et la quantité, le moteur compte, et deux passages écrivent le même fichier', async () => {
+  const d = dossier('bon-quantite');
+  const sortie = join(d, 'sortie', 'base.ts');
+  const { erreurs, base } = assembler({ dossier: d, sortie, sansCas: false });
+  assert.deepEqual(erreurs, []);
+  const premier = readFileSync(sortie);
+  assert.deepEqual(assembler({ dossier: d, sortie, sansCas: false }).erreurs, []);
+  assert.equal(Buffer.compare(premier, readFileSync(sortie)), 0, 'deux passages, le même fichier à l\'octet près');
+  const { BASE } = await import(pathToFileURL(sortie).href);
+  assert.deepEqual(BASE, base);
+
+  // La question vient après celles de bon/ (ordre des fiches), bornes comprises ; la règle garde sa
+  // quantité, ses champs rangés.
+  assert.deepEqual(BASE.questions.map((q) => q.id), ['dateActe', 'region', 'lieu', 'age', 'patient', 'actes', 'secteur', 'distance']);
+  const distance = BASE.questions.at(-1);
+  assert.deepEqual(Object.keys(distance), ['id', 'libelle', 'type', 'min', 'max', 'defaut', 'aide', 'sources']);
+  assert.deepEqual([distance.type, distance.min, distance.max, distance.defaut], ['nombre', 0, 300, 0]);
+  const regle = BASE.regles.find((r) => r.id === 'ajout-ikx');
+  assert.deepEqual(Object.keys(regle), ['id', 'type', 'si', 'code', 'quantite', 'raison', 'depuis', 'statut', 'sources']);
+  assert.deepEqual(regle.si, { tous: [{ q: 'lieu', egal: 'domicile' }, { q: 'distance', plusDe: 2 }] });
+  assert.deepEqual(Object.entries(regle.quantite), [['q', 'distance'], ['moins', 2], ['allerRetour', true]]);
+  assert.deepEqual(BASE.codes.map((c) => c.code), ['A1', 'V1', 'M1', 'MT', 'IKX', 'ZZZZ901', 'ZZZZ902']);
+
+  // Les cas, ceux de bon/ et les siens, rejoués sur la base écrite.
+  for (const fichier of ['cas.json', 'zz-distance.json']) {
+    for (const c of JSON.parse(readFileSync(join(d, 'cas', fichier), 'utf8'))) {
+      const r = coter(BASE, c.reponses);
+      assert.equal(r.statut, c.attendu.statut, c.id);
+      assert.deepEqual(r.lignes.map((l) => ({ code: l.code, montant: l.montant })), c.attendu.lignes ?? [], c.id);
+      if (c.attendu.total !== undefined) assert.equal(r.total, c.attendu.total, c.id);
+    }
+  }
+  const sept = coter(BASE, { dateActe: '2026-03-02', lieu: 'domicile', distance: 7 });
+  assert.deepEqual(sept.lignes.map((l) => [l.code, l.quantite, l.montant]), [['V1', undefined, 40], ['IKX', 10, 6.1]]);
+});
+
+test("plusEleve : contrôlé pour chaque secteur que la condition n'écarte pas, et à chaque date où un tarif ou la règle change", () => {
+  const essai = (nom, change) => {
+    const d = dossier(nom);
+    modifier(d, F, change);
+    return assembler({ dossier: d, sortie: null, sansCas: true });
+  };
+  const SECTEUR_2 = REFUS['mauvais-plus-eleve-secteur'][1];
+  const JUILLET = REFUS['mauvais-plus-eleve-tarif-futur'][1];
+  // En secteur 1 seulement, V1 (40,00 €) l'emporte sur Q15 (36,00 €) : accepté, et la base garde la marque.
+  const s1 = essai('mauvais-plus-eleve-secteur', (f) => (f.regles[0].si = { q: 'secteur', egal: 's1' }));
+  assert.deepEqual(s1.erreurs, []);
+  assert.equal(s1.base.regles.find((r) => r.id === 'exclusion-v1-q15').plusEleve, true);
+  // Une condition qui laisse passer le secteur 2, ou qui ne lit pas le secteur : refusé.
+  for (const si of [{ q: 'secteur', egal: 's2' }, { q: 'secteur', dans: ['s1', 's2'] }, { non: { q: 'secteur', egal: 's1' } }, { q: 'lieu', egal: 'domicile' }]) {
+    assert.deepEqual(essai('mauvais-plus-eleve-secteur', (f) => (f.regles[0].si = si)).erreurs, [SECTEUR_2], JSON.stringify(si));
+  }
+  // Le code retiré sans tarif ce jour-là ne vaut rien de plus : Q15 n'a de tarif qu'à partir du
+  // 1er avril, et la règle finit ce jour-là.
+  const avril = (f) => {
+    f.codes[0].tarifs[0].depuis = '2026-04-01';
+    f.regles[0].jusquAu = '2026-04-01';
+  };
+  assert.deepEqual(essai('mauvais-plus-eleve-secteur', avril).erreurs, []);
+  // Avant la hausse de M1 (la règle finit le 1er juillet) : accepté ; à partir du 1er juillet, ou
+  // prévue (contrôlée comme les cycles) : refusé.
+  assert.deepEqual(essai('mauvais-plus-eleve-tarif-futur', (f) => (f.regles[0].jusquAu = '2026-07-01')).erreurs, []);
+  assert.deepEqual(essai('mauvais-plus-eleve-tarif-futur', (f) => (f.regles[0].depuis = '2026-07-01')).erreurs, [JUILLET]);
+  assert.deepEqual(essai('mauvais-plus-eleve-tarif-futur', (f) => (f.regles[0].statut = 'prevue')).erreurs, [JUILLET]);
+  // Le code gardé sans tarif (mauvais-plus-eleve-garde-sans-tarif), si la règle finit avec lui : accepté.
+  assert.deepEqual(essai('mauvais-plus-eleve-garde-sans-tarif', (f) => (f.regles[0].jusquAu = '2026-04-01')).erreurs, []);
+});
+
+test('exclusions croisées sur une question « nombre » : refusées seulement si une même réponse les rend vraies ensemble', () => {
+  const avec = (siV1A1) => {
+    const d = dossier('bon-quantite');
+    modifier(d, 'fiches/zz-distance.json', (f) =>
+      f.regles.push(
+        regle4b({ id: 'exclusion-a1-v1-loin', type: 'exclusion', si: { q: 'distance', plusDe: 10 }, garde: 'A1', retire: 'V1', raison: 'Loin : seul A1' }),
+        regle4b({ id: 'exclusion-v1-a1', type: 'exclusion', si: siV1A1, garde: 'V1', retire: 'A1', raison: 'Seul V1' }),
+      ),
+    );
+    return assembler({ dossier: d, sortie: null, sansCas: true }).erreurs;
+  };
+  const cycle = [
+    "cotations : exclusions en cycle (contradictoires) : A1 retire V1 (règle « exclusion-a1-v1-loin », fiches/zz-distance.json), V1 retire A1 (règle « exclusion-v1-a1 », fiches/zz-distance.json)",
+  ];
+  assert.deepEqual(avec({ non: { q: 'distance', plusDe: 10 } }), []);
+  assert.deepEqual(avec({ q: 'distance', egal: 10 }), []);
+  assert.deepEqual(avec({ q: 'distance', plusDe: 30 }), cycle);
+  assert.deepEqual(avec({ q: 'distance', egal: 11 }), cycle);
+  assert.deepEqual(avec({ toujours: true }), cycle);
+});
+
+test("entier : l'abattement se lit en nombre entier, ni collé à une lettre ou à un chiffre, ni à décimales", () => {
+  for (const [extrait, n] of [['sous déduction de 2 kilomètres', 2], ['réduit à 1 km en montagne', 1], ['(2)', 2], ['fixé à 2 sur le trajet', 2], ['0', 0]]) {
+    assert.equal(contientEntier(extrait, n), true, `${extrait} / ${n}`);
+  }
+  for (const [extrait, n] of [['2,00 €', 2], ['code A2', 2], ['12 km', 2], ['2km', 2], ['le 1er', 1], ['0,2', 2], ['22', 2]]) {
+    assert.equal(contientEntier(extrait, n), false, `${extrait} / ${n}`);
   }
 });

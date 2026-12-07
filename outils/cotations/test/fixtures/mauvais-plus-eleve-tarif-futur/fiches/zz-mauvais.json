@@ -1,0 +1,43 @@
+{
+  "codes": [
+    {
+      "code": "Q14",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration fictive de nuit",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 5.5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "exemple-texte-officiel-art-45"
+          ]
+        }
+      ],
+      "sources": [
+        "exemple-texte-officiel-art-45"
+      ]
+    }
+  ],
+  "regles": [
+    {
+      "id": "exclusion-q14-m1",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "Q14",
+      "retire": "M1",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est facturé",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "exemple-texte-officiel-art-45"
+      ]
+    }
+  ]
+}

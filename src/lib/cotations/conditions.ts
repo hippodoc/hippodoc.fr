@@ -59,6 +59,7 @@ export function evaluePartielle(
   if ('egal' in c) return egales(reponse, c.egal);
   if ('dans' in c) return typeof reponse === 'string' && c.dans.includes(reponse);
   if ('contient' in c) return Array.isArray(reponse) && reponse.includes(c.contient);
+  if ('plusDe' in c) return typeof reponse === 'number' && reponse > c.plusDe;
   throw new Error(`Cotations : condition inconnue ${JSON.stringify(c)}`);
 }
 

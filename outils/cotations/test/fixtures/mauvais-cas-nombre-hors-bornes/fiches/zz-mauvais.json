@@ -1,0 +1,15 @@
+{
+  "questions": [
+    {
+      "id": "distance",
+      "libelle": "Distance de ton cabinet au domicile du patient, à l'aller (km)",
+      "type": "nombre",
+      "min": 0,
+      "max": 300,
+      "defaut": 0,
+      "sources": [
+        "exemple-texte-officiel-art-41"
+      ]
+    }
+  ]
+}

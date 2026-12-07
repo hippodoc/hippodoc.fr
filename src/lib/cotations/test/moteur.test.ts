@@ -5,10 +5,10 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { coter, questionsUtiles, reponsesEffectives } from '../moteur.ts';
+import { coter, questionsUtiles, reponsesEffectives, reponseValide } from '../moteur.ts';
 import { evaluePartielle, questionsLues, vraie } from '../conditions.ts';
-import type { Base, Regle, Reponses } from '../types.ts';
-import { BASE_EXEMPLE as B } from './base-exemple.ts';
+import type { Base, Condition, Question, Regle, Reponses, Valeur } from '../types.ts';
+import { BASE_EXEMPLE as B, BASE_EXEMPLE_DISTANCE as BD } from './base-exemple.ts';
 
 const cab: Reponses = { dateActe: '2026-03-01', lieu: 'cabinet', actes: [] };
 const dom: Reponses = { dateActe: '2026-03-01', lieu: 'domicile', actes: [] };
@@ -17,10 +17,11 @@ const NOUVEAU = 30;
 
 const codes = (r: { lignes: { code: string }[] }) => r.lignes.map((l) => l.code);
 const ids = (base: Base, r: Reponses) => questionsUtiles(base, r).map((q) => q.id);
-const avecRegle = (id: string, change: Partial<Regle>): Base => ({
-  ...B,
-  regles: B.regles.map((r) => (r.id === id ? { ...r, ...change } : r)),
+const avecRegle = (id: string, change: Partial<Regle>, base: Base = B): Base => ({
+  ...base,
+  regles: base.regles.map((r) => (r.id === id ? { ...r, ...change } : r)),
 });
+const avecRegles = (base: Base, ...regles: Regle[]): Base => ({ ...base, regles: [...base.regles, ...regles] });
 
 /** Des ordres variés et reproductibles (graine fixe) : l'identité, l'inverse, puis des mélanges. */
 function permutations<T>(liste: T[]): T[][] {
@@ -627,4 +628,204 @@ test('conditions : vraie et questionsLues', () => {
     questionsLues({ tous: [{ q: 'lieu', egal: 'x' }, { un: [{ q: 'age', dans: [] }, { non: { q: 'lieu', egal: 'y' } }] }, { toujours: true }] }),
     ['lieu', 'age'],
   );
+});
+
+// ——— Tâche 4b : question numérique et ligne à quantité (BASE_EXEMPLE_DISTANCE) ———
+
+const regleExemple = (id: string, reste: Omit<Regle, 'id' | 'depuis' | 'statut' | 'sources'>): Regle => ({
+  id,
+  ...reste,
+  depuis: '2020-01-01',
+  statut: 'en-vigueur',
+  sources: [`exemple-${id}`],
+});
+const ikx = (r: { lignes: { code: string; taux: number; quantite?: number; montant: number }[] }) =>
+  r.lignes.filter((l) => l.code === 'IKX').map((l) => [l.taux, l.quantite, l.montant]);
+
+test(`nombre : un entier dans l'intervalle est gardé, 2.5, -1, 301, "12" et NaN prennent le défaut`, () => {
+  const distance = (v?: Valeur) => reponsesEffectives(BD, v === undefined ? dom : { ...dom, distance: v }).distance;
+  for (const v of [0, 1, 7, 300]) assert.equal(distance(v), v);
+  for (const v of [2.5, -1, 301, '12', Number.NaN, Number.POSITIVE_INFINITY, true, ['12'], undefined]) {
+    assert.equal(distance(v), 0, String(v));
+  }
+  const q = BD.questions.find((x) => x.id === 'distance') as Question;
+  assert.equal(reponseValide(q, 12), 12);
+  assert.equal(reponseValide(q, '12'), undefined);
+  assert.equal(reponseValide(q, 12.5), undefined);
+  // Sans bornes, aucune réponse n'est gardée (l'assembleur refuse une telle question).
+  assert.equal(reponseValide({ ...q, max: undefined }, 12), undefined);
+});
+
+test('plusDe : 3 > 2 vrai, 2 > 2 faux, sans réponse faux', () => {
+  const c: Condition = { q: 'distance', plusDe: 2 };
+  assert.equal(vraie(c, { distance: 3 }), true);
+  assert.equal(vraie(c, { distance: 2 }), false);
+  assert.equal(vraie(c, {}), false);
+  assert.equal(vraie(c, { distance: '3' }), false); // une réponse qui n'est pas un nombre ne la vérifie pas
+  assert.equal(vraie({ non: c }, {}), true);
+  assert.equal(evaluePartielle(c, {}, () => false), null);
+  assert.equal(evaluePartielle(c, { distance: 3 }, () => true), true);
+  assert.deepEqual(questionsLues({ tous: [{ q: 'lieu', egal: 'domicile' }, c] }), ['lieu', 'distance']);
+  // Dans une règle : le seuil dans la condition, l'abattement dans la quantité.
+  const seuil = avecRegle('ajout-ikx', { si: { tous: [{ q: 'lieu', egal: 'domicile' }, c] } }, BD);
+  assert.deepEqual(codes(coter(seuil, { ...dom, distance: 2 })), ['A2']);
+  assert.deepEqual(ikx(coter(seuil, { ...dom, distance: 3 })), [[1, 2, 1.22]]);
+  assert.ok(ids(seuil, dom).includes('distance')); // la condition l'attend : utile
+});
+
+test('ligne à quantité : distance 7, moins 2, aller et retour → quantite 10, montant 6,10 €, total compris', () => {
+  const r = coter(BD, { ...dom, distance: 7 });
+  assert.equal(r.statut, 'ok');
+  assert.deepEqual(r.lignes, [
+    {
+      code: 'A2',
+      libelle: 'Visite à domicile (fictive)',
+      taux: 1,
+      montant: 40,
+      raison: 'Visite à domicile',
+      sources: ['exemple-a2', 'exemple-tarif-a2-s1'],
+      saisie: { modificateurs: ['X'] },
+    },
+    {
+      code: 'IKX',
+      libelle: 'Indemnité de déplacement (fictive)',
+      taux: 1,
+      quantite: 10,
+      montant: 6.1,
+      raison: 'Déplacement (fictif)',
+      sources: ['exemple-ikx', 'exemple-tarif-ikx'],
+      saisie: {},
+    },
+  ]);
+  assert.ok(!('quantite' in r.lignes[0])); // une ligne ordinaire n'a pas de quantité
+  assert.equal(r.total, 46.1);
+  assert.deepEqual(r.nePasAjouter, []);
+  assert.deepEqual(ikx(coter(BD, { ...dom, distance: 300 })), [[1, 596, 363.56]]);
+});
+
+test('ligne à quantité : distance 2 → pas de ligne, rien dans « Ne pas ajouter »', () => {
+  for (const distance of [2, 1, 0]) {
+    const r = coter(BD, { ...dom, distance });
+    assert.deepEqual(codes(r), ['A2'], String(distance));
+    assert.equal(r.total, 40);
+    assert.deepEqual(r.nePasAjouter, []);
+    assert.deepEqual(r, coter(B, dom)); // comme sans la règle
+  }
+  // Sans ligne, le code n'est pas « sur la ligne » : il ne retire rien, et une condition « ligne »
+  // ne le voit pas.
+  const avecIkx = avecRegles(
+    BD,
+    regleExemple('exclusion-ikx-m2', { type: 'exclusion', si: { toujours: true }, garde: 'IKX', retire: 'M2', raison: 'M2 ne se cumule pas avec IKX' }),
+    regleExemple('verification-ikx', { type: 'verification', si: { ligne: 'IKX' }, raison: 'Le trajet est-il le plus court ?' }),
+  );
+  const court = coter(avecIkx, { ...dom, urgence: true, distance: 2 });
+  assert.deepEqual(codes(court), ['A2', 'M2']);
+  assert.deepEqual(court.nePasAjouter, []);
+  assert.deepEqual(court.aVerifier, []);
+  const long = coter(avecIkx, { ...dom, urgence: true, distance: 7 });
+  assert.deepEqual(codes(long), ['A2', 'IKX']);
+  assert.deepEqual(long.nePasAjouter.map((n) => n.code), ['M2']);
+  assert.deepEqual(long.aVerifier.map((v) => v.question), ['Le trajet est-il le plus court ?']);
+});
+
+test('ligne à quantité : distance 1, moins 1 → pas de ligne ; distance 9, moins 1, aller seul → 8', () => {
+  const moinsUn = avecRegle('ajout-ikx', { quantite: { q: 'distance', moins: 1, allerRetour: true } }, BD);
+  assert.deepEqual(codes(coter(moinsUn, { ...dom, distance: 1 })), ['A2']);
+  assert.deepEqual(ikx(coter(moinsUn, { ...dom, distance: 2 })), [[1, 2, 1.22]]);
+  const allerSeul = avecRegle('ajout-ikx', { quantite: { q: 'distance', moins: 1, allerRetour: false } }, BD);
+  const r = coter(allerSeul, { ...dom, distance: 9 });
+  assert.deepEqual(ikx(r), [[1, 8, 4.88]]);
+  assert.equal(r.total, 44.88);
+});
+
+test('ligne à quantité au taux 0,5 : 0,61 × 10 × 0,5 = 3,05 €', () => {
+  const moitie = avecRegles(
+    BD,
+    regleExemple('association-ikx', { type: 'association', si: { ligne: 'IKX' }, code: 'IKX', taux: 0.5, raison: 'Indemnité à moitié (fictive)' }),
+  );
+  const r = coter(moitie, { ...dom, distance: 7 });
+  assert.deepEqual(ikx(r), [[0.5, 10, 3.05]]);
+  assert.equal(r.total, 43.05);
+  assert.deepEqual(r.lignes[1].sources, ['exemple-ikx', 'exemple-association-ikx', 'exemple-tarif-ikx']);
+  // Sans dérive : 0,61 × 7 × 0,5 = 2,135 € → 2,14 € (demi vers le haut), quand le calcul naïf en
+  // virgule flottante donne 2,13 €.
+  assert.equal(Math.round(0.61 * 7 * 0.5 * 100) / 100, 2.13);
+  const allerSeul = avecRegle('ajout-ikx', { quantite: { q: 'distance', moins: 2, allerRetour: false } }, moitie);
+  assert.deepEqual(ikx(coter(allerSeul, { ...dom, distance: 9 })), [[0.5, 7, 2.14]]);
+});
+
+test("la question numérique est utile tant que la règle à quantité n'est pas fausse, inutile sinon, et sa réponse ignorée quand elle est inutile", () => {
+  // À domicile, la règle est déjà vraie (le lieu est au-dessus), mais la quantité décide encore de la
+  // ligne : la question reste utile.
+  assert.deepEqual(ids(BD, dom), ['dateActe', 'region', 'lieu', 'urgence', 'distance', 'age', 'patient', 'actes', 'secteur']);
+  assert.equal(reponsesEffectives(BD, { ...dom, distance: 7 }).distance, 7);
+  // Au cabinet, la règle est fausse : la question est cachée, sa réponse ignorée.
+  assert.ok(!ids(BD, cab).includes('distance'));
+  assert.equal(reponsesEffectives(BD, { ...cab, distance: 7 }).distance, 0);
+  assert.deepEqual(coter(BD, { ...cab, distance: 7 }), coter(BD, cab));
+  // Le résultat déjà décidé (hors champ), une règle finie ou prévue : inutile aussi.
+  assert.deepEqual(ids(BD, { ...dom, region: 'drom', distance: 7 }), ['dateActe', 'region']);
+  for (const change of [{ jusquAu: '2026-01-01' }, { statut: 'prevue' as const }]) {
+    const morte = avecRegle('ajout-ikx', change, BD);
+    assert.ok(!ids(morte, dom).includes('distance'));
+    assert.deepEqual(coter(morte, { ...dom, distance: 7 }), coter(B, dom));
+  }
+  // Le lieu sous la distance : la règle n'est pas encore décidée, la question est utile partout ;
+  // au cabinet, la règle devient fausse et la distance ne compte pas.
+  const lieuApres: Base = { ...BD, questions: [BD.questions[0], BD.questions[1], BD.questions[4], BD.questions[2], ...BD.questions.slice(5)] };
+  assert.deepEqual(lieuApres.questions.slice(0, 4).map((q) => q.id), ['dateActe', 'region', 'distance', 'lieu']);
+  assert.ok(ids(lieuApres, cab).includes('distance'));
+  assert.deepEqual(codes(coter(lieuApres, { ...cab, distance: 7 })), ['A1']);
+});
+
+test('une exclusion retire une ligne à quantité comme une autre', () => {
+  const exclue = avecRegles(
+    BD,
+    regleExemple('exclusion-m2-ikx', { type: 'exclusion', si: { toujours: true }, garde: 'M2', retire: 'IKX', raison: 'IKX ne se cumule pas avec M2' }),
+  );
+  const r = coter(exclue, { ...dom, urgence: true, distance: 7 });
+  assert.deepEqual(codes(r), ['A2', 'M2']);
+  assert.equal(r.total, 50);
+  assert.deepEqual(r.nePasAjouter, [{ code: 'IKX', raison: 'IKX ne se cumule pas avec M2', sources: ['exemple-exclusion-m2-ikx'] }]);
+  // Sans urgence, rien ne la retire.
+  assert.deepEqual(ikx(coter(exclue, { ...dom, distance: 7 })), [[1, 10, 6.1]]);
+});
+
+test('ordre des règles indifférent avec une règle à quantité', () => {
+  const tout = avecRegles(
+    BD,
+    regleExemple('exclusion-m2-ikx', { type: 'exclusion', si: { toujours: true }, garde: 'M2', retire: 'IKX', raison: 'IKX ne se cumule pas avec M2' }),
+    regleExemple('association-ikx-m1', { type: 'association', si: { tous: [{ ligne: 'IKX' }, { ligne: 'M1' }] }, code: 'IKX', taux: 0.5, raison: 'Indemnité à moitié (fictive)' }),
+    regleExemple('ajout-ikx-enfant', {
+      type: 'ajout',
+      si: { tous: [{ q: 'lieu', egal: 'domicile' }, { q: 'age', egal: 'enfant' }] },
+      code: 'IKX',
+      quantite: { q: 'distance', moins: 1, allerRetour: false },
+      raison: 'Déplacement pour un enfant (fictif)',
+      priorite: 1,
+    }),
+  );
+  const scenarios: Reponses[] = [
+    { ...dom, distance: 7 },
+    { ...dom, distance: 2 },
+    { ...dom, urgence: true, distance: 7 },
+    { ...dom, age: 'enfant', distance: 7 },
+    { ...dom, age: 'enfant', distance: 1 },
+    { ...dom, age: 'enfant', urgence: true, distance: 9, actes: ['t1', 't2'], secteur: 's2' },
+    { ...cab, distance: 7 },
+    { ...dom, region: 'drom', distance: 7 },
+    { ...cab, lieu: 'double', distance: 7 },
+  ];
+  // Témoins : la règle d'ajout la plus prioritaire donne la quantité (aller seul, moins 1), et
+  // l'association s'applique à la ligne à quantité.
+  assert.deepEqual(ikx(coter(tout, scenarios[3])), [[0.5, 6, 1.83]]);
+  assert.deepEqual(codes(coter(tout, scenarios[4])), ['A2', 'M1']);
+  for (const r of scenarios) {
+    const attendu = coter(tout, r);
+    const utiles = ids(tout, r);
+    for (const p of permutations(tout.regles).slice(0, 50)) {
+      assert.deepEqual(coter({ ...tout, regles: p }, r), attendu);
+      assert.deepEqual(ids({ ...tout, regles: p }, r), utiles);
+    }
+  }
 });

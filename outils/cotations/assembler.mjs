@@ -33,15 +33,22 @@
  * - un cas n'exerce une règle que s'il est daté dans sa période, et une règle dont la condition ne
  *   lit rien (« toujours ») ne demande pas de cas négatif ;
  * - `verifieLe` est la date de relevé la plus récente parmi les relevés que la base cite.
+ * Tâche 4b (question « nombre », condition « plusDe », règle à quantité, « seul l'acte le plus élevé ») :
+ * - l'abattement d'une quantité (`moins`) s'écrit en nombre entier dans un relevé de rang 1 à 3 de la
+ *   règle, et un aller et retour y écrit « aller » et « retour » ;
+ * - une règle à quantité est exercée par un cas où sa ligne sort (quantité positive) et un cas où elle
+ *   ne sort pas ;
+ * - `plusEleve` : le tarif du code gardé n'est jamais plus bas que celui du code retiré (carte, M6).
  *
  * L'ordre du travail (une fonction par étape) : registre, relevés, fiches (questions, codes,
- * règles), contrôles entre les règles, base rangée, cas et règles exercées, écriture.
+ * règles), contrôles entre les règles (« ne pas ajouter » une base, cycles, « seul l'acte le plus
+ * élevé »), base rangée, cas et règles exercées, écriture.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { egales, lignesLues, questionsLues, vraie } from '../../src/lib/cotations/conditions.ts';
-import { enVigueur, estDate, reponsesEffectives, reponseValide } from '../../src/lib/cotations/moteur.ts';
+import { egales, evaluePartielle, lignesLues, questionsLues, vraie } from '../../src/lib/cotations/conditions.ts';
+import { enVigueur, estDate, Q_SECTEUR, quantiteDe, reponsesEffectives, reponseValide, tarifDe } from '../../src/lib/cotations/moteur.ts';
 
 // ——— Constantes ———
 
@@ -49,7 +56,7 @@ import { enVigueur, estDate, reponsesEffectives, reponseValide } from '../../src
 const DEBUT_DU_LOT = '2026-01-01';
 const FIN_DES_TEMPS = '9999-12-31';
 
-const TYPES_QUESTION = ['choix', 'oui-non', 'date', 'actes'];
+const TYPES_QUESTION = ['choix', 'oui-non', 'date', 'actes', 'nombre'];
 const NOMENCLATURES = ['NGAP', 'CCAM'];
 const NATURES = ['acte', 'majoration', 'forfait', 'indemnite'];
 const SECTEURS = ['tous', 's1', 's2'];
@@ -64,12 +71,13 @@ const CLES = {
   fichierReleves: ['document', 'releveLe', 'releves'],
   releveLu: ['id', 'document', 'localisation', 'adresse', 'extrait', 'version', 'releveLe'],
   fiche: ['questions', 'codes', 'regles'],
-  question: ['id', 'libelle', 'type', 'options', 'defaut', 'aide', 'sources'],
+  question: ['id', 'libelle', 'type', 'options', 'min', 'max', 'defaut', 'aide', 'sources'],
   option: ['valeur', 'libelle'],
   code: ['code', 'nomenclature', 'libelle', 'nature', 'saisie', 'tarifs', 'sources'],
   saisie: ['activite', 'phase', 'modificateurs', 'parcours', 'tiersPayantObligatoire'],
   tarif: ['secteur', 'montant', 'depuis', 'jusquAu', 'statut', 'sources'],
-  regle: ['id', 'type', 'si', 'code', 'garde', 'retire', 'taux', 'codeAssociation', 'raison', 'priorite', 'depuis', 'jusquAu', 'statut', 'sources'],
+  regle: ['id', 'type', 'si', 'code', 'quantite', 'garde', 'retire', 'plusEleve', 'taux', 'codeAssociation', 'raison', 'priorite', 'depuis', 'jusquAu', 'statut', 'sources'],
+  quantite: ['q', 'moins', 'allerRetour'],
   cas: ['id', 'titre', 'courant', 'negatif', 'reponses', 'attendu', 'sources', 'valideParMedecin'],
   attendu: ['statut', 'lignes', 'total', 'nePasAjouter', 'aVerifier'],
   ligneAttendue: ['code', 'montant'],
@@ -80,15 +88,15 @@ const CLES = {
 /** Les champs propres à chaque type de règle, et ceux qu'il exige. */
 const PROPRES = {
   base: ['code'],
-  ajout: ['code'],
-  exclusion: ['garde', 'retire'],
+  ajout: ['code', 'quantite'],
+  exclusion: ['garde', 'retire', 'plusEleve'],
   'ne-pas-ajouter': ['code'],
   association: ['code', 'taux', 'codeAssociation'],
   verification: [],
   'hors-champ': [],
 };
-const EXIGES = { ...PROPRES, association: ['code', 'taux'] };
-const CHAMPS_DE_TYPE = ['code', 'garde', 'retire', 'taux', 'codeAssociation'];
+const EXIGES = { ...PROPRES, ajout: ['code'], exclusion: ['garde', 'retire'], association: ['code', 'taux'] };
+const CHAMPS_DE_TYPE = ['code', 'quantite', 'garde', 'retire', 'plusEleve', 'taux', 'codeAssociation'];
 /** Les seules règles lues une fois la ligne connue, donc les seules qui peuvent tester une ligne. */
 const SUR_LA_LIGNE = ['association', 'verification'];
 
@@ -127,8 +135,11 @@ const CODE_CCAM = /^[A-Z]{4}\d{3}$/;
 const estObjet = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const estTexte = (v) => typeof v === 'string' && v.trim() !== '';
 const estListeDeTextes = (v) => Array.isArray(v) && v.every(estTexte);
-/** Une réponse possible (`Valeur` du moteur) : un texte, un booléen ou une liste de textes. */
-const estValeur = (v) => typeof v === 'string' || typeof v === 'boolean' || (Array.isArray(v) && v.every((x) => typeof x === 'string'));
+/** Une réponse possible (`Valeur` du moteur) : un texte, un booléen, un nombre ou une liste de textes. */
+const estValeur = (v) =>
+  typeof v === 'string' || typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v)) || (Array.isArray(v) && v.every((x) => typeof x === 'string'));
+const euros = (n) => `${n.toFixed(2).replace('.', ',')} €`;
+const NOMS_SECTEUR = { s1: 'secteur 1', s2: 'secteur 2' };
 const g = (x) => `« ${x} »`;
 const nombreFr = (n) => String(n).replace('.', ',');
 const comparer = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
@@ -178,6 +189,15 @@ export function contientMontant(extrait, montant) {
   const cherche = canonique(...montant.toFixed(2).split('.'));
   const rond = Number.isInteger(montant);
   return nombresDe(extrait).some((n) => n.valeur === cherche && (!rond || n.avecDecimales || /^ ?(?:€|euros?(?!\p{L}))/iu.test(n.suite)));
+}
+
+/**
+ * Le nombre entier est-il écrit dans l'extrait, sans décimales (l'abattement d'une quantité : « sous
+ * déduction de 2 kilomètres ») ? Les nombres se lisent comme les montants (`nombresDe`).
+ */
+export function contientEntier(extrait, n) {
+  const cherche = canonique(String(n));
+  return nombresDe(extrait).some((x) => !x.avecDecimales && x.valeur === cherche);
 }
 
 /** Le taux est-il écrit dans l'extrait, en pourcentage (0,5 : « 50 % », « 50% », « 50 pour cent ») ? */
@@ -245,6 +265,8 @@ function conditionBienEcrite(c) {
       return estTexte(c.q) && Array.isArray(c.dans) && c.dans.length > 0 && c.dans.every((x) => typeof x === 'string');
     case 'contient,q':
       return estTexte(c.q) && typeof c.contient === 'string';
+    case 'plusDe,q':
+      return estTexte(c.q) && typeof c.plusDe === 'number' && Number.isFinite(c.plusDe);
     case 'tous':
       return Array.isArray(c.tous) && c.tous.length > 0 && c.tous.every(conditionBienEcrite);
     case 'un':
@@ -274,6 +296,7 @@ function reponsePossible(question, v) {
 function valeurPossible(feuille, question) {
   if ('egal' in feuille) return reponsePossible(question, feuille.egal);
   if ('dans' in feuille) return ['choix', 'date'].includes(question.type) && feuille.dans.every((x) => reponsePossible(question, x));
+  if ('plusDe' in feuille) return question.type === 'nombre' && feuille.plusDe < question.max;
   return question.type === 'actes' && reponsePossible(question, [feuille.contient]);
 }
 
@@ -282,7 +305,9 @@ function valeurPossible(feuille, question) {
  * recoupent, et une réponse à chaque question qu'elles lisent les rend toutes vraies. Les réponses
  * essayées : les options de la question (oui et non pour « oui-non ») ; pour une question « actes »,
  * toutes les listes faites des actes que les conditions citent (plus, s'il y en a, un acte qu'elles
- * ne citent pas) ; pour une date, celles que les conditions citent et une autre. Au-delà de
+ * ne citent pas) ; pour une date, celles que les conditions citent et une autre ; pour un nombre, le
+ * minimum, chaque valeur citée et la suivante, et le premier entier au-delà de chaque seuil `plusDe`
+ * (chaque plage où les conditions ne changent pas a son représentant). Au-delà de
  * `COMBINAISONS_AU_PLUS` combinaisons ou de `ACTES_CITES_AU_PLUS` actes cités pour une question,
  * l'assembleur ne cherche pas et répond oui (il refusera plutôt que de laisser passer).
  */
@@ -300,6 +325,10 @@ function peuventEtreVraiesEnsemble(regles, questions) {
     if (q.type === 'oui-non') domaines.push([true, false]);
     else if (q.type === 'choix') domaines.push(q.options.map((o) => o.valeur));
     else if (q.type === 'date') domaines.push([...new Set([...ici.flatMap((f) => ('egal' in f ? [f.egal] : (f.dans ?? []))), '\u0000autre'])]);
+    else if (q.type === 'nombre') {
+      const bornes = ici.flatMap((f) => ('plusDe' in f ? [Math.floor(f.plusDe) + 1] : 'egal' in f ? [f.egal, f.egal + 1] : []));
+      domaines.push([...new Set([q.min, ...bornes])].filter((n) => n >= q.min && n <= q.max));
+    }
     else {
       const valeurs = q.options.map((o) => o.valeur);
       const nommes = [...new Set(ici.flatMap((f) => ('contient' in f ? [f.contient] : Array.isArray(f.egal) ? f.egal : [])))].filter((v) => valeurs.includes(v));
@@ -390,6 +419,7 @@ function rangerCondition(c) {
   if ('ligne' in c) return { ligne: c.ligne };
   if ('egal' in c) return { q: c.q, egal: c.egal };
   if ('dans' in c) return { q: c.q, dans: c.dans };
+  if ('plusDe' in c) return { q: c.q, plusDe: c.plusDe };
   return { q: c.q, contient: c.contient };
 }
 
@@ -613,7 +643,7 @@ function verifierQuestions(ctx, questions) {
     if (typeBon) bon = optionsBonnes(ctx, q, item) && bon;
     if (!Object.hasOwn(q, 'defaut')) bon = ctx.refus(ou, 'defaut manque');
     else if (bon && !((q.type === 'date' && q.defaut === '') || reponsePossible(q, q.defaut))) {
-      bon = ctx.refus(ou, 'defaut doit être une réponse que la question accepte');
+      bon = ctx.refus(ou, `defaut doit être ${q.type === 'nombre' ? `un nombre entier de ${q.min} à ${q.max}` : 'une réponse que la question accepte'}`);
     }
     bon = sansMotInterdit(ctx, q.libelle, 'libelle', ou) && bon;
     bon = sansMotInterdit(ctx, q.aide, 'aide', ou) && bon;
@@ -626,10 +656,17 @@ function verifierQuestions(ctx, questions) {
   return { declarees, valides };
 }
 
-/** Les options d'une question (pour `choix` et `actes` seulement), et les identifiants réservés. */
+/**
+ * Les options d'une question (pour `choix` et `actes` seulement), les bornes `min` et `max` (pour
+ * `nombre` seulement, entières), et les identifiants réservés.
+ */
 function optionsBonnes(ctx, q, item) {
   const ou = ctx.lieu('question', q, 'id', item.rang, item.fichier);
   let bon = true;
+  for (const k of ['min', 'max']) {
+    if (q.type === 'nombre') bon = ctx.champ(q, k, ou, Number.isInteger, 'un nombre entier') && bon;
+    else if (Object.hasOwn(q, k)) bon = ctx.refus(ou, `${k} ne sert pas à une question ${g(q.type)}`);
+  }
   const avecOptions = q.type === 'choix' || q.type === 'actes';
   if (!avecOptions && Object.hasOwn(q, 'options')) bon = ctx.refus(ou, `options ne sert pas à une question ${g(q.type)}`);
   if (avecOptions && !Object.hasOwn(q, 'options')) bon = ctx.refus(ou, 'options manque');
@@ -775,6 +812,7 @@ function verifierRegles(ctx, regles, { declarees, valides }, codesDeclares) {
     const sources = sourcesDe(ctx, r, ou, { requises: true, rang4: true });
     if (sources === null) bon = false;
     if (typeBon) bon = champsDuTypeBons(ctx, r, ou, codesDeclares, sources) && bon;
+    if (typeBon && r.type === 'ajout' && Object.hasOwn(r, 'quantite')) bon = quantiteBonne(ctx, r, ou, declarees, valides, sources) && bon;
     bon = conditionBonne(ctx, r, ou, typeBon, declarees, valides, codesDeclares) && bon;
     if (estTexte(r.id) && !nouvelle(r.id, item.fichier)) bon = false;
     item.valide = bon;
@@ -810,6 +848,39 @@ function champsDuTypeBons(ctx, r, ou, codesDeclares, sources) {
   for (const k of ['code', 'garde', 'retire']) {
     if (PROPRES[r.type].includes(k) && estTexte(r[k]) && !codesDeclares.has(r[k])) bon = ctx.refus(ou, `code inconnu ${g(r[k])} (${k})`);
   }
+  if (r.type === 'exclusion' && Object.hasOwn(r, 'plusEleve') && r.plusEleve !== true) bon = ctx.refus(ou, "plusEleve doit être true (sinon, ne pas l'écrire)");
+  return bon;
+}
+
+/**
+ * La quantité d'une règle d'ajout (une ligne à quantité : les IK de la carte) : `{ q, moins,
+ * allerRetour }`, `q` une question « nombre » déclarée ; l'abattement `moins` est écrit en nombre
+ * entier dans un relevé de rang 1 à 3 de la règle, et, pour un aller et retour, un tel relevé écrit
+ * « aller » et « retour ».
+ */
+function quantiteBonne(ctx, r, ou, declarees, valides, sources) {
+  const x = r.quantite;
+  const forme =
+    estObjet(x) &&
+    Object.keys(x).every((k) => CLES.quantite.includes(k)) &&
+    estTexte(x.q) &&
+    Number.isInteger(x.moins) &&
+    x.moins >= 0 &&
+    typeof x.allerRetour === 'boolean';
+  if (!forme) return ctx.refus(ou, 'quantite doit être { q, moins, allerRetour } : q une question, moins un nombre entier positif ou nul, allerRetour oui ou non (true, false)');
+  let bon = true;
+  const question = valides.get(x.q);
+  if (!declarees.has(x.q)) bon = ctx.refus(ou, `question non déclarée ${g(x.q)} (quantite)`);
+  else if (!question) bon = false; // la question est refusée : son type ne se lit pas
+  else if (question.type !== 'nombre') bon = ctx.refus(ou, `quantite lit ${g(x.q)}, une question ${g(question.type)} : il faut une question ${g('nombre')}`);
+  const fondent = fondateurs(sources);
+  if (fondent.length > 0 && !fondent.some((s) => contientEntier(s.releve.extrait, x.moins))) {
+    bon = ctx.refus(ou, `moins ${x.moins} (quantite) absent des extraits de ses relevés de rang 1 à 3 (${nommes(fondent)}) : l'abattement s'y lit en nombre entier`);
+  }
+  const allerEtRetour = (extrait) => contientLibelle(extrait, 'aller') && contientLibelle(extrait, 'retour');
+  if (x.allerRetour && fondent.length > 0 && !fondent.some((s) => allerEtRetour(s.releve.extrait))) {
+    bon = ctx.refus(ou, `allerRetour (quantite) : aucun extrait de ses relevés de rang 1 à 3 (${nommes(fondent)}) n'écrit « aller » et « retour »`);
+  }
   return bon;
 }
 
@@ -828,8 +899,10 @@ function conditionBonne(ctx, r, ou, typeBon, declarees, valides, codesDeclares) 
   for (const id of questionsLues(r.si)) if (!declarees.has(id)) bon = ctx.refus(ou, `question non déclarée ${g(id)}`);
   for (const f of feuilles(r.si)) {
     if (!('q' in f) || !declarees.has(f.q)) continue;
-    if (!valides.has(f.q)) bon = false; // la question est refusée : ses valeurs ne se lisent pas
-    else if (!valeurPossible(f, valides.get(f.q))) bon = ctx.refus(ou, `valeur impossible pour la question ${g(f.q)} : ${JSON.stringify(f)}`);
+    const question = valides.get(f.q);
+    if (!question) bon = false; // la question est refusée : ses valeurs ne se lisent pas
+    else if ('plusDe' in f && question.type !== 'nombre') bon = ctx.refus(ou, `plusDe sur ${g(f.q)}, une question ${g(question.type)} : il faut une question ${g('nombre')}`);
+    else if (!valeurPossible(f, question)) bon = ctx.refus(ou, `valeur impossible pour la question ${g(f.q)} : ${JSON.stringify(f)}`);
   }
   return bon;
 }
@@ -848,6 +921,43 @@ function verifierEntreRegles(ctx, reglesValides, questionsValides) {
   const exclusions = reglesValides.map((x) => x.valeur).filter((r) => r.type === 'exclusion');
   for (const cycle of cyclesDExclusion(exclusions, questionsValides)) {
     ctx.signaler(`exclusions en cycle (contradictoires) : ${cycle.map((r) => `${r.garde} retire ${r.retire} (règle ${g(r.id)}, ${fichierDe.get(r.id)})`).join(', ')}`);
+  }
+}
+
+/**
+ * « Seul l'acte le plus élevé » (`plusEleve`, carte M6) : le code gardé ne vaut jamais moins que le
+ * code retiré. La comparaison se fait à chaque date où la règle, ou un tarif de l'un des deux codes,
+ * commence ou finit, dans la période de la règle (une règle prévue comprise, comme pour les cycles),
+ * et pour chaque secteur que sa condition n'écarte pas (lue en ne connaissant que le secteur) ; les
+ * tarifs se lisent comme le moteur les lit (`tarifDe` : celui du secteur, sinon « tous »). Un code
+ * retiré sans tarif ce jour-là ne vaut rien de plus : la date passe ; un code gardé sans tarif, face à
+ * un retiré qui en a un, est refusé. Un refus par règle : la première date, puis le premier secteur,
+ * en défaut. Les règles et les codes refusés ailleurs ne sont pas relus.
+ */
+function verifierPlusEleve(ctx, reglesValides, codesValides) {
+  for (const { valeur: r, fichier } of reglesValides) {
+    if (r.type !== 'exclusion' || r.plusEleve !== true) continue;
+    const garde = codesValides.get(r.garde);
+    const retire = codesValides.get(r.retire);
+    if (!garde || !retire) continue;
+    const changements = [r.depuis, ...[...garde.tarifs, ...retire.tarifs].flatMap((t) => [t.depuis, t.jusquAu])];
+    const dates = [...new Set(changements)].filter((d) => d !== undefined && r.depuis <= d && d < fin(r)).sort();
+    const secteurs = Object.keys(NOMS_SECTEUR).filter((s) => evaluePartielle(r.si, { [Q_SECTEUR]: s }, (id) => id === Q_SECTEUR) !== false);
+    const defaut = () => {
+      for (const date of dates) {
+        for (const s of secteurs) {
+          const ici = `le ${date} en ${NOMS_SECTEUR[s]}`;
+          const tr = tarifDe(retire, s, date);
+          if (!tr) continue;
+          const tg = tarifDe(garde, s, date);
+          if (!tg) return `${g(r.garde)} (gardé) n'a pas de tarif ${ici}, et ${g(r.retire)} (retiré) en a un (${euros(tr.montant)})`;
+          if (tg.montant < tr.montant) return `${g(r.garde)} (gardé, ${euros(tg.montant)}) vaut moins que ${g(r.retire)} (retiré, ${euros(tr.montant)}) ${ici}`;
+        }
+      }
+      return null;
+    };
+    const message = defaut();
+    if (message) ctx.refus(`règle ${g(r.id)} (${fichier})`, `plusEleve : ${message}`);
   }
 }
 
@@ -886,7 +996,7 @@ function construireBase(ctx, { questions, codes }, reglesValides) {
       .sort((a, b) => comparer(a.id, b.id))
       .map((r) => {
         citer(r);
-        return ranger({ ...r, si: rangerCondition(r.si) }, CLES.regle);
+        return ranger({ ...r, si: rangerCondition(r.si), quantite: r.quantite && ranger(r.quantite, CLES.quantite) }, CLES.regle);
       }),
   };
   const ids = [...cites].sort(comparer).filter((id) => ctx.releves.has(id));
@@ -974,6 +1084,10 @@ function attenduBon(ctx, c, ouAttendu, ou, codesDeclares) {
  * question qu'elle lit, réponse gardée telle quelle par le moteur, et qui la rend fausse). Une
  * condition qui ne lit rien ne demande pas de cas négatif ; une règle prévue n'est pas contrôlée.
  * Pour une association ou une vérification, les lignes lues sont celles que le cas attend.
+ * Une règle à quantité : le cas positif fait sortir sa ligne (condition vraie, quantité positive) ; le
+ * cas négatif ne la fait pas sortir, condition fausse, ou vraie avec une quantité nulle ou négative,
+ * et il répond alors aussi à la question de la quantité (sans quoi c'est le défaut qui la décide). Elle
+ * demande un cas négatif même si sa condition ne lit rien.
  */
 function verifierCouverture(ctx, base, cas, fichierDeRegle) {
   const joues = cas.map((c) => {
@@ -986,17 +1100,24 @@ function verifierCouverture(ctx, base, cas, fichierDeRegle) {
     if (r.statut !== 'en-vigueur') continue;
     const lues = questionsLues(r.si);
     const surLaLigne = SUR_LA_LIGNE.includes(r.type);
+    const quantite = r.type === 'ajout' ? r.quantite : undefined;
     let positif = false;
-    let negatif = lues.length === 0 && lignesLues(r.si).length === 0;
+    let negatif = !quantite && lues.length === 0 && lignesLues(r.si).length === 0;
     for (const { c, effectives, lignes } of joues) {
       if (!enVigueur(r, effectives.dateActe)) continue;
-      if (vraie(r.si, effectives, surLaLigne ? lignes : undefined)) positif = true;
-      else if (lues.every((q) => repond(c, effectives, q))) negatif = true;
+      const vraieIci = vraie(r.si, effectives, surLaLigne ? lignes : undefined);
+      if (vraieIci && (!quantite || quantiteDe(r, effectives) > 0)) positif = true;
+      else if (lues.every((q) => repond(c, effectives, q)) && (!vraieIci || repond(c, effectives, quantite.q))) negatif = true;
     }
     const ou = `règle ${g(r.id)} (${fichierDeRegle.get(r.id)})`;
     if (!positif && !negatif) ctx.refus(ou, "aucun cas ne l'exerce (ni positif ni négatif)");
-    else if (!positif) ctx.refus(ou, 'aucun cas ne la rend vraie (cas positif)');
-    else if (!negatif) ctx.refus(ou, `aucun cas ne la rend fausse en répondant à ${lues.map(g).join(', ')} (cas négatif)`);
+    else if (!positif) ctx.refus(ou, quantite ? 'aucun cas ne fait sortir sa ligne, avec une quantité positive (cas positif)' : 'aucun cas ne la rend vraie (cas positif)');
+    else if (!negatif && !quantite) ctx.refus(ou, `aucun cas ne la rend fausse en répondant à ${lues.map(g).join(', ')} (cas négatif)`);
+    else if (!negatif) {
+      const fausse = lues.length > 0 ? `condition fausse en répondant à ${lues.map(g).join(', ')}, ou ` : '';
+      const nulle = `quantité nulle ou négative en répondant à ${[...new Set([...lues, quantite.q])].map(g).join(', ')}`;
+      ctx.refus(ou, `aucun cas ne la laisse sans ligne (cas négatif) : ${fausse}${nulle}`);
+    }
   }
 }
 
@@ -1028,6 +1149,7 @@ export function assembler({ dossier, sortie = null, sansCas = false }) {
   const codesDeclares = verifierCodes(ctx, fiches.codes);
   const reglesValides = verifierRegles(ctx, fiches.regles, questions, codesDeclares);
   verifierEntreRegles(ctx, reglesValides, questions.valides);
+  verifierPlusEleve(ctx, reglesValides, new Map(fiches.codes.filter((x) => x.valide).map((x) => [x.valeur.code, x.valeur])));
   const base = construireBase(ctx, fiches, reglesValides);
 
   if (!sansCas) {

@@ -1,0 +1,24 @@
+{
+  "regles": [
+    {
+      "id": "ajout-mt-quantite",
+      "type": "ajout",
+      "si": {
+        "q": "lieu",
+        "egal": "domicile"
+      },
+      "code": "MT",
+      "quantite": {
+        "q": "age",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Patient suivi, à domicile",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "exemple-texte-officiel-art-41"
+      ]
+    }
+  ]
+}

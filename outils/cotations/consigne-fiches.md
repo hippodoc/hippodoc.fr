@@ -25,9 +25,10 @@ Un fichier JSON par famille (`questions.json`, `consultations.json`, `majoration
 |---|---|
 | `id` | lettres et chiffres, une minuscule d'abord (`lieu`, `dateActe`) ; il va dans l'adresse de la page |
 | `libelle` | la question |
-| `type` | `choix`, `oui-non`, `date` ou `actes` (une liste de cases) |
+| `type` | `choix`, `oui-non`, `date`, `actes` (une liste de cases) ou `nombre` (un nombre entier) |
 | `options` | pour `choix` et `actes` seulement : `{ valeur, libelle }`, `valeur` en minuscules, chiffres et tirets, sans doublon |
-| `defaut` | une réponse que la question accepte : celle qui **n'ajoute jamais d'argent** |
+| `min`, `max` | pour `nombre` seulement, et alors tous deux : des nombres entiers, bornes comprises |
+| `defaut` | une réponse que la question accepte : celle qui **n'ajoute jamais d'argent** (0 pour une distance) |
 | `aide` | facultatif |
 | `sources` | les relevés qui fondent la question ; la liste peut être vide (la date de l'acte, la liste des actes ne sont pas des valeurs) |
 
@@ -36,6 +37,10 @@ Un fichier JSON par famille (`questions.json`, `consultations.json`, `majoration
   chaque acte). Toutes les questions s'écrivent donc dans `questions.json`, dans cet ordre.
 - Deux identifiants sont réservés, lus par le moteur lui-même : `dateActe` (type `date`, défaut `""`
   ou une date) et `secteur` (`choix`, options `s1` et `s2`).
+- Une question `nombre` n'accepte qu'un **nombre entier** de `min` à `max` : 2,5, -1, 301 (pour un
+  maximum de 300) ou « 12 » écrit en texte valent le défaut. Le médecin arrondit, et à l'unité
+  inférieure (ce qui n'ajoute jamais d'argent) : l'`aide` le dit (« En kilomètres entiers, arrondis à
+  l'unité inférieure. »).
 
 ## Les codes
 
@@ -84,8 +89,8 @@ défaut), `depuis`, `jusquAu`, `statut`, `sources` (au moins une). Puis, selon l
 | Type | Champs propres | Ce qu'elle fait (`types.ts`) |
 |---|---|---|
 | `base` | `code` | le code de la ligne ; deux bases vraies donnent deux cotations |
-| `ajout` | `code` | un code de plus |
-| `exclusion` | `garde`, `retire` | les deux sur la ligne : `retire` sort et va dans « Ne pas ajouter » |
+| `ajout` | `code`, `quantite` (facultatif) | un code de plus ; avec `quantite`, une ligne à quantité (plus bas) |
+| `exclusion` | `garde`, `retire`, `plusEleve` (facultatif, `true`) | les deux sur la ligne : `retire` sort et va dans « Ne pas ajouter » ; `plusEleve` : « seul l'acte le plus élevé » (plus bas) |
 | `ne-pas-ajouter` | `code` | le code va dans « Ne pas ajouter », qu'une règle l'ajoute ou non |
 | `association` | `code`, `taux`, `codeAssociation` (facultatif) | le code, s'il est sur la ligne, compte au `taux` (de 0 exclu à 1, six décimales au plus) |
 | `verification` | — | `raison` va dans « À vérifier » |
@@ -101,12 +106,17 @@ défaut), `depuis`, `jusquAu`, `statut`, `sources` (au moins une). Puis, selon l
 ### Les conditions
 
 `{ "q": "lieu", "egal": "cabinet" }`, `{ "q": …, "dans": [ … ] }`, `{ "q": …, "contient": … }`,
-`{ "tous": [ … ] }`, `{ "un": [ … ] }`, `{ "non": … }`, `{ "toujours": true }`, `{ "ligne": "CODE" }`.
+`{ "q": …, "plusDe": 2 }`, `{ "tous": [ … ] }`, `{ "un": [ … ] }`, `{ "non": … }`, `{ "toujours": true }`,
+`{ "ligne": "CODE" }`.
 
 - `q` est une question déclarée, et la valeur une réponse qu'elle accepte : une de ses options, oui
-  ou non (`true`, `false`) pour une question `oui-non`, une date qui existe ; `contient` seulement
-  sur une question `actes`, `dans` sur une question `choix` ou `date`. Une valeur mal écrite
-  (`cabinnet`) rendrait la règle morte : elle est refusée.
+  ou non (`true`, `false`) pour une question `oui-non`, une date qui existe, un entier de `min` à
+  `max` pour une question `nombre` ; `contient` seulement sur une question `actes`, `dans` sur une
+  question `choix` ou `date`. Une valeur mal écrite (`cabinnet`) rendrait la règle morte : elle est
+  refusée.
+- `plusDe` : la réponse, un nombre, est **strictement supérieure** au seuil ; seulement sur une
+  question `nombre`, et sous son `max` (sinon la règle serait morte). « Supérieure à 2 km » s'écrit
+  `{ "q": "distanceAller", "plusDe": 2 }` ; une réponse cachée vaut le défaut, qui ne la vérifie pas.
 - `{ "ligne": … }` : le code est sur la ligne, exclusions faites ; seulement dans une `association`
   ou une `verification` (les seules lues après les exclusions).
 - `tous` et `un` : une liste non vide.
@@ -117,10 +127,64 @@ Jamais de cycle — A retire B et B retire A, ou A retire B, B retire C, C retir
 règles qui **peuvent être vraies ensemble** : leurs périodes se recoupent (statut compris : une
 exclusion prévue compte déjà) et une même réponse à chaque question qu'elles lisent les rend toutes
 vraies. Deux exclusions croisées à des conditions qui s'excluent (l'une au cabinet, l'autre à
-domicile) passent. L'assembleur essaie toutes les réponses que les conditions distinguent ; il
+domicile) passent. L'assembleur essaie toutes les réponses que les conditions distinguent (pour une
+question `nombre`, un entier par plage que découpent les seuils et les valeurs citées) ; il
 refuse par prudence, sans chercher, au-delà de 100 000 combinaisons, ou quand les conditions
 citent plus de 12 actes d'une même question « actes ». Le refus nomme chaque règle du cycle et sa
 fiche.
+
+### Une ligne à quantité (les IK)
+
+Une règle `ajout` peut compter son code plusieurs fois : `"quantite": { "q": …, "moins": …,
+"allerRetour": … }`. La quantité vaut (réponse à `q` − `moins`), deux fois si `allerRetour` est `true` ;
+le montant de la ligne est tarif × quantité (× le taux d'une association), arrondi au centime, demi
+vers le haut, et la ligne porte sa quantité. **Une quantité nulle ou négative ne fait pas de ligne**,
+et ne met rien dans « Ne pas ajouter » : le code n'est pas sur la ligne (il ne retire rien, une
+condition « ligne » ne le voit pas). Une exclusion retire une ligne à quantité comme une autre.
+
+- `q` : une question `nombre` déclarée ; elle est utile tant qu'une règle en vigueur qui la lit (dans
+  `si`, ou comme `quantite.q`) n'est pas fausse, même déjà vraie : la quantité décide encore de la
+  ligne.
+- `moins` (l'abattement) : un nombre entier, positif ou nul, **écrit en nombre entier** dans l'extrait
+  d'un relevé de rang 1 à 3 de la règle (« sous déduction d'un nombre de kilomètres fixé à 2 » : 2) ;
+  ni collé à une lettre ou à un chiffre, ni à décimales, comme un montant.
+- `allerRetour` : `true` ou `false` ; `true` seulement si un relevé de rang 1 à 3 de la règle écrit
+  « aller » et « retour » (en mots entiers, dans le même extrait).
+
+L'exemple de la carte (`carte.md`, § 3, « Les IK », lecture A de l'abattement) : la question
+`distanceAller`, `nombre` de 0 à 300, défaut 0, et en plaine, au-delà de 2 km :
+
+```json
+{ "id": "ajout-ik-plaine", "type": "ajout",
+  "si": { "tous": [ { "q": "memeAgglomeration", "egal": false }, { "q": "trajetMontagne", "egal": false },
+                    { "q": "distanceAller", "plusDe": 2 }, … ] },
+  "code": "IK", "quantite": { "q": "distanceAller", "moins": 2, "allerRetour": true },
+  "raison": "…", "depuis": "2026-01-01", "statut": "en-vigueur", "sources": ["…"] }
+```
+
+Les « … » de `si` : les autres conditions de la carte (le premier patient du déplacement, une visite
+qui ouvre MD ou ses formes, MU, ou une majoration de garde régulée). La source est le relevé de la
+NGAP, p. 19, qui écrit « fixé à 2 sur le trajet tant aller que retour ». En montagne : `IKM`,
+`"trajetMontagne"` à `true`, `"plusDe": 1`, `"moins": 1`, et l'extrait cité écrit « réduit à 1 km »
+**et** « tant aller que retour ». Pour 7 km à l'aller en plaine : 2 × (7 − 2) = 10, et 10 × 0,61 € =
+6,10 € ; en montagne, 2 × (7 − 1) = 12, soit 12,00 €.
+
+### Seul l'acte le plus élevé
+
+Une exclusion qui dit « seul l'acte le plus élevé » (carte, M6) porte `"plusEleve": true` (sinon,
+ne pas écrire le champ). Elle se calcule comme toute exclusion ; l'assembleur vérifie en plus que le
+tarif de `garde` n'est **jamais plus bas** que celui de `retire`, tels que le moteur les lit (celui du
+secteur, sinon « tous ») :
+
+- à chaque date où la règle, ou un tarif de l'un des deux codes, commence ou finit, pendant la
+  période de la règle (une règle prévue comprise) ;
+- pour chaque secteur que la condition n'écarte pas (la condition lue en ne connaissant que
+  `secteur` : une règle sans `secteur` vaut pour les deux).
+
+Un nouveau tarif qui inverserait l'ordre arrête donc la construction. Quand l'ordre dépend du secteur,
+une règle par secteur, conditionnée sur `secteur`, chacune avec le bon code gardé. Un code retiré sans
+tarif à une date ne vaut rien de plus : la date passe ; un code gardé sans tarif, face à un retiré qui
+en a un, est refusé.
 
 ### Une règle qui change à une date
 
@@ -184,12 +248,19 @@ Sans `--sans-cas`, chaque règle **en vigueur** est exercée par (définition d�
 Pour une association ou une vérification, les lignes lues sont celles de `attendu.lignes`. Une règle
 prévue n'est pas contrôlée.
 
+Une **règle à quantité** : son cas positif fait sortir sa ligne (condition vraie et quantité positive :
+7 km pour un abattement de 2) ; son cas négatif ne la fait pas sortir, soit sa condition est fausse
+(il répond aux questions qu'elle lit), soit elle est vraie avec une quantité nulle ou négative, et il
+répond alors aussi à la question de la quantité (2 km) : un défaut ne compte pas. Elle demande un cas
+négatif même si sa condition ne lit rien.
+
 Un cas est contrôlé comme une règle : il donne la date de l'acte (`dateActe`, une date qui existe :
 sans elle, il n'exercerait aucune règle) ; ses réponses vont à des questions déclarées (la date de
 l'acte se lit même sans question) et chacune est une réponse que la question accepte telle quelle (option
 existante, oui ou non, date qui existe, actes connus sans doublon) ; les codes de `attendu.lignes`
 et de `attendu.nePasAjouter` sont écrits dans une fiche ; il cite au moins un relevé, ses relevés
-existent, et le rang 4 ne suffit jamais seul.
+existent, et le rang 4 ne suffit jamais seul. Une réponse à une question `nombre` est un entier de
+`min` à `max` (2,5 ou 301 sont refusés).
 
 ## Ce que l'assembleur écrit
 
@@ -258,16 +329,23 @@ produit ce refus et lui seul (`test/assembler.test.mjs`).
 | Code inconnu (règle ; lignes et « Ne pas ajouter » d'un cas) | `code inconnu « Q9 » (code)` ; `code inconnu « Q9 » (lignes)` | `mauvais-code-inconnu`, `mauvais-cas-code-inconnu` |
 | Question non déclarée | `question non déclarée « urgence »` | `mauvais-question-non-declaree` |
 | Condition mal écrite | `condition mal écrite : {…}` | `mauvais-condition` |
-| Valeur impossible (condition, réponse d'un cas) | `valeur impossible pour la question « lieu » : {…}` ; `… : "domicil"` | `mauvais-valeur-condition`, `mauvais-cas-valeur-impossible` |
+| Valeur impossible (condition, réponse d'un cas) | `valeur impossible pour la question « lieu » : {…}` ; `… : "domicil"` ; `… « distance » : 301` | `mauvais-valeur-condition`, `mauvais-cas-valeur-impossible`, `mauvais-cas-nombre-hors-bornes` |
+| Question `nombre` sans bornes entières | `max manque` (ou `min doit être un nombre entier`) | `mauvais-nombre-sans-bornes` |
+| Défaut hors des bornes | `defaut doit être un nombre entier de 0 à 300` | `mauvais-nombre-defaut-hors-bornes` |
+| `plusDe` sur une question qui n'est pas `nombre` | `plusDe sur « lieu », une question « choix » : il faut une question « nombre »` | `mauvais-plus-de-pas-nombre` |
+| Quantité sur une question qui n'est pas `nombre` | `quantite lit « age », une question « choix » : il faut une question « nombre »` | `mauvais-quantite-pas-nombre` |
+| Abattement hors de l'extrait | `moins 3 (quantite) absent des extraits de ses relevés de rang 1 à 3 (« … ») : l'abattement s'y lit en nombre entier` | `mauvais-quantite-moins-hors-extrait` |
+| Aller et retour hors de l'extrait | `allerRetour (quantite) : aucun extrait de ses relevés de rang 1 à 3 (« … ») n'écrit « aller » et « retour »` | `mauvais-quantite-aller-retour` |
+| « Seul l'acte le plus élevé » démenti par les tarifs | `plusEleve : « V1 » (gardé, 35,00 €) vaut moins que « Q15 » (retiré, 36,00 €) le 2026-01-01 en secteur 2` ; `plusEleve : « Q14 » (gardé) n'a pas de tarif le 2026-04-01 en secteur 1, et « M1 » (retiré) en a un (5,00 €)` | `mauvais-plus-eleve-secteur`, `mauvais-plus-eleve-tarif-futur` (un tarif à venir), `mauvais-plus-eleve-garde-sans-tarif` |
 | Cas sans date de l'acte | `dateActe manque (sans date de l'acte, un cas n'exerce aucune règle)` (endroit : `cas « … », reponses`) | `mauvais-cas-sans-date` |
 | Réponse d'un cas à une question non déclarée | `champ inconnu « urgence »` (endroit : `cas « … », reponses`) | `mauvais-cas-reponse-inconnue` |
 | « ligne » hors association et vérification | `condition « ligne » hors d'une association ou d'une vérification` | `mauvais-ligne-hors-association` |
-| Champ d'un autre type | `« codeAssociation » ne sert pas à une règle « ajout »` | `mauvais-champ-hors-type` |
+| Champ d'un autre type | `« codeAssociation » ne sert pas à une règle « ajout »` ; `« quantite » ne sert pas à une règle « verification »` | `mauvais-champ-hors-type`, `mauvais-quantite-hors-ajout` |
 | Champ exigé par le type | `une règle « association » demande « taux »` | `mauvais-regle-incomplete` |
 | « Ne pas ajouter » un code de base | `« ne pas ajouter » le code A1, que la règle de base « … » met sur la ligne` | `mauvais-ne-pas-ajouter-base` |
 | Exclusions en cycle | `exclusions en cycle (contradictoires) : M1 retire ZZZZ901 (règle « … », fiches/…), ZZZZ901 retire M1 (règle « … », fiches/…)` (sans autre endroit) | `mauvais-exclusion-contradictoire`, `mauvais-exclusions-en-cycle` |
 | Mot interdit | `mot interdit « Pense à ajouter » dans raison` | `mauvais-mot-interdit` |
-| Règle non exercée | `aucun cas ne la rend vraie (cas positif)` ; `aucun cas ne la rend fausse en répondant à « … » (cas négatif)` ; `aucun cas ne l'exerce (ni positif ni négatif)` | `mauvais-sans-cas-positif`, `mauvais-sans-cas-negatif`, `mauvais-negatif-cache` (la seule réponse qui la rendrait fausse est cachée par le moteur), `mauvais-non-exercee` |
+| Règle non exercée | `aucun cas ne la rend vraie (cas positif)` ; `aucun cas ne la rend fausse en répondant à « … » (cas négatif)` ; `aucun cas ne l'exerce (ni positif ni négatif)` ; règle à quantité : `aucun cas ne fait sortir sa ligne, avec une quantité positive (cas positif)`, `aucun cas ne la laisse sans ligne (cas négatif) : … quantité nulle ou négative en répondant à « distance »` | `mauvais-sans-cas-positif`, `mauvais-sans-cas-negatif`, `mauvais-negatif-cache` (la seule réponse qui la rendrait fausse est cachée par le moteur), `mauvais-non-exercee`, `mauvais-quantite-sans-cas-positif` (2 km : condition vraie, quantité nulle), `mauvais-quantite-sans-cas-negatif` |
 | Aucune fiche | `aucune fiche dans fiches/ : rien à assembler` (sans endroit) | `mauvais-sans-fiche` |
 | Base incomplète | `base incomplète : aucune question, aucun code, aucune règle dans les fiches (…)` (sans endroit) | `mauvais-fiche-vide` |
 | Aucun cas | `aucun cas dans cas/ : rien n'exerce les règles (…)` (sans endroit) | `mauvais-sans-cas-du-tout` |
@@ -275,6 +353,8 @@ produit ce refus et lui seul (`test/assembler.test.mjs`).
 Les mêmes gabarits servent au registre, aux relevés et aux cas (« manque », « doit être… »,
 « champ inconnu ») ; leurs variantes (registre absent, options d'une question, identifiants réservés,
 valeur par défaut, taux hors de 0 à 1, date ou type d'une réponse de cas, mot interdit à espace
-insécable…) sont essayées une à une dans le même test (`VARIANTES`).
+insécable, bornes d'une question, `plusDe` au-delà du maximum, quantité mal écrite ou sur une
+question non déclarée, `plusEleve` à `false` ou hors d'une exclusion…) sont essayées une à une dans
+le même test (`VARIANTES`).
 Un élément refusé ne fait pas refuser ce qui le cite : un défaut, un message. Le contrôle des cas
 ne tourne que lorsque tout le reste est accepté : une base mal formée ne se rejoue pas.
