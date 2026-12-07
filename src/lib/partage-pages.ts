@@ -83,6 +83,9 @@ export const PARTAGE_PAGES: Record<string, PartagePage> = {
   '/guide-declarations/dsfu-pamc': { libelle: DECLARATIONS, titre: 'DSFU (ex DS-PAMC) : les 15 cases décryptées', fond: 'sable', pose: 'par-ici', hauteur: 0.66, ...EN_PIED },
   '/guide-declarations/2042-c-pro': { libelle: DECLARATIONS, titre: '2042-C-PRO du médecin : les 5 cases qui comptent', fond: 'sable', pose: 'f-par-ici', hauteur: 0.66, ...EN_PIED },
   '/guide-declarations/calculette': { libelle: 'Calculette fiscale', titre: 'Ta 2042-C PRO et ta DSFU pré-remplies en 2 minutes', fond: 'eau', pose: 'calcul' },
+  // Les outils gratuits, rangés par besoin (§ 9.il) : elle montre la liste (pose large et en pied,
+  // réglée comme pour la 2042-C-PRO).
+  '/outils': { libelle: 'Outils gratuits', titre: 'Tes outils de médecin, gratuits et au même endroit', fond: 'ciel', pose: 'f-par-ici', hauteur: 0.66, ...EN_PIED },
   /* La licence, fac par fac (§ 9.ia) : une image par fiche, la ville dans le titre ; lui et elle
      alternent (la liste de contrôle : le dossier). */
   '/licence-remplacement': { libelle: 'Licence de remplacement', titre: 'Ton conseil de l’Ordre, fac par fac', fond: 'sable', pose: 'f-checklist' },

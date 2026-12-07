@@ -61,6 +61,11 @@ export const TARIFS_LAST_UPDATED_ISO = '2026-11-15';
  *  simulateur est revérifié, jamais à la date d'un simple habillage. */
 export const SIMULATEUR_LAST_UPDATED_ISO = '2026-11-22';
 
+/** /outils (les outils gratuits, rangés par besoin : MIGRATION.md § 9.il) : date du dernier
+ *  changement de la liste des outils (registre `src/data/outils.ts`) ou du texte de la page,
+ *  jamais celle d'une construction. Page créée le 7 décembre 2026. */
+export const OUTILS_LAST_UPDATED_ISO = '2026-12-07';
+
 export const STATIC_LASTMOD: Record<string, string> = {
   '/guide-declarations': GUIDE_DECLARATIONS_LAST_UPDATED_ISO,
   '/guide-declarations/dsfu-pamc': GUIDE_SOUS_PAGES_LAST_UPDATED_ISO,
@@ -75,4 +80,5 @@ export const STATIC_LASTMOD: Record<string, string> = {
   '/faq': FAQ_LAST_UPDATED_ISO,
   '/tarifs': TARIFS_LAST_UPDATED_ISO,
   '/simulateur': SIMULATEUR_LAST_UPDATED_ISO,
+  '/outils': OUTILS_LAST_UPDATED_ISO,
 };

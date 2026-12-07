@@ -1097,7 +1097,7 @@ const estRepereFaq = (signes, chiffresAdmis) =>
    Compte du 13 novembre 2026. Au-dessus (nouvel article, nouvelle question) : un
    avertissement, relever le plancher. En dessous : une erreur, ne l'abaisser que si la
    disparition est voulue. */
-const PLANCHER_FAQ = { pages: 100, questions: 601 };
+const PLANCHER_FAQ = { pages: 101, questions: 604 };
 /* Écarts connus entre l'écran et le schéma, déclarés un par un. Chaque passage sort un
    avertissement par exception ; une exception qui ne correspond plus à rien (page ou
    question disparue, texte qui n'est plus à l'écran) fait échouer le contrôle : on la
@@ -1916,6 +1916,85 @@ for (const url of urls) {
     if (width !== ogL || height !== ogH) {
       fail(`${url} : og:image déclarée ${ogL}×${ogH}, fichier réel ${width}×${height}`);
     }
+  }
+}
+/* 4 novodecies. La page des outils gratuits (MIGRATION.md § 9.il).
+   /outils range les outils par besoin, d'après le registre src/data/outils.ts : une ligne
+   (`<li data-outil data-etat>`) par outil, la carte du simulateur en tête. La page, son JSON-LD et
+   llms.txt doivent dire la même chose. Le contrôle échoue (message « outils : … ») si :
+     - /outils n'est pas dans le sitemap ;
+     - un élément `data-etat="en-ligne"` (lignes et carte du simulateur) n'a pas exactement un
+       lien `<a href>`, ou si ce lien ne mène pas à une page du sitemap ;
+     - une ligne `data-etat="en-preparation"` contient un lien : un outil qui n'existe pas encore
+       ne mène nulle part ;
+     - l'ItemList du CollectionPage ne liste pas, dans l'ordre de la page, exactement les adresses
+       (absolues) des éléments en ligne ;
+     - le <main> n'a pas exactement un bouton jaune (`btn-brand`, celui du simulateur) ;
+     - un <a> ou un <button> du <main> n'a ni `data-ph` ni `data-track` ;
+     - llms.txt ne cite pas /outils ;
+     - un article voisin d'un outil (`articlesVoisins` du registre) n'existe pas.
+   La liste « Outils gratuits » de l'en-tête n'y est pas encore comparée : elle n'existe pas
+   encore (le menu a toujours « Ressources »). */
+{
+  const avant = errors.length;
+  const fichierOutils = resolve(dist, 'outils/index.html');
+  if (!cheminsSitemap.has('/outils')) fail('outils : /outils absente du sitemap');
+  if (!existsSync(fichierOutils)) fail('outils : /outils n’est pas construite (dist/outils/index.html absent)');
+  else {
+    const html = readFileSync(fichierOutils, 'utf8');
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+    if (!main) fail('outils : /outils sans <main>');
+    // L'élément qui commence à `debut`, jusqu'à sa balise fermante (les éléments de même nom
+    // qu'il contient sont comptés).
+    const elementEntier = (h, debut) => {
+      const nom = h.slice(debut).match(/^<([a-z][a-z0-9-]*)/i)[1];
+      const jeton = new RegExp(`<(/?)${nom}\\b[^>]*>`, 'gi');
+      jeton.lastIndex = debut;
+      let profondeur = 0;
+      for (let m; (m = jeton.exec(h)); ) {
+        profondeur += m[1] ? -1 : 1;
+        if (profondeur === 0) return h.slice(debut, jeton.lastIndex);
+      }
+      return h.slice(debut);
+    };
+    const enLigne = [];
+    let enPreparation = 0;
+    for (const m of main.matchAll(/<([a-z][a-z0-9-]*)\b[^>]*\bdata-etat="([^"]*)"[^>]*>/gi)) {
+      const el = elementEntier(main, m.index);
+      const outil = m[0].match(/\bdata-outil="([^"]*)"/)?.[1] ?? '?';
+      if (m[2] === 'en-ligne') {
+        const liens = [...el.matchAll(/<a\b([^>]*)>/gi)];
+        const href = liens[0]?.[1].match(/\bhref="([^"]*)"/)?.[1];
+        if (liens.length !== 1 || !href) { fail(`outils : la ligne « ${outil} » (en ligne) a ${liens.length} lien(s), il en faut exactement un, avec son adresse`); continue; }
+        const chemin = href.replace(SITE, '').split(/[?#]/)[0].replace(/\/$/, '') || '/';
+        if (!cheminsSitemap.has(chemin)) fail(`outils : la ligne « ${outil} » mène à ${href}, qui n'est pas une page du sitemap`);
+        enLigne.push(`${SITE}${chemin === '/' ? '' : chemin}`);
+      } else if (m[2] === 'en-preparation') {
+        enPreparation++;
+        if (/<a\b/i.test(el)) fail(`outils : la ligne « ${outil} » est en préparation et contient un lien`);
+      } else fail(`outils : la ligne « ${outil} » a un état inconnu (data-etat « ${m[2]} »)`);
+    }
+    if (!enLigne.length) fail('outils : aucun élément data-etat="en-ligne" dans la page');
+    const collection = ldDe(html).find((b) => b['@type'] === 'CollectionPage');
+    const liste = collection?.mainEntity;
+    const schema = [...(liste?.itemListElement ?? [])].sort((a, b) => a.position - b.position).map((e) => e.url);
+    if (liste?.['@type'] !== 'ItemList' || schema.join('\n') !== enLigne.join('\n') || (liste.numberOfItems !== undefined && liste.numberOfItems !== enLigne.length)) {
+      fail(`outils : l'ItemList du CollectionPage (${schema.join(', ') || 'vide'}) n'est pas la liste des outils en ligne de la page, dans son ordre (${enLigne.join(', ')})`);
+    }
+    const jaunes = (main.match(/\bclass="[^"]*\bbtn-brand\b[^"]*"/g) ?? []).length;
+    if (jaunes !== 1) fail(`outils : ${jaunes} bouton(s) jaune(s) (btn-brand) dans le <main>, il en faut un, celui du simulateur`);
+    for (const [balise, nom] of main.matchAll(/<(a|button)\b[^>]*>/gi)) {
+      if (!/\bdata-(?:ph|track)="[^"]+"/.test(balise)) fail(`outils : un <${nom}> du <main> sans data-ph ni data-track (${balise.slice(0, 100)})`);
+    }
+    const llmsTxt = existsSync(resolve(dist, 'llms.txt')) ? readFileSync(resolve(dist, 'llms.txt'), 'utf8') : '';
+    if (!llmsTxt.includes(`(${SITE}/outils)`)) fail(`outils : llms.txt ne cite pas (${SITE}/outils)`);
+    const registre = readFileSync(resolve(root, 'src/data/outils.ts'), 'utf8');
+    for (const [, bloc] of registre.matchAll(/articlesVoisins:\s*\[([^\]]*)\]/g)) {
+      for (const [, slug] of bloc.matchAll(/'([a-z0-9-]+)'/g)) {
+        if (!existsSync(resolve(root, 'src/content/blog', `${slug}.md`))) fail(`outils : src/data/outils.ts cite l'article voisin « ${slug} », qui n'existe pas`);
+      }
+    }
+    if (errors.length === avant) console.log(`Outils : ${enLigne.length} en ligne, ${enPreparation} en préparation, mêmes adresses dans la page et le JSON-LD`);
   }
 }
 /* 4 octodecies. Images de partage (MIGRATION.md § 9.ha) : chaque page du sitemap a la sienne
