@@ -205,7 +205,9 @@
       "nomenclature": "NGAP",
       "libelle": "Consultation très complexe dans le cadre de l’amélioration de la prise en charge des personnes avec handicap ou en perte d’autonomie",
       "nature": "acte",
-      "saisie": {},
+      "saisie": {
+        "codePrestation": "CCE"
+      },
       "tarifs": [
         {
           "secteur": "tous",
@@ -249,37 +251,8 @@
       "id": "base-g-cabinet",
       "type": "base",
       "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "non": {
-              "tous": [
-                {
-                  "q": "actes",
-                  "contient": "dossier"
-                },
-                {
-                  "q": "dossier",
-                  "egal": "apa"
-                },
-                {
-                  "q": "relation",
-                  "egal": "mt"
-                },
-                {
-                  "q": "age",
-                  "dans": [
-                    "80",
-                    "81-plus"
-                  ]
-                }
-              ]
-            }
-          }
-        ]
+        "q": "lieu",
+        "egal": "cabinet"
       },
       "code": "G",
       "raison": "Consultation au cabinet",
@@ -310,7 +283,8 @@
                 "q": "tcParcours",
                 "dans": [
                   "oriente",
-                  "exception"
+                  "exception",
+                  "non"
                 ]
               }
             ]
@@ -318,7 +292,7 @@
         ]
       },
       "code": "TCG",
-      "raison": "Téléconsultation dans le parcours de soins",
+      "raison": "Téléconsultation du médecin généraliste",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -437,7 +411,7 @@
         ]
       },
       "code": "MPH",
-      "raison": "Dossier APA (code prestation CCE)",
+      "raison": "Dossier d'allocation personnalisée d'autonomie (APA)",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -660,7 +634,7 @@
         ]
       },
       "code": "MPH",
-      "raison": "Premier certificat MDPH complet (code prestation CCE)",
+      "raison": "Premier certificat MDPH complet",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -688,7 +662,7 @@
         ]
       },
       "code": "MPH",
-      "raison": "Passage de dossier, handicap sévère (code prestation CCE)",
+      "raison": "Passage de dossier, handicap sévère",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -738,7 +712,7 @@
         ]
       },
       "code": "MPH",
-      "raison": "Dossier APA (code prestation CCE)",
+      "raison": "Dossier d'allocation personnalisée d'autonomie (APA)",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -1042,6 +1016,278 @@
       ]
     },
     {
+      "id": "ne-pas-ajouter-g-gl3-ou-mph",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "dossier",
+                "egal": "apa"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "G",
+      "raison": "GL3 ou MPH : pas de consultation G en plus",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-c",
+        "ameli-ngap-p-69-art-15-9-a-mph-3",
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-tcg-hors-parcours",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "non": {
+              "q": "relation",
+              "egal": "mt"
+            }
+          },
+          {
+            "q": "tcParcours",
+            "egal": "non"
+          }
+        ]
+      },
+      "code": "TCG",
+      "raison": "Hors parcours de soins : pas de prise en charge",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-gl1-moins-de-80-ans",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15",
+              "16-25",
+              "26-79"
+            ]
+          }
+        ]
+      },
+      "code": "GL1",
+      "raison": "Réservée aux patients de plus de 80 ans",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-a"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-gl1-hors-conditions",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "un": [
+              {
+                "q": "relation",
+                "dans": [
+                  "associe",
+                  "autre-mt",
+                  "sans-mt",
+                  "choisit"
+                ]
+              },
+              {
+                "q": "hospitDelai",
+                "egal": "plus"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "GL1",
+      "raison": "Médecin traitant, dans les 45 jours après la sortie",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-a"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ccp-teleconsultation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "actes",
+            "contient": "ccp"
+          }
+        ]
+      },
+      "code": "CCP",
+      "raison": "Consultation complexe : hors du champ de la téléconsultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-memo-telemedecine-p-1-consultations-complexes",
+        "ameli-ngap-p-32-art-14-8-consultation-complexe"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-imt-teleconsultation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "actes",
+            "contient": "imt"
+          }
+        ]
+      },
+      "code": "IMT",
+      "raison": "Très complexe, et déclaration en consultation physique",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-memo-telemedecine-p-1-consultations-complexes",
+        "ameli-ngap-p-83-art-18-2-tres-complexe",
+        "jo-convention-2024-06-04-p-18-art-18-2-declaration"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mph-teleconsultation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "actes",
+            "contient": "dossier"
+          }
+        ]
+      },
+      "code": "MPH",
+      "raison": "Consultation très complexe : hors du champ de la téléconsultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-memo-telemedecine-p-1-consultations-complexes",
+        "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "verification-gl-teleconsultation",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "80",
+              "81-plus"
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "dossier"
+                  },
+                  {
+                    "q": "dossier",
+                    "egal": "apa"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Consultation longue (GL1, GL2, GL3) en téléconsultation : aucun texte ne la prévoit ni ne l'écarte ; seule la TCG est cotée ici.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-telemedecine-p-1-consultations-complexes"
+      ]
+    },
+    {
       "id": "verification-precise-relation",
       "type": "verification",
       "si": {
@@ -1122,6 +1368,12 @@
       "si": {
         "tous": [
           {
+            "non": {
+              "q": "lieu",
+              "egal": "teleconsultation"
+            }
+          },
+          {
             "q": "actes",
             "contient": "apres-hospit"
           },
@@ -1158,6 +1410,12 @@
       "type": "verification",
       "si": {
         "tous": [
+          {
+            "non": {
+              "q": "lieu",
+              "egal": "teleconsultation"
+            }
+          },
           {
             "q": "actes",
             "contient": "dossier"
@@ -1236,6 +1494,10 @@
       "si": {
         "tous": [
           {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
             "q": "actes",
             "contient": "examen-enfant"
           },
@@ -1295,6 +1557,9 @@
           {
             "q": "age",
             "egal": "16-25"
+          },
+          {
+            "ligne": "COB"
           }
         ]
       },
@@ -1448,6 +1713,10 @@
       "si": {
         "tous": [
           {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
             "q": "actes",
             "contient": "dossier"
           },
@@ -1499,6 +1768,10 @@
       "si": {
         "tous": [
           {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
             "q": "actes",
             "contient": "dossier"
           },
@@ -1523,6 +1796,10 @@
       "type": "verification",
       "si": {
         "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
           {
             "q": "actes",
             "contient": "dossier"
@@ -1549,6 +1826,10 @@
       "si": {
         "tous": [
           {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
             "q": "actes",
             "contient": "dossier"
           },
@@ -1573,6 +1854,10 @@
       "type": "verification",
       "si": {
         "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
           {
             "q": "actes",
             "contient": "dossier"
@@ -1599,11 +1884,12 @@
       "si": {
         "ligne": "TCG"
       },
-      "raison": "Es-tu sur le même territoire que le patient ? Sauf exceptions : orientation par le SAS après l'échec d'un rendez-vous sur le territoire, zone où l'offre de soins est insuffisante.",
+      "raison": "Es-tu sur le même territoire que le patient ? Sinon, la convention l'exige sauf : patient orienté par le SAS après l'échec d'un rendez-vous en présentiel sur le territoire ; ou, toutes ensemble, patient d'une zone d'intervention prioritaire, sans organisation territoriale de télémédecine, et sans médecin traitant désigné.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-34-art-14-9-3-a-territorialite"
+        "ameli-ngap-p-34-art-14-9-3-a-territorialite",
+        "jo-convention-2024-06-04-p-135-art-87-6"
       ]
     },
     {
@@ -1631,6 +1917,1063 @@
       "statut": "en-vigueur",
       "sources": [
         "jo-convention-2024-06-04-p-135-136-art-87-7"
+      ]
+    },
+    {
+      "id": "exclusion-ccp-cob",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "CCP",
+      "retire": "COB",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "exclusion-ccp-cod",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "CCP",
+      "retire": "COD",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "exclusion-coe-ccp",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "COE",
+      "retire": "CCP",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "exclusion-imt-ccp",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "IMT",
+      "retire": "CCP",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
+        "ameli-ngap-p-67-art-15-9-a-non-cumul",
+        "ameli-ngap-p-32-art-14-8-consultation-complexe",
+        "ameli-ngap-p-83-art-18-2-tres-complexe"
+      ]
+    },
+    {
+      "id": "exclusion-mph-ccp",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MPH",
+      "retire": "CCP",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
+        "ameli-ngap-p-67-art-15-9-a-non-cumul",
+        "ameli-ngap-p-32-art-14-8-consultation-complexe",
+        "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "exclusion-imt-cob",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "IMT",
+      "retire": "COB",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "exclusion-mph-cob",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MPH",
+      "retire": "COB",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "exclusion-imt-cod",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "IMT",
+      "retire": "COD",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "exclusion-mph-cod",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MPH",
+      "retire": "COD",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-coe-et-imt",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "examenEnfant",
+                "dans": [
+                  "coe-8j",
+                  "coe-8-10m",
+                  "coe-23-25m"
+                ]
+              },
+              {
+                "q": "age",
+                "egal": "0-5"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "relation",
+                "egal": "choisit"
+              },
+              {
+                "q": "imtAld",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "COE et IMT ne se cumulent pas (NGAP, article 11 A), au même tarif : coche l'un des deux.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-coe-et-mph",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "examenEnfant",
+                "dans": [
+                  "coe-8j",
+                  "coe-8-10m",
+                  "coe-23-25m"
+                ]
+              },
+              {
+                "q": "age",
+                "egal": "0-5"
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "actes",
+                        "contient": "dossier"
+                      },
+                      {
+                        "q": "dossier",
+                        "egal": "apa"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      },
+                      {
+                        "q": "age",
+                        "dans": [
+                          "80",
+                          "81-plus"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "dossier"
+                  },
+                  {
+                    "q": "dossier",
+                    "egal": "mdph"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "dossier"
+                  },
+                  {
+                    "q": "dossier",
+                    "egal": "changement-mt"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "dossier"
+                  },
+                  {
+                    "q": "dossier",
+                    "egal": "apa"
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "relation",
+                        "dans": [
+                          "associe",
+                          "autre-mt",
+                          "sans-mt",
+                          "choisit"
+                        ]
+                      },
+                      {
+                        "q": "age",
+                        "dans": [
+                          "0-5",
+                          "6-15",
+                          "16-25",
+                          "26-79"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "COE et MPH ne se cumulent pas (NGAP, article 11 A), au même tarif : coche l'un des deux.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-gl1-et-gl2",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              },
+              {
+                "q": "hospitDelai",
+                "dans": [
+                  "30j",
+                  "45j"
+                ]
+              },
+              {
+                "un": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "autre"
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "severe"
+                      },
+                      {
+                        "q": "hospitDelai",
+                        "egal": "45j"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "GL1 et GL2 ne se cumulent pas (NGAP, article 11 A), au même tarif : coche l'un des deux.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-gl1-et-gl3",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              },
+              {
+                "q": "hospitDelai",
+                "dans": [
+                  "30j",
+                  "45j"
+                ]
+              },
+              {
+                "un": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "autre"
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "severe"
+                      },
+                      {
+                        "q": "hospitDelai",
+                        "egal": "45j"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "dossier"
+                  },
+                  {
+                    "q": "dossier",
+                    "egal": "apa"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "80",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "GL1 et GL3 ne se cumulent pas (NGAP, article 11 A), au même tarif : coche l'un des deux.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-gl1-et-mph",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              },
+              {
+                "q": "hospitDelai",
+                "dans": [
+                  "30j",
+                  "45j"
+                ]
+              },
+              {
+                "un": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "autre"
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "severe"
+                      },
+                      {
+                        "q": "hospitDelai",
+                        "egal": "45j"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "actes",
+                        "contient": "dossier"
+                      },
+                      {
+                        "q": "dossier",
+                        "egal": "apa"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      },
+                      {
+                        "q": "age",
+                        "dans": [
+                          "80",
+                          "81-plus"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "dossier"
+                  },
+                  {
+                    "q": "dossier",
+                    "egal": "mdph"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "dossier"
+                  },
+                  {
+                    "q": "dossier",
+                    "egal": "changement-mt"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "dossier"
+                  },
+                  {
+                    "q": "dossier",
+                    "egal": "apa"
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "relation",
+                        "dans": [
+                          "associe",
+                          "autre-mt",
+                          "sans-mt",
+                          "choisit"
+                        ]
+                      },
+                      {
+                        "q": "age",
+                        "dans": [
+                          "0-5",
+                          "6-15",
+                          "16-25",
+                          "26-79"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "GL1 et MPH ne se cumulent pas (NGAP, article 11 A), au même tarif : coche l'un des deux.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-gl2-et-gl3",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "dossier"
+                  },
+                  {
+                    "q": "dossier",
+                    "egal": "apa"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "80",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "GL2 et GL3 ne se cumulent pas (NGAP, article 11 A), au même tarif : coche l'un des deux.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-gl2-et-mph",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "actes",
+                        "contient": "dossier"
+                      },
+                      {
+                        "q": "dossier",
+                        "egal": "apa"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      },
+                      {
+                        "q": "age",
+                        "dans": [
+                          "80",
+                          "81-plus"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "dossier"
+                  },
+                  {
+                    "q": "dossier",
+                    "egal": "mdph"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "dossier"
+                  },
+                  {
+                    "q": "dossier",
+                    "egal": "changement-mt"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "dossier"
+                  },
+                  {
+                    "q": "dossier",
+                    "egal": "apa"
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "relation",
+                        "dans": [
+                          "associe",
+                          "autre-mt",
+                          "sans-mt",
+                          "choisit"
+                        ]
+                      },
+                      {
+                        "q": "age",
+                        "dans": [
+                          "0-5",
+                          "6-15",
+                          "16-25",
+                          "26-79"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "GL2 et MPH ne se cumulent pas (NGAP, article 11 A), au même tarif : coche l'un des deux.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-imt-et-mph",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "relation",
+                "egal": "choisit"
+              },
+              {
+                "q": "imtAld",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "actes",
+                        "contient": "dossier"
+                      },
+                      {
+                        "q": "dossier",
+                        "egal": "apa"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      },
+                      {
+                        "q": "age",
+                        "dans": [
+                          "80",
+                          "81-plus"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "dossier"
+                  },
+                  {
+                    "q": "dossier",
+                    "egal": "mdph"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "dossier"
+                  },
+                  {
+                    "q": "dossier",
+                    "egal": "changement-mt"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "dossier"
+                  },
+                  {
+                    "q": "dossier",
+                    "egal": "apa"
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "relation",
+                        "dans": [
+                          "associe",
+                          "autre-mt",
+                          "sans-mt",
+                          "choisit"
+                        ]
+                      },
+                      {
+                        "q": "age",
+                        "dans": [
+                          "0-5",
+                          "6-15",
+                          "16-25",
+                          "26-79"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "IMT et MPH ne se cumulent pas (NGAP, articles 11 A, 15.9 et 18.2), au même tarif : coche l'un des deux.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
+        "ameli-ngap-p-67-art-15-9-a-non-cumul",
+        "ameli-ngap-p-83-art-18-2-tres-complexe",
+        "ameli-ngap-p-67-68-art-15-9-a-mph"
       ]
     }
   ]

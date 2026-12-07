@@ -10,6 +10,15 @@
       "extrait": "Téléconsultation du médecin traitant | 6 ans et plus | TCG = 25 € | TC = 23 €",
       "version": "2026-01-01",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-telemedecine-p-1-consultations-complexes",
+      "document": "ameli-memo-telemedecine",
+      "localisation": "Page 1, texte sous le titre, deuxième phrase",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "Les consultations complexes, très complexes et l’avis ponctuel de consultant, par leur nature, ne rentrent pas dans le champ de la téléconsultation.",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
     }
   ]
 }

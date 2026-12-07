@@ -399,6 +399,51 @@
       "releveLe": "2026-12-07"
     },
     {
+      "id": "ameli-ngap-p-15-art-11-a",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 11, A (actes effectués dans la même séance qu’une consultation), premier et deuxième alinéas, p. 15",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=15",
+      "extrait": "Les honoraires de la consultation et de la visite ne se cumulent pas avec ceux d'autres actes exécutés au cours de la même séance, sauf exception prévue ci-dessous. Par extension, les majorations prévues à la NGAP ne peuvent pas être appliquées à des actes techniques figurant à la CCAM et les modificateurs prévus au chapitre 19.03 de la CCAM ne peuvent pas être appliqués aux actes relevant de la NGAP. Seul l'acte dont les honoraires sont les plus élevés est noté sur la feuille de maladie.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-32-art-14-8-consultation-complexe",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.8, sixième alinéa (« Cette consultation complexe… »), p. 32",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=32",
+      "extrait": "Cette consultation complexe ne se cumule ni avec la majoration prévue à l'article 2 bis (MPC), ni avec la facturation d'une majoration de coordination au sens de l'article 16.2 et de l’annexe 11 de la convention nationale organisant les rapports entre les médecins libéraux et l'Assurance Maladie approuvée par arrêté du 20 octobre 2016.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.8, A, a (consultations complexes), alinéa « Les consultations complexes et/ou très complexes ne se cumulent pas entre elles… », p. 54",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=54",
+      "extrait": "Les consultations complexes et/ou très complexes ne se cumulent pas entre elles et ne sont pas facturables avec une majoration complexe ou très complexe.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-67-art-15-9-a-non-cumul",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.9, a (consultations très complexes), alinéa « Les consultations complexes et/ou très complexes ne se cumulent pas entre elles… », p. 67",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=67",
+      "extrait": "Les consultations complexes et/ou très complexes ne se cumulent pas entre elles et ne sont pas facturables avec une majoration complexe ou très complexe.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-83-art-18-2-tres-complexe",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 18.2, phrases « Cette consultation très complexe… » et « Elle n’ouvre pas droit… », p. 83",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=83",
+      "extrait": "Cette consultation très complexe ne se cumule pas avec la facturation d'une majoration de coordination au sens de l’article 2bis. Elle n'ouvre pas droit aux majorations pédiatriques (article 14.6 de la NGAP) et à la majoration pour la prise en charge des enfants jusqu'à 6 ans par le médecin généraliste (article 14.7 de la NGAP).",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
       "id": "ameli-ngap-p-77-art-16",
       "document": "ameli-ngap",
       "localisation": "Première partie, article 16, premier alinéa, p. 77",

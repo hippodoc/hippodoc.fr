@@ -21,6 +21,15 @@
       "releveLe": "2026-12-07"
     },
     {
+      "id": "jo-convention-2024-06-04-p-18-art-18-2-declaration",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 18-2 (les modalités de choix du médecin traitant), troisième alinéa, deux premières phrases, page 18 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=18",
+      "extrait": "L’Assurance maladie a mis en œuvre une procédure simple pour permettre aux assurés de choisir leur médecin traitant : elle se formalise par une déclaration en ligne remplie par le médecin avec l’accord du patient ou l’établissement d’un document \"Déclaration de choix du médecin traitant\", cosigné par l’assuré ou son représentant et le médecin. Cette déclaration s’effectue obligatoirement lors d’une consultation physique, elle ne peut pas être réalisée en téléconsultation.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
       "id": "jo-convention-2024-06-04-p-18-19-art-18-3",
       "document": "jo-convention-2024-06-04",
       "localisation": "Convention, article 18-3 (les médecins assimilés au médecin traitant), page 18 et 19 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
@@ -89,6 +98,15 @@
       "localisation": "Convention, article 87-4 (les exceptions au parcours de soins), page 134 et 135 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
       "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=134",
       "extrait": "Les patients relevant des situations suivantes sont exonérés du respect du parcours de soins coordonné : patients âgés de moins de 16 ans ; patients recourant à une spécialité en accès direct spécifique ; patients ne disposant pas de médecin traitant désigné ou dont le médecin traitant n’est pas disponible dans le délai compatible avec leur état de santé ; patients en situation d’urgence, telle que définie au 2° de l’article R. 160-6 du code de la sécurité sociale ; patients résidant en établissement pour personnes âgées dépendantes ou établissements accueillant ou accompagnant des personnes adultes handicapées, souvent éloignées de leur domicile initial ; patients écroués. Dans ces situations, le recours aux téléconsultations doit être organisé dans un cadre territorial par les communautés professionnelles territoriales de santé (CPTS), équipes de soins primaires (ESP), équipes de soins spécialisés (ESS), maisons de santé pluriprofessionnelles (MSP) du territoire ou une organisation territoriale de téléconsultation validée et référencée par la CPL.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-135-art-87-6",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 87-6 (exception au principe de territorialité), page 135 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=135",
+      "extrait": "L’exigence du respect du principe de territorialité pour recourir à la téléconsultation ne s’applique pas : Pour les patients résidant dans les zones d’intervention prioritaire (ZIP) ; En l’absence d’organisation territoriale de télémédecine telle que prévue au X ; Pour les téléconsultations de médecine générale, pour les patients n’ayant pas de médecin traitant désigné. Ces conditions sont cumulatives. Par ailleurs, ce principe de territorialité ne s’applique pas pour les patients orientés par le régulateur du service d’accès aux soins (SAS) en cas d’échec d’une prise de rendez-vous en présentiel sur le territoire.",
       "version": "2024-06-04",
       "releveLe": "2026-12-07"
     },

@@ -383,7 +383,7 @@
         }
       ],
       "defaut": "a-preciser",
-      "aide": "Remplaçant : tu factures comme le médecin que tu remplaces, qui est son médecin traitant ; pas de MCG (convention, art. 10-4 et 18-3).",
+      "aide": "Remplaçant : si le médecin que tu remplaces est son médecin traitant, choisis « le mien, ou celui du médecin que je remplace » ; tu factures comme lui, sans MCG (convention, art. 10-4 et 18-3).",
       "sources": [
         "jo-convention-2024-06-04-p-9-art-10-4",
         "jo-convention-2024-06-04-p-18-19-art-18-3",

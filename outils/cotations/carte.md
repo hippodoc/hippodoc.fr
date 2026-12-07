@@ -529,7 +529,7 @@ IK : ligne quand elles sont dues (§ 3, « Les IK ») ; montants ci-dessous sans
 | C1 | `relation` = `mt`, adulte | **TCG = 25,00 €** | ? territorialité | NGAP p. 34-35 ; JO p. 171 ; TLM p. 1 ; JO p. 134 |
 | C2 | `relation` ≠ `mt`, `tcParcours` = `oriente` ou `exception` | **TCG = 25,00 €** | ? territorialité ; ? « un seuil maximal d'actes réalisés en téléconsultation à hauteur de 20 % du volume d'activité globale conventionnée », qui ne vaut pas pour « les téléconsultations du médecin traitant auprès de sa patientèle médecin traitant » | JO p. 134-136 |
 | C3 | `tcParcours` = `non` | **non couvert** : pas de prise en charge | ⊘ TCG (« Le respect cumulatif des principes prévus au présent article conditionne la prise en charge de la téléconsultation ») | JO p. 134 |
-| C4 | `tcParcours` = `a-preciser` (ou `relation` = `a-preciser`) | aucune ligne | ? « Précise : patient orienté par son médecin traitant, exception, ou ni l'un ni l'autre ? » | JO p. 134 |
+| C4 | `tcParcours` = `a-preciser` | aucune ligne | ? « Précise : patient orienté par son médecin traitant, exception, ou ni l'un ni l'autre ? » (la relation ne décide pas de TCG : l'orientation par le médecin traitant suffit, JO p. 134, art. 87-3, 1 ; relecture de la famille 1 de la tâche 5) | JO p. 134 |
 | C5 | C1 ou C2, moins de 6 ans | **TCG + MEG = 30,00 €** | — | TLM p. 1 (« TCG (25 €) + MEG (5 €) = 30 € ») |
 | C6 | C2, 81 ans et plus, `sans-mt`, S1 | **TCG + MOP = 30,00 €** | autres relations, 80 ans : comme A5 à A9 | NGAP p. 48 (« consultations, téléconsultations ou visites ») |
 | C7 | C2, `autre-mt`, `adresseParMt` = oui | **TCG + MCG = 30,00 €** | — | NGAP p. 35 (« Ces actes ouvrent droit aux autres majorations applicables à une consultation de référence ou coordonnée ») ; NGAP p. 7 |
