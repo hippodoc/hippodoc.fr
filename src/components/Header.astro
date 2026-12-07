@@ -5,10 +5,10 @@ import { APP_URL } from '@/lib/site';
 /**
  * En-tête du site : la pastille de la DA 2026, sur toutes les pages depuis la
  * phase 5a (MIGRATION.md § 9.ed). Il n'y a plus de copie à tenir en double.
- * Quatre entrées + menu « Ressources » 100 % CSS (survol et focus-within, liens
- * toujours dans le HTML), tiroir mobile 100 % CSS piloté par la case
- * `#mobile-menu-toggle` (dont dépend aussi la bannière cookies), `data-ph` et
- * `data-track` de la SPA source.
+ * Cinq entrées, dont la liste « Outils gratuits » 100 % CSS (survol et
+ * focus-within, liens toujours dans le HTML), tiroir mobile 100 % CSS piloté
+ * par la case `#mobile-menu-toggle` (dont dépend aussi la bannière cookies),
+ * `data-ph` et `data-track` de la SPA source.
  * Habillage dans src/styles/da.css (classes `hd-*`), sans classe Tailwind. La
  * classe `da` de <body> (posée par BaseLayout sur toutes les pages) porte les
  * jetons ; `da-bloc` marque un bloc de la DA et reçoit la typographie.
@@ -17,27 +17,38 @@ import { APP_URL } from '@/lib/site';
  * ScriptTiroir.astro, que Footer.astro rend après le pied : une page qui rend
  * cet en-tête rend donc aussi Footer.astro (`node scripts/verify-site.mjs`
  * échoue sinon).
- * Menu (MIGRATION.md § 9.gj, d'après les clics de 90 jours) : « Comment ça
+ * Menu (MIGRATION.md § 9.il, 7 décembre 2026 ; avant, § 9.gj) : « Comment ça
  * marche » (/#sous-la-surface) et « Pour qui » (/#parcours), deux ancres de
- * l'accueil qui marchent depuis toutes les pages ; « Simulateur », sorti du
- * menu Ressources (autant cliqué que les tarifs) ; « Tarifs », vers la page
- * /tarifs (l'ancre /#pricing de l'accueil reste, pour la FAQ).
- * Ressources : un titre et une ligne d'explication par lien ; « Qui sommes-nous »
- * est passé dans le pied.
- * Tiroir (§ 9.gk), sous 960 px : en haut, la copie de la pastille (le mot à la
- * même place, la croix à la place du bouton du menu) ; le simulateur en carte
- * (ciel et soleil, le motif du Super-Net) ; « Comment ça marche », « Pour qui »
- * et « Tarifs » dans une feuille à lignes ; les ressources, avec leur ligne
- * d'explication, dans une seconde ; en bas, l'essai sur toute la largeur et
- * « Déjà un compte ? Se connecter ». Sous 600 px, la pastille s'ouvre vers le
- * bas jusqu'à couvrir l'écran ; de 600 à 959 px, un panneau à droite.
+ * l'accueil qui marchent depuis toutes les pages ; « Tarifs », vers la page
+ * /tarifs (l'ancre /#pricing de l'accueil reste, pour la FAQ) ; la liste
+ * « Outils gratuits » ; « Blog ». « Ressources » a disparu : le simulateur, le
+ * guide des déclarations et le guide du remplaçant sont dans la liste, la
+ * calculette et la FAQ dans le pied (la calculette aussi sur /outils).
+ * Outils gratuits : un titre et une ligne d'explication par lien, le simulateur
+ * en tête, « Tous les outils » (/outils) en dernier ; tout autre lien de la
+ * liste mène à un outil en ligne de /outils (`verify-site.mjs`, « 4 novodecies »).
+ * Fermée, la liste n'est que transparente et sans clic : un lecteur d'écran y
+ * lit ses liens. Échap ne la ferme pas (aucun script). Si le simulateur perd
+ * des visites, il reprend dans la barre la place de « Pour qui » (conception
+ * du 7 décembre 2026, § 6).
+ * Tiroir (§ 9.gk, § 9.il), sous 960 px : en haut, la copie de la pastille (le
+ * mot à la même place, la croix à la place du bouton du menu) ; le simulateur
+ * en carte (ciel et soleil, le motif du Super-Net) ; « Comment ça marche »,
+ * « Pour qui », « Tarifs » et « Blog » dans une feuille à lignes ; sous
+ * « Outils gratuits », les autres outils de la liste, dans son ordre et avec
+ * leur ligne d'explication, dans une seconde ; en bas, l'essai sur toute la
+ * largeur et « Déjà un compte ? Se connecter ». Sous 600 px, la pastille
+ * s'ouvre vers le bas jusqu'à couvrir l'écran ; de 600 à 959 px, un panneau à
+ * droite.
  * Connexion (une bonne part des visites vient d'abonnés qui se connectent) :
  * en toutes lettres à partir de 600 px ; de 360 à 599 px, une pastille ronde à
  * l'icône de compte, nommée « Connexion », à côté du bouton d'essai ; sous
  * 360 px, faute de place, dans le tiroir seulement.
- * Page en cours : `aria-current="page"` sur le lien de la page exacte ; le bouton
- * « Ressources » prend la couleur de marque sur ses pages et leurs sous-pages
- * (articles du blog, pages du guide des déclarations).
+ * Page en cours : `aria-current="page"` sur le lien de la page exacte ; le
+ * bouton « Outils gratuits » prend la couleur de marque (`is-current`) sur les
+ * pages des outils et leurs sous-pages (/outils, /simulateur, le guide des
+ * déclarations, la licence de remplacement et ses fiches, /guide), le lien
+ * « Blog » sur les articles et les pages de thème.
  * Logo : le mot seul, « Hippo » puis « doc » dans la police du site, sans l'icône
  * au trait (décision du propriétaire, 10 novembre 2026). Le lien, son nom
  * accessible et le texte « Hippodoc » ne changent pas.
@@ -50,29 +61,41 @@ import { APP_URL } from '@/lib/site';
 const navItems = [
   { href: '/#sous-la-surface', label: 'Comment ça marche', ph: 'landing_nav_comment_ca_marche' },
   { href: '/#parcours', label: 'Pour qui', ph: 'landing_nav_pour_qui' },
-  { href: '/simulateur', label: 'Simulateur', ph: 'landing_nav_simulateur' },
   { href: '/tarifs', label: 'Tarifs', ph: 'landing_nav_pricing' },
 ];
+const BLOG = { href: '/blog', label: 'Blog', ph: 'landing_resource_blog' };
 
-/* `desc` : la ligne sous le titre, dans le menu de l'ordinateur et dans le tiroir. */
-const resourceItems = [
+/* Le simulateur : premier outil de la liste sur ordinateur, carte en tête du
+   tiroir (même adresse, même `data-ph`). */
+const SIMULATEUR = { href: '/simulateur', label: 'Simulateur Super-Net', ph: 'landing_nav_simulateur' };
+const SIMULATEUR_DESC = 'Gratuit, en 2\u00a0minutes\u00a0: ce qu’il te reste vraiment';
+
+/* La liste « Outils gratuits » (§ 9.il), dans le même ordre sur ordinateur et
+   dans le tiroir. `desc` : la ligne sous le titre. Tout lien de la liste, hors
+   /outils, mène à un outil en ligne de /outils (`verify-site.mjs`,
+   « 4 novodecies »). `tous` : le dernier lien, vers la page de tous les outils. */
+const outilsItems = [
+  { ...SIMULATEUR, desc: 'Ce qu’il te reste vraiment, en 2\u00a0minutes' },
+  { href: '/guide-declarations', label: 'Guide des déclarations', desc: '2035, 2042-C PRO, DSFU\u00a0: la bonne case', ph: 'landing_resource_guide-declarations' },
+  { href: '/licence-remplacement', label: 'Licence de remplacement', desc: 'Ton conseil de l’Ordre, fac par fac', ph: 'landing_resource_licence-remplacement' },
   { href: '/guide', label: 'Guide du remplaçant', desc: 'PDF offert\u00a0: licence, contrat, cotisations', ph: 'landing_resource_guide-remplacant' },
-  { href: '/guide-declarations', label: 'Guide des déclarations', desc: '2035, 2042-C PRO et DSFU expliquées', ph: 'landing_resource_guide-declarations' },
-  { href: '/guide-declarations/calculette', label: 'Calculette fiscale', desc: 'Ta 2035 reportée en 2042-C PRO et DSFU', ph: 'landing_resource_calculette' },
-  { href: '/blog', label: 'Blog', desc: 'Conseils pour médecins remplaçants', ph: 'landing_resource_blog' },
-  { href: '/faq', label: 'FAQ', desc: 'Toutes les réponses sur Hippodoc', ph: 'landing_resource_faq' },
+  { href: '/outils', label: 'Tous les outils', desc: 'La calculette fiscale, et ceux qui arrivent', ph: 'landing_resource_outils', tous: true },
 ];
 
-/* Tiroir (§ 9.gk) : le simulateur en carte, en tête ; les trois autres entrées
-   du menu dans une feuille à lignes ; les ressources dans une seconde feuille. */
-const SIMULATEUR = navItems.find((item) => item.href === '/simulateur')!;
-const SIMULATEUR_DESC = 'Gratuit, en 2\u00a0minutes\u00a0: ce qu’il te reste vraiment';
-const principaux = navItems.filter((item) => item !== SIMULATEUR);
+/* Tiroir (§ 9.gk, § 9.il) : le simulateur en carte, en tête ; les trois entrées
+   de la barre et le blog dans une feuille à lignes ; les autres outils dans une
+   seconde feuille. */
+const principaux = [...navItems, BLOG];
+const outilsTiroir = outilsItems.filter((item) => item.href !== SIMULATEUR.href);
 const phMobile = (ph: string) => `landing_mobile_${ph.replace('landing_', '')}`;
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const pageEnCours = (href: string) => (currentPath === href ? 'page' : undefined);
-const dansRessources = resourceItems.some((item) => currentPath === item.href || currentPath.startsWith(`${item.href}/`));
+const sousPage = (prefixe: string) => currentPath === prefixe || currentPath.startsWith(`${prefixe}/`);
+/* Le bouton « Outils gratuits » prend la couleur de marque sur les pages des
+   outils et leurs sous-pages ; le lien « Blog », sur les articles et les thèmes. */
+const dansOutils = ['/outils', '/simulateur', '/guide-declarations', '/licence-remplacement', '/guide'].some(sousPage);
+const dansBlog = currentPath.startsWith(`${BLOG.href}/`);
 ---
 
 <header class="hd da-bloc">
@@ -96,25 +119,31 @@ const dansRessources = resourceItems.some((item) => currentPath === item.href ||
         <a href={item.href} data-ph={item.ph} aria-current={pageEnCours(item.href)} class:list={[!item.label.includes(' ') && 'hd-mot']}>{item.label}</a>
       ))}
 
+      {/* La liste reste dans le HTML et dans l'arbre d'accessibilité, même
+           fermée : elle n'est alors que transparente et sans clic (voir
+           da.css). Un lecteur d'écran y lit ses liens ; le focus d'un de ses
+           liens l'ouvre. */}
       <div class="hd-res">
         <button
           type="button"
-          class:list={['hd-res-btn', dansRessources && 'is-current']}
-          data-ph="landing_nav_resources"
+          class:list={['hd-res-btn', dansOutils && 'is-current']}
+          data-ph="landing_nav_outils"
         >
-          Ressources
+          Outils gratuits
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <div class="hd-res-pop">
           <div class="hd-res-menu">
-            {resourceItems.map((item) => (
-              <a href={item.href} data-ph={item.ph} aria-current={pageEnCours(item.href)}>
-                <span class="hd-res-t">{item.label}</span> <span class="hd-res-d">{item.desc}</span>
+            {outilsItems.map((item) => (
+              <a href={item.href} data-ph={item.ph} aria-current={pageEnCours(item.href)} class:list={[item.tous && 'hd-res-tous']}>
+                <span class="hd-res-t">{item.label}{item.tous && <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>}</span> <span class="hd-res-d">{item.desc}</span>
               </a>
             ))}
           </div>
         </div>
       </div>
+
+      <a href={BLOG.href} data-ph={BLOG.ph} aria-current={pageEnCours(BLOG.href)} class:list={['hd-mot', dansBlog && 'is-current']}>{BLOG.label}</a>
     </nav>
 
     <div class="hd-end">
@@ -153,7 +182,7 @@ const dansRessources = resourceItems.some((item) => currentPath === item.href ||
       </div>
       <nav class="hd-drawer-nav" aria-label="Navigation mobile">
         <a href={SIMULATEUR.href} data-ph={phMobile(SIMULATEUR.ph)} aria-current={pageEnCours(SIMULATEUR.href)} style="--i:0" class="hd-item hd-vedette">
-          <span class="hd-vedette-t">Simulateur Super-Net</span> <span class="hd-vedette-d">{SIMULATEUR_DESC}</span>
+          <span class="hd-vedette-t">{SIMULATEUR.label}</span> <span class="hd-vedette-d">{SIMULATEUR_DESC}</span>
           <span class="hd-vedette-fl" aria-hidden="true"><svg class="hd-chev hd-chev-fl" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
         </a>
         <ul role="list" style="--i:1" class="hd-item hd-feuille">
@@ -161,9 +190,9 @@ const dansRessources = resourceItems.some((item) => currentPath === item.href ||
             <li><a href={item.href} data-ph={phMobile(item.ph)} aria-current={pageEnCours(item.href)} class="hd-ligne"><span class="hd-ligne-t">{item.label}</span> <svg class="hd-chev" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
           ))}
         </ul>
-        <p style="--i:2" class="hd-item hd-drawer-label">Ressources</p>
+        <p style="--i:2" class="hd-item hd-drawer-label">Outils gratuits</p>
         <ul role="list" style="--i:3" class="hd-item hd-feuille">
-          {resourceItems.map((item) => (
+          {outilsTiroir.map((item) => (
             <li><a href={item.href} data-ph={phMobile(item.ph)} aria-current={pageEnCours(item.href)} class="hd-ligne hd-ligne-2"><span class="hd-ligne-txt"><span class="hd-ligne-t">{item.label}</span> <span class="hd-ligne-d">{item.desc}</span></span> <svg class="hd-chev" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
           ))}
         </ul>

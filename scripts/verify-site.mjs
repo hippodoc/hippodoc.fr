@@ -610,18 +610,19 @@ if (motsAccueil < MOTS_ACCUEIL_MIN) {
 // les ressources avec leur ligne d'explication, l'essai puis « Se connecter ».
 // Logo et bouton « Ressources » nommés en § 9.hw (1er décembre 2026) : ils
 // étaient les deux seuls contrôles de l'en-tête relevés sans nom stable.
+// § 9.il (7 décembre 2026) : Ressources remplacé par Outils gratuits et Blog.
 const MESURE_ENTETE_PIED = [
   'header : a | / | landing_nav_logo |  |  | Hippodoc',
   'header : a | /#sous-la-surface | landing_nav_comment_ca_marche |  |  | Comment ça marche',
   'header : a | /#parcours | landing_nav_pour_qui |  |  | Pour qui',
-  'header : a | /simulateur | landing_nav_simulateur |  |  | Simulateur',
   'header : a | /tarifs | landing_nav_pricing |  |  | Tarifs',
-  'header : button |  | landing_nav_resources |  |  | Ressources',
+  'header : button |  | landing_nav_outils |  |  | Outils gratuits',
+  'header : a | /simulateur | landing_nav_simulateur |  |  | Simulateur Super-Net Ce qu’il te reste vraiment, en 2 minutes',
+  'header : a | /guide-declarations | landing_resource_guide-declarations |  |  | Guide des déclarations 2035, 2042-C PRO, DSFU : la bonne case',
+  'header : a | /licence-remplacement | landing_resource_licence-remplacement |  |  | Licence de remplacement Ton conseil de l’Ordre, fac par fac',
   'header : a | /guide | landing_resource_guide-remplacant |  |  | Guide du remplaçant PDF offert : licence, contrat, cotisations',
-  'header : a | /guide-declarations | landing_resource_guide-declarations |  |  | Guide des déclarations 2035, 2042-C PRO et DSFU expliquées',
-  'header : a | /guide-declarations/calculette | landing_resource_calculette |  |  | Calculette fiscale Ta 2035 reportée en 2042-C PRO et DSFU',
-  'header : a | /blog | landing_resource_blog |  |  | Blog Conseils pour médecins remplaçants',
-  'header : a | /faq | landing_resource_faq |  |  | FAQ Toutes les réponses sur Hippodoc',
+  'header : a | /outils | landing_resource_outils |  |  | Tous les outils La calculette fiscale, et ceux qui arrivent',
+  'header : a | /blog | landing_resource_blog |  |  | Blog',
   'header : a | https://app.hippodoc.fr/auth | landing_login_header |  |  | Connexion',
   'header : a | https://app.hippodoc.fr/auth | landing_login_header_mobile |  |  | Connexion',
   'header : a | https://app.hippodoc.fr/auth?tab=signup |  | cta_signup_header |  | Essai gratuit 30j',
@@ -631,11 +632,11 @@ const MESURE_ENTETE_PIED = [
   'header : a | /#sous-la-surface | landing_mobile_nav_comment_ca_marche |  |  | Comment ça marche',
   'header : a | /#parcours | landing_mobile_nav_pour_qui |  |  | Pour qui',
   'header : a | /tarifs | landing_mobile_nav_pricing |  |  | Tarifs',
+  'header : a | /blog | landing_mobile_resource_blog |  |  | Blog',
+  'header : a | /guide-declarations | landing_mobile_resource_guide-declarations |  |  | Guide des déclarations 2035, 2042-C PRO, DSFU : la bonne case',
+  'header : a | /licence-remplacement | landing_mobile_resource_licence-remplacement |  |  | Licence de remplacement Ton conseil de l’Ordre, fac par fac',
   'header : a | /guide | landing_mobile_resource_guide-remplacant |  |  | Guide du remplaçant PDF offert : licence, contrat, cotisations',
-  'header : a | /guide-declarations | landing_mobile_resource_guide-declarations |  |  | Guide des déclarations 2035, 2042-C PRO et DSFU expliquées',
-  'header : a | /guide-declarations/calculette | landing_mobile_resource_calculette |  |  | Calculette fiscale Ta 2035 reportée en 2042-C PRO et DSFU',
-  'header : a | /blog | landing_mobile_resource_blog |  |  | Blog Conseils pour médecins remplaçants',
-  'header : a | /faq | landing_mobile_resource_faq |  |  | FAQ Toutes les réponses sur Hippodoc',
+  'header : a | /outils | landing_mobile_resource_outils |  |  | Tous les outils La calculette fiscale, et ceux qui arrivent',
   'header : a | https://app.hippodoc.fr/auth?tab=signup |  | cta_signup_header_mobile |  | Essai gratuit 30 jours',
   'header : a | https://app.hippodoc.fr/auth | landing_mobile_login |  |  | Se connecter',
   'footer : a | / | landing_footer_home |  |  | Hippodoc',
@@ -644,15 +645,17 @@ const MESURE_ENTETE_PIED = [
   'footer : a | https://www.instagram.com/hippodoc.fr/ | landing_footer_instagram |  |  | Instagram',
   'footer : a | /#sous-la-surface | landing_footer_comment-ca-marche |  |  | Comment ça marche',
   'footer : a | /#parcours | landing_footer_pour-qui |  |  | Pour qui',
-  'footer : a | /simulateur | landing_footer_simulateur |  |  | Simulateur Super-Net',
   'footer : a | /tarifs | landing_footer_tarifs |  |  | Tarifs',
-  'footer : a | /comparatif | landing_footer_comparatif |  |  | Comparatif des logiciels',
-  'footer : a | /guide-declarations | landing_footer_guide-declarations |  |  | Guide des déclarations',
-  'footer : a | /guide | landing_footer_guide-remplacant |  |  | Guide du remplaçant (PDF)',
-  'footer : a | /guide-declarations/calculette | landing_footer_calculette |  |  | Calculette fiscale',
-  'footer : a | /blog | landing_footer_blog |  |  | Blog',
   'footer : a | /faq | landing_footer_faq |  |  | FAQ',
+  'footer : a | /comparatif | landing_footer_comparatif |  |  | Comparatif des logiciels',
+  'footer : a | /simulateur | landing_footer_simulateur |  |  | Simulateur Super-Net',
+  'footer : a | /guide-declarations | landing_footer_guide-declarations |  |  | Guide des déclarations',
+  'footer : a | /guide-declarations/calculette | landing_footer_calculette |  |  | Calculette fiscale',
+  'footer : a | /licence-remplacement | landing_footer_licence-remplacement |  |  | Licence de remplacement',
+  'footer : a | /guide | landing_footer_guide-remplacant |  |  | Guide du remplaçant (PDF)',
+  'footer : a | /outils | landing_footer_outils |  |  | Tous les outils',
   'footer : a | /qui-sommes-nous | landing_footer_qui-sommes-nous |  |  | Qui sommes-nous ?',
+  'footer : a | /blog | landing_footer_blog |  |  | Blog',
   'footer : a | mailto:contact@hippodoc.fr | landing_footer_email |  |  | contact@hippodoc.fr',
   'footer : a | tel:+33756898961 | landing_footer_phone |  |  | 07 56 89 89 61',
   'footer : a | /mentions-legales | landing_footer_mentions-legales |  |  | Mentions légales',
@@ -1932,9 +1935,11 @@ for (const url of urls) {
      - le <main> n'a pas exactement un bouton jaune (`btn-brand`, celui du simulateur) ;
      - un <a> ou un <button> du <main> n'a ni `data-ph` ni `data-track` ;
      - llms.txt ne cite pas /outils ;
-     - un article voisin d'un outil (`articlesVoisins` du registre) n'existe pas.
-   La liste « Outils gratuits » de l'en-tête n'y est pas encore comparée : elle n'existe pas
-   encore (le menu a toujours « Ressources »). */
+     - un article voisin d'un outil (`articlesVoisins` du registre) n'existe pas ;
+     - un lien de la liste « Outils gratuits » de l'en-tête (`.hd-res-menu a`), hors /outils,
+       n'a pas pour adresse celle d'un élément `data-etat="en-ligne"` de /outils (le menu ne
+       mène qu'à des outils en ligne), ou la liste ne mène pas à /outils. L'en-tête est le même
+       sur toutes les pages (« 4 quater bis ») : celui de /outils suffit. */
 {
   const avant = errors.length;
   const fichierOutils = resolve(dist, 'outils/index.html');
@@ -1958,6 +1963,7 @@ for (const url of urls) {
       return h.slice(debut);
     };
     const enLigne = [];
+    const hrefsEnLigne = new Set();
     let enPreparation = 0;
     for (const m of main.matchAll(/<([a-z][a-z0-9-]*)\b[^>]*\bdata-etat="([^"]*)"[^>]*>/gi)) {
       const el = elementEntier(main, m.index);
@@ -1969,6 +1975,7 @@ for (const url of urls) {
         const chemin = href.replace(SITE, '').split(/[?#]/)[0].replace(/\/$/, '') || '/';
         if (!cheminsSitemap.has(chemin)) fail(`outils : la ligne « ${outil} » mène à ${href}, qui n'est pas une page du sitemap`);
         enLigne.push(`${SITE}${chemin === '/' ? '' : chemin}`);
+        hrefsEnLigne.add(href);
       } else if (m[2] === 'en-preparation') {
         enPreparation++;
         if (/<a\b/i.test(el)) fail(`outils : la ligne « ${outil} » est en préparation et contient un lien`);
@@ -1994,7 +2001,17 @@ for (const url of urls) {
         if (!existsSync(resolve(root, 'src/content/blog', `${slug}.md`))) fail(`outils : src/data/outils.ts cite l'article voisin « ${slug} », qui n'existe pas`);
       }
     }
-    if (errors.length === avant) console.log(`Outils : ${enLigne.length} en ligne, ${enPreparation} en préparation, mêmes adresses dans la page et le JSON-LD`);
+    // La liste « Outils gratuits » de l'en-tête (§ 9.il) : des outils en ligne, puis /outils.
+    const debutMenu = html.search(/<div\b[^>]*\sclass="hd-res-menu\b/);
+    const liensMenu = debutMenu < 0 ? [] : [...elementEntier(html, debutMenu).matchAll(/<a\b[^>]*\shref="([^"]*)"/gi)].map((m) => m[1]);
+    if (!liensMenu.length) fail(`outils : la liste « Outils gratuits » de l'en-tête (.hd-res-menu) est introuvable ou sans lien`);
+    else {
+      if (!liensMenu.includes('/outils')) fail(`outils : la liste « Outils gratuits » de l'en-tête ne mène pas à /outils (${liensMenu.join(', ')})`);
+      for (const href of liensMenu.filter((h) => h !== '/outils')) {
+        if (!hrefsEnLigne.has(href)) fail(`outils : la liste « Outils gratuits » de l'en-tête mène à ${href}, qui n'est l'adresse d'aucun outil en ligne de /outils (${[...hrefsEnLigne].join(', ')})`);
+      }
+    }
+    if (errors.length === avant) console.log(`Outils : ${enLigne.length} en ligne, ${enPreparation} en préparation, mêmes adresses dans la page, le JSON-LD et le menu`);
   }
 }
 /* 4 octodecies. Images de partage (MIGRATION.md § 9.ha) : chaque page du sitemap a la sienne
