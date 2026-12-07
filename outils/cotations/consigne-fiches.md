@@ -34,7 +34,12 @@ Un fichier JSON par famille (`questions.json`, `consultations.json`, `majoration
 
 - **L'ordre compte** : l'ordre des questions dans la base est l'ordre d'affichage, et une question
   ne dépend que des réponses au-dessus d'elle (contexte, patient, actes, puis la sous-question de
-  chaque acte). Toutes les questions s'écrivent donc dans `questions.json`, dans cet ordre.
+  chaque acte, puis ce qui dépend des actes : le choix de la majoration et les questions des IK, et
+  enfin le secteur). Toutes les questions s'écrivent donc dans `questions.json`, dans cet ordre.
+  Le moteur affiche une question dès qu'une règle encore indécise la lit, même si elle ne peut plus
+  changer cette règle : une règle qui lit une question et une autre placée plus bas la fait afficher
+  tant que la seconde n'est pas répondue. Une telle règle se scinde par chemin (`carte.md`, § 2,
+  « Apparaît quand » ; tâche 5, familles 2 et 3).
 - Deux identifiants sont réservés, lus par le moteur lui-même : `dateActe` (type `date`, défaut `""`
   ou une date) et `secteur` (`choix`, options `s1` et `s2`).
 - Une question `nombre` n'accepte qu'un **nombre entier** de `min` à `max` : 2,5, -1, 301 (pour un

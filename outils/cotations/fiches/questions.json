@@ -256,62 +256,6 @@
       ]
     },
     {
-      "id": "choixMajoration",
-      "libelle": "Deux majorations sont possibles et ne se cumulent pas : laquelle factures-tu ?",
-      "type": "choix",
-      "options": [
-        {
-          "valeur": "a-preciser",
-          "libelle": "à préciser (aucune des deux)"
-        },
-        {
-          "valeur": "urgence",
-          "libelle": "la majoration d'urgence (MU ; la nuit, MN ou MM ; le dimanche ou un jour férié, F)"
-        },
-        {
-          "valeur": "deplacement",
-          "libelle": "la majoration de déplacement (MD ; la nuit, MDN ou MDI ; le dimanche ou un jour férié, MDD)"
-        }
-      ],
-      "defaut": "a-preciser",
-      "sources": [
-        "ameli-ngap-p-29-art-14-2-3",
-        "ameli-ngap-p-19-art-13-c-mu-md"
-      ]
-    },
-    {
-      "id": "memeAgglomeration",
-      "libelle": "Ton cabinet et la résidence du patient sont-ils dans la même agglomération, ou à moins de 2 km (1 km en montagne) ?",
-      "type": "oui-non",
-      "defaut": true,
-      "sources": [
-        "ameli-ngap-p-19-art-13-c"
-      ]
-    },
-    {
-      "id": "trajetMontagne",
-      "libelle": "Le déplacement se fait-il en montagne (territoires de la loi Montagne ; toute la Corse depuis le 1er janvier 2026) ?",
-      "type": "oui-non",
-      "defaut": false,
-      "sources": [
-        "ameli-ngap-p-19-art-13-c",
-        "ameli-ngap-p-19-art-13-c-1",
-        "jo-convention-2024-06-04-p-128-art-80-3"
-      ]
-    },
-    {
-      "id": "distanceAller",
-      "libelle": "Distance de ton cabinet au domicile du patient, à l'aller (km)",
-      "type": "nombre",
-      "min": 0,
-      "max": 300,
-      "defaut": 0,
-      "aide": "En kilomètres entiers, arrondis à l'unité inférieure.",
-      "sources": [
-        "ameli-ngap-p-19-art-13-c-1"
-      ]
-    },
-    {
       "id": "age",
       "libelle": "Âge du patient",
       "type": "choix",
@@ -896,15 +840,20 @@
           "libelle": "80 ans et plus, en ALD"
         },
         {
-          "valeur": "premiere-visite",
-          "libelle": "première visite d'un patient qui ne peut se déplacer et va te déclarer médecin traitant (ALD, ou plus de 80 ans)"
+          "valeur": "premiere-visite-ald",
+          "libelle": "première visite, patient en ALD (exonération du ticket modérateur), qui ne peut se déplacer et va te déclarer médecin traitant"
+        },
+        {
+          "valeur": "premiere-visite-80",
+          "libelle": "première visite, patient de plus de 80 ans sans ALD, qui ne peut se déplacer et va te déclarer médecin traitant"
         }
       ],
       "defaut": "a-preciser",
       "sources": [
         "ameli-ngap-p-43-art-15-2-3-a",
         "ameli-ngap-p-44-art-15-2-3-c",
-        "ameli-ngap-p-44-art-15-2-3-d"
+        "ameli-ngap-p-44-art-15-2-3-d",
+        "ameli-memo-visites-longues-vsp-p-2-d"
       ]
     },
     {
@@ -938,6 +887,62 @@
       "sources": [
         "ameli-ngap-p-74-art-15-9-b-mis",
         "ameli-ngap-p-75-art-15-9-b-piv"
+      ]
+    },
+    {
+      "id": "choixMajoration",
+      "libelle": "Deux majorations sont possibles et ne se cumulent pas : laquelle factures-tu ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser (aucune des deux)"
+        },
+        {
+          "valeur": "urgence",
+          "libelle": "la majoration d'urgence (MU ; la nuit, MN ou MM ; le dimanche ou un jour férié, F)"
+        },
+        {
+          "valeur": "deplacement",
+          "libelle": "la majoration de déplacement (MD ; la nuit, MDN ou MDI ; le dimanche ou un jour férié, MDD)"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "memeAgglomeration",
+      "libelle": "Ton cabinet et la résidence du patient sont-ils dans la même agglomération, ou à moins de 2 km (1 km en montagne) ?",
+      "type": "oui-non",
+      "defaut": true,
+      "sources": [
+        "ameli-ngap-p-19-art-13-c"
+      ]
+    },
+    {
+      "id": "trajetMontagne",
+      "libelle": "Le déplacement se fait-il en montagne (territoires de la loi Montagne ; toute la Corse depuis le 1er janvier 2026) ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "distanceAller",
+      "libelle": "Distance de ton cabinet au domicile du patient, à l'aller (km)",
+      "type": "nombre",
+      "min": 0,
+      "max": 300,
+      "defaut": 0,
+      "aide": "En kilomètres entiers, arrondis à l'unité inférieure.",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-1"
       ]
     },
     {
