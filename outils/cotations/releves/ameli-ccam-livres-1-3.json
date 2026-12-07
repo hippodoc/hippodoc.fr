@@ -19,6 +19,15 @@
       "extrait": "5. le cumul à 100% des honoraires de l’acte de prélèvement cervicovaginal (JKHD001) avec ceux de la consultation dans le cadre du dépistage du cancer du col utérin selon les recommandations de la HAS en vigueur.",
       "version": "2026-11-16",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-4, VI (l’arrêté du 27 mars 1972 modifié pour les sages-femmes), A (première partie, dispositions générales), article 11, paragraphe A, p. 114 ; dates en marge du passage : 02/10/12, 18/04/14, 17/06/15",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=114",
+      "extrait": "Le paragraphe A - Actes effectués dans la même séance qu’une consultation est remplacé par : Les honoraires de la consultation et de la visite ne se cumulent pas avec ceux d'autres actes exécutés au cours de la même séance, sauf exception prévue ci-dessous. Par extension, les majorations prévues à la NGAP ne peuvent pas être appliquées à des actes techniques figurant à la CCAM et les modificateurs prévus au chapitre 19.03 de la CCAM ne peuvent pas être appliqués aux actes relevant de la NGAP. Seul l'acte dont les honoraires sont les plus élevés est noté sur la feuille de maladie.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
     }
   ]
 }

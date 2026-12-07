@@ -28,7 +28,7 @@ Un fichier JSON par famille (`questions.json`, `consultations.json`, `majoration
 | `type` | `choix`, `oui-non`, `date`, `actes` (une liste de cases) ou `nombre` (un nombre entier) |
 | `options` | pour `choix` et `actes` seulement : `{ valeur, libelle }`, `valeur` en minuscules, chiffres et tirets, sans doublon |
 | `min`, `max` | pour `nombre` seulement, et alors tous deux : des nombres entiers, bornes comprises |
-| `defaut` | une réponse que la question accepte : celle qui **n'ajoute jamais d'argent** (0 pour une distance ; pour une question `nombre`, au plus le plus grand de son `min` et de l'abattement de chaque règle à quantité qui la lit, ou de chaque seuil `plusDe` qui ajoute : plus bas) |
+| `defaut` | une réponse que la question accepte : celle qui **n'ajoute jamais d'argent** (0 pour une distance ; pour une question `nombre`, au plus le plus grand de son `min` et de l'abattement de chaque règle à quantité qui la lit, ou de chaque seuil `plusDe` posé sur elle dans une règle qui met un code sur la ligne ; voir plus bas) |
 | `aide` | facultatif |
 | `sources` | les relevés qui fondent la question ; la liste peut être vide (la date de l'acte, la liste des actes ne sont pas des valeurs) |
 
@@ -166,8 +166,8 @@ condition « ligne » ne le voit pas). Une exclusion retire une ligne à quantit
 - `moins` (l'abattement) : un nombre entier, positif ou nul, **écrit en nombre entier** dans l'extrait
   d'un relevé de rang 1 à 3 de la règle (« sous déduction d'un nombre de kilomètres fixé à 2 » : 2) ;
   ni collé à une lettre ou à un chiffre, ni à décimales, comme un montant ; un nombre qui suit
-  immédiatement « Article », « article », « Articles », « art. » ou « p. » (une espace au plus entre
-  les deux) est un renvoi, il ne compte pas (« Article 41 » ne fonde pas `moins: 41`). Le défaut de `q` ne le dépasse pas (plus haut, « Les questions »).
+  immédiatement « article », « articles », « art. » ou « p. », à la casse près (« Article », « ART. »,
+  « P. » aussi ; une espace au plus entre les deux), est un renvoi, il ne compte pas (« Article 41 » ne fonde pas `moins: 41`). Le défaut de `q` ne le dépasse pas (plus haut, « Les questions »).
 - Deux règles `ajout` d'un même code, à des quantités différentes (abattement, aller et retour, ou
   l'une sans quantité), ne peuvent pas être vraies ensemble : le moteur ne garde qu'une ligne par code,
   celle de la première règle, et la quantité dépendrait de l'ordre des règles. L'assembleur le

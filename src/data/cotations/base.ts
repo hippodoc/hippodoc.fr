@@ -1785,7 +1785,8 @@ export const BASE: Base = {
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-15-art-11-a"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a"
       ]
     },
     {
@@ -1801,7 +1802,8 @@ export const BASE: Base = {
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-15-art-11-a"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a"
       ]
     },
     {
@@ -1862,7 +1864,8 @@ export const BASE: Base = {
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-15-art-11-a"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a"
       ]
     },
     {
@@ -1924,6 +1927,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a",
         "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
         "ameli-ngap-p-67-art-15-9-a-non-cumul",
         "ameli-ngap-p-32-art-14-8-consultation-complexe",
@@ -1943,7 +1947,8 @@ export const BASE: Base = {
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-15-art-11-a"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a"
       ]
     },
     {
@@ -1959,7 +1964,8 @@ export const BASE: Base = {
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-15-art-11-a"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a"
       ]
     },
     {
@@ -1991,6 +1997,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a",
         "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
         "ameli-ngap-p-67-art-15-9-a-non-cumul",
         "ameli-ngap-p-32-art-14-8-consultation-complexe",
@@ -2010,7 +2017,8 @@ export const BASE: Base = {
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-15-art-11-a"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a"
       ]
     },
     {
@@ -2026,7 +2034,8 @@ export const BASE: Base = {
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-15-art-11-a"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a"
       ]
     },
     {
@@ -2099,7 +2108,8 @@ export const BASE: Base = {
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-15-art-11-a"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a"
       ]
     },
     {
@@ -2242,7 +2252,8 @@ export const BASE: Base = {
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-15-art-11-a"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a"
       ]
     },
     {
@@ -2329,7 +2340,8 @@ export const BASE: Base = {
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-15-art-11-a"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a"
       ]
     },
     {
@@ -2424,7 +2436,8 @@ export const BASE: Base = {
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-15-art-11-a"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a"
       ]
     },
     {
@@ -2593,7 +2606,8 @@ export const BASE: Base = {
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-15-art-11-a"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a"
       ]
     },
     {
@@ -2661,7 +2675,8 @@ export const BASE: Base = {
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-15-art-11-a"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a"
       ]
     },
     {
@@ -2803,7 +2818,8 @@ export const BASE: Base = {
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-15-art-11-a"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a"
       ]
     },
     {
@@ -2943,6 +2959,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a",
         "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
         "ameli-ngap-p-67-art-15-9-a-non-cumul",
         "ameli-ngap-p-83-art-18-2-tres-complexe",
@@ -4134,6 +4151,14 @@ export const BASE: Base = {
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
       "extrait": "M | Majoration pour soins d'urgence faits au cabinet du médecin généraliste, du pédiatre ou de la sage-femme, après examen en urgence d'un patient Facturation : par exception, le modificateur s’applique pour la suture de plaie réalisée en urgence par un médecin généraliste ou un pédiatre, au domicile du patient | | | 26,88 | 26,88",
       "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a": {
+      "document": "ameli-ccam-livres-1-3",
+      "titreDocument": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
+      "localisation": "Livre III, article III-4, VI (l’arrêté du 27 mars 1972 modifié pour les sages-femmes), A (première partie, dispositions générales), article 11, paragraphe A, p. 114 ; dates en marge du passage : 02/10/12, 18/04/14, 17/06/15",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=114",
+      "extrait": "Le paragraphe A - Actes effectués dans la même séance qu’une consultation est remplacé par : Les honoraires de la consultation et de la visite ne se cumulent pas avec ceux d'autres actes exécutés au cours de la même séance, sauf exception prévue ci-dessous. Par extension, les majorations prévues à la NGAP ne peuvent pas être appliquées à des actes techniques figurant à la CCAM et les modificateurs prévus au chapitre 19.03 de la CCAM ne peuvent pas être appliqués aux actes relevant de la NGAP. Seul l'acte dont les honoraires sont les plus élevés est noté sur la feuille de maladie.",
+      "version": "2026-11-16"
     },
     "ameli-ccam-livres-1-3-p-18-art-iii-2-modificateur-r": {
       "document": "ameli-ccam-livres-1-3",

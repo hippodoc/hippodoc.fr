@@ -534,7 +534,7 @@ IK : ligne quand elles sont dues (§ 3, « Les IK ») ; montants ci-dessous sans
 | C6 | C2, 81 ans et plus, `sans-mt`, S1 | **TCG + MOP = 30,00 €** | autres relations, 80 ans : comme A5 à A9 | NGAP p. 48 (« consultations, téléconsultations ou visites ») |
 | C7 | C2, `autre-mt`, `adresseParMt` = oui | **TCG + MCG = 30,00 €** | — | NGAP p. 35 (« Ces actes ouvrent droit aux autres majorations applicables à une consultation de référence ou coordonnée ») ; NGAP p. 7 |
 | C8 | C2, `adresse` = `sas`, `relation` ∈ {`autre-mt`, `sans-mt`} | **TCG + SNP = 40,00 €** (+ SHE de 19 h à 21 h : 45,00 €) | — | NGAP p. 35 ; NGAP p. 26 ; JO p. 135 (art. 87-5 et 87-6 : téléconsultation par le SAS) |
-| C9 | Acte `dossier`, `imt`, `ccp`, `annonce`, `apres-hospit`, `deprescription` ou un acte technique en téléconsultation | **non couvert** | ? « Les consultations complexes, très complexes et l'avis ponctuel de consultant, par leur nature, ne rentrent pas dans le champ de la téléconsultation » ; GL : texte muet | TLM p. 1 |
+| C9 | Acte `dossier`, `imt`, `ccp`, `annonce`, `apres-hospit`, `deprescription` ou un acte technique en téléconsultation | **TCG = 25,00 €** si le parcours est respecté ; ⊘ CCP, IMT, MPH (TLM p. 1 ; IMT : JO p. 18, art. 18-2) ; GL1 à GL3 : TCG et « ? » (aucun texte) ; MIS, PIV, MSH, MIC : famille 3 ; acte technique en téléconsultation : non couvert | ⊘ : « Les consultations complexes, très complexes et l'avis ponctuel de consultant, par leur nature, ne rentrent pas dans le champ de la téléconsultation » (TLM p. 1) ; IMT : la déclaration de choix du médecin traitant « ne peut pas être réalisée en téléconsultation » (JO p. 18) ; GL : texte muet (relecture de la famille 1 de la tâche 5) | TLM p. 1 ; JO p. 18 |
 | C10 | Téléconsultation aux horaires de la permanence des soins | **TCG = 25,00 €** (+ MEG, MOP comme C5, C6) | ⊘ F, MM, MN ; ? MHP : texte muet (« Les consultations et visites non régulées », NGAP p. 91) ; la garde régulée ne connaît que le cabinet et la visite (NGAP p. 90) | NGAP p. 35 ; JO p. 80 ; TLM p. 1 |
 
 ### D. Adressé par le SAS ou par le 15 (jour ouvré, hors garde)
@@ -636,6 +636,9 @@ IK : ligne si dues (§ 3).
 | H13 | GL1-3, MPH, IMT à domicile | **non couvert** (texte muet sur le lieu ; à domicile, la VL existe) | — | NGAP p. 41-44 |
 | H14 | GL1-3, MPH, IMT + un acte des points 3, 9, 10, 11 (ECG, articulation, DIU, spirométrie) | seul l'acte le plus élevé (I22) | — | LAP p. 20-22 ; NGAP p. 15 ; JO p. 122 |
 | H15 | GL1-3, MPH, IMT + frottis ou biopsie | **non couvert** : P14 | — | LAP p. 20 |
+
+H4 à H7 : ⊘ GL1 avant 80 ans, quel que soit le séjour (NGAP p. 41 ; JO p. 126), comme le font les
+fiches (relecture de la famille 1 de la tâche 5).
 
 ### I. Actes techniques
 
@@ -1173,7 +1176,7 @@ levés (N1 à N4, N11, N14), N5 en partie ; la colonne « Effet » le dit. Les n
 
 ### Couvert par un texte, mais pas par le moteur ou pas tranché
 
-Les cas marqués « non couvert » en § 4 : B23, C3, C9, D10 (MRT), E9, E10, F (patients suivants
+Les cas marqués « non couvert » en § 4 : B23, C3, C9 (acte technique), D10 (MRT), E9, E10, F (patients suivants
 aux horaires de la permanence des soins), F14, F15, F16, G6, H13, H15, I12, I20, I21, I23, I24,
 I27, I41, I42 (P27, modificateurs), I43, I51, I52, I53, et A12 avec MCG (P25). Les deux cotations de G4, H2, H3, H9 sont deux bases (COB ou G, GL1 ou G, GL3
 ou MPH), que le moteur rend en `alternatives` ; celles de B6 et F11 passent par la question
