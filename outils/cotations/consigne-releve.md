@@ -24,7 +24,12 @@ relevés, et l'assembleur refuse toute valeur qui n'en a pas.
    », « 30 euros », « 30,00 € » ne s'échangent pas). Seule retouche permise : les **espaces
    normalisées** (suite d'espaces, de tabulations ou de retours à la ligne ramenée à une seule
    espace ; espaces de début et de fin retirées). Un mot coupé en fin de ligne par un trait d'union
-   de césure se recolle ; un trait d'union qui fait partie du mot reste.
+   de césure se recolle ; un trait d'union qui fait partie du mot reste. **Aucun caractère de
+   contrôle** (U+0000 à U+001F, tabulation et retour à la ligne compris) : la couche de texte d'un
+   PDF en met parfois là où la page montre une espace ou un signe (U+0003 au Journal officiel, plus
+   bas ; U+0007, « BEL », entre « a) » et « Consultation » dans le mémo des visites longues, constaté
+   le 7 décembre 2026, tâche 5, famille 2). On le remplace par ce que montre la page relue en image
+   (là, une espace), et l'assembleur refuse un extrait qui en garde un.
 2. **Rien de déduit.** Jamais une valeur tirée d'un autre document, d'un calcul, d'une habitude ou
    de la mémoire. Un montant qui n'est pas écrit dans l'extrait n'existe pas pour la base, même s'il
    « se déduit » d'un coefficient et de la valeur d'une lettre clé. Un acte coté par coefficient
@@ -117,4 +122,7 @@ sans numéro de page).
 Le fichier est fourni par le propriétaire (ameli refuse les lectures automatiques). Avant de
 relever : ranger le fichier dans `sources/`, calculer son empreinte (`sha256sum`), mettre à jour son
 entrée du registre (`fichier`, `empreinte`, `version` lue sur le document, `statut: "present"`).
-Un relevé cite la page du PDF (`localisation` en mots, `adresse` avec `#page=N`).
+Un relevé cite la page du PDF (`localisation` en mots, `adresse` avec `#page=N`). Avant d'écrire un
+extrait, chercher les caractères de contrôle de la couche de texte (règle 1) : le mémo des visites
+longues (`ameli-memo-visites-longues-vsp`) code par U+0007 l'espace qui suit « a) », « b) », « c) »,
+« d) » dans la première colonne de son tableau.

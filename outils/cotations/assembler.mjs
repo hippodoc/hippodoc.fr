@@ -52,6 +52,8 @@
  * prestation (`saisie.codePrestation`, CCE de la MPH) s'écrit dans un relevé de rang 1 à 3 du code ;
  * le défaut d'une question « nombre » se compare au plus grand du minimum et du seuil, et seulement
  * aux seuils qui mettent de l'argent sur la ligne (feuilles positives des règles « ajout » et « base »).
+ * Ronde 1 de la famille 2 : un extrait ne contient aucun caractère de contrôle C0 (U+0000 à U+001F), que
+ * la couche de texte d'un PDF met parfois à la place d'une espace (`consigne-releve.md`, règle 1).
  *
  * L'ordre du travail (une fonction par étape) : registre, relevés, fiches (questions, codes,
  * règles), contrôles entre les règles (ajouts à quantités différentes, cycles, « seul l'acte le plus
@@ -130,6 +132,17 @@ const MOTS_INTERDITS = [
   /rapporte[rz]? plus/iu,
   /augmente[rz]? (?:tes|vos) (?:revenus|honoraires|gains)/iu,
 ];
+
+/**
+ * Un caractère de contrôle C0 (U+0000 à U+001F), sans exception : un extrait est normalisé (une seule
+ * espace, ni tabulation ni retour à la ligne), et la couche de texte d'un PDF code parfois ainsi une
+ * espace ou un signe que la page montre (U+0003 au Journal officiel, U+0007 dans le mémo des visites
+ * longues). Décidé en ronde 1 de la famille 2 (tâche 5).
+ */
+const CONTROLE_C0 = /[\u0000-\u001F]/u;
+const refusControle = (signe, index) =>
+  `caractère de contrôle U+${signe.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')} dans l'extrait (signe ${index + 1}) : ` +
+  "la couche de texte du PDF code ainsi une espace ou un signe de la page ; écrire ce que montre la page (consigne-releve.md, règle 1)";
 
 /** Ce que dit le refus d'un défaut de question « nombre » qui ouvrirait une ligne sans réponse. */
 const UN_DEFAUT = "un défaut n'ajoute jamais d'argent";
@@ -632,6 +645,8 @@ function lireReleves(ctx) {
       let bon = ctx.inconnus(r, CLES.releveLu, ou);
       bon = ctx.texte(r, 'id', ou) && bon;
       for (const k of ['document', 'localisation', 'extrait', 'version']) bon = ctx.texte(r, k, ou) && bon;
+      const controle = estTexte(r.extrait) ? CONTROLE_C0.exec(r.extrait) : null;
+      if (controle) bon = ctx.refus(ou, refusControle(controle[0], controle.index));
       bon = ctx.champ(r, 'releveLe', ou, estDate, 'une date AAAA-MM-JJ') && bon;
       bon = ctx.champ(r, 'adresse', ou, (v) => v === null || estTexte(v), 'un texte ou null', true) && bon;
       if (estTexte(r.document) && r.document !== valeur.document) bon = ctx.refus(ou, `document doit être ${g(valeur.document)} (celui du fichier)`);

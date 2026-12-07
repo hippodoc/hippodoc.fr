@@ -334,6 +334,7 @@ produit ce refus et lui seul (`test/assembler.test.mjs`).
 | Champ manquant | `raison manque` | `mauvais-champ-manquant` |
 | Champ mal typé | `priorite doit être un nombre entier` | `mauvais-champ-mal-type` |
 | Champ inconnu (fiches, cas, registre, relevés) | `champ inconnu « jusqu_au »` | `mauvais-champ-inconnu`, `mauvais-releve-champ-inconnu` |
+| Caractère de contrôle (U+0000 à U+001F) dans l'extrait d'un relevé | `caractère de contrôle U+0007 dans l'extrait (signe 4) : la couche de texte du PDF code ainsi une espace ou un signe de la page ; écrire ce que montre la page (consigne-releve.md, règle 1)` | `mauvais-releve-caractere-controle` (retour à la ligne, tabulation : `VARIANTES`) |
 | Période à l'envers | `jusquAu (…) doit suivre depuis (…)` | `mauvais-dates-inversees` |
 | Avant le lot 1 | `depuis 2025-12-22 avant le 2026-01-01 (…)` | `mauvais-depuis-avant-2026` |
 | Code mal écrit | `code mal écrit (CCAM : quatre majuscules et trois chiffres)` | `mauvais-code-mal-ecrit` |

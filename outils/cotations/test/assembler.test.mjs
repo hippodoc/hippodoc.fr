@@ -52,6 +52,9 @@ const ART = (n) => `exemple-texte-officiel-art-${n}`;
 const AT = 'fiches/actes-techniques.json';
 const CZ = 'cas/zz-mauvais.json';
 const REGLE_2 = "un montant se relève là où il est écrit, jamais calculé d'un coefficient (consigne-releve.md, règle 2)";
+/** Le refus d'un caractère de contrôle (U+0000 à U+001F) dans un extrait : son code et sa place (à partir de 1). */
+const CONTROLE = (code, signe) =>
+  `caractère de contrôle U+${code} dans l'extrait (signe ${signe}) : la couche de texte du PDF code ainsi une espace ou un signe de la page ; écrire ce que montre la page (consigne-releve.md, règle 1)`;
 
 /** Chaque fixture `mauvais-*`, ses options et le refus exact qu'elle doit produire, seul. */
 const REFUS = {
@@ -129,6 +132,8 @@ const REFUS = {
   'mauvais-nombre-defaut-au-dela-moins': [{ sansCas: true }, `cotations : règle « ajout-ikx-defaut » (${F}) : le défaut de « distance » (3) dépasse l'abattement (moins 2) : un défaut n'ajoute jamais d'argent`],
   'mauvais-code-prestation-hors-extrait': [{ sansCas: true }, `cotations : code « Q23 » (${F}) : codePrestation « CCX » absent des extraits de ses relevés de rang 1 à 3 (« exemple-nomenclature-p-2-a1 »)`],
   'mauvais-quantites-differentes': [{ sansCas: true }, `cotations : ajouts du code IKX à des quantités différentes, qui peuvent être vrais ensemble (une seule ligne : laquelle ?) : règle « ajout-ikx-a-pied » (${F}), règle « ajout-ikx-aller-retour » (${F})`],
+  // Ronde 1 de la famille 2 : un caractère de contrôle (la couche de texte d'un PDF en met là où la page montre une espace).
+  'mauvais-releve-caractere-controle': [{ sansCas: true }, `cotations : relevé « exemple-nomenclature-p-9 » (releves/zz-mauvais.json) : ${CONTROLE('0007', 4)}`],
 };
 
 test('chaque fixture mauvais-* a son refus attendu, et réciproquement', () => {
@@ -305,6 +310,9 @@ const VARIANTES = [
   ['code prestation qui n\'est pas un texte', (d) => modifier(d, 'fiches/consultations.json', (f) => (f.codes[0].saisie = { codePrestation: 3 })), 'cotations : code « A1 », saisie (fiches/consultations.json) : codePrestation doit être un texte non vide'],
   ['abattement lu dans le numéro de l\'article : ne compte pas', (d) => writeFileSync(join(d, F), JSON.stringify({ questions: [DISTANCE], regles: [regle4b({ id: 'ajout-mt-quarante-et-un', type: 'ajout', si: { q: 'lieu', egal: 'domicile' }, code: 'MT', quantite: { q: 'distance', moins: 41, allerRetour: false }, raison: 'Patient suivi, à domicile' })] })), `cotations : règle « ajout-mt-quarante-et-un » (${F}) : moins 41 (quantite) absent des extraits de ses relevés de rang 1 à 3 (« ${ART(41)} ») : l'abattement s'y lit en nombre entier`],
   ['cas : distance qui n\'est pas un entier', (d) => { writeFileSync(join(d, F), JSON.stringify({ questions: [DISTANCE] })); modifier(d, 'cas/cas.json', (c) => (c[0].reponses.distance = 2.5)); }, 'cotations : cas « cabinet-adulte-suivi », reponses (cas/cas.json) : valeur impossible pour la question « distance » : 2.5', { sansCas: false }],
+  // Ronde 1 de la famille 2 : aucun caractère de contrôle dans un extrait, pas même un retour à la ligne (les extraits sont normalisés).
+  ['retour à la ligne dans un extrait', (d) => modifier(d, 'releves/exemple-recoupement.json', (f) => (f.releves[0].extrait = 'La majoration M1 (5 €)\nconcerne les enfants de moins de six ans.')), `cotations : relevé « exemple-recoupement-p-1 » (releves/exemple-recoupement.json) : ${CONTROLE('000A', 23)}`],
+  ['tabulation dans un extrait', (d) => modifier(d, 'releves/exemple-recoupement.json', (f) => (f.releves[0].extrait = '\tLa majoration M1 (5 €) concerne les enfants de moins de six ans.')), `cotations : relevé « exemple-recoupement-p-1 » (releves/exemple-recoupement.json) : ${CONTROLE('0009', 1)}`],
 ];
 
 function modifier(d, fichier, change) {
@@ -321,6 +329,12 @@ for (const [nom, changer, attendu, options = { sansCas: true }] of VARIANTES) {
     assert.deepEqual(assembler({ dossier: d, sortie: null, ...options }).erreurs, [attendu]);
   });
 }
+
+test('caractères de contrôle : les espaces insécable (U+00A0) et fine (U+202F) d\'un extrait restent acceptées', () => {
+  const d = dossier();
+  modifier(d, 'releves/exemple-recoupement.json', (f) => (f.releves[0].extrait = 'La majoration M1 (5\u00a0€) concerne les enfants de moins de six\u202fans.'));
+  assert.deepEqual(assembler({ dossier: d, sortie: null, sansCas: true }).erreurs, []);
+});
 
 test('exclusions croisées : acceptées à des périodes disjointes, refusées dès que les périodes se recoupent (statut prévu compris)', () => {
   const avec = (change) => {
