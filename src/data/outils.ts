@@ -25,6 +25,7 @@ import { CONSEILS_LICENCE, dateLongue } from '@/lib/licence-conseils';
 import { GUIDE_REMPLACANT } from '@/lib/guide-remplacant';
 import { OUTILS_LAST_UPDATED_ISO, SIMULATEUR_LAST_UPDATED_ISO } from '@/lib/pages-lastmod';
 import { caseopedia, questionsFAQ } from '@/data/boussoleData';
+import { CALCULETTE_EXAMPLES } from '@/components/calculette/calculetteExamples';
 
 export { OUTILS_LAST_UPDATED_ISO };
 
@@ -121,10 +122,12 @@ export const OUTILS: Outil[] = [
     profils: ['remplacant', 'installe'],
     requete: '2042 c pro médecin',
     articlesVoisins: [],
-    // Établie dans le code (7 décembre 2026) : moteur local (src/lib/calc/dsPamc.ts), saisies
-    // gardées dans le localStorage, et aucun `trackEvent` de src/components/calculette/ ne
-    // transmet un montant (code de case, choix, année, exemple, contexte).
-    preuve: 'Tes montants restent dans ton navigateur',
+    // Les exemples chargés d'un clic (CALCULETTE_EXAMPLES, importés au build seulement). Pas
+    // « Tes montants restent dans ton navigateur » (7 décembre 2026) : aucun `trackEvent` ne
+    // transmet un montant, mais l'autocapture de PostHog envoie le texte d'un élément cliqué, et
+    // un résultat de la calculette est dans un bouton (CalculetteResults.tsx) : un montant
+    // calculé peut donc partir. MIGRATION.md § 9.il.
+    preuve: `${CALCULETTE_EXAMPLES.length} exemples prêts à charger`,
   },
   {
     id: 'cotations',
