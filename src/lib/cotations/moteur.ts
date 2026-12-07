@@ -9,6 +9,14 @@
  * réseau, sans horloge (la date de l'acte est une réponse) ; lu par Vite et par `node --test`.
  * Mêmes réponses, même résultat, quel que soit l'ordre des règles dans la base : toute règle passe
  * par un tri total (priorité décroissante, puis identifiant) avant de compter.
+ *
+ * Ce que la base doit tenir (décidé le 7 décembre 2026) :
+ * - l'ordre de ses questions est l'ordre d'affichage, et une question ne dépend que des réponses
+ *   au-dessus d'elle (voir `analyser`) ;
+ * - 'dateActe' et 'secteur' sont réservés : le moteur les lit lui-même (`Q_DATE_ACTE`, `Q_SECTEUR`) ;
+ * - le moteur lève une erreur sur une base mal formée (exclusions en cycle, règle sans `code` ou sans
+ *   `taux`, condition « ligne » hors d'une association ou d'une vérification) ; l'assembleur la refuse
+ *   avant.
  */
 import { evaluePartielle, questionsLues, vraie } from './conditions.ts';
 import type { Base, Code, Datee, Iso, Ligne, Question, Regle, Reponses, Resultat, Tarif, Valeur } from './types.ts';
@@ -207,27 +215,50 @@ function exclure(presents: string[], exclusions: Regle[]): Map<string, Regle | n
   return decision;
 }
 
-/** Le résultat d'une base (étapes 4 à 8) ; `vraies` : les règles vraies, triées par `parPriorite`. */
-function calculer(base: Base, dateActe: Iso, effectives: Reponses, regleBase: Regle, vraies: Regle[]): Resultat {
+/** Les règles qui se lisent sur la ligne, exclusions faites (elles seules peuvent tester une ligne). */
+const seLitSurLaLigne = (r: Regle) => r.type === 'association' || r.type === 'verification';
+
+/**
+ * Le résultat d'une base (étapes 4 à 8). `vraies` : les règles vraies sur les réponses ; `surLaLigne` :
+ * les associations et vérifications en vigueur, lues ici une fois la ligne connue. Les deux listes
+ * sont triées par `parPriorite`.
+ */
+function calculer(
+  base: Base,
+  dateActe: Iso,
+  effectives: Reponses,
+  regleBase: Regle,
+  vraies: Regle[],
+  surLaLigne: Regle[],
+): Resultat {
   // 4. Ajouts : un code n'apparaît qu'une fois, avec la raison de la première règle qui le pose.
   const origine = new Map<string, Regle>([[codeDe(regleBase), regleBase]]);
   for (const r of vraies) if (r.type === 'ajout' && !origine.has(codeDe(r))) origine.set(codeDe(r), r);
 
-  // 5. Exclusions, entre codes présents.
-  const presents = [...origine.keys()];
+  // 5. « Ne pas ajouter » : le code va dans la liste, qu'une règle l'ait ajouté ou non ; s'il était
+  // sur la ligne, il en sort avant les exclusions, et ne retire donc plus rien.
+  const interdits = new Map<string, Regle>();
+  for (const r of vraies) if (r.type === 'ne-pas-ajouter' && !interdits.has(codeDe(r))) interdits.set(codeDe(r), r);
+  // Puis les exclusions, entre les codes qui restent.
+  const presents = [...origine.keys()].filter((code) => !interdits.has(code));
   const exclusions = vraies.filter(
-    (r) => r.type === 'exclusion' && r.garde !== undefined && r.retire !== undefined && origine.has(r.garde) && origine.has(r.retire),
+    (r) =>
+      r.type === 'exclusion' && r.garde !== undefined && r.retire !== undefined && presents.includes(r.garde) && presents.includes(r.retire),
   );
   const decision = exclure(presents, exclusions);
-  const retires = presents
-    .map((code) => ({ code, regle: decision.get(code) }))
-    .filter((x): x is { code: string; regle: Regle } => !!x.regle)
-    .sort((a, b) => parPriorite(a.regle, b.regle));
+  const retires = [
+    ...[...interdits].map(([code, regle]) => ({ code, regle })),
+    ...presents
+      .map((code) => ({ code, regle: decision.get(code) }))
+      .filter((x): x is { code: string; regle: Regle } => !!x.regle),
+  ].sort((a, b) => parPriorite(a.regle, b.regle));
   const gardes = presents.filter((code) => decision.get(code) === null);
 
-  // 6. Associations : le code concerné prend le taux de la première règle vraie qui le vise.
+  // 6. Associations et vérifications se lisent sur la ligne : une association dont l'autre acte est
+  // sorti ne s'applique plus. Le code concerné prend le taux de la première règle vraie qui le vise.
+  const lues = surLaLigne.filter((r) => vraie(r.si, effectives, gardes));
   const association = new Map<string, Regle>();
-  for (const r of vraies) {
+  for (const r of lues) {
     if (r.type !== 'association' || !gardes.includes(codeDe(r)) || association.has(codeDe(r))) continue;
     if (r.taux === undefined) throw new Error(`Cotations : la règle ${r.id} n'a pas de taux`);
     association.set(codeDe(r), r);
@@ -261,7 +292,7 @@ function calculer(base: Base, dateActe: Iso, effectives: Reponses, regleBase: Re
       montant: montant / 100,
       raison: regle.raison,
       sources: sansDoublon([...regle.sources, ...(assoc?.sources ?? []), ...tarif.sources]),
-      saisie: c.saisie,
+      saisie: assoc?.codeAssociation === undefined ? c.saisie : { ...c.saisie, association: assoc.codeAssociation },
     });
   }
   if (manque.length > 0) return { ...resultatVide(dateActe), manque };
@@ -272,7 +303,7 @@ function calculer(base: Base, dateActe: Iso, effectives: Reponses, regleBase: Re
     lignes,
     total: total / 100,
     nePasAjouter: retires.map(({ code, regle }) => ({ code, raison: regle.raison, sources: [...regle.sources] })),
-    aVerifier: vraies.filter((r) => r.type === 'verification').map(enQuestion),
+    aVerifier: lues.filter((r) => r.type === 'verification').map(enQuestion),
     alternatives: [],
     manque: [],
     dateValeurs: dateActe,
@@ -286,12 +317,14 @@ function calculer(base: Base, dateActe: Iso, effectives: Reponses, regleBase: Re
  * 3. Aucune base vraie : `non-couvert`, `manque` = les questions utiles lues par les bases (fausses) ;
  *    plusieurs codes de base : un résultat par base dans `alternatives`, le résultat principal sans
  *    ligne ni total, et une question qui demande laquelle (jamais la mieux payée seule).
- * 4 à 8 : voir `calculer`.
+ * 4 à 8 (ajouts, « ne pas ajouter » puis exclusions, associations et vérifications lues sur la
+ * ligne, tarifs) : voir `calculer`.
  */
 export function coter(base: Base, reponses: Reponses): Resultat {
   const { dateActe, regles, effectives, utiles } = analyser(base, reponses);
   if (dateActe === undefined) return { ...resultatVide(''), manque: [Q_DATE_ACTE] };
-  const vraies = regles.filter((r) => vraie(r.si, effectives)).sort(parPriorite);
+  const vraies = regles.filter((r) => !seLitSurLaLigne(r) && vraie(r.si, effectives)).sort(parPriorite);
+  const surLaLigne = regles.filter(seLitSurLaLigne).sort(parPriorite);
 
   const horsChamp = vraies.filter((r) => r.type === 'hors-champ');
   if (horsChamp.length > 0) return { ...resultatVide(dateActe), statut: 'hors-champ', aVerifier: horsChamp.map(enQuestion) };
@@ -305,7 +338,7 @@ export function coter(base: Base, reponses: Reponses): Resultat {
     const manque = base.questions.map((q) => q.id).filter((id) => lues.has(id) && utiles.has(id));
     return { ...resultatVide(dateActe), manque };
   }
-  if (bases.length === 1) return calculer(base, dateActe, effectives, bases[0], vraies);
+  if (bases.length === 1) return calculer(base, dateActe, effectives, bases[0], vraies, surLaLigne);
 
   const rang = (r: Regle) => base.codes.findIndex((c) => c.code === r.code);
   const ordre = [...bases].sort((a, b) => rang(a) - rang(b) || parPriorite(a, b));
@@ -318,6 +351,6 @@ export function coter(base: Base, reponses: Reponses): Resultat {
         sources: sansDoublon(ordre.flatMap((r) => r.sources)),
       },
     ],
-    alternatives: ordre.map((r) => calculer(base, dateActe, effectives, r, vraies)),
+    alternatives: ordre.map((r) => calculer(base, dateActe, effectives, r, vraies, surLaLigne)),
   };
 }

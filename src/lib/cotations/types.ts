@@ -7,6 +7,14 @@
  * (`moteur.ts`) en déduit la ligne de facturation ; il ne connaît aucun code ni aucun tarif.
  * Lu par Vite et par `node --test` (types effacés à l'exécution) : imports relatifs avec `.ts`,
  * `import type`, ni `enum`, ni `namespace`.
+ *
+ * Trois conventions que la base doit tenir (décidées le 7 décembre 2026, plan, tâche 2) :
+ * - l'ordre de `Base.questions` est l'ordre d'affichage, et une question ne dépend que des réponses
+ *   au-dessus d'elle (contexte, patient, actes, puis la sous-question de chaque acte) ;
+ * - 'dateActe' et 'secteur' sont des identifiants réservés, lus par le moteur lui-même ;
+ * - une base mal formée (exclusions en cycle, règle sans `code` ou sans `taux`, condition « ligne »
+ *   hors d'une association ou d'une vérification) fait lever une erreur au moteur : l'assembleur la
+ *   refuse avant.
  */
 
 export type Iso = string; // 'AAAA-MM-JJ'
@@ -35,18 +43,25 @@ export interface Question { id: string; libelle: string; type: 'choix' | 'oui-no
  * Une condition sur les réponses. `egal` : même valeur (une liste : mêmes éléments, sans ordre) ;
  * `dans` : une réponse texte parmi la liste ; `contient` : une réponse liste qui contient la valeur.
  * Une question sans réponse ne vérifie aucune de ces trois formes.
+ * `ligne` : le code est sur la ligne, exclusions faites. Elle ne se lit qu'après les exclusions,
+ * donc seulement dans une règle d'association ou de vérification ; elle ne lit aucune question.
  */
 export type Condition =
   | { q: string; egal: Valeur } | { q: string; dans: string[] } | { q: string; contient: string }
-  | { tous: Condition[] } | { un: Condition[] } | { non: Condition } | { toujours: true };
+  | { tous: Condition[] } | { un: Condition[] } | { non: Condition } | { toujours: true }
+  | { ligne: string };
 
 /** Un tarif daté : celui du secteur de la réponse 'secteur', sinon celui de « tous ». */
 export interface Tarif extends Datee { secteur: 's1' | 's2' | 'tous'; montant: number }
 
-/** Un code et ce qu'on en saisit dans le logiciel. */
+/**
+ * Un code et ce qu'on en saisit dans le logiciel. `saisie.association` (le code d'association de la
+ * CCAM) ne s'écrit pas dans la base : le moteur le pose sur la ligne, depuis la règle d'association.
+ */
 export interface Code { code: string; nomenclature: 'NGAP' | 'CCAM'; libelle: string;
   nature: 'acte' | 'majoration' | 'forfait' | 'indemnite'; tarifs: Tarif[];
-  saisie: { activite?: string; phase?: string; modificateurs?: string[]; parcours?: string; tiersPayantObligatoire?: boolean } }
+  saisie: { activite?: string; phase?: string; modificateurs?: string[]; parcours?: string; tiersPayantObligatoire?: boolean;
+    association?: string } }
 
 /**
  * Une règle datée, qui s'applique quand `si` est vraie :
@@ -54,14 +69,19 @@ export interface Code { code: string; nomenclature: 'NGAP' | 'CCAM'; libelle: st
  * - `ajout` : un code de plus (`code`) ;
  * - `exclusion` : quand `garde` et `retire` sont tous deux sur la ligne, `retire` en sort et va dans
  *   « Ne pas ajouter » ;
- * - `association` : le code `code` est compté au `taux` donné (0,5 : à moitié) ;
+ * - `ne-pas-ajouter` : `code` va dans « Ne pas ajouter » avec `raison`, qu'une règle l'ajoute ou non
+ *   (s'il est sur la ligne, il en sort, et ne retire plus rien) ;
+ * - `association` : le code `code`, s'il est sur la ligne, est compté au `taux` donné (0,5 : à
+ *   moitié) et porte `codeAssociation` dans ce qu'on saisit ;
  * - `verification` : `raison` va dans « À vérifier » (un point contesté, un texte muet) ;
  * - `hors-champ` : le cas sort du périmètre, `raison` dit pourquoi.
- * `priorite` (0 par défaut) départage, et ordonne « Ne pas ajouter » et « À vérifier ».
+ * Seules l'association et la vérification se lisent après les exclusions, et peuvent donc tester
+ * une ligne (condition `ligne`). `priorite` (0 par défaut) départage, et ordonne « Ne pas ajouter »
+ * et « À vérifier ».
  */
 export interface Regle extends Datee { id: string;
-  type: 'base' | 'ajout' | 'exclusion' | 'association' | 'verification' | 'hors-champ';
-  si: Condition; code?: string; garde?: string; retire?: string; taux?: number;
+  type: 'base' | 'ajout' | 'exclusion' | 'ne-pas-ajouter' | 'association' | 'verification' | 'hors-champ';
+  si: Condition; code?: string; garde?: string; retire?: string; taux?: number; codeAssociation?: string;
   raison: string; priorite?: number }
 
 export interface Base { questions: Question[]; codes: Code[]; regles: Regle[]; verifieLe: Iso }

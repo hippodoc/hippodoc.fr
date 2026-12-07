@@ -169,10 +169,11 @@ test('exclusions en chaîne : un code retiré ne retire plus rien', () => {
     { code: 'T2', raison: 'T2 ne se cumule pas avec M2', sources: ['exemple-exclusion-m2-t2'] },
     { code: 'M1', raison: 'À domicile, M1 ne se cumule jamais avec T1', sources: ['exemple-exclusion-t1-m1-domicile'] },
   ]);
+  // La vérification de T2 lit la ligne : T2 retiré, elle ne se pose plus.
   assert.deepEqual(c.aVerifier, [
     { question: "L'enfant a-t-il moins de six ans ?", sources: ['exemple-verification-enfant'] },
-    { question: "L'acte technique 2 a-t-il été fait dans la même séance ?", sources: ['exemple-verification'] },
   ]);
+  assert.deepEqual(a.aVerifier.map((v) => v.question).slice(-1), ["L'acte technique 2 a-t-il été fait dans la même séance ?"]);
   // Au cabinet, la seule exclusion de M1 par T1.
   const d = coter(B, { ...cab, age: 'enfant', actes: ['t1'] });
   assert.deepEqual(codes(d), ['A1', 'T1']);
@@ -215,6 +216,7 @@ test('réglages par défaut : sans autre réponse que la date, la base du cabine
     lieu: 'cabinet',
     urgence: false,
     age: 'adulte',
+    patient: 'passage',
     actes: [],
     secteur: 's1',
   });
@@ -263,6 +265,10 @@ test('ordre des règles sans effet', () => {
     { ...dom, urgence: true, actes: ['t2'] },
     { ...dom, urgence: true, age: 'enfant', actes: ['t2'] },
     { ...dom, urgence: true, age: 'enfant', actes: ['t1', 't2'], secteur: 's2' },
+    { ...cab, patient: 'traitant', actes: ['t1', 't2'] },
+    { ...cab, patient: 'remplace', age: 'enfant', actes: ['t1', 't2'] },
+    { ...dom, patient: 'remplace', urgence: true, age: 'enfant', actes: ['t1', 't2'] },
+    { ...cab, lieu: 'double', patient: 'remplace', actes: ['t1', 't2'] },
   ];
   for (const r of scenarios) {
     const attendu = coter(B, r);
@@ -308,7 +314,10 @@ test('association : second acte à 0,5, arrondi au centime', () => {
   );
   assert.equal(r.total, 94.44);
   assert.deepEqual(r.lignes[2].sources, ['exemple-t2', 'exemple-association', 'exemple-tarif-t2']);
-  assert.deepEqual(r.lignes[2].saisie, { activite: '1', phase: '0' });
+  // Le code d'association de la règle passe dans ce qu'on saisit, sur la ligne à 50 % seulement.
+  assert.deepEqual(r.lignes[2].saisie, { activite: '1', phase: '0', association: '2' });
+  assert.deepEqual(r.lignes[1].saisie, { activite: '1', phase: '0' });
+  assert.deepEqual(B.codes.find((c) => c.code === 'T2')?.saisie, { activite: '1', phase: '0' }); // la base n'est pas touchée
   // L'ordre des actes cochés ne compte pas.
   assert.deepEqual(coter(B, { ...cab, actes: ['t2', 't1'] }), r);
   // Le total est la somme des lignes arrondies : avec T1 aussi à 50 % (23,865 → 23,87 €), 70,58 €,
@@ -336,9 +345,9 @@ test('association : second acte à 0,5, arrondi au centime', () => {
 });
 
 test('questionsUtiles : seules les questions lues par une règle accessible', () => {
-  assert.deepEqual(ids(B, cab), ['dateActe', 'region', 'lieu', 'age', 'actes']);
-  assert.deepEqual(ids(B, dom), ['dateActe', 'region', 'lieu', 'urgence', 'age', 'actes', 'secteur']);
-  assert.deepEqual(ids(B, { ...cab, lieu: 'double' }), ['dateActe', 'region', 'lieu', 'age', 'actes', 'secteur']);
+  assert.deepEqual(ids(B, cab), ['dateActe', 'region', 'lieu', 'age', 'patient', 'actes']);
+  assert.deepEqual(ids(B, dom), ['dateActe', 'region', 'lieu', 'urgence', 'age', 'patient', 'actes', 'secteur']);
+  assert.deepEqual(ids(B, { ...cab, lieu: 'double' }), ['dateActe', 'region', 'lieu', 'age', 'patient', 'actes', 'secteur']);
   // Aucune base possible : le résultat est décidé, rien en dessous.
   assert.deepEqual(ids(B, { ...cab, lieu: 'teleconsultation' }), ['dateActe', 'region', 'lieu']);
   // Les questions sont rendues dans l'ordre de la base.
@@ -397,6 +406,73 @@ test('exclusions en cycle : erreur (l’assembleur les refuse)', () => {
   };
   const base: Base = { ...B, regles: [...B.regles, cycle] };
   assert.throws(() => coter(base, { ...dom, urgence: true, age: 'enfant', actes: ['t1', 't2'] }), /cycle/);
+});
+
+test('association : suit les lignes, pas les réponses', () => {
+  // T1 et T2 cochés, mais MT retire T1 : T2 reste seul, à plein tarif, sans code d'association.
+  const r = coter(B, { ...cab, patient: 'traitant', actes: ['t1', 't2'] });
+  assert.equal(r.statut, 'ok');
+  assert.deepEqual(
+    r.lignes.map((l) => [l.code, l.taux, l.montant, l.saisie]),
+    [
+      ['A1', 1, 30, {}],
+      ['MT', 1, 3, {}],
+      ['T2', 1, 33.41, { activite: '1', phase: '0' }],
+    ],
+  );
+  assert.equal(r.total, 66.41);
+  assert.deepEqual(r.nePasAjouter, [{ code: 'T1', raison: 'T1 ne se cumule pas avec MT', sources: ['exemple-exclusion-mt-t1'] }]);
+});
+
+test('ne pas ajouter : listé, qu’une règle ajoute le code ou non', () => {
+  const mt = {
+    code: 'MT',
+    raison: 'Patient du médecin remplacé : pas de majoration du médecin traitant',
+    sources: ['exemple-ne-pas-ajouter-mt'],
+  };
+  // Au cabinet, une règle ajoute MT : il sort de la ligne.
+  const cabinet = coter(B, { ...cab, patient: 'remplace' });
+  assert.deepEqual(codes(cabinet), ['A1']);
+  assert.equal(cabinet.total, 30);
+  assert.deepEqual(cabinet.nePasAjouter, [mt]);
+  // À domicile, aucune règle ne l'ajoute : il est listé quand même.
+  const domicile = coter(B, { ...dom, patient: 'remplace' });
+  assert.deepEqual(codes(domicile), ['A2']);
+  assert.deepEqual(domicile.nePasAjouter, [mt]);
+  // Pour un patient qui me choisit comme médecin traitant, MT reste.
+  const traitant = coter(B, { ...cab, patient: 'traitant' });
+  assert.deepEqual(codes(traitant), ['A1', 'MT']);
+  assert.deepEqual(traitant.nePasAjouter, []);
+  // MT sorti ne retire plus T1 : T2 redevient le second acte, à 50 %.
+  const actes = coter(B, { ...cab, patient: 'remplace', actes: ['t1', 't2'] });
+  assert.deepEqual(
+    actes.lignes.map((l) => [l.code, l.taux, l.montant]),
+    [
+      ['A1', 1, 30],
+      ['T1', 1, 47.73],
+      ['T2', 0.5, 16.71],
+    ],
+  );
+  // Avec les exclusions, « Ne pas ajouter » reste trié par priorité (MT : 0, en dernier).
+  const tout = coter(B, { ...dom, patient: 'remplace', urgence: true, age: 'enfant', actes: ['t1', 't2'] });
+  assert.deepEqual(tout.nePasAjouter.map((n) => n.code), ['T2', 'M1', 'MT']);
+  // Chaque alternative a sa liste.
+  const double = coter(B, { ...cab, lieu: 'double', patient: 'remplace' });
+  assert.deepEqual(double.alternatives.map((a) => a.nePasAjouter.map((n) => n.code)), [['MT'], ['MT']]);
+});
+
+test('condition « ligne » : seulement après les exclusions', () => {
+  const r: Reponses = { lieu: 'cabinet' };
+  assert.equal(vraie({ ligne: 'T1' }, r, ['A1', 'T1']), true);
+  assert.equal(vraie({ ligne: 'T2' }, r, ['A1', 'T1']), false);
+  assert.equal(vraie({ tous: [{ q: 'lieu', egal: 'cabinet' }, { non: { ligne: 'T2' } }] }, r, ['A1']), true);
+  // Sans les lignes (une règle de base, d'ajout, d'exclusion…), elle n'a pas de sens : erreur.
+  assert.throws(() => vraie({ ligne: 'T1' }, r), /ligne/);
+  // Elle ne lit aucune question.
+  assert.deepEqual(questionsLues({ tous: [{ ligne: 'T1' }, { q: 'lieu', egal: 'x' }] }), ['lieu']);
+  // Une règle de base qui lirait une ligne est une base mal formée.
+  const mal: Base = { ...B, regles: B.regles.map((x) => (x.id === 'base-cabinet' ? { ...x, si: { ligne: 'T1' } } : x)) };
+  assert.throws(() => coter(mal, cab), /ligne/);
 });
 
 test('conditions : vraie et questionsLues', () => {

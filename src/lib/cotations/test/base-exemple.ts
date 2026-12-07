@@ -19,6 +19,11 @@
  *   l'ordre des lignes).
  * - Des doublons qui ne doivent rien à l'ordre des règles : deux bases pour A1 (la plus prioritaire
  *   donne la raison), deux ajouts de M1, deux exclusions de M1 par T1, deux vérifications.
+ * - MT (majoration du médecin traitant, fictive) 3 € : ajoutée au cabinet pour un patient suivi ;
+ *   « ne pas ajouter » pour un patient du médecin remplacé, qu'une règle l'ajoute (cabinet) ou non
+ *   (domicile) ; MT retire T1.
+ * - L'association de T2 et la vérification de T2 lisent les lignes (condition « ligne ») : T1 retiré,
+ *   T2 reste à plein tarif ; T2 à 50 % porte le code d'association « 2 ».
  * - « double » rend vraies les deux bases ; « teleconsultation » n'en rend aucune ; « drom » est hors
  *   champ.
  */
@@ -72,6 +77,18 @@ export const BASE_EXEMPLE: Base = {
       ],
       defaut: 'adulte',
       sources: ['exemple-m1'],
+    },
+    {
+      id: 'patient',
+      libelle: 'Ce patient est…',
+      type: 'choix',
+      options: [
+        { valeur: 'passage', libelle: 'De passage' },
+        { valeur: 'traitant', libelle: 'Me choisit comme médecin traitant' },
+        { valeur: 'remplace', libelle: 'Du médecin remplacé' },
+      ],
+      defaut: 'passage',
+      sources: ['exemple-mt'],
     },
     {
       id: 'actes',
@@ -135,6 +152,14 @@ export const BASE_EXEMPLE: Base = {
       nature: 'majoration',
       saisie: {},
       tarifs: [{ secteur: 'tous', montant: 10, depuis: '2024-01-01', statut: 'en-vigueur', sources: ['exemple-tarif-m2'] }],
+    },
+    {
+      code: 'MT',
+      nomenclature: 'NGAP',
+      libelle: 'Majoration du médecin traitant (fictive)',
+      nature: 'majoration',
+      saisie: {},
+      tarifs: [{ secteur: 'tous', montant: 3, depuis: '2024-01-01', statut: 'en-vigueur', sources: ['exemple-tarif-mt'] }],
     },
     {
       code: 'T1',
@@ -236,6 +261,26 @@ export const BASE_EXEMPLE: Base = {
       sources: ['exemple-m2-prevu'],
     },
     {
+      id: 'ajout-mt',
+      type: 'ajout',
+      si: { tous: [{ q: 'lieu', egal: 'cabinet' }, { q: 'patient', dans: ['traitant', 'remplace'] }] },
+      code: 'MT',
+      raison: 'Patient suivi au cabinet',
+      depuis: DEPUIS,
+      statut: 'en-vigueur',
+      sources: ['exemple-mt'],
+    },
+    {
+      id: 'ne-pas-ajouter-mt-remplace',
+      type: 'ne-pas-ajouter',
+      si: { q: 'patient', egal: 'remplace' },
+      code: 'MT',
+      raison: 'Patient du médecin remplacé : pas de majoration du médecin traitant',
+      depuis: DEPUIS,
+      statut: 'en-vigueur',
+      sources: ['exemple-ne-pas-ajouter-mt'],
+    },
+    {
       id: 'ajout-t1',
       type: 'ajout',
       si: { q: 'actes', contient: 't1' },
@@ -254,6 +299,17 @@ export const BASE_EXEMPLE: Base = {
       depuis: DEPUIS,
       statut: 'en-vigueur',
       sources: ['exemple-t2'],
+    },
+    {
+      id: 'exclusion-mt-t1',
+      type: 'exclusion',
+      si: { toujours: true },
+      garde: 'MT',
+      retire: 'T1',
+      raison: 'T1 ne se cumule pas avec MT',
+      depuis: DEPUIS,
+      statut: 'en-vigueur',
+      sources: ['exemple-exclusion-mt-t1'],
     },
     {
       id: 'exclusion-t1-m1',
@@ -306,9 +362,10 @@ export const BASE_EXEMPLE: Base = {
     {
       id: 'association-t2',
       type: 'association',
-      si: { tous: [{ q: 'actes', contient: 't1' }, { q: 'actes', contient: 't2' }] },
+      si: { tous: [{ ligne: 'T1' }, { ligne: 'T2' }] },
       code: 'T2',
       taux: 0.5,
+      codeAssociation: '2',
       raison: 'Second acte technique de la séance',
       depuis: DEPUIS,
       statut: 'en-vigueur',
@@ -317,7 +374,7 @@ export const BASE_EXEMPLE: Base = {
     {
       id: 'verification-t2',
       type: 'verification',
-      si: { q: 'actes', contient: 't2' },
+      si: { ligne: 'T2' },
       raison: "L'acte technique 2 a-t-il été fait dans la même séance ?",
       depuis: DEPUIS,
       statut: 'en-vigueur',
