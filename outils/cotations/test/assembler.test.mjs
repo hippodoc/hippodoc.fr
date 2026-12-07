@@ -94,6 +94,7 @@ const REFUS = {
   'mauvais-cas-reponse-inconnue': [{ sansCas: false }, `cotations : cas « cas-urgence », reponses (${CZ}) : champ inconnu « urgence »`],
   'mauvais-cas-valeur-impossible': [{ sansCas: false }, `cotations : cas « cas-domicil », reponses (${CZ}) : valeur impossible pour la question « lieu » : "domicil"`],
   'mauvais-cas-code-inconnu': [{ sansCas: false }, `cotations : cas « cas-code-inconnu », attendu (${CZ}) : code inconnu « Q9 » (lignes)`],
+  'mauvais-cas-sans-date': [{ sansCas: false }, `cotations : cas « cas-sans-date », reponses (${CZ}) : dateActe manque (sans date de l'acte, un cas n'exerce aucune règle)`],
   'mauvais-cas-rang-4-seul': [{ sansCas: false }, `cotations : cas « cas-recoupement » (${CZ}) : sources de rang 4 seulement (« exemple-recoupement-p-1 ») : le recoupement ne fonde jamais seul une valeur`],
   'mauvais-releve-champ-inconnu': [{ sansCas: true }, 'cotations : relevé « exemple-nomenclature-p-9 » (releves/zz-mauvais.json) : champ inconnu « adress »'],
   'mauvais-releve-version': [{ sansCas: true }, `cotations : relevé « ${ART(30)} » (releves/zz-mauvais.json) : version « 2026-06-01 » différente de celle du document au registre (« 2025-12-01 »)`],

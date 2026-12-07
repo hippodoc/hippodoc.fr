@@ -929,6 +929,7 @@ function lireCas(ctx, { declarees, valides }, codesDeclares) {
       bon = ctx.champ(c, 'valideParMedecin', ou, (v) => v === null || (estObjet(v) && Object.keys(v).join() === 'le' && estDate(v.le)), 'null ou { le: AAAA-MM-JJ }') && bon;
       if (ctx.champ(c, 'reponses', ou, estObjet, 'un objet de réponses')) {
         const ouReponses = ctx.lieu('cas', c, 'id', i + 1, fichier, ', reponses');
+        if (!Object.hasOwn(c.reponses, 'dateActe')) bon = ctx.refus(ouReponses, "dateActe manque (sans date de l'acte, un cas n'exerce aucune règle)");
         for (const [k, v] of Object.entries(c.reponses)) {
           const question = valides.get(k);
           if (k === 'dateActe' && !declarees.has(k)) {

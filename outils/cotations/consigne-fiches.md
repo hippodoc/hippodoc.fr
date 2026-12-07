@@ -184,8 +184,9 @@ Sans `--sans-cas`, chaque règle **en vigueur** est exercée par (définition d�
 Pour une association ou une vérification, les lignes lues sont celles de `attendu.lignes`. Une règle
 prévue n'est pas contrôlée.
 
-Un cas est contrôlé comme une règle : ses réponses vont à des questions déclarées (la date de l'acte
-se lit même sans question) et chacune est une réponse que la question accepte telle quelle (option
+Un cas est contrôlé comme une règle : il donne la date de l'acte (`dateActe`, une date qui existe :
+sans elle, il n'exercerait aucune règle) ; ses réponses vont à des questions déclarées (la date de
+l'acte se lit même sans question) et chacune est une réponse que la question accepte telle quelle (option
 existante, oui ou non, date qui existe, actes connus sans doublon) ; les codes de `attendu.lignes`
 et de `attendu.nePasAjouter` sont écrits dans une fiche ; il cite au moins un relevé, ses relevés
 existent, et le rang 4 ne suffit jamais seul.
@@ -258,6 +259,7 @@ produit ce refus et lui seul (`test/assembler.test.mjs`).
 | Question non déclarée | `question non déclarée « urgence »` | `mauvais-question-non-declaree` |
 | Condition mal écrite | `condition mal écrite : {…}` | `mauvais-condition` |
 | Valeur impossible (condition, réponse d'un cas) | `valeur impossible pour la question « lieu » : {…}` ; `… : "domicil"` | `mauvais-valeur-condition`, `mauvais-cas-valeur-impossible` |
+| Cas sans date de l'acte | `dateActe manque (sans date de l'acte, un cas n'exerce aucune règle)` (endroit : `cas « … », reponses`) | `mauvais-cas-sans-date` |
 | Réponse d'un cas à une question non déclarée | `champ inconnu « urgence »` (endroit : `cas « … », reponses`) | `mauvais-cas-reponse-inconnue` |
 | « ligne » hors association et vérification | `condition « ligne » hors d'une association ou d'une vérification` | `mauvais-ligne-hors-association` |
 | Champ d'un autre type | `« codeAssociation » ne sert pas à une règle « ajout »` | `mauvais-champ-hors-type` |
