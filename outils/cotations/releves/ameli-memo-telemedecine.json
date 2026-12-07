@@ -28,6 +28,15 @@
       "extrait": "Téléconsultation du médecin traitant | De 0 à 6 ans | TCG (25 €) + MEG (5 €) = 30 € | TC (23 €) + MEG (5 €) = 28 €",
       "version": "2026-01-01",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-telemedecine-p-1-urgence",
+      "document": "ameli-memo-telemedecine",
+      "localisation": "Page 1, texte sous le titre, quatrième phrase",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "La convention prévoit également l’interdiction de cumul des majorations d’urgence de l’article 14 (F, MM, MN) avec les codes de téléconsultations.",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
     }
   ]
 }

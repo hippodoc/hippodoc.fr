@@ -1107,6 +1107,23 @@
             }
           },
           {
+            "non": {
+              "tous": [
+                {
+                  "q": "jour",
+                  "dans": [
+                    "ouvre",
+                    "samedi-matin"
+                  ]
+                },
+                {
+                  "q": "heure",
+                  "egal": "20-21"
+                }
+              ]
+            }
+          },
+          {
             "q": "adresseParMt",
             "egal": true
           }
@@ -1241,6 +1258,187 @@
                 }
               ]
             }
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "jour",
+                  "dans": [
+                    "ouvre",
+                    "samedi-matin"
+                  ]
+                },
+                {
+                  "q": "heure",
+                  "egal": "20-21"
+                }
+              ]
+            }
+          },
+          {
+            "q": "adresseParMt",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MCG",
+      "raison": "Adressé par son médecin traitant, retour écrit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-i",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "ajout-mcg-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "adresseParMt",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MCG",
+      "raison": "Adressé par son médecin traitant, retour écrit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-i",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "ajout-mcg-soir-garde",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          },
+          {
+            "q": "adresseParMt",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MCG",
+      "raison": "Adressé par son médecin traitant, retour écrit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-i",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "ajout-mcg-teleconsultation-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
           },
           {
             "q": "adresseParMt",
@@ -4979,26 +5177,48 @@
       "si": {
         "tous": [
           {
-            "tous": [
-              {
-                "q": "lieu",
-                "egal": "teleconsultation"
-              },
-              {
-                "un": [
-                  {
-                    "q": "relation",
-                    "egal": "mt"
-                  },
-                  {
-                    "q": "tcParcours",
-                    "dans": [
-                      "oriente",
-                      "exception"
-                    ]
-                  }
-                ]
-              }
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "actes",
+            "contient": "teleexpertise-demandee"
+          }
+        ]
+      },
+      "code": "RQD",
+      "raison": "Demande de téléexpertise, consentement recueilli",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-40-art-14-9-6-derogation",
+        "ameli-ngap-p-39-40-art-14-9-6-limite"
+      ]
+    },
+    {
+      "id": "ajout-rqd-teleconsultation-parcours",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "non": {
+              "q": "relation",
+              "egal": "mt"
+            }
+          },
+          {
+            "q": "tcParcours",
+            "dans": [
+              "oriente",
+              "exception"
             ]
           },
           {

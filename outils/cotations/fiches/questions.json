@@ -914,6 +914,7 @@
         }
       ],
       "defaut": "a-preciser",
+      "aide": "Les IK suivent la MU ou la majoration de déplacement (MD, MDM, MDN, MDI, MDD) ; avec MN, MM ou F, pas d'IK (NGAP, article 13 C).",
       "sources": [
         "ameli-ngap-p-29-art-14-2-3",
         "ameli-ngap-p-19-art-13-c-mu-md"

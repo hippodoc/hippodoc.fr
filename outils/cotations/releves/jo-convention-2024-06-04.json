@@ -361,6 +361,339 @@
       "extrait": "À compter du 1er janvier 2026, la consultation réalisée dans les 4 jours ouvrés par le médecin correspondant sollicité par le médecin traitant, le médecin urgentiste exerçant au sein d’un service d’urgence autorisé ou le médecin régulateur du Centre 15 est valorisée par la majoration spécifique dénommée MCU (Majoration Correspondant Urgence). Ce même délai s’applique à la consultation du psychiatre MCY prévue à l’article 15.2.4 de la NGAP.",
       "version": "2024-06-04",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-77-art-49-2-she",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 49-2 (la prise en charge des soins non programmés dans le cadre du SAS), alinéa « Lorsque le médecin accepte de prendre en charge le patient entre 19h et 21h sur demande de la régulation SAS… », page 77 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=77",
+      "extrait": "Lorsque le médecin accepte de prendre en charge le patient entre 19h et 21h sur demande de la régulation SAS, il peut facturer en sus de la cotation SNP, une nouvelle majoration « SHE » de 5 euros.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-77-art-49-2-limite",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 49-2 (la prise en charge des soins non programmés dans le cadre du SAS), alinéa « Le nombre de majorations SNP facturées… », page 77 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=77",
+      "extrait": "Le nombre de majorations SNP facturées suite à régulation du SAS est limité à 20 par semaine et par médecin.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-77-art-49-2-mvr",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 49-2 (la prise en charge des soins non programmés dans le cadre du SAS), « Valorisation des visites réalisées dans un délai court après la demande du SAS », page 77 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=77",
+      "extrait": "Lorsque le médecin intervient au domicile du patient dans les 24 heures suivant l’appel de la régulation du SAS, il peut facturer une nouvelle majoration « MVR » de 10 euros à compter du 1er janvier 2026. Cette majoration est applicable lorsque la visite est facturée à tarif opposable, et cumulable avec les majorations spécifiques mentionnées ci-dessus.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-77-art-49-4-mrt",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 49-4 (l’accès aux soins non programmés en dehors de la régulation du SAS), « Les consultations réalisées en urgence par le médecin traitant en réponse à une demande du centre de régulation des appels dans le cadre de l’aide médicale urgente », premier alinéa, page 77 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=77",
+      "extrait": "La majoration d’un montant de 15 euros dénommée MRT (majoration médecin traitant régulation) valorise la consultation réalisée en urgence par le médecin traitant, quel que soit son secteur d’exercice, pour l’un de ses patients, dans les 48 heures suivant la demande du centre de régulation médicale des urgences pendant les horaires habituels de ses consultations. Le médecin doit pouvoir attester d’avoir été appelé par la régulation médicale.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-77-art-49-4-mrt-non-cumul",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 49-4 (l’accès aux soins non programmés en dehors de la régulation du SAS), « Les consultations réalisées en urgence par le médecin traitant en réponse à une demande du centre de régulation des appels dans le cadre de l’aide médicale urgente », deuxième et troisième alinéas, page 77 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=77",
+      "extrait": "Cette majoration peut être facturée uniquement en cas de respect des tarifs opposables et n’est pas cumulable avec les autres majorations qui peuvent exister dans le cadre de la permanence des soins. Lorsque le médecin accepte de prendre en charge le patient entre 19h et 21h sur demande de la régulation médicale, il peut facturer en sus de la cotation MRT, une nouvelle majoration « SHE » de 5 euros.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-79-art-50-1-dispense",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 50-1 (les soins non programmés et régulés en période de PDSA), dernier alinéa, page 79 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=79",
+      "extrait": "Les assurés bénéficient, pour les actes réalisés dans le cadre de la permanence des soins régulée, d’une dispense d’avance des frais.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-78-art-50-1-pdsa",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 50-1 (les soins non programmés et régulés en période de PDSA), premier alinéa, page 78 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=78",
+      "extrait": "L’accès aux soins doit être garanti aux patients en dehors des heures ouvrables ou lors des jours non travaillés, pour les besoins de soins définis par les pouvoirs publics dans le cadre de la permanence des soins ambulatoire définie aux articles R. 6315-1 et suivants du code de la santé publique.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-78-art-50-1-cahier",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 50-1 (les soins non programmés et régulés en période de PDSA), deuxième alinéa, page 78 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=78",
+      "extrait": "Les principes d’organisation du dispositif de permanence des soins ambulatoire sont déterminées dans les cahiers des charges de la permanence des soins ambulatoire arrêtés par les directeurs généraux des ARS.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 50-2 (les soins non programmés aux horaires de PDSA, hors régulation), premier alinéa, page 80 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=80",
+      "extrait": "Les consultations et visites non régulées, réalisées aux horaires de PDSA, bénéficient d’une majoration de 5 euros (MHP) sous réserve que ces actes soient facturés aux tarifs opposables. Cette majoration n’est pas cumulable avec les majorations de PDSA pour les actes régulés mentionnées au précédent article et pour les actes aux horaires PDSA non régulés visées aux articles 14 et 14.2 de la NGAP.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 50-2 (les soins non programmés aux horaires de PDSA, hors régulation), « En cas d’urgence justifiée par l’état du malade », premier alinéa, page 80 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=80",
+      "extrait": "Lorsque le médecin intervient pour un patient en situation d’urgence, correspondant à une affection ou la suspicion d'une affection mettant en jeu la vie du patient ou l'intégrité de son organisme et nécessitant la mobilisation rapide des ressources humaines et matérielles, il peut bénéficier de majorations visées à l’article 14 et 14.2 de la NGAP.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-80-art-50-2-teleconsultation",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 50-2 (les soins non programmés aux horaires de PDSA, hors régulation), « En cas d’urgence justifiée par l’état du malade », troisième alinéa, page 80 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=80",
+      "extrait": "Au regard de la définition de l’urgence ci-dessus, de facto, ces majorations ne sont pas facturables dans le cadre d’une téléconsultation.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-81-art-50-3",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 50-3 (les consultations à domicile en période de permanence des soins ambulatoire (PDSA)), premier alinéa, page 81 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=81",
+      "extrait": "Afin de soutenir la réalisation de consultations à domicile (après régulation ou non) le tarif des visites aux horaires de PDSA est revalorisé de 6,50 euros le 1er janvier 2026 lorsqu’elles sont facturées à tarif opposable.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-135-art-87-5",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 87-5 (exception au principe d’alternance), page 135 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=135",
+      "extrait": "L’alternance nécessaire de consultation présentielle et téléconsultation ne s’applique pas dans le cas du recours à une téléconsultation via le service d’accès aux soins (SAS), ce dernier visant à répondre à une demande ponctuelle de soins non programmés.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-173-annexe-1-art-1-mrt",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 173 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=173",
+      "extrait": "Majoration du médecin traitant pour la consultation réalisée en urgence sur demande du centre de régulation médicale des urgences : MRT (prévue dans la convention médicale) | 15,00 | 15,00 | 15,00 | 15,00",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-178-annexe-1-art-1-pdsa",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne d’en-tête d’un groupe, sans montant (la suite du groupe est à la page 179) (le renvoi « (1) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. »), page 178 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=178",
+      "extrait": "Tarif des majorations de permanence des soins dans le cadre de la régulation (1) (prévue dans la convention médicale) | (1)",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-179-annexe-1-art-1-crn",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne du groupe « Tarif des majorations de permanence des soins dans le cadre de la régulation (1) (prévue dans la convention médicale) » (p. 178) (le renvoi « (1) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. »), page 179 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=179",
+      "extrait": "Majoration spécifique de nuit 20h-0h/6h-8h en cas de consultation au cabinet : CRN | 42,50 | 42,50 | 42,50 | (1)",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-179-annexe-1-art-1-crm",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne du groupe « Tarif des majorations de permanence des soins dans le cadre de la régulation (1) (prévue dans la convention médicale) » (p. 178) (le renvoi « (1) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. »), page 179 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=179",
+      "extrait": "Majoration spécifique de milieu de nuit 0h-6h en cas de consultation au cabinet : CRM | 51,50 | 51,50 | 51,50 | (1)",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-179-annexe-1-art-1-crd",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne du groupe « Tarif des majorations de permanence des soins dans le cadre de la régulation (1) (prévue dans la convention médicale) » (p. 178) (le renvoi « (1) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. »), page 179 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=179",
+      "extrait": "Majoration spécifique de dimanche et jours fériés en cas de consultation au cabinet : CRD | 26,50 | 26,50 | 26,50 | (1)",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-179-annexe-1-art-1-nuit-dimanche",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne d’en-tête d’un groupe, sans montant, page 179 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=179",
+      "extrait": "Majoration pour actes la nuit et le dimanche (prévue à l’article 14 de la NGAP)",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-179-annexe-1-art-1-mn",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne sous « Majoration pour actes la nuit et le dimanche (prévue à l’article 14 de la NGAP) », page 179 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=179",
+      "extrait": "- Majoration de nuit de 20H00 à 00H00 et de 06H00 à 08H00 : MN pour les médecins généralistes et les pédiatres | 35,00 | 35,00 | 35,00 | 35,00",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-179-annexe-1-art-1-mm",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne sous « Majoration pour actes la nuit et le dimanche (prévue à l’article 14 de la NGAP) » (après la reprise des intitulés de colonnes), page 179 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=179",
+      "extrait": "- Majoration de nuit de 00h00 à 06H00 : MM pour les médecins généralistes et les pédiatres | 40,00 | 40,00 | 40,00 | 40,00",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-179-annexe-1-art-1-f",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (la note (3) est à la page 180), page 179 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=179",
+      "extrait": "Majoration de dimanche et jour férié : F (3) (prévue à l’article 14 de la NGAP) | 19,06 | 19,06 | 19,06 | 19,06",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-180-annexe-1-art-1-snp",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (l’astérisque après « 48 heures » ne renvoie à aucune note de la page), page 180 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=180",
+      "extrait": "Majoration SNP pour la prise en charge par un médecin correspondant non médecin traitant pour un patient adressé par le médecin régulateur du Service d'accès aux soins (SAS) pour une prise en charge dans les 48 heures* (prévue à l’article Article 14.1.3 de la NGAP) | 15,00 | 15,00 | 15,00 | 15,00",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-180-annexe-1-art-1-note-3",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), note (3) sous le tableau, page 180 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=180",
+      "extrait": "(3) La majoration F s’applique à partir du samedi midi uniquement pour les consultations réalisées par le médecin généraliste de garde au cabinet. La majoration s’applique à partir du samedi midi pour la visite à domicile justifiée des spécialistes.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-183-184-annexe-1-art-2-she",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), premier tableau (« Les mesures tarifaires ci-après entre en vigueur sous réserve de la modification de la liste des actes et prestations… »), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne qui commence en bas de la page 183 et finit en haut de la page 184 (« SNP ou MRT: SHE » et les montants), page 183 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=183",
+      "extrait": "Majoration pour prise en charge du patient entre 19h et 21h sur demande de la régulation SAS en sus de la cotation SNP ou MRT: SHE | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), premier tableau (« Les mesures tarifaires ci-après entre en vigueur sous réserve de la modification de la liste des actes et prestations… »), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 184 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=184",
+      "extrait": "Majoration dimanche et nuit hors urgence : MHP | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-187-annexe-1-art-2-pdsa",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne d’en-tête d’un groupe, sans montant (le renvoi « (1) » est dans l’intitulé ; la suite du groupe est à la page 188), page 187 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=187",
+      "extrait": "Tarif des majorations de permanence des soins dans le cadre de la régulation (1) (prévues à l’article 10 et à l’annexe 9 de la convention médicale)",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrn",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne du groupe « Tarif des majorations de permanence des soins dans le cadre de la régulation (1) » (p. 187) (le renvoi « (1) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. »), page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "VRN Majoration spécifique de nuit 20h-0h/6h-8h en cas de visite | 52,50 | 52,50 | 52,50 | (1)",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrm",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne du groupe « Tarif des majorations de permanence des soins dans le cadre de la régulation (1) » (p. 187) (le renvoi « (1) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. »), page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "VRM Majoration spécifique de milieu de nuit 0h-6h en cas de visite | 66,00 | 66,00 | 66,00 | (1)",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrd",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne du groupe « Tarif des majorations de permanence des soins dans le cadre de la régulation (1) » (p. 187) (le renvoi « (1) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. »), page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "VRD Majoration spécifique de dimanche et jours fériés en cas de visite | 36,50 | 36,50 | 36,50 | (1)",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrs",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne du groupe « Tarif des majorations de permanence des soins dans le cadre de la régulation (1) » (p. 187) (le renvoi « (1) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. »), page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "VRS Majoration spécifique de samedi, lundi veille de jour férié et vendredi lendemain de jour férié | 36,50 | 36,50 | 36,50 | (1)",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdn-mdi-entete",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne d’en-tête d’un groupe, sans montant, page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "Majoration de déplacement pour visite à domicile justifiée de nuit (prévue à l’article 14.2 de la NGAP)",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdn",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne sous « Majoration de déplacement pour visite à domicile justifiée de nuit (prévue à l’article 14.2 de la NGAP) », page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "- de 20H00 à 00H00 et de 06H00 à 08H00 : MDN | 45,00 | 45,00 | 45,00 | 45,00",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdi",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne sous « Majoration de déplacement pour visite à domicile justifiée de nuit (prévue à l’article 14.2 de la NGAP) », page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "- de 00h00 à 06H00 : MDI | 50,00 | 50,00 | 50,00 | 50,00",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdd",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (la note (2) est sous le tableau), page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "Majoration de déplacement pour visite à domicile justifiée de dimanche et jour férié MDD (2) prévue à l’article 14.2 de la NGAP) | 29,10 | 29,10 | 29,10 | 29,10",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-188-annexe-1-art-2-mvr",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "Majoration Visite rapide - médecin intervient au domicile du patient dans les 24 heures suivant l’appel de la régulation du SAS : MVR | 10,00 | 10,00 | 10,00 | 10,00",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), note (2) sous le tableau des mesures du 1er janvier 2026, page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "(2) La majoration MDD s’applique à partir du samedi midi pour la visite à domicile justifiée",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-07"
     }
   ]
 }

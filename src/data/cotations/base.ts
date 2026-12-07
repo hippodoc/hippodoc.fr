@@ -925,6 +925,7 @@ export const BASE: Base = {
         }
       ],
       "defaut": "a-preciser",
+      "aide": "Les IK suivent la MU ou la majoration de déplacement (MD, MDM, MDN, MDI, MDD) ; avec MN, MM ou F, pas d'IK (NGAP, article 13 C).",
       "sources": [
         "ameli-ngap-p-29-art-14-2-3",
         "ameli-ngap-p-19-art-13-c-mu-md"
@@ -1365,6 +1366,141 @@ export const BASE: Base = {
       ]
     },
     {
+      "code": "CRD",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration spécifique de dimanche et jours fériés en cas de consultation au cabinet",
+      "nature": "majoration",
+      "saisie": {
+        "tiersPayantObligatoire": true
+      },
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 26.5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-179-annexe-1-art-1-crd",
+            "ameli-tarifs-mg-p-21-crd"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-179-annexe-1-art-1-crd",
+        "jo-convention-2024-06-04-p-178-annexe-1-art-1-pdsa",
+        "ameli-ngap-p-90-art-22-3",
+        "ameli-tarifs-mg-p-21-crd",
+        "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+      ]
+    },
+    {
+      "code": "CRM",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration spécifique de milieu de nuit 0h-6h en cas de consultation au cabinet",
+      "nature": "majoration",
+      "saisie": {
+        "tiersPayantObligatoire": true
+      },
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 51.5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-179-annexe-1-art-1-crm",
+            "ameli-tarifs-mg-p-21-crm"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-179-annexe-1-art-1-crm",
+        "jo-convention-2024-06-04-p-178-annexe-1-art-1-pdsa",
+        "ameli-ngap-p-90-art-22-3",
+        "ameli-tarifs-mg-p-21-crm",
+        "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+      ]
+    },
+    {
+      "code": "CRN",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration spécifique de nuit 20h-0h/6h-8h en cas de consultation au cabinet",
+      "nature": "majoration",
+      "saisie": {
+        "tiersPayantObligatoire": true
+      },
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 42.5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-179-annexe-1-art-1-crn",
+            "ameli-tarifs-mg-p-20-crn"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-179-annexe-1-art-1-crn",
+        "jo-convention-2024-06-04-p-178-annexe-1-art-1-pdsa",
+        "ameli-ngap-p-90-art-22-3",
+        "ameli-tarifs-mg-p-20-crn",
+        "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+      ]
+    },
+    {
+      "code": "CRS",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration spécifique de samedi, lundi veille de jour férié et vendredi lendemain de jour férié en cas de consultation au cabinet",
+      "nature": "majoration",
+      "saisie": {
+        "tiersPayantObligatoire": true
+      },
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 26.5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-tarifs-mg-p-21-crs",
+            "jo-decision-uncam-2025-03-19-art-3"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-decision-uncam-2025-03-19-art-2",
+        "ameli-ngap-p-90-art-22-3",
+        "ameli-tarifs-mg-p-21-crs",
+        "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+      ]
+    },
+    {
+      "code": "F",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration de dimanche et jour férié",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 19.06,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-179-annexe-1-art-1-f",
+            "ameli-tarifs-mg-p-22-23-f"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-179-annexe-1-art-1-f",
+        "ameli-tarifs-mg-p-22-23-f",
+        "ameli-ngap-p-24-art-14-a-1"
+      ]
+    },
+    {
       "code": "MCG",
       "nomenclature": "NGAP",
       "libelle": "Majoration de coordination généraliste",
@@ -1440,6 +1576,59 @@ export const BASE: Base = {
       ]
     },
     {
+      "code": "MDD",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration de déplacement pour visite à domicile justifiée de dimanche et jour férié",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 29.1,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdd",
+            "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+            "jo-convention-2024-06-04-p-81-art-50-3",
+            "ameli-tarifs-mg-p-22-mdd"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdd",
+        "ameli-tarifs-mg-p-22-mdd",
+        "ameli-ngap-p-29-art-14-2-1"
+      ]
+    },
+    {
+      "code": "MDI",
+      "nomenclature": "NGAP",
+      "libelle": "majoration de déplacement pour visite à domicile justifiée de nuit (prévue à l’article 14.2 de la NGAP) de 00 h 00 à 06 H 00",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 50,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdi",
+            "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+            "jo-convention-2024-06-04-p-81-art-50-3",
+            "ameli-tarifs-mg-p-22-mdi"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-tarifs-mg-p-22-mdi",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdn-mdi-entete",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdi",
+        "ameli-ngap-p-29-art-14-2-1"
+      ]
+    },
+    {
       "code": "MDM",
       "nomenclature": "NGAP",
       "libelle": "Majoration de déplacement pour visite à domicile justifiée en montagne",
@@ -1467,6 +1656,33 @@ export const BASE: Base = {
       ]
     },
     {
+      "code": "MDN",
+      "nomenclature": "NGAP",
+      "libelle": "majoration de déplacement pour visite à domicile justifiée de nuit (prévue à l’article 14.2 de la NGAP) de 20 H 00 à 00 H 00 et de 06 H 00 à 08 H 00",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 45,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdn",
+            "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+            "jo-convention-2024-06-04-p-81-art-50-3",
+            "ameli-tarifs-mg-p-22-mdn"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-tarifs-mg-p-22-mdn",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdn-mdi-entete",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdn",
+        "ameli-ngap-p-29-art-14-2-1"
+      ]
+    },
+    {
       "code": "MEG",
       "nomenclature": "NGAP",
       "libelle": "majoration enfant pour les médecins généralistes",
@@ -1488,6 +1704,31 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-31-art-14-7",
         "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg"
+      ]
+    },
+    {
+      "code": "MHP",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration dimanche et nuit hors urgence",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+            "ameli-tarifs-mg-p-14-mhp",
+            "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-tarifs-mg-p-14-mhp",
+        "ameli-ngap-p-91-art-22-4"
       ]
     },
     {
@@ -1545,6 +1786,56 @@ export const BASE: Base = {
       ]
     },
     {
+      "code": "MM",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration de nuit de 00h00 à 06H00",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 40,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-179-annexe-1-art-1-mm",
+            "ameli-tarifs-mg-p-22-mm"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-179-annexe-1-art-1-mm",
+        "jo-convention-2024-06-04-p-179-annexe-1-art-1-nuit-dimanche",
+        "ameli-tarifs-mg-p-22-mm",
+        "ameli-ngap-p-24-art-14-a-1-bis"
+      ]
+    },
+    {
+      "code": "MN",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration de nuit de 20H00 à 00H00 et de 06H00 à 08H00",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 35,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-179-annexe-1-art-1-mn",
+            "ameli-tarifs-mg-p-22-mn"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-179-annexe-1-art-1-mn",
+        "jo-convention-2024-06-04-p-179-annexe-1-art-1-nuit-dimanche",
+        "ameli-tarifs-mg-p-22-mn",
+        "ameli-ngap-p-24-art-14-a-1-bis"
+      ]
+    },
+    {
       "code": "MOP",
       "nomenclature": "NGAP",
       "libelle": "Majoration personnes âgées du médecin non traitant",
@@ -1568,6 +1859,31 @@ export const BASE: Base = {
         "ameli-ngap-p-229-annexe-2-mop",
         "jo-convention-2024-06-04-p-172-annexe-1-art-1-mop",
         "ameli-tarifs-mg-p-14-15-mop"
+      ]
+    },
+    {
+      "code": "MRT",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration du médecin traitant pour la consultation réalisée en urgence sur demande du centre de régulation médicale des urgences",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 15,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-173-annexe-1-art-1-mrt",
+            "ameli-tarifs-mg-p-15-mrt",
+            "jo-convention-2024-06-04-p-77-art-49-4-mrt"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-173-annexe-1-art-1-mrt",
+        "ameli-tarifs-mg-p-15-mrt",
+        "ameli-ngap-p-89-90-art-22-2-mrt"
       ]
     },
     {
@@ -1645,6 +1961,32 @@ export const BASE: Base = {
       ]
     },
     {
+      "code": "MVR",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration Visite rapide - médecin intervient au domicile du patient dans les 24 heures suivant l’appel de la régulation du SAS",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 10,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-188-annexe-1-art-2-mvr",
+            "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+            "jo-convention-2024-06-04-p-77-art-49-2-mvr",
+            "ameli-tarifs-mg-p-14-mvr"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-mvr",
+        "ameli-tarifs-mg-p-14-mvr",
+        "ameli-ngap-p-27-art-14-1-5"
+      ]
+    },
+    {
       "code": "PIV",
       "nomenclature": "NGAP",
       "libelle": "Majoration pour consultation initiale d’information et organisation de la prise en charge en cas d’infection par le VIH",
@@ -1672,6 +2014,175 @@ export const BASE: Base = {
         "jo-convention-2024-06-04-p-177-annexe-1-art-1-mtx",
         "ameli-ngap-p-72-art-15-9-b-mtx",
         "ameli-ngap-p-75-art-15-9-b-piv"
+      ]
+    },
+    {
+      "code": "SHE",
+      "nomenclature": "NGAP",
+      "libelle": "majoration pour prise en charge du patient entre 19 h et 21 h sur demande de la régulation SAS en sus de la cotation SNP ou sur demande de la régulation médicale en sus de la MRT",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-183-184-annexe-1-art-2-she",
+            "ameli-tarifs-mg-p-14-she",
+            "jo-convention-2024-06-04-p-77-art-49-2-she"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-tarifs-mg-p-14-she",
+        "jo-convention-2024-06-04-p-183-184-annexe-1-art-2-she",
+        "ameli-ngap-p-26-art-14-1-3"
+      ]
+    },
+    {
+      "code": "SNP",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration pour soins non programmés",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 15,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-180-annexe-1-art-1-snp",
+            "ameli-tarifs-mg-p-23-snp"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-229-annexe-2-snp",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-snp",
+        "ameli-ngap-p-26-art-14-1-3"
+      ]
+    },
+    {
+      "code": "VRD",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration spécifique de dimanche et jours fériés en cas de visite",
+      "nature": "majoration",
+      "saisie": {
+        "tiersPayantObligatoire": true
+      },
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 36.5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrd",
+            "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+            "jo-convention-2024-06-04-p-81-art-50-3",
+            "ameli-tarifs-mg-p-21-vrd"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrd",
+        "jo-convention-2024-06-04-p-187-annexe-1-art-2-pdsa",
+        "ameli-ngap-p-90-art-22-3",
+        "ameli-tarifs-mg-p-21-vrd",
+        "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+      ]
+    },
+    {
+      "code": "VRM",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration spécifique de milieu de nuit 0h-6h en cas de visite",
+      "nature": "majoration",
+      "saisie": {
+        "tiersPayantObligatoire": true
+      },
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 66,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrm",
+            "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+            "jo-convention-2024-06-04-p-81-art-50-3",
+            "ameli-tarifs-mg-p-21-vrm"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrm",
+        "jo-convention-2024-06-04-p-187-annexe-1-art-2-pdsa",
+        "ameli-ngap-p-90-art-22-3",
+        "ameli-tarifs-mg-p-21-vrm",
+        "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+      ]
+    },
+    {
+      "code": "VRN",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration spécifique de nuit 20h-0h/6h-8h en cas de visite",
+      "nature": "majoration",
+      "saisie": {
+        "tiersPayantObligatoire": true
+      },
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 52.5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrn",
+            "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+            "jo-convention-2024-06-04-p-81-art-50-3",
+            "ameli-tarifs-mg-p-20-21-vrn"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrn",
+        "jo-convention-2024-06-04-p-187-annexe-1-art-2-pdsa",
+        "ameli-ngap-p-90-art-22-3",
+        "ameli-tarifs-mg-p-20-21-vrn",
+        "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+      ]
+    },
+    {
+      "code": "VRS",
+      "nomenclature": "NGAP",
+      "libelle": "Majoration spécifique de samedi, lundi veille de jour férié et vendredi lendemain de jour férié",
+      "nature": "majoration",
+      "saisie": {
+        "tiersPayantObligatoire": true
+      },
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 36.5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrs",
+            "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+            "jo-convention-2024-06-04-p-81-art-50-3",
+            "ameli-tarifs-mg-p-21-vrs"
+          ]
+        }
+      ],
+      "sources": [
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrs",
+        "jo-convention-2024-06-04-p-187-annexe-1-art-2-pdsa",
+        "jo-decision-uncam-2025-03-19-art-2",
+        "ameli-tarifs-mg-p-21-vrs",
+        "jo-convention-2024-06-04-p-79-art-50-1-dispense"
       ]
     },
     {
@@ -1875,6 +2386,326 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-32-art-14-9-coe"
+      ]
+    },
+    {
+      "id": "ajout-crd",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "CRD",
+      "raison": "Garde régulée, le dimanche ou un jour férié",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3",
+        "ameli-ngap-p-90-art-22-3-remplacant",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite"
+      ]
+    },
+    {
+      "id": "ajout-crm",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "ouvre"
+              },
+              {
+                "q": "heure",
+                "egal": "0-6"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "CRM",
+      "raison": "Garde régulée, en milieu de nuit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3",
+        "ameli-ngap-p-90-art-22-3-remplacant",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite"
+      ]
+    },
+    {
+      "id": "ajout-crn",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "ouvre"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "CRN",
+      "raison": "Garde régulée, la nuit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3",
+        "ameli-ngap-p-90-art-22-3-remplacant",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite"
+      ]
+    },
+    {
+      "id": "ajout-crs",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "samedi-aprem",
+                  "pont"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "CRS",
+      "raison": "Garde régulée, samedi ou jour de pont",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3",
+        "ameli-ngap-p-90-art-22-3-remplacant",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite",
+        "jo-decision-uncam-2025-03-19-art-2"
+      ]
+    },
+    {
+      "id": "ajout-f",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          }
+        ]
+      },
+      "code": "F",
+      "raison": "Urgence, le dimanche ou un jour férié",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence"
+      ]
+    },
+    {
+      "id": "ajout-f-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          }
+        ]
+      },
+      "code": "F",
+      "raison": "Urgence, le dimanche ou un jour férié",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence"
+      ]
+    },
+    {
+      "id": "ajout-f-domicile-choix",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "urgence"
+          }
+        ]
+      },
+      "code": "F",
+      "raison": "Urgence choisie : sans MD, donc sans IK",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-19-art-13-c-mu-md"
       ]
     },
     {
@@ -2399,6 +3230,123 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-ik-plaine-garde",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "samedi-aprem",
+                      "pont"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": false
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Plaine : aller et retour, 2 km déduits chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-90-91-art-22-3-non-cumul"
+      ]
+    },
+    {
       "id": "ajout-ik-plaine-md",
       "type": "ajout",
       "si": {
@@ -2439,6 +3387,754 @@ export const BASE: Base = {
           {
             "q": "mu",
             "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": false
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Plaine : aller et retour, 2 km déduits chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ajout-ik-plaine-mdd",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": false
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Plaine : aller et retour, 2 km déduits chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ajout-ik-plaine-mdd-choix",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": false
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Plaine : aller et retour, 2 km déduits chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ajout-ik-plaine-mdd-samedi",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "samedi-aprem"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": false
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Plaine : aller et retour, 2 km déduits chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ajout-ik-plaine-mdi",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": false
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Plaine : aller et retour, 2 km déduits chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ajout-ik-plaine-mdi-choix",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": false
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Plaine : aller et retour, 2 km déduits chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ajout-ik-plaine-mdn",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": false
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Plaine : aller et retour, 2 km déduits chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ajout-ik-plaine-mdn-choix",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": false
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Plaine : aller et retour, 2 km déduits chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ajout-ik-plaine-mdn-choix-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": false
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Plaine : aller et retour, 2 km déduits chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ajout-ik-plaine-mdn-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
           },
           {
             "q": "memeAgglomeration",
@@ -3516,6 +5212,125 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-ikm-montagne-garde",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "samedi-aprem",
+                      "pont"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": true
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 1,
+        "allerRetour": true
+      },
+      "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3",
+        "ameli-ngap-p-90-91-art-22-3-non-cumul"
+      ]
+    },
+    {
       "id": "ajout-ikm-montagne-md",
       "type": "ajout",
       "si": {
@@ -3556,6 +5371,772 @@ export const BASE: Base = {
           {
             "q": "mu",
             "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": true
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 1,
+        "allerRetour": true
+      },
+      "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ajout-ikm-montagne-mdd",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": true
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 1,
+        "allerRetour": true
+      },
+      "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ajout-ikm-montagne-mdd-choix",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": true
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 1,
+        "allerRetour": true
+      },
+      "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ajout-ikm-montagne-mdd-samedi",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "samedi-aprem"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": true
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 1,
+        "allerRetour": true
+      },
+      "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ajout-ikm-montagne-mdi",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": true
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 1,
+        "allerRetour": true
+      },
+      "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ajout-ikm-montagne-mdi-choix",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": true
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 1,
+        "allerRetour": true
+      },
+      "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ajout-ikm-montagne-mdn",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": true
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 1,
+        "allerRetour": true
+      },
+      "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ajout-ikm-montagne-mdn-choix",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": true
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 1,
+        "allerRetour": true
+      },
+      "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ajout-ikm-montagne-mdn-choix-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": true
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 1,
+        "allerRetour": true
+      },
+      "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ajout-ikm-montagne-mdn-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
           },
           {
             "q": "memeAgglomeration",
@@ -4406,6 +6987,121 @@ export const BASE: Base = {
             }
           },
           {
+            "non": {
+              "tous": [
+                {
+                  "q": "jour",
+                  "dans": [
+                    "ouvre",
+                    "samedi-matin"
+                  ]
+                },
+                {
+                  "q": "heure",
+                  "egal": "20-21"
+                }
+              ]
+            }
+          },
+          {
+            "q": "adresseParMt",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MCG",
+      "raison": "Adressé par son médecin traitant, retour écrit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-i",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "ajout-mcg-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "adresseParMt",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MCG",
+      "raison": "Adressé par son médecin traitant, retour écrit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-i",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "ajout-mcg-soir-garde",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          },
+          {
             "q": "adresseParMt",
             "egal": true
           }
@@ -4540,6 +7236,89 @@ export const BASE: Base = {
                 }
               ]
             }
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "jour",
+                  "dans": [
+                    "ouvre",
+                    "samedi-matin"
+                  ]
+                },
+                {
+                  "q": "heure",
+                  "egal": "20-21"
+                }
+              ]
+            }
+          },
+          {
+            "q": "adresseParMt",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MCG",
+      "raison": "Adressé par son médecin traitant, retour écrit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-i",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "ajout-mcg-teleconsultation-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
           },
           {
             "q": "adresseParMt",
@@ -5336,6 +8115,280 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-mdd",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MDD",
+      "raison": "Visite justifiée, le dimanche ou un jour férié",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-29-art-14-2-3"
+      ]
+    },
+    {
+      "id": "ajout-mdd-choix",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          }
+        ]
+      },
+      "code": "MDD",
+      "raison": "Déplacement choisi : visite justifiée, le dimanche",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-29-art-14-2-3",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence"
+      ]
+    },
+    {
+      "id": "ajout-mdd-samedi",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "samedi-aprem"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MDD",
+      "raison": "Visite justifiée, à partir du samedi midi",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2",
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1"
+      ]
+    },
+    {
+      "id": "ajout-mdi",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MDI",
+      "raison": "Visite justifiée, en milieu de nuit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
+      "id": "ajout-mdi-choix",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          }
+        ]
+      },
+      "code": "MDI",
+      "raison": "Déplacement choisi : visite justifiée, milieu de nuit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence"
+      ]
+    },
+    {
       "id": "ajout-mdm-etablissement",
       "type": "ajout",
       "si": {
@@ -6017,6 +9070,292 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-mdn",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MDN",
+      "raison": "Visite justifiée, la nuit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
+      "id": "ajout-mdn-choix",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          }
+        ]
+      },
+      "code": "MDN",
+      "raison": "Déplacement choisi : visite justifiée, la nuit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence"
+      ]
+    },
+    {
+      "id": "ajout-mdn-choix-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          }
+        ]
+      },
+      "code": "MDN",
+      "raison": "Déplacement choisi : visite justifiée, la nuit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence"
+      ]
+    },
+    {
+      "id": "ajout-mdn-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MDN",
+      "raison": "Visite justifiée, la nuit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
       "id": "ajout-meg",
       "type": "ajout",
       "si": {
@@ -6118,6 +9457,322 @@ export const BASE: Base = {
         "ameli-ngap-p-31-art-14-7",
         "ameli-memo-telemedecine-p-1-meg",
         "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "ajout-mhp",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "0-6",
+                      "6-8"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Nuit ou dimanche, hors régulation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "jo-convention-2024-06-04-p-78-art-50-1-pdsa"
+      ]
+    },
+    {
+      "id": "ajout-mhp-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "0-6",
+                      "6-8"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Nuit ou dimanche, hors régulation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "jo-convention-2024-06-04-p-78-art-50-1-pdsa"
+      ]
+    },
+    {
+      "id": "ajout-mhp-domicile-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Nuit ou dimanche, hors régulation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "jo-convention-2024-06-04-p-78-art-50-1-pdsa"
+      ]
+    },
+    {
+      "id": "ajout-mhp-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Nuit ou dimanche, hors régulation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "jo-convention-2024-06-04-p-78-art-50-1-pdsa"
       ]
     },
     {
@@ -6295,6 +9950,579 @@ export const BASE: Base = {
         "ameli-ngap-p-74-art-15-9-b-mis",
         "ameli-ngap-p-74-art-15-9-b-mis-une-fois",
         "ameli-ngap-p-72-art-15-9-b-secteur"
+      ]
+    },
+    {
+      "id": "ajout-mm",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MM",
+      "raison": "Urgence, en milieu de nuit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-24-art-14-a-1-bis"
+      ]
+    },
+    {
+      "id": "ajout-mm-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MM",
+      "raison": "Urgence, en milieu de nuit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-24-art-14-a-1-bis"
+      ]
+    },
+    {
+      "id": "ajout-mm-domicile-choix",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "urgence"
+          }
+        ]
+      },
+      "code": "MM",
+      "raison": "Urgence choisie : sans MD, donc sans IK",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "ajout-mn",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MN",
+      "raison": "Urgence, la nuit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-24-art-14-a-1-bis"
+      ]
+    },
+    {
+      "id": "ajout-mn-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MN",
+      "raison": "Urgence, la nuit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-24-art-14-a-1-bis"
+      ]
+    },
+    {
+      "id": "ajout-mn-domicile-choix",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "urgence"
+          }
+        ]
+      },
+      "code": "MN",
+      "raison": "Urgence choisie : sans MD, donc sans IK",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "ajout-mn-domicile-choix-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "urgence"
+          }
+        ]
+      },
+      "code": "MN",
+      "raison": "Urgence choisie : sans MD, donc sans IK",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "ajout-mn-domicile-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MN",
+      "raison": "Urgence, la nuit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-24-art-14-a-1-bis"
+      ]
+    },
+    {
+      "id": "ajout-mn-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MN",
+      "raison": "Urgence, la nuit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-24-art-14-a-1-bis"
       ]
     },
     {
@@ -6531,6 +10759,95 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-68-art-15-9-a-mph-1",
         "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "ajout-mrt",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "code": "MRT",
+      "raison": "Médecin traitant, à la demande du 15",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-89-90-art-22-2-mrt",
+        "jo-convention-2024-06-04-p-77-art-49-4-mrt"
+      ]
+    },
+    {
+      "id": "ajout-mrt-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "code": "MRT",
+      "raison": "Médecin traitant, à la demande du 15",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-89-90-art-22-2-mrt",
+        "jo-convention-2024-06-04-p-77-art-49-4-mrt"
       ]
     },
     {
@@ -7290,6 +11607,105 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-mvr",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MVR",
+      "raison": "Visite sous 24 heures après l’appel du SAS",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-27-art-14-1-5",
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-5",
+        "jo-convention-2024-06-04-p-77-art-49-2-mvr"
+      ]
+    },
+    {
+      "id": "ajout-mvr-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MVR",
+      "raison": "Visite sous 24 heures après l’appel du SAS",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-27-art-14-1-5",
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-5",
+        "jo-convention-2024-06-04-p-77-art-49-2-mvr"
+      ]
+    },
+    {
       "id": "ajout-piv",
       "type": "ajout",
       "si": {
@@ -7390,26 +11806,48 @@ export const BASE: Base = {
       "si": {
         "tous": [
           {
-            "tous": [
-              {
-                "q": "lieu",
-                "egal": "teleconsultation"
-              },
-              {
-                "un": [
-                  {
-                    "q": "relation",
-                    "egal": "mt"
-                  },
-                  {
-                    "q": "tcParcours",
-                    "dans": [
-                      "oriente",
-                      "exception"
-                    ]
-                  }
-                ]
-              }
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "actes",
+            "contient": "teleexpertise-demandee"
+          }
+        ]
+      },
+      "code": "RQD",
+      "raison": "Demande de téléexpertise, consentement recueilli",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-40-art-14-9-6-derogation",
+        "ameli-ngap-p-39-40-art-14-9-6-limite"
+      ]
+    },
+    {
+      "id": "ajout-rqd-teleconsultation-parcours",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "non": {
+              "q": "relation",
+              "egal": "mt"
+            }
+          },
+          {
+            "q": "tcParcours",
+            "dans": [
+              "oriente",
+              "exception"
             ]
           },
           {
@@ -7425,6 +11863,591 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-40-art-14-9-6-derogation",
         "ameli-ngap-p-39-40-art-14-9-6-limite"
+      ]
+    },
+    {
+      "id": "ajout-she",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "egal": "19-20"
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "SHE",
+      "raison": "Entre 19 h et 21 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "jo-convention-2024-06-04-p-77-art-49-2-she"
+      ]
+    },
+    {
+      "id": "ajout-she-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "egal": "19-20"
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "SHE",
+      "raison": "Entre 19 h et 21 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "jo-convention-2024-06-04-p-77-art-49-2-she"
+      ]
+    },
+    {
+      "id": "ajout-she-domicile-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "SHE",
+      "raison": "Entre 19 h et 21 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "jo-convention-2024-06-04-p-77-art-49-2-she"
+      ]
+    },
+    {
+      "id": "ajout-she-mrt",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "egal": "19-20"
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "code": "SHE",
+      "raison": "Entre 19 h et 21 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-2-she",
+        "jo-convention-2024-06-04-p-77-art-49-4-mrt-non-cumul"
+      ]
+    },
+    {
+      "id": "ajout-she-mrt-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "code": "SHE",
+      "raison": "Entre 19 h et 21 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-2-she",
+        "jo-convention-2024-06-04-p-77-art-49-4-mrt-non-cumul"
+      ]
+    },
+    {
+      "id": "ajout-she-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "SHE",
+      "raison": "Entre 19 h et 21 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "jo-convention-2024-06-04-p-77-art-49-2-she"
+      ]
+    },
+    {
+      "id": "ajout-she-teleconsultation",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "tcParcours",
+            "dans": [
+              "oriente",
+              "exception"
+            ]
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "19-20",
+              "20-21"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "SHE",
+      "raison": "Entre 19 h et 21 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "jo-convention-2024-06-04-p-77-art-49-2-she",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "ajout-snp",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Adressé par le SAS, vu sous 48 heures",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-229-annexe-2-snp"
+      ]
+    },
+    {
+      "id": "ajout-snp-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Adressé par le SAS, vu sous 48 heures",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-229-annexe-2-snp"
+      ]
+    },
+    {
+      "id": "ajout-snp-domicile-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Adressé par le SAS, vu sous 48 heures",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-229-annexe-2-snp"
+      ]
+    },
+    {
+      "id": "ajout-snp-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Adressé par le SAS, vu sous 48 heures",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-229-annexe-2-snp"
+      ]
+    },
+    {
+      "id": "ajout-snp-teleconsultation",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "tcParcours",
+            "dans": [
+              "oriente",
+              "exception"
+            ]
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20",
+              "20-21"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Adressé par le SAS, vu sous 48 heures",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-229-annexe-2-snp",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations",
+        "jo-convention-2024-06-04-p-135-art-87-5",
+        "jo-convention-2024-06-04-p-135-art-87-6"
       ]
     },
     {
@@ -7571,6 +12594,204 @@ export const BASE: Base = {
         "ameli-ngap-p-44-art-15-2-3-d",
         "ameli-ngap-p-44-art-15-2-3-d-une-seule",
         "ameli-memo-visites-longues-vsp-p-2-d"
+      ]
+    },
+    {
+      "id": "ajout-vrd",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "VRD",
+      "raison": "Garde régulée, le dimanche ou un jour férié",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3",
+        "ameli-ngap-p-90-art-22-3-remplacant",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite"
+      ]
+    },
+    {
+      "id": "ajout-vrm",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "ouvre"
+              },
+              {
+                "q": "heure",
+                "egal": "0-6"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "VRM",
+      "raison": "Garde régulée, en milieu de nuit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3",
+        "ameli-ngap-p-90-art-22-3-remplacant",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite"
+      ]
+    },
+    {
+      "id": "ajout-vrn",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "ouvre"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "VRN",
+      "raison": "Garde régulée, la nuit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3",
+        "ameli-ngap-p-90-art-22-3-remplacant",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite"
+      ]
+    },
+    {
+      "id": "ajout-vrs",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "samedi-aprem",
+                  "pont"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "VRS",
+      "raison": "Garde régulée, samedi ou jour de pont",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3",
+        "ameli-ngap-p-90-art-22-3-remplacant",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite",
+        "jo-decision-uncam-2025-03-19-art-2"
       ]
     },
     {
@@ -8199,6 +13420,22 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-f-mhp",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "F",
+      "retire": "MHP",
+      "raison": "Pas avec la majoration d’urgence",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
       "id": "exclusion-gl1-g",
       "type": "exclusion",
       "si": {
@@ -8379,6 +13616,38 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mdd-mhp",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MDD",
+      "retire": "MHP",
+      "raison": "Pas avec la majoration de déplacement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mdi-mhp",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MDI",
+      "retire": "MHP",
+      "raison": "Pas avec la majoration de déplacement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
       "id": "exclusion-mdm-md",
       "type": "exclusion",
       "si": {
@@ -8392,6 +13661,227 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-29-art-14-2-5",
         "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-mdn-mhp",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MDN",
+      "retire": "MHP",
+      "raison": "Pas avec la majoration de déplacement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mic-ik-pdsa",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "un": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MIC",
+      "retire": "IK",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-51-art-15-5-un-sejour",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "exclusion-mic-ikm-pdsa",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "un": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MIC",
+      "retire": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-51-art-15-5-un-sejour",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "exclusion-mic-mdd",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MIC",
+      "retire": "MDD",
+      "raison": "Pas avec MSH ou MIC à domicile",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-51-art-15-5-un-sejour"
+      ]
+    },
+    {
+      "id": "exclusion-mic-mdi",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MIC",
+      "retire": "MDI",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-51-art-15-5-un-sejour",
+        "ameli-ngap-p-29-art-14-2-1"
+      ]
+    },
+    {
+      "id": "exclusion-mic-mdn",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MIC",
+      "retire": "MDN",
+      "raison": "Pas avec MSH ou MIC à domicile",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-51-art-15-5-un-sejour"
+      ]
+    },
+    {
+      "id": "exclusion-mic-mhp-pdsa",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "un": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MIC",
+      "retire": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-51-art-15-5-un-sejour",
+        "ameli-ngap-p-91-art-22-4"
       ]
     },
     {
@@ -8422,6 +13912,38 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-72-art-15-9-b-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-mm-mhp",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MM",
+      "retire": "MHP",
+      "raison": "Pas avec la majoration d’urgence",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mn-mhp",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MN",
+      "retire": "MHP",
+      "raison": "Pas avec la majoration d’urgence",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
       ]
     },
     {
@@ -8572,6 +14094,211 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-72-art-15-9-b-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-msh-ik-pdsa",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "un": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MSH",
+      "retire": "IK",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-51-art-15-5-un-sejour",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "exclusion-msh-ikm-pdsa",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "un": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MSH",
+      "retire": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-51-art-15-5-un-sejour",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "exclusion-msh-mdd",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MSH",
+      "retire": "MDD",
+      "raison": "Pas avec MSH ou MIC à domicile",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-51-art-15-5-un-sejour"
+      ]
+    },
+    {
+      "id": "exclusion-msh-mdi",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MSH",
+      "retire": "MDI",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-51-art-15-5-un-sejour",
+        "ameli-ngap-p-29-art-14-2-1"
+      ]
+    },
+    {
+      "id": "exclusion-msh-mdn",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MSH",
+      "retire": "MDN",
+      "raison": "Pas avec MSH ou MIC à domicile",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-51-art-15-5-un-sejour"
+      ]
+    },
+    {
+      "id": "exclusion-msh-mhp-pdsa",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "un": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MSH",
+      "retire": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-51-art-15-5-un-sejour",
+        "ameli-ngap-p-91-art-22-4"
       ]
     },
     {
@@ -9020,6 +14747,271 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-32-art-14-9-coe",
         "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "hors-champ-garde-autre-consultation",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "samedi-aprem",
+                      "pont"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "soins-palliatifs"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Garde régulée : la majoration spécifique accompagne « la consultation (visite) de référence » (NGAP, article 22-3), et l’acte coché change la consultation. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-garde-dimanche-nuit",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "raison": "Garde régulée la nuit d’un dimanche ou d’un jour férié : la majoration de nuit (CRN, CRM ; en visite VRN, VRM) et celle du dimanche et des jours fériés (CRD ; en visite VRD) valent toutes deux ; aucun texte ne dit laquelle prévaut (NGAP, article 22-3). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3",
+        "jo-decision-uncam-2025-03-19-art-2",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-29-art-14-2-1",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2"
+      ]
+    },
+    {
+      "id": "hors-champ-garde-samedi-pont-nuit",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-matin"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "0-6",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "pont"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "0-6",
+                      "6-8"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "raison": "Garde régulée la nuit d’un samedi ou d’un jour de pont : la majoration de nuit (CRN, CRM ; en visite VRN, VRM) et celle du samedi, du lundi veille et du vendredi lendemain de jour férié (CRS ; en visite VRS), qui ne dit pas d’heures, valent toutes deux ; aucun texte ne dit laquelle prévaut (NGAP, article 22-3). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3",
+        "jo-decision-uncam-2025-03-19-art-2",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-29-art-14-2-1",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2"
       ]
     },
     {
@@ -11079,6 +17071,146 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "hors-champ-patient-suivant-pdsa",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "famille",
+              "famille-au-dela",
+              "etablissement",
+              "etablissement-au-dela"
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Patient suivant d’un même déplacement, la nuit, le dimanche, un jour férié ou le samedi après-midi, hors régulation : aucun texte ne dit quelle majoration de nuit ou du dimanche suit les patients suivants (NGAP, articles 13.1 et 16). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "hors-champ-samedi-apres-midi-matin",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "jour",
+            "egal": "samedi-aprem"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "0-6",
+              "6-8"
+            ]
+          }
+        ]
+      },
+      "raison": "Le samedi à partir de midi s’arrête à minuit : de minuit à 8 h le samedi, choisis « le samedi avant midi » ; après le samedi soir, c’est le dimanche.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
+        "jo-decision-uncam-2025-03-19-art-2",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2",
+        "ameli-tarifs-mg-p-24-note-4",
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
+      "id": "hors-champ-samedi-matin-soir",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "jour",
+            "egal": "samedi-matin"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "19-20",
+              "20-21",
+              "21-24"
+            ]
+          }
+        ]
+      },
+      "raison": "Le samedi matin s’arrête à midi : le samedi soir, choisis « le samedi à partir de midi ».",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
+        "jo-decision-uncam-2025-03-19-art-2",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2",
+        "ameli-tarifs-mg-p-24-note-4",
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
       "id": "hors-champ-sans-patient-autre-acte",
       "type": "hors-champ",
       "si": {
@@ -11205,6 +17337,105 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "hors-champ-sas-patient-suivant",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "famille",
+              "famille-au-dela",
+              "etablissement",
+              "etablissement-au-dela"
+            ]
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          }
+        ]
+      },
+      "raison": "Adressé par le SAS, patient suivant d’un même déplacement : aucun texte ne dit comment le coter (NGAP, articles 13.1, 14.1.3 et 16). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-23-art-13-1"
+      ]
+    },
+    {
+      "id": "hors-champ-sas-patient-suivant-soir",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "famille",
+              "famille-au-dela",
+              "etablissement",
+              "etablissement-au-dela"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          }
+        ]
+      },
+      "raison": "Adressé par le SAS, patient suivant d’un même déplacement : aucun texte ne dit comment le coter (NGAP, articles 13.1, 14.1.3 et 16). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-23-art-13-1"
+      ]
+    },
+    {
       "id": "hors-champ-te2-et-rqd",
       "type": "hors-champ",
       "si": {
@@ -11228,6 +17459,108 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-37-art-14-9-4-non-cumul"
+      ]
+    },
+    {
+      "id": "hors-champ-urgence-dimanche-nuit",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          }
+        ]
+      },
+      "raison": "Urgence la nuit d’un dimanche ou d’un jour férié : la majoration de nuit (MN, MM) et celle du dimanche (F) valent toutes deux ; aucun texte ne dit laquelle prévaut (NGAP, article 14 : « une majoration du dimanche ou une majoration de nuit »). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
+      "id": "hors-champ-visite-dimanche-nuit",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Visite la nuit d’un dimanche ou d’un jour férié, urgente ou justifiée : la majoration de nuit (MN, MM ; visite justifiée : MDN, MDI) et celle du dimanche (F ; MDD) valent toutes deux ; aucun texte ne dit laquelle prévaut (NGAP, article 14 : « une majoration du dimanche ou une majoration de nuit »). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-urgence"
       ]
     },
     {
@@ -11265,6 +17598,412 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "hors-champ-visite-longue-pdsa",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "un": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "neurodegeneratif"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "80-ald"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "80",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "choisit"
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "vlContexte",
+                        "egal": "premiere-visite-ald"
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "vlContexte",
+                            "egal": "premiere-visite-80"
+                          },
+                          {
+                            "q": "age",
+                            "egal": "81-plus"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "soins-palliatifs"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Visite longue ou de soins palliatifs la nuit, le dimanche, un jour férié ou le samedi après-midi : aucun texte ne dit quelle majoration de nuit, du dimanche ou de garde s’y ajoute. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-44-art-15-2-3-a-c-trimestre",
+        "ameli-ngap-p-44-art-15-2-3-b-vsp",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-visite-montagne",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "montagne",
+            "egal": true
+          }
+        ]
+      },
+      "raison": "Visite justifiée en zone de montagne, la nuit, le dimanche, un jour férié ou le samedi après-midi : MDM (montagne) ou la majoration de nuit ou du dimanche (MDN, MDI, MDD) ? Le texte ne le dit pas (NGAP, article 14.2). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-5",
+        "ameli-ngap-p-29-art-14-2-1"
+      ]
+    },
+    {
+      "id": "hors-champ-visite-montagne-soir",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "montagne",
+            "egal": true
+          }
+        ]
+      },
+      "raison": "Visite justifiée en zone de montagne, la nuit, le dimanche, un jour férié ou le samedi après-midi : MDM (montagne) ou la majoration de nuit ou du dimanche (MDN, MDI, MDD) ? Le texte ne le dit pas (NGAP, article 14.2). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-5",
+        "ameli-ngap-p-29-art-14-2-1"
+      ]
+    },
+    {
+      "id": "hors-champ-visite-samedi-nuit",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "samedi-aprem"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          }
+        ]
+      },
+      "raison": "Visite justifiée le samedi soir : la majoration de déplacement de nuit (MDN) et celle du dimanche, qui « s’applique à partir du samedi midi pour la visite à domicile justifiée » (MDD), valent toutes deux ; aucun texte ne dit laquelle prévaut. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-1",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2"
       ]
     },
     {
@@ -11556,6 +18295,106 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-32-art-14-9-coe"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-f-garde",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "un": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "dans": [
+                  "cabinet",
+                  "domicile"
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "code": "F",
+      "raison": "Pas avec la garde régulée",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-91-art-22-3-non-cumul",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-note-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-f-teleconsultation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "jour",
+            "egal": "dimanche-ferie"
+          }
+        ]
+      },
+      "code": "F",
+      "raison": "Majoration d’urgence : pas en téléconsultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-35-art-14-9-3-a-majorations",
+        "jo-decision-uncam-2024-10-29-art-8-iii-d",
+        "jo-convention-2024-06-04-p-80-art-50-2-teleconsultation",
+        "ameli-memo-telemedecine-p-1-urgence"
       ]
     },
     {
@@ -12265,6 +19104,911 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-md-garde",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "pont"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Pas avec la garde régulée",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-91-art-22-3-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mdd-garde",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MDD",
+      "raison": "Pas avec la garde régulée",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-91-art-22-3-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mdi-garde",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "ouvre"
+              },
+              {
+                "q": "heure",
+                "egal": "0-6"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MDI",
+      "raison": "Pas avec la garde régulée",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-91-art-22-3-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mdn-garde",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "ouvre"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MDN",
+      "raison": "Pas avec la garde régulée",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-91-art-22-3-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-choix",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Exclue avec l’une comme avec l’autre majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-choix-dimanche",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Exclue avec l’une comme avec l’autre majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-choix-milieu",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Exclue avec l’une comme avec l’autre majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-choix-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Exclue avec l’une comme avec l’autre majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-garde",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "samedi-aprem",
+                      "pont"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Pas avec la garde régulée",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-91-art-22-3-non-cumul",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-mrt",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "egal": "19-20"
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Pas avec MRT et SHE",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-2-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-mrt-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Pas avec MRT et SHE",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-2-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-pont",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "pont"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Pas avec la majoration de déplacement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-sas",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "egal": "19-20"
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Pas avec SNP et SHE",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-sas-domicile",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "egal": "19-20"
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Pas avec SNP et SHE",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-sas-domicile-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Pas avec SNP et SHE",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-sas-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Pas avec SNP et SHE",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-sas-teleconsultation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "tcParcours",
+            "dans": [
+              "oriente",
+              "exception"
+            ]
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "19-20",
+              "20-21"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Pas avec SNP et SHE",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-mic-delai",
       "type": "ne-pas-ajouter",
       "si": {
@@ -12468,6 +20212,536 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-mm-appel",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MM",
+      "raison": "Demande hors de 19 h à 7 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mm-appel-domicile",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MM",
+      "raison": "Demande hors de 19 h à 7 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mm-garde",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "ouvre"
+              },
+              {
+                "q": "heure",
+                "egal": "0-6"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MM",
+      "raison": "Pas avec la garde régulée",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-91-art-22-3-non-cumul",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mm-teleconsultation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "heure",
+            "egal": "0-6"
+          }
+        ]
+      },
+      "code": "MM",
+      "raison": "Majoration d’urgence : pas en téléconsultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-35-art-14-9-3-a-majorations",
+        "jo-decision-uncam-2024-10-29-art-8-iii-d",
+        "jo-convention-2024-06-04-p-80-art-50-2-teleconsultation",
+        "ameli-memo-telemedecine-p-1-urgence"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mn-appel",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MN",
+      "raison": "Demande hors de 19 h à 7 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mn-appel-domicile",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MN",
+      "raison": "Demande hors de 19 h à 7 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mn-appel-domicile-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MN",
+      "raison": "Demande hors de 19 h à 7 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mn-appel-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MN",
+      "raison": "Demande hors de 19 h à 7 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mn-garde",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "ouvre"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MN",
+      "raison": "Pas avec la garde régulée",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-91-art-22-3-non-cumul",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mn-teleconsultation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "20-21",
+              "21-24",
+              "6-8"
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "jour",
+                  "dans": [
+                    "ouvre",
+                    "samedi-matin"
+                  ]
+                },
+                {
+                  "q": "heure",
+                  "egal": "20-21"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "code": "MN",
+      "raison": "Majoration d’urgence : pas en téléconsultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-35-art-14-9-3-a-majorations",
+        "jo-decision-uncam-2024-10-29-art-8-iii-d",
+        "jo-convention-2024-06-04-p-80-art-50-2-teleconsultation",
+        "ameli-memo-telemedecine-p-1-urgence"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mn-teleconsultation-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          }
+        ]
+      },
+      "code": "MN",
+      "raison": "Majoration d’urgence : pas en téléconsultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-35-art-14-9-3-a-majorations",
+        "jo-decision-uncam-2024-10-29-art-8-iii-d",
+        "jo-convention-2024-06-04-p-80-art-50-2-teleconsultation",
+        "ameli-memo-telemedecine-p-1-urgence"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-mop-secteur-2",
       "type": "ne-pas-ajouter",
       "si": {
@@ -12528,6 +20802,242 @@ export const BASE: Base = {
       "sources": [
         "ameli-memo-telemedecine-p-1-consultations-complexes",
         "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mrt-relation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "MRT",
+      "raison": "Réservée au médecin traitant du patient",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-89-90-art-22-2-mrt"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mrt-relation-domicile",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "MRT",
+      "raison": "Réservée au médecin traitant du patient",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-89-90-art-22-2-mrt"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mrt-relation-domicile-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "MRT",
+      "raison": "Réservée au médecin traitant du patient",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-89-90-art-22-2-mrt"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mrt-relation-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "MRT",
+      "raison": "Réservée au médecin traitant du patient",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-89-90-art-22-2-mrt"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mrt-relation-teleconsultation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20",
+              "20-21"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "MRT",
+      "raison": "Réservée au médecin traitant du patient",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-89-90-art-22-2-mrt"
       ]
     },
     {
@@ -12927,6 +21437,322 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-snp-mrt",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Pas avec MRT",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-2-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-snp-mrt-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Pas avec MRT",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-2-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-snp-mt",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Patientèle médecin traitant : pas de SNP",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-9-art-10-4"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-snp-mt-domicile",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Patientèle médecin traitant : pas de SNP",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-9-art-10-4"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-snp-mt-domicile-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Patientèle médecin traitant : pas de SNP",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-9-art-10-4"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-snp-mt-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Patientèle médecin traitant : pas de SNP",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-9-art-10-4"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-snp-mt-teleconsultation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20",
+              "20-21"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Patientèle médecin traitant : pas de SNP",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-9-art-10-4"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-tcg-hors-parcours",
       "type": "ne-pas-ajouter",
       "si": {
@@ -13146,6 +21972,203 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-vrd-patient-suivant",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "famille",
+              "famille-au-dela",
+              "etablissement",
+              "etablissement-au-dela"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "VRD",
+      "raison": "Une seule majoration de garde par déplacement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3-une-fois",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-23-art-13-1"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-vrm-patient-suivant",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "famille",
+              "famille-au-dela",
+              "etablissement",
+              "etablissement-au-dela"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "ouvre"
+              },
+              {
+                "q": "heure",
+                "egal": "0-6"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "VRM",
+      "raison": "Une seule majoration de garde par déplacement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3-une-fois",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-23-art-13-1"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-vrn-patient-suivant",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "famille",
+              "famille-au-dela",
+              "etablissement",
+              "etablissement-au-dela"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "ouvre"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "VRN",
+      "raison": "Une seule majoration de garde par déplacement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3-une-fois",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-23-art-13-1"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-vrs-patient-suivant",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "famille",
+              "famille-au-dela",
+              "etablissement",
+              "etablissement-au-dela"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "samedi-aprem",
+                  "pont"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          }
+        ]
+      },
+      "code": "VRS",
+      "raison": "Une seule majoration de garde par déplacement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3-une-fois",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-23-art-13-1"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-vsp-hors-domicile",
       "type": "ne-pas-ajouter",
       "si": {
@@ -13324,6 +22347,92 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "verification-f-samedi-nuit",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "samedi-aprem"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          }
+        ]
+      },
+      "raison": "Samedi soir, urgence : la majoration F « s’applique à partir du samedi midi uniquement pour les consultations réalisées par le médecin généraliste de garde au cabinet » (tableau des tarifs, note 3), et le médecin de garde relève aussi des majorations régulées : la note ne dit pas laquelle prévaut. L’outil garde la majoration de nuit (MN).",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-note-3",
+        "ameli-tarifs-mg-p-24-note-4",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "verification-garde-regulee",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "ligne": "CRN"
+          },
+          {
+            "ligne": "CRM"
+          },
+          {
+            "ligne": "CRD"
+          },
+          {
+            "ligne": "CRS"
+          },
+          {
+            "ligne": "VRN"
+          },
+          {
+            "ligne": "VRM"
+          },
+          {
+            "ligne": "VRD"
+          },
+          {
+            "ligne": "VRS"
+          }
+        ]
+      },
+      "raison": "Garde régulée : le patient ne fait pas l’avance des frais (dispense d’avance). Pas de forfait de régulation pour la même plage horaire.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-79-art-50-1-dispense",
+        "ameli-ngap-p-91-art-22-3-forfaits"
       ]
     },
     {
@@ -13665,6 +22774,185 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-md-appel-nuit",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Visite justifiée la nuit, demande reçue hors de 19 h à 7 h : la majoration de déplacement de nuit (MDN, MDI) vaut « dans les conditions prévues au deuxième alinéa de l’article 14 », celles de l’appel entre 19 h et 7 h (NGAP, article 14.2) ; le texte ne dit pas si la MD de jour reste due. S’il l’est, elle exclut la MHP (convention, article 50-2). L’outil garde la MHP.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "verification-md-appel-nuit-milieu",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Visite justifiée la nuit, demande reçue hors de 19 h à 7 h : la majoration de déplacement de nuit (MDN, MDI) vaut « dans les conditions prévues au deuxième alinéa de l’article 14 », celles de l’appel entre 19 h et 7 h (NGAP, article 14.2) ; le texte ne dit pas si la MD de jour reste due. S’il l’est, elle exclut la MHP (convention, article 50-2). L’outil garde la MHP.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "verification-md-appel-nuit-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Visite justifiée la nuit, demande reçue hors de 19 h à 7 h : la majoration de déplacement de nuit (MDN, MDI) vaut « dans les conditions prévues au deuxième alinéa de l’article 14 », celles de l’appel entre 19 h et 7 h (NGAP, article 14.2) ; le texte ne dit pas si la MD de jour reste due. S’il l’est, elle exclut la MHP (convention, article 50-2). L’outil garde la MHP.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
       "id": "verification-md-etablissement",
       "type": "verification",
       "si": {
@@ -13715,6 +23003,208 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-28-art-14-2-motif",
         "ameli-memo-visites-longues-vsp-p-2-note"
+      ]
+    },
+    {
+      "id": "verification-md-sas",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          }
+        ]
+      },
+      "raison": "Visite justifiée, adressée par le SAS : la MVR est « cumulable avec les majorations SNP, SHE et le code prestation MCY » (NGAP, article 14.1.5), et aucun texte ne dit si la MD s’y ajoute. L’outil ne l’ajoute pas, ni les IK, qu’elle ouvrirait.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-27-art-14-1-5",
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "verification-md-sas-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          }
+        ]
+      },
+      "raison": "Visite justifiée, adressée par le SAS : la MVR est « cumulable avec les majorations SNP, SHE et le code prestation MCY » (NGAP, article 14.1.5), et aucun texte ne dit si la MD s’y ajoute. L’outil ne l’ajoute pas, ni les IK, qu’elle ouvrirait.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-27-art-14-1-5",
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "verification-mhp-teleconsultation",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "0-6",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "samedi-aprem",
+                  "pont",
+                  "dimanche-ferie"
+                ]
+              }
+            ]
+          },
+          {
+            "ligne": "TCG"
+          }
+        ]
+      },
+      "raison": "Téléconsultation aux horaires de la permanence des soins : la MHP vaut pour « les consultations et visites non régulées » (NGAP, article 22-4), et le texte ne dit rien de la téléconsultation. L’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "verification-mhp-teleconsultation-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "ligne": "TCG"
+          }
+        ]
+      },
+      "raison": "Téléconsultation aux horaires de la permanence des soins : la MHP vaut pour « les consultations et visites non régulées » (NGAP, article 22-4), et le texte ne dit rien de la téléconsultation. L’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
       ]
     },
     {
@@ -14288,6 +23778,246 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-mrt",
+      "type": "verification",
+      "si": {
+        "ligne": "MRT"
+      },
+      "raison": "MRT : patient vu dans les 48 heures qui suivent la demande du 15, pendant tes horaires habituels de consultation ; tu dois pouvoir attester l’appel de la régulation ; au tarif opposable.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-89-90-art-22-2-mrt",
+        "ameli-ngap-p-90-art-22-2-attester",
+        "ameli-ngap-p-90-art-22-2-non-cumul"
+      ]
+    },
+    {
+      "id": "verification-mrt-associe",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "egal": "associe"
+          }
+        ]
+      },
+      "raison": "Patient d’un associé, à la demande du 15 : la MRT est celle du « médecin traitant du patient » (NGAP, article 22-2), et l’associé n’y est assimilé que « dans le cadre du parcours de soins », quand le médecin traitant est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-89-90-art-22-2-mrt",
+        "jo-convention-2024-06-04-p-18-19-art-18-3"
+      ]
+    },
+    {
+      "id": "verification-mrt-associe-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "egal": "associe"
+          }
+        ]
+      },
+      "raison": "Patient d’un associé, à la demande du 15 : la MRT est celle du « médecin traitant du patient » (NGAP, article 22-2), et l’associé n’y est assimilé que « dans le cadre du parcours de soins », quand le médecin traitant est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-89-90-art-22-2-mrt",
+        "jo-convention-2024-06-04-p-18-19-art-18-3"
+      ]
+    },
+    {
+      "id": "verification-mrt-hors-cabinet",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "mt",
+              "associe"
+            ]
+          }
+        ]
+      },
+      "raison": "À la demande du 15, à domicile ou en téléconsultation : la MRT est celle de « la consultation réalisée en urgence par le médecin traitant » (NGAP, article 22-2) ; le texte ne dit rien de la visite ni de la téléconsultation. L’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-89-90-art-22-2-mrt",
+        "jo-convention-2024-06-04-p-77-art-49-4-mrt"
+      ]
+    },
+    {
+      "id": "verification-mrt-hors-cabinet-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "mt",
+              "associe"
+            ]
+          }
+        ]
+      },
+      "raison": "À la demande du 15, à domicile ou en téléconsultation : la MRT est celle de « la consultation réalisée en urgence par le médecin traitant » (NGAP, article 22-2) ; le texte ne dit rien de la visite ni de la téléconsultation. L’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-89-90-art-22-2-mrt",
+        "jo-convention-2024-06-04-p-77-art-49-4-mrt"
+      ]
+    },
+    {
+      "id": "verification-mrt-hors-cabinet-teleconsultation",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20",
+              "20-21"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "mt",
+              "associe"
+            ]
+          }
+        ]
+      },
+      "raison": "À la demande du 15, à domicile ou en téléconsultation : la MRT est celle de « la consultation réalisée en urgence par le médecin traitant » (NGAP, article 22-2) ; le texte ne dit rien de la visite ni de la téléconsultation. L’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-89-90-art-22-2-mrt",
+        "jo-convention-2024-06-04-p-77-art-49-4-mrt"
+      ]
+    },
+    {
       "id": "verification-msh-mic-associe",
       "type": "verification",
       "si": {
@@ -14491,6 +24221,69 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-msh-mic-pdsa",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "un": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "ligne": "MSH"
+              },
+              {
+                "ligne": "MIC"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "MSH ou MIC à domicile la nuit ou le dimanche : elles « ne sont pas facturables avec les majorations MDN et MDD » (NGAP, article 15.5). Ni la MDI, forme de la MDN de minuit à 6 h, ni la MHP ne sont nommées ; et sans majoration de déplacement, les IK ne sont remboursées que si la visite « ouvre droit » à la MD (article 13 C). Le texte se lit des deux façons : l’outil n’ajoute ni MDI, ni MHP, ni IK.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-51-art-15-5-un-sejour",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
       "id": "verification-msh-mic-teleconsultation",
       "type": "verification",
       "si": {
@@ -14675,6 +24468,166 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-mvr",
+      "type": "verification",
+      "si": {
+        "ligne": "MVR"
+      },
+      "raison": "MVR : visite dans les 24 heures qui suivent l’appel de la régulation du SAS, au tarif opposable.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-27-art-14-1-5",
+        "jo-convention-2024-06-04-p-77-art-49-2-mvr"
+      ]
+    },
+    {
+      "id": "verification-p9-cabinet-pont",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "pont"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Jour de pont, hors régulation : la MHP vaut « aux horaires de PDSA » (NGAP, article 22-4), que fixe le cahier des charges régional. L’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-78-art-50-1-pdsa",
+        "jo-convention-2024-06-04-p-78-art-50-1-cahier"
+      ]
+    },
+    {
+      "id": "verification-p9-cabinet-samedi",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "samedi-aprem"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Samedi après-midi, hors régulation : la MHP vaut « aux horaires de PDSA » (NGAP, article 22-4), que fixe le cahier des charges régional ; la majoration F « s’applique à partir du samedi midi uniquement pour les consultations réalisées par le médecin généraliste de garde au cabinet » (note 3 des tarifs), et le médecin de garde relève aussi des majorations régulées. L’outil n’ajoute ni l’une ni l’autre.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-78-art-50-1-pdsa",
+        "jo-convention-2024-06-04-p-78-art-50-1-cahier",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-note-3",
+        "ameli-tarifs-mg-p-24-note-4"
+      ]
+    },
+    {
+      "id": "verification-p9-visite",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "pont"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Samedi après-midi ou jour de pont, hors régulation : la MHP vaut « aux horaires de PDSA » (NGAP, article 22-4), que fixe le cahier des charges régional. L’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-78-art-50-1-pdsa",
+        "jo-convention-2024-06-04-p-78-art-50-1-cahier"
+      ]
+    },
+    {
       "id": "verification-piv",
       "type": "verification",
       "si": {
@@ -14715,6 +24668,64 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-74-art-15-9-b-mis",
         "ameli-ngap-p-75-art-15-9-b-piv"
+      ]
+    },
+    {
+      "id": "verification-precise-choix-dimanche",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Deux majorations possibles, qui ne se cumulent pas : l’urgence (la nuit MN ou MM, le dimanche F), sans majoration de déplacement, donc sans IK ; ou le déplacement (la nuit MDN ou MDI, le dimanche MDD), avec les IK si elles sont dues. Laquelle factures-tu ?",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-3",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-19-art-13-c-mu-md"
       ]
     },
     {
@@ -15017,6 +25028,215 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-precise-choix-nuit",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Deux majorations possibles, qui ne se cumulent pas : l’urgence (la nuit MN ou MM, le dimanche F), sans majoration de déplacement, donc sans IK ; ou le déplacement (la nuit MDN ou MDI, le dimanche MDD), avec les IK si elles sont dues. Laquelle factures-tu ?",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-3",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "verification-precise-choix-nuit-milieu",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Deux majorations possibles, qui ne se cumulent pas : l’urgence (la nuit MN ou MM, le dimanche F), sans majoration de déplacement, donc sans IK ; ou le déplacement (la nuit MDN ou MDI, le dimanche MDD), avec les IK si elles sont dues. Laquelle factures-tu ?",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-3",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "verification-precise-choix-nuit-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Deux majorations possibles, qui ne se cumulent pas : l’urgence (la nuit MN ou MM, le dimanche F), sans majoration de déplacement, donc sans IK ; ou le déplacement (la nuit MDN ou MDI, le dimanche MDD), avec les IK si elles sont dues. Laquelle factures-tu ?",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-3",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
       "id": "verification-precise-dossier",
       "type": "verification",
       "si": {
@@ -15227,6 +25447,612 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-precise-relation-adresse-15",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "egal": "a-preciser"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "adressage-4j"
+                },
+                {
+                  "q": "actes",
+                  "contient": "imt"
+                },
+                {
+                  "q": "actes",
+                  "contient": "apres-hospit"
+                },
+                {
+                  "q": "actes",
+                  "contient": "deprescription"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "80",
+                    "81-plus"
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "raison": "Précise qui est le médecin traitant du patient : toi, ou le médecin que tu remplaces ; un associé ; un autre médecin ; personne.",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-89-90-art-22-2-mrt"
+      ]
+    },
+    {
+      "id": "verification-precise-relation-adresse-15-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "egal": "a-preciser"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "adressage-4j"
+                },
+                {
+                  "q": "actes",
+                  "contient": "imt"
+                },
+                {
+                  "q": "actes",
+                  "contient": "apres-hospit"
+                },
+                {
+                  "q": "actes",
+                  "contient": "deprescription"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "80",
+                    "81-plus"
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "raison": "Précise qui est le médecin traitant du patient : toi, ou le médecin que tu remplaces ; un associé ; un autre médecin ; personne.",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-89-90-art-22-2-mrt"
+      ]
+    },
+    {
+      "id": "verification-precise-relation-adresse-sas",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "a-preciser"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "adressage-4j"
+                },
+                {
+                  "q": "actes",
+                  "contient": "imt"
+                },
+                {
+                  "q": "actes",
+                  "contient": "apres-hospit"
+                },
+                {
+                  "q": "actes",
+                  "contient": "deprescription"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "80",
+                    "81-plus"
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "raison": "Précise qui est le médecin traitant du patient : toi, ou le médecin que tu remplaces ; un associé ; un autre médecin ; personne.",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-89-90-art-22-2-mrt"
+      ]
+    },
+    {
+      "id": "verification-precise-relation-adresse-sas-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "a-preciser"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "adressage-4j"
+                },
+                {
+                  "q": "actes",
+                  "contient": "imt"
+                },
+                {
+                  "q": "actes",
+                  "contient": "apres-hospit"
+                },
+                {
+                  "q": "actes",
+                  "contient": "deprescription"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "80",
+                    "81-plus"
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "raison": "Précise qui est le médecin traitant du patient : toi, ou le médecin que tu remplaces ; un associé ; un autre médecin ; personne.",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-89-90-art-22-2-mrt"
+      ]
+    },
+    {
+      "id": "verification-precise-relation-adresse-teleconsultation-15",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20",
+              "20-21"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "15"
+          },
+          {
+            "q": "relation",
+            "egal": "a-preciser"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "adressage-4j"
+                },
+                {
+                  "q": "actes",
+                  "contient": "imt"
+                },
+                {
+                  "q": "actes",
+                  "contient": "apres-hospit"
+                },
+                {
+                  "q": "actes",
+                  "contient": "deprescription"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "80",
+                    "81-plus"
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "raison": "Précise qui est le médecin traitant du patient : toi, ou le médecin que tu remplaces ; un associé ; un autre médecin ; personne.",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-89-90-art-22-2-mrt"
+      ]
+    },
+    {
+      "id": "verification-precise-relation-adresse-teleconsultation-sas",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20",
+              "20-21"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "a-preciser"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "adressage-4j"
+                },
+                {
+                  "q": "actes",
+                  "contient": "imt"
+                },
+                {
+                  "q": "actes",
+                  "contient": "apres-hospit"
+                },
+                {
+                  "q": "actes",
+                  "contient": "deprescription"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "80",
+                    "81-plus"
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "raison": "Précise qui est le médecin traitant du patient : toi, ou le médecin que tu remplaces ; un associé ; un autre médecin ; personne.",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-89-90-art-22-2-mrt"
+      ]
+    },
+    {
       "id": "verification-precise-vl-contexte",
       "type": "verification",
       "si": {
@@ -15293,6 +26119,469 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-39-40-art-14-9-6-limite",
         "ameli-ngap-p-39-art-14-9-6-dossier"
+      ]
+    },
+    {
+      "id": "verification-snp",
+      "type": "verification",
+      "si": {
+        "ligne": "SNP"
+      },
+      "raison": "SNP : vingt par semaine au plus ; patient vu dans les 48 heures qui suivent la demande du régulateur du SAS.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-limite",
+        "jo-convention-2024-06-04-p-77-art-49-2-limite"
+      ]
+    },
+    {
+      "id": "verification-snp-associe",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "associe"
+          }
+        ]
+      },
+      "raison": "Patient d’un associé, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et l’associé n’est assimilé au médecin traitant que « dans le cadre du parcours de soins », quand celui-ci est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3"
+      ]
+    },
+    {
+      "id": "verification-snp-associe-domicile",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "associe"
+          }
+        ]
+      },
+      "raison": "Patient d’un associé, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et l’associé n’est assimilé au médecin traitant que « dans le cadre du parcours de soins », quand celui-ci est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3"
+      ]
+    },
+    {
+      "id": "verification-snp-associe-domicile-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "associe"
+          }
+        ]
+      },
+      "raison": "Patient d’un associé, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et l’associé n’est assimilé au médecin traitant que « dans le cadre du parcours de soins », quand celui-ci est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3"
+      ]
+    },
+    {
+      "id": "verification-snp-associe-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "associe"
+          }
+        ]
+      },
+      "raison": "Patient d’un associé, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et l’associé n’est assimilé au médecin traitant que « dans le cadre du parcours de soins », quand celui-ci est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3"
+      ]
+    },
+    {
+      "id": "verification-snp-associe-teleconsultation",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20",
+              "20-21"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "associe"
+          }
+        ]
+      },
+      "raison": "Patient d’un associé, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et l’associé n’est assimilé au médecin traitant que « dans le cadre du parcours de soins », quand celui-ci est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3"
+      ]
+    },
+    {
+      "id": "verification-snp-choisit",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "choisit"
+          }
+        ]
+      },
+      "raison": "Le patient te choisit aujourd’hui comme médecin traitant, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si la SNP t’est encore ouverte : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "verification-snp-choisit-domicile",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "choisit"
+          }
+        ]
+      },
+      "raison": "Le patient te choisit aujourd’hui comme médecin traitant, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si la SNP t’est encore ouverte : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "verification-snp-choisit-domicile-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "choisit"
+          }
+        ]
+      },
+      "raison": "Le patient te choisit aujourd’hui comme médecin traitant, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si la SNP t’est encore ouverte : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "verification-snp-choisit-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "choisit"
+          }
+        ]
+      },
+      "raison": "Le patient te choisit aujourd’hui comme médecin traitant, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si la SNP t’est encore ouverte : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "verification-snp-choisit-teleconsultation",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20",
+              "20-21"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "egal": "choisit"
+          }
+        ]
+      },
+      "raison": "Le patient te choisit aujourd’hui comme médecin traitant, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si la SNP t’est encore ouverte : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-art-18-2"
       ]
     },
     {
@@ -15999,6 +27288,14 @@ export const BASE: Base = {
       "extrait": "Téléconsultation du médecin traitant | 6 ans et plus | TCG = 25 € | TC = 23 €",
       "version": "2026-01-01"
     },
+    "ameli-memo-telemedecine-p-1-urgence": {
+      "document": "ameli-memo-telemedecine",
+      "titreDocument": "Télémédecine, facturation en métropole (« Facturation : actualisation au 01 janvier 2026 »)",
+      "localisation": "Page 1, texte sous le titre, quatrième phrase",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "La convention prévoit également l’interdiction de cumul des majorations d’urgence de l’article 14 (F, MM, MN) avec les codes de téléconsultations.",
+      "version": "2026-01-01"
+    },
     "ameli-memo-visites-longues-vsp-p-1-a": {
       "document": "ameli-memo-visites-longues-vsp",
       "titreDocument": "Convention médicale 2024, mémo facturation des consultations très complexes au domicile du patient (VL) et des visites de soins palliatifs (VSP) (« Facturation : 22 décembre 2024 »)",
@@ -16191,6 +27488,14 @@ export const BASE: Base = {
       "extrait": "MOP – Majoration personnes âgées du médecin non traitant",
       "version": "2026-11-16"
     },
+    "ameli-ngap-p-229-annexe-2-snp": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Annexe 2 (lettres clés), ligne SNP, p. 229",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=229",
+      "extrait": "SNP – Majoration pour soins non programmés",
+      "version": "2026-11-16"
+    },
     "ameli-ngap-p-229-annexe-2-tcg": {
       "document": "ameli-ngap",
       "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
@@ -16231,12 +27536,36 @@ export const BASE: Base = {
       "extrait": "Lorsque, au cours d'un même déplacement, le médecin, le chirurgien-dentiste ou l'auxiliaire médical intervient dans un établissement assurant l'hébergement des personnes âgées, pour effectuer des actes sur plus d'un patient, les frais de déplacement ne peuvent être facturés, selon les modalités prévues par l'article 13 ci-dessus, qu'une seule fois.",
       "version": "2026-11-16"
     },
+    "ameli-ngap-p-24-art-14-a-1": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14, A, 1 (« Visites du dimanche, de jours fériés légaux, visites de nuit… »), premier alinéa, p. 24",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=24",
+      "extrait": "À la valeur des lettres-clés V, VS et VNPSY et exceptionnellement C, CS et CNPSY, de même qu'à celles des actes K, KMB, Z, SP, SF d'un coefficient inférieur à 15 et au forfait d'accouchement, s'ajoute une majoration du dimanche ou une majoration de nuit, dont la valeur est déterminée dans les mêmes conditions que celles des lettres clés prévues à l'article 2.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-24-art-14-a-1-bis": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14, A, 1 bis, p. 24",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=24",
+      "extrait": "1 bis. La majoration de nuit pour les actes de nuit effectués par les médecins généralistes, les pédiatres et les sages-femmes, dans les conditions mentionnées ci-dessus, peut faire l'objet d'une différenciation. Les valeurs des majorations sont déterminées dans les mêmes conditions que celles des lettres clés prévues à l'article 2.",
+      "version": "2026-11-16"
+    },
     "ameli-ngap-p-24-art-14-nuit": {
       "document": "ameli-ngap",
       "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
       "localisation": "Première partie, article 14, deuxième alinéa, p. 24",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=24",
       "extrait": "Sont considérés comme actes de nuit les actes effectués entre 20 heures et 8 heures, mais ces actes ne donnent lieu à majoration que si l'appel au praticien a été fait entre 19 heures et 7 heures.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-24-art-14-urgence": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14, premier alinéa, p. 24",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=24",
+      "extrait": "Lorsque, le médecin intervient pour un patient en situation d’urgence, correspondant à une affection ou la suspicion d'une affection mettant en jeu la vie du patient ou l'intégrité de son organisme et nécessitant la mobilisation rapide de ressources humaines et matérielles, et pour les autres professions en cas d'urgence justifiée par l'état du malade, les actes effectués la nuit ou le dimanche et jours fériés, donnent lieu, en plus des honoraires normaux et, le cas échéant, de l'indemnité de déplacement, à une majoration.",
       "version": "2026-11-16"
     },
     "ameli-ngap-p-25-art-14-1": {
@@ -16263,12 +27592,36 @@ export const BASE: Base = {
       "extrait": "La consultation réalisée sous 48 heures par la sage-femme ou le médecin correspondant non médecin traitant sollicité par le médecin régulateur du Service d'accès aux soins, ouvre droit, en sus des honoraires, à une majoration, dénommée \"soins non programmés (SNP)\". Lorsque cette consultation a lieu entre 19h et 21h le médecin correspondant facture en sus de la cotation SNP la majoration SHE.",
       "version": "2026-11-16"
     },
+    "ameli-ngap-p-26-art-14-1-3-limite": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.1.3, quatrième alinéa, p. 26",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=26",
+      "extrait": "Le nombre de majorations SNP pouvant être cotées par un médecin ou une sage-femme par semaine est limité à 20.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-26-art-14-1-3-non-cumul": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.1.3, troisième alinéa et sa liste, p. 26",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=26",
+      "extrait": "Les majorations SNP et SHE ne se cumulent pas avec : - la majoration de coordination du médecin généraliste dans le cadre des soins non urgents ; - les autres majorations dédiées aux soins urgents (y compris la MU de l'article 14.1 de la NGAP) ou PDSA ; - les consultations complexes et très complexes du champ des soins non programmés ; - les consultations de soins non programmés réalisées pour les patients de la patientèle médecin traitant ; - la majoration MHP (article 22-4).",
+      "version": "2026-11-16"
+    },
     "ameli-ngap-p-27-28-art-14-1-6": {
       "document": "ameli-ngap",
       "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
       "localisation": "Première partie, article 14.1.6, p. 27 et 28",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=27",
       "extrait": "La consultation du médecin traitant adressant le patient à un autre spécialiste pour une intervention dans les 4 jours ouvrés est valorisée par la majoration MUT. La consultation réalisée dans les 4 jours ouvrés par le médecin correspondant sollicité par le médecin traitant, le médecin urgentiste exerçant au sein d’un service d’urgence autorisé ou le médecin régulateur du Centre 15 est valorisée par la majoration MCU. Les majorations ne sont pas cumulables avec les autres majorations applicables dans le cadre de la permanence des soins (article 22-3). Ces majorations ne peuvent être facturées qu’en cas de respect des tarifs opposables.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-27-art-14-1-5": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.1.5, p. 27",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=27",
+      "extrait": "Lorsque le médecin intervient au domicile du patient dans les 24 heures suivant l’appel de la régulation du SAS, il facture la majoration “MVR”. Cette majoration est applicable lorsque la visite est facturée à tarif opposable, et cumulable avec les majorations SNP, SHE et le code prestation MCY.",
       "version": "2026-11-16"
     },
     "ameli-ngap-p-28-art-14-2": {
@@ -16285,6 +27638,14 @@ export const BASE: Base = {
       "localisation": "Première partie, article 14.2, alinéa « Dans tous les cas… », p. 28",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=28",
       "extrait": "Dans tous les cas le médecin communique le motif de la visite mentionnée ci-dessus au service médical, à sa demande.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-29-art-14-2-1": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.2, 1, p. 29",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=29",
+      "extrait": "1- La nuit, le dimanche et les jours fériés, l'acte donne lieu, en sus de l'honoraire et, le cas échéant, des indemnités horokilométriques, à la majoration de déplacement. Dans ce cas, cette majoration est dénommée MDN pour les actes de nuit effectués dans les conditions prévues au deuxième alinéa de l'article 14 et peut faire l'objet d'une différenciation en fonction de l'heure de réalisation de l'acte. Elle est dénommée MDD pour les actes réalisés le dimanche et les jours fériés.",
       "version": "2026-11-16"
     },
     "ameli-ngap-p-29-art-14-2-3": {
@@ -16751,6 +28112,86 @@ export const BASE: Base = {
       "extrait": "Cette consultation très complexe ne se cumule pas avec la facturation d'une majoration de coordination au sens de l’article 2bis. Elle n'ouvre pas droit aux majorations pédiatriques (article 14.6 de la NGAP) et à la majoration pour la prise en charge des enfants jusqu'à 6 ans par le médecin généraliste (article 14.7 de la NGAP).",
       "version": "2026-11-16"
     },
+    "ameli-ngap-p-89-90-art-22-2-mrt": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 22-2, premier alinéa, p. 89 et 90",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=89",
+      "extrait": "La consultation réalisée en urgence par le médecin traitant du patient dans les 48 heures suivant la demande du centre de régulation médicale des urgences pendant les horaires habituels de ses consultations est cumulable avec la majoration MRT (majoration médecin traitant régulation).",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-90-91-art-22-3-non-cumul": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 22-3, alinéa « Ces majorations spécifiques ne sont pas cumulables… », p. 90 et 91",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=90",
+      "extrait": "Ces majorations spécifiques ne sont pas cumulables avec les majorations d’urgence de nuit, de dimanche et jours fériés (prévue à l’article 14 de la NGAP), avec les majorations SNP, SHE, MVR ni avec les majorations de déplacements (prévues à l’article 14.2 de la NGAP) ; à l’exception des indemnités kilométriques (IK) de l’article 13 (C) des conditions générales de la NGAP.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-90-art-22-2-attester": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 22-2, deuxième alinéa, p. 90",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=90",
+      "extrait": "Le médecin doit pouvoir attester d’avoir été appelé par la régulation médicale.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-90-art-22-2-non-cumul": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 22-2, troisième et quatrième alinéas (« Cette majoration peut être facturée… », « Elle n’est pas cumulable… »), p. 90",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=90",
+      "extrait": "Cette majoration peut être facturée quel que soit le secteur d’exercice uniquement en cas de respect des tarifs opposables. Elle n’est pas cumulable avec les majorations facturées dans le cadre du SAS : SNP ; les majorations de PDSA (article 22.3) ; les majorations d’urgence (article 14) et la majoration MHP (article 22.4).",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-90-art-22-2-she": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 22-2, dernier alinéa, p. 90",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=90",
+      "extrait": "Lorsque le médecin accepte de prendre en charge le patient entre 19h et 21h sur demande de la régulation médicale, il peut facturer en sus de la cotation MRT la majoration SHE.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-90-art-22-3": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 22-3, premier alinéa et sa liste, p. 90",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=90",
+      "extrait": "Lorsque le médecin - inscrit sur le tableau tenu par le conseil départemental de l’Ordre des médecins en son nom ou au titre de l’association de permanence des soins à laquelle il appartient - intervient à la demande du médecin chargé de la régulation ou du centre d’appel de l’association de permanence des soins, il facture la consultation (visite) de référence à tarif opposable et bénéficie des majorations spécifiques : - Majoration spécifique de nuit 20h-0h/6h-8h en cas de consultation au cabinet (CRN) ou en visite (VRN) - Majoration spécifique de milieu de nuit 0h-6h en cas de consultation au cabinet (CRM) ou en visite (VRM) - Majoration spécifique de dimanche et jours fériés en cas de consultation au cabinet (CRD) ou en visite (VRD) - Majoration spécifique de samedi, lundi veille de jour férié et vendredi lendemain de jour férié en cas de consultation au cabinet (CRS) ou en visite(VRS)",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-90-art-22-3-remplacant": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 22-3, alinéa « Ces majorations sont également applicables… », p. 90",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=90",
+      "extrait": "Ces majorations sont également applicables, à titre exceptionnel, par le médecin non inscrit au tableau de garde, qui intervient sur appel du médecin régulateur en remplacement du médecin de permanence indisponible.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-90-art-22-3-une-fois": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 22-3, alinéa « Lorsque, au cours d’un même déplacement… », p. 90",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=90",
+      "extrait": "Lorsque, au cours d'un même déplacement, le médecin de garde intervient sur appel du régulateur dans un établissement assurant l'hébergement des personnes âgées ou au domicile d’un patient pour effectuer des actes sur plus d'un patient, la majoration ne peut être facturée qu'une seule fois.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-91-art-22-3-forfaits": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 22-3, dernier alinéa, p. 91",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=91",
+      "extrait": "Elles ne sont pas cumulables avec les rémunérations forfaitaires de régulation dans la même plage horaire.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-91-art-22-4": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 22-4, p. 91",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=91",
+      "extrait": "Les consultations et visites non régulées, réalisées aux horaires de PDSA, bénéficient d’une majoration MHP sous réserve que ces actes soient facturés aux tarifs opposables. Cette majoration n’est pas cumulable avec les majorations de PDSA pour les actes régulés mentionnées à l’article 22-3 et pour les actes aux horaires PDSA non régulés visées à l’article 14 (F, MN, MM) et les majorations MDD et MDN de l’article 14.2 de la NGAP.",
+      "version": "2026-11-16"
+    },
     "ameli-tarifs-mg-p-14-15-mop": {
       "document": "ameli-tarifs-mg",
       "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
@@ -16765,6 +28206,30 @@ export const BASE: Base = {
       "localisation": "Page 14, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=14",
       "extrait": "MEG : majoration enfant du médecin généraliste pour la prise en charge des enfants jusqu’à 6 ans (prévue à l’article 14.7 de la NGAP) | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-14-mhp": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 14, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=14",
+      "extrait": "MHP : majoration hors urgence durant les horaires de PDSA (non cumulable avec les majorations de PDSA pour les actes régulés ou avec les majorations F, MN, MM pour les actes non régulés) | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-14-mvr": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 14, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=14",
+      "extrait": "MVR : majoration visite rapide - médecin intervenant au domicile du patient dans les 24 heures suivant l'appel de la régulation du SAS | 10,00 | 10,00 | 10,00 | 10,00",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-14-she": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 14, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=14",
+      "extrait": "SHE : majoration pour prise en charge du patient entre 19 h et 21 h sur demande de la régulation SAS en sus de la cotation SNP ou sur demande de la régulation médicale en sus de la MRT | 5,00 | 5,00 | 5,00 | 5,00",
       "version": "2026-12-03"
     },
     "ameli-tarifs-mg-p-15-16-mic": {
@@ -16789,6 +28254,14 @@ export const BASE: Base = {
       "localisation": "Page 15, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=15",
       "extrait": "MCU : majoration du médecin correspondant hors psychiatre sollicité par le médecin traitant dans les 4 jours ouvrés | 15,00 | 15,00 | 15,00 | 15,00",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-15-mrt": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 15, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=15",
+      "extrait": "MRT : majoration du médecin traitant pour la consultation réalisée en urgence sur demande du centre de régulation médicale des urgences (prévue dans la convention médicale) | 15,00 | 15,00 | 15,00 | 15,00",
       "version": "2026-12-03"
     },
     "ameli-tarifs-mg-p-15-mut": {
@@ -16839,6 +28312,22 @@ export const BASE: Base = {
       "extrait": "VG : visite pour les médecins généralistes ou spécialiste de médecine générale (1) | 30,00 | 36,00 | 36,00 | 36,00",
       "version": "2026-12-03"
     },
+    "ameli-tarifs-mg-p-20-21-vrn": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Pages 20 et 21 (la ligne passe d’une page à l’autre : « soins spécifique de nuit… » et les montants en haut de la page 21), tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (le renvoi « (3) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. », p. 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=20",
+      "extrait": "VRN : majoration de permanence des soins spécifique de nuit 20 h-0 h/6 h-8 h en cas de visite dans le cadre de la régulation | 52,50 | 52,50 | 52,50 | (3)",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-20-crn": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 20, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (le renvoi « (3) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. », p. 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=20",
+      "extrait": "CRN : majoration de permanence des soins spécifique de nuit 20 h-0 h/6 h-8 h en cas de consultation au cabinet dans le cadre de la régulation | 42,50 | 42,50 | 42,50 | (3)",
+      "version": "2026-12-03"
+    },
     "ameli-tarifs-mg-p-21-22-md": {
       "document": "ameli-tarifs-mg",
       "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
@@ -16847,12 +28336,108 @@ export const BASE: Base = {
       "extrait": "MD : majoration de déplacement pour visite à domicile justifiée (prévue à l’article 14.2 de la NGAP) | 10,00 | 10,00 | 10,00 | 10,00",
       "version": "2026-12-03"
     },
+    "ameli-tarifs-mg-p-21-crd": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 21, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (le renvoi « (3) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. », p. 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=21",
+      "extrait": "CRD : majoration spécifique de permanence des soins de dimanche et jours fériés en cas de consultation au cabinet dans le cadre de la régulation | 26,50 | 26,50 | 26,50 | (3)",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-21-crm": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 21, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (le renvoi « (3) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. », p. 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=21",
+      "extrait": "CRM : majoration spécifique de permanence des soins de milieu de nuit 0 h - 6 h en cas de consultation au cabinet dans le cadre de la régulation | 51,50 | 51,50 | 51,50 | (3)",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-21-crs": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 21, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (le renvoi « (3) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. », p. 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=21",
+      "extrait": "CRS : majoration spécifique de permanence des soins de samedi, lundi veille de jour férié et vendredi lendemain de jour férié en cas de consultation dans le cadre de la régulation | 26,50 | 26,50 | 26,50 | (3)",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-21-vrd": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 21, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (le renvoi « (3) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. », p. 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=21",
+      "extrait": "VRD : majoration spécifique de permanence des soins de dimanche et jours fériés en cas de visite dans le cadre de la régulation | 36,50 | 36,50 | 36,50 | (3)",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-21-vrm": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 21, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (le renvoi « (3) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. », p. 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=21",
+      "extrait": "VRM : majoration spécifique de permanence des soins de milieu de nuit 0 h-6 h en cas de visite dans le cadre de la régulation | 66,00 | 66,00 | 66,00 | (3)",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-21-vrs": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 21, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (le renvoi « (3) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. », p. 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=21",
+      "extrait": "VRS : majoration spécifique de permanence des soins de samedi, lundi veille de jour férié et vendredi lendemain de jour férié en cas de visite dans le cadre de la régulation | 36,50 | 36,50 | 36,50 | (3)",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-22-23-f": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Pages 22 et 23 (la ligne passe d’une page à l’autre : « (prévue à l’article 14 de la NGAP) » et les montants en haut de la page 23 ; la note (4) est à la page 24), tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=22",
+      "extrait": "F : majoration urgence de dimanche et jour férié (4) (prévue à l’article 14 de la NGAP) | 19,06 | 19,06 | 19,06 | 19,06",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-22-mdd": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 22, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=22",
+      "extrait": "MDD : majoration de déplacement pour visite à domicile justifiée de dimanche et jour férié prévue à l’article 14.2 de la NGAP) | 29,10 | 29,10 | 29,10 | 29,10",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-22-mdi": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 22, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=22",
+      "extrait": "MDI : majoration de déplacement pour visite à domicile justifiée de nuit (prévue à l’article 14.2 de la NGAP) de 00 h 00 à 06 H 00 | 50,00 | 50,00 | 50,00 | 50,00",
+      "version": "2026-12-03"
+    },
     "ameli-tarifs-mg-p-22-mdm": {
       "document": "ameli-tarifs-mg",
       "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
       "localisation": "Page 22, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=22",
       "extrait": "MDM : majoration de déplacement pour visite à domicile justifiée en montagne | 15,00 | 15,00 | 15,00 | 15,00",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-22-mdn": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 22, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=22",
+      "extrait": "MDN : majoration de déplacement pour visite à domicile justifiée de nuit (prévue à l’article 14.2 de la NGAP) de 20 H 00 à 00 H 00 et de 06 H 00 à 08 H 00 | 45,00 | 45,00 | 45,00 | 45,00",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-22-mm": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 22, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=22",
+      "extrait": "MM : majoration de urgence de nuit de 00 h 00 à 06 H 00 : pour les médecins généralistes et les pédiatres (prévue à l’article 14 de la NGAP) | 40,00 | 40,00 | 40,00 | 40,00",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-22-mn": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 22, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=22",
+      "extrait": "MN : majoration urgence de nuit de 20 H 00 à 00 H 00 et de 06 H 00 à 08 H 00 : pour les médecins généralistes et les pédiatres (prévue à l’article 14 de la NGAP) | 35,00 | 35,00 | 35,00 | 35,00",
       "version": "2026-12-03"
     },
     "ameli-tarifs-mg-p-23-id": {
@@ -16885,6 +28470,14 @@ export const BASE: Base = {
       "localisation": "Page 23, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=23",
       "extrait": "MU : majoration d’urgence du médecin généraliste (prévue à l’article 14.1 de la NGAP) | 22,60 | 22,91 | 23,26 | 23,26",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-23-snp": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 23, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (la note (1) est à la page 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=23",
+      "extrait": "SNP : majoration pour la prise en charge par un médecin correspondant non médecin traitant pour un patient adressé par le médecin régulateur du service d'accès aux soins (SAS) pour une prise en charge dans les 48 heures (1) (prévue à l’article 14.1.3 de la NGAP) | 15,00 | 15,00 | 15,00 | 15,00",
       "version": "2026-12-03"
     },
     "ameli-tarifs-mg-p-24-note-4": {
@@ -17023,6 +28616,14 @@ export const BASE: Base = {
       "extrait": "Les partenaires conventionnels s’accordent pour considérer un seuil maximal d’actes réalisés en téléconsultation à hauteur de 20% du volume d’activité globale conventionnée du médecin, sur une année civile. Pour les psychiatres, ce seuil est porté à 40%. N’entrent pas dans le champ de l’encadrement de l’activité réalisée à distance, les téléconsultations du médecin traitant auprès de sa patientèle médecin traitant, ni les téléexpertises.",
       "version": "2024-06-04"
     },
+    "jo-convention-2024-06-04-p-135-art-87-5": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 87-5 (exception au principe d’alternance), page 135 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=135",
+      "extrait": "L’alternance nécessaire de consultation présentielle et téléconsultation ne s’applique pas dans le cas du recours à une téléconsultation via le service d’accès aux soins (SAS), ce dernier visant à répondre à une demande ponctuelle de soins non programmés.",
+      "version": "2024-06-04"
+    },
     "jo-convention-2024-06-04-p-135-art-87-6": {
       "document": "jo-convention-2024-06-04",
       "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
@@ -17061,6 +28662,14 @@ export const BASE: Base = {
       "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne sous « Majorations de coordination dans le cadre du parcours de soins coordonnés (prévue dans la convention médicale) » (p. 173), page 173 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
       "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=173",
       "extrait": "Majoration de coordination généraliste : MCG | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-173-annexe-1-art-1-mrt": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 173 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=173",
+      "extrait": "Majoration du médecin traitant pour la consultation réalisée en urgence sur demande du centre de régulation médicale des urgences : MRT (prévue dans la convention médicale) | 15,00 | 15,00 | 15,00 | 15,00",
       "version": "2024-06-04"
     },
     "jo-convention-2024-06-04-p-174-annexe-1-art-1-mic": {
@@ -17119,12 +28728,76 @@ export const BASE: Base = {
       "extrait": "Majoration pour consultation initiale d’information et organisation de la prise en charge en cas d’infection par le VIH : PIV | 30,00 | 30,00 | 30,00 | 30,00",
       "version": "2024-06-04"
     },
+    "jo-convention-2024-06-04-p-178-annexe-1-art-1-pdsa": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne d’en-tête d’un groupe, sans montant (la suite du groupe est à la page 179) (le renvoi « (1) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. »), page 178 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=178",
+      "extrait": "Tarif des majorations de permanence des soins dans le cadre de la régulation (1) (prévue dans la convention médicale) | (1)",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-179-annexe-1-art-1-crd": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne du groupe « Tarif des majorations de permanence des soins dans le cadre de la régulation (1) (prévue dans la convention médicale) » (p. 178) (le renvoi « (1) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. »), page 179 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=179",
+      "extrait": "Majoration spécifique de dimanche et jours fériés en cas de consultation au cabinet : CRD | 26,50 | 26,50 | 26,50 | (1)",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-179-annexe-1-art-1-crm": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne du groupe « Tarif des majorations de permanence des soins dans le cadre de la régulation (1) (prévue dans la convention médicale) » (p. 178) (le renvoi « (1) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. »), page 179 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=179",
+      "extrait": "Majoration spécifique de milieu de nuit 0h-6h en cas de consultation au cabinet : CRM | 51,50 | 51,50 | 51,50 | (1)",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-179-annexe-1-art-1-crn": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne du groupe « Tarif des majorations de permanence des soins dans le cadre de la régulation (1) (prévue dans la convention médicale) » (p. 178) (le renvoi « (1) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. »), page 179 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=179",
+      "extrait": "Majoration spécifique de nuit 20h-0h/6h-8h en cas de consultation au cabinet : CRN | 42,50 | 42,50 | 42,50 | (1)",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-179-annexe-1-art-1-f": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (la note (3) est à la page 180), page 179 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=179",
+      "extrait": "Majoration de dimanche et jour férié : F (3) (prévue à l’article 14 de la NGAP) | 19,06 | 19,06 | 19,06 | 19,06",
+      "version": "2024-06-04"
+    },
     "jo-convention-2024-06-04-p-179-annexe-1-art-1-md": {
       "document": "jo-convention-2024-06-04",
       "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
       "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 179 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
       "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=179",
       "extrait": "Majoration de déplacement pour visite à domicile justifiée : MD (prévue à l’article 14.2 de la NGAP) | 10,00 | 10,00 | 10,00 | 10,00",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-179-annexe-1-art-1-mm": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne sous « Majoration pour actes la nuit et le dimanche (prévue à l’article 14 de la NGAP) » (après la reprise des intitulés de colonnes), page 179 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=179",
+      "extrait": "- Majoration de nuit de 00h00 à 06H00 : MM pour les médecins généralistes et les pédiatres | 40,00 | 40,00 | 40,00 | 40,00",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-179-annexe-1-art-1-mn": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne sous « Majoration pour actes la nuit et le dimanche (prévue à l’article 14 de la NGAP) », page 179 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=179",
+      "extrait": "- Majoration de nuit de 20H00 à 00H00 et de 06H00 à 08H00 : MN pour les médecins généralistes et les pédiatres | 35,00 | 35,00 | 35,00 | 35,00",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-179-annexe-1-art-1-nuit-dimanche": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne d’en-tête d’un groupe, sans montant, page 179 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=179",
+      "extrait": "Majoration pour actes la nuit et le dimanche (prévue à l’article 14 de la NGAP)",
       "version": "2024-06-04"
     },
     "jo-convention-2024-06-04-p-18-19-art-18-3": {
@@ -17175,12 +28848,44 @@ export const BASE: Base = {
       "extrait": "Majoration d’urgence du médecin généraliste : MU (prévue à l’article 14.1 de la NGAP) | 22,60 | 22,91 | 23,26 | 23,26",
       "version": "2024-06-04"
     },
+    "jo-convention-2024-06-04-p-180-annexe-1-art-1-note-3": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), note (3) sous le tableau, page 180 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=180",
+      "extrait": "(3) La majoration F s’applique à partir du samedi midi uniquement pour les consultations réalisées par le médecin généraliste de garde au cabinet. La majoration s’applique à partir du samedi midi pour la visite à domicile justifiée des spécialistes.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-180-annexe-1-art-1-snp": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 1 « Tarifs en vigueur en euros » (p. 170), tableau, colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (l’astérisque après « 48 heures » ne renvoie à aucune note de la page), page 180 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=180",
+      "extrait": "Majoration SNP pour la prise en charge par un médecin correspondant non médecin traitant pour un patient adressé par le médecin régulateur du Service d'accès aux soins (SAS) pour une prise en charge dans les 48 heures* (prévue à l’article Article 14.1.3 de la NGAP) | 15,00 | 15,00 | 15,00 | 15,00",
+      "version": "2024-06-04"
+    },
     "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg": {
       "document": "jo-convention-2024-06-04",
       "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
       "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), premier tableau (« Les mesures tarifaires ci-après entre en vigueur sous réserve de la modification de la liste des actes et prestations… »), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne « pour les médecins généralistes : G ou VG » sous « Consultation au cabinet ou visite au domicile pour les secteur 1 et secteur 2 ayant adhéré à l’OPTAM/OPTAM- ACO, ou n’ayant pas adhéré à l’ OPTAM/OPTAM-ACO dans le cas du respect des tarifs opposables (prévue à l’article 2.1 et 15 de la NGAP) », page 181 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
       "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=181",
       "extrait": "pour les médecins généralistes : G ou VG | 30,00 | 36,00 | 36,00 | 36,00",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-183-184-annexe-1-art-2-she": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), premier tableau (« Les mesures tarifaires ci-après entre en vigueur sous réserve de la modification de la liste des actes et prestations… »), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne qui commence en bas de la page 183 et finit en haut de la page 184 (« SNP ou MRT: SHE » et les montants), page 183 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=183",
+      "extrait": "Majoration pour prise en charge du patient entre 19h et 21h sur demande de la régulation SAS en sus de la cotation SNP ou MRT: SHE | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), premier tableau (« Les mesures tarifaires ci-après entre en vigueur sous réserve de la modification de la liste des actes et prestations… »), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 184 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=184",
+      "extrait": "Majoration dimanche et nuit hors urgence : MHP | 5,00 | 5,00 | 5,00 | 5,00",
       "version": "2024-06-04"
     },
     "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026": {
@@ -17207,6 +28912,14 @@ export const BASE: Base = {
       "extrait": "Majoration d’urgence du médecin traitant pour adressage vers le médecin correspondant dans les 4 jours ouvrés : MUT (prévue dans la convention médicale) | 5,00 | 5,00 | 5,00 | 5,00",
       "version": "2024-06-04"
     },
+    "jo-convention-2024-06-04-p-187-annexe-1-art-2-pdsa": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne d’en-tête d’un groupe, sans montant (le renvoi « (1) » est dans l’intitulé ; la suite du groupe est à la page 188), page 187 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=187",
+      "extrait": "Tarif des majorations de permanence des soins dans le cadre de la régulation (1) (prévues à l’article 10 et à l’annexe 9 de la convention médicale)",
+      "version": "2024-06-04"
+    },
     "jo-convention-2024-06-04-p-187-annexe-1-art-2-te2": {
       "document": "jo-convention-2024-06-04",
       "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
@@ -17231,12 +28944,132 @@ export const BASE: Base = {
       "extrait": "- montagne IKM | 1,00 | 1,20 | 1,30 | 1,30",
       "version": "2024-06-04"
     },
+    "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdd": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (la note (2) est sous le tableau), page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "Majoration de déplacement pour visite à domicile justifiée de dimanche et jour férié MDD (2) prévue à l’article 14.2 de la NGAP) | 29,10 | 29,10 | 29,10 | 29,10",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdi": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne sous « Majoration de déplacement pour visite à domicile justifiée de nuit (prévue à l’article 14.2 de la NGAP) », page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "- de 00h00 à 06H00 : MDI | 50,00 | 50,00 | 50,00 | 50,00",
+      "version": "2024-06-04"
+    },
     "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdm": {
       "document": "jo-convention-2024-06-04",
       "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
       "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
       "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
       "extrait": "Majoration de déplacement pour visite à domicile justifiée en montagne : MDM | 15,00 | 15,00 | 15,00 | 15,00",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdn": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne sous « Majoration de déplacement pour visite à domicile justifiée de nuit (prévue à l’article 14.2 de la NGAP) », page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "- de 20H00 à 00H00 et de 06H00 à 08H00 : MDN | 45,00 | 45,00 | 45,00 | 45,00",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdn-mdi-entete": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne d’en-tête d’un groupe, sans montant, page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "Majoration de déplacement pour visite à domicile justifiée de nuit (prévue à l’article 14.2 de la NGAP)",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-188-annexe-1-art-2-mvr": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "Majoration Visite rapide - médecin intervient au domicile du patient dans les 24 heures suivant l’appel de la régulation du SAS : MVR | 10,00 | 10,00 | 10,00 | 10,00",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), note (2) sous le tableau des mesures du 1er janvier 2026, page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "(2) La majoration MDD s’applique à partir du samedi midi pour la visite à domicile justifiée",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrd": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne du groupe « Tarif des majorations de permanence des soins dans le cadre de la régulation (1) » (p. 187) (le renvoi « (1) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. »), page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "VRD Majoration spécifique de dimanche et jours fériés en cas de visite | 36,50 | 36,50 | 36,50 | (1)",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrm": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne du groupe « Tarif des majorations de permanence des soins dans le cadre de la régulation (1) » (p. 187) (le renvoi « (1) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. »), page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "VRM Majoration spécifique de milieu de nuit 0h-6h en cas de visite | 66,00 | 66,00 | 66,00 | (1)",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrn": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne du groupe « Tarif des majorations de permanence des soins dans le cadre de la régulation (1) » (p. 187) (le renvoi « (1) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. »), page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "VRN Majoration spécifique de nuit 20h-0h/6h-8h en cas de visite | 52,50 | 52,50 | 52,50 | (1)",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrs": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Annexe 1 - Tarif, article 2 « Nouveaux tarifs en euros » (p. 181), tableau des « mesures tarifaires ci-après » qui entrent « en vigueur le 1 janvier 2026 » (p. 187), colonnes Actes | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte, ligne du groupe « Tarif des majorations de permanence des soins dans le cadre de la régulation (1) » (p. 187) (le renvoi « (1) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. »), page 188 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=188",
+      "extrait": "VRS Majoration spécifique de samedi, lundi veille de jour férié et vendredi lendemain de jour férié | 36,50 | 36,50 | 36,50 | (1)",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-77-art-49-2-limite": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 49-2 (la prise en charge des soins non programmés dans le cadre du SAS), alinéa « Le nombre de majorations SNP facturées… », page 77 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=77",
+      "extrait": "Le nombre de majorations SNP facturées suite à régulation du SAS est limité à 20 par semaine et par médecin.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-77-art-49-2-mvr": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 49-2 (la prise en charge des soins non programmés dans le cadre du SAS), « Valorisation des visites réalisées dans un délai court après la demande du SAS », page 77 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=77",
+      "extrait": "Lorsque le médecin intervient au domicile du patient dans les 24 heures suivant l’appel de la régulation du SAS, il peut facturer une nouvelle majoration « MVR » de 10 euros à compter du 1er janvier 2026. Cette majoration est applicable lorsque la visite est facturée à tarif opposable, et cumulable avec les majorations spécifiques mentionnées ci-dessus.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-77-art-49-2-she": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 49-2 (la prise en charge des soins non programmés dans le cadre du SAS), alinéa « Lorsque le médecin accepte de prendre en charge le patient entre 19h et 21h sur demande de la régulation SAS… », page 77 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=77",
+      "extrait": "Lorsque le médecin accepte de prendre en charge le patient entre 19h et 21h sur demande de la régulation SAS, il peut facturer en sus de la cotation SNP, une nouvelle majoration « SHE » de 5 euros.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-77-art-49-4-mrt": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 49-4 (l’accès aux soins non programmés en dehors de la régulation du SAS), « Les consultations réalisées en urgence par le médecin traitant en réponse à une demande du centre de régulation des appels dans le cadre de l’aide médicale urgente », premier alinéa, page 77 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=77",
+      "extrait": "La majoration d’un montant de 15 euros dénommée MRT (majoration médecin traitant régulation) valorise la consultation réalisée en urgence par le médecin traitant, quel que soit son secteur d’exercice, pour l’un de ses patients, dans les 48 heures suivant la demande du centre de régulation médicale des urgences pendant les horaires habituels de ses consultations. Le médecin doit pouvoir attester d’avoir été appelé par la régulation médicale.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-77-art-49-4-mrt-non-cumul": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 49-4 (l’accès aux soins non programmés en dehors de la régulation du SAS), « Les consultations réalisées en urgence par le médecin traitant en réponse à une demande du centre de régulation des appels dans le cadre de l’aide médicale urgente », deuxième et troisième alinéas, page 77 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=77",
+      "extrait": "Cette majoration peut être facturée uniquement en cas de respect des tarifs opposables et n’est pas cumulable avec les autres majorations qui peuvent exister dans le cadre de la permanence des soins. Lorsque le médecin accepte de prendre en charge le patient entre 19h et 21h sur demande de la régulation médicale, il peut facturer en sus de la cotation MRT, une nouvelle majoration « SHE » de 5 euros.",
       "version": "2024-06-04"
     },
     "jo-convention-2024-06-04-p-78-art-49-4-mcu": {
@@ -17253,6 +29086,62 @@ export const BASE: Base = {
       "localisation": "Convention, article 49-4 (l’accès aux soins non programmés en dehors de la régulation du SAS), alinéa « À compter du 1er janvier 2026, la consultation du médecin traitant… », page 78 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
       "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=78",
       "extrait": "À compter du 1er janvier 2026, la consultation du médecin traitant adressant le patient à un autre spécialiste pour une intervention dans les 4 jours ouvrés est valorisée par la majoration spécifique, dénommée MUT (Majoration d’Urgence du médecin Traitant).",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-78-art-50-1-cahier": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 50-1 (les soins non programmés et régulés en période de PDSA), deuxième alinéa, page 78 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=78",
+      "extrait": "Les principes d’organisation du dispositif de permanence des soins ambulatoire sont déterminées dans les cahiers des charges de la permanence des soins ambulatoire arrêtés par les directeurs généraux des ARS.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-78-art-50-1-pdsa": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 50-1 (les soins non programmés et régulés en période de PDSA), premier alinéa, page 78 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=78",
+      "extrait": "L’accès aux soins doit être garanti aux patients en dehors des heures ouvrables ou lors des jours non travaillés, pour les besoins de soins définis par les pouvoirs publics dans le cadre de la permanence des soins ambulatoire définie aux articles R. 6315-1 et suivants du code de la santé publique.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-79-art-50-1-dispense": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 50-1 (les soins non programmés et régulés en période de PDSA), dernier alinéa, page 79 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=79",
+      "extrait": "Les assurés bénéficient, pour les actes réalisés dans le cadre de la permanence des soins régulée, d’une dispense d’avance des frais.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-80-art-50-2-mhp": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 50-2 (les soins non programmés aux horaires de PDSA, hors régulation), premier alinéa, page 80 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=80",
+      "extrait": "Les consultations et visites non régulées, réalisées aux horaires de PDSA, bénéficient d’une majoration de 5 euros (MHP) sous réserve que ces actes soient facturés aux tarifs opposables. Cette majoration n’est pas cumulable avec les majorations de PDSA pour les actes régulés mentionnées au précédent article et pour les actes aux horaires PDSA non régulés visées aux articles 14 et 14.2 de la NGAP.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-80-art-50-2-teleconsultation": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 50-2 (les soins non programmés aux horaires de PDSA, hors régulation), « En cas d’urgence justifiée par l’état du malade », troisième alinéa, page 80 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=80",
+      "extrait": "Au regard de la définition de l’urgence ci-dessus, de facto, ces majorations ne sont pas facturables dans le cadre d’une téléconsultation.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-80-art-50-2-urgence": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 50-2 (les soins non programmés aux horaires de PDSA, hors régulation), « En cas d’urgence justifiée par l’état du malade », premier alinéa, page 80 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=80",
+      "extrait": "Lorsque le médecin intervient pour un patient en situation d’urgence, correspondant à une affection ou la suspicion d'une affection mettant en jeu la vie du patient ou l'intégrité de son organisme et nécessitant la mobilisation rapide des ressources humaines et matérielles, il peut bénéficier de majorations visées à l’article 14 et 14.2 de la NGAP.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-81-art-50-3": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 50-3 (les consultations à domicile en période de permanence des soins ambulatoire (PDSA)), premier alinéa, page 81 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=81",
+      "extrait": "Afin de soutenir la réalisation de consultations à domicile (après régulation ou non) le tarif des visites aux horaires de PDSA est revalorisé de 6,50 euros le 1er janvier 2026 lorsqu’elles sont facturées à tarif opposable.",
       "version": "2024-06-04"
     },
     "jo-convention-2024-06-04-p-9-art-10-4": {
@@ -17469,6 +29358,14 @@ export const BASE: Base = {
       "localisation": "Article 2 (article 22-3 des dispositions générales de la NGAP, quatrième tiret)",
       "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000051435984",
       "extrait": "L'article III-4-I du Livre III de la décision UNCAM susvisée est modifié comme suit : I. - Le quatrième tiret de l'article 22-3 est remplacé comme suit : « - majoration spécifique de samedi, lundi veille de jour férié et vendredi lendemain de jour férié en cas de consultation au cabinet (CRS) ou en visite (VRS) »",
+      "version": "2025-03-19"
+    },
+    "jo-decision-uncam-2025-03-19-art-3": {
+      "document": "jo-decision-uncam-2025-03-19",
+      "titreDocument": "Décision du 19 mars 2025 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 3 (entrée en vigueur)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000051435985",
+      "extrait": "La présente décision prend effet, à compter du 1er juillet 2025, à l'exception de l'article 2 dont l'entrée en vigueur est prévue au lendemain de sa parution au Journal officiel de la République française.",
       "version": "2025-03-19"
     },
     "jo-decision-uncam-2025-11-07-art-2-ii": {

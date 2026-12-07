@@ -802,6 +802,168 @@
       "extrait": "La consultation du médecin traitant adressant le patient à un autre spécialiste pour une intervention dans les 4 jours ouvrés est valorisée par la majoration MUT. La consultation réalisée dans les 4 jours ouvrés par le médecin correspondant sollicité par le médecin traitant, le médecin urgentiste exerçant au sein d’un service d’urgence autorisé ou le médecin régulateur du Centre 15 est valorisée par la majoration MCU. Les majorations ne sont pas cumulables avec les autres majorations applicables dans le cadre de la permanence des soins (article 22-3). Ces majorations ne peuvent être facturées qu’en cas de respect des tarifs opposables.",
       "version": "2026-11-16",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-24-art-14-urgence",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14, premier alinéa, p. 24",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=24",
+      "extrait": "Lorsque, le médecin intervient pour un patient en situation d’urgence, correspondant à une affection ou la suspicion d'une affection mettant en jeu la vie du patient ou l'intégrité de son organisme et nécessitant la mobilisation rapide de ressources humaines et matérielles, et pour les autres professions en cas d'urgence justifiée par l'état du malade, les actes effectués la nuit ou le dimanche et jours fériés, donnent lieu, en plus des honoraires normaux et, le cas échéant, de l'indemnité de déplacement, à une majoration.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-24-art-14-a-1",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14, A, 1 (« Visites du dimanche, de jours fériés légaux, visites de nuit… »), premier alinéa, p. 24",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=24",
+      "extrait": "À la valeur des lettres-clés V, VS et VNPSY et exceptionnellement C, CS et CNPSY, de même qu'à celles des actes K, KMB, Z, SP, SF d'un coefficient inférieur à 15 et au forfait d'accouchement, s'ajoute une majoration du dimanche ou une majoration de nuit, dont la valeur est déterminée dans les mêmes conditions que celles des lettres clés prévues à l'article 2.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-24-art-14-a-1-bis",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14, A, 1 bis, p. 24",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=24",
+      "extrait": "1 bis. La majoration de nuit pour les actes de nuit effectués par les médecins généralistes, les pédiatres et les sages-femmes, dans les conditions mentionnées ci-dessus, peut faire l'objet d'une différenciation. Les valeurs des majorations sont déterminées dans les mêmes conditions que celles des lettres clés prévues à l'article 2.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-26-art-14-1-3-non-cumul",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.1.3, troisième alinéa et sa liste, p. 26",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=26",
+      "extrait": "Les majorations SNP et SHE ne se cumulent pas avec : - la majoration de coordination du médecin généraliste dans le cadre des soins non urgents ; - les autres majorations dédiées aux soins urgents (y compris la MU de l'article 14.1 de la NGAP) ou PDSA ; - les consultations complexes et très complexes du champ des soins non programmés ; - les consultations de soins non programmés réalisées pour les patients de la patientèle médecin traitant ; - la majoration MHP (article 22-4).",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-26-art-14-1-3-limite",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.1.3, quatrième alinéa, p. 26",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=26",
+      "extrait": "Le nombre de majorations SNP pouvant être cotées par un médecin ou une sage-femme par semaine est limité à 20.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-27-art-14-1-5",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.1.5, p. 27",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=27",
+      "extrait": "Lorsque le médecin intervient au domicile du patient dans les 24 heures suivant l’appel de la régulation du SAS, il facture la majoration “MVR”. Cette majoration est applicable lorsque la visite est facturée à tarif opposable, et cumulable avec les majorations SNP, SHE et le code prestation MCY.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-29-art-14-2-1",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.2, 1, p. 29",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=29",
+      "extrait": "1- La nuit, le dimanche et les jours fériés, l'acte donne lieu, en sus de l'honoraire et, le cas échéant, des indemnités horokilométriques, à la majoration de déplacement. Dans ce cas, cette majoration est dénommée MDN pour les actes de nuit effectués dans les conditions prévues au deuxième alinéa de l'article 14 et peut faire l'objet d'une différenciation en fonction de l'heure de réalisation de l'acte. Elle est dénommée MDD pour les actes réalisés le dimanche et les jours fériés.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-89-90-art-22-2-mrt",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 22-2, premier alinéa, p. 89 et 90",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=89",
+      "extrait": "La consultation réalisée en urgence par le médecin traitant du patient dans les 48 heures suivant la demande du centre de régulation médicale des urgences pendant les horaires habituels de ses consultations est cumulable avec la majoration MRT (majoration médecin traitant régulation).",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-90-art-22-2-attester",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 22-2, deuxième alinéa, p. 90",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=90",
+      "extrait": "Le médecin doit pouvoir attester d’avoir été appelé par la régulation médicale.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-90-art-22-2-non-cumul",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 22-2, troisième et quatrième alinéas (« Cette majoration peut être facturée… », « Elle n’est pas cumulable… »), p. 90",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=90",
+      "extrait": "Cette majoration peut être facturée quel que soit le secteur d’exercice uniquement en cas de respect des tarifs opposables. Elle n’est pas cumulable avec les majorations facturées dans le cadre du SAS : SNP ; les majorations de PDSA (article 22.3) ; les majorations d’urgence (article 14) et la majoration MHP (article 22.4).",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-90-art-22-2-she",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 22-2, dernier alinéa, p. 90",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=90",
+      "extrait": "Lorsque le médecin accepte de prendre en charge le patient entre 19h et 21h sur demande de la régulation médicale, il peut facturer en sus de la cotation MRT la majoration SHE.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-90-art-22-3",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 22-3, premier alinéa et sa liste, p. 90",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=90",
+      "extrait": "Lorsque le médecin - inscrit sur le tableau tenu par le conseil départemental de l’Ordre des médecins en son nom ou au titre de l’association de permanence des soins à laquelle il appartient - intervient à la demande du médecin chargé de la régulation ou du centre d’appel de l’association de permanence des soins, il facture la consultation (visite) de référence à tarif opposable et bénéficie des majorations spécifiques : - Majoration spécifique de nuit 20h-0h/6h-8h en cas de consultation au cabinet (CRN) ou en visite (VRN) - Majoration spécifique de milieu de nuit 0h-6h en cas de consultation au cabinet (CRM) ou en visite (VRM) - Majoration spécifique de dimanche et jours fériés en cas de consultation au cabinet (CRD) ou en visite (VRD) - Majoration spécifique de samedi, lundi veille de jour férié et vendredi lendemain de jour férié en cas de consultation au cabinet (CRS) ou en visite(VRS)",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-90-art-22-3-remplacant",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 22-3, alinéa « Ces majorations sont également applicables… », p. 90",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=90",
+      "extrait": "Ces majorations sont également applicables, à titre exceptionnel, par le médecin non inscrit au tableau de garde, qui intervient sur appel du médecin régulateur en remplacement du médecin de permanence indisponible.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-90-art-22-3-une-fois",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 22-3, alinéa « Lorsque, au cours d’un même déplacement… », p. 90",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=90",
+      "extrait": "Lorsque, au cours d'un même déplacement, le médecin de garde intervient sur appel du régulateur dans un établissement assurant l'hébergement des personnes âgées ou au domicile d’un patient pour effectuer des actes sur plus d'un patient, la majoration ne peut être facturée qu'une seule fois.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-90-91-art-22-3-non-cumul",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 22-3, alinéa « Ces majorations spécifiques ne sont pas cumulables… », p. 90 et 91",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=90",
+      "extrait": "Ces majorations spécifiques ne sont pas cumulables avec les majorations d’urgence de nuit, de dimanche et jours fériés (prévue à l’article 14 de la NGAP), avec les majorations SNP, SHE, MVR ni avec les majorations de déplacements (prévues à l’article 14.2 de la NGAP) ; à l’exception des indemnités kilométriques (IK) de l’article 13 (C) des conditions générales de la NGAP.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-91-art-22-3-forfaits",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 22-3, dernier alinéa, p. 91",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=91",
+      "extrait": "Elles ne sont pas cumulables avec les rémunérations forfaitaires de régulation dans la même plage horaire.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-91-art-22-4",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 22-4, p. 91",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=91",
+      "extrait": "Les consultations et visites non régulées, réalisées aux horaires de PDSA, bénéficient d’une majoration MHP sous réserve que ces actes soient facturés aux tarifs opposables. Cette majoration n’est pas cumulable avec les majorations de PDSA pour les actes régulés mentionnées à l’article 22-3 et pour les actes aux horaires PDSA non régulés visées à l’article 14 (F, MN, MM) et les majorations MDD et MDN de l’article 14.2 de la NGAP.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-229-annexe-2-snp",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne SNP, p. 229",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=229",
+      "extrait": "SNP – Majoration pour soins non programmés",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
     }
   ]
 }
