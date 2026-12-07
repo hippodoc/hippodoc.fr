@@ -1,0 +1,74 @@
+[
+  {
+    "id": "cabinet-adulte-suivi",
+    "titre": "Adulte suivi, au cabinet",
+    "courant": true,
+    "negatif": false,
+    "reponses": { "dateActe": "2026-03-02", "region": "metropole", "lieu": "cabinet", "age": "adulte", "patient": "suivi", "actes": [] },
+    "attendu": { "statut": "ok", "lignes": [{ "code": "A1", "montant": 30 }, { "code": "MT", "montant": 3 }], "total": 33, "nePasAjouter": [], "aVerifier": 0 },
+    "sources": ["exemple-texte-officiel-art-1", "exemple-texte-officiel-art-6"],
+    "valideParMedecin": null
+  },
+  {
+    "id": "domicile-enfant-remplace-deux-actes",
+    "titre": "Enfant du médecin remplacé, à domicile, deux actes techniques, secteur 2",
+    "courant": true,
+    "negatif": false,
+    "reponses": { "dateActe": "2026-03-02", "region": "metropole", "lieu": "domicile", "age": "enfant", "patient": "remplace", "actes": ["t1", "t2"], "secteur": "s2" },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [{ "code": "V1", "montant": 35 }, { "code": "ZZZZ901", "montant": 47.73 }, { "code": "ZZZZ902", "montant": 16.71 }],
+      "total": 99.44,
+      "nePasAjouter": ["M1", "MT"],
+      "aVerifier": 2
+    },
+    "sources": ["exemple-texte-officiel-art-2", "exemple-texte-officiel-art-4", "exemple-texte-officiel-art-5", "exemple-texte-officiel-art-6"],
+    "valideParMedecin": { "le": "2026-12-07" }
+  },
+  {
+    "id": "outre-mer",
+    "titre": "Acte outre-mer : hors champ",
+    "courant": false,
+    "negatif": true,
+    "reponses": { "dateActe": "2026-03-02", "region": "outre-mer" },
+    "attendu": { "statut": "hors-champ", "aVerifier": 1 },
+    "sources": ["exemple-texte-officiel-art-7"],
+    "valideParMedecin": null
+  },
+  {
+    "id": "cabinet-enfant-juillet",
+    "titre": "Enfant suivi, au cabinet, après la hausse de M1",
+    "courant": true,
+    "negatif": false,
+    "reponses": { "dateActe": "2026-08-03", "region": "metropole", "lieu": "cabinet", "age": "enfant", "patient": "suivi", "actes": [] },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [{ "code": "A1", "montant": 30 }, { "code": "M1", "montant": 6 }, { "code": "MT", "montant": 3 }],
+      "total": 39,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": ["exemple-texte-officiel-art-1", "exemple-texte-officiel-art-8", "exemple-texte-officiel-art-10"],
+    "valideParMedecin": null
+  },
+  {
+    "id": "cabinet-adulte-aout",
+    "titre": "Adulte suivi, au cabinet, en août : pas de M1",
+    "courant": false,
+    "negatif": true,
+    "reponses": { "dateActe": "2026-08-03", "region": "metropole", "lieu": "cabinet", "age": "adulte", "patient": "suivi", "actes": [] },
+    "attendu": { "statut": "ok", "lignes": [{ "code": "A1", "montant": 30 }, { "code": "MT", "montant": 3 }], "total": 33, "nePasAjouter": [], "aVerifier": 0 },
+    "sources": ["exemple-texte-officiel-art-1", "exemple-texte-officiel-art-3"],
+    "valideParMedecin": null
+  },
+  {
+    "id": "domicile-adulte-sans-secteur",
+    "titre": "Adulte suivi, à domicile, secteur non répondu",
+    "courant": false,
+    "negatif": false,
+    "reponses": { "dateActe": "2026-03-02", "region": "metropole", "lieu": "domicile", "age": "adulte", "patient": "suivi", "actes": [] },
+    "attendu": { "statut": "ok", "lignes": [{ "code": "V1", "montant": 40 }], "total": 40, "nePasAjouter": [], "aVerifier": 0 },
+    "sources": ["exemple-texte-officiel-art-2"],
+    "valideParMedecin": null
+  }
+]

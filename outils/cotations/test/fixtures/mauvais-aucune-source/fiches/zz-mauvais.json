@@ -1,0 +1,20 @@
+{
+  "codes": [
+    {
+      "code": "Q3",
+      "nomenclature": "NGAP",
+      "libelle": "Code fictif Q3",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 30,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": []
+        }
+      ]
+    }
+  ]
+}

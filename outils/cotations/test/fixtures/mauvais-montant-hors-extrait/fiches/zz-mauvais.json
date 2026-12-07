@@ -1,0 +1,22 @@
+{
+  "codes": [
+    {
+      "code": "Q2",
+      "nomenclature": "NGAP",
+      "libelle": "Code fictif Q2",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 12.73,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "exemple-texte-officiel-art-4"
+          ]
+        }
+      ]
+    }
+  ]
+}

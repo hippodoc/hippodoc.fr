@@ -21,11 +21,13 @@ documents (sources/)  →  relevés mot pour mot (releves/)  →  fiches (fiches
    releveLe }`, soit l'extrait mot pour mot, l'endroit exact en mots (article, annexe, page),
    l'adresse où le lire (pour le Journal officiel, la page Légifrance de l'article), la version du
    document, la date du relevé. Règles : `consigne-releve.md`.
-3. **Les fiches** (tâche 5) : une fiche par code (libellé, tarif par secteur, conditions, cumuls
-   permis et interdits, modificateurs) ; chaque champ renvoie à un relevé.
-4. **L'assembleur** (tâche 3, `node outils/cotations/assembler.mjs`) écrit
-   `src/data/cotations/*.ts` et refuse une valeur sans relevé, un relevé sans document du registre,
-   un code en double, une règle qu'aucun cas positif et aucun cas négatif n'exerce.
+3. **Les fiches** (tâche 5) : une fiche par famille (questions, codes et leurs tarifs datés,
+   règles) ; chaque valeur renvoie à un relevé. Règles d'écriture : `consigne-fiches.md`.
+4. **L'assembleur** (tâche 3, `node outils/cotations/assembler.mjs [--sec] [--sans-cas]`) écrit
+   `src/data/cotations/base.ts` et refuse, entre autres, une valeur sans relevé, un montant absent de
+   l'extrait de son relevé, un relevé sans document du registre, un code en double, des exclusions
+   en cycle, une règle qu'aucun cas positif et aucun cas négatif n'exerce (liste entière :
+   `consigne-fiches.md`).
 5. **Le contrôle mensuel** (tâche 8, `node outils/cotations/controle-sources.mjs`) interroge le
    Journal officiel pour toute décision de l'UNCAM, tout avenant ou arrêté nouveau.
 

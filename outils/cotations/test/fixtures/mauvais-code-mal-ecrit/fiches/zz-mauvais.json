@@ -1,0 +1,22 @@
+{
+  "codes": [
+    {
+      "code": "ZZZ901",
+      "nomenclature": "CCAM",
+      "libelle": "Code fictif ZZZ901",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 30,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "exemple-texte-officiel-art-1"
+          ]
+        }
+      ]
+    }
+  ]
+}

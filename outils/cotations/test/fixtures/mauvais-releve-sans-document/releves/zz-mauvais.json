@@ -1,0 +1,15 @@
+{
+  "document": "exemple-inconnu",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "exemple-inconnu-art-1",
+      "document": "exemple-inconnu",
+      "localisation": "Article 1",
+      "adresse": "https://exemple.invalid/inconnu",
+      "extrait": "Article 1. Un texte que le registre ne connaît pas.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

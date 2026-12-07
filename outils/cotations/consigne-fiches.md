@@ -1,0 +1,238 @@
+# Consigne des fiches : cotations de médecine générale
+
+Pour qui écrit les fiches de la base des cotations (`outils/cotations/fiches/`). Une fiche met en
+données ce que les relevés établissent (`releves/`, `consigne-releve.md`) : les questions de
+l'assistant, les codes et leurs tarifs datés, les règles. L'assembleur (`assembler.mjs`) contrôle
+tout, refuse ce qu'aucun relevé ne fonde, et écrit `src/data/cotations/base.ts`, que lit le moteur
+(`src/lib/cotations/moteur.ts` ; les types, mot pour mot, dans `src/lib/cotations/types.ts`).
+
+## Le format
+
+Un fichier JSON par famille (`questions.json`, `consultations.json`, `majorations.json`…) :
+
+```json
+{ "questions": [], "codes": [], "regles": [] }
+```
+
+- Les trois listes sont facultatives ; les fiches se lisent par ordre de nom de fichier.
+- **Un champ inconnu est refusé** : une coquille (`jusqu_au` pour `jusquAu`, `priorité` pour
+  `priorite`) passerait sinon pour un champ absent. Un champ facultatif s'omet, jamais `null`.
+- `sources` : des identifiants de relevés (`jo-decision-uncam-2024-10-29-art-6-ii`…).
+
+## Les questions
+
+| Champ | Contenu |
+|---|---|
+| `id` | lettres et chiffres, une minuscule d'abord (`lieu`, `dateActe`) ; il va dans l'adresse de la page |
+| `libelle` | la question |
+| `type` | `choix`, `oui-non`, `date` ou `actes` (une liste de cases) |
+| `options` | pour `choix` et `actes` seulement : `{ valeur, libelle }`, `valeur` en minuscules, chiffres et tirets, sans doublon |
+| `defaut` | une réponse que la question accepte : celle qui **n'ajoute jamais d'argent** |
+| `aide` | facultatif |
+| `sources` | les relevés qui fondent la question ; la liste peut être vide (la date de l'acte, la liste des actes ne sont pas des valeurs) |
+
+- **L'ordre compte** : l'ordre des questions dans la base est l'ordre d'affichage, et une question
+  ne dépend que des réponses au-dessus d'elle (contexte, patient, actes, puis la sous-question de
+  chaque acte). Toutes les questions s'écrivent donc dans `questions.json`, dans cet ordre.
+- Deux identifiants sont réservés, lus par le moteur lui-même : `dateActe` (type `date`, défaut `""`
+  ou une date) et `secteur` (`choix`, options `s1` et `s2`).
+
+## Les codes
+
+| Champ | Contenu |
+|---|---|
+| `code` | NGAP : une majuscule, puis jusqu'à six majuscules ou chiffres (`G`, `GL1`, `MEG`) ; CCAM : quatre majuscules et trois chiffres (`DEQP003`) |
+| `nomenclature` | `NGAP` ou `CCAM` |
+| `libelle` | le libellé du texte |
+| `nature` | `acte`, `majoration`, `forfait` ou `indemnite` |
+| `saisie` | ce qu'on saisit dans le logiciel : `activite`, `phase`, `modificateurs` (liste), `parcours`, `tiersPayantObligatoire` (oui ou non), tous facultatifs ; jamais `association`, que le moteur pose depuis la règle d'association |
+| `tarifs` | au moins un tarif |
+
+Un tarif : `secteur` (`tous`, `s1` ou `s2` ; celui du secteur répondu passe avant `tous`), `montant`
+(en euros, positif, **deux décimales au plus**), `depuis`, `jusquAu` (facultatif), `statut`,
+`sources` (au moins une).
+
+- **Le montant est écrit dans l'extrait** d'au moins un de ses relevés de rang 1 à 3, en nombre
+  entier : « 30 », « 30,00 », « 30,0 », suivi ou non de « € » ou d'« euros » ; espaces ordinaires,
+  insécables et fines confondues ; milliers séparés par une espace (« 1 250,00 »). 12,73 ne se lit
+  pas dans 112,73, ni 30 dans 30,50. Les autres relevés de la liste peuvent dater le tarif (son
+  entrée en vigueur, un report du comité d'alerte) sans écrire le montant. Un montant qui « se
+  déduit » (coefficient × valeur de la lettre clé) n'est écrit nulle part : il est refusé.
+- Deux tarifs d'un même code, d'un même secteur et d'un même statut ne se chevauchent pas dans le
+  temps (`jusquAu` est exclu : l'ancien finit le jour où le nouveau commence). Un tarif `prevue` peut
+  recouvrir le tarif en vigueur : il ne s'applique jamais, et le remplacera le jour où on le passe
+  `en-vigueur` (en fermant l'ancien par `jusquAu`).
+
+## Les règles
+
+Champs communs : `id` (minuscules, chiffres et tirets ; **unique dans toute la base**), `type`, `si`
+(la condition), `raison` (ce que l'écran dit de la ligne : huit mots au plus, conception § 6), `priorite` (entier, facultatif, 0 par
+défaut), `depuis`, `jusquAu`, `statut`, `sources` (au moins une). Puis, selon le type :
+
+| Type | Champs propres | Ce qu'elle fait (`types.ts`) |
+|---|---|---|
+| `base` | `code` | le code de la ligne ; deux bases vraies donnent deux cotations |
+| `ajout` | `code` | un code de plus |
+| `exclusion` | `garde`, `retire` | les deux sur la ligne : `retire` sort et va dans « Ne pas ajouter » |
+| `ne-pas-ajouter` | `code` | le code va dans « Ne pas ajouter », qu'une règle l'ajoute ou non |
+| `association` | `code`, `taux`, `codeAssociation` (facultatif) | le code, s'il est sur la ligne, compte au `taux` (de 0 exclu à 1, six décimales au plus) |
+| `verification` | — | `raison` va dans « À vérifier » |
+| `hors-champ` | — | le cas sort du périmètre, `raison` dit pourquoi |
+
+- Un champ propre à un autre type est refusé ; un champ exigé qui manque aussi.
+- Les codes cités (`code`, `garde`, `retire`, condition `ligne`) sont écrits dans une fiche.
+- Jamais de `ne-pas-ajouter` sur un code qu'une règle `base` met sur la ligne.
+
+### Les conditions
+
+`{ "q": "lieu", "egal": "cabinet" }`, `{ "q": …, "dans": [ … ] }`, `{ "q": …, "contient": … }`,
+`{ "tous": [ … ] }`, `{ "un": [ … ] }`, `{ "non": … }`, `{ "toujours": true }`, `{ "ligne": "CODE" }`.
+
+- `q` est une question déclarée, et la valeur une réponse qu'elle accepte : une de ses options, oui
+  ou non (`true`, `false`) pour une question `oui-non`, une date qui existe ; `contient` seulement
+  sur une question `actes`, `dans` sur une question `choix` ou `date`. Une valeur mal écrite
+  (`cabinnet`) rendrait la règle morte : elle est refusée.
+- `{ "ligne": … }` : le code est sur la ligne, exclusions faites ; seulement dans une `association`
+  ou une `verification` (les seules lues après les exclusions).
+- `tous` et `un` : une liste non vide.
+
+### Les exclusions
+
+Jamais de cycle — A retire B et B retire A, ou A retire B, B retire C, C retire A — entre des
+règles qui **peuvent être vraies ensemble** : leurs périodes se recoupent (statut compris : une
+exclusion prévue compte déjà) et une même réponse à chaque question qu'elles lisent les rend toutes
+vraies. Deux exclusions croisées à des conditions qui s'excluent (l'une au cabinet, l'autre à
+domicile) passent. L'assembleur essaie toutes les réponses que les conditions distinguent ; au-delà
+de 100 000 combinaisons, il refuse par prudence.
+
+### Une règle qui change à une date
+
+Une règle par version, chacune son identifiant, suffixé de sa date de début :
+`verification-age-2026-01-01` (avec `"jusquAu": "2026-07-01"`), puis `verification-age-2026-07-01`
+(`"depuis": "2026-07-01"`). L'assembleur ne fabrique pas ces versions, et refuse deux identifiants
+égaux. Un tarif qui change n'est pas une règle nouvelle : c'est un tarif de plus dans `tarifs`.
+
+## Les dates
+
+- `depuis` : **le 1er janvier 2026 au plus tôt**. Le lot 1 couvre les actes datés à partir de ce
+  jour ; une valeur en vigueur avant (un tarif fixé en décembre 2024) s'écrit
+  `"depuis": "2026-01-01"`, et le relevé cité dit depuis quand elle vaut. Un acte daté de 2025 sort
+  « non couvert ».
+- `jusquAu` : exclu, et après `depuis`.
+- `statut: "prevue"` : publiée, pas encore en vigueur ; le moteur ne l'applique jamais.
+
+## Les sources
+
+- Chaque tarif, chaque règle et chaque cas cite au moins un relevé ; une question peut n'en citer
+  aucun.
+- Chaque relevé cité existe ; son document est au registre (`sources/index.json`) ; un document
+  `a-fournir` n'est jamais cité (on le fournit, on le relève, on le passe `present`).
+- Rang 4 (recoupement) : jamais seul. À côté d'un relevé de rang 1 à 3, il peut figurer.
+- Le registre : la version `a-preciser` seulement pour un document `a-fournir` ; le relevé d'un
+  document `texte-en-ligne` porte son `adresse`.
+
+## Les mots interdits
+
+Dans tout `libelle` (question, option, code), `aide` et `raison` : « optimiser » et sa famille,
+« maximiser », « rentabiliser », « manque à gagner », « pense à ajouter », « n'oublie pas d'ajouter »,
+« gagner plus », « rapporter plus », « augmenter tes revenus » (honoraires, gains). La liste est
+mécanique (`MOTS_INTERDITS`) ; toute autre promesse de gain reste interdite, à la relecture.
+
+## Les cas, et la règle exercée
+
+Les cas d'école (`cas/*.json`, tâche 6) sont des listes de :
+
+```json
+{ "id": "…", "titre": "…", "courant": true, "negatif": false,
+  "reponses": { "dateActe": "2026-03-02", "lieu": "cabinet" },
+  "attendu": { "statut": "ok", "lignes": [{ "code": "G", "montant": 30 }], "total": 30, "nePasAjouter": [], "aVerifier": 0 },
+  "sources": ["…"], "valideParMedecin": null }
+```
+
+Sans `--sans-cas`, chaque règle **en vigueur** est exercée par :
+
+- un **cas positif** : un cas daté dans la période de la règle, dont les réponses effectives (celles
+  que lit le moteur, `reponsesEffectives`) rendent sa condition vraie ;
+- un **cas négatif** : un cas daté dans sa période, qui **répond lui-même** (la clé est dans
+  `reponses`) à chaque question que la règle lit, et dont les réponses effectives la rendent fausse.
+  Une condition qui ne lit rien (`toujours`) ne peut être fausse : elle ne demande pas de cas négatif.
+
+Pour une association ou une vérification, les lignes lues sont celles de `attendu.lignes`. Une règle
+prévue n'est pas contrôlée. Chaque cas cite au moins un relevé, et ses relevés existent.
+
+## Ce que l'assembleur écrit
+
+`src/data/cotations/base.ts` : l'en-tête « fichier généré par outils/cotations/assembler.mjs — ne
+pas modifier à la main », `import type { Base }`, puis `export const BASE: Base = {…}`. La base est
+rangée, pour qu'elle ne dépende ni de l'ordre des fichiers ni de celui des champs :
+
+- les questions dans l'ordre des fiches (l'ordre d'affichage) ;
+- les codes par nomenclature (NGAP, puis CCAM), par nature (acte, majoration, forfait, indemnité),
+  puis par code : c'est l'ordre des lignes du résultat, après le code de base ;
+- les tarifs par secteur (`tous`, `s1`, `s2`), date, puis statut ; les règles par identifiant ;
+- les champs dans l'ordre des types.
+
+Elle ne porte aucune date d'assemblage : relancé sans changement, l'assembleur réécrit le même
+fichier, à l'octet près. `verifieLe` est la date de relevé (`releveLe`) la plus récente parmi les
+relevés que la base cite.
+
+## Les commandes
+
+```bash
+node outils/cotations/assembler.mjs --sans-cas --sec   # contrôle, sans les cas ; n'écrit rien
+node outils/cotations/assembler.mjs --sans-cas         # tâche 5 : écrit la base avant les cas
+node outils/cotations/assembler.mjs                    # dès la tâche 7 : cas compris
+npm run test:cotations                                 # le moteur, et l'assembleur sur ses dossiers d'essai
+```
+
+Sortie : **0**, tout est accepté (la base est écrite, sauf avec `--sec`) ; **1**, un refus au moins
+(tous sont listés, rien n'est écrit), et aussi quand `fiches/` est vide ou absent : l'assembleur
+n'écrit jamais une base vide ; **2**, une option inconnue. Le registre et les relevés se contrôlent
+même sans fiche.
+
+## Les refus
+
+Chaque message commence par « cotations : », puis l'endroit (« règle « id » (fiches/f.json) »,
+« code « X », tarif 2 (fiches/f.json) », « relevé « id » (releves/f.json) »…). Chaque refus du
+tableau a son dossier d'essai, `test/fixtures/mauvais-…` : le dossier `bon/` à un fichier près, qui
+produit ce refus et lui seul (`test/assembler.test.mjs`).
+
+| Refus | Message (après l'endroit) | Essai |
+|---|---|---|
+| JSON illisible | `JSON illisible (…)` | `mauvais-json` |
+| Champ manquant | `raison manque` | `mauvais-champ-manquant` |
+| Champ mal typé | `priorite doit être un nombre entier` | `mauvais-champ-mal-type` |
+| Champ inconnu | `champ inconnu « jusqu_au »` | `mauvais-champ-inconnu` |
+| Période à l'envers | `jusquAu (…) doit suivre depuis (…)` | `mauvais-dates-inversees` |
+| Avant le lot 1 | `depuis 2025-12-22 avant le 2026-01-01 (…)` | `mauvais-depuis-avant-2026` |
+| Code mal écrit | `code mal écrit (CCAM : quatre majuscules et trois chiffres)` | `mauvais-code-mal-ecrit` |
+| En double (code, identifiant de règle, relevé, question, cas, document) | `code en double « A1 » (fichier, fichier)` | `mauvais-code-double`, `mauvais-regle-double`, `mauvais-releve-double`, `mauvais-question-double`, `mauvais-cas-double`, `mauvais-document-double` |
+| Aucune source | `aucune source` | `mauvais-aucune-source` |
+| Source inconnue | `source inconnue « … »` | `mauvais-source-inconnue`, `mauvais-cas-source-inconnue` |
+| Relevé sans document du registre | `document « … » absent du registre` | `mauvais-releve-sans-document` |
+| Document à fournir cité | `la source « … » vient d'un document à fournir (« … »)` | `mauvais-a-fournir-cite` |
+| Rang 4 seul | `sources de rang 4 seulement (…) : le recoupement ne fonde jamais seul une valeur` | `mauvais-rang-4-seul` |
+| Version à préciser hors « à fournir » | `version « a-preciser » réservée à un document à fournir (statut « … »)` | `mauvais-version-a-preciser` |
+| Relevé en ligne sans adresse | `adresse manque (document en ligne « … »)` | `mauvais-adresse-manque` |
+| Montant hors de l'extrait | `montant 12,73 absent des extraits de ses relevés de rang 1 à 3 (« … »)` | `mauvais-montant-hors-extrait` |
+| Trop de décimales | `montant 47,735 : plus de deux décimales` ; `taux 0,3333333 : plus de six décimales` | `mauvais-decimales-montant`, `mauvais-decimales-taux` |
+| Tarifs qui se chevauchent | `deux tarifs « tous » en vigueur se chevauchent (…)` | `mauvais-tarifs-chevauches` |
+| Code inconnu | `code inconnu « Q9 » (code)` | `mauvais-code-inconnu` |
+| Question non déclarée | `question non déclarée « urgence »` | `mauvais-question-non-declaree` |
+| Condition mal écrite | `condition mal écrite : {…}` | `mauvais-condition` |
+| Valeur impossible | `valeur impossible pour la question « lieu » : {…}` | `mauvais-valeur-condition` |
+| « ligne » hors association et vérification | `condition « ligne » hors d'une association ou d'une vérification` | `mauvais-ligne-hors-association` |
+| Champ d'un autre type | `« codeAssociation » ne sert pas à une règle « ajout »` | `mauvais-champ-hors-type` |
+| Champ exigé par le type | `une règle « association » demande « taux »` | `mauvais-regle-incomplete` |
+| « Ne pas ajouter » un code de base | `« ne pas ajouter » le code A1, que la règle de base « … » met sur la ligne` | `mauvais-ne-pas-ajouter-base` |
+| Exclusions en cycle | `exclusions en cycle (contradictoires) : M1 retire ZZZZ901 (règle « … »), ZZZZ901 retire M1 (règle « … »)` (sans endroit) | `mauvais-exclusion-contradictoire`, `mauvais-exclusions-en-cycle` |
+| Mot interdit | `mot interdit « Pense à ajouter » dans raison` | `mauvais-mot-interdit` |
+| Règle non exercée | `aucun cas ne la rend vraie (cas positif)` ; `aucun cas ne la rend fausse en répondant à « … » (cas négatif)` ; `aucun cas ne l'exerce (ni positif ni négatif)` | `mauvais-sans-cas-positif`, `mauvais-sans-cas-negatif`, `mauvais-non-exercee` |
+| Aucune fiche | `aucune fiche dans fiches/ : rien à assembler` (sans endroit) | `mauvais-sans-fiche` |
+| Aucun cas | `aucun cas dans cas/ : rien n'exerce les règles (…)` (sans endroit) | `mauvais-sans-cas-du-tout` |
+
+Les mêmes gabarits servent au registre, aux relevés et aux cas (« manque », « doit être… »,
+« champ inconnu ») ; leurs variantes (registre absent, options d'une question, identifiants réservés,
+valeur par défaut, taux hors de 0 à 1…) sont essayées une à une dans le même test (`VARIANTES`).
+Un élément refusé ne fait pas refuser ce qui le cite : un défaut, un message. Le contrôle des cas
+ne tourne que lorsque tout le reste est accepté : une base mal formée ne se rejoue pas.

@@ -1,0 +1,57 @@
+{
+  "codes": [
+    {
+      "code": "A1",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation fictive au cabinet",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        { "secteur": "tous", "montant": 30, "depuis": "2026-01-01", "statut": "en-vigueur", "sources": ["exemple-texte-officiel-art-1"] },
+        { "secteur": "tous", "montant": 32.5, "depuis": "2026-09-01", "statut": "prevue", "sources": ["exemple-texte-officiel-art-1"] }
+      ]
+    },
+    {
+      "code": "V1",
+      "nomenclature": "NGAP",
+      "libelle": "Visite fictive à domicile",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        { "secteur": "s1", "montant": 40, "depuis": "2026-01-01", "statut": "en-vigueur", "sources": ["exemple-texte-officiel-art-2"] },
+        { "secteur": "s2", "montant": 35, "depuis": "2026-01-01", "statut": "en-vigueur", "sources": ["exemple-texte-officiel-art-2"] }
+      ]
+    }
+  ],
+  "regles": [
+    {
+      "id": "hors-champ-outre-mer",
+      "type": "hors-champ",
+      "si": { "q": "region", "egal": "outre-mer" },
+      "raison": "Outre-mer : hors du champ de cet exemple.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": ["exemple-texte-officiel-art-7"]
+    },
+    {
+      "id": "base-a1-cabinet",
+      "type": "base",
+      "si": { "q": "lieu", "egal": "cabinet" },
+      "code": "A1",
+      "raison": "Consultation au cabinet",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": ["exemple-texte-officiel-art-1"]
+    },
+    {
+      "id": "base-v1-domicile",
+      "type": "base",
+      "si": { "q": "lieu", "egal": "domicile" },
+      "code": "V1",
+      "raison": "Visite à domicile",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": ["exemple-texte-officiel-art-2"]
+    }
+  ]
+}

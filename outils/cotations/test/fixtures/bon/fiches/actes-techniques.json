@@ -1,0 +1,100 @@
+{
+  "codes": [
+    {
+      "code": "ZZZZ901",
+      "nomenclature": "CCAM",
+      "libelle": "Acte technique fictif 1",
+      "nature": "acte",
+      "saisie": { "activite": "1", "phase": "0" },
+      "tarifs": [
+        { "secteur": "tous", "montant": 47.73, "depuis": "2026-01-01", "statut": "en-vigueur", "sources": ["exemple-texte-officiel-art-4"] }
+      ]
+    },
+    {
+      "code": "ZZZZ902",
+      "nomenclature": "CCAM",
+      "libelle": "Acte technique fictif 2",
+      "nature": "acte",
+      "saisie": { "activite": "1", "phase": "0" },
+      "tarifs": [
+        { "secteur": "tous", "montant": 33.41, "depuis": "2026-01-01", "statut": "en-vigueur", "sources": ["exemple-texte-officiel-art-5"] }
+      ]
+    }
+  ],
+  "regles": [
+    {
+      "id": "ajout-t1",
+      "type": "ajout",
+      "si": { "q": "actes", "contient": "t1" },
+      "code": "ZZZZ901",
+      "raison": "Acte technique fictif 1",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": ["exemple-texte-officiel-art-4"]
+    },
+    {
+      "id": "ajout-t2",
+      "type": "ajout",
+      "si": { "q": "actes", "contient": "t2" },
+      "code": "ZZZZ902",
+      "raison": "Acte technique fictif 2",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": ["exemple-texte-officiel-art-5"]
+    },
+    {
+      "id": "exclusion-t1-m1",
+      "type": "exclusion",
+      "si": { "toujours": true },
+      "garde": "ZZZZ901",
+      "retire": "M1",
+      "raison": "M1 ne se cumule pas avec l'acte ZZZZ901",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": ["exemple-texte-officiel-art-4"]
+    },
+    {
+      "id": "exclusion-mt-t1-cabinet",
+      "type": "exclusion",
+      "si": { "q": "lieu", "egal": "cabinet" },
+      "garde": "MT",
+      "retire": "ZZZZ901",
+      "raison": "Au cabinet, l'acte ZZZZ901 ne se cumule pas avec MT",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": ["exemple-texte-officiel-art-9"]
+    },
+    {
+      "id": "exclusion-t1-mt-domicile",
+      "type": "exclusion",
+      "si": { "q": "lieu", "egal": "domicile" },
+      "garde": "ZZZZ901",
+      "retire": "MT",
+      "raison": "À domicile, MT ne se cumule pas avec l'acte ZZZZ901",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": ["exemple-texte-officiel-art-9"]
+    },
+    {
+      "id": "association-t2",
+      "type": "association",
+      "si": { "tous": [{ "ligne": "ZZZZ901" }, { "ligne": "ZZZZ902" }] },
+      "code": "ZZZZ902",
+      "taux": 0.5,
+      "codeAssociation": "2",
+      "raison": "Second acte technique de la séance",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": ["exemple-texte-officiel-art-5"]
+    },
+    {
+      "id": "verification-t2",
+      "type": "verification",
+      "si": { "ligne": "ZZZZ902" },
+      "raison": "L'acte technique fictif 2 a-t-il été fait dans la même séance ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": ["exemple-texte-officiel-art-5"]
+    }
+  ]
+}

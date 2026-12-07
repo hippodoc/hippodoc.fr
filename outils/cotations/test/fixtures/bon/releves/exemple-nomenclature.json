@@ -1,0 +1,15 @@
+{
+  "document": "exemple-nomenclature",
+  "releveLe": "2026-12-06",
+  "releves": [
+    {
+      "id": "exemple-nomenclature-p-3",
+      "document": "exemple-nomenclature",
+      "localisation": "Page 3, tableau « Majorations », colonnes Code | Libellé | Tarif",
+      "adresse": "https://exemple.invalid/nomenclature.pdf#page=3",
+      "extrait": "M1 | Majoration enfant (fictive) | 5,00 €",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-06"
+    }
+  ]
+}

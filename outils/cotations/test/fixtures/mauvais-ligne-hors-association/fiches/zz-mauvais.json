@@ -1,0 +1,18 @@
+{
+  "regles": [
+    {
+      "id": "ajout-sur-ligne",
+      "type": "ajout",
+      "si": {
+        "ligne": "A1"
+      },
+      "code": "ZZZZ902",
+      "raison": "Un ajout qui lirait la ligne",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "exemple-texte-officiel-art-5"
+      ]
+    }
+  ]
+}

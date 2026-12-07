@@ -1,0 +1,19 @@
+{
+  "regles": [
+    {
+      "id": "ajout-t1",
+      "type": "ajout",
+      "si": {
+        "q": "actes",
+        "contient": "t1"
+      },
+      "code": "ZZZZ901",
+      "raison": "Acte technique fictif 1, une seconde fois",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "exemple-texte-officiel-art-4"
+      ]
+    }
+  ]
+}

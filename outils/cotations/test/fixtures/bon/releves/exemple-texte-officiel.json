@@ -1,0 +1,96 @@
+{
+  "document": "exemple-texte-officiel",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "exemple-texte-officiel-art-1",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 1",
+      "adresse": "https://exemple.invalid/texte-officiel#article-1",
+      "extrait": "Article 1. La consultation de référence A1 est valorisée à 30 euros pour les actes réalisés à compter du 1er janvier 2026. Elle sera portée à 32,50 € à compter du 1er septembre 2026.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "exemple-texte-officiel-art-2",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 2",
+      "adresse": "https://exemple.invalid/texte-officiel#article-2",
+      "extrait": "Article 2. La visite V1 est valorisée à 40,00 € en secteur 1 et à 35 € en secteur 2.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "exemple-texte-officiel-art-3",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 3",
+      "adresse": "https://exemple.invalid/texte-officiel#article-3",
+      "extrait": "Article 3. La majoration M1, de 5 €, s'ajoute pour un patient de moins de six ans.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "exemple-texte-officiel-art-4",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 4",
+      "adresse": "https://exemple.invalid/texte-officiel#article-4",
+      "extrait": "Article 4. L'acte technique ZZZZ901 est valorisé à 47,73 € ; il est plafonné à 112,73 € par séance et ne se cumule pas avec la majoration M1.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "exemple-texte-officiel-art-5",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 5",
+      "adresse": "https://exemple.invalid/texte-officiel#article-5",
+      "extrait": "Article 5. L'acte technique ZZZZ902 est valorisé à 33,41 € ; associé à l'acte ZZZZ901, il est facturé à 50 % de sa valeur, avec le code d'association 2.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "exemple-texte-officiel-art-6",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 6",
+      "adresse": "https://exemple.invalid/texte-officiel#article-6",
+      "extrait": "Article 6. La majoration MT, de 3 €, s'ajoute à la consultation au cabinet d'un patient suivi ; elle ne se facture pas pour un patient du médecin remplacé.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "exemple-texte-officiel-art-7",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 7",
+      "adresse": "https://exemple.invalid/texte-officiel#article-7",
+      "extrait": "Article 7. Les actes réalisés outre-mer relèvent d'autres dispositions.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "exemple-texte-officiel-art-8",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 8",
+      "adresse": "https://exemple.invalid/texte-officiel#article-8",
+      "extrait": "Article 8. À compter du 1er juillet 2026, la majoration M1 est portée à 6 euros. À compter du 1er septembre 2026, elle s'ajoute pour tout patient.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "exemple-texte-officiel-art-9",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 9",
+      "adresse": "https://exemple.invalid/texte-officiel#article-9",
+      "extrait": "Article 9. Au cabinet, la majoration MT ne se cumule pas avec l'acte ZZZZ901 ; à domicile, l'acte ZZZZ901 ne se cumule pas avec la majoration MT.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "exemple-texte-officiel-art-10",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 10",
+      "adresse": "https://exemple.invalid/texte-officiel#article-10",
+      "extrait": "Article 10. Jusqu'au 30 juin 2026, l'âge de l'enfant s'atteste par le carnet de santé ; à compter du 1er juillet 2026, par une pièce d'identité.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

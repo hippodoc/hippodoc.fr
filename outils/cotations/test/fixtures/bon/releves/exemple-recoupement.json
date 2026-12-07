@@ -1,0 +1,15 @@
+{
+  "document": "exemple-recoupement",
+  "releveLe": "2026-12-05",
+  "releves": [
+    {
+      "id": "exemple-recoupement-p-1",
+      "document": "exemple-recoupement",
+      "localisation": "Diapositive 1",
+      "adresse": "https://exemple.invalid/presentation#1",
+      "extrait": "La majoration M1 (5 €) concerne les enfants de moins de six ans.",
+      "version": "2026-12-01",
+      "releveLe": "2026-12-05"
+    }
+  ]
+}
