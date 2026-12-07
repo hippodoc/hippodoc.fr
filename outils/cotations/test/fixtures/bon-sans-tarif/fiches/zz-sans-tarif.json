@@ -1,0 +1,43 @@
+{
+  "codes": [
+    {
+      "code": "ZZZZ903",
+      "nomenclature": "CCAM",
+      "libelle": "Acte technique fictif sans tarif",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [],
+      "sources": [
+        "exemple-nomenclature-p-4-zzzz903"
+      ]
+    }
+  ],
+  "regles": [
+    {
+      "id": "ne-pas-ajouter-zzzz903",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "t2"
+          }
+        ]
+      },
+      "code": "ZZZZ903",
+      "raison": "Aucun tarif : l'acte ne se facture pas",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "exemple-nomenclature-p-4-zzzz903"
+      ]
+    }
+  ]
+}

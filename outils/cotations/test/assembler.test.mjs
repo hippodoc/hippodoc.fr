@@ -17,7 +17,9 @@
  *   règle de base pose ; accepté, et le moteur dit ce qui reste (rien, ici) ;
  * - `bon-modificateur/` (tâche 5, famille 5) : `bon/` plus un modificateur fictif de la CCAM (un code
  *   d'un seul caractère, de nature « majoration », comme M), ajouté par une règle, et le cas qui
- *   l'exerce ; accepté, et sa ligne suit celle de l'acte.
+ *   l'exerce ; accepté, et sa ligne suit celle de l'acte ;
+ * - `bon-sans-tarif/` (tâche 5, famille 5) : `bon/` plus un code sans tarif (une liste de tarifs
+ *   vide, comme JKGD004), cité par une règle « ne-pas-ajouter » seulement ; accepté.
  */
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -140,6 +142,8 @@ const REFUS = {
   // Famille 5 : un modificateur de la CCAM (M) est un code d'un seul caractère, de nature « majoration » seulement.
   'mauvais-modificateur-acte': [{ sansCas: true }, `cotations : code « Y » (${F}) : code mal écrit (CCAM : un code d'un seul caractère est un modificateur, de nature « majoration » ; un acte : quatre majuscules et trois chiffres)`],
   'mauvais-modificateur-deux-caracteres': [{ sansCas: true }, `cotations : code « YZ » (${F}) : code mal écrit (CCAM : quatre majuscules et trois chiffres, ou, pour un modificateur, une majuscule ou un chiffre)`],
+  // Famille 5 : un code sans tarif (JKGD004, carte M9) ne se cite que dans « Ne pas ajouter ».
+  'mauvais-sans-tarif-ajoute': [{ sansCas: true }, `cotations : règle « ajout-zzzz903 » (${F}) : code sans tarif « ZZZZ903 » (code) : il ne se cite que dans une règle « ne-pas-ajouter »`],
 };
 
 test('chaque fixture mauvais-* a son refus attendu, et réciproquement', () => {
@@ -647,4 +651,31 @@ test("bon-modificateur : un modificateur de la CCAM (un seul caractère, nature 
   assert.deepEqual(assembler({ dossier: minuscule, sortie: null, sansCas: true }).erreurs, [
     'cotations : code « y » (fiches/zz-modificateur.json) : code mal écrit (CCAM : quatre majuscules et trois chiffres, ou, pour un modificateur, une majuscule ou un chiffre)',
   ]);
+});
+
+test("bon-sans-tarif : un code sans tarif, cité par un « ne pas ajouter » seulement, est accepté, cas compris ; il ne va jamais sur la ligne", () => {
+  const d = dossier('bon-sans-tarif');
+  const { erreurs, base } = assembler({ dossier: d, sortie: null, sansCas: false });
+  assert.deepEqual(erreurs, []);
+  const z = base.codes.find((c) => c.code === 'ZZZZ903');
+  assert.deepEqual(z.tarifs, []);
+  const r = coter(base, { dateActe: '2026-03-02', lieu: 'domicile', age: 'adulte', patient: 'remplace', actes: ['t2'], secteur: 's2' });
+  assert.equal(r.statut, 'ok');
+  assert.ok(r.nePasAjouter.some((x) => x.code === 'ZZZZ903'));
+  assert.ok(!r.lignes.some((l) => l.code === 'ZZZZ903'));
+  // Ailleurs qu'en « Ne pas ajouter » : refusé (base, exclusion, association, condition « ligne »).
+  const ailleurs = (regle) => {
+    const e = dossier('bon-sans-tarif');
+    modifier(e, 'fiches/zz-sans-tarif.json', (f) => f.regles.push({ ...regle, depuis: '2026-01-01', statut: 'en-vigueur', sources: ['exemple-nomenclature-p-4-zzzz903'] }));
+    return assembler({ dossier: e, sortie: null, sansCas: true }).erreurs;
+  };
+  const refus = (id, k) => `cotations : règle « ${id} » (fiches/zz-sans-tarif.json) : code sans tarif « ZZZZ903 » (${k}) : il ne se cite que dans une règle « ne-pas-ajouter »`;
+  assert.deepEqual(ailleurs({ id: 'base-zzzz903', type: 'base', si: { q: 'lieu', egal: 'cabinet' }, code: 'ZZZZ903', raison: 'Essai' }), [refus('base-zzzz903', 'code')]);
+  assert.deepEqual(ailleurs({ id: 'exclusion-zzzz903-a1', type: 'exclusion', si: { toujours: true }, garde: 'ZZZZ903', retire: 'A1', raison: 'Essai' }), [refus('exclusion-zzzz903-a1', 'garde')]);
+  assert.deepEqual(ailleurs({ id: 'exclusion-a1-zzzz903', type: 'exclusion', si: { toujours: true }, garde: 'A1', retire: 'ZZZZ903', raison: 'Essai' }), [refus('exclusion-a1-zzzz903', 'retire')]);
+  assert.deepEqual(ailleurs({ id: 'verification-zzzz903', type: 'verification', si: { ligne: 'ZZZZ903' }, raison: 'Essai' }), [refus('verification-zzzz903', 'condition « ligne »')]);
+  // Une liste de tarifs absente, ou qui n'est pas une liste, reste refusée.
+  const sansListe = dossier('bon-sans-tarif');
+  modifier(sansListe, 'fiches/zz-sans-tarif.json', (f) => delete f.codes[0].tarifs);
+  assert.deepEqual(assembler({ dossier: sansListe, sortie: null, sansCas: true }).erreurs, ['cotations : code « ZZZZ903 » (fiches/zz-sans-tarif.json) : tarifs manque']);
 });

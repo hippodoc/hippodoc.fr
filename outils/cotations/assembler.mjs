@@ -147,6 +147,9 @@ const refusControle = (signe, index) =>
 /** Ce que dit le refus d'un défaut de question « nombre » qui ouvrirait une ligne sans réponse. */
 const UN_DEFAUT = "un défaut n'ajoute jamais d'argent";
 
+/** Un code sans tarif (liste de tarifs vide) : ce que dit le refus quand une règle le cite ailleurs qu'en « Ne pas ajouter ». */
+const SANS_TARIF = (code) => `code sans tarif « ${code} »`;
+
 /** Ce que dit le refus d'un montant qu'aucun extrait n'écrit (règle 2 de la consigne de relevé). */
 const REGLE_2 = "un montant se relève là où il est écrit, jamais calculé d'un coefficient (consigne-releve.md, règle 2)";
 
@@ -831,14 +834,17 @@ function saisieBonne(ctx, c, item) {
 }
 
 /**
- * Les tarifs d'un code : chacun daté, sourcé, son montant écrit dans un de ses relevés de rang 1 à 3 ;
+ * Les tarifs d'un code (aucun pour un code sans tarif, cité en « Ne pas ajouter » seulement) : chacun
+ * daté, sourcé, son montant écrit dans un de ses relevés de rang 1 à 3 ;
  * deux tarifs d'un même secteur et d'un même statut ne se recouvrent pas (un tarif « prévu » peut
  * recouvrir celui en vigueur : il ne s'applique jamais, et le remplacera).
  */
 function tarifsBons(ctx, c, item) {
   const ou = ctx.lieu('code', c, 'code', item.rang, item.fichier);
   if (!Object.hasOwn(c, 'tarifs')) return ctx.refus(ou, 'tarifs manque');
-  if (!Array.isArray(c.tarifs) || c.tarifs.length === 0) return ctx.refus(ou, 'tarifs doit être une liste non vide');
+  // Une liste vide : un code que la nomenclature écrit sans tarif (JKGD004, cellules vides de la CCAM ;
+  // carte, M9). Il ne se cite qu'en « Ne pas ajouter » (`champsDuTypeBons`, `conditionBonne`).
+  if (!Array.isArray(c.tarifs)) return ctx.refus(ou, 'tarifs doit être une liste');
   let bon = true;
   const valides = [];
   c.tarifs.forEach((t, i) => {
@@ -876,7 +882,7 @@ function tarifsBons(ctx, c, item) {
 }
 
 /** Les règles. Rend celles qui ont passé tous les contrôles (les seules lues entre règles). */
-function verifierRegles(ctx, regles, { declarees, valides }, codesDeclares) {
+function verifierRegles(ctx, regles, { declarees, valides }, codesDeclares, sansTarif = new Set()) {
   const nouvelle = ctx.vus('identifiant de règle');
   const reglesValides = [];
   for (const item of regles) {
@@ -896,9 +902,9 @@ function verifierRegles(ctx, regles, { declarees, valides }, codesDeclares) {
     bon = sansMotInterdit(ctx, r.raison, 'raison', ou) && bon;
     const sources = sourcesDe(ctx, r, ou, { requises: true, rang4: true });
     if (sources === null) bon = false;
-    if (typeBon) bon = champsDuTypeBons(ctx, r, ou, codesDeclares, sources) && bon;
+    if (typeBon) bon = champsDuTypeBons(ctx, r, ou, codesDeclares, sources, sansTarif) && bon;
     if (typeBon && r.type === 'ajout' && Object.hasOwn(r, 'quantite')) bon = quantiteBonne(ctx, r, ou, declarees, valides, sources) && bon;
-    bon = conditionBonne(ctx, r, ou, typeBon, declarees, valides, codesDeclares) && bon;
+    bon = conditionBonne(ctx, r, ou, typeBon, declarees, valides, codesDeclares, sansTarif) && bon;
     if (estTexte(r.id) && !nouvelle(r.id, item.fichier)) bon = false;
     item.valide = bon;
     if (bon) reglesValides.push(item);
@@ -911,7 +917,7 @@ function verifierRegles(ctx, regles, { declarees, valides }, codesDeclares) {
  * qu'elle cite existent ; le taux d'une association est écrit, en pourcentage, dans un de ses
  * relevés de rang 1 à 3 (il fait le montant de la ligne).
  */
-function champsDuTypeBons(ctx, r, ou, codesDeclares, sources) {
+function champsDuTypeBons(ctx, r, ou, codesDeclares, sources, sansTarif) {
   let bon = true;
   for (const k of CHAMPS_DE_TYPE) {
     if (Object.hasOwn(r, k) && !PROPRES[r.type].includes(k)) bon = ctx.refus(ou, `${g(k)} ne sert pas à une règle ${g(r.type)}`);
@@ -932,6 +938,7 @@ function champsDuTypeBons(ctx, r, ou, codesDeclares, sources) {
   }
   for (const k of ['code', 'garde', 'retire']) {
     if (PROPRES[r.type].includes(k) && estTexte(r[k]) && !codesDeclares.has(r[k])) bon = ctx.refus(ou, `code inconnu ${g(r[k])} (${k})`);
+    else if (PROPRES[r.type].includes(k) && sansTarif.has(r[k]) && r.type !== 'ne-pas-ajouter') bon = ctx.refus(ou, `${SANS_TARIF(r[k])} (${k}) : il ne se cite que dans une règle « ne-pas-ajouter »`);
   }
   if (r.type === 'exclusion' && Object.hasOwn(r, 'plusEleve') && r.plusEleve !== true) bon = ctx.refus(ou, "plusEleve doit être true (sinon, ne pas l'écrire)");
   return bon;
@@ -974,14 +981,17 @@ function quantiteBonne(ctx, r, ou, declarees, valides, sources) {
  * La condition d'une règle : bien écrite, sur des questions déclarées, avec des valeurs qu'elles
  * acceptent ; une condition « ligne » seulement là où la ligne existe déjà, sur un code écrit.
  */
-function conditionBonne(ctx, r, ou, typeBon, declarees, valides, codesDeclares) {
+function conditionBonne(ctx, r, ou, typeBon, declarees, valides, codesDeclares, sansTarif = new Set()) {
   if (!Object.hasOwn(r, 'si')) return ctx.refus(ou, 'si manque');
   if (!conditionBienEcrite(r.si)) return ctx.refus(ou, `condition mal écrite : ${JSON.stringify(r.si)}`);
   let bon = true;
   if (typeBon && !SUR_LA_LIGNE.includes(r.type) && lignesLues(r.si).length > 0) {
     bon = ctx.refus(ou, "condition « ligne » hors d'une association ou d'une vérification");
   }
-  for (const code of lignesLues(r.si)) if (!codesDeclares.has(code)) bon = ctx.refus(ou, `code inconnu ${g(code)} (condition « ligne »)`);
+  for (const code of lignesLues(r.si)) {
+    if (!codesDeclares.has(code)) bon = ctx.refus(ou, `code inconnu ${g(code)} (condition « ligne »)`);
+    else if (sansTarif.has(code)) bon = ctx.refus(ou, `${SANS_TARIF(code)} (condition « ligne ») : il ne se cite que dans une règle « ne-pas-ajouter »`);
+  }
   for (const id of questionsLues(r.si)) if (!declarees.has(id)) bon = ctx.refus(ou, `question non déclarée ${g(id)}`);
   const ajoutent = typeBon && QUI_AJOUTENT.includes(r.type) ? feuillesPositives(r.si) : new Set();
   for (const f of feuilles(r.si)) {
@@ -1243,7 +1253,9 @@ export function assembler({ dossier, sortie = null, sansCas = false }) {
   }
   const questions = verifierQuestions(ctx, fiches.questions);
   const codesDeclares = verifierCodes(ctx, fiches.codes);
-  const reglesValides = verifierRegles(ctx, fiches.regles, questions, codesDeclares);
+  // Les codes sans tarif (liste vide) : cités en « Ne pas ajouter » seulement.
+  const sansTarif = new Set(fiches.codes.map((x) => x.valeur).filter((c) => estObjet(c) && Array.isArray(c.tarifs) && c.tarifs.length === 0).map((c) => c.code));
+  const reglesValides = verifierRegles(ctx, fiches.regles, questions, codesDeclares, sansTarif);
   verifierEntreRegles(ctx, reglesValides, questions.valides);
   verifierPlusEleve(ctx, reglesValides, new Map(fiches.codes.filter((x) => x.valide).map((x) => [x.valeur.code, x.valeur])));
   const base = construireBase(ctx, fiches, reglesValides);

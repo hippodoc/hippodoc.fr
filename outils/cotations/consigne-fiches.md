@@ -64,7 +64,7 @@ Un fichier JSON par famille (`questions.json`, `consultations.json`, `majoration
 | `libelle` | le libellé du texte |
 | `nature` | `acte`, `majoration`, `forfait` ou `indemnite` |
 | `saisie` | ce qu'on saisit dans le logiciel : `activite`, `phase`, `modificateurs` (liste), `parcours`, `tiersPayantObligatoire` (oui ou non), `codePrestation` (le code prestation à transmettre quand ce n'est pas le code lui-même : « CCE » pour la MPH, « MTX » pour MIS et PIV ; écrit, en mot entier, dans l'extrait d'un relevé de rang 1 à 3 du code), tous facultatifs ; jamais `association`, que le moteur pose depuis la règle d'association |
-| `tarifs` | au moins un tarif |
+| `tarifs` | au moins un tarif ; une liste vide seulement pour un code que la nomenclature écrit sans tarif, cité en « Ne pas ajouter » seulement (plus bas) |
 | `sources` | les relevés où se lit le libellé (au moins un) |
 
 - **Un modificateur de la CCAM est une ligne ordinaire** (décidé le 7 décembre 2026, tâche 5, famille
@@ -99,6 +99,11 @@ Un tarif : `secteur` (`tous`, `s1` ou `s2` ; celui du secteur répondu passe ava
   déduit » (coefficient × valeur de la lettre clé) n'est écrit nulle part : il est refusé, et l'acte
   n'entre dans la base que si un document de rang 1 à 3 (mémo, tableau des tarifs, annexe 24) écrit
   le montant lui-même (`consigne-releve.md`, règle 2).
+- **Un code sans tarif** (décidé le 7 décembre 2026, tâche 5, famille 5 ; carte, M9) : `"tarifs": []`,
+  pour un code que la nomenclature écrit sans tarif (JKGD004, ablation simple de DIU : cellules de tarif
+  vides de la CCAM version 85). Son libellé et ses sources restent dus. Il ne se cite que comme `code`
+  d'une règle `ne-pas-ajouter` : une base, un ajout, une exclusion, une association ou une condition
+  « ligne » qui le nomment sont refusés (il n'irait jamais sur la ligne qu'en y manquant de tarif).
 - Deux tarifs d'un même code, d'un même secteur et d'un même statut ne se chevauchent pas dans le
   temps (`jusquAu` est exclu : l'ancien finit le jour où le nouveau commence). Un tarif `prevue` peut
   recouvrir le tarif en vigueur : il ne s'applique jamais, et le remplacera le jour où on le passe
@@ -384,6 +389,7 @@ produit ce refus et lui seul (`test/assembler.test.mjs`).
 | Champ exigé par le type | `une règle « association » demande « taux »` | `mauvais-regle-incomplete` |
 | Exclusions en cycle | `exclusions en cycle (contradictoires) : M1 retire ZZZZ901 (règle « … », fiches/…), ZZZZ901 retire M1 (règle « … », fiches/…)` (sans autre endroit) | `mauvais-exclusion-contradictoire`, `mauvais-exclusions-en-cycle` |
 | Mot interdit | `mot interdit « Pense à ajouter » dans raison` | `mauvais-mot-interdit` |
+| Code sans tarif cité ailleurs qu'en « Ne pas ajouter » | `code sans tarif « ZZZZ903 » (code) : il ne se cite que dans une règle « ne-pas-ajouter »` (aussi `garde`, `retire`, `condition « ligne »`) | `mauvais-sans-tarif-ajoute` (les autres : dans le test de `bon-sans-tarif`, accepté) |
 | Règle non exercée | `aucun cas ne la rend vraie (cas positif)` ; `aucun cas ne la rend fausse en répondant à « … » (cas négatif)` ; `aucun cas ne l'exerce (ni positif ni négatif)` ; règle à quantité : `aucun cas ne fait sortir sa ligne, avec une quantité positive (cas positif)`, `aucun cas ne la laisse sans ligne (cas négatif) : … quantité nulle ou négative en répondant à « distance »` | `mauvais-sans-cas-positif`, `mauvais-sans-cas-negatif`, `mauvais-negatif-cache` (la seule réponse qui la rendrait fausse est cachée par le moteur), `mauvais-non-exercee`, `mauvais-quantite-sans-cas-positif` (2 km : condition vraie, quantité nulle), `mauvais-quantite-sans-cas-negatif` |
 | Aucune fiche | `aucune fiche dans fiches/ : rien à assembler` (sans endroit) | `mauvais-sans-fiche` |
 | Base incomplète | `base incomplète : aucune question, aucun code, aucune règle dans les fiches (…)` (sans endroit) | `mauvais-fiche-vide` |
