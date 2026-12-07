@@ -2257,6 +2257,1059 @@ export const BASE: Base = {
         "ameli-tarifs-mg-p-23-ikm",
         "ameli-ngap-p-19-art-13-c"
       ]
+    },
+    {
+      "code": "DEQP003",
+      "nomenclature": "CCAM",
+      "libelle": "Électrocardiographie sur au moins 12 dérivations",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 14.77,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-44-deqp003",
+            "ameli-ccam-complete-l-3983"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 13.81,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-44-deqp003",
+            "ameli-ccam-complete-l-3983"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-3983"
+      ]
+    },
+    {
+      "code": "GLQP012",
+      "nomenclature": "CCAM",
+      "libelle": "Mesure de la capacité vitale lente et de l'expiration forcée, avec enregistrement [Spirométrie standard]",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 41.87,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-93-glqp012",
+            "ameli-ccam-complete-l-9900"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 38.8,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-93-glqp012",
+            "ameli-ccam-complete-l-9900"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-9900"
+      ]
+    },
+    {
+      "code": "JKGD001",
+      "nomenclature": "CCAM",
+      "libelle": "Ablation d'un dispositif intra-utérin par un matériel intra-utérin de préhension, par voie vaginale",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 62.7,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-160-jkgd001",
+            "ameli-ccam-complete-l-18828"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 62.7,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-160-jkgd001",
+            "ameli-ccam-complete-l-18828"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-18828"
+      ]
+    },
+    {
+      "code": "JKGD004",
+      "nomenclature": "CCAM",
+      "libelle": "Ablation d'un dispositif intra-utérin, par voie vaginale",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [],
+      "sources": [
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
+      "code": "JKHD001",
+      "nomenclature": "CCAM",
+      "libelle": "Prélèvement cervicovaginal",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 13,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-160-jkhd001",
+            "ameli-ccam-complete-l-16491"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 9.96,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-160-jkhd001",
+            "ameli-ccam-complete-l-16491"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-16491"
+      ]
+    },
+    {
+      "code": "JKKD001",
+      "nomenclature": "CCAM",
+      "libelle": "Changement d'un dispositif intra-utérin",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 38.4,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-160-jkkd001",
+            "ameli-ccam-complete-l-18839"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 38.4,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-160-jkkd001",
+            "ameli-ccam-complete-l-18839"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-18839"
+      ]
+    },
+    {
+      "code": "JKLD001",
+      "nomenclature": "CCAM",
+      "libelle": "Pose d'un dispositif intra-utérin",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 38.4,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-160-jkld001",
+            "ameli-ccam-complete-l-18825"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 38.4,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-160-jkld001",
+            "ameli-ccam-complete-l-18825"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-18825"
+      ]
+    },
+    {
+      "code": "LHLB001",
+      "nomenclature": "CCAM",
+      "libelle": "Infiltration thérapeutique d'articulation vertébrale postérieure, par voie transcutanée sans guidage",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 35.7,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-188-lhlb001",
+            "ameli-ccam-complete-l-21493"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 35.7,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-188-lhlb001",
+            "ameli-ccam-complete-l-21493"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-21493"
+      ]
+    },
+    {
+      "code": "MZHB002",
+      "nomenclature": "CCAM",
+      "libelle": "Ponction ou cytoponction d'une articulation du membre supérieur, par voie transcutanée sans guidage",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 30.1,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-211-mzhb002",
+            "ameli-ccam-complete-l-22667"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 21.49,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-211-mzhb002",
+            "ameli-ccam-complete-l-22667"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-22667"
+      ]
+    },
+    {
+      "code": "MZJB001",
+      "nomenclature": "CCAM",
+      "libelle": "Évacuation de collection articulaire du membre supérieur, par voie transcutanée sans guidage",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 83.6,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-211-mzjb001",
+            "ameli-ccam-complete-l-23921"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 83.6,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-211-mzjb001",
+            "ameli-ccam-complete-l-23921"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-23921"
+      ]
+    },
+    {
+      "code": "MZLB001",
+      "nomenclature": "CCAM",
+      "libelle": "Injection thérapeutique d'agent pharmacologique dans une articulation ou une bourse séreuse du membre supérieur, par voie transcutanée sans guidage",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 27.3,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-211-mzlb001",
+            "ameli-ccam-complete-l-23923"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 27.3,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-211-mzlb001",
+            "ameli-ccam-complete-l-23923"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-23923"
+      ]
+    },
+    {
+      "code": "NZHB002",
+      "nomenclature": "CCAM",
+      "libelle": "Ponction ou cytoponction d'une articulation du membre inférieur, par voie transcutanée sans guidage",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 30.1,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-232-nzhb002",
+            "ameli-ccam-complete-l-24612"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 23.51,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-232-nzhb002",
+            "ameli-ccam-complete-l-24612"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-24612"
+      ]
+    },
+    {
+      "code": "NZJB001",
+      "nomenclature": "CCAM",
+      "libelle": "Évacuation de collection articulaire du membre inférieur, par voie transcutanée sans guidage",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 63,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-232-nzjb001",
+            "ameli-ccam-complete-l-26242"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 48.64,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-232-nzjb001",
+            "ameli-ccam-complete-l-26242"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-26242"
+      ]
+    },
+    {
+      "code": "NZLB001",
+      "nomenclature": "CCAM",
+      "libelle": "Injection thérapeutique d'agent pharmacologique dans une articulation ou une bourse séreuse du membre inférieur, par voie transcutanée sans guidage",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 32.2,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-232-nzlb001",
+            "ameli-ccam-complete-l-26245"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 32.2,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-232-nzlb001",
+            "ameli-ccam-complete-l-26245"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-26245"
+      ]
+    },
+    {
+      "code": "QAJA002",
+      "nomenclature": "CCAM",
+      "libelle": "Parage et/ou suture de plaie superficielle de la peau de la face de plus de 10 cm de grand axe",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 86.46,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-237-qaja002",
+            "ameli-ccam-complete-l-27479"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 63.31,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-237-qaja002",
+            "ameli-ccam-complete-l-27479"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-27479"
+      ]
+    },
+    {
+      "code": "QAJA004",
+      "nomenclature": "CCAM",
+      "libelle": "Parage et/ou suture de plaie profonde de la peau et des tissus mous de la face de moins de 3 cm de grand axe",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 62.7,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-237-qaja004",
+            "ameli-ccam-complete-l-27493"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 62.7,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-237-qaja004",
+            "ameli-ccam-complete-l-27493"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-27493"
+      ]
+    },
+    {
+      "code": "QAJA005",
+      "nomenclature": "CCAM",
+      "libelle": "Parage et/ou suture de plaie superficielle de la peau de la face de 3 cm à 10 cm de grand axe",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 77.6,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-237-qaja005",
+            "ameli-ccam-complete-l-27477"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 58.18,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-237-qaja005",
+            "ameli-ccam-complete-l-27477"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-27477"
+      ]
+    },
+    {
+      "code": "QAJA006",
+      "nomenclature": "CCAM",
+      "libelle": "Parage et/ou suture de plaie profonde de la peau et des tissus mous de la face de 3 cm à 10 cm de grand axe",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 99.03,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-237-qaja006",
+            "ameli-ccam-complete-l-27495"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 83.77,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-237-qaja006",
+            "ameli-ccam-complete-l-27495"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-27495"
+      ]
+    },
+    {
+      "code": "QAJA012",
+      "nomenclature": "CCAM",
+      "libelle": "Parage et/ou suture de plaie profonde de la peau et des tissus mous de la face de plus de 10 cm de grand axe",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 125.63,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-237-qaja012",
+            "ameli-ccam-complete-l-27498"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 99.2,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-237-qaja012",
+            "ameli-ccam-complete-l-27498"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-27498"
+      ]
+    },
+    {
+      "code": "QAJA013",
+      "nomenclature": "CCAM",
+      "libelle": "Parage et/ou suture de plaie superficielle de la peau de la face de moins de 3 cm de grand axe",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 31.35,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-237-qaja013",
+            "ameli-ccam-complete-l-27475"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 31.35,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-237-qaja013",
+            "ameli-ccam-complete-l-27475"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-27475"
+      ]
+    },
+    {
+      "code": "QCJA001",
+      "nomenclature": "CCAM",
+      "libelle": "Parage et/ou suture de plaie profonde de la peau et des tissus mous de la main",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 62.7,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-239-qcja001",
+            "ameli-ccam-complete-l-27506"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 62.7,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-239-qcja001",
+            "ameli-ccam-complete-l-27506"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-27506"
+      ]
+    },
+    {
+      "code": "QZGA002",
+      "nomenclature": "CCAM",
+      "libelle": "Ablation ou changement d'implant pharmacologique souscutané",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 41.8,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-245-qzga002",
+            "ameli-ccam-complete-l-28170"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 41.8,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-245-qzga002",
+            "ameli-ccam-complete-l-28170"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-28170"
+      ]
+    },
+    {
+      "code": "QZHA001",
+      "nomenclature": "CCAM",
+      "libelle": "Biopsie dermoépidermique, par abord direct",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 21.43,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-246-qzha001",
+            "ameli-ccam-complete-l-27189"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 20.49,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-246-qzha001",
+            "ameli-ccam-complete-l-27189"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-27189"
+      ]
+    },
+    {
+      "code": "QZJA001",
+      "nomenclature": "CCAM",
+      "libelle": "Parage et/ou suture de plaie profonde de la peau et des tissus mous de plus de 10 cm de grand axe, en dehors de la face et de la main",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 88.68,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-246-qzja001",
+            "ameli-ccam-complete-l-27490"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 68.99,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-246-qzja001",
+            "ameli-ccam-complete-l-27490"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-27490"
+      ]
+    },
+    {
+      "code": "QZJA002",
+      "nomenclature": "CCAM",
+      "libelle": "Parage et/ou suture de plaie superficielle de la peau de moins de 3 cm de grand axe, en dehors de la face",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 26.6,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-246-qzja002",
+            "ameli-ccam-complete-l-27469"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 24.21,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-246-qzja002",
+            "ameli-ccam-complete-l-27469"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-27469"
+      ]
+    },
+    {
+      "code": "QZJA012",
+      "nomenclature": "CCAM",
+      "libelle": "Parage et/ou suture de plaie profonde de la peau et des tissus mous de 3 cm à 10 cm de grand axe, en dehors de la face et de la main",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 64.29,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-246-qzja012",
+            "ameli-ccam-complete-l-27488"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 54.84,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-246-qzja012",
+            "ameli-ccam-complete-l-27488"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-27488"
+      ]
+    },
+    {
+      "code": "QZJA015",
+      "nomenclature": "CCAM",
+      "libelle": "Parage et/ou suture de plaie superficielle de la peau de plus de 10 cm de grand axe, en dehors de la face",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 64.29,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-246-qzja015",
+            "ameli-ccam-complete-l-27473"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 46.07,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-246-qzja015",
+            "ameli-ccam-complete-l-27473"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-27473"
+      ]
+    },
+    {
+      "code": "QZJA016",
+      "nomenclature": "CCAM",
+      "libelle": "Parage et/ou suture de plaie profonde de la peau et des tissus mous de moins de 3 cm de grand axe, en dehors de la face et de la main",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 50.99,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-246-qzja016",
+            "ameli-ccam-complete-l-27486"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 47.13,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-246-qzja016",
+            "ameli-ccam-complete-l-27486"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-27486"
+      ]
+    },
+    {
+      "code": "QZJA017",
+      "nomenclature": "CCAM",
+      "libelle": "Parage et/ou suture de plaie superficielle de la peau de 3 cm à 10 cm de grand axe, en dehors de la face",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 53.95,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-246-qzja017",
+            "ameli-ccam-complete-l-27471"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 40.07,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-246-qzja017",
+            "ameli-ccam-complete-l-27471"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-27471"
+      ]
+    },
+    {
+      "code": "QZLA004",
+      "nomenclature": "CCAM",
+      "libelle": "Pose d'implant pharmacologique souscutané",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 18.77,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-247-qzla004",
+            "ameli-ccam-complete-l-28168"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 14.92,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-247-qzla004",
+            "ameli-ccam-complete-l-28168"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-28168"
+      ]
+    },
+    {
+      "code": "M",
+      "nomenclature": "CCAM",
+      "libelle": "Majoration pour soins d'urgence faits au cabinet du médecin généraliste, du pédiatre ou de la sage-femme, après examen en urgence d'un patient",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 26.88,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+            "ameli-ccam-complete-l-30783"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m"
+      ]
     }
   ],
   "regles": [
@@ -2552,6 +3605,63 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
         "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite",
         "jo-decision-uncam-2025-03-19-art-2"
+      ]
+    },
+    {
+      "id": "ajout-deqp003",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          }
+        ]
+      },
+      "code": "DEQP003",
+      "raison": "Électrocardiogramme, avec la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-3983",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ngap-p-29-art-14-2-2",
+        "ameli-ngap-p-25-art-14-1-ecg"
+      ]
+    },
+    {
+      "id": "ajout-deqp003-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          }
+        ]
+      },
+      "code": "DEQP003",
+      "raison": "Électrocardiogramme, avec la visite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-3983",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ngap-p-29-art-14-2-2"
       ]
     },
     {
@@ -2877,6 +3987,31 @@ export const BASE: Base = {
       "sources": [
         "jo-decision-uncam-2024-10-29-art-7-viii-b",
         "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "ajout-glqp012",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          }
+        ]
+      },
+      "code": "GLQP012",
+      "raison": "Spirométrie",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-9900",
+        "jo-decision-uncam-2024-10-29-art-5-iv-11",
+        "jo-decision-uncam-2024-10-29-art-5-vii"
       ]
     },
     {
@@ -6900,6 +8035,1008 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-83-art-18-2"
+      ]
+    },
+    {
+      "id": "ajout-jkgd001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "diuGeste",
+                "egal": "ablation-prehension"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "JKGD001",
+      "raison": "Ablation de stérilet, avec préhension",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-18828",
+        "jo-decision-uncam-2024-10-29-art-5-iv-10",
+        "jo-decision-uncam-2024-10-29-art-5-vii"
+      ]
+    },
+    {
+      "id": "ajout-jkhd001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "frottis"
+          }
+        ]
+      },
+      "code": "JKHD001",
+      "raison": "Frottis (prélèvement cervicovaginal)",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-16491",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5"
+      ]
+    },
+    {
+      "id": "ajout-jkkd001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "diuGeste",
+                "egal": "changement"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "JKKD001",
+      "raison": "Changement de stérilet",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-18839",
+        "jo-decision-uncam-2024-10-29-art-5-iv-10",
+        "jo-decision-uncam-2024-10-29-art-5-vii"
+      ]
+    },
+    {
+      "id": "ajout-jkld001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "diuGeste",
+                "egal": "pose"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "JKLD001",
+      "raison": "Pose de stérilet",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-18825",
+        "jo-decision-uncam-2024-10-29-art-5-iv-10",
+        "jo-decision-uncam-2024-10-29-art-5-vii"
+      ]
+    },
+    {
+      "id": "ajout-lhlb001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "LHLB001",
+      "raison": "Infiltration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-21493",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii"
+      ]
+    },
+    {
+      "id": "ajout-lhlb001-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "LHLB001",
+      "raison": "Infiltration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-21493",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "ajout-m-qaja002",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "superficielle-face"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "plus-10"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          }
+        ]
+      },
+      "code": "M",
+      "raison": "Soins d’urgence au cabinet : modificateur M",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-complete-l-27480"
+      ]
+    },
+    {
+      "id": "ajout-m-qaja004",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "profonde-face"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "moins-3"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          }
+        ]
+      },
+      "code": "M",
+      "raison": "Soins d’urgence au cabinet : modificateur M",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-complete-l-27494"
+      ]
+    },
+    {
+      "id": "ajout-m-qaja005",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "superficielle-face"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "3-10"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          }
+        ]
+      },
+      "code": "M",
+      "raison": "Soins d’urgence au cabinet : modificateur M",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-complete-l-27478"
+      ]
+    },
+    {
+      "id": "ajout-m-qaja006",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "profonde-face"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "3-10"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          }
+        ]
+      },
+      "code": "M",
+      "raison": "Soins d’urgence au cabinet : modificateur M",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-complete-l-27496"
+      ]
+    },
+    {
+      "id": "ajout-m-qaja012",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "profonde-face"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "plus-10"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          }
+        ]
+      },
+      "code": "M",
+      "raison": "Soins d’urgence au cabinet : modificateur M",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-complete-l-27499"
+      ]
+    },
+    {
+      "id": "ajout-m-qaja013",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "superficielle-face"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "moins-3"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          }
+        ]
+      },
+      "code": "M",
+      "raison": "Soins d’urgence au cabinet : modificateur M",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-complete-l-27476"
+      ]
+    },
+    {
+      "id": "ajout-m-qcja001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "profonde-main"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          }
+        ]
+      },
+      "code": "M",
+      "raison": "Soins d’urgence au cabinet : modificateur M",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-complete-l-27507"
+      ]
+    },
+    {
+      "id": "ajout-m-qzja001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "profonde-ailleurs"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "plus-10"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          }
+        ]
+      },
+      "code": "M",
+      "raison": "Soins d’urgence au cabinet : modificateur M",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-complete-l-27491"
+      ]
+    },
+    {
+      "id": "ajout-m-qzja012",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "profonde-ailleurs"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "3-10"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          }
+        ]
+      },
+      "code": "M",
+      "raison": "Soins d’urgence au cabinet : modificateur M",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-complete-l-27489"
+      ]
+    },
+    {
+      "id": "ajout-m-qzja015",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "superficielle-ailleurs"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "plus-10"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          }
+        ]
+      },
+      "code": "M",
+      "raison": "Soins d’urgence au cabinet : modificateur M",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-complete-l-27474"
+      ]
+    },
+    {
+      "id": "ajout-m-qzja016",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "profonde-ailleurs"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "moins-3"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          }
+        ]
+      },
+      "code": "M",
+      "raison": "Soins d’urgence au cabinet : modificateur M",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-complete-l-27487"
+      ]
+    },
+    {
+      "id": "ajout-m-qzja017",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "superficielle-ailleurs"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "3-10"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          }
+        ]
+      },
+      "code": "M",
+      "raison": "Soins d’urgence au cabinet : modificateur M",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-complete-l-27472"
       ]
     },
     {
@@ -12308,6 +14445,480 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-mzhb002",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MZHB002",
+      "raison": "Ponction articulaire",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-22667",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii"
+      ]
+    },
+    {
+      "id": "ajout-mzhb002-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MZHB002",
+      "raison": "Ponction articulaire",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-22667",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "ajout-mzjb001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MZJB001",
+      "raison": "Évacuation de collection articulaire",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-23921",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii"
+      ]
+    },
+    {
+      "id": "ajout-mzjb001-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MZJB001",
+      "raison": "Évacuation de collection articulaire",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-23921",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "ajout-mzlb001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MZLB001",
+      "raison": "Infiltration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-23923",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii"
+      ]
+    },
+    {
+      "id": "ajout-mzlb001-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MZLB001",
+      "raison": "Infiltration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-23923",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "ajout-nzhb002",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "NZHB002",
+      "raison": "Ponction articulaire",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-24612",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii"
+      ]
+    },
+    {
+      "id": "ajout-nzhb002-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "NZHB002",
+      "raison": "Ponction articulaire",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-24612",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "ajout-nzjb001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "NZJB001",
+      "raison": "Évacuation de collection articulaire",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-26242",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii"
+      ]
+    },
+    {
+      "id": "ajout-nzjb001-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "NZJB001",
+      "raison": "Évacuation de collection articulaire",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-26242",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "ajout-nzlb001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "NZLB001",
+      "raison": "Infiltration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-26245",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii"
+      ]
+    },
+    {
+      "id": "ajout-nzlb001-domicile",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "NZLB001",
+      "raison": "Infiltration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-26245",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
       "id": "ajout-piv",
       "type": "ajout",
       "si": {
@@ -12338,6 +14949,602 @@ export const BASE: Base = {
         "ameli-ngap-p-75-art-15-9-b-piv",
         "ameli-ngap-p-75-art-15-9-b-piv-une-fois",
         "ameli-ngap-p-72-art-15-9-b-secteur"
+      ]
+    },
+    {
+      "id": "ajout-qaja002",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "superficielle-face"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "plus-10"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "QAJA002",
+      "raison": "Suture de la plaie décrite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-27479",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-complete-l-27467"
+      ]
+    },
+    {
+      "id": "ajout-qaja004",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "profonde-face"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "moins-3"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "QAJA004",
+      "raison": "Suture de la plaie décrite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-27493",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-complete-l-27482"
+      ]
+    },
+    {
+      "id": "ajout-qaja005",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "superficielle-face"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "3-10"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "QAJA005",
+      "raison": "Suture de la plaie décrite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-27477",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-complete-l-27467"
+      ]
+    },
+    {
+      "id": "ajout-qaja006",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "profonde-face"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "3-10"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "QAJA006",
+      "raison": "Suture de la plaie décrite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-27495",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-complete-l-27482"
+      ]
+    },
+    {
+      "id": "ajout-qaja012",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "profonde-face"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "plus-10"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "QAJA012",
+      "raison": "Suture de la plaie décrite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-27498",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-complete-l-27482"
+      ]
+    },
+    {
+      "id": "ajout-qaja013",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "superficielle-face"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "moins-3"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "QAJA013",
+      "raison": "Suture de la plaie décrite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-27475",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-complete-l-27467"
+      ]
+    },
+    {
+      "id": "ajout-qcja001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "profonde-main"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "QCJA001",
+      "raison": "Suture de la plaie décrite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-27506",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-complete-l-27482"
+      ]
+    },
+    {
+      "id": "ajout-qzga002",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "implantGeste",
+                "egal": "ablation-changement"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "QZGA002",
+      "raison": "Retrait ou changement d’implant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-28170",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-28171"
+      ]
+    },
+    {
+      "id": "ajout-qzha001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "biopsie"
+          }
+        ]
+      },
+      "code": "QZHA001",
+      "raison": "Biopsie de peau",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-27189",
+        "jo-decision-uncam-2024-10-29-art-5-iii",
+        "ameli-ccam-livres-1-3-p-20-21-art-iii-3-a-6"
+      ]
+    },
+    {
+      "id": "ajout-qzja001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "profonde-ailleurs"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "plus-10"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "QZJA001",
+      "raison": "Suture de la plaie décrite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-27490",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-complete-l-27482"
+      ]
+    },
+    {
+      "id": "ajout-qzja002",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "superficielle-ailleurs"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "moins-3"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "QZJA002",
+      "raison": "Suture de la plaie décrite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-27469",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-complete-l-27467"
+      ]
+    },
+    {
+      "id": "ajout-qzja012",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "profonde-ailleurs"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "3-10"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "QZJA012",
+      "raison": "Suture de la plaie décrite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-27488",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-complete-l-27482"
+      ]
+    },
+    {
+      "id": "ajout-qzja015",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "superficielle-ailleurs"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "plus-10"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "QZJA015",
+      "raison": "Suture de la plaie décrite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-27473",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-complete-l-27467"
+      ]
+    },
+    {
+      "id": "ajout-qzja016",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "profonde-ailleurs"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "moins-3"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "QZJA016",
+      "raison": "Suture de la plaie décrite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-27486",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-complete-l-27482"
+      ]
+    },
+    {
+      "id": "ajout-qzja017",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "superficielle-ailleurs"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "3-10"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "QZJA017",
+      "raison": "Suture de la plaie décrite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-27471",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-complete-l-27467"
+      ]
+    },
+    {
+      "id": "ajout-qzla004",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "implantGeste",
+                "egal": "pose"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "QZLA004",
+      "raison": "Pose d’implant contraceptif",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-28168",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-28169"
       ]
     },
     {
@@ -14954,6 +18161,217 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "hors-champ-acte-technique-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "frottis"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Frottis, stérilet, biopsie ou spirométrie à domicile : l’outil ne couvre ces actes qu’au cabinet (à domicile, seuls l’ECG et les gestes articulaires le sont). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-acte-technique-patient-suivant",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "famille",
+              "famille-au-dela",
+              "etablissement",
+              "etablissement-au-dela"
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "ecg"
+              },
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte technique pour un patient suivant du même déplacement : aucun texte ne dit avec quelle consultation ou visite le coter (NGAP, articles 13.1 et 16). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3"
+      ]
+    },
+    {
+      "id": "hors-champ-acte-technique-teleconsultation",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "ecg"
+              },
+              {
+                "q": "actes",
+                "contient": "frottis"
+              },
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte technique coché en téléconsultation : la téléconsultation est une « consultation à distance », et aucun texte ne dit comment y coter un acte de la CCAM, fait en présence du patient. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-229-annexe-2-tcg",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "hors-champ-articulaire-rachis",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "articulaire"
+          },
+          {
+            "q": "articulaireGeste",
+            "dans": [
+              "ponction",
+              "evacuation"
+            ]
+          },
+          {
+            "q": "articulaireSiege",
+            "egal": "rachis"
+          }
+        ]
+      },
+      "raison": "Ponction ou évacuation d’une articulation vertébrale : aucun des codes couverts ne la décrit (LHLB001 est une infiltration). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "ameli-ccam-complete-l-21493"
+      ]
+    },
+    {
+      "id": "hors-champ-articulaire-rachis-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "articulaire"
+          },
+          {
+            "q": "articulaireGeste",
+            "dans": [
+              "ponction",
+              "evacuation"
+            ]
+          },
+          {
+            "q": "articulaireSiege",
+            "egal": "rachis"
+          }
+        ]
+      },
+      "raison": "Ponction ou évacuation d’une articulation vertébrale : aucun des codes couverts ne la décrit (LHLB001 est une infiltration). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "ameli-ccam-complete-l-21493"
+      ]
+    },
+    {
       "id": "hors-champ-ccp-domicile",
       "type": "hors-champ",
       "si": {
@@ -16136,6 +19554,60 @@ export const BASE: Base = {
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-implant-urgence",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "implantGeste",
+                "egal": "ablation-changement"
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          }
+        ]
+      },
+      "raison": "Retrait ou changement d’implant fait en urgence la nuit, le dimanche ou un jour férié : l’acte admet les modificateurs d’urgence F, P, S, U (CCAM, ligne sous le code), que l’outil ne porte pas. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-28171",
+        "ameli-ccam-livres-1-3-p-16-art-iii-2-p",
+        "ameli-ccam-livres-1-3-p-16-17-art-iii-2-s",
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-f"
       ]
     },
     {
@@ -18045,6 +21517,438 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "hors-champ-suture-implant-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Suture ou implant à domicile : le modificateur M s’y applique « par exception » à la suture faite en urgence (CCAM, livre III, article III-2), mais un acte autre que la visite ouvre l’indemnité de déplacement ou les indemnités kilométriques selon d’autres règles (NGAP, article 13), que l’outil n’écrit pas. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ngap-p-18-art-13-a-visite",
+        "ameli-ngap-p-19-art-13-c"
+      ]
+    },
+    {
+      "id": "hors-champ-suture-main-superficielle",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "suture"
+          },
+          {
+            "q": "plaie",
+            "egal": "superficielle-main"
+          }
+        ]
+      },
+      "raison": "Plaie superficielle de la main : elle se code avec le modificateur R (« un acte sur des plaies ou brûlures de la face ou des mains », +50 %), que l’outil ne porte pas. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-18-art-iii-2-modificateur-r",
+        "ameli-ccam-complete-l-27470"
+      ]
+    },
+    {
+      "id": "hors-champ-suture-plaie-autre",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "suture"
+          },
+          {
+            "q": "plaie",
+            "egal": "autre"
+          }
+        ]
+      },
+      "raison": "Plaie avec lésion d’un tendon, d’un vaisseau, d’un nerf ou d’un viscère, plaie pulpo-unguéale, délabrement ou plaies différentes : un autre code, ou plusieurs codes associés. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-27484",
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
+      ]
+    },
+    {
+      "id": "hors-champ-suture-urgence-hors-contexte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "plaie",
+                        "egal": "superficielle-ailleurs"
+                      },
+                      {
+                        "q": "plaieLongueur",
+                        "egal": "moins-3"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "plaie",
+                        "egal": "superficielle-ailleurs"
+                      },
+                      {
+                        "q": "plaieLongueur",
+                        "egal": "3-10"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "plaie",
+                        "egal": "superficielle-ailleurs"
+                      },
+                      {
+                        "q": "plaieLongueur",
+                        "egal": "plus-10"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "plaie",
+                        "egal": "superficielle-face"
+                      },
+                      {
+                        "q": "plaieLongueur",
+                        "egal": "moins-3"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "plaie",
+                        "egal": "superficielle-face"
+                      },
+                      {
+                        "q": "plaieLongueur",
+                        "egal": "3-10"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "plaie",
+                        "egal": "superficielle-face"
+                      },
+                      {
+                        "q": "plaieLongueur",
+                        "egal": "plus-10"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "plaie",
+                        "egal": "profonde-ailleurs"
+                      },
+                      {
+                        "q": "plaieLongueur",
+                        "egal": "moins-3"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "plaie",
+                        "egal": "profonde-ailleurs"
+                      },
+                      {
+                        "q": "plaieLongueur",
+                        "egal": "3-10"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "plaie",
+                        "egal": "profonde-ailleurs"
+                      },
+                      {
+                        "q": "plaieLongueur",
+                        "egal": "plus-10"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "plaie",
+                        "egal": "profonde-face"
+                      },
+                      {
+                        "q": "plaieLongueur",
+                        "egal": "moins-3"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "plaie",
+                        "egal": "profonde-face"
+                      },
+                      {
+                        "q": "plaieLongueur",
+                        "egal": "3-10"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "plaie",
+                        "egal": "profonde-face"
+                      },
+                      {
+                        "q": "plaieLongueur",
+                        "egal": "plus-10"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "dans": [
+                        "jour",
+                        "19-20"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "q": "actes",
+                "contient": "ecg"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Suture faite en urgence la nuit, le samedi après midi, un jour de pont, le dimanche ou un jour férié, ou avec un ECG : les modificateurs d’urgence de nuit et du dimanche (P, S, U, F), que l’outil ne porte pas, et la place de M parmi eux n’est pas dite. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-16-art-iii-2-p",
+        "ameli-ccam-livres-1-3-p-16-17-art-iii-2-s",
+        "ameli-ccam-livres-1-3-p-16-art-iii-2-u",
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-f",
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-complete-l-27472"
+      ]
+    },
+    {
+      "id": "hors-champ-suture-urgence-hors-contexte-main",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "profonde-main"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "dans": [
+                        "jour",
+                        "19-20"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "q": "actes",
+                "contient": "ecg"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Suture faite en urgence la nuit, le samedi après midi, un jour de pont, le dimanche ou un jour férié, ou avec un ECG : les modificateurs d’urgence de nuit et du dimanche (P, S, U, F), que l’outil ne porte pas, et la place de M parmi eux n’est pas dite. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-16-art-iii-2-p",
+        "ameli-ccam-livres-1-3-p-16-17-art-iii-2-s",
+        "ameli-ccam-livres-1-3-p-16-art-iii-2-u",
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-f",
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-complete-l-27507"
+      ]
+    },
+    {
+      "id": "hors-champ-suture-urgence-petite-plaie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "plaie",
+                "egal": "superficielle-ailleurs"
+              },
+              {
+                "q": "plaieLongueur",
+                "egal": "moins-3"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          }
+        ]
+      },
+      "raison": "Petite plaie superficielle (moins de 3 cm, hors face et main) soignée en urgence : deux lectures. A : les honoraires de l’acte comprennent le modificateur M (« L’application d’un modificateur conduit à une majoration du tarif de l’acte »), et QZJA002 avec M l’emporte sur la consultation : QZJA002 et M, sans G. B : on compare QZJA002 seul (26,60 € ; 24,21 € en secteur 2) à G (30,00 €), qui l’emporte : G, sans QZJA002 ni M (la CCAM écrit « hors modificateurs » quand elle les écarte d’une comparaison). Une seule est juste. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-complete-l-27469",
+        "ameli-ccam-complete-l-27470",
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m"
+      ]
+    },
+    {
       "id": "hors-champ-te2-et-rqd",
       "type": "hors-champ",
       "si": {
@@ -19402,6 +23306,33 @@ export const BASE: Base = {
         "ameli-memo-telemedecine-p-1-consultations-complexes",
         "ameli-ngap-p-83-art-18-2-tres-complexe",
         "jo-convention-2024-06-04-p-18-art-18-2-declaration"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-jkgd004",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          }
+        ]
+      },
+      "code": "JKGD004",
+      "raison": "Aucun tarif dans la CCAM : la consultation seule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-18827"
       ]
     },
     {
@@ -22951,6 +26882,54 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-ecg-urgence-nuit",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "ligne": "DEQP003"
+          },
+          {
+            "un": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "ECG fait en urgence la nuit, le dimanche ou un jour férié : l’acte admet les modificateurs d’urgence F, P, S, U (CCAM, ligne sous le code), que l’outil ne porte pas. Sans urgence, rien à ajouter.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-3984",
+        "ameli-ccam-livres-1-3-p-16-art-iii-2-p",
+        "ameli-ccam-livres-1-3-p-16-17-art-iii-2-s",
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-f"
+      ]
+    },
+    {
       "id": "verification-examen-r2132-1",
       "type": "verification",
       "si": {
@@ -23015,6 +26994,26 @@ export const BASE: Base = {
         "jo-convention-2024-06-04-p-180-annexe-1-art-1-note-3",
         "ameli-tarifs-mg-p-24-note-4",
         "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "verification-frottis-depistage",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "ligne": "G"
+          },
+          {
+            "ligne": "JKHD001"
+          }
+        ]
+      },
+      "raison": "Frottis avec la consultation : seulement « dans le cadre du dépistage du cancer du col utérin selon les recommandations de la HAS en vigueur ».",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5"
       ]
     },
     {
@@ -24084,6 +28083,21 @@ export const BASE: Base = {
         "ameli-ngap-p-74-art-15-9-b-mis",
         "ameli-ngap-p-75-art-15-9-b-piv",
         "ameli-ngap-p-43-art-15-2-3-a"
+      ]
+    },
+    {
+      "id": "verification-modificateur-m",
+      "type": "verification",
+      "si": {
+        "ligne": "M"
+      },
+      "raison": "Modificateur M : « soins d’urgence faits au cabinet… après examen en urgence d’un patient » (CCAM, livre III, article III-2). Aucun texte ne définit cette urgence : la définition de la rubrique « Urgence » vise un acte fait la nuit, le dimanche ou un jour férié, ou dans un établissement, pas le cabinet en journée. M se porte sur la ligne de l’acte.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-livres-1-3-p-16-art-iii-2-urgence",
+        "ameli-ccam-complete-l-30767"
       ]
     },
     {
@@ -25653,6 +29667,92 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-precise-articulaire",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "un": [
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "a-preciser"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "a-preciser"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Précise le geste (ponction, évacuation, injection) et l’articulation : le code de l’acte en dépend.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii"
+      ]
+    },
+    {
+      "id": "verification-precise-articulaire-domicile",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "un": [
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "a-preciser"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "a-preciser"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Précise le geste (ponction, évacuation, injection) et l’articulation : le code de l’acte en dépend.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii"
+      ]
+    },
+    {
       "id": "verification-precise-choix-dimanche",
       "type": "verification",
       "si": {
@@ -26219,6 +30319,38 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-precise-diu",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "diuGeste",
+                "egal": "a-preciser"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Précise le geste sur le stérilet (pose, changement, ablation avec ou sans matériel de préhension) : le code en dépend.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-10",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "verification-precise-dossier",
       "type": "verification",
       "si": {
@@ -26315,6 +30447,126 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-7-viii-a",
         "ameli-ngap-p-52-art-15-5-a",
         "ameli-ngap-p-52-53-art-15-5-b"
+      ]
+    },
+    {
+      "id": "verification-precise-implant",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "implantGeste",
+                "egal": "a-preciser"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Précise le geste sur l’implant (pose, ou retrait ou changement) : le code en dépend.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-28168",
+        "ameli-ccam-complete-l-28170"
+      ]
+    },
+    {
+      "id": "verification-precise-plaie",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "un": [
+                  {
+                    "q": "plaie",
+                    "egal": "a-preciser"
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "plaie",
+                        "dans": [
+                          "superficielle-face",
+                          "superficielle-ailleurs",
+                          "profonde-face",
+                          "profonde-ailleurs"
+                        ]
+                      },
+                      {
+                        "q": "plaieLongueur",
+                        "egal": "a-preciser"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Précise la plaie (superficielle ou profonde ; face, main ou ailleurs) et sa longueur : le code de la suture en dépend.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-27467",
+        "ameli-ccam-complete-l-27482",
+        "ameli-ccam-complete-l-27464"
+      ]
+    },
+    {
+      "id": "verification-precise-rang-acte-technique",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "a-preciser"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "ecg"
+              },
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Précise le rang du patient : à domicile, l’ECG ou le geste articulaire ne se cotent ici que pour le premier patient du déplacement, avec la visite.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9"
       ]
     },
     {
@@ -27567,6 +31819,27 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-spirometrie-bpco",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "ligne": "G"
+          },
+          {
+            "ligne": "GLQP012"
+          }
+        ]
+      },
+      "raison": "Spirométrie avec la consultation : patient de plus de 40 ans, plus de 20 paquets par an, détecté à risque par le questionnaire de la HAS ; formation à la spirométrie ; « Un seul cumul avec une consultation est facturable par an par patient ».",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-11",
+        "jo-decision-uncam-2024-10-29-art-5-vii"
+      ]
+    },
+    {
       "id": "verification-tcg-seuil-20",
       "type": "verification",
       "si": {
@@ -27886,12 +32159,276 @@ export const BASE: Base = {
     }
   ],
   "releves": {
+    "ameli-ccam-annexe-24-p-160-jkgd001": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 160 du fichier (aucun numéro de page imprimé), ligne JKGD001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=160",
+      "extrait": "JKGD001 | 1 | 0 | 1.03 | 62,70 | 62,70 | 62,70 | 62,70 | 62,70 | 62,70 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-160-jkhd001": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 160 du fichier (aucun numéro de page imprimé), ligne JKHD001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=160",
+      "extrait": "JKHD001 | 1 | 0 | 1.03 | 12,46 | 9,64 | 12,73 | 9,80 | 13,00 | 9,96 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-160-jkkd001": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 160 du fichier (aucun numéro de page imprimé), ligne JKKD001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=160",
+      "extrait": "JKKD001 | 1 | 0 | 1.03 | 38,40 | 38,40 | 38,40 | 38,40 | 38,40 | 38,40 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-160-jkld001": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 160 du fichier (aucun numéro de page imprimé), ligne JKLD001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=160",
+      "extrait": "JKLD001 | 1 | 0 | 1.03 | 38,40 | 38,40 | 38,40 | 38,40 | 38,40 | 38,40 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-188-lhlb001": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 188 du fichier (aucun numéro de page imprimé), ligne LHLB001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=188",
+      "extrait": "LHLB001 | 1 | 0 | 1.03 | 34,17 | 34,17 | 34,94 | 34,94 | 35,70 | 35,70 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-211-mzhb002": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 211 du fichier (aucun numéro de page imprimé), ligne MZHB002, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=211",
+      "extrait": "MZHB002 | 1 | 0 | 1.03 | 28,81 | 20,74 | 29,46 | 21,12 | 30,10 | 21,49 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-211-mzjb001": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 211 du fichier (aucun numéro de page imprimé), ligne MZJB001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=211",
+      "extrait": "MZJB001 | 1 | 0 | 1.03 | 83,60 | 83,60 | 83,60 | 83,60 | 83,60 | 83,60 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-211-mzlb001": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 211 du fichier (aucun numéro de page imprimé), ligne MZLB001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=211",
+      "extrait": "MZLB001 | 1 | 0 | 1.03 | 26,13 | 26,13 | 26,72 | 26,72 | 27,30 | 27,30 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-232-nzhb002": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 232 du fichier (aucun numéro de page imprimé), ligne NZHB002, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=232",
+      "extrait": "NZHB002 | 1 | 0 | 1.03 | 28,81 | 22,76 | 29,46 | 23,13 | 30,10 | 23,51 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-232-nzjb001": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 232 du fichier (aucun numéro de page imprimé), ligne NZJB001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=232",
+      "extrait": "NZJB001 | 1 | 0 | 1.03 | 60,30 | 47,08 | 61,65 | 47,85 | 63,00 | 48,64 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-232-nzlb001": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 232 du fichier (aucun numéro de page imprimé), ligne NZLB001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=232",
+      "extrait": "NZLB001 | 1 | 0 | 1.03 | 30,82 | 30,82 | 31,51 | 31,51 | 32,20 | 32,20 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-237-qaja002": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 237 du fichier (aucun numéro de page imprimé), ligne QAJA002, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=237",
+      "extrait": "QAJA002 | 1 | 0 | 1.03 | 82,95 | 61,28 | 84,71 | 62,30 | 86,46 | 63,31 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-237-qaja004": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 237 du fichier (aucun numéro de page imprimé), ligne QAJA004, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=237",
+      "extrait": "QAJA004 | 1 | 0 | 1.03 | 62,70 | 62,70 | 62,70 | 62,70 | 62,70 | 62,70 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-237-qaja005": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 237 du fichier (aucun numéro de page imprimé), ligne QAJA005, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=237",
+      "extrait": "QAJA005 | 1 | 0 | 1.03 | 74,45 | 56,34 | 76,02 | 57,26 | 77,60 | 58,18 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-237-qaja006": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 237 du fichier (aucun numéro de page imprimé), ligne QAJA006, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=237",
+      "extrait": "QAJA006 | 1 | 0 | 1.03 | 95,01 | 81,44 | 97,02 | 82,61 | 99,03 | 83,77 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-237-qaja012": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 237 du fichier (aucun numéro de page imprimé), ligne QAJA012, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=237",
+      "extrait": "QAJA012 | 1 | 0 | 1.03 | 120,53 | 96,24 | 123,08 | 97,72 | 125,63 | 99,20 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-237-qaja013": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 237 du fichier (aucun numéro de page imprimé), ligne QAJA013, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=237",
+      "extrait": "QAJA013 | 1 | 0 | 1.03 | 31,35 | 31,35 | 31,35 | 31,35 | 31,35 | 31,35 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-239-qcja001": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 239 du fichier (aucun numéro de page imprimé), ligne QCJA001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=239",
+      "extrait": "QCJA001 | 1 | 0 | 1.03 | 62,70 | 62,70 | 62,70 | 62,70 | 62,70 | 62,70 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-245-qzga002": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 245 du fichier (aucun numéro de page imprimé), ligne QZGA002, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=245",
+      "extrait": "QZGA002 | 1 | 0 | 1.03 | 41,80 | 41,80 | 41,80 | 41,80 | 41,80 | 41,80 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-246-qzha001": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 246 du fichier (aucun numéro de page imprimé), ligne QZHA001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=246",
+      "extrait": "QZHA001 | 1 | 0 | 1.03 | 20,56 | 19,99 | 21,00 | 20,24 | 21,43 | 20,49 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-246-qzja001": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 246 du fichier (aucun numéro de page imprimé), ligne QZJA001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=246",
+      "extrait": "QZJA001 | 1 | 0 | 1.03 | 85,08 | 66,90 | 86,88 | 67,95 | 88,68 | 68,99 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-246-qzja002": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 246 du fichier (aucun numéro de page imprimé), ligne QZJA002, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=246",
+      "extrait": "QZJA002 | 1 | 0 | 1.03 | 25,52 | 23,59 | 26,06 | 23,89 | 26,60 | 24,21 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-246-qzja012": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 246 du fichier (aucun numéro de page imprimé), ligne QZJA012, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=246",
+      "extrait": "QZJA012 | 1 | 0 | 1.03 | 61,68 | 53,33 | 62,99 | 54,09 | 64,29 | 54,84 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-246-qzja015": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 246 du fichier (aucun numéro de page imprimé), ligne QZJA015, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=246",
+      "extrait": "QZJA015 | 1 | 0 | 1.03 | 61,68 | 44,56 | 62,99 | 45,31 | 64,29 | 46,07 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-246-qzja016": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 246 du fichier (aucun numéro de page imprimé), ligne QZJA016, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=246",
+      "extrait": "QZJA016 | 1 | 0 | 1.03 | 48,92 | 45,93 | 49,96 | 46,53 | 50,99 | 47,13 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-246-qzja017": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 246 du fichier (aucun numéro de page imprimé), ligne QZJA017, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=246",
+      "extrait": "QZJA017 | 1 | 0 | 1.03 | 51,76 | 38,79 | 52,85 | 39,43 | 53,95 | 40,07 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-247-qzla004": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 247 du fichier (aucun numéro de page imprimé), ligne QZLA004, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=247",
+      "extrait": "QZLA004 | 1 | 0 | 1.03 | 17,99 | 14,47 | 18,38 | 14,69 | 18,77 | 14,92 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-44-deqp003": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 44 du fichier (aucun numéro de page imprimé), ligne DEQP003, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=44",
+      "extrait": "DEQP003 | 1 | 0 | 1.03 | 14,26 | 13,52 | 14,52 | 13,66 | 14,77 | 13,81 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-annexe-24-p-93-glqp012": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 93 du fichier (aucun numéro de page imprimé), ligne GLQP012, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=93",
+      "extrait": "GLQP012 | 1 | 0 | 1.03 | 40,28 | 37,88 | 41,08 | 38,34 | 41,87 | 38,80 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
+    "ameli-ccam-complete-l-16491": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 16491, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "JKHD001 | Prélèvement cervicovaginal | 1 | 0 | 13,00 | 9,96",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-18825": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 18825, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "JKLD001 | Pose d'un dispositif intra-utérin | 1 | 0 | 38,40 | 38,40",
+      "version": "version 85 applicable 15/12/2026"
+    },
     "ameli-ccam-complete-l-18827": {
       "document": "ameli-ccam-complete",
       "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
-      "localisation": "feuille CCAM, ligne 18827, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "localisation": "feuille CCAM, ligne 18827, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro) ; les deux cellules de tarif (colonnes J et K) sont vides : l'extrait les montre par deux séparateurs « | » sans rien entre eux ni après le dernier (« 0 | | », en fin d'extrait)",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
       "extrait": "JKGD004 | Ablation d'un dispositif intra-utérin, par voie vaginale | 1 | 0 | |",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-18828": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 18828, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "JKGD001 | Ablation d'un dispositif intra-utérin par un matériel intra-utérin de préhension, par voie vaginale | 1 | 0 | 62,70 | 62,70",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-18839": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 18839, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "JKKD001 | Changement d'un dispositif intra-utérin | 1 | 0 | 38,40 | 38,40",
       "version": "version 85 applicable 15/12/2026"
     },
     "ameli-ccam-complete-l-2": {
@@ -27900,6 +32437,70 @@ export const BASE: Base = {
       "localisation": "feuille CCAM, ligne 2 (intitulés), colonnes E | G | H | I | J | K",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
       "extrait": "Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-21493": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 21493, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "LHLB001 | Infiltration thérapeutique d'articulation vertébrale postérieure, par voie transcutanée sans guidage | 1 | 0 | 35,70 | 35,70",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-22667": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 22667, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "MZHB002 | Ponction ou cytoponction d'une articulation du membre supérieur, par voie transcutanée sans guidage | 1 | 0 | 30,10 | 21,49",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-23921": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 23921, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "MZJB001 | Évacuation de collection articulaire du membre supérieur, par voie transcutanée sans guidage | 1 | 0 | 83,60 | 83,60",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-23923": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 23923, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "MZLB001 | Injection thérapeutique d'agent pharmacologique dans une articulation ou une bourse séreuse du membre supérieur, par voie transcutanée sans guidage | 1 | 0 | 27,30 | 27,30",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-24612": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 24612, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "NZHB002 | Ponction ou cytoponction d'une articulation du membre inférieur, par voie transcutanée sans guidage | 1 | 0 | 30,10 | 23,51",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-26242": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 26242, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "NZJB001 | Évacuation de collection articulaire du membre inférieur, par voie transcutanée sans guidage | 1 | 0 | 63,00 | 48,64",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-26245": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 26245, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "NZLB001 | Injection thérapeutique d'agent pharmacologique dans une articulation ou une bourse séreuse du membre inférieur, par voie transcutanée sans guidage | 1 | 0 | 32,20 | 32,20",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27189": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27189, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZHA001 | Biopsie dermoépidermique, par abord direct | 1 | 0 | 21,43 | 20,49",
       "version": "version 85 applicable 15/12/2026"
     },
     "ameli-ccam-complete-l-27464": {
@@ -27926,12 +32527,28 @@ export const BASE: Base = {
       "extrait": "QZJA002 | Parage et/ou suture de plaie superficielle de la peau de moins de 3 cm de grand axe, en dehors de la face | 1 | 0 | 26,60 | 24,21",
       "version": "version 85 applicable 15/12/2026"
     },
+    "ameli-ccam-complete-l-27470": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27470, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27469) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, R, S, U] | (ZZLP054)",
+      "version": "version 85 applicable 15/12/2026"
+    },
     "ameli-ccam-complete-l-27471": {
       "document": "ameli-ccam-complete",
       "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
       "localisation": "feuille CCAM, ligne 27471, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
       "extrait": "QZJA017 | Parage et/ou suture de plaie superficielle de la peau de 3 cm à 10 cm de grand axe, en dehors de la face | 1 | 0 | 53,95 | 40,07",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27472": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27472, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27471) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, R, S, U] | (ZZLP054)",
       "version": "version 85 applicable 15/12/2026"
     },
     "ameli-ccam-complete-l-27473": {
@@ -27942,12 +32559,60 @@ export const BASE: Base = {
       "extrait": "QZJA015 | Parage et/ou suture de plaie superficielle de la peau de plus de 10 cm de grand axe, en dehors de la face | 1 | 0 | 64,29 | 46,07",
       "version": "version 85 applicable 15/12/2026"
     },
+    "ameli-ccam-complete-l-27474": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27474, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27473) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, R, S, U] | (ZZLP054)",
+      "version": "version 85 applicable 15/12/2026"
+    },
     "ameli-ccam-complete-l-27475": {
       "document": "ameli-ccam-complete",
       "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
       "localisation": "feuille CCAM, ligne 27475, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
       "extrait": "QAJA013 | Parage et/ou suture de plaie superficielle de la peau de la face de moins de 3 cm de grand axe | 1 | 0 | 31,35 | 31,35",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27476": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27476, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27475) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, S, U] | (ZZLP054)",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27477": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27477, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QAJA005 | Parage et/ou suture de plaie superficielle de la peau de la face de 3 cm à 10 cm de grand axe | 1 | 0 | 77,60 | 58,18",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27478": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27478, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27477) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, S, U] | (ZZLP054)",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27479": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27479, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QAJA002 | Parage et/ou suture de plaie superficielle de la peau de la face de plus de 10 cm de grand axe | 1 | 0 | 86,46 | 63,31",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27480": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27480, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27479) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, S, U] | (ZZLP054)",
       "version": "version 85 applicable 15/12/2026"
     },
     "ameli-ccam-complete-l-27482": {
@@ -27982,12 +32647,92 @@ export const BASE: Base = {
       "extrait": "QZJA016 | Parage et/ou suture de plaie profonde de la peau et des tissus mous de moins de 3 cm de grand axe, en dehors de la face et de la main | 1 | 0 | 50,99 | 47,13",
       "version": "version 85 applicable 15/12/2026"
     },
+    "ameli-ccam-complete-l-27487": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27487, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27486) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, S, U] | (ZZLP025)",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27488": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27488, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZJA012 | Parage et/ou suture de plaie profonde de la peau et des tissus mous de 3 cm à 10 cm de grand axe, en dehors de la face et de la main | 1 | 0 | 64,29 | 54,84",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27489": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27489, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27488) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, S, U] | (ZZLP025)",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27490": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27490, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZJA001 | Parage et/ou suture de plaie profonde de la peau et des tissus mous de plus de 10 cm de grand axe, en dehors de la face et de la main | 1 | 0 | 88,68 | 68,99",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27491": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27491, colonnes Code (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27490) | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro) ; la même ligne porte, de la colonne Texte à la colonne K, l'acte d'anesthésie (activité 4) de l'acte de la ligne 27490",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[A, F, M, P, S, U, 7, 3] | anesthésie | 4 | 0 | 65,08 | 65,08",
+      "version": "version 85 applicable 15/12/2026"
+    },
     "ameli-ccam-complete-l-27493": {
       "document": "ameli-ccam-complete",
       "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
       "localisation": "feuille CCAM, ligne 27493, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
       "extrait": "QAJA004 | Parage et/ou suture de plaie profonde de la peau et des tissus mous de la face de moins de 3 cm de grand axe | 1 | 0 | 62,70 | 62,70",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27494": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27494, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27493) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, S, U] | (ZZLP054)",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27495": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27495, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QAJA006 | Parage et/ou suture de plaie profonde de la peau et des tissus mous de la face de 3 cm à 10 cm de grand axe | 1 | 0 | 99,03 | 83,77",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27496": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27496, colonnes Code (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27495) | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro) ; la même ligne porte, de la colonne Texte à la colonne K, l'acte d'anesthésie (activité 4) de l'acte de la ligne 27495",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[A, F, M, P, S, U, 7, 3] | anesthésie | 4 | 0 | 77,85 | 77,85",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27498": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27498, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QAJA012 | Parage et/ou suture de plaie profonde de la peau et des tissus mous de la face de plus de 10 cm de grand axe | 1 | 0 | 125,63 | 99,20",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27499": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27499, colonnes Code (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27498) | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro) ; la même ligne porte, de la colonne Texte à la colonne K, l'acte d'anesthésie (activité 4) de l'acte de la ligne 27498",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[A, F, J, K, M, P, S, T, U, O, 7, 3] | anesthésie | 4 | 0 | 82,46 | 82,46",
       "version": "version 85 applicable 15/12/2026"
     },
     "ameli-ccam-complete-l-27501": {
@@ -28004,6 +32749,14 @@ export const BASE: Base = {
       "localisation": "feuille CCAM, ligne 27506, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
       "extrait": "QCJA001 | Parage et/ou suture de plaie profonde de la peau et des tissus mous de la main | 1 | 0 | 62,70 | 62,70",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27507": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27507, colonnes Code (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27506) | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro) ; la même ligne porte, de la colonne Texte à la colonne K, l'acte d'anesthésie (activité 4) de l'acte de la ligne 27506",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[A, F, J, K, M, P, S, T, U, 7, 3] | anesthésie | 4 | 0 | 67,39 | 67,39",
       "version": "version 85 applicable 15/12/2026"
     },
     "ameli-ccam-complete-l-28168": {
@@ -28054,12 +32807,92 @@ export const BASE: Base = {
       "extrait": "M | Majoration pour soins d'urgence faits au cabinet du médecin généraliste, du pédiatre ou de la sage-femme, après examen en urgence d'un patient Facturation : par exception, le modificateur s’applique pour la suture de plaie réalisée en urgence par un médecin généraliste ou un pédiatre, au domicile du patient | | | 26,88 | 26,88",
       "version": "version 85 applicable 15/12/2026"
     },
+    "ameli-ccam-complete-l-3983": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 3983, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "DEQP003 | Électrocardiographie sur au moins 12 dérivations | 1 | 0 | 14,77 | 13,81",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-3984": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 3984, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 3983) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, P, S, U] | Facturation : ne peut pas être facturé avec un forfait de réanimation (YYYY015, YYYY020)",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-9900": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 9900, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "GLQP012 | Mesure de la capacité vitale lente et de l'expiration forcée, avec enregistrement [Spirométrie standard] | 1 | 0 | 41,87 | 38,80",
+      "version": "version 85 applicable 15/12/2026"
+    },
     "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a": {
       "document": "ameli-ccam-livres-1-3",
       "titreDocument": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
       "localisation": "Livre III, article III-4, VI (l’arrêté du 27 mars 1972 modifié pour les sages-femmes), A (première partie, dispositions générales), article 11, paragraphe A, p. 114 ; dates en marge du passage : 02/10/12, 18/04/14, 17/06/15",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=114",
       "extrait": "Le paragraphe A - Actes effectués dans la même séance qu’une consultation est remplacé par : Les honoraires de la consultation et de la visite ne se cumulent pas avec ceux d'autres actes exécutés au cours de la même séance, sauf exception prévue ci-dessous. Par extension, les majorations prévues à la NGAP ne peuvent pas être appliquées à des actes techniques figurant à la CCAM et les modificateurs prévus au chapitre 19.03 de la CCAM ne peuvent pas être appliqués aux actes relevant de la NGAP. Seul l'acte dont les honoraires sont les plus élevés est noté sur la feuille de maladie.",
+      "version": "2026-11-16"
+    },
+    "ameli-ccam-livres-1-3-p-12-art-i-9": {
+      "document": "ameli-ccam-livres-1-3",
+      "titreDocument": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
+      "localisation": "Livre I, article I-9 (modificateurs), premier alinéa, p. 12 ; aucune date en marge du passage",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=12",
+      "extrait": "Un modificateur est une information associée à un libellé qui identifie un critère particulier pour la réalisation d'un acte ou pour sa valorisation. Il s'applique à une liste précise d'actes. Les modificateurs autorisés sont mentionnés explicitement en regard de chacun des actes concernés. L'application d'un modificateur conduit à une majoration du tarif de l'acte. Seuls peuvent être facturés les modificateurs se rapportant à des actes ayant un tarif.",
+      "version": "2026-11-16"
+    },
+    "ameli-ccam-livres-1-3-p-16-17-art-iii-2-s": {
+      "document": "ameli-ccam-livres-1-3",
+      "titreDocument": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
+      "localisation": "Livre III, article III-2, rubrique « Urgence », modificateur S (sans la puce), p. 16 et 17",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=16",
+      "extrait": "Acte réalisé en urgence par les médecins généralistes et les sages-femmes ou acte thérapeutique réalisé en urgence sous anesthésie générale ou locorégionale par les médecins des autres spécialités, la nuit de 00h à 08h et acte réalisé en urgence par les chirurgiens, les gynécologues-obstétriciens, les anesthésistes ou les pédiatres entre 00h et 08h : le code est S.",
+      "version": "2026-11-16"
+    },
+    "ameli-ccam-livres-1-3-p-16-art-iii-2-p": {
+      "document": "ameli-ccam-livres-1-3",
+      "titreDocument": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
+      "localisation": "Livre III, article III-2, rubrique « Urgence », modificateur P (sans la puce), p. 16 ; date en marge : 24/01/18",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=16",
+      "extrait": "Acte réalisé en urgence par les pédiatres, les médecins généralistes et les sages-femmes de 20h à 00h : le code est P.",
+      "version": "2026-11-16"
+    },
+    "ameli-ccam-livres-1-3-p-16-art-iii-2-u": {
+      "document": "ameli-ccam-livres-1-3",
+      "titreDocument": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
+      "localisation": "Livre III, article III-2, rubrique « Urgence », modificateur U (sans la puce), p. 16",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=16",
+      "extrait": "Acte réalisé en urgence par les médecins ou les chirurgiens-dentistes entre 20 h et 08 h et acte réalisé en urgence par les chirurgiens, ORL, stomatologues, ophtalmologues, les gynécologues-obstétriciens ou les anesthésistes entre 20h et minuit : le code est U.",
+      "version": "2026-11-16"
+    },
+    "ameli-ccam-livres-1-3-p-16-art-iii-2-urgence": {
+      "document": "ameli-ccam-livres-1-3",
+      "titreDocument": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
+      "localisation": "Livre III, article III-2 (modificateurs), rubrique « Urgence », définition (sans la puce « ➢ »), p. 16 ; dates en marge : 25/09/13, 15/10/13, 17/06/15",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=16",
+      "extrait": "Urgence : Réalisation d'un acte non prévu 8 heures auparavant, entre 20 heures et 08 heures, le dimanche ou un jour férié, et de 8 heures à 20 heures pour la réalisation d’un acte dans un délai maximum de 6 heures après l’admission du patient dans un établissement mentionné au d de l’article L. 162-22-6 du code de la sécurité sociale pour une affection ou la suspicion d'une affection mettant en jeu la vie du patient ou l'intégrité de son organisme et entraînant la mobilisation rapide des ressources humaines et matérielles.",
+      "version": "2026-11-16"
+    },
+    "ameli-ccam-livres-1-3-p-17-art-iii-2-f": {
+      "document": "ameli-ccam-livres-1-3",
+      "titreDocument": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
+      "localisation": "Livre III, article III-2, rubrique « Urgence », modificateur F (sans la puce), p. 17",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=17",
+      "extrait": "Acte réalisé en urgence un dimanche ou un jour férié : le code est F.",
+      "version": "2026-11-16"
+    },
+    "ameli-ccam-livres-1-3-p-17-art-iii-2-m": {
+      "document": "ameli-ccam-livres-1-3",
+      "titreDocument": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
+      "localisation": "Livre III, article III-2, rubrique « Urgence », modificateur M et sa note de facturation (sans la puce), p. 17 ; dates en marge : 17/06/15, 18/09/19",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=17",
+      "extrait": "Majoration pour soins d'urgence faits au cabinet du médecin généraliste, du pédiatre ou de la sage-femme, après examen en urgence d'un patient : le code est M. Facturation : par exception, le modificateur s’applique pour la suture de plaie réalisée en urgence par un médecin généraliste ou un pédiatre, au domicile du patient.",
       "version": "2026-11-16"
     },
     "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a": {
@@ -28102,12 +32935,52 @@ export const BASE: Base = {
       "extrait": "Réalisation d'un acte de chirurgie plastique des téguments de la face, du cou, de la main et des doigts, ou d'un acte sur des plaies ou brûlures de la face ou des mains ; ce modificateur s'applique également à l'acte d'anesthésie réanimation correspondant : le code est R.",
       "version": "2026-11-16"
     },
+    "ameli-ccam-livres-1-3-p-183-annexe-1-m": {
+      "document": "ameli-ccam-livres-1-3",
+      "titreDocument": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
+      "localisation": "Annexe 1 « Valeur monétaire et pourcentage des modificateurs (Article III-2 du Livre III) », ligne M, colonnes Code | Libellé | Valeur, p. 183 ; aucune date en marge de la ligne (celles de la page s'arrêtent au 24/01/18, en marge de F)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=183",
+      "extrait": "M | Majoration pour soins d'urgence faits au cabinet du médecin généraliste, du pédiatre ou de la sage-femme, après examen en urgence d'un patient | 26,88 €",
+      "version": "2026-11-16"
+    },
+    "ameli-ccam-livres-1-3-p-20-21-art-iii-3-a-6": {
+      "document": "ameli-ccam-livres-1-3",
+      "titreDocument": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
+      "localisation": "Livre III, article III-3, paragraphe A, point 6 et sa liste (un code et son libellé par ligne), p. 20 et 21",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=20",
+      "extrait": "6. le cumul à 50% des honoraires d’un des actes de biopsie suivants avec ceux de la consultation : QZHA001 : Biopsie dermoépidermique, par abord direct QZHA005 : Biopsie des tissus souscutanés susfasciaux, par abord direct BAHA001 : Biopsie unilatérale ou bilatérale de paupière CAHA001 : Biopsie unilatérale ou bilatérale de la peau de l'oreille externe CAHA002 : Biopsie unilatérale ou bilatérale du cartilage de l'oreille externe GAHA001 : Biopsie de la peau du nez et/ou de la muqueuse narinaire HAHA002 : Biopsie de lèvre QEHA001 : Biopsie de la plaque aréolomamelonnaire JHHA001 : Biopsie du pénis JMHA001 : Biopsie de la vulve",
+      "version": "2026-11-16"
+    },
+    "ameli-ccam-livres-1-3-p-20-art-iii-3-a": {
+      "document": "ameli-ccam-livres-1-3",
+      "titreDocument": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
+      "localisation": "Livre III, article III-3, paragraphe A, premier alinéa, p. 20 (il finit sans point, avant « Par dérogation à cette disposition, sont autorisés : ») ; date en marge : 21/03/13",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=20",
+      "extrait": "A) Quand des actes techniques sont effectués dans le même temps qu'une consultation ou une visite mentionnées dans l'arrêté du 27 mars 1972 modifié relatif à la Nomenclature générale des actes professionnels des médecins, chirurgiens-dentistes, sages-femmes et auxiliaires médicaux, les honoraires de celle-ci ne se cumulent pas avec ceux des actes techniques. Par extension, les majorations prévues à la NGAP ne peuvent pas être appliquées à des actes techniques figurant à la CCAM et les modificateurs prévus au chapitre 19.03 de la CCAM ne peuvent pas être appliqués aux actes relevant de la NGAP",
+      "version": "2026-11-16"
+    },
+    "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3": {
+      "document": "ameli-ccam-livres-1-3",
+      "titreDocument": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
+      "localisation": "Livre III, article III-3, paragraphe A, point 3, p. 20 ; date en marge : 29/10/24",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=20",
+      "extrait": "3. le cumul à 100% des honoraires de l'électrocardiogramme avec ceux de la consultation ou de la visite : la consultation (visite) de référence ou coordonnée ou avec ceux des honoraires de surveillance définis à l’article 20 de la NGAP. Cependant, en cas d'actes multiples dans le même temps, les règles de cumul telles que prévues au paragraphe B ci-dessous s'appliquent sans cumul possible avec les honoraires de la consultation ou de la visite ;",
+      "version": "2026-11-16"
+    },
     "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5": {
       "document": "ameli-ccam-livres-1-3",
       "titreDocument": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
       "localisation": "Livre III, article III-3, A, point 5, p. 20",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=20",
       "extrait": "5. le cumul à 100% des honoraires de l’acte de prélèvement cervicovaginal (JKHD001) avec ceux de la consultation dans le cadre du dépistage du cancer du col utérin selon les recommandations de la HAS en vigueur.",
+      "version": "2026-11-16"
+    },
+    "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1": {
+      "document": "ameli-ccam-livres-1-3",
+      "titreDocument": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
+      "localisation": "Livre III, article III-3, paragraphe B, point 1 (« Règle générale »), premier alinéa, p. 22 ; dates en marge du paragraphe B : 15/10/13, 17/06/15",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=22",
+      "extrait": "1. Règle générale : L'association de deux actes au plus, y compris les gestes complémentaires, peut être tarifée. L'acte dont le tarif hors modificateurs est le plus élevé, est tarifé à taux plein, le second est tarifé à 50% de sa valeur.",
       "version": "2026-11-16"
     },
     "ameli-memo-facturation-mg-p-1-cob": {
@@ -28566,6 +33439,14 @@ export const BASE: Base = {
       "extrait": "La majoration forfaitaire d'urgence ne se cumule pas avec les majorations prévues à l'article 14 ci-dessus pour les actes effectués la nuit ou le dimanche.",
       "version": "2026-11-16"
     },
+    "ameli-ngap-p-25-art-14-1-ecg": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.1 (majoration d'urgence, MU), deuxième alinéa, p. 25",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=25",
+      "extrait": "L'application de la disposition ci-dessus ne fait pas obstacle à la cotation de l'électrocardiogramme, telle que prévue à la CCAM.",
+      "version": "2026-11-16"
+    },
     "ameli-ngap-p-26-art-14-1-3": {
       "document": "ameli-ngap",
       "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
@@ -28628,6 +33509,14 @@ export const BASE: Base = {
       "localisation": "Première partie, article 14.2, 1, p. 29",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=29",
       "extrait": "1- La nuit, le dimanche et les jours fériés, l'acte donne lieu, en sus de l'honoraire et, le cas échéant, des indemnités horokilométriques, à la majoration de déplacement. Dans ce cas, cette majoration est dénommée MDN pour les actes de nuit effectués dans les conditions prévues au deuxième alinéa de l'article 14 et peut faire l'objet d'une différenciation en fonction de l'heure de réalisation de l'acte. Elle est dénommée MDD pour les actes réalisés le dimanche et les jours fériés.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-29-art-14-2-2": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.2, 2, p. 29",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=29",
+      "extrait": "2-La facturation de la MD peut se cumuler avec la cotation de l'électrocardiogramme, telle que prévue à la CCAM.",
       "version": "2026-11-16"
     },
     "ameli-ngap-p-29-art-14-2-3": {
@@ -30142,6 +35031,22 @@ export const BASE: Base = {
       "extrait": "III. - A l'article 15.2.3 des dispositions générales de la NGAP, l'alinéa suivant est ajouté : « La visite très complexe n'ouvre pas droit aux majorations pédiatriques (article 14.6 de la NGAP) et à la majoration pour la prise en charge des enfants jusqu'à 6 ans par le médecin généraliste (article 14.7 de la NGAP). »",
       "version": "2024-01-15"
     },
+    "jo-decision-uncam-2024-10-29-art-5-ii": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 5, II (article III-3, paragraphe A, point 3, du livre III)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685631",
+      "extrait": "II. - Au point 3 du paragraphe A, les mots : « C, G ou CS, V, VG ou VS » et suivants sont remplacés par les mots : « la consultation (visite) de référence ou coordonnée ou avec ceux des honoraires de surveillance définis à l'article 20 de la NGAP. »",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-5-iii": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 5, III (article III-3, paragraphe A, point 6, du livre III)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685631",
+      "extrait": "III. - Au point 6, d'une part, les mots : « avec ceux des actes de biopsie suivants » sont remplacés par les mots : « à 50 % des honoraires d'un des actes de biopsie suivants avec ceux de la consultation » ; et, d'autre part, le dernier alinéa est supprimé.",
+      "version": "2024-10-29"
+    },
     "jo-decision-uncam-2024-10-29-art-5-iv-10": {
       "document": "jo-decision-uncam-2024-10-29",
       "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
@@ -30164,6 +35069,14 @@ export const BASE: Base = {
       "localisation": "Article 5, IV (article III-3, paragraphe A, point 9, du livre III)",
       "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685631",
       "extrait": "« 9. Pour les médecins rhumatologues, les médecins généralistes et les médecins spécialistes en médecine physique et de réadaptation, le cumul à 100 % des honoraires des actes suivants avec ceux de la consultation de référence ou coordonnée à tarif opposable : « LHLB001 : Infiltration thérapeutique d'articulation vertébrale postérieure, par voie transcutanée sans guidage ; « MZJB001 : Evacuation de collection articulaire du membre supérieur, par voie transcutanée sans guidage ; « MZHB002 : Ponction ou cytoponction d'une articulation du membre supérieur, par voie transcutanée sans guidage ; « MZLB001 : Injection thérapeutique d'agent pharmacologique dans une articulation ou une bourse séreuse du membre supérieur, par voie transcutanée sans guidage ; « NZJB001 : Evacuation de collection articulaire du membre inférieur, par voie transcutanée sans guidage ; « NZHB002 : Ponction ou cytoponction d'une articulation du membre inférieur, par voie transcutanée sans guidage ; « NZLB001 : Injection thérapeutique d'agent pharmacologique dans une articulation ou une bourse séreuse du membre inférieur, par voie transcutanée sans guidage ;",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-5-vii": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 5, VII",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685631",
+      "extrait": "VII. - Les parties IV, V et VI du présent article seront applicables à compter du 1er janvier 2026.",
       "version": "2024-10-29"
     },
     "jo-decision-uncam-2024-10-29-art-6-ii-cod-cob": {

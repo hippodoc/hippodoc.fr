@@ -64,6 +64,132 @@
       "extrait": "Article 11 -Actes multiples au cours de la même séance A. Actes effectués dans la même séance qu'une consultation Les honoraires de la consultation et de la visite ne se cumulent pas avec ceux d'autres actes exécutés au cours de la même séance, sauf exception prévue ci-dessous. Par extension, les majorations prévues à la NGAP ne peuvent pas être appliquées à des actes techniques figurant à la CCAM et les modificateurs prévus au chapitre 19.03 de la CCAM ne peuvent pas être appliqués aux actes relevant de la NGAP. Seul l'acte dont les honoraires sont les plus élevés est noté sur la feuille de maladie.",
       "version": "2026-11-16",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-12-art-i-9",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre I, article I-9 (modificateurs), premier alinéa, p. 12 ; aucune date en marge du passage",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=12",
+      "extrait": "Un modificateur est une information associée à un libellé qui identifie un critère particulier pour la réalisation d'un acte ou pour sa valorisation. Il s'applique à une liste précise d'actes. Les modificateurs autorisés sont mentionnés explicitement en regard de chacun des actes concernés. L'application d'un modificateur conduit à une majoration du tarif de l'acte. Seuls peuvent être facturés les modificateurs se rapportant à des actes ayant un tarif.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-16-art-iii-2-urgence",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-2 (modificateurs), rubrique « Urgence », définition (sans la puce « ➢ »), p. 16 ; dates en marge : 25/09/13, 15/10/13, 17/06/15",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=16",
+      "extrait": "Urgence : Réalisation d'un acte non prévu 8 heures auparavant, entre 20 heures et 08 heures, le dimanche ou un jour férié, et de 8 heures à 20 heures pour la réalisation d’un acte dans un délai maximum de 6 heures après l’admission du patient dans un établissement mentionné au d de l’article L. 162-22-6 du code de la sécurité sociale pour une affection ou la suspicion d'une affection mettant en jeu la vie du patient ou l'intégrité de son organisme et entraînant la mobilisation rapide des ressources humaines et matérielles.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-16-art-iii-2-u",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-2, rubrique « Urgence », modificateur U (sans la puce), p. 16",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=16",
+      "extrait": "Acte réalisé en urgence par les médecins ou les chirurgiens-dentistes entre 20 h et 08 h et acte réalisé en urgence par les chirurgiens, ORL, stomatologues, ophtalmologues, les gynécologues-obstétriciens ou les anesthésistes entre 20h et minuit : le code est U.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-16-art-iii-2-p",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-2, rubrique « Urgence », modificateur P (sans la puce), p. 16 ; date en marge : 24/01/18",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=16",
+      "extrait": "Acte réalisé en urgence par les pédiatres, les médecins généralistes et les sages-femmes de 20h à 00h : le code est P.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-16-17-art-iii-2-s",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-2, rubrique « Urgence », modificateur S (sans la puce), p. 16 et 17",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=16",
+      "extrait": "Acte réalisé en urgence par les médecins généralistes et les sages-femmes ou acte thérapeutique réalisé en urgence sous anesthésie générale ou locorégionale par les médecins des autres spécialités, la nuit de 00h à 08h et acte réalisé en urgence par les chirurgiens, les gynécologues-obstétriciens, les anesthésistes ou les pédiatres entre 00h et 08h : le code est S.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-17-art-iii-2-f",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-2, rubrique « Urgence », modificateur F (sans la puce), p. 17",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=17",
+      "extrait": "Acte réalisé en urgence un dimanche ou un jour férié : le code est F.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-2, rubrique « Urgence », modificateur M et sa note de facturation (sans la puce), p. 17 ; dates en marge : 17/06/15, 18/09/19",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=17",
+      "extrait": "Majoration pour soins d'urgence faits au cabinet du médecin généraliste, du pédiatre ou de la sage-femme, après examen en urgence d'un patient : le code est M. Facturation : par exception, le modificateur s’applique pour la suture de plaie réalisée en urgence par un médecin généraliste ou un pédiatre, au domicile du patient.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-3, paragraphe A, premier alinéa, p. 20 (il finit sans point, avant « Par dérogation à cette disposition, sont autorisés : ») ; date en marge : 21/03/13",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=20",
+      "extrait": "A) Quand des actes techniques sont effectués dans le même temps qu'une consultation ou une visite mentionnées dans l'arrêté du 27 mars 1972 modifié relatif à la Nomenclature générale des actes professionnels des médecins, chirurgiens-dentistes, sages-femmes et auxiliaires médicaux, les honoraires de celle-ci ne se cumulent pas avec ceux des actes techniques. Par extension, les majorations prévues à la NGAP ne peuvent pas être appliquées à des actes techniques figurant à la CCAM et les modificateurs prévus au chapitre 19.03 de la CCAM ne peuvent pas être appliqués aux actes relevant de la NGAP",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-3, paragraphe A, point 3, p. 20 ; date en marge : 29/10/24",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=20",
+      "extrait": "3. le cumul à 100% des honoraires de l'électrocardiogramme avec ceux de la consultation ou de la visite : la consultation (visite) de référence ou coordonnée ou avec ceux des honoraires de surveillance définis à l’article 20 de la NGAP. Cependant, en cas d'actes multiples dans le même temps, les règles de cumul telles que prévues au paragraphe B ci-dessous s'appliquent sans cumul possible avec les honoraires de la consultation ou de la visite ;",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-20-21-art-iii-3-a-6",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-3, paragraphe A, point 6 et sa liste (un code et son libellé par ligne), p. 20 et 21",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=20",
+      "extrait": "6. le cumul à 50% des honoraires d’un des actes de biopsie suivants avec ceux de la consultation : QZHA001 : Biopsie dermoépidermique, par abord direct QZHA005 : Biopsie des tissus souscutanés susfasciaux, par abord direct BAHA001 : Biopsie unilatérale ou bilatérale de paupière CAHA001 : Biopsie unilatérale ou bilatérale de la peau de l'oreille externe CAHA002 : Biopsie unilatérale ou bilatérale du cartilage de l'oreille externe GAHA001 : Biopsie de la peau du nez et/ou de la muqueuse narinaire HAHA002 : Biopsie de lèvre QEHA001 : Biopsie de la plaque aréolomamelonnaire JHHA001 : Biopsie du pénis JMHA001 : Biopsie de la vulve",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-3, paragraphe B, point 1 (« Règle générale »), premier alinéa, p. 22 ; dates en marge du paragraphe B : 15/10/13, 17/06/15",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=22",
+      "extrait": "1. Règle générale : L'association de deux actes au plus, y compris les gestes complémentaires, peut être tarifée. L'acte dont le tarif hors modificateurs est le plus élevé, est tarifé à taux plein, le second est tarifé à 50% de sa valeur.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-25-art-iii-3-codes-1-2",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-3, « Codes associations », titre et deux premières lignes, p. 25 ; dates en marge : 13/12/07, 05/03/09",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=25",
+      "extrait": "Codes associations Le code 1 signifie que l'acte est tarifé à 100 %. Le code 2 signifie que l'acte est tarifé à 50 %.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-25-art-iii-3-codes-ngap",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-3, « Codes associations », dernier alinéa, p. 25",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=25",
+      "extrait": "Quand un acte de la CCAM est associé à un acte de la NGAP, aucun code association ne doit être noté.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Annexe 1 « Valeur monétaire et pourcentage des modificateurs (Article III-2 du Livre III) », ligne M, colonnes Code | Libellé | Valeur, p. 183 ; aucune date en marge de la ligne (celles de la page s'arrêtent au 24/01/18, en marge de F)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=183",
+      "extrait": "M | Majoration pour soins d'urgence faits au cabinet du médecin généraliste, du pédiatre ou de la sage-femme, après examen en urgence d'un patient | 26,88 €",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
     }
   ]
 }

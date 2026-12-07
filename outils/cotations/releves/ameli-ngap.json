@@ -964,6 +964,24 @@
       "extrait": "SNP – Majoration pour soins non programmés",
       "version": "2026-11-16",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-25-art-14-1-ecg",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.1 (majoration d'urgence, MU), deuxième alinéa, p. 25",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=25",
+      "extrait": "L'application de la disposition ci-dessus ne fait pas obstacle à la cotation de l'électrocardiogramme, telle que prévue à la CCAM.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-29-art-14-2-2",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.2, 2, p. 29",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=29",
+      "extrait": "2-La facturation de la MD peut se cumuler avec la cotation de l'électrocardiogramme, telle que prévue à la CCAM.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
     }
   ]
 }

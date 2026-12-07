@@ -14,7 +14,7 @@
     {
       "id": "ameli-ccam-complete-l-18827",
       "document": "ameli-ccam-complete",
-      "localisation": "feuille CCAM, ligne 18827, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "localisation": "feuille CCAM, ligne 18827, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro) ; les deux cellules de tarif (colonnes J et K) sont vides : l'extrait les montre par deux séparateurs « | » sans rien entre eux ni après le dernier (« 0 | | », en fin d'extrait)",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
       "extrait": "JKGD004 | Ablation d'un dispositif intra-utérin, par voie vaginale | 1 | 0 | |",
       "version": "version 85 applicable 15/12/2026",
@@ -188,6 +188,312 @@
       "localisation": "feuille CCAM, ligne 30767, colonne Texte",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
       "extrait": "Dans le cadre d’une affection ou la suspicion d'une affection mettant en danger la vie du patient ou l'intégrité de son organisme et entraînant la mobilisation rapide des ressources humaines et matérielles : - Réalisation d'un acte non prévu 8 heures auparavant et réalisé soit, entre 20 heures et 8 heures soit, le dimanche ou un jour férié. - Réalisation d’un acte de 8 heures à 20 heures dans un délai maximum de 6 heures après l’admission du patient dans un établissement mentionné au d de l’article L. 162-22-6 du code de la sécurité sociale.",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-3983",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 3983, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "DEQP003 | Électrocardiographie sur au moins 12 dérivations | 1 | 0 | 14,77 | 13,81",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-16491",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 16491, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "JKHD001 | Prélèvement cervicovaginal | 1 | 0 | 13,00 | 9,96",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27189",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27189, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZHA001 | Biopsie dermoépidermique, par abord direct | 1 | 0 | 21,43 | 20,49",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-22667",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 22667, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "MZHB002 | Ponction ou cytoponction d'une articulation du membre supérieur, par voie transcutanée sans guidage | 1 | 0 | 30,10 | 21,49",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-24612",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 24612, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "NZHB002 | Ponction ou cytoponction d'une articulation du membre inférieur, par voie transcutanée sans guidage | 1 | 0 | 30,10 | 23,51",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-23921",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 23921, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "MZJB001 | Évacuation de collection articulaire du membre supérieur, par voie transcutanée sans guidage | 1 | 0 | 83,60 | 83,60",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-26242",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 26242, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "NZJB001 | Évacuation de collection articulaire du membre inférieur, par voie transcutanée sans guidage | 1 | 0 | 63,00 | 48,64",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-23923",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 23923, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "MZLB001 | Injection thérapeutique d'agent pharmacologique dans une articulation ou une bourse séreuse du membre supérieur, par voie transcutanée sans guidage | 1 | 0 | 27,30 | 27,30",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-26245",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 26245, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "NZLB001 | Injection thérapeutique d'agent pharmacologique dans une articulation ou une bourse séreuse du membre inférieur, par voie transcutanée sans guidage | 1 | 0 | 32,20 | 32,20",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-21493",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 21493, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "LHLB001 | Infiltration thérapeutique d'articulation vertébrale postérieure, par voie transcutanée sans guidage | 1 | 0 | 35,70 | 35,70",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-18825",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 18825, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "JKLD001 | Pose d'un dispositif intra-utérin | 1 | 0 | 38,40 | 38,40",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-18839",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 18839, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "JKKD001 | Changement d'un dispositif intra-utérin | 1 | 0 | 38,40 | 38,40",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-18828",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 18828, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "JKGD001 | Ablation d'un dispositif intra-utérin par un matériel intra-utérin de préhension, par voie vaginale | 1 | 0 | 62,70 | 62,70",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-9900",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 9900, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "GLQP012 | Mesure de la capacité vitale lente et de l'expiration forcée, avec enregistrement [Spirométrie standard] | 1 | 0 | 41,87 | 38,80",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27477",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27477, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QAJA005 | Parage et/ou suture de plaie superficielle de la peau de la face de 3 cm à 10 cm de grand axe | 1 | 0 | 77,60 | 58,18",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27479",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27479, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QAJA002 | Parage et/ou suture de plaie superficielle de la peau de la face de plus de 10 cm de grand axe | 1 | 0 | 86,46 | 63,31",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27488",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27488, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZJA012 | Parage et/ou suture de plaie profonde de la peau et des tissus mous de 3 cm à 10 cm de grand axe, en dehors de la face et de la main | 1 | 0 | 64,29 | 54,84",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27490",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27490, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZJA001 | Parage et/ou suture de plaie profonde de la peau et des tissus mous de plus de 10 cm de grand axe, en dehors de la face et de la main | 1 | 0 | 88,68 | 68,99",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27495",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27495, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QAJA006 | Parage et/ou suture de plaie profonde de la peau et des tissus mous de la face de 3 cm à 10 cm de grand axe | 1 | 0 | 99,03 | 83,77",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27498",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27498, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QAJA012 | Parage et/ou suture de plaie profonde de la peau et des tissus mous de la face de plus de 10 cm de grand axe | 1 | 0 | 125,63 | 99,20",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-3984",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 3984, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 3983) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, P, S, U] | Facturation : ne peut pas être facturé avec un forfait de réanimation (YYYY015, YYYY020)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27470",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27470, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27469) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, R, S, U] | (ZZLP054)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27472",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27472, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27471) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, R, S, U] | (ZZLP054)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27474",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27474, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27473) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, R, S, U] | (ZZLP054)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27476",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27476, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27475) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, S, U] | (ZZLP054)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27478",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27478, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27477) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, S, U] | (ZZLP054)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27480",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27480, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27479) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, S, U] | (ZZLP054)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27487",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27487, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27486) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, S, U] | (ZZLP025)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27489",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27489, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27488) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, S, U] | (ZZLP025)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27491",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27491, colonnes Code (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27490) | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro) ; la même ligne porte, de la colonne Texte à la colonne K, l'acte d'anesthésie (activité 4) de l'acte de la ligne 27490",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[A, F, M, P, S, U, 7, 3] | anesthésie | 4 | 0 | 65,08 | 65,08",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27494",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27494, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27493) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, S, U] | (ZZLP054)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27496",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27496, colonnes Code (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27495) | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro) ; la même ligne porte, de la colonne Texte à la colonne K, l'acte d'anesthésie (activité 4) de l'acte de la ligne 27495",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[A, F, M, P, S, U, 7, 3] | anesthésie | 4 | 0 | 77,85 | 77,85",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27499",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27499, colonnes Code (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27498) | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro) ; la même ligne porte, de la colonne Texte à la colonne K, l'acte d'anesthésie (activité 4) de l'acte de la ligne 27498",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[A, F, J, K, M, P, S, T, U, O, 7, 3] | anesthésie | 4 | 0 | 82,46 | 82,46",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27507",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27507, colonnes Code (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27506) | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro) ; la même ligne porte, de la colonne Texte à la colonne K, l'acte d'anesthésie (activité 4) de l'acte de la ligne 27506",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[A, F, J, K, M, P, S, T, U, 7, 3] | anesthésie | 4 | 0 | 67,39 | 67,39",
       "version": "version 85 applicable 15/12/2026",
       "releveLe": "2026-12-07"
     }
