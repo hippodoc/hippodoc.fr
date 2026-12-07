@@ -115,7 +115,10 @@ export default function CalculetteApp() {
   return (
     <>
       <FormProvider {...methods}>
-        <section className="calc calc-ile grid lg:grid-cols-[1fr_420px] gap-6 lg:items-start overflow-x-clip print:block print:gap-0 print:px-0 print:overflow-visible">
+        {/* `ph-sensitive` : l'autocapture de PostHog compte un clic dans la calculette
+            sans en lire aucun texte (montants calculés). La page dit « Rien n'est
+            envoyé » : ne pas retirer cette classe (MIGRATION.md § 9.im). */}
+        <section className="calc calc-ile ph-sensitive grid lg:grid-cols-[1fr_420px] gap-6 lg:items-start overflow-x-clip print:block print:gap-0 print:px-0 print:overflow-visible">
           <div className="space-y-3 min-w-0 print:hidden">
             <div className="calc-barre sticky z-10 flex items-center justify-between gap-2 flex-wrap print:hidden">
               <span className="calc-sur">
@@ -249,7 +252,8 @@ export default function CalculetteApp() {
       </AlertDialog>
 
       {/* Toasts (sonner) — pas de wrapper next-themes côté Astro : suit le thème système. */}
-      <Toaster />
+      {/* Hors de l'îlot (portail) : les toasts citent des montants, même classe. */}
+      <Toaster className="ph-sensitive" />
     </>
   );
 }

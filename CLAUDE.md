@@ -1056,6 +1056,12 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   l'îlot et sur ce que Radix rend dans `<body>`. Les `.tsx` gardent leurs utilitaires ;
   leurs couleurs sont recouvertes une par une dans cette feuille : une nouvelle classe de
   couleur dans un `.tsx` s'y ajoute, sinon elle sort dans l'ancienne palette.
+  La page dit « Rien n'est envoyé » (§ 9.im). La racine de l'îlot et le `<Toaster>` portent
+  `ph-sensitive` : l'autocapture garde le clic sans aucun texte (`ph-no-capture`
+  supprimerait tout le clic). Cette classe ne masque pas les attributs : aucun montant
+  calculé dans un `aria-label`, un `title`, un `data-*` ou un `style`. Un montant affiché
+  dans un portail (bulle, liste, dialogue) reçoit `ph-sensitive` sur son contenu.
+  `verify-site.mjs` (« 4 vicies ») garde les deux classes.
   Impression (§ 9.es) : le dernier bloc de la feuille, `@media print`, le seul hors de
   `@media screen`. Il retire tout ce qui n'est ni le titre, ni les résultats, ni
   l'avertissement de fin, et met les résultats sur deux colonnes : les quatorze exemples
