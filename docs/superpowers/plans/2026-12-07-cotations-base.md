@@ -247,6 +247,11 @@ ses fixtures, `outils/cotations/consigne-fiches.md`.
   dont le défaut sort de l'intervalle ; contrôle les réponses numériques des cas par `reponseValide`.
   Une règle à quantité est « exercée » par un cas positif où sa ligne sort avec une quantité > 0,
   et un cas négatif où elle ne sort pas.
+- `Regle` (type `exclusion` seulement) gagne `plusEleve?: true` (« seul l'acte le plus élevé », carte
+  M6) : l'assembleur refuse la base si, sur une période où la règle est en vigueur et pour un secteur
+  que sa condition n'écarte pas (`secteur` lu dans `si`, sinon les deux), le tarif de `garde` est
+  plus bas que celui de `retire` ; un changement de tarif qui inverserait l'ordre arrête donc la
+  construction. Fixtures `mauvais-*` : un tarif futur qui inverse l'ordre, un secteur qui l'inverse.
 
 - [ ] **Step 1 : tests du moteur qui échouent** (`moteur.test.ts`, sur la base d'exemple étendue d'un
   code `IKX` à 0,61 € et d'une question `distance` de 0 à 300, défaut 0) :
