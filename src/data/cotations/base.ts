@@ -925,7 +925,7 @@ export const BASE: Base = {
         }
       ],
       "defaut": "a-preciser",
-      "aide": "Les IK suivent la MU ou la majoration de déplacement (MD, MDM, MDN, MDI, MDD) ; avec MN, MM ou F, pas d'IK (NGAP, article 13 C).",
+      "aide": "Les IK sont remboursées si la visite ouvre droit à la MU ou à la majoration de déplacement (NGAP, article 13 C). Avec la majoration d'urgence de nuit ou du dimanche (MN, MM, F), le texte se lit de deux façons : l'outil le dit en « À vérifier ».",
       "sources": [
         "ameli-ngap-p-29-art-14-2-3",
         "ameli-ngap-p-19-art-13-c-mu-md"
@@ -2697,15 +2697,14 @@ export const BASE: Base = {
         ]
       },
       "code": "F",
-      "raison": "Urgence choisie : sans MD, donc sans IK",
+      "raison": "Urgence choisie, le dimanche ou un jour férié",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-24-art-14-urgence",
         "ameli-ngap-p-24-art-14-nuit",
         "jo-convention-2024-06-04-p-80-art-50-2-urgence",
-        "ameli-ngap-p-29-art-14-2-3",
-        "ameli-ngap-p-19-art-13-c-mu-md"
+        "ameli-ngap-p-29-art-14-2-3"
       ]
     },
     {
@@ -8224,6 +8223,58 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-mdd-etablissement",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "etablissement"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MDD",
+      "raison": "Visite justifiée le dimanche, en établissement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-4",
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1"
+      ]
+    },
+    {
       "id": "ajout-mdd-samedi",
       "type": "ajout",
       "si": {
@@ -8269,6 +8320,55 @@ export const BASE: Base = {
         "jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2",
         "ameli-ngap-p-28-art-14-2",
         "ameli-ngap-p-29-art-14-2-1"
+      ]
+    },
+    {
+      "id": "ajout-mdd-samedi-etablissement",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "etablissement"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "samedi-aprem"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MDD",
+      "raison": "Visite justifiée le samedi, en établissement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-4",
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2"
       ]
     },
     {
@@ -8386,6 +8486,62 @@ export const BASE: Base = {
         "ameli-ngap-p-29-art-14-2-3",
         "ameli-ngap-p-24-art-14-nuit",
         "jo-convention-2024-06-04-p-80-art-50-2-urgence"
+      ]
+    },
+    {
+      "id": "ajout-mdi-etablissement",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "etablissement"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MDI",
+      "raison": "Visite justifiée en milieu de nuit, en établissement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-4",
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit"
       ]
     },
     {
@@ -9295,6 +9451,144 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-mdn-etablissement",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "etablissement"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MDN",
+      "raison": "Visite justifiée la nuit, en établissement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-4",
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
+      "id": "ajout-mdn-etablissement-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "etablissement"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MDN",
+      "raison": "Visite justifiée la nuit, en établissement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-4",
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
       "id": "ajout-mdn-soir",
       "type": "ajout",
       "si": {
@@ -9732,6 +10026,178 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-mhp-domicile-suivant",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "famille",
+              "etablissement",
+              "etablissement-au-dela"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "0-6",
+                      "6-8"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Nuit ou dimanche, hors régulation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "jo-convention-2024-06-04-p-78-art-50-1-pdsa",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ajout-mhp-domicile-suivant-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "famille",
+              "etablissement",
+              "etablissement-au-dela"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Nuit ou dimanche, hors régulation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "jo-convention-2024-06-04-p-78-art-50-1-pdsa",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
       "id": "ajout-mhp-soir",
       "type": "ajout",
       "si": {
@@ -9773,6 +10239,145 @@ export const BASE: Base = {
         "ameli-ngap-p-91-art-22-4",
         "jo-convention-2024-06-04-p-80-art-50-2-mhp",
         "jo-convention-2024-06-04-p-78-art-50-1-pdsa"
+      ]
+    },
+    {
+      "id": "ajout-mhp-teleconsultation",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "0-6",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Nuit ou dimanche, hors régulation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "jo-convention-2024-06-04-p-78-art-50-1-pdsa",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "ajout-mhp-teleconsultation-soir",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Nuit ou dimanche, hors régulation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "jo-convention-2024-06-04-p-78-art-50-1-pdsa",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
       ]
     },
     {
@@ -10106,15 +10711,14 @@ export const BASE: Base = {
         ]
       },
       "code": "MM",
-      "raison": "Urgence choisie : sans MD, donc sans IK",
+      "raison": "Urgence choisie, en milieu de nuit",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-24-art-14-urgence",
         "ameli-ngap-p-24-art-14-nuit",
         "jo-convention-2024-06-04-p-80-art-50-2-urgence",
-        "ameli-ngap-p-29-art-14-2-3",
-        "ameli-ngap-p-19-art-13-c-mu-md"
+        "ameli-ngap-p-29-art-14-2-3"
       ]
     },
     {
@@ -10334,15 +10938,14 @@ export const BASE: Base = {
         ]
       },
       "code": "MN",
-      "raison": "Urgence choisie : sans MD, donc sans IK",
+      "raison": "Urgence choisie, la nuit",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-24-art-14-urgence",
         "ameli-ngap-p-24-art-14-nuit",
         "jo-convention-2024-06-04-p-80-art-50-2-urgence",
-        "ameli-ngap-p-29-art-14-2-3",
-        "ameli-ngap-p-19-art-13-c-mu-md"
+        "ameli-ngap-p-29-art-14-2-3"
       ]
     },
     {
@@ -10400,15 +11003,14 @@ export const BASE: Base = {
         ]
       },
       "code": "MN",
-      "raison": "Urgence choisie : sans MD, donc sans IK",
+      "raison": "Urgence choisie, la nuit",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-24-art-14-urgence",
         "ameli-ngap-p-24-art-14-nuit",
         "jo-convention-2024-06-04-p-80-art-50-2-urgence",
-        "ameli-ngap-p-29-art-14-2-3",
-        "ameli-ngap-p-19-art-13-c-mu-md"
+        "ameli-ngap-p-29-art-14-2-3"
       ]
     },
     {
@@ -13808,7 +14410,7 @@ export const BASE: Base = {
       },
       "garde": "MIC",
       "retire": "MDI",
-      "raison": "Non ajoutée : voir « À vérifier »",
+      "raison": "Pas avec MSH ou MIC à domicile",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -13829,59 +14431,6 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-51-art-15-5-un-sejour"
-      ]
-    },
-    {
-      "id": "exclusion-mic-mhp-pdsa",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "un": [
-              {
-                "q": "heure",
-                "dans": [
-                  "20-21",
-                  "21-24",
-                  "0-6",
-                  "6-8"
-                ]
-              },
-              {
-                "q": "jour",
-                "egal": "dimanche-ferie"
-              },
-              {
-                "tous": [
-                  {
-                    "q": "jour",
-                    "egal": "samedi-aprem"
-                  },
-                  {
-                    "q": "heure",
-                    "dans": [
-                      "jour",
-                      "19-20"
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "MIC",
-      "retire": "MHP",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-51-art-15-5-un-sejour",
-        "ameli-ngap-p-91-art-22-4"
       ]
     },
     {
@@ -14225,7 +14774,7 @@ export const BASE: Base = {
       },
       "garde": "MSH",
       "retire": "MDI",
-      "raison": "Non ajoutée : voir « À vérifier »",
+      "raison": "Pas avec MSH ou MIC à domicile",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -14246,59 +14795,6 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-51-art-15-5-un-sejour"
-      ]
-    },
-    {
-      "id": "exclusion-msh-mhp-pdsa",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "un": [
-              {
-                "q": "heure",
-                "dans": [
-                  "20-21",
-                  "21-24",
-                  "0-6",
-                  "6-8"
-                ]
-              },
-              {
-                "q": "jour",
-                "egal": "dimanche-ferie"
-              },
-              {
-                "tous": [
-                  {
-                    "q": "jour",
-                    "egal": "samedi-aprem"
-                  },
-                  {
-                    "q": "heure",
-                    "dans": [
-                      "jour",
-                      "19-20"
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "MSH",
-      "retire": "MHP",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-51-art-15-5-un-sejour",
-        "ameli-ngap-p-91-art-22-4"
       ]
     },
     {
@@ -17071,7 +17567,7 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "hors-champ-patient-suivant-pdsa",
+      "id": "hors-champ-patient-suivant-urgence",
       "type": "hors-champ",
       "si": {
         "tous": [
@@ -17091,23 +17587,59 @@ export const BASE: Base = {
           {
             "un": [
               {
-                "q": "heure",
-                "dans": [
-                  "20-21",
-                  "21-24",
-                  "0-6",
-                  "6-8"
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
                 ]
               },
               {
-                "q": "jour",
-                "egal": "dimanche-ferie"
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
               },
               {
                 "tous": [
                   {
                     "q": "jour",
-                    "egal": "samedi-aprem"
+                    "egal": "dimanche-ferie"
                   },
                   {
                     "q": "heure",
@@ -17117,22 +17649,99 @@ export const BASE: Base = {
                     ]
                   }
                 ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "0-6",
+                      "6-8"
+                    ]
+                  }
+                ]
               }
             ]
           },
           {
             "q": "garde",
             "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
           }
         ]
       },
-      "raison": "Patient suivant d’un même déplacement, la nuit, le dimanche, un jour férié ou le samedi après-midi, hors régulation : aucun texte ne dit quelle majoration de nuit ou du dimanche suit les patients suivants (NGAP, articles 13.1 et 16). Cas non couvert.",
+      "raison": "Patient suivant d’un même déplacement, en urgence, la nuit, le dimanche ou un jour férié, hors régulation : aucun texte ne dit quelle majoration d’urgence suit les patients suivants (NGAP, articles 13.1 et 16). Cas non couvert.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-77-art-16",
         "ameli-ngap-p-23-art-13-1",
-        "ameli-ngap-p-91-art-22-4"
+        "ameli-ngap-p-24-art-14-urgence"
+      ]
+    },
+    {
+      "id": "hors-champ-patient-suivant-urgence-soir",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "famille",
+              "famille-au-dela",
+              "etablissement",
+              "etablissement-au-dela"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          }
+        ]
+      },
+      "raison": "Patient suivant d’un même déplacement, en urgence, la nuit, le dimanche ou un jour férié, hors régulation : aucun texte ne dit quelle majoration d’urgence suit les patients suivants (NGAP, articles 13.1 et 16). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-24-art-14-urgence"
       ]
     },
     {
@@ -17517,7 +18126,10 @@ export const BASE: Base = {
           },
           {
             "q": "rangDomicile",
-            "egal": "premier"
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
           },
           {
             "tous": [
@@ -17799,7 +18411,10 @@ export const BASE: Base = {
           },
           {
             "q": "rangDomicile",
-            "egal": "premier"
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
           },
           {
             "un": [
@@ -17917,7 +18532,10 @@ export const BASE: Base = {
           },
           {
             "q": "rangDomicile",
-            "egal": "premier"
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
           },
           {
             "tous": [
@@ -17971,7 +18589,10 @@ export const BASE: Base = {
           },
           {
             "q": "rangDomicile",
-            "egal": "premier"
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
           },
           {
             "tous": [
@@ -22730,6 +23351,261 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-ik-urgence-choisie-dimanche",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "urgence"
+          }
+        ]
+      },
+      "raison": "Urgence choisie pour une visite justifiée : les IK sont remboursées si la visite « ouvre droit » à la MU ou à la majoration de déplacement (NGAP, article 13 C). Lecture A : la visite justifiée ouvre ce droit, quelle que soit la majoration facturée, et l’article 14 ajoute la majoration « en plus des honoraires normaux et, le cas échéant, de l’indemnité de déplacement » : IK dues, hors de l’agglomération. Lecture B : sans majoration de déplacement facturée, pas d’IK. L’outil ne les ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-29-art-14-2-3"
+      ]
+    },
+    {
+      "id": "verification-ik-urgence-choisie-nuit",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "urgence"
+          }
+        ]
+      },
+      "raison": "Urgence choisie pour une visite justifiée : les IK sont remboursées si la visite « ouvre droit » à la MU ou à la majoration de déplacement (NGAP, article 13 C). Lecture A : la visite justifiée ouvre ce droit, quelle que soit la majoration facturée, et l’article 14 ajoute la majoration « en plus des honoraires normaux et, le cas échéant, de l’indemnité de déplacement » : IK dues, hors de l’agglomération. Lecture B : sans majoration de déplacement facturée, pas d’IK. L’outil ne les ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-29-art-14-2-3"
+      ]
+    },
+    {
+      "id": "verification-ik-urgence-choisie-nuit-milieu",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "urgence"
+          }
+        ]
+      },
+      "raison": "Urgence choisie pour une visite justifiée : les IK sont remboursées si la visite « ouvre droit » à la MU ou à la majoration de déplacement (NGAP, article 13 C). Lecture A : la visite justifiée ouvre ce droit, quelle que soit la majoration facturée, et l’article 14 ajoute la majoration « en plus des honoraires normaux et, le cas échéant, de l’indemnité de déplacement » : IK dues, hors de l’agglomération. Lecture B : sans majoration de déplacement facturée, pas d’IK. L’outil ne les ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-29-art-14-2-3"
+      ]
+    },
+    {
+      "id": "verification-ik-urgence-choisie-nuit-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "urgence"
+          }
+        ]
+      },
+      "raison": "Urgence choisie pour une visite justifiée : les IK sont remboursées si la visite « ouvre droit » à la MU ou à la majoration de déplacement (NGAP, article 13 C). Lecture A : la visite justifiée ouvre ce droit, quelle que soit la majoration facturée, et l’article 14 ajoute la majoration « en plus des honoraires normaux et, le cas échéant, de l’indemnité de déplacement » : IK dues, hors de l’agglomération. Lecture B : sans majoration de déplacement facturée, pas d’IK. L’outil ne les ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-29-art-14-2-3"
+      ]
+    },
+    {
       "id": "verification-ik-zone-montagne",
       "type": "verification",
       "si": {
@@ -22784,7 +23660,10 @@ export const BASE: Base = {
           },
           {
             "q": "rangDomicile",
-            "egal": "premier"
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
           },
           {
             "tous": [
@@ -22856,7 +23735,10 @@ export const BASE: Base = {
           },
           {
             "q": "rangDomicile",
-            "egal": "premier"
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
           },
           {
             "tous": [
@@ -22907,7 +23789,10 @@ export const BASE: Base = {
           },
           {
             "q": "rangDomicile",
-            "egal": "premier"
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
           },
           {
             "tous": [
@@ -23003,6 +23888,30 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-28-art-14-2-motif",
         "ameli-memo-visites-longues-vsp-p-2-note"
+      ]
+    },
+    {
+      "id": "verification-md-motif-heures",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "ligne": "MDN"
+          },
+          {
+            "ligne": "MDI"
+          },
+          {
+            "ligne": "MDD"
+          }
+        ]
+      },
+      "raison": "Le motif de la visite se communique au service médical, à sa demande.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2-motif",
+        "ameli-ngap-p-29-art-14-2-1"
       ]
     },
     {
@@ -23103,108 +24012,39 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "verification-mhp-teleconsultation",
+      "id": "verification-mdn-mdi-mdd-etablissement",
       "type": "verification",
       "si": {
         "tous": [
           {
             "q": "lieu",
-            "egal": "teleconsultation"
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "etablissement"
           },
           {
             "un": [
               {
-                "tous": [
-                  {
-                    "q": "heure",
-                    "dans": [
-                      "20-21",
-                      "21-24",
-                      "0-6",
-                      "6-8"
-                    ]
-                  },
-                  {
-                    "non": {
-                      "tous": [
-                        {
-                          "q": "jour",
-                          "dans": [
-                            "ouvre",
-                            "samedi-matin"
-                          ]
-                        },
-                        {
-                          "q": "heure",
-                          "egal": "20-21"
-                        }
-                      ]
-                    }
-                  }
-                ]
+                "ligne": "MDN"
               },
               {
-                "q": "jour",
-                "dans": [
-                  "samedi-aprem",
-                  "pont",
-                  "dimanche-ferie"
-                ]
+                "ligne": "MDI"
+              },
+              {
+                "ligne": "MDD"
               }
             ]
-          },
-          {
-            "ligne": "TCG"
           }
         ]
       },
-      "raison": "Téléconsultation aux horaires de la permanence des soins : la MHP vaut pour « les consultations et visites non régulées » (NGAP, article 22-4), et le texte ne dit rien de la téléconsultation. L’outil ne l’ajoute pas.",
+      "raison": "Deuxième ou troisième patient de l’établissement ? La majoration de déplacement se facture pour chaque patient, dans la limite de trois par déplacement.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-91-art-22-4",
-        "ameli-ngap-p-35-art-14-9-3-a-majorations"
-      ]
-    },
-    {
-      "id": "verification-mhp-teleconsultation-soir",
-      "type": "verification",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "teleconsultation"
-          },
-          {
-            "tous": [
-              {
-                "q": "jour",
-                "dans": [
-                  "ouvre",
-                  "samedi-matin"
-                ]
-              },
-              {
-                "q": "heure",
-                "egal": "20-21"
-              }
-            ]
-          },
-          {
-            "q": "adresse",
-            "egal": "non"
-          },
-          {
-            "ligne": "TCG"
-          }
-        ]
-      },
-      "raison": "Téléconsultation aux horaires de la permanence des soins : la MHP vaut pour « les consultations et visites non régulées » (NGAP, article 22-4), et le texte ne dit rien de la téléconsultation. L’outil ne l’ajoute pas.",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-91-art-22-4",
-        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+        "ameli-ngap-p-29-art-14-2-4",
+        "ameli-ngap-p-29-art-14-2-1"
       ]
     },
     {
@@ -24230,6 +25070,13 @@ export const BASE: Base = {
             "egal": "domicile"
           },
           {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
             "un": [
               {
                 "q": "heure",
@@ -24262,6 +25109,14 @@ export const BASE: Base = {
             ]
           },
           {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
             "un": [
               {
                 "ligne": "MSH"
@@ -24273,14 +25128,13 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "MSH ou MIC à domicile la nuit ou le dimanche : elles « ne sont pas facturables avec les majorations MDN et MDD » (NGAP, article 15.5). Ni la MDI, forme de la MDN de minuit à 6 h, ni la MHP ne sont nommées ; et sans majoration de déplacement, les IK ne sont remboursées que si la visite « ouvre droit » à la MD (article 13 C). Le texte se lit des deux façons : l’outil n’ajoute ni MDI, ni MHP, ni IK.",
+      "raison": "MSH ou MIC à domicile, visite justifiée, la nuit, le dimanche ou le samedi après-midi : elles « ne sont pas facturables avec les majorations MDN et MDD » (NGAP, article 15.5 ; la MDI est la MDN de minuit à 6 h, article 14.2, 1). Les IK sont remboursées si la visite « ouvre droit » à la majoration de déplacement (article 13 C) : la visite justifiée y ouvre droit, mais la majoration n’est pas facturable ici. Le texte se lit des deux façons : l’outil n’ajoute pas les IK.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-51-art-15-5-un-sejour",
         "ameli-ngap-p-29-art-14-2-1",
-        "ameli-ngap-p-19-art-13-c-mu-md",
-        "ameli-ngap-p-91-art-22-4"
+        "ameli-ngap-p-19-art-13-c-mu-md"
       ]
     },
     {
@@ -24562,6 +25416,64 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-p9-teleconsultation",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "pont"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ligne": "TCG"
+          }
+        ]
+      },
+      "raison": "Samedi après-midi ou jour de pont, hors régulation : la MHP vaut « aux horaires de PDSA » (NGAP, article 22-4), que fixe le cahier des charges régional. L’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-78-art-50-1-pdsa",
+        "jo-convention-2024-06-04-p-78-art-50-1-cahier",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
       "id": "verification-p9-visite",
       "type": "verification",
       "si": {
@@ -24572,7 +25484,10 @@ export const BASE: Base = {
           },
           {
             "q": "rangDomicile",
-            "egal": "premier"
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
           },
           {
             "un": [
@@ -24625,6 +25540,73 @@ export const BASE: Base = {
         "ameli-ngap-p-91-art-22-4",
         "jo-convention-2024-06-04-p-78-art-50-1-pdsa",
         "jo-convention-2024-06-04-p-78-art-50-1-cahier"
+      ]
+    },
+    {
+      "id": "verification-p9-visite-suivant",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "famille",
+              "etablissement-au-dela"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "pont"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Samedi après-midi ou jour de pont, hors régulation : la MHP vaut « aux horaires de PDSA » (NGAP, article 22-4), que fixe le cahier des charges régional. L’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-78-art-50-1-pdsa",
+        "jo-convention-2024-06-04-p-78-art-50-1-cahier",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-23-art-13-1"
       ]
     },
     {
@@ -24716,7 +25698,7 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Deux majorations possibles, qui ne se cumulent pas : l’urgence (la nuit MN ou MM, le dimanche F), sans majoration de déplacement, donc sans IK ; ou le déplacement (la nuit MDN ou MDI, le dimanche MDD), avec les IK si elles sont dues. Laquelle factures-tu ?",
+      "raison": "Deux majorations possibles, qui ne se cumulent pas : l’urgence (la nuit MN ou MM, le dimanche F) ou le déplacement (la nuit MDN ou MDI, le dimanche MDD), avec les IK si elles sont dues. Avec l’urgence, les IK se lisent de deux façons (voir « À vérifier » une fois le choix fait). Laquelle factures-tu ?",
       "priorite": 10,
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
@@ -25097,7 +26079,7 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Deux majorations possibles, qui ne se cumulent pas : l’urgence (la nuit MN ou MM, le dimanche F), sans majoration de déplacement, donc sans IK ; ou le déplacement (la nuit MDN ou MDI, le dimanche MDD), avec les IK si elles sont dues. Laquelle factures-tu ?",
+      "raison": "Deux majorations possibles, qui ne se cumulent pas : l’urgence (la nuit MN ou MM, le dimanche F) ou le déplacement (la nuit MDN ou MDI, le dimanche MDD), avec les IK si elles sont dues. Avec l’urgence, les IK se lisent de deux façons (voir « À vérifier » une fois le choix fait). Laquelle factures-tu ?",
       "priorite": 10,
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
@@ -25158,7 +26140,7 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Deux majorations possibles, qui ne se cumulent pas : l’urgence (la nuit MN ou MM, le dimanche F), sans majoration de déplacement, donc sans IK ; ou le déplacement (la nuit MDN ou MDI, le dimanche MDD), avec les IK si elles sont dues. Laquelle factures-tu ?",
+      "raison": "Deux majorations possibles, qui ne se cumulent pas : l’urgence (la nuit MN ou MM, le dimanche F) ou le déplacement (la nuit MDN ou MDI, le dimanche MDD), avec les IK si elles sont dues. Avec l’urgence, les IK se lisent de deux façons (voir « À vérifier » une fois le choix fait). Laquelle factures-tu ?",
       "priorite": 10,
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
@@ -25224,7 +26206,7 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Deux majorations possibles, qui ne se cumulent pas : l’urgence (la nuit MN ou MM, le dimanche F), sans majoration de déplacement, donc sans IK ; ou le déplacement (la nuit MDN ou MDI, le dimanche MDD), avec les IK si elles sont dues. Laquelle factures-tu ?",
+      "raison": "Deux majorations possibles, qui ne se cumulent pas : l’urgence (la nuit MN ou MM, le dimanche F) ou le déplacement (la nuit MDN ou MDI, le dimanche MDD), avec les IK si elles sont dues. Avec l’urgence, les IK se lisent de deux façons (voir « À vérifier » une fois le choix fait). Laquelle factures-tu ?",
       "priorite": 10,
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
