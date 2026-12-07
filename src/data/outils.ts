@@ -10,7 +10,7 @@
  *   et les données du site, jamais écrit à la main.
  * - `href` et `preuve` : présents si et seulement si l'outil est en ligne (contrôlé ci-dessous :
  *   la construction s'arrête sinon).
- * - Textes : tutoiement, apostrophe typographique, espace insécable (` `) avant « : ».
+ * - Textes : tutoiement, apostrophe typographique, espace insécable (`\u00a0`) avant « : », « ? » et « ! ».
  * - « En préparation » : seulement les outils dont le chantier est ouvert ; un outil en sort quand
  *   il est en ligne, ou trois mois après son entrée s'il ne l'est pas.
  * - `profils` : gardés pour le filtre « Je suis », qui reviendra vers dix outils en ligne (non

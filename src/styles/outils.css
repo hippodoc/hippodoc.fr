@@ -1,0 +1,306 @@
+/* /outils, les outils gratuits (MIGRATION.md § 9.il ; conception :
+   docs/superpowers/specs/2026-12-07-page-outils-menu-design.md, § 5). Tout sous `.ou` (le
+   <main>), servie à cette page seule. Un ciel (fil d'Ariane, titre, mascotte), une feuille sable
+   (la carte du simulateur, les groupes, la feuille de fin de liste), une feuille ciel (les
+   questions), la scène de fin. Aucune classe utilitaire. Recettes reprises : le ciel de
+   licence.css, les feuilles à lignes et les plis de accueil/Questions.astro (comme /tarifs), la
+   scène de fin de /tarifs. */
+
+.ou { overflow-wrap: break-word; }
+/* Ce qui tient ensemble (voir `tenir()` dans la page) : un bloc en ligne passe entier à la ligne
+   suivante, et ne se coupe que s'il est plus large qu'elle (texte grossi). */
+.ou .nb { display: inline-block; }
+/* Corps de texte en rem (la feuille de la DA les pose en px). */
+.ou .da-bloc { font-size: 1.0625rem; }
+.ou .lead { font-size: 1.125rem; line-height: 1.55; }
+.ou h2 { --corps: clamp(min(1.875rem, 9vw), 4vw, 3rem); }
+
+/* ───────── Le ciel ─────────
+   Il passe sous la pastille de l'en-tête et lui réserve le haut (licence.css). */
+.ou .ou-tete { position: relative; padding: 100px 0 92px; background: linear-gradient(var(--sky-1) 0, var(--sky) 460px); }
+.ou-fil { font-size: 0.90625rem; color: var(--ink-2); }
+.ou-fil ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin: 0; padding: 0; list-style: none; }
+.ou-fil a { display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0; border-radius: 6px; color: inherit; text-decoration: underline; text-decoration-color: rgba(58, 75, 120, 0.4); text-underline-offset: 4px; }
+.ou-fil a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.ou-fil [aria-current] { font-weight: var(--tb); color: var(--ink); }
+
+.ou-intro { margin-top: 18px; }
+.ou-intro > * { margin: 0; }
+.ou .ou-intro .ou-pastille { display: inline-block; margin-bottom: 14px; padding: 5px 14px; border-radius: 18px; background: var(--paper); box-shadow: var(--clay-sm); font-size: 0.84375rem; font-weight: var(--tb); line-height: 1.5; color: var(--ink); text-wrap-style: balance; }
+.ou .ou-intro h1 { --corps: var(--h1-page); text-wrap-style: balance; }
+.ou .ou-intro .lead { margin-top: 14px; text-wrap-style: balance; }
+
+/* La mascotte : à partir de 1 024 px (plus bas). */
+.ou-mascotte { display: none; pointer-events: none; }
+.ou-mascotte img { display: block; width: 100%; max-width: none; height: auto; }
+
+/* ───────── La feuille sable ─────────
+   Le simulateur, les groupes (deux colonnes à partir de 900 px), la fin de liste. */
+.ou-sable > .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px 32px; }
+.ou-sim, .ou-fin-liste { grid-column: 1 / -1; }
+
+/* La carte du simulateur : un ciel de matin, l'eau en bas, le Super-Net qui en sort devant le
+   soleil. Le texte et le bouton passent devant le décor. */
+.ou-sim { --eau: 30px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border-radius: var(--r-lg); background: linear-gradient(var(--sky-1) 0, var(--sky-2) 50%, var(--glow) 100%); box-shadow: var(--clay); }
+.ou-sim-txt { position: relative; z-index: 2; min-width: 0; padding: 26px 22px 0; }
+.ou-sim-txt > * { margin: 0; }
+.ou .ou-sim .ou-sim-sur { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; font-weight: var(--tb); line-height: 1.4; color: var(--brand); }
+.ou-sim-sur .ou-ic { flex: none; width: 20px; height: 20px; }
+.ou .ou-sim .ou-sim-t { margin-top: 8px; --corps: clamp(1.75rem, 3.2vw, 2.5rem); }
+.ou .ou-sim .ou-sim-p { margin-top: 10px; max-width: 31rem; font-size: 1.0625rem; line-height: 1.55; color: var(--ink-2); text-wrap-style: pretty; }
+.ou .ou-sim .btn { margin-top: 20px; }
+.ou .ou-sim .ou-preuve { margin-top: 12px; color: var(--ink-2); }
+
+/* L'aperçu : décor (masqué aux lecteurs d'écran). */
+.ou-sim-apercu { display: grid; min-width: 0; }
+.ou-sim-apercu p { margin: 0; }
+.ou-sim-releve { position: relative; z-index: 1; padding: 16px 20px 6px; border-radius: var(--r-md); background: var(--paper); box-shadow: var(--clay-sm); }
+.ou-sim-encaisse { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
+.ou-sim-encaisse .ou-sim-l { font-size: 0.9375rem; color: var(--ink-2); }
+.ou-sim-encaisse .ou-sim-m { --corps: 1.75rem; font-family: var(--display); font-size: var(--corps); font-weight: var(--dw); line-height: 1.15; letter-spacing: min(calc(0.66px - 0.059 * var(--corps)), calc(2.43px - 0.0851 * var(--corps))); color: var(--ink); white-space: nowrap; }
+/* La barre : le poids de chaque part (largeur écrite au rendu, `flex-grow`). Les couleurs des
+   parts de l'accueil (TroisCases.astro, FenetreProduit.astro). */
+.ou-sim-barre { display: flex; gap: 3px; height: 12px; margin-top: 12px; overflow: hidden; border-radius: var(--r-pill); }
+.ou .ou-p1 { --part: #8DB9F2; }
+.ou .ou-p2 { --part: #4F88DE; }
+.ou .ou-p3 { --part: #1F4FA8; }
+.ou-sim-barre i { flex: 0 1 0; background: var(--part); }
+.ou-sim-parts { margin: 8px 0 0; padding: 0; list-style: none; }
+.ou-sim-parts li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; font-size: 0.9375rem; line-height: 1.4; color: var(--ink-2); }
+.ou-sim-parts li + li { border-top: 1px solid var(--line); }
+.ou-sim-parts .ou-sim-l::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 4px; background: var(--part); }
+.ou-sim-parts .ou-sim-m { font-weight: var(--tb); color: var(--ink); white-space: nowrap; }
+
+/* La scène : le soleil se lève derrière le Super-Net, qui sort de l'eau. */
+.ou-sim-scene { position: relative; display: flex; align-items: flex-end; justify-content: center; min-height: 128px; }
+/* Le soleil de l'accueil, à l'échelle de la carte : `--d` son diamètre, `--a1` et `--a2` ses deux
+   halos, `--enfonce` ce que l'eau en cache sous sa moitié. Son halo s'arrête à 12 px au moins de
+   ce qui le précède (la preuve, le relevé) : contrôlé par la mesure de la page. */
+.ou-sim-soleil { --d: 192px; --a1: 18px; --a2: 42px; --enfonce: 18px; position: absolute; left: 50%; bottom: calc(var(--eau) - var(--d) / 2 - var(--enfonce)); width: var(--d); height: var(--d); margin-left: calc(var(--d) / -2); border-radius: 50%; background: radial-gradient(circle at 50% 36%, #FFE98A, #FFD03C 72%); box-shadow: 0 0 0 var(--a1) rgba(255, 214, 74, 0.26), 0 0 0 var(--a2) rgba(255, 214, 74, 0.13); }
+.ou .ou-sim .ou-sim-net { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 12px 22px calc(var(--eau) + 10px); border-radius: 22px 22px 0 0; background: var(--sun); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 0 -12px 30px -18px rgba(13, 40, 105, 0.45); color: var(--ink); }
+.ou-sim-net .ou-sim-l { font-size: 0.9375rem; font-weight: var(--tb); line-height: 1.3; }
+.ou-sim-net .ou-sim-m { --corps: 2.25rem; font-family: var(--display); font-size: var(--corps); font-weight: var(--dw); line-height: 1.1; letter-spacing: min(calc(0.66px - 0.059 * var(--corps)), calc(2.43px - 0.0851 * var(--corps))); white-space: nowrap; }
+/* L'eau, sur toute la largeur de la carte : la vague de la scène de fin, à l'échelle de la
+   carte. */
+.ou-sim-eau { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: var(--eau); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 48' preserveAspectRatio='none'%3E%3Cpath d='M0 21C45 1 135 1 180 21S315 41 360 21V48H0Z' fill='%23143782' fill-opacity='.14'/%3E%3Cpath d='M0 28C45 8 135 8 180 28S315 48 360 28V48H0Z' fill='%234F88DE'/%3E%3Cpath d='M0 28C45 8 135 8 180 28S315 48 360 28' fill='none' stroke='%238AB6F3' stroke-width='3'/%3E%3C/svg%3E") repeat-x 40px 0 / 220px 22px, linear-gradient(#4F88DE, #3D75D2) no-repeat 0 21px / 100% 100%; }
+
+/* La preuve : ce qui montre que l'outil est complet et à jour. Une coche dessinée (la police
+   n'en a pas), en petit, pour ne pas concurrencer la phrase. */
+.ou-preuve { font-size: 0.875rem; line-height: 1.45; color: var(--ink-3); text-wrap-style: balance; }
+.ou-preuve::before { content: ""; display: inline-block; width: 0.9em; height: 0.9em; margin-right: 0.4em; vertical-align: -0.1em; background: var(--brand); -webkit-mask: var(--coche) center / contain no-repeat; mask: var(--coche) center / contain no-repeat; }
+.ou { --coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4l2.7 2.7L10 3.4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* ───────── Les groupes ─────────
+   Un titre, une ligne, une feuille à lignes (accueil/Questions.astro et Guides.astro) : une
+   feuille blanche qui rogne, un filet entre deux lignes, la ligne teintée au survol, l'anneau de
+   focus tracé à l'intérieur. Le lien est sur le titre et s'étend à toute la ligne (`::after`) :
+   le nom du lien reste le titre. */
+.ou-groupe { min-width: 0; }
+.ou .ou-groupe h2, .ou .ou-fin-liste h2 { margin: 0; --corps: clamp(1.5rem, 2.4vw, 1.875rem); }
+.ou .ou-groupe .ou-groupe-l { margin: 6px 0 0; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+.ou-feuille, .ou-fin-feuille { --marge: 20px; --survol: #F4F7FE; margin: 18px 0 0; padding: 0; overflow: hidden; border-radius: 24px; background: var(--paper); box-shadow: var(--clay-sm); list-style: none; }
+.ou-prep { margin: 0; padding: 0; list-style: none; }
+.ou-ligne { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 16px; padding: 18px var(--marge); }
+/* Le filet : un trait d'un pixel en haut de la ligne, dessiné en fond pour s'arrêter aux marges
+   alors que la ligne, elle, va d'un bord à l'autre. Propriétés longues : un raccourci effacerait
+   la couleur du survol. */
+.ou-ligne + .ou-ligne, .ou-fin-bloc { background-image: linear-gradient(var(--line), var(--line)); background-repeat: no-repeat; background-position: var(--marge) 0; background-size: calc(100% - 2 * var(--marge)) 1px; }
+.ou-ligne[data-etat="en-ligne"] { transition: background-color 160ms var(--ease); }
+.ou-ligne[data-etat="en-ligne"]:hover { background-color: var(--survol); }
+.ou-ligne > .ou-ic { box-sizing: content-box; width: 22px; height: 22px; padding: 11px; border-radius: 50%; background: var(--sky-soft); color: var(--brand); }
+.ou-ligne-txt { min-width: 0; }
+.ou-ligne-txt > * { margin: 0; }
+.ou .ou-ligne .ou-ligne-t { font-size: 1.0625rem; font-weight: var(--tb); line-height: 1.35; color: var(--ink); text-decoration: none; text-wrap-style: balance; }
+.ou-ligne a.ou-ligne-t::after { content: ""; position: absolute; inset: 0; }
+.ou .ou-ligne .ou-ligne-p { margin-top: 3px; font-size: 0.96875rem; line-height: 1.45; color: var(--ink-2); text-wrap-style: pretty; }
+.ou .ou-ligne .ou-preuve { margin-top: 8px; }
+.ou-chev { flex: none; color: var(--ink); }
+/* L'anneau de la ligne, à l'intérieur (la feuille rogne ce qui dépasse), à la place de celui du
+   titre. Sans `:has()`, le titre garde le sien. */
+.ou-ligne:has(.ou-ligne-t:focus-visible) { outline: 3px solid var(--focus); outline-offset: -4px; border-radius: 16px; }
+@supports selector(:has(a)) {
+  .ou .ou-ligne .ou-ligne-t:focus-visible { outline: 0; }
+}
+
+/* ───────── La fin de liste ─────────
+   Une seule feuille : les outils en préparation (sans lien : ni chevron, ni teinte, ni main ;
+   texte en --ink-2, jamais grisé par opacité), puis la suggestion et l'article. */
+.ou-fin-liste { min-width: 0; }
+.ou-ligne-prep { grid-template-columns: minmax(0, 1fr); cursor: default; }
+.ou .ou-ligne-prep .ou-ligne-t { color: var(--ink-2); }
+.ou-fin-bloc { padding: 18px var(--marge) 12px; }
+.ou-fin-bloc > * { margin: 0; }
+.ou .ou-fin-bloc .ou-fin-t { font-size: 1.0625rem; font-weight: var(--tb); line-height: 1.35; color: var(--ink); text-wrap-style: balance; }
+.ou .ou-fin-bloc .ou-fin-p { margin-top: 3px; font-size: 0.96875rem; line-height: 1.45; color: var(--ink-2); text-wrap-style: pretty; }
+.ou-fin-lien { display: inline-flex; align-items: center; min-height: 44px; border-radius: 6px; font-weight: var(--tb); line-height: 1.35; color: var(--brand); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-wrap-style: balance; }
+.ou-fin-lien:hover { color: var(--ink); }
+
+/* ───────── Les questions ─────────
+   Une feuille ciel ; une seule feuille blanche, une ligne par question (les règles de
+   accueil/Questions.astro, recopiées comme pour /tarifs : `.qa` de da.css reste une fiche). */
+.ou .ou-ciel { background: var(--sky); }
+.ou-ciel > .wrap { display: grid; align-items: start; gap: 22px; }
+.ou .ou-ciel .band-head { margin-bottom: 0; }
+.ou-faq { --survol: #F4F7FE; min-width: 0; overflow: hidden; border-radius: 24px; background: var(--paper); box-shadow: var(--clay-sm); }
+.ou-faq .qa { --marge: 20px; margin: 0; padding: 0 var(--marge); border-radius: 0; background: none; box-shadow: none; }
+.ou-faq .qa > summary { gap: 14px; min-height: 60px; box-sizing: border-box; margin: 0 calc(-1 * var(--marge)); padding: 13px var(--marge); border-radius: 0; transition: background-color 160ms var(--ease); }
+.ou-faq .qa + .qa > summary { background-image: linear-gradient(var(--line), var(--line)); background-repeat: no-repeat; background-position: var(--marge) 0; background-size: calc(100% - 2 * var(--marge)) 1px; }
+.ou-faq .qa > summary:hover { background-color: var(--survol); }
+.ou-faq .qa > summary:focus-visible { outline-offset: -4px; border-radius: 16px; }
+.ou-faq .qa-t { min-width: 0; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.ou-faq .qa > summary > svg { width: 30px; height: 30px; padding: 6px; }
+.ou-faq .qa > summary:hover > svg { background: var(--sky-1); }
+.ou-faq .qa[open] > summary:hover > svg { background: var(--sun-hover); }
+.ou-faq .qa-in { padding: 2px 0 20px; overflow-wrap: anywhere; }
+.ou-faq .qa-in p { font-size: 1.03125rem; text-wrap-style: pretty; }
+
+/* ───────── La fin ─────────
+   La scène de /tarifs : le ciel, puis le soleil qui se lève sur l'eau du pied de page (immobile).
+   Le texte passe devant le décor, le halo commence après le dernier lien. -1 px en bas : pas de
+   filet clair au-dessus du pied. */
+.ou .fin { position: relative; z-index: 1; margin-top: -40px; margin-bottom: -1px; overflow: hidden; border-radius: var(--r-xl) var(--r-xl) 0 0; background: linear-gradient(var(--sky-1) 0, var(--sky-2) 50%, var(--glow) 100%); text-align: center; }
+.ou .fin-copy { z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 88px; }
+.ou .fin-copy > * { margin: 0; }
+.ou .fin h2 { --corps: var(--h2-fin); max-width: 17ch; }
+.ou .fin .btn { margin-top: 8px; padding-block: 8px; text-align: center; }
+.ou .fin .lead { text-wrap-style: balance; }
+.ou .horizon { position: relative; height: 190px; margin-top: 60px; --p: 300px; --th: 40px; }
+.ou .sun { position: absolute; left: 50%; bottom: -122px; width: 290px; height: 290px; margin-left: -145px; border-radius: 50%; background: radial-gradient(circle at 50% 36%, #FFE98A, #FFD03C 72%); box-shadow: 0 0 0 26px rgba(255, 214, 74, 0.26), 0 0 0 62px rgba(255, 214, 74, 0.13); }
+.ou .wave { position: absolute; left: 0; right: 0; bottom: 0; }
+.ou .w3 { height: 78px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 48' preserveAspectRatio='none'%3E%3Cpath d='M0 21C45 1 135 1 180 21S315 41 360 21V48H0Z' fill='%23143782' fill-opacity='.14'/%3E%3Cpath d='M0 28C45 8 135 8 180 28S315 48 360 28V48H0Z' fill='%234F88DE'/%3E%3Cpath d='M0 28C45 8 135 8 180 28S315 48 360 28' fill='none' stroke='%238AB6F3' stroke-width='3'/%3E%3C/svg%3E") repeat-x calc(var(--p) * 0.7) 0 / var(--p) var(--th), linear-gradient(#4F88DE, #3D75D2) no-repeat 0 calc(var(--th) - 1px) / 100% 100%; }
+.ou .w4 { height: 44px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 48' preserveAspectRatio='none'%3E%3Cpath d='M0 21C45 1 135 1 180 21S315 41 360 21V48H0Z' fill='%23143782' fill-opacity='.16'/%3E%3Cpath d='M0 28C45 8 135 8 180 28S315 48 360 28V48H0Z' fill='%232A60C4'/%3E%3Cpath d='M0 28C45 8 135 8 180 28S315 48 360 28' fill='none' stroke='%235C92E6' stroke-width='3'/%3E%3C/svg%3E") repeat-x calc(var(--p) * 0.2) 0 / var(--p) var(--th), linear-gradient(#2A60C4, #2A60C4) no-repeat 0 calc(var(--th) - 1px) / 100% 100%; }
+
+/* ───────── Paliers ───────── */
+/* Feuilles : le remplissage de l'épure de l'accueil (§ 9.eu). */
+.ou .band { padding: 76px 0 112px; }
+.ou .band-head { margin-bottom: 36px; }
+
+@media (max-width: 559px) {
+  .ou .lead { font-size: 1.0625rem; }
+  .ou .band { padding: 44px 0 72px; }
+  .ou .band-head { margin-bottom: 22px; }
+  .ou .fin-copy { padding-top: 52px; }
+  /* Le haut est compté : à 390 × 844, à l'arrivée d'un nouveau visiteur, le bouton du simulateur
+     reste au-dessus de la bannière cookies (8 px d'air sous son ombre). D'où 22 px sous la
+     pastille de l'en-tête (comme /tarifs), 28 px d'air sous le chapô, et la carte resserrée. */
+  .ou .ou-tete { padding: 92px 0 68px; }
+  .ou-intro { margin-top: 14px; }
+  .ou .ou-intro .ou-pastille { margin-bottom: 12px; }
+  .ou .ou-intro .lead { margin-top: 12px; }
+  .ou .ou-sable { padding-top: 40px; }
+  .ou-sim-txt { padding-top: 22px; }
+  .ou .ou-sim .ou-sim-t { margin-top: 6px; }
+  .ou .ou-sim .ou-sim-p { margin-top: 8px; font-size: 1rem; }
+  .ou .ou-sim .btn { margin-top: 18px; }
+  /* Les lignes : l'icône à côté du titre, la phrase et la preuve dessous, sur toute la largeur
+     (dans une colonne à part, la phrase prenait quatre lignes à 390 px, et la preuve deux). */
+  .ou-ligne[data-etat="en-ligne"] { grid-template-areas: "ic t ch" "p p ch" "pr pr ch"; gap: 0 12px; padding-block: 16px; }
+  .ou-ligne[data-etat="en-ligne"] > .ou-ligne-txt { display: contents; }
+  .ou-ligne[data-etat="en-ligne"] > .ou-ic { grid-area: ic; width: 18px; height: 18px; padding: 7px; }
+  .ou-ligne[data-etat="en-ligne"] .ou-ligne-t { grid-area: t; }
+  .ou-ligne[data-etat="en-ligne"] .ou-ligne-p { grid-area: p; margin-top: 8px; }
+  .ou-ligne[data-etat="en-ligne"] .ou-preuve { grid-area: pr; }
+  .ou-ligne[data-etat="en-ligne"] > .ou-chev { grid-area: ch; }
+}
+@media (min-width: 560px) and (max-width: 899px) {
+  .ou .band { padding: 60px 0 92px; }
+  .ou .band-head { margin-bottom: 30px; }
+}
+
+/* Téléphone : l'aperçu se réduit au Super-Net, sous le bouton (le bouton reste dans le premier
+   écran, bannière cookies affichée). */
+@media (max-width: 639px) {
+  .ou-sim-releve { display: none; }
+  .ou-sim-scene { margin-top: 36px; }
+}
+@media (max-width: 559px) {
+  .ou .ou-sim .btn { display: flex; width: 100%; }
+}
+@media (min-width: 560px) and (max-width: 759px) {
+  .ou-sim-txt { padding: 30px 30px 0; }
+}
+/* Petits téléphones : la pastille tient sur une ligne (sur deux, elle prenait toute la largeur). */
+@media (max-width: 359px) {
+  .ou .ou-intro .ou-pastille { padding-inline: 10px; }
+}
+@media (max-width: 339px) {
+  .ou .ou-intro .ou-pastille { font-size: 0.78125rem; }
+}
+/* De 640 à 759 px : l'aperçu sous le texte, le relevé à gauche, le Super-Net à droite. */
+@media (min-width: 640px) and (max-width: 759px) {
+  .ou-sim-apercu { grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr); align-items: end; gap: 24px; padding: 26px 30px 0; }
+  .ou-sim-releve { margin-bottom: calc(var(--eau) + 26px); }
+}
+/* À partir de 760 px : le texte à gauche, au milieu du ciel de la carte ; l'aperçu à droite. */
+@media (min-width: 760px) {
+  .ou-sim { --eau: 34px; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); column-gap: 32px; padding: 0 32px; }
+  .ou-sim-txt { align-self: center; padding: 36px 0 calc(var(--eau) + 36px); }
+  .ou-sim-apercu { grid-template-rows: auto 1fr; gap: 22px; padding-top: 30px; }
+  .ou-sim-scene { min-height: 160px; }
+  .ou-sim-soleil { --enfonce: 12px; }
+}
+@media (min-width: 900px) {
+  .ou .ou-tete { padding: 148px 0 124px; }
+  .ou-sable > .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; }
+  .ou-sim { --eau: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); column-gap: 64px; padding: 0 48px; border-radius: var(--r-xl); }
+  .ou-sim-txt { padding: 44px 0 calc(var(--eau) + 44px); }
+  .ou-sim-apercu { padding-top: 40px; }
+  .ou-sim-scene { min-height: 180px; }
+  .ou-sim-soleil { --d: 220px; --a1: 20px; --a2: 46px; --enfonce: 10px; }
+  .ou .ou-sim .ou-sim-net { padding: 14px 26px calc(var(--eau) + 12px); }
+  .ou-sim-net .ou-sim-m { --corps: 2.75rem; }
+  .ou-sim-eau { background-size: 300px 28px, 100% 100%; background-position: 40px 0, 0 27px; }
+  /* Deux groupes côte à côte : leurs feuilles ont la même hauteur, leurs lignes aussi (les
+     filets de l'une sont à la hauteur de ceux de l'autre). */
+  .ou-groupe { display: grid; grid-template-rows: auto auto minmax(0, 1fr); }
+  .ou-feuille { display: grid; grid-auto-rows: 1fr; }
+  .ou-feuille, .ou-fin-feuille { --marge: 24px; border-radius: var(--r-lg); }
+  .ou-ligne { padding-block: 20px; }
+  .ou .ou-ligne .ou-ligne-t { font-size: 1.125rem; }
+  .ou .ou-ligne .ou-ligne-p { font-size: 1rem; }
+  /* La fin de liste en deux colonnes : les deux outils en préparation côte à côte, puis la
+     suggestion et l'article. Un filet sous les outils, un entre les deux colonnes (comme la
+     feuille des guides de l'accueil). */
+  .ou-fin-feuille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ou-prep { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); background-image: linear-gradient(var(--line), var(--line)); background-repeat: no-repeat; background-position: var(--marge) 100%; background-size: calc(100% - 2 * var(--marge)) 1px; }
+  .ou-fin-bloc { background-image: none; padding: 20px var(--marge) 14px; }
+  .ou-prep .ou-ligne + .ou-ligne, .ou-fin-bloc + .ou-fin-bloc { background-image: linear-gradient(var(--line), var(--line)); background-position: 0 50%; background-size: 1px calc(100% - 40px); }
+  .ou-ciel > .wrap { grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 24px 56px; }
+  .ou-faq { border-radius: 28px; }
+  .ou-faq .qa { --marge: 28px; }
+  .ou-faq .qa > summary { min-height: 64px; padding-block: 14px; }
+  .ou-faq .qa-t { font-size: 1.125rem; }
+  .ou .horizon { height: 270px; margin-top: 108px; --p: 440px; --th: 54px; }
+  .ou .sun { bottom: -214px; width: 480px; height: 480px; margin-left: -240px; box-shadow: 0 0 0 40px rgba(255, 214, 74, 0.26), 0 0 0 92px rgba(255, 214, 74, 0.13); }
+  .ou .w3 { height: 112px; }
+  .ou .w4 { height: 60px; }
+}
+/* La mascotte : à partir de 1 024 px (règle de /tarifs), à droite du titre, qu'elle montre.
+   Hors du flux, rognée par la feuille sable qui remonte sur le ciel. `min-height: 0` : sans lui,
+   le moteur de Safari donne au cadre la hauteur de l'image entière (§ 9.ep). */
+@media (min-width: 1024px) {
+  .ou-intro { max-width: calc(100% - 320px); }
+  .ou-mascotte { position: absolute; right: calc(max(var(--gut), (100% - 1120px) / 2) + 24px); bottom: 0; display: block; width: 260px; aspect-ratio: 804 / 1040; min-height: 0; overflow: hidden; }
+}
+@media (min-width: 1180px) {
+  .ou-ciel > .wrap { grid-template-columns: 320px minmax(0, 1fr); column-gap: 96px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ou-chev { transition: translate 200ms var(--ease); }
+  .ou-ligne[data-etat="en-ligne"]:hover .ou-chev { translate: 3px 0; }
+}
+/* Contrastes forcés (Windows) : sans fond ni ombre, un contour rend leur forme aux cartes et aux
+   feuilles ; chaque ligne garde un trait au-dessus ; le décor disparaît. */
+@media (forced-colors: active) {
+  .ou-pastille, .ou-sim, .ou-sim-net, .ou-feuille, .ou-fin-feuille, .ou-faq { border: 1px solid CanvasText; }
+  .ou-ligne + .ou-ligne, .ou-fin-bloc { border-top: 1px solid CanvasText; }
+  .ou-faq .qa { border: 0; }
+  .ou-faq .qa + .qa { border-top: 1px solid CanvasText; }
+  .ou-preuve::before { background: CanvasText; }
+  .ou-sim-soleil, .ou-sim-eau, .ou-sim-barre, .ou-sim-parts .ou-sim-l::before, .ou .horizon { display: none; }
+}
+@media (forced-colors: active) and (min-width: 900px) {
+  .ou-prep { border-bottom: 1px solid CanvasText; }
+  .ou-fin-bloc, .ou-prep .ou-ligne + .ou-ligne { border-top: 0; }
+  .ou-prep .ou-ligne + .ou-ligne, .ou-fin-bloc + .ou-fin-bloc { border-left: 1px solid CanvasText; }
+}
