@@ -1935,12 +1935,15 @@ for (const url of urls) {
        (absolues) des éléments en ligne ;
      - le <main> n'a pas exactement un bouton jaune (`btn-brand`, celui du simulateur) ;
      - un <a> ou un <button> du <main> n'a ni `data-ph` ni `data-track` ;
-     - llms.txt ne cite pas /outils ;
+     - llms.txt ne cite pas /outils (l'adresse seulement : le contrôle ne lit pas son texte) ;
      - un article voisin d'un outil (`articlesVoisins` du registre) n'existe pas ;
      - un lien de la liste « Outils gratuits » de l'en-tête (`.hd-res-menu a`), hors /outils,
        n'a pas pour adresse celle d'un élément `data-etat="en-ligne"` de /outils (le menu ne
        mène qu'à des outils en ligne), ou la liste ne mène pas à /outils. L'en-tête est le même
-       sur toutes les pages (« 4 quater bis ») : celui de /outils suffit. */
+       sur toutes les pages (« 4 quater bis ») : celui de /outils suffit ;
+     - le titre d'un lien de cette liste (`.hd-res-t`), ou le libellé d'un lien de la colonne
+       « Outils gratuits » du pied (introuvable : échec), hors /outils, ne commence pas par le titre
+       de la ligne (ou de la carte du simulateur) de /outils qui a la même adresse. */
 {
   const avant = errors.length;
   const fichierOutils = resolve(dist, 'outils/index.html');
@@ -1965,6 +1968,8 @@ for (const url of urls) {
     };
     const enLigne = [];
     const hrefsEnLigne = new Set();
+    const titreDeLaPage = new Map(); // adresse → titre de la ligne (ou de la carte) de /outils
+    const net = (t) => texteDe(t).replace(/[\u00a0\u202f]/g, ' ').replace(/\s+/g, ' ').trim();
     let enPreparation = 0;
     for (const m of main.matchAll(/<([a-z][a-z0-9-]*)\b[^>]*\bdata-etat="([^"]*)"[^>]*>/gi)) {
       const el = elementEntier(main, m.index);
@@ -1977,6 +1982,9 @@ for (const url of urls) {
         if (!cheminsSitemap.has(chemin)) fail(`outils : la ligne « ${outil} » mène à ${href}, qui n'est pas une page du sitemap`);
         enLigne.push(`${SITE}${chemin === '/' ? '' : chemin}`);
         hrefsEnLigne.add(href);
+        const titre = el.match(/<(?:a|h2)\b[^>]*\bclass="[^"]*\bou-(?:ligne|sim)-t\b[^"]*"[^>]*>([\s\S]*?)<\/(?:a|h2)>/i)?.[1];
+        if (!titre) fail(`outils : la ligne « ${outil} » n'a pas de titre (ou-ligne-t, ou-sim-t)`);
+        else titreDeLaPage.set(href, net(titre));
       } else if (m[2] === 'en-preparation') {
         enPreparation++;
         if (/<a\b/i.test(el)) fail(`outils : la ligne « ${outil} » est en préparation et contient un lien`);
@@ -2023,6 +2031,30 @@ for (const url of urls) {
       if (!liensMenu.includes('/outils')) fail(`outils : la liste « Outils gratuits » de l'en-tête ne mène pas à /outils (${liensMenu.join(', ')})`);
       for (const href of liensMenu.filter((h) => h !== '/outils')) {
         if (!hrefsEnLigne.has(href)) fail(`outils : la liste « Outils gratuits » de l'en-tête mène à ${href}, qui n'est l'adresse d'aucun outil en ligne de /outils (${[...hrefsEnLigne].join(', ')})`);
+      }
+      // Les titres de la liste de l'en-tête reprennent ceux de /outils.
+      const menu = elementEntier(html, debutMenu);
+      for (const [, attrs, interieur] of menu.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+        const href = attrs.match(/\bhref="([^"]*)"/)?.[1];
+        if (!href || href === '/outils' || !titreDeLaPage.has(href)) continue;
+        const t = net(interieur.match(/<span\b[^>]*\bclass="hd-res-t"[^>]*>([\s\S]*?)<\/span>/i)?.[1] ?? '');
+        if (!t.startsWith(titreDeLaPage.get(href))) fail(`outils : l'en-tête titre ${href} « ${t} », /outils « ${titreDeLaPage.get(href)} » : le titre du menu doit commencer par celui de la page`);
+      }
+    }
+    // La colonne « Outils gratuits » du pied : mêmes outils, mêmes noms (le libellé peut les prolonger).
+    const debutColonne = html.search(/<h3\b[^>]*>\s*Outils gratuits\s*<\/h3>/i);
+    const finColonne = debutColonne < 0 ? -1 : html.indexOf('</ul>', debutColonne);
+    if (finColonne < 0) fail(`outils : la colonne « Outils gratuits » du pied est introuvable`);
+    else {
+      const colonne = html.slice(debutColonne, finColonne);
+      const liens = [...colonne.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
+      if (!liens.some((m) => /\bhref="\/outils"/.test(m[1]))) fail(`outils : la colonne « Outils gratuits » du pied ne mène pas à /outils`);
+      for (const [, attrs, interieur] of liens) {
+        const href = attrs.match(/\bhref="([^"]*)"/)?.[1];
+        if (!href || href === '/outils') continue;
+        const libelle = net(interieur);
+        if (!titreDeLaPage.has(href)) fail(`outils : la colonne « Outils gratuits » du pied mène à ${href} (« ${libelle} »), qui n'est l'adresse d'aucun outil en ligne de /outils`);
+        else if (!libelle.startsWith(titreDeLaPage.get(href))) fail(`outils : le pied libelle ${href} « ${libelle} », /outils « ${titreDeLaPage.get(href)} » : le libellé du pied doit commencer par le titre de la page`);
       }
     }
     if (errors.length === avant) console.log(`Outils : ${enLigne.length} en ligne, ${enPreparation} en préparation, mêmes adresses dans la page, le JSON-LD et le menu`);

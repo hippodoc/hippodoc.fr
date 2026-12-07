@@ -16949,8 +16949,11 @@ mot ; les nombres viennent des données, à la date du 7 décembre 2026) :
   remplacement fac par fac : les outils gratuits d’Hippodoc, sans compte. » (145).
 - Fil d'Ariane : Accueil › Outils gratuits. Pastille : « Gratuits · sans compte · sources
   officielles ». `<h1>` : « Tes outils de médecin, gratuits et au même endroit ». Chapô :
-  « Cotisations, impôts, déclarations, licence de remplacement : des outils faits par des
-  médecins, pour les internes, les remplaçants et les installés. »
+  « Cotisations, impôts, déclarations, licence de remplacement : des outils conçus par un
+  médecin, pour les internes, les remplaçants et les installés. »
+  Chapô corrigé après la relecture finale de la branche (« faits par des médecins » devenu
+  « conçus par un médecin ») : la page de l'équipe ne montre qu'un médecin, le fondateur, et la
+  FAQ de la page dit « fondée par un médecin remplaçant ».
 - Carte du simulateur : surtitre « Le plus utilisé » ; titre « Simulateur Super-Net » ; phrase
   « Ce qu’il te reste vraiment après URSSAF, CARMF et impôts, au RSPM ou en PAMC. Gratuit, en
   2 minutes. » ; bouton « Lancer le simulateur » ; preuve « Vérifié le 22 novembre 2026 sur les
