@@ -16842,6 +16842,54 @@ annonçait encore les deux premiers.
 - Feuille commune et feuille de l'accueil : mêmes noms qu'avant (aucun mot du composant ne crée de classe). Accueil :
   `ACCUEIL_LAST_UPDATED_ISO` au 6 décembre 2026.
 
+### 9.im La calculette n'envoie plus aucun texte à PostHog (7 décembre 2026)
+
+Constat relevé en § 9.il (page `/outils`). `/guide-declarations/calculette` dit « Tout reste dans ton navigateur.
+Rien n'est envoyé. » Le calcul est local (`src/lib/calc/dsPamc.ts`, saisies dans `localStorage`), et aucun `trackEvent`
+de la calculette ne transmet un montant (`code`, `choix`, `annee`, `id`, `context`). Mais l'autocapture de PostHog
+(`PostHog.astro` : `autocapture: true`, ni `mask_all_text` ni classe `ph-*` dans `src`) envoie le texte de l'élément
+cliqué (`$el_text`, quelle que soit la balise), et celui des boutons, liens et libellés de sa chaîne d'ancêtres
+(`$elements_chain`). Un clic sur le montant d'une fiche de résultat (`heroValue`, dans le `<button>` du pli,
+`CalculetteResults.tsx`) envoyait donc « 4 000 € ». Même cas pour « Suggérer DB = … (… €) » et pour les libellés des
+forfaits (`CalculetteForm.tsx`).
+
+- **Relevé PostHog** (`execute-sql`, 7 décembre 2026, 180 jours, `$pathname` = `/guide-declarations/calculette`) :
+  342 clics d'autocapture depuis le 1er juillet 2026, aucun montant dans leurs textes (des choix de profil, d'année,
+  de régime, de déclarant). Le risque était réel, il ne s'était pas produit.
+- **Décision du propriétaire** (7 décembre 2026) : garder la phrase et la rendre vraie dans le code, avec
+  `ph-sensitive`. La consigne de départ nommait `ph-no-capture`, mais dans posthog-js 1.413.1
+  (`autocapturePropertiesForElement`), cette classe sur l'élément ou un ancêtre supprime tout l'événement.
+  `ph-sensitive` (`shouldCaptureElement`, `@posthog/browser-common`) garde le clic (balise, classes, rang,
+  attributs) et vide le texte de l'élément et de tout ce qu'il contient.
+- **Changement** (`CalculetteApp.tsx`) : `ph-sensitive` sur la racine de l'îlot, `<section class="calc calc-ile">`, et
+  sur le `<Toaster>`. Sonner la pose sur son `<ol data-sonner-toaster>`, rendu hors de l'îlot, et les toasts citent des
+  montants (« Case DB pré-remplie : … € », « Forfait 3 % appliqué : … € »). Les autres portails (menu des exemples,
+  bulles d'aide, listes, dialogues) n'affichent que des textes fixes : non touchés, leurs clics gardent leur texte.
+- **Ce que `ph-sensitive` ne masque pas : les attributs.** Aucun attribut de l'îlot ne porte de montant (`aria-label`
+  « Aide pour … » et « Copier <code> »). Règle : aucun montant calculé dans un attribut (`aria-label`, `title`,
+  `data-*`, `style`) de la calculette ; un montant affiché dans un portail reçoit `ph-sensitive` sur son contenu.
+- **Ce qui part toujours, inchangé** : la page vue, les événements explicites (`calculette_2042_dspamc_*`,
+  `calculette_ir_estimate_opened`), et le clic lui-même, sans texte. Aucune saisie, aucun montant.
+- **Mesure** : les séries continuent. Les clics dans l'îlot perdent leur `$el_text` : « Déclarant 1 (toi) » et
+  « Déclarant 2 (conjoint·e) » (2 clics en 180 jours) ne se lisent plus par leur texte. Les choix de profil, d'année et
+  de régime sont des options de listes Radix (portail) : leur texte reste. Aucun insight connu ne filtre un clic de
+  l'îlot par son texte.
+- **Vérification** (Playwright, Chromium, build servi en local) : toutes les requêtes vers `t.hippodoc.fr` sont
+  interceptées et satisfaites sur place, rien ne part vers la production. Le test neutralise le filtre à robots de
+  posthog-js (`navigator.webdriver` et la marque « HeadlessChrome » de `navigator.userAgentData`) : sans cela, rien
+  n'est capturé. Avec un exemple chargé, un clic sur le montant de la première fiche et un sur « Tout copier » donnent
+  2 `$autocapture` sans `$el_text`, aucun texte dans `$elements_chain`, et aucun « € » dans les 7 événements envoyés.
+  Témoin : la classe retirée dans le DOM, le même clic envoie `$el_text` = « 4 000 € ».
+- **Build** : par rapport au build de `main` (`cb817d8`), seuls le HTML de `/guide-declarations/calculette` (la
+  classe) et le nom du script de l'îlot changent. Toutes les feuilles CSS gardent leur nom et leur contenu
+  (`calculette.css` et feuille commune comprises).
+- **Garde-fou** : `verify-site.mjs` (« 4 novodecies ») échoue si la page dit « Rien n'est envoyé » et que la racine
+  `.calc-ile` n'a plus `ph-sensitive`, ou si le `<Toaster>` de `CalculetteApp.tsx` la perd. Essayé : il échoue
+  quand la classe est retirée du build.
+- **À décider par le propriétaire** : la phrase reste plus large que le fait. Des mesures d'usage partent (page vue,
+  clics sans texte, année choisie), aucun chiffre du médecin. Si elle doit être exacte au mot près, la reformuler :
+  c'est un changement de contenu.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

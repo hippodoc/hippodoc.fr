@@ -1502,6 +1502,23 @@ if (!politique.includes('data-mesure="refuser"') || !politique.includes('mesure-
   fail("politique-confidentialite : le bouton d'opposition à la mesure d'audience est absent de la page rendue — l'exemption CNIL exige qu'il soit accessible");
 }
 
+/* 4 novodecies. La calculette dit « Rien n'est envoyé » (MIGRATION.md § 9.im).
+   L'autocapture de PostHog envoie le texte de l'élément cliqué : un clic sur un
+   résultat envoyait son montant. `ph-sensitive` sur la racine de l'îlot (et sur
+   la liste des toasts, rendue hors de l'îlot, qui cite des montants) garde le
+   clic sans aucun texte. Sans elle, la phrase de la page redevient fausse. */
+const calculette = readFileSync(resolve(dist, 'guide-declarations/calculette/index.html'), 'utf8');
+if (/Rien n(?:'|&#39;|’)est envoyé/.test(calculette)) {
+  const racineCalc = calculette.match(/<section class="([^"]*\bcalc-ile\b[^"]*)"/)?.[1] ?? '';
+  if (!/\bph-sensitive\b/.test(racineCalc)) {
+    fail("/guide-declarations/calculette : la racine de l'îlot (.calc-ile) n'a plus `ph-sensitive` — l'autocapture enverrait les montants cliqués, la page dit « Rien n'est envoyé »");
+  }
+  const srcCalc = readFileSync(resolve(root, 'src/components/calculette/CalculetteApp.tsx'), 'utf8');
+  if (!/<Toaster\b[^>]*className="[^"]*\bph-sensitive\b/.test(srcCalc)) {
+    fail("CalculetteApp.tsx : le <Toaster> n'a plus `ph-sensitive` — un toast cite un montant calculé, la page dit « Rien n'est envoyé »");
+  }
+}
+
 /* 4 duodecies. Crisp ne se charge qu'au clic.
    Il était autrefois injecté au premier geste du visiteur — `scroll` compris — et
    posait donc son cookie de session avant tout choix de cookies, et même après un
