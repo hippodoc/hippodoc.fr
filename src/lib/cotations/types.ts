@@ -8,13 +8,17 @@
  * Lu par Vite et par `node --test` (types effacés à l'exécution) : imports relatifs avec `.ts`,
  * `import type`, ni `enum`, ni `namespace`.
  *
- * Trois conventions que la base doit tenir (décidées le 7 décembre 2026, plan, tâche 2) :
+ * Les conventions que la base doit tenir (décidées le 7 décembre 2026, plan, tâche 2) :
  * - l'ordre de `Base.questions` est l'ordre d'affichage, et une question ne dépend que des réponses
  *   au-dessus d'elle (contexte, patient, actes, puis la sous-question de chaque acte) ;
  * - 'dateActe' et 'secteur' sont des identifiants réservés, lus par le moteur lui-même ;
- * - une base mal formée (exclusions en cycle, règle sans `code` ou sans `taux`, condition « ligne »
- *   hors d'une association ou d'une vérification) fait lever une erreur au moteur : l'assembleur la
- *   refuse avant.
+ * - l'identifiant d'une règle est unique dans toute la base (il départage deux règles de même
+ *   priorité : sans lui, le résultat dépendrait de l'ordre des règles) ;
+ * - un tarif a au plus deux décimales, un taux au plus six ; deux tarifs d'un même code et d'un même
+ *   secteur ne se chevauchent pas dans le temps ;
+ * - une base mal formée (identifiant en double, exclusions en cycle, règle sans `code` ou sans
+ *   `taux`, condition « ligne » hors d'une association ou d'une vérification) fait lever une erreur
+ *   au moteur : l'assembleur la refuse avant.
  */
 
 export type Iso = string; // 'AAAA-MM-JJ'

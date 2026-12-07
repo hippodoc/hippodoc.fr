@@ -14,9 +14,14 @@
  * - l'ordre de ses questions est l'ordre d'affichage, et une question ne dépend que des réponses
  *   au-dessus d'elle (voir `analyser`) ;
  * - 'dateActe' et 'secteur' sont réservés : le moteur les lit lui-même (`Q_DATE_ACTE`, `Q_SECTEUR`) ;
- * - le moteur lève une erreur sur une base mal formée (exclusions en cycle, règle sans `code` ou sans
- *   `taux`, condition « ligne » hors d'une association ou d'une vérification) ; l'assembleur la refuse
- *   avant.
+ * - chaque règle a un identifiant unique dans toute la base : il départage deux règles de même
+ *   priorité, et c'est ce qui rend le résultat indépendant de l'ordre des règles ;
+ * - un tarif a au plus deux décimales, un taux au plus six (l'arrondi les lit en centimes et en
+ *   millionièmes) ; deux tarifs d'un même code et d'un même secteur ne se chevauchent pas dans le
+ *   temps (s'ils le faisaient, le plus récent l'emporterait) ;
+ * - le moteur lève une erreur sur une base mal formée (identifiant de règle en double, exclusions en
+ *   cycle, règle sans `code` ou sans `taux`, condition « ligne » hors d'une association ou d'une
+ *   vérification) ; l'assembleur refuse tout cela avant, chevauchements et décimales compris.
  */
 import { evaluePartielle, questionsLues, vraie } from './conditions.ts';
 import type { Base, Code, Datee, Iso, Ligne, Question, Regle, Reponses, Resultat, Tarif, Valeur } from './types.ts';
@@ -26,7 +31,15 @@ export const Q_DATE_ACTE = 'dateActe';
 /** Le secteur ('s1', 's2') : il choisit le tarif ; utile seulement là où il change une ligne. */
 export const Q_SECTEUR = 'secteur';
 
-const estDate = (v: unknown): v is Iso => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+/** Une date ISO qui existe au calendrier (« 2026-02-31 », non), par le seul calcul sur la chaîne. */
+function estDate(v: unknown): v is Iso {
+  const m = typeof v === 'string' ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(v) : null;
+  if (!m) return false;
+  const [annee, mois, jour] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const bissextile = annee % 4 === 0 && (annee % 100 !== 0 || annee % 400 === 0);
+  const jours = [31, bissextile ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  return mois >= 1 && mois <= 12 && jour >= 1 && jour <= jours[mois - 1];
+}
 
 /**
  * En vigueur le jour `date` : statut « en-vigueur » (une valeur « prevue » ne s'applique jamais) et
@@ -113,6 +126,11 @@ interface Analyse {
  * à trois valeurs l'est pour toutes les réponses possibles.
  */
 function analyser(base: Base, reponses: Reponses): Analyse {
+  const ids = new Set<string>();
+  for (const r of base.regles) {
+    if (ids.has(r.id)) throw new Error(`Cotations : identifiant de règle en double : ${r.id}`);
+    ids.add(r.id);
+  }
   const questionDate = base.questions.find((q) => q.id === Q_DATE_ACTE);
   const donnee = reponses[Q_DATE_ACTE];
   const dateActe = estDate(donnee) ? donnee : questionDate && estDate(questionDate.defaut) ? questionDate.defaut : undefined;
@@ -182,6 +200,19 @@ const resultatVide = (dateValeurs: Iso): Resultat => ({
 });
 
 const enQuestion = (r: Regle) => ({ question: r.raison, sources: [...r.sources] });
+
+/** « À vérifier » quand « Ne pas ajouter » et les exclusions ont tout retiré. */
+const AUCUNE_LIGNE = 'Aucun code ne reste sur la ligne : voir « Ne pas ajouter ».';
+/** Un résultat où tout a été retiré (et non un tarif qui manque) : ce n'est pas une cotation. */
+const rienNeReste = (r: Resultat) => r.statut === 'non-couvert' && r.lignes.length === 0 && r.manque.length === 0;
+
+/** Ce qu'on saisit pour la ligne : une copie (la base ne bouge pas), avec le code d'association. */
+function saisieDe(c: Code, association: string | undefined): Code['saisie'] {
+  const saisie: Code['saisie'] = { ...c.saisie };
+  if (c.saisie.modificateurs) saisie.modificateurs = [...c.saisie.modificateurs];
+  if (association !== undefined) saisie.association = association;
+  return saisie;
+}
 
 /** « A1 ou A2 », « A1, A2 ou A3 ». */
 const ou = (liste: string[]) => (liste.length < 2 ? liste.join('') : `${liste.slice(0, -1).join(', ')} ou ${liste[liste.length - 1]}`);
@@ -253,6 +284,11 @@ function calculer(
       .filter((x): x is { code: string; regle: Regle } => !!x.regle),
   ].sort((a, b) => parPriorite(a.regle, b.regle));
   const gardes = presents.filter((code) => decision.get(code) === null);
+  const nePasAjouter = retires.map(({ code, regle }) => ({ code, raison: regle.raison, sources: [...regle.sources] }));
+  if (gardes.length === 0) {
+    const sources = sansDoublon(retires.flatMap(({ regle }) => regle.sources));
+    return { ...resultatVide(dateActe), nePasAjouter, aVerifier: [{ question: AUCUNE_LIGNE, sources }] };
+  }
 
   // 6. Associations et vérifications se lisent sur la ligne : une association dont l'autre acte est
   // sorti ne s'applique plus. Le code concerné prend le taux de la première règle vraie qui le vise.
@@ -292,7 +328,7 @@ function calculer(
       montant: montant / 100,
       raison: regle.raison,
       sources: sansDoublon([...regle.sources, ...(assoc?.sources ?? []), ...tarif.sources]),
-      saisie: assoc?.codeAssociation === undefined ? c.saisie : { ...c.saisie, association: assoc.codeAssociation },
+      saisie: saisieDe(c, assoc?.codeAssociation),
     });
   }
   if (manque.length > 0) return { ...resultatVide(dateActe), manque };
@@ -302,7 +338,7 @@ function calculer(
     statut: 'ok',
     lignes,
     total: total / 100,
-    nePasAjouter: retires.map(({ code, regle }) => ({ code, raison: regle.raison, sources: [...regle.sources] })),
+    nePasAjouter,
     aVerifier: lues.filter((r) => r.type === 'verification').map(enQuestion),
     alternatives: [],
     manque: [],
@@ -316,7 +352,9 @@ function calculer(
  * 2. Une règle hors-champ vraie : `hors-champ`, sa raison dans « À vérifier », aucune ligne.
  * 3. Aucune base vraie : `non-couvert`, `manque` = les questions utiles lues par les bases (fausses) ;
  *    plusieurs codes de base : un résultat par base dans `alternatives`, le résultat principal sans
- *    ligne ni total, et une question qui demande laquelle (jamais la mieux payée seule).
+ *    ligne ni total, et une question qui demande laquelle (jamais la mieux payée seule). Une
+ *    alternative où tout a été retiré tombe, deux alternatives aux mêmes lignes n'en font qu'une ;
+ *    s'il n'en reste qu'une, c'est le résultat. Chacune est nommée par ses lignes (« A1 + M1 »).
  * 4 à 8 (ajouts, « ne pas ajouter » puis exclusions, associations et vérifications lues sur la
  * ligne, tarifs) : voir `calculer`.
  */
@@ -342,15 +380,27 @@ export function coter(base: Base, reponses: Reponses): Resultat {
 
   const rang = (r: Regle) => base.codes.findIndex((c) => c.code === r.code);
   const ordre = [...bases].sort((a, b) => rang(a) - rang(b) || parPriorite(a, b));
-  const nombre = NOMBRES[ordre.length] ?? String(ordre.length);
+  const candidates = ordre.map((regle) => ({ regle, resultat: calculer(base, dateActe, effectives, regle, vraies, surLaLigne) }));
+  const lignesDe = (r: Resultat) => JSON.stringify([r.statut, r.lignes.map((l) => [l.code, l.taux, l.montant]), r.manque]);
+  const gardees: typeof candidates = [];
+  for (const a of candidates) {
+    if (rienNeReste(a.resultat) || gardees.some((g) => lignesDe(g.resultat) === lignesDe(a.resultat))) continue;
+    gardees.push(a);
+  }
+  if (gardees.length === 0) return candidates[0].resultat;
+  if (gardees.length === 1) return gardees[0].resultat;
+
+  const nom = (a: (typeof candidates)[number]) =>
+    a.resultat.lignes.length > 0 ? a.resultat.lignes.map((l) => l.code).join(' + ') : codeDe(a.regle);
+  const nombre = NOMBRES[gardees.length] ?? String(gardees.length);
   return {
     ...resultatVide(dateActe),
     aVerifier: [
       {
-        question: `${nombre} cotations possibles : ${ou(ordre.map(codeDe))}. Laquelle décrit l'acte ?`,
-        sources: sansDoublon(ordre.flatMap((r) => r.sources)),
+        question: `${nombre} cotations possibles : ${ou(gardees.map(nom))}. Laquelle décrit l'acte ?`,
+        sources: sansDoublon(gardees.flatMap((a) => a.regle.sources)),
       },
     ],
-    alternatives: ordre.map((r) => calculer(base, dateActe, effectives, r, vraies, surLaLigne)),
+    alternatives: gardees.map((a) => a.resultat),
   };
 }

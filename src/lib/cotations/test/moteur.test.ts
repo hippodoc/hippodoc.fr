@@ -6,7 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { coter, questionsUtiles, reponsesEffectives } from '../moteur.ts';
-import { questionsLues, vraie } from '../conditions.ts';
+import { evaluePartielle, questionsLues, vraie } from '../conditions.ts';
 import type { Base, Regle, Reponses } from '../types.ts';
 import { BASE_EXEMPLE as B } from './base-exemple.ts';
 
@@ -473,6 +473,137 @@ test('condition « ligne » : seulement après les exclusions', () => {
   // Une règle de base qui lirait une ligne est une base mal formée.
   const mal: Base = { ...B, regles: B.regles.map((x) => (x.id === 'base-cabinet' ? { ...x, si: { ligne: 'T1' } } : x)) };
   assert.throws(() => coter(mal, cab), /ligne/);
+});
+
+test('tarif qui finit sans successeur : plus de tarif le jour de jusquAu', () => {
+  // Revue, point 1 : `jusquAu` exclu aussi pour les tarifs. MT n'a plus de tarif au 1er juillet 2026.
+  const veille = coter(B, { ...cab, patient: 'traitant', dateActe: '2026-06-30' });
+  assert.equal(veille.statut, 'ok');
+  assert.deepEqual(codes(veille), ['A1', 'MT']);
+  assert.equal(veille.total, 33);
+  const jour = coter(B, { ...cab, patient: 'traitant', dateActe: '2026-07-01' });
+  assert.equal(jour.statut, 'non-couvert');
+  assert.deepEqual(jour.manque, ['tarif:MT']);
+  assert.deepEqual(jour.lignes, []);
+});
+
+test('le tarif du secteur passe avant celui de « tous »', () => {
+  // Revue, point 2 : M1 a un tarif « tous » (5 €) et un tarif propre au secteur 2 (4 €).
+  const m1 = (secteur: string) => coter(B, { ...cab, age: 'enfant', secteur }).lignes.find((l) => l.code === 'M1');
+  assert.equal(m1('s2')?.montant, 4);
+  assert.deepEqual(m1('s2')?.sources, ['exemple-m1', 'exemple-tarif-m1-s2']);
+  assert.equal(m1('s1')?.montant, 5);
+  assert.deepEqual(m1('s1')?.sources, ['exemple-m1', 'exemple-tarif-m1']);
+  // Le secteur change alors une ligne : la question apparaît pour un enfant, pas pour un adulte.
+  assert.ok(ids(B, { ...cab, age: 'enfant' }).includes('secteur'));
+  assert.ok(!ids(B, cab).includes('secteur'));
+});
+
+test('identifiants de règle uniques : un doublon est une erreur', () => {
+  // Revue, point 3 : le tri départage par identifiant ; deux règles du même identifiant le rendraient
+  // dépendant de l'ordre de la base.
+  const premiere = B.regles.find((x) => x.id === 'ajout-t1') as Regle;
+  const doublon: Base = { ...B, regles: [...B.regles, { ...premiere, raison: 'Autre raison' }] };
+  assert.throws(() => coter(doublon, cab), /ajout-t1/);
+  assert.throws(() => questionsUtiles(doublon, cab), /ajout-t1/);
+  assert.throws(() => reponsesEffectives(doublon, cab), /ajout-t1/);
+});
+
+test('aucun code ne reste sur la ligne → non couvert, et pourquoi', () => {
+  // Revue, point 4 : « ne pas ajouter » sur le code de base, sans autre ligne.
+  const sansA1: Base = {
+    ...B,
+    regles: [
+      ...B.regles,
+      { id: 'ne-pas-ajouter-a1', type: 'ne-pas-ajouter', si: { q: 'patient', egal: 'remplace' }, code: 'A1', raison: 'A1 fictif interdit', depuis: '2020-01-01', statut: 'en-vigueur', sources: ['exemple-sans-a1'] },
+    ],
+  };
+  const r = coter(sansA1, { ...cab, patient: 'remplace' });
+  assert.equal(r.statut, 'non-couvert');
+  assert.deepEqual(r.lignes, []);
+  assert.equal(r.total, 0);
+  assert.deepEqual(r.nePasAjouter.map((n) => n.code), ['A1', 'MT']);
+  assert.deepEqual(r.aVerifier, [
+    { question: 'Aucun code ne reste sur la ligne : voir « Ne pas ajouter ».', sources: ['exemple-sans-a1', 'exemple-ne-pas-ajouter-mt'] },
+  ]);
+  assert.deepEqual(r.manque, []);
+});
+
+test('alternatives : nommées par leurs lignes, sans doublon ni cotation vide', () => {
+  // Revue, point 4. À « double », A2 interdit : son alternative ne garde que M1.
+  const interdit = (id: string, code: string): Regle => ({
+    id, type: 'ne-pas-ajouter', si: { q: 'lieu', egal: 'double' }, code, raison: `${code} interdit ici`, depuis: '2020-01-01', statut: 'en-vigueur', sources: [`exemple-${id}`],
+  });
+  const sansA2: Base = { ...B, regles: [...B.regles, interdit('sans-a2', 'A2')] };
+  const r = coter(sansA2, { ...cab, lieu: 'double', age: 'enfant' });
+  assert.equal(r.statut, 'non-couvert');
+  assert.deepEqual(r.alternatives.map(codes), [['A1', 'M1'], ['M1']]);
+  assert.equal(r.aVerifier[0].question, "Deux cotations possibles : A1 + M1 ou M1. Laquelle décrit l'acte ?");
+  // A1 et A2 interdits : deux alternatives identiques (M1 seul), une seule reste, rendue telle quelle.
+  const sansLesDeux: Base = { ...sansA2, regles: [...sansA2.regles, interdit('sans-a1', 'A1')] };
+  const seule = coter(sansLesDeux, { ...cab, lieu: 'double', age: 'enfant' });
+  assert.equal(seule.statut, 'ok');
+  assert.deepEqual(codes(seule), ['M1']);
+  assert.deepEqual(seule.alternatives, []);
+  // A1 et A2 interdits, adulte : plus aucune ligne nulle part → non couvert, avec la raison.
+  const vide = coter(sansLesDeux, { ...cab, lieu: 'double' });
+  assert.equal(vide.statut, 'non-couvert');
+  assert.deepEqual(vide.alternatives, []);
+  assert.deepEqual(vide.lignes, []);
+  assert.equal(vide.aVerifier[0].question, 'Aucun code ne reste sur la ligne : voir « Ne pas ajouter ».');
+  // Une alternative vide tombe : seule celle de A1 reste.
+  const unSeul = coter(sansA2, { ...cab, lieu: 'double' });
+  assert.equal(unSeul.statut, 'ok');
+  assert.deepEqual(codes(unSeul), ['A1']);
+});
+
+test('date de l’acte : une vraie date du calendrier', () => {
+  // Revue, point 5 : sans horloge, par le calcul sur la chaîne.
+  for (const dateActe of ['2026-02-31', '2026-13-45', '2026-00-10', '2026-04-31', '2026-02-29', '2100-02-29', '2026-1-01']) {
+    const r = coter(B, { ...cab, dateActe });
+    assert.deepEqual([dateActe, r.statut, r.manque], [dateActe, 'non-couvert', ['dateActe']]);
+  }
+  // Des dates valides sont acceptées (en 2000, aucune règle n'est encore en vigueur : ce n'est pas la
+  // date qui manque).
+  for (const dateActe of ['2028-02-29', '2000-02-29', '2026-12-31', '2026-01-31']) {
+    const r = coter(B, { ...cab, dateActe });
+    assert.equal(r.dateValeurs, dateActe);
+    assert.ok(!r.manque.includes('dateActe'), dateActe);
+  }
+  assert.equal(coter(B, { ...cab, dateActe: '2028-02-29' }).statut, 'ok');
+});
+
+test('la saisie d’une ligne est une copie, pas celle de la base', () => {
+  // Revue, point 6.
+  const r = coter(B, dom);
+  const saisie = r.lignes[0].saisie;
+  assert.deepEqual({ ...saisie }, { modificateurs: ['X'] }); // une copie : `deepEqual` restreindrait le type
+  saisie.modificateurs?.push('Y');
+  saisie.parcours = 'Z';
+  assert.deepEqual(B.codes.find((c) => c.code === 'A2')?.saisie, { modificateurs: ['X'] });
+  assert.deepEqual(coter(B, dom).lignes[0].saisie, { modificateurs: ['X'] });
+});
+
+test('« non » sur une question inconnue reste indécise', () => {
+  // Revue, point 8 : M2 s'écrit « à domicile, et l'urgence n'est pas “non” » ; à domicile, la
+  // question « urgence » doit rester utile.
+  assert.equal(evaluePartielle({ non: { q: 'urgence', egal: false } }, {}, () => false), null);
+  assert.equal(evaluePartielle({ non: { q: 'urgence', egal: false } }, { urgence: true }, () => true), true);
+  assert.ok(ids(B, dom).includes('urgence'));
+  assert.deepEqual(codes(coter(B, { ...dom, urgence: true })), ['A2', 'M2']);
+});
+
+test('coupure « décidé » : une règle hors-champ encore indécise garde sa question', () => {
+  // Revue, point 8 : la région après le lieu. En téléconsultation, plus aucune base possible, mais
+  // la région peut encore mettre le cas hors champ : elle reste utile, puis plus rien.
+  const regionApres: Base = {
+    ...B,
+    questions: [B.questions[0], B.questions[2], B.questions[1], ...B.questions.slice(3)],
+  };
+  assert.deepEqual(regionApres.questions.slice(0, 3).map((q) => q.id), ['dateActe', 'lieu', 'region']);
+  assert.deepEqual(ids(regionApres, { ...cab, lieu: 'teleconsultation' }), ['dateActe', 'lieu', 'region']);
+  assert.equal(coter(regionApres, { ...cab, lieu: 'teleconsultation', region: 'drom' }).statut, 'hors-champ');
+  assert.deepEqual(coter(regionApres, { ...cab, lieu: 'teleconsultation' }).manque, ['lieu']);
 });
 
 test('conditions : vraie et questionsLues', () => {

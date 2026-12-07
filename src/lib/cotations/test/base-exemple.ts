@@ -10,8 +10,10 @@
  * - A1 (base au cabinet) : 25 € jusqu'au 31 décembre 2025, 30 € à partir du 1er janvier 2026, et
  *   32,50 € « prévus » au 1er juillet 2026 (jamais appliqués) ; aucun tarif avant 2024.
  * - A2 (base à domicile) : 40 € en secteur 1, 35 € en secteur 2 (le secteur ne compte qu'à domicile).
- * - M1 (enfant) 5 € ; M2 (urgence, à domicile seulement) 10 € ; une règle prévue ajouterait M2 en
- *   tout lieu.
+ * - M1 (enfant) 5 €, 4 € en secteur 2 (un tarif de secteur passe avant celui de « tous ») ; M2
+ *   (urgence, à domicile seulement, écrite avec « non » : l'urgence n'est pas « non ») 10 € ; une
+ *   règle prévue ajouterait M2 en tout lieu.
+ * - A2 porte un modificateur fictif (« X »), pour vérifier que la saisie d'une ligne est une copie.
  * - T1 47,73 €, T2 33,41 € ; T2 à 50 % avec T1 : 16,705 €, soit 16,71 € (le calcul naïf en virgule
  *   flottante donne 16,70 €).
  * - Exclusions en chaîne : T1 retire M1 (priorité 3 ; 4 à domicile, par une seconde règle), M1
@@ -19,7 +21,8 @@
  *   l'ordre des lignes).
  * - Des doublons qui ne doivent rien à l'ordre des règles : deux bases pour A1 (la plus prioritaire
  *   donne la raison), deux ajouts de M1, deux exclusions de M1 par T1, deux vérifications.
- * - MT (majoration du médecin traitant, fictive) 3 € : ajoutée au cabinet pour un patient suivi ;
+ * - MT (majoration du médecin traitant, fictive) 3 € jusqu'au 30 juin 2026, puis plus de tarif (un
+ *   tarif qui finit sans successeur) : ajoutée au cabinet pour un patient suivi ;
  *   « ne pas ajouter » pour un patient du médecin remplacé, qu'une règle l'ajoute (cabinet) ou non
  *   (domicile) ; MT retire T1.
  * - L'association de T2 et la vérification de T2 lisent les lignes (condition « ligne ») : T1 retiré,
@@ -131,7 +134,7 @@ export const BASE_EXEMPLE: Base = {
       nomenclature: 'NGAP',
       libelle: 'Visite à domicile (fictive)',
       nature: 'acte',
-      saisie: {},
+      saisie: { modificateurs: ['X'] },
       tarifs: [
         { secteur: 's1', montant: 40, depuis: '2024-01-01', statut: 'en-vigueur', sources: ['exemple-tarif-a2-s1'] },
         { secteur: 's2', montant: 35, depuis: '2024-01-01', statut: 'en-vigueur', sources: ['exemple-tarif-a2-s2'] },
@@ -143,7 +146,10 @@ export const BASE_EXEMPLE: Base = {
       libelle: 'Majoration enfant (fictive)',
       nature: 'majoration',
       saisie: {},
-      tarifs: [{ secteur: 'tous', montant: 5, depuis: '2024-01-01', statut: 'en-vigueur', sources: ['exemple-tarif-m1'] }],
+      tarifs: [
+        { secteur: 'tous', montant: 5, depuis: '2024-01-01', statut: 'en-vigueur', sources: ['exemple-tarif-m1'] },
+        { secteur: 's2', montant: 4, depuis: '2024-01-01', statut: 'en-vigueur', sources: ['exemple-tarif-m1-s2'] },
+      ],
     },
     {
       code: 'M2',
@@ -159,7 +165,7 @@ export const BASE_EXEMPLE: Base = {
       libelle: 'Majoration du médecin traitant (fictive)',
       nature: 'majoration',
       saisie: {},
-      tarifs: [{ secteur: 'tous', montant: 3, depuis: '2024-01-01', statut: 'en-vigueur', sources: ['exemple-tarif-mt'] }],
+      tarifs: [{ secteur: 'tous', montant: 3, depuis: '2024-01-01', jusquAu: '2026-07-01', statut: 'en-vigueur', sources: ['exemple-tarif-mt'] }],
     },
     {
       code: 'T1',
@@ -243,7 +249,7 @@ export const BASE_EXEMPLE: Base = {
     {
       id: 'ajout-m2-urgence-domicile',
       type: 'ajout',
-      si: { tous: [{ q: 'lieu', egal: 'domicile' }, { q: 'urgence', egal: true }] },
+      si: { tous: [{ q: 'lieu', egal: 'domicile' }, { non: { q: 'urgence', egal: false } }] },
       code: 'M2',
       raison: 'Urgence à domicile',
       depuis: DEPUIS,
