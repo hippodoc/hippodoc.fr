@@ -302,8 +302,8 @@ Trois colonnes, comme aujourd'hui (la marque passe à gauche à partir de 1 180 
   du site, parce que posthog-js garde le premier référent de la visite (souvent Google).
   La série `landing_nav_simulateur` seule baissera par construction (le lien passe de la
   barre à la liste) : elle éclaire, elle ne décide pas.
-- **Le seuil** : − 20 % sur 30 jours par rapport à la base, avec les simulations lancées qui
-  baissent aussi. Alors « Simulateur » reprend dans la barre la place de « Pour qui » (le moins
+- **Le seuil** : − 20 % sur 30 jours par rapport à la base, avec les simulations lancées sur
+  ordinateur qui baissent aussi (base : 274). Alors « Simulateur » reprend dans la barre la place de « Pour qui » (le moins
   cliqué), et quitte la liste.
 - **Après** : comparaison à 30 jours (PostHog) et à 28 et 56 jours (Search Console) ; demander
   l'indexation de `/outils` et de `/licence-remplacement` dans Search Console le jour même.
@@ -348,7 +348,7 @@ Décidée maintenant, parce que les adresses se figent dès la première page.
 10. **Les pages d'outils existantes ne changent pas** pendant ce chantier (fil d'Ariane,
     JSON-LD).
 11. **Le repli prévu** si les clics vers `/simulateur` depuis les autres pages du site, sur
-    ordinateur, baissent de 20 % (simulations en baisse aussi) : « Simulateur » à la place de
+    ordinateur, baissent de 20 % (simulations sur ordinateur en baisse aussi) : « Simulateur » à la place de
     « Pour qui » (§ 6 ; chiffre changé pendant la construction, le référent ne voyait presque
     rien).
 12. **Un lien de `/outils` vers l'article « 15 outils numériques du médecin généraliste »**, et

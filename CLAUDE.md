@@ -81,8 +81,8 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   déclarations, Licence de remplacement, Guide du remplaçant, puis « Tous les outils »
   (/outils : sous un filet, en couleur de marque, avec son chevron ; son explication nomme
   la calculette). Elle s'ouvre sous son bouton, ses titres alignés sur le mot « Outils ».
-  Elle s'écrit à la main dans `Header.astro` (`outilsItems`, libellés plus courts que ceux
-  du registre de /outils, et mesurés) ; `verify-site.mjs` (« 4 novodecies ») vérifie que
+  Elle s'écrit à la main dans `Header.astro` (`outilsItems` : les titres du registre de
+  /outils, des explications plus courtes que ses phrases, et mesurées) ; `verify-site.mjs` (« 4 novodecies ») vérifie que
   chacun de ses liens, hors /outils, mène à un outil en ligne de /outils. La FAQ et la
   calculette ne sont plus dans l'en-tête : la FAQ reste dans le pied et sur /tarifs, la
   calculette dans le pied, les pages du guide des déclarations et /outils.
@@ -97,14 +97,17 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   relevée le 7 décembre 2026), tombent à 88 ou moins (− 20 %) sur les 30 jours qui
   suivent la mise en ligne, avec les simulations sur ordinateur en baisse aussi,
   « Simulateur » reprend dans la barre la place de « Pour qui » et quitte la liste
-  (mesuré : il tient, 15 px d'air à 960 px). Ce chiffre ne se lit pas par le référent
+  (mesuré : il tient, 15 px d'air à 960 px). Si la mise en ligne a lieu après le
+  7 décembre 2026, la base se relève le jour même (requête en § 9.il) et le seuil se
+  recalcule (− 20 % de la nouvelle base). Ce chiffre ne se lit pas par le référent
   (`$referrer`) : posthog-js garde le premier référent de la visite (souvent Google).
   Tiroir (§ 9.gk, § 9.il), sous 960 px : en haut, la copie de la pastille (le mot au même
   endroit, la croix exactement à la place du bouton du menu, mêmes marges
   intérieures aux paliers de 340 et 360 px) ; la carte du simulateur (ciel et soleil) ;
   « Comment ça marche », « Pour qui », « Tarifs », « Blog » dans une feuille à lignes ;
   l'étiquette « Outils gratuits », puis les autres liens de la liste, dans son ordre et
-  avec leur explication, dans une seconde (les deux listes se tirent de `outilsItems`) ;
+  avec leur explication, dans une seconde (la liste de l'ordinateur et cette seconde
+  feuille se tirent de `outilsItems` ; la première feuille, de `navItems` et « Blog ») ;
   en bas, « Essai gratuit 30 jours » sur toute la largeur
   et « Déjà un compte ? Se connecter » (sur une ligne quand la fenêtre fait moins de
   520 px de haut). Sous 600 px, la pastille s'ouvre vers le bas (`clip-path` de la forme
@@ -295,9 +298,9 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
 - ⚠️ **Pièges du moteur de Safari** (§ 9.ep, § 9.eq). Le site se conçoit dans Chromium : ces
   écarts ne s'y voient pas, ils se vérifient dans WebKit (« Vérification avant push »).
   Un cadre `aspect-ratio` posé hors du flux (`position: absolute`) y prend la hauteur de
-  son contenu : lui donner `min-height: 0` (les six cadres de mascotte : `/faq` deux
-  fois, `/tarifs`, accueil, `/simulateur`, `/guide-declarations` ; un nouveau cadre de ce
-  genre le reçoit d'office).
+  son contenu : lui donner `min-height: 0` (les sept cadres de mascotte : `/faq` deux
+  fois, `/tarifs`, accueil, `/simulateur`, `/guide-declarations`, `/outils` ; un nouveau
+  cadre de ce genre le reçoit d'office).
   `font-variant-numeric: tabular-nums` élargit aussi l'espace dans Chromium (fonction
   `tnum` de la police), pas dans Safari : ne jamais compenser par `word-spacing` ; pour
   des chiffres alignés au milieu de mots, la face « Google Sans Flex Chiffres » de
@@ -477,8 +480,9 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
 - **Preuves** (une par ligne) : calculées depuis les constantes et les données
   (`SIMULATEUR_LAST_UPDATED_ISO`, `CONSEILS_LICENCE`, `GUIDE_REMPLACANT`, `boussoleData.ts`,
   `CALCULETTE_EXAMPLES`), jamais écrites à la main ; une adresse et une preuve si et seulement
-  si l'outil est en ligne (la construction s'arrête sinon). La calculette dit « 14 exemples
-  prêts à charger », pas « Tes montants restent dans ton navigateur » : l'autocapture de
+  si l'outil est en ligne (la construction s'arrête sinon). La calculette dit « N exemples
+  prêts à charger » (`CALCULETTE_EXAMPLES.length`, 14 au 7 décembre 2026), pas « Tes montants
+  restent dans ton navigateur » : l'autocapture de
   PostHog envoie le texte de l'élément cliqué, et un résultat de la calculette est dans un
   bouton. Une phrase qui promet que rien ne part se vérifie contre l'autocapture.
 - **« En préparation »** : seulement les outils dont le chantier est ouvert (titre et phrase,
@@ -489,30 +493,36 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   est un `btn-line` (`data-track="cta_signup_outils"`).
 - **Premier écran** : à 390 × 844, bannière cookies affichée, le bouton « Lancer le
   simulateur » est visible sans défiler (bas à 690 px, bannière à 704 ; sa preuve est sous le
-  bouton pour cela). Ne pas allonger le haut sans le remesurer. À 375 × 667 et 360 × 640, il
-  ne tient pas (les contenus seuls dépassent) : décision de contenu laissée au propriétaire.
+  bouton pour cela). Ne pas allonger le haut sans le remesurer. Il ne tient pas à 375 × 667
+  (contenus du fil d'Ariane au bouton 437 px, pastille de l'en-tête 70, ombre 5 : il ne
+  resterait que 15 px pour tous les écarts, bannière à 527) ni à 360 × 640 (les contenus,
+  la pastille et l'ombre font déjà 542 px, bannière à 500) : décision de contenu laissée au
+  propriétaire.
 - **Filtre « Je suis »** : reporté vers dix outils en ligne ; les `profils` du registre sont
   gardés pour lui, non rendus.
 - **Adresses et requêtes des outils suivants** (conception § 7, décidé avant la première
   page) : un outil sous `/outils/<outil>`, ses pages sous `/outils/<outil>/<page>` (cotations :
-  `/outils/cotations/<acte>` ; « Combien gagne un médecin ? » : une adresse par profil, pas une
-  page à onglets). Des mots français en clair, sans code, tarif, année, ni « ngap » ou « ccam » :
+  `/outils/cotations` et une page par acte, `/outils/cotations/<acte>`, à confirmer dans sa
+  conception ; « Combien gagne un médecin ? » : une adresse par profil, pas une page à
+  onglets). Des mots français en clair, sans code, tarif, année, ni « ngap » ou « ccam » :
   codes et montants vont dans le titre, le `<h1>` et le texte. Une requête visée, une page qui
   la porte : `requete` et `articlesVoisins` du registre disent la requête de chaque outil et
   les articles qui la touchent déjà, à départager avant de construire. Avant de mettre « rosp »
   dans une adresse, vérifier ce qu'en fait la convention médicale de 2024. À la première page
   `/outils/…`, son fil d'Ariane est Accueil › Outils gratuits › outil, et les outils existants
-  passent au même fil à ce moment-là (jusque-là, leur adresse, leur fil et leur JSON-LD ne
-  changent pas).
+  passent au même fil à ce moment-là. Leur adresse ne change jamais (adresses figées) ; leur
+  fil et leur JSON-LD, pas avant.
 - **Contrôle « 4 novodecies »** (`verify-site.mjs`, messages « outils : … ») : il échoue si
   /outils manque au sitemap ; si un élément `data-etat="en-ligne"` (lignes et carte du
   simulateur) n'a pas exactement un lien, vers une page du sitemap ; si une ligne
   `data-etat="en-preparation"` a un lien, ou si leur nombre n'est pas celui du registre ; si
+  un `data-etat` a une autre valeur que ces deux ; si
   l'`ItemList` du `CollectionPage` n'est pas, dans l'ordre de la page, la liste des adresses
   en ligne ; si le `<main>` n'a pas exactement un `btn-brand` ; si un `<a>` ou un `<button>`
   du `<main>` n'a ni `data-ph` ni `data-track` ; si `llms.txt` ne cite pas /outils ; si un
   article d'`articlesVoisins` n'existe pas ; si l'article
-  `outils-numeriques-indispensables-cabinet` ne renvoie pas à /outils dans son corps ; si un
+  `outils-numeriques-indispensables-cabinet` n'est pas construit, ou ne renvoie pas à /outils
+  dans son corps ; si un
   lien de la liste « Outils gratuits » de l'en-tête, hors /outils, n'est l'adresse d'aucun
   outil en ligne de la page, ou si la liste ne mène pas à /outils.
 - **Garde de construction** : le lien de fin de liste vers l'article des outils de
@@ -523,10 +533,13 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   la main (voir « Un seul en-tête, un seul pied ») ; le contrôle tient la liste de l'en-tête
   alignée sur la page. Un outil mis en ligne : son entrée du registre et son icône,
   `OUTILS_LAST_UPDATED_ISO`, puis, s'il entre dans la liste ou le pied, `Header.astro` ou
-  `Footer.astro`, `MESURE_ENTETE_PIED` et la mesure aux sept largeurs ; l'explication de
-  « Tous les outils » (« La calculette fiscale, et ceux qui arrivent ») nomme ce que la liste
-  ne montre pas : elle se relit à chaque outil. Repli du simulateur dans la barre : voir « Un
-  seul en-tête, un seul pied ».
+  `Footer.astro`, `MESURE_ENTETE_PIED` et la mesure aux sept largeurs. Se relisent aussi,
+  parce qu'ils nomment les outils à la main : l'explication de « Tous les outils » (« La
+  calculette fiscale, et ceux qui arrivent » : ce que la liste ne montre pas) ; le `title`,
+  la description et le chapô de /outils ; la deuxième réponse de sa FAQ (les outils qui
+  disent leur date de vérification) ; la ligne de /outils dans `src/pages/llms.txt.ts`. Le
+  `<h1>` reste sans « Tous » tant que la page compte cinq outils. Repli du simulateur dans
+  la barre : voir « Un seul en-tête, un seul pied ».
 - `OUTILS_LAST_UPDATED_ISO` (`src/lib/pages-lastmod.ts` : `lastmod` du sitemap et
   `dateModified` du `CollectionPage`) : date du dernier changement de la liste ou du texte de
   la page, jamais celle d'un build ; le changement de l'en-tête ne touche le `lastmod` d'aucune
@@ -1088,7 +1101,7 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   même clé que l'app). Bannière cookies incluse ; « Préférences cookies » au footer.
   Crisp ne se charge qu'à un clic explicite : sur la bulle, ou sur un lien qui porte
   `data-ouvre-chat` (§ 9.gu, § 9.gw : l'offre des internes de `/tarifs`, de l'accueil et de
-  `/faq`). Deux liens `.lien` dans une même phrase : leurs zones de toucher de 44 px se
+  `/faq` ; § 9.il : « Dis-le-nous » de `/outils`, `outils_suggestion_chat`). Deux liens `.lien` dans une même phrase : leurs zones de toucher de 44 px se
   recouvrent sur deux lignes qui se suivent (règle dans `accueil/Tarifs.astro`). Un tel
   lien garde un vrai `href` (une adresse e-mail) : c'est ce qu'il fait sans script. Ne
   jamais brancher l'ouverture du chat sur un geste passif (défilement, survol, arrivée) :

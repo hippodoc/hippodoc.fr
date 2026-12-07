@@ -16882,8 +16882,9 @@ puis celui de cette trace. Règles durables : `CLAUDE.md`, « Un seul en-tête, 
   « À propos ».
 - Liste déroulante cachée par opacité, plus par `visibility`, pour les lecteurs d'écran.
 - Les liens qui changent de place gardent leur `data-ph`.
-- Les pages d'outils existantes ne changent pas pendant ce chantier (adresse, fil d'Ariane,
-  JSON-LD).
+- Les pages d'outils existantes gardent leur fil d'Ariane et leur JSON-LD pendant ce chantier
+  (ils passeront au fil Accueil › Outils gratuits › outil avec la première page `/outils/…`) ;
+  leur adresse, figée, ne change jamais.
 - Repli prévu du simulateur (plus bas, « Base de mesure, seuil et repli »).
 - Un lien de `/outils` vers l'article « 15 outils numériques du médecin généraliste » (pour qui
   cherche des outils de consultation : la page dit ce qu'elle n'est pas), et une phrase de
@@ -16909,7 +16910,9 @@ puis celui de cette trace. Règles durables : `CLAUDE.md`, « Un seul en-tête, 
    `hauteur: 0.66, ...EN_PIED`, la règle du fichier pour la pose « par ici » (comme
    `/guide-declarations/2042-c-pro`) : sans eux, la mascotte, petite, flottait sous le halo.
 4. **Le menu ne lit pas le registre** (écart du plan à la spec § 4) : la liste de l'en-tête et la
-   colonne du pied s'écrivent dans leurs composants, aux libellés plus courts et mesurés ;
+   colonne du pied s'écrivent dans leurs composants : les titres du registre (le pied écrit
+   « Guide du remplaçant (PDF) »), et dans la liste des explications plus courtes que les
+   phrases du registre, mesurées ;
    « 4 novodecies » vérifie que chaque lien de la liste, hors `/outils`, est l'adresse d'un outil
    en ligne de la page.
 5. **Le chiffre qui décide du repli** : les clics vers `/simulateur` depuis une autre page du
@@ -17138,12 +17141,15 @@ ordinateur / téléphone. Si la mise en ligne a lieu plus tard, relancer ces req
   `verify-site.mjs` : 0 erreur, les 12 avertissements d'avant ; « Outils : 5 en ligne, 2 en
   préparation, mêmes adresses dans la page, le JSON-LD et le menu » ; « En-tête et pied :
   114 pages, mêmes liens et même mesure que l'accueil » ; 8 486 liens internes (8 257 avant le
-  nouveau menu). Chaque clause de « 4 novodecies » vue en échec sur un build modifié exprès
-  (deux liens dans une ligne, une ligne hors du sitemap, un lien en préparation, une préparation
-  sans `data-etat`, l'ordre de l'`ItemList`, un second `btn-brand`, un lien sans `data-ph`,
+  nouveau menu). Clauses de « 4 novodecies » vues en échec sur un build modifié exprès (deux
+  liens dans une ligne, une ligne hors du sitemap, un lien en préparation, une préparation sans
+  `data-etat`, l'ordre de l'`ItemList`, un second `btn-brand`, un lien sans `data-ph`,
   `llms.txt` sans `/outils`, un article voisin absent, un lien du menu vers une page qui n'est pas
-  un outil ; l'article sans lien vers `/outils` avant sa phrase), puis verte ; la garde du titre
-  de l'article, essayée de même, arrête la construction.
+  un outil ; `/outils` absente du sitemap avant la page, l'article sans lien vers `/outils` avant
+  sa phrase), puis verte ; la garde du titre de l'article, essayée de même, arrête la
+  construction. Deux clauses n'ont pas été essayées ainsi : un `data-etat` d'une autre valeur
+  que `en-ligne` et `en-preparation`, et l'article des outils numériques non construit. Liste
+  complète des clauses : `CLAUDE.md`, « Les outils gratuits ».
 - Fichiers du build, contre celui d'avant le chantier : nouveaux, `/outils` et son image de
   partage. Changés : toutes les pages, par l'en-tête, le pied et le nom de la feuille commune
   (`_astro_assets.BeZzLovz.css` devient `_astro_assets.BW61kIOb.css` : comparée bloc par bloc,
@@ -17186,7 +17192,8 @@ ordinateur / téléphone. Si la mise en ligne a lieu plus tard, relancer ces req
   l'accueil (+96 : deux liens de plus, trois libellés sur deux lignes), 1 109 puis 1 205 sur
   `/tarifs` ; à 1 180 px, 488 puis 532.
 - Page en cours : le bouton porte `is-current` sur 42 pages (`/outils`, `/simulateur`, `/guide`,
-  `/guide-declarations` et ses trois pages filles, `/licence-remplacement` et ses 33 fiches ; 69
+  `/guide-declarations` et ses quatre pages filles, calculette comprise, `/licence-remplacement`
+  et ses 33 fiches ; 69
   avant, quand « Ressources » couvrait le blog) ; « Blog » sur les articles et les pages de thème ;
   un seul par page ; soulignés en contrastes forcés.
 - WebKit (WebKitGTK 2.52) : liste au survol et au focus à 1 280 px, verre de la pastille peint,
