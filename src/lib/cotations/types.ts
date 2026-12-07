@@ -17,8 +17,8 @@
  * - un tarif a au plus deux décimales, un taux au plus six ; deux tarifs d'un même code et d'un même
  *   secteur ne se chevauchent pas dans le temps ;
  * - une base mal formée (identifiant en double, exclusions en cycle, règle sans `code` ou sans
- *   `taux`, condition « ligne » hors d'une association ou d'une vérification) fait lever une erreur
- *   au moteur : l'assembleur la refuse avant.
+ *   `taux`, condition « ligne » hors d'une association ou d'une vérification, quantité lue sur une
+ *   question qui n'est pas un nombre) fait lever une erreur au moteur : l'assembleur la refuse avant.
  */
 
 export type Iso = string; // 'AAAA-MM-JJ'
@@ -42,7 +42,12 @@ export interface Datee { depuis: Iso; jusquAu?: Iso; statut: 'en-vigueur' | 'pre
  * (bornes comprises, entières ; elle seule les porte) ; son défaut est entre les deux.
  */
 export interface Question { id: string; libelle: string; type: 'choix' | 'oui-non' | 'date' | 'actes' | 'nombre';
-  options?: { valeur: string; libelle: string }[]; min?: number; max?: number; defaut: Valeur; aide?: string; sources: string[] }
+  /** Pour `choix` et `actes` seulement. */
+  options?: { valeur: string; libelle: string }[];
+  /** Pour `nombre` seulement, et alors tous deux : les bornes entières, comprises. */
+  min?: number;
+  max?: number;
+  defaut: Valeur; aide?: string; sources: string[] }
 
 /**
  * Une condition sur les réponses. `egal` : même valeur (une liste : mêmes éléments, sans ordre) ;

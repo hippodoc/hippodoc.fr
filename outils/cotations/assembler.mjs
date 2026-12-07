@@ -39,6 +39,14 @@
  * - une règle à quantité est exercée par un cas où sa ligne sort (quantité positive) et un cas où elle
  *   ne sort pas ;
  * - `plusEleve` : le tarif du code gardé n'est jamais plus bas que celui du code retiré (carte, M6).
+ * Tâche 5, famille 1 :
+ * - un montant rond se lit aussi quand il forme à lui seul une cellule d'un extrait de ligne de tableau
+ *   (cellules séparées par « | ») et que la localisation du relevé dit « en euros » (le titre du
+ *   tableau ou l'intitulé de la colonne) : RQD, « 10 » au Journal officiel ;
+ * - le défaut d'une question « nombre » ne dépasse ni l'abattement d'une règle à quantité qui la lit,
+ *   ni un seuil `plusDe` posé sur elle (un défaut n'ajoute jamais d'argent) ;
+ * - deux ajouts d'un même code à des quantités différentes ne peuvent pas être vrais ensemble ;
+ * - l'abattement ne se lit pas dans un numéro d'article ou de page (« Article 41 », « p. 19 »).
  *
  * L'ordre du travail (une fonction par étape) : registre, relevés, fiches (questions, codes,
  * règles), contrôles entre les règles (« ne pas ajouter » une base, cycles, « seul l'acte le plus
@@ -118,6 +126,9 @@ const MOTS_INTERDITS = [
   /augmente[rz]? (?:tes|vos) (?:revenus|honoraires|gains)/iu,
 ];
 
+/** Ce que dit le refus d'un défaut de question « nombre » qui ouvrirait une ligne sans réponse. */
+const UN_DEFAUT = "un défaut n'ajoute jamais d'argent";
+
 /** Ce que dit le refus d'un montant qu'aucun extrait n'écrit (règle 2 de la consigne de relevé). */
 const REGLE_2 = "un montant se relève là où il est écrit, jamais calculé d'un coefficient (consigne-releve.md, règle 2)";
 
@@ -168,7 +179,8 @@ function canonique(entier, decimal = '') {
 /**
  * Les nombres d'un extrait, en entier seulement : ni collés à une lettre (« DEQP003 », « C30 », « 1er »),
  * ni à un autre chiffre, ni coupés d'une virgule (« 12,73 » n'est pas dans « 112,73 »). Milliers
- * séparés par une espace (« 1 250,00 »). Chacun avec sa valeur, s'il a des décimales, et ce qui suit.
+ * séparés par une espace (« 1 250,00 »). Chacun avec sa valeur, s'il a des décimales, ce qui le
+ * précède et ce qui le suit.
  */
 function nombresDe(extrait) {
   const texte = espacesNormalisees(extrait);
@@ -176,28 +188,49 @@ function nombresDe(extrait) {
   return [...texte.matchAll(motif)].map((m) => ({
     valeur: canonique(m[1], m[2]),
     avecDecimales: m[2] !== undefined,
+    avant: texte.slice(0, m.index),
     suite: texte.slice(m.index + m[0].length),
   }));
 }
 
+/** Un nombre entier seul (« 10 », « 1 250 »), milliers séparés par une espace. */
+const NOMBRE_SEUL = /^(\d{1,3}(?: \d{3})+|\d+)$/;
+
 /**
  * Le montant est-il écrit dans l'extrait ? Un montant à centimes (14,26) s'y lit comme nombre entier ;
  * un montant rond (30) seulement avec ses décimales (« 30,00 », « 30,0 ») ou suivi de « € » ou
- * d'« euros » : « 30 jours » ou « article 30 » ne le fondent pas.
+ * d'« euros » : « 30 jours » ou « article 30 » ne le fondent pas. Ou encore quand il forme à lui seul
+ * une cellule d'un extrait de ligne de tableau (cellules séparées par « | », consigne-releve.md,
+ * règle 4) et que la `localisation` du relevé dit « en euros » (titre du tableau ou intitulé de
+ * colonne) : « RQD … | 10 | 12 » sous « Tarifs en vigueur en euros ».
  */
-export function contientMontant(extrait, montant) {
+export function contientMontant(extrait, montant, localisation = '') {
   const cherche = canonique(...montant.toFixed(2).split('.'));
   const rond = Number.isInteger(montant);
-  return nombresDe(extrait).some((n) => n.valeur === cherche && (!rond || n.avecDecimales || /^ ?(?:€|euros?(?!\p{L}))/iu.test(n.suite)));
+  if (nombresDe(extrait).some((n) => n.valeur === cherche && (!rond || n.avecDecimales || /^ ?(?:€|euros?(?!\p{L}))/iu.test(n.suite)))) return true;
+  return rond && celluleEnEuros(extrait, localisation, cherche);
 }
+
+/** Une cellule de l'extrait (tableau « en euros » d'après la localisation) n'est-elle que ce nombre ? */
+function celluleEnEuros(extrait, localisation, cherche) {
+  if (!extrait.includes('|') || typeof localisation !== 'string' || !contientLibelle(localisation, 'en euros')) return false;
+  return extrait.split('|').some((cellule) => {
+    const m = NOMBRE_SEUL.exec(espacesNormalisees(cellule).trim());
+    return m !== null && canonique(m[1]) === cherche;
+  });
+}
+
+/** Ce qui précède un numéro d'article ou de page, pas un abattement (« Article 41 », « art. 2 », « p. 19 »). */
+const APRES_UN_RENVOI = /(?<!\p{L})(?:articles?|art\.|p\.) ?$/iu;
 
 /**
  * Le nombre entier est-il écrit dans l'extrait, sans décimales (l'abattement d'une quantité : « sous
- * déduction de 2 kilomètres ») ? Les nombres se lisent comme les montants (`nombresDe`).
+ * déduction de 2 kilomètres ») ? Les nombres se lisent comme les montants (`nombresDe`) ; un nombre
+ * qui suit « Article », « article », « art. » ou « p. » est un renvoi, pas un abattement.
  */
 export function contientEntier(extrait, n) {
   const cherche = canonique(String(n));
-  return nombresDe(extrait).some((x) => !x.avecDecimales && x.valeur === cherche);
+  return nombresDe(extrait).some((x) => !x.avecDecimales && x.valeur === cherche && !APRES_UN_RENVOI.test(x.avant));
 }
 
 /** Le taux est-il écrit dans l'extrait, en pourcentage (0,5 : « 50 % », « 50% », « 50 pour cent ») ? */
@@ -773,7 +806,7 @@ function tarifsBons(ctx, c, item) {
     // Au moins un relevé de rang 1 à 3 écrit le montant ; les autres peuvent dater le tarif (une
     // entrée en vigueur, un report).
     const fondent = fondateurs(sources);
-    if (decimalesBonnes && fondent.length > 0 && !fondent.some((x) => contientMontant(x.releve.extrait, t.montant))) {
+    if (decimalesBonnes && fondent.length > 0 && !fondent.some((x) => contientMontant(x.releve.extrait, t.montant, x.releve.localisation))) {
       tarifBon = ctx.refus(ouTarif, `montant ${nombreFr(t.montant)} absent des extraits de ses relevés de rang 1 à 3 (${nommes(fondent)}) : ${REGLE_2}`);
     }
     if (tarifBon) valides.push(t);
@@ -873,6 +906,7 @@ function quantiteBonne(ctx, r, ou, declarees, valides, sources) {
   if (!declarees.has(x.q)) bon = ctx.refus(ou, `question non déclarée ${g(x.q)} (quantite)`);
   else if (!question) bon = false; // la question est refusée : son type ne se lit pas
   else if (question.type !== 'nombre') bon = ctx.refus(ou, `quantite lit ${g(x.q)}, une question ${g(question.type)} : il faut une question ${g('nombre')}`);
+  else if (question.defaut > x.moins) bon = ctx.refus(ou, `le défaut de ${g(x.q)} (${question.defaut}) dépasse l'abattement (moins ${x.moins}) : ${UN_DEFAUT}`);
   const fondent = fondateurs(sources);
   if (fondent.length > 0 && !fondent.some((s) => contientEntier(s.releve.extrait, x.moins))) {
     bon = ctx.refus(ou, `moins ${x.moins} (quantite) absent des extraits de ses relevés de rang 1 à 3 (${nommes(fondent)}) : l'abattement s'y lit en nombre entier`);
@@ -903,15 +937,28 @@ function conditionBonne(ctx, r, ou, typeBon, declarees, valides, codesDeclares) 
     if (!question) bon = false; // la question est refusée : ses valeurs ne se lisent pas
     else if ('plusDe' in f && question.type !== 'nombre') bon = ctx.refus(ou, `plusDe sur ${g(f.q)}, une question ${g(question.type)} : il faut une question ${g('nombre')}`);
     else if (!valeurPossible(f, question)) bon = ctx.refus(ou, `valeur impossible pour la question ${g(f.q)} : ${JSON.stringify(f)}`);
+    else if ('plusDe' in f && question.defaut > f.plusDe) bon = ctx.refus(ou, `le défaut de ${g(f.q)} (${question.defaut}) dépasse le seuil (plusDe ${f.plusDe}) : ${UN_DEFAUT}`);
   }
   return bon;
 }
 
 // ——— 4. Entre les règles ———
 
-/** « Ne pas ajouter » un code qu'une règle de base met sur la ligne ; exclusions en cycle. */
+/**
+ * « Ne pas ajouter » un code qu'une règle de base met sur la ligne ; exclusions en cycle ; deux ajouts
+ * d'un même code à des quantités différentes qui peuvent être vrais ensemble (le moteur ne garde
+ * qu'une ligne par code, celle de la première règle : la quantité dépendrait de l'ordre des règles).
+ */
 function verifierEntreRegles(ctx, reglesValides, questionsValides) {
   const fichierDe = new Map(reglesValides.map((x) => [x.valeur.id, x.fichier]));
+  const ajouts = reglesValides.map((x) => x.valeur).filter((r) => r.type === 'ajout').sort((a, b) => comparer(a.id, b.id));
+  const quantiteLue = (r) => (r.quantite ? JSON.stringify([r.quantite.q, r.quantite.moins, r.quantite.allerRetour]) : '');
+  for (const [i, a] of ajouts.entries()) {
+    for (const b of ajouts.slice(i + 1)) {
+      if (a.code !== b.code || quantiteLue(a) === quantiteLue(b) || !peuventEtreVraiesEnsemble([a, b], questionsValides)) continue;
+      ctx.signaler(`ajouts du code ${a.code} à des quantités différentes, qui peuvent être vrais ensemble (une seule ligne : laquelle ?) : ${[a, b].map((r) => `règle ${g(r.id)} (${fichierDe.get(r.id)})`).join(', ')}`);
+    }
+  }
   const bases = reglesValides.map((x) => x.valeur).filter((r) => r.type === 'base').sort((a, b) => comparer(a.id, b.id));
   for (const { valeur: r, fichier } of reglesValides) {
     if (r.type !== 'ne-pas-ajouter') continue;

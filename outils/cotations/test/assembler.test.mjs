@@ -9,7 +9,9 @@
  *   temporaire, pose par-dessus les fichiers de `mauvais-*`, retire les chemins que liste son
  *   éventuel `supprimer.json`, puis attend exactement UN refus, celui du tableau `REFUS` ;
  * - `bon-quantite/` (tâche 4b) : `bon/` plus une question « nombre » et une règle à quantité (une
- *   indemnité fictive au kilomètre), exercées par leurs cas ; accepté comme `bon/`.
+ *   indemnité fictive au kilomètre), exercées par leurs cas ; accepté comme `bon/` ;
+ * - `bon-tableau/` (tâche 5) : `bon/` plus un code dont le tarif rond (« 10 ») est une cellule
+ *   entière d'une ligne de tableau, dans un relevé dont la localisation dit « en euros ».
  */
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -119,6 +121,11 @@ const REFUS = {
   'mauvais-plus-eleve-tarif-futur': [{ sansCas: true }, `cotations : règle « exclusion-q14-m1 » (${F}) : plusEleve : « Q14 » (gardé, 5,50 €) vaut moins que « M1 » (retiré, 6,00 €) le 2026-07-01 en secteur 1`],
   'mauvais-plus-eleve-secteur': [{ sansCas: true }, `cotations : règle « exclusion-v1-q15 » (${F}) : plusEleve : « V1 » (gardé, 35,00 €) vaut moins que « Q15 » (retiré, 36,00 €) le 2026-01-01 en secteur 2`],
   'mauvais-plus-eleve-garde-sans-tarif': [{ sansCas: true }, `cotations : règle « exclusion-q14-m1 » (${F}) : plusEleve : « Q14 » (gardé) n'a pas de tarif le 2026-04-01 en secteur 1, et « M1 » (retiré) en a un (5,00 €)`],
+  // Tâche 5 : montant rond d'une cellule de tableau « en euros » ; mineurs reportés de la tâche 4b.
+  'mauvais-montant-cellule-sans-euros': [{ sansCas: true }, `cotations : code « Q21 », tarif 1 (${F}) : montant 10 absent des extraits de ses relevés de rang 1 à 3 (« exemple-texte-officiel-annexe-2-q21 ») : ${REGLE_2}`],
+  'mauvais-montant-hors-cellule': [{ sansCas: true }, `cotations : code « Q22 », tarif 1 (${F}) : montant 10 absent des extraits de ses relevés de rang 1 à 3 (« exemple-texte-officiel-annexe-3-q22 ») : ${REGLE_2}`],
+  'mauvais-nombre-defaut-au-dela-moins': [{ sansCas: true }, `cotations : règle « ajout-ikx-defaut » (${F}) : le défaut de « distance » (3) dépasse l'abattement (moins 2) : un défaut n'ajoute jamais d'argent`],
+  'mauvais-quantites-differentes': [{ sansCas: true }, `cotations : ajouts du code IKX à des quantités différentes, qui peuvent être vrais ensemble (une seule ligne : laquelle ?) : règle « ajout-ikx-a-pied » (${F}), règle « ajout-ikx-aller-retour » (${F})`],
 };
 
 test('chaque fixture mauvais-* a son refus attendu, et réciproquement', () => {
@@ -290,6 +297,9 @@ const VARIANTES = [
   ['quantite sur une question non déclarée', (d) => writeFileSync(join(d, F), JSON.stringify({ regles: [regle4b({ id: 'ajout-mt-quantite', type: 'ajout', si: { q: 'lieu', egal: 'domicile' }, code: 'MT', quantite: { q: 'distance', moins: 2, allerRetour: true }, raison: 'Patient suivi, à domicile' })] })), `cotations : règle « ajout-mt-quantite » (${F}) : question non déclarée « distance » (quantite)`],
   ['plusEleve à false', (d) => writeFileSync(join(d, F), JSON.stringify({ regles: [regle4b({ id: 'exclusion-v1-a1', type: 'exclusion', si: { toujours: true }, garde: 'V1', retire: 'A1', plusEleve: false, raison: "Seul l'acte le plus élevé est facturé" })] })), `cotations : règle « exclusion-v1-a1 » (${F}) : plusEleve doit être true (sinon, ne pas l'écrire)`],
   ['plusEleve hors d\'une exclusion', (d) => writeFileSync(join(d, F), JSON.stringify({ regles: [regle4b({ id: 'ajout-mt-plus-eleve', type: 'ajout', si: { q: 'lieu', egal: 'domicile' }, code: 'MT', plusEleve: true, raison: 'Patient suivi, à domicile' })] })), `cotations : règle « ajout-mt-plus-eleve » (${F}) : « plusEleve » ne sert pas à une règle « ajout »`],
+  // Tâche 5 (mineurs reportés de la tâche 4b).
+  ['défaut au-delà d\'un seuil plusDe : la condition serait vraie sans réponse', (d) => writeFileSync(join(d, F), JSON.stringify({ questions: [{ ...DISTANCE, defaut: 3 }], regles: [regle4b({ id: 'verification-loin', type: 'verification', si: { q: 'distance', plusDe: 2 }, raison: 'Le trajet est-il le plus court ?' })] })), `cotations : règle « verification-loin » (${F}) : le défaut de « distance » (3) dépasse le seuil (plusDe 2) : un défaut n'ajoute jamais d'argent`],
+  ['abattement lu dans le numéro de l\'article : ne compte pas', (d) => writeFileSync(join(d, F), JSON.stringify({ questions: [DISTANCE], regles: [regle4b({ id: 'ajout-mt-quarante-et-un', type: 'ajout', si: { q: 'lieu', egal: 'domicile' }, code: 'MT', quantite: { q: 'distance', moins: 41, allerRetour: false }, raison: 'Patient suivi, à domicile' })] })), `cotations : règle « ajout-mt-quarante-et-un » (${F}) : moins 41 (quantite) absent des extraits de ses relevés de rang 1 à 3 (« ${ART(41)} ») : l'abattement s'y lit en nombre entier`],
   ['cas : distance qui n\'est pas un entier', (d) => { writeFileSync(join(d, F), JSON.stringify({ questions: [DISTANCE] })); modifier(d, 'cas/cas.json', (c) => (c[0].reponses.distance = 2.5)); }, 'cotations : cas « cabinet-adulte-suivi », reponses (cas/cas.json) : valeur impossible pour la question « distance » : 2.5', { sansCas: false }],
 ];
 
@@ -465,4 +475,68 @@ test("entier : l'abattement se lit en nombre entier, ni collé à une lettre ou 
   for (const [extrait, n] of [['2,00 €', 2], ['code A2', 2], ['12 km', 2], ['2km', 2], ['le 1er', 1], ['0,2', 2], ['22', 2]]) {
     assert.equal(contientEntier(extrait, n), false, `${extrait} / ${n}`);
   }
+});
+
+// ——— Tâche 5 : montant rond d'une cellule « en euros » ; mineurs reportés de la tâche 4b ———
+
+test("montant rond : accepté quand il forme à lui seul une cellule d'une ligne de tableau dont la localisation dit « en euros »", () => {
+  const EUROS = 'Annexe 1, article 1, tableau « Tarifs en vigueur en euros », colonnes Code | Libellé | Métropole';
+  for (const [extrait, montant, localisation] of [
+    ["RQD : acte de demande d'une téléexpertise | 10 | 12 | 12 | 12", 10, EUROS],
+    ['Q20 | Acte fictif |\u00a010\u00a0| 12', 10, EUROS],
+    ['Q20 | Acte fictif | 1 250', 1250, EUROS],
+    ['Q20 | Acte fictif | 10', 10, 'Tableau « Tarifs En Euros »'],
+  ]) {
+    assert.equal(contientMontant(extrait, montant, localisation), true, `${extrait} / ${localisation}`);
+  }
+  for (const [extrait, montant, localisation] of [
+    ['Q20 | Acte fictif | 10', 10, 'Annexe 1, tableau « Tarifs », colonnes Code | Libellé | Métropole'],
+    ['Q20 | Acte fictif | 10', 10, undefined],
+    ['Q20 | Acte fictif | 10', 10, 'Tableau « Tarifs en euro »'],
+    ['Q20 | Acte fictif, 10 par an | 12,50', 10, EUROS],
+    ['Q20 | Acte fictif | 10 jours', 10, EUROS],
+    ['Le tableau en euros donne 10 pour cet acte.', 10, EUROS],
+    ['Q20 | Acte fictif | 110', 10, EUROS],
+    ['Q20 | Acte fictif | 10', 1, EUROS],
+  ]) {
+    assert.equal(contientMontant(extrait, montant, localisation), false, `${extrait} / ${montant} / ${localisation}`);
+  }
+  // Un montant à centimes, ou rond avec ses décimales ou « € », se lit comme avant, localisation ou non.
+  assert.equal(contientMontant('Q20 | Acte fictif | 10,00', 10), true);
+  assert.equal(contientMontant('Q20 | Acte fictif | 12,50', 12.5, 'Tableau « Tarifs »'), true);
+});
+
+test('bon-tableau : accepté ; le montant rond d\'une cellule « en euros » fonde le tarif', () => {
+  const d = dossier('bon-tableau');
+  const { erreurs, base } = assembler({ dossier: d, sortie: null, sansCas: false });
+  assert.deepEqual(erreurs, []);
+  const q20 = base.codes.find((c) => c.code === 'Q20');
+  assert.deepEqual(q20.tarifs.map((t) => t.montant), [10]);
+  assert.match(base.releves['exemple-texte-officiel-annexe-1-q20'].localisation, /en euros/);
+});
+
+test("entier : un nombre qui suit « Article », « article », « art. » ou « p. » n'est pas l'abattement", () => {
+  for (const [extrait, n] of [['Article 2. La distance est calculée…', 2], ["à l'article 2 du texte", 2], ['Articles 2 et 3', 2], ['art. 2', 2], ['(NGAP, p. 19)', 19], ['p.\u00a019', 19]]) {
+    assert.equal(contientEntier(extrait, n), false, `${extrait} / ${n}`);
+  }
+  for (const [extrait, n] of [['Article 41. Sous déduction de 2 kilomètres.', 2], ['cap. 2', 2], ['particle 2', 2]]) {
+    assert.equal(contientEntier(extrait, n), true, `${extrait} / ${n}`);
+  }
+});
+
+test('deux ajouts du même code à des quantités différentes : acceptés si leurs conditions s\'excluent', () => {
+  const d = dossier('mauvais-quantites-differentes');
+  modifier(d, F, (f) => (f.regles[1].si = { q: 'lieu', egal: 'cabinet' }));
+  assert.deepEqual(assembler({ dossier: d, sortie: null, sansCas: true }).erreurs, []);
+  // La même quantité (même abattement, même aller et retour) : une seule ligne possible, accepté.
+  const e = dossier('mauvais-quantites-differentes');
+  modifier(e, F, (f) => (f.regles[1].quantite.allerRetour = true));
+  modifier(e, F, (f) => (f.regles[1].sources = f.regles[0].sources));
+  assert.deepEqual(assembler({ dossier: e, sortie: null, sansCas: true }).erreurs, []);
+});
+
+test('un défaut égal à l\'abattement ou au seuil est accepté (la quantité est nulle, la condition fausse)', () => {
+  const d = dossier('mauvais-nombre-defaut-au-dela-moins');
+  modifier(d, F, (f) => (f.questions[0].defaut = 2));
+  assert.deepEqual(assembler({ dossier: d, sortie: null, sansCas: true }).erreurs, []);
 });

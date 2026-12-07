@@ -1,0 +1,25 @@
+{
+  "codes": [
+    {
+      "code": "Q22",
+      "nomenclature": "NGAP",
+      "libelle": "Forfait fictif",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 10,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "exemple-texte-officiel-annexe-3-q22"
+          ]
+        }
+      ],
+      "sources": [
+        "exemple-texte-officiel-annexe-3-q22"
+      ]
+    }
+  ]
+}

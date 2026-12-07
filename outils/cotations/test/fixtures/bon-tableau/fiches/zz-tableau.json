@@ -1,0 +1,25 @@
+{
+  "codes": [
+    {
+      "code": "Q20",
+      "nomenclature": "NGAP",
+      "libelle": "Demande d'avis fictive",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 10,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "exemple-texte-officiel-annexe-1-q20"
+          ]
+        }
+      ],
+      "sources": [
+        "exemple-texte-officiel-annexe-1-q20"
+      ]
+    }
+  ]
+}

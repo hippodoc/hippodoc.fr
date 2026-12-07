@@ -1,0 +1,15 @@
+{
+  "document": "exemple-texte-officiel",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "exemple-texte-officiel-annexe-1-q20",
+      "document": "exemple-texte-officiel",
+      "localisation": "Annexe 1, article 1, tableau « Tarifs en vigueur en euros », colonnes Code | Libellé | Métropole | Outre-mer",
+      "adresse": "https://exemple.invalid/texte-officiel#annexe-1",
+      "extrait": "Q20 | Demande d'avis fictive | 10 | 12",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

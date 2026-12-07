@@ -28,7 +28,7 @@ Un fichier JSON par famille (`questions.json`, `consultations.json`, `majoration
 | `type` | `choix`, `oui-non`, `date`, `actes` (une liste de cases) ou `nombre` (un nombre entier) |
 | `options` | pour `choix` et `actes` seulement : `{ valeur, libelle }`, `valeur` en minuscules, chiffres et tirets, sans doublon |
 | `min`, `max` | pour `nombre` seulement, et alors tous deux : des nombres entiers, bornes comprises |
-| `defaut` | une réponse que la question accepte : celle qui **n'ajoute jamais d'argent** (0 pour une distance) |
+| `defaut` | une réponse que la question accepte : celle qui **n'ajoute jamais d'argent** (0 pour une distance ; pour une question `nombre`, au plus l'abattement de chaque règle à quantité qui la lit et chaque seuil `plusDe` posé sur elle) |
 | `aide` | facultatif |
 | `sources` | les relevés qui fondent la question ; la liste peut être vide (la date de l'acte, la liste des actes ne sont pas des valeurs) |
 
@@ -41,6 +41,10 @@ Un fichier JSON par famille (`questions.json`, `consultations.json`, `majoration
   maximum de 300) ou « 12 » écrit en texte valent le défaut. Le médecin arrondit, et à l'unité
   inférieure (ce qui n'ajoute jamais d'argent) : l'`aide` le dit (« En kilomètres entiers, arrondis à
   l'unité inférieure. »).
+- Le défaut d'une question `nombre` ne dépasse ni le `moins` d'une règle à quantité qui la lit, ni un
+  seuil `plusDe` posé sur elle : sans réponse, la ligne sortirait (« le défaut de « distance » (3)
+  dépasse l'abattement (moins 2) : un défaut n'ajoute jamais d'argent »). Égal, il passe : la
+  quantité est nulle, la condition fausse.
 
 ## Les codes
 
@@ -69,7 +73,12 @@ Un tarif : `secteur` (`tous`, `s1` ou `s2` ; celui du secteur répondu passe ava
   ordinaires, insécables et fines confondues ; milliers séparés par une espace (« 1 250,00 »). Un
   montant à centimes (14,26) se lit tel quel ; un **montant rond** (30) seulement avec ses
   décimales (« 30,00 », « 30,0 ») ou suivi de « € » ou d'« euros » (« 30 € », « 30€ », « 30 euros ») :
-  « 30 jours » ou « article 30 » ne le fondent pas. Les autres relevés de la liste peuvent dater le tarif (son
+  « 30 jours » ou « article 30 » ne le fondent pas. Un montant rond se lit aussi quand il forme **à
+  lui seul une cellule** d'un extrait de ligne de tableau (cellules séparées par « | »,
+  `consigne-releve.md`, règle 4) **et** que la `localisation` du relevé dit « en euros » (titre du
+  tableau ou intitulé de colonne) : RQD, « 10 » dans le tableau « Tarifs en vigueur en euros » du
+  Journal officiel (décidé le 7 décembre 2026, tâche 5). Une cellule « 10 jours », ou un tableau
+  dont la localisation ne dit pas « en euros », ne le fondent pas. Les autres relevés de la liste peuvent dater le tarif (son
   entrée en vigueur, un report du comité d'alerte) sans écrire le montant : **au moins un** relevé
   de rang 1 à 3 l'écrit, pas forcément tous (décidé le 7 décembre 2026). Un montant qui « se
   déduit » (coefficient × valeur de la lettre clé) n'est écrit nulle part : il est refusé, et l'acte
@@ -142,12 +151,19 @@ vers le haut, et la ligne porte sa quantité. **Une quantité nulle ou négative
 et ne met rien dans « Ne pas ajouter » : le code n'est pas sur la ligne (il ne retire rien, une
 condition « ligne » ne le voit pas). Une exclusion retire une ligne à quantité comme une autre.
 
-- `q` : une question `nombre` déclarée ; elle est utile tant qu'une règle en vigueur qui la lit (dans
-  `si`, ou comme `quantite.q`) n'est pas fausse, même déjà vraie : la quantité décide encore de la
-  ligne.
+- `q` : une question `nombre` déclarée. Ce que fait le moteur (`estUtile`, `moteur.ts`) : lue comme
+  `quantite.q`, la question est utile tant que la règle n'est pas fausse, même déjà vraie (la quantité
+  décide encore de la ligne) ; lue seulement dans un `si`, comme toute question, tant que la règle
+  n'est pas décidée (ni vraie ni fausse par les réponses du dessus).
 - `moins` (l'abattement) : un nombre entier, positif ou nul, **écrit en nombre entier** dans l'extrait
   d'un relevé de rang 1 à 3 de la règle (« sous déduction d'un nombre de kilomètres fixé à 2 » : 2) ;
-  ni collé à une lettre ou à un chiffre, ni à décimales, comme un montant.
+  ni collé à une lettre ou à un chiffre, ni à décimales, comme un montant ; un nombre qui suit
+  « Article », « article », « art. » ou « p. » est un renvoi, il ne compte pas (« Article 41 » ne
+  fonde pas `moins: 41`). Le défaut de `q` ne le dépasse pas (plus haut, « Les questions »).
+- Deux règles `ajout` d'un même code, à des quantités différentes (abattement, aller et retour, ou
+  l'une sans quantité), ne peuvent pas être vraies ensemble : le moteur ne garde qu'une ligne par code,
+  celle de la première règle, et la quantité dépendrait de l'ordre des règles. L'assembleur le
+  vérifie comme les cycles (`peuventEtreVraiesEnsemble`).
 - `allerRetour` : `true` ou `false` ; `true` seulement si un relevé de rang 1 à 3 de la règle écrit
   « aller » et « retour » (en mots entiers, dans le même extrait).
 
@@ -174,7 +190,8 @@ NGAP, p. 19, qui écrit « fixé à 2 sur le trajet tant aller que retour ». En
 Une exclusion qui dit « seul l'acte le plus élevé » (carte, M6) porte `"plusEleve": true` (sinon,
 ne pas écrire le champ). Elle se calcule comme toute exclusion ; l'assembleur vérifie en plus que le
 tarif de `garde` n'est **jamais plus bas** que celui de `retire`, tels que le moteur les lit (celui du
-secteur, sinon « tous ») :
+secteur, sinon « tous »), parmi les tarifs **en vigueur** (un tarif `prevue` ne s'applique jamais : il
+se contrôle le jour où on le passe `en-vigueur`) :
 
 - à chaque date où la règle, ou un tarif de l'un des deux codes, commence ou finit, pendant la
   période de la règle (une règle prévue comprise) ;
@@ -321,7 +338,7 @@ produit ce refus et lui seul (`test/assembler.test.mjs`).
 | Version à préciser hors « à fournir » | `version « a-preciser » réservée à un document à fournir (statut « … »)` | `mauvais-version-a-preciser` |
 | Relevé en ligne sans adresse | `adresse manque (document en ligne « … »)` | `mauvais-adresse-manque` |
 | Relevé d'une autre version que son document | `version « 2026-06-01 » différente de celle du document au registre (« 2025-12-01 »)` | `mauvais-releve-version` |
-| Montant hors de l'extrait, dont le montant calculé d'un coefficient et le montant rond écrit nu (« 30 jours ») | `montant 12,73 absent des extraits de ses relevés de rang 1 à 3 (« … ») : un montant se relève là où il est écrit, jamais calculé d'un coefficient (consigne-releve.md, règle 2)` | `mauvais-montant-hors-extrait`, `mauvais-montant-coefficient`, `mauvais-montant-nombre-nu` |
+| Montant hors de l'extrait, dont le montant calculé d'un coefficient, le montant rond écrit nu (« 30 jours ») et la cellule ronde d'un tableau sans « en euros » ou qui n'est pas le nombre seul | `montant 12,73 absent des extraits de ses relevés de rang 1 à 3 (« … ») : un montant se relève là où il est écrit, jamais calculé d'un coefficient (consigne-releve.md, règle 2)` | `mauvais-montant-hors-extrait`, `mauvais-montant-coefficient`, `mauvais-montant-nombre-nu`, `mauvais-montant-cellule-sans-euros`, `mauvais-montant-hors-cellule` |
 | Taux hors de l'extrait | `taux 0,75 (75 %) absent des extraits de ses relevés de rang 1 à 3 (« … »)` | `mauvais-taux-hors-extrait` |
 | Libellé hors de l'extrait | `libellé « … » absent des extraits de ses relevés de rang 1 à 3 (« … »)` | `mauvais-libelle-hors-extrait` |
 | Trop de décimales | `montant 47,735 : plus de deux décimales` ; `taux 0,3333333 : plus de six décimales` | `mauvais-decimales-montant`, `mauvais-decimales-taux` |
@@ -336,6 +353,8 @@ produit ce refus et lui seul (`test/assembler.test.mjs`).
 | Quantité sur une question qui n'est pas `nombre` | `quantite lit « age », une question « choix » : il faut une question « nombre »` | `mauvais-quantite-pas-nombre` |
 | Abattement hors de l'extrait | `moins 3 (quantite) absent des extraits de ses relevés de rang 1 à 3 (« … ») : l'abattement s'y lit en nombre entier` | `mauvais-quantite-moins-hors-extrait` |
 | Aller et retour hors de l'extrait | `allerRetour (quantite) : aucun extrait de ses relevés de rang 1 à 3 (« … ») n'écrit « aller » et « retour »` | `mauvais-quantite-aller-retour` |
+| Défaut d'une question `nombre` qui ouvrirait une ligne | `le défaut de « distance » (3) dépasse l'abattement (moins 2) : un défaut n'ajoute jamais d'argent` ; `… dépasse le seuil (plusDe 2) : …` | `mauvais-nombre-defaut-au-dela-moins` (le seuil : `VARIANTES`) |
+| Deux ajouts d'un même code à des quantités différentes, vrais ensemble | `ajouts du code IKX à des quantités différentes, qui peuvent être vrais ensemble (une seule ligne : laquelle ?) : règle « … » (…), règle « … » (…)` (sans autre endroit) | `mauvais-quantites-differentes` |
 | « Seul l'acte le plus élevé » démenti par les tarifs | `plusEleve : « V1 » (gardé, 35,00 €) vaut moins que « Q15 » (retiré, 36,00 €) le 2026-01-01 en secteur 2` ; `plusEleve : « Q14 » (gardé) n'a pas de tarif le 2026-04-01 en secteur 1, et « M1 » (retiré) en a un (5,00 €)` | `mauvais-plus-eleve-secteur`, `mauvais-plus-eleve-tarif-futur` (un tarif à venir), `mauvais-plus-eleve-garde-sans-tarif` |
 | Cas sans date de l'acte | `dateActe manque (sans date de l'acte, un cas n'exerce aucune règle)` (endroit : `cas « … », reponses`) | `mauvais-cas-sans-date` |
 | Réponse d'un cas à une question non déclarée | `champ inconnu « urgence »` (endroit : `cas « … », reponses`) | `mauvais-cas-reponse-inconnue` |
@@ -354,7 +373,8 @@ Les mêmes gabarits servent au registre, aux relevés et aux cas (« manque », 
 « champ inconnu ») ; leurs variantes (registre absent, options d'une question, identifiants réservés,
 valeur par défaut, taux hors de 0 à 1, date ou type d'une réponse de cas, mot interdit à espace
 insécable, bornes d'une question, `plusDe` au-delà du maximum, quantité mal écrite ou sur une
-question non déclarée, `plusEleve` à `false` ou hors d'une exclusion…) sont essayées une à une dans
-le même test (`VARIANTES`).
+question non déclarée, `plusEleve` à `false` ou hors d'une exclusion, défaut au-delà d'un seuil
+`plusDe`, abattement lu dans un numéro d'article…) sont essayées une à une dans le même test
+(`VARIANTES`).
 Un élément refusé ne fait pas refuser ce qui le cite : un défaut, un message. Le contrôle des cas
 ne tourne que lorsque tout le reste est accepté : une base mal formée ne se rejoue pas.

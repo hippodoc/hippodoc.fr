@@ -37,7 +37,11 @@ relevés, et l'assembleur refuse toute valeur qui n'en a pas.
    relevés de phrases entières plutôt qu'un extrait troué. Jamais de « […] » dans un extrait.
 4. **Tableaux.** Une ligne de tableau se recopie dans l'ordre des colonnes, cellules séparées par
    « | », avec dans `localisation` le titre du tableau et les intitulés de colonnes. Exemple de
-   `localisation` : « Annexe 2, tableau « Tarifs », colonnes Code | Libellé | Tarif ».
+   `localisation` : « Annexe 2, tableau « Tarifs », colonnes Code | Libellé | Tarif ». Un montant
+   rond écrit sans décimales ni « € » (« 10 ») ne fonde un tarif que s'il forme à lui seul une
+   cellule de la ligne **et** que la `localisation` dit « en euros », recopié du titre du tableau ou
+   de l'intitulé de la colonne (« tableau « Article 1 Tarifs en vigueur en euros » ») ; un tableau
+   sans unité écrite ne fonde pas un montant rond (`consigne-fiches.md`, « Les codes »).
 5. **Localisation précise** : article (et alinéa ou point s'il y en a), annexe, titre et chapitre de
    la NGAP, page du PDF (numéro imprimé, sinon rang de la page dans le fichier, à dire lequel).
 6. **Version** : celle du document lu — pour le Journal officiel, la date du texte (ex.
