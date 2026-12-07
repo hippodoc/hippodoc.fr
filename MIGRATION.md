@@ -16842,6 +16842,413 @@ annonçait encore les deux premiers.
 - Feuille commune et feuille de l'accueil : mêmes noms qu'avant (aucun mot du composant ne crée de classe). Accueil :
   `ACCUEIL_LAST_UPDATED_ISO` au 6 décembre 2026.
 
+### 9.il Page Outils gratuits et nouveau menu (7 décembre 2026)
+
+Chantier 1 de la boîte à outils publique d'hippodoc.fr. Demande du propriétaire : des outils
+gratuits pour tous les médecins (internes, remplaçants, installés, retraités qui reprennent),
+« premium, stylé, intuitif, complet, pertinent et à jour », qui donnent de la valeur et amènent
+des visites par Google ; et un menu réorganisé maintenant, avant que les outils s'ajoutent, pour
+qu'il ne devienne pas « un foutoir ». Il a validé la conception à condition qu'elle passe par un
+avis SEO senior et un avis webdesigner senior (faits, spec § 9), puis donné son accord pour la
+construction.
+
+Conception : `docs/superpowers/specs/2026-12-07-page-outils-menu-design.md` (intention, volumes de
+recherche et clics qui fondent les choix, approches écartées, relectures, règle d'adresses en § 7 ;
+maquettes jetables dans le dossier du même nom, que le document emporte là où elles diffèrent).
+Plan : `docs/superpowers/plans/2026-12-07-page-outils-menu.md`. Commits `25e4126` à `dc5c75e`,
+puis celui de cette trace. Règles durables : `CLAUDE.md`, « Un seul en-tête, un seul pied » et
+« Les outils gratuits ».
+
+**Décisions** (spec § 8, raisons dans la spec) :
+- `/outils`, page statique « par besoin » (direction B, choix du propriétaire ; la vitrine à
+  grandes cartes est écartée, seul l'aperçu du simulateur en revient) : le simulateur en grande
+  carte, puis un groupe par besoin en feuilles à lignes, une preuve par ligne tirée des données.
+  Registre `src/data/outils.ts`. Territoire : l'exercice et l'argent du médecin, aucun
+  calculateur clinique.
+- Menu « Outils gratuits ▾ » (une liste) puis « Blog » ; « Ressources » disparaît. Chaque lien
+  n'apparaît qu'une fois, dans le même ordre sur ordinateur et au téléphone ; ordre de la barre
+  gardé (Tarifs au milieu, pas à côté de l'essai).
+- Pas de filtre « Je suis » ni de recherche dans la page au lancement (il revient vers dix outils
+  en ligne ; `profils` gardés dans le registre) ; pas de pastilles de profils.
+- « En préparation » réduit aux chantiers ouverts (Cotations, Contrat de remplacement : les deux
+  suivants de l'ordre décidé), dans une seule feuille avec « Il te manque un outil ? » ; pas de
+  « Me prévenir », aucune date.
+- `<h1>` « Tes outils de médecin, gratuits et au même endroit » (sans « Tous » tant que la page
+  compte cinq outils) ; `title` sans « simulateur » : la page range et relie, elle ne dispute pas
+  la requête de `/simulateur`.
+- Un seul bouton jaune dans la page, celui du simulateur ; l'essai de la scène de fin en
+  `btn-line`.
+- Pied en « Produit » / « Outils gratuits » / « À propos » ; la FAQ dans « Produit », le blog dans
+  « À propos ».
+- Liste déroulante cachée par opacité, plus par `visibility`, pour les lecteurs d'écran.
+- Les liens qui changent de place gardent leur `data-ph`.
+- Les pages d'outils existantes ne changent pas pendant ce chantier (adresse, fil d'Ariane,
+  JSON-LD).
+- Repli prévu du simulateur (plus bas, « Base de mesure, seuil et repli »).
+- Un lien de `/outils` vers l'article « 15 outils numériques du médecin généraliste » (pour qui
+  cherche des outils de consultation : la page dit ce qu'elle n'est pas), et une phrase de
+  l'article vers `/outils`, sans changer sa date de mise à jour.
+- Règle d'adresses et de requêtes des outils suivants, fixée avant la première page (spec § 7,
+  reprise dans `CLAUDE.md`).
+
+**Écarts au plan et à la spec, décidés pendant la construction** :
+1. **Preuve de la calculette** : « 14 exemples prêts à charger »
+   (`${CALCULETTE_EXAMPLES.length} exemples prêts à charger`,
+   `src/components/calculette/calculetteExamples.ts`), au lieu de « Tes montants restent dans ton
+   navigateur » prévu au plan. Aucun `trackEvent` de la calculette ne transmet un montant (`code`,
+   `choix`, `annee`, `id`, `context`), mais l'autocapture de PostHog envoie le texte de l'élément
+   cliqué, et un résultat de la calculette est dans un `<button>` (`CalculetteResults.tsx`) : un
+   montant calculé peut partir. La phrase de la page de la calculette : voir « Ce qui revient au
+   propriétaire ».
+2. **Preuve du simulateur sous son bouton** (la spec la mettait avant) : au-dessus, elle poussait
+   le bouton sous la bannière cookies à 390 × 844 (bas à 733 px, bannière à 704). Seul changement
+   d'ordre du texte. Sa forme : « Vérifié le … sur les sources officielles », la date de
+   `SIMULATEUR_LAST_UPDATED_ISO`, et non « Barèmes 2026 vérifiés le … » de la spec (aucune année
+   écrite à la main).
+3. **Image de partage** : `PARTAGE_PAGES['/outils']` a, en plus des quatre champs de la spec,
+   `hauteur: 0.66, ...EN_PIED`, la règle du fichier pour la pose « par ici » (comme
+   `/guide-declarations/2042-c-pro`) : sans eux, la mascotte, petite, flottait sous le halo.
+4. **Le menu ne lit pas le registre** (écart du plan à la spec § 4) : la liste de l'en-tête et la
+   colonne du pied s'écrivent dans leurs composants, aux libellés plus courts et mesurés ;
+   « 4 novodecies » vérifie que chaque lien de la liste, hors `/outils`, est l'adresse d'un outil
+   en ligne de la page.
+5. **Le chiffre qui décide du repli** : les clics vers `/simulateur` depuis une autre page du
+   site, sur ordinateur, au lieu des arrivées comptées par le référent. Spec § 6 et § 8 (point 11)
+   mises à jour ; raison plus bas.
+6. **Quatre retouches de `da.css` au-delà du plan** :
+   - la liste s'ouvre sous son bouton, ses titres alignés au pixel sur le mot « Outils »
+     (`left: -22px` : 8 px de feuille et 14 px de lien) ; elle s'ancrait à droite quand
+     « Ressources » était la dernière entrée ;
+   - « Tous les outils » sous un filet, en couleur de marque, avec son chevron (maquette 7) :
+     sans eux, il se lisait comme un cinquième outil ;
+   - explications du tiroir équilibrées (`text-wrap-style: balance` sur `.hd-ligne-d`, comme la
+     carte) : de 320 à 374 px, « case », « fac » et « arrivent » restaient seuls sur leur ligne ;
+   - contour de la liste en contrastes forcés : l'ombre y disparaît, rien ne la séparait de la
+     page (défaut déjà présent avec « Ressources »).
+   Largeur de la liste gardée à 320 px (340 sur la maquette) : chaque titre et chaque explication
+   y tient sur une ligne de 960 à 1 440 px, police chargée et bloquée.
+7. **Page en cours tirée de la liste** : le bouton prend `is-current` sur les pages de
+   `outilsItems` et leurs sous-pages, calculées depuis la liste (`dansOutils`), pas écrites à
+   part : sous le repli, `/simulateur` aurait coloré à la fois le lien de la barre et le bouton.
+   « Blog » prend `is-current` sur `/blog/…` (articles, pages de thème).
+8. **« En préparation »** : la sortie trois mois après l'entrée n'a pas de champ de date dans le
+   registre ; elle se vérifie à la main, à chaque chantier.
+9. **Gardes ajoutées** (tâche 4) : « 4 novodecies » compare aussi le nombre de lignes en
+   préparation de la page à celui du registre (sans cela, une ligne qui perdrait son
+   `data-etat` ferait passer à vide la clause « aucun lien ») ; la page refuse de se construire
+   si le titre de l'article des outils de consultation ne commence plus par « <nombre> outils »
+   (son lien se lit « Les {titre} »).
+
+**Contenu nouveau : la page `/outils`** (à relire par le propriétaire ; textes du build, mot pour
+mot ; les nombres viennent des données, à la date du 7 décembre 2026) :
+- `title` : « Outils gratuits du médecin : impôts, cotisations, licence » (57 signes).
+  Description : « Simulateur Super-Net, calculette 2035, guide des déclarations, licence de
+  remplacement fac par fac : les outils gratuits d’Hippodoc, sans compte. » (145).
+- Fil d'Ariane : Accueil › Outils gratuits. Pastille : « Gratuits · sans compte · sources
+  officielles ». `<h1>` : « Tes outils de médecin, gratuits et au même endroit ». Chapô :
+  « Cotisations, impôts, déclarations, licence de remplacement : des outils faits par des
+  médecins, pour les internes, les remplaçants et les installés. »
+- Carte du simulateur : surtitre « Le plus utilisé » ; titre « Simulateur Super-Net » ; phrase
+  « Ce qu’il te reste vraiment après URSSAF, CARMF et impôts, au RSPM ou en PAMC. Gratuit, en
+  2 minutes. » ; bouton « Lancer le simulateur » ; preuve « Vérifié le 22 novembre 2026 sur les
+  sources officielles ». Aperçu en décor (`aria-hidden`), le compte fictif de l'accueil
+  (`src/data/demoAccueil.ts`) : « Encaissé en 2026 » 90 005 €, URSSAF 6 386 €, CARMF 11 752 €,
+  Impôts 12 324 €, « Super-Net » 59 543 €.
+- Groupes (titre, ligne) et leurs lignes (titre, phrase, preuve et sa source) :
+  - « Contrats et démarches », « Ce qu’il faut avant le premier jour. » :
+    - Licence de remplacement, « Ta fac, ton conseil de l’Ordre, les pièces et un e-mail prêt à
+      envoyer. », « 36 facultés · 33 conseils de l’Ordre » (somme des facultés des fiches et
+      nombre de fiches, `CONSEILS_LICENCE`) ;
+    - Guide du remplaçant, « Licence, contrat, cotisations : l’essentiel en PDF. », « PDF de
+      35 pages · édition 2026-2027 » (`GUIDE_REMPLACANT`).
+  - « Cotisations et impôts », « Ce que tu paies, et quand. » :
+    - Guide des déclarations, « Pose ta question, il te donne la case : 2035, 2042-C PRO,
+      DSFU. », « 49 questions · 35 cases expliquées » (`questionsFAQ` et `caseopedia` de
+      `src/data/boussoleData.ts`) ;
+    - Calculette fiscale, « Ta 2035 reportée case par case en 2042-C PRO et DSFU. », « 14 exemples
+      prêts à charger ».
+  - Au registre, le simulateur est rangé dans « Cotisations et impôts » (sa carte est à part). Deux
+    groupes n'ont encore aucun outil en ligne et ne s'affichent pas : « Coter et facturer », « Le
+    bon code, le bon montant. » ; « Revenus et carrière », « Ce que tu gagnes, et ce qui
+    change. »
+- « En préparation » (lignes sans lien) : « Cotations », « Ce que tu as fait, la bonne cotation et
+  son montant. » ; « Contrat de remplacement », « Rempli avec tes informations, prêt à signer. »
+- « Il te manque un outil ? », « Dis-nous lequel : on construit les suivants d’après ce que les
+  médecins nous demandent. », lien « Dis-le-nous » (ouvre le chat, `data-ouvre-chat` ; sans
+  script, `mailto:contact@hippodoc.fr`).
+- « Tu cherches des outils pour tes consultations ? », lien « Les 15 outils numériques du médecin
+  généraliste » (titre lu dans le frontmatter de l'article).
+- « Questions fréquentes » (feuille ciel, `FAQPage` aux mêmes chaînes) :
+  1. « Ces outils sont-ils vraiment gratuits ? » : « Oui, et sans compte : rien à créer, rien à
+     installer. Le logiciel Hippodoc t’est proposé après le résultat, jamais avant. »
+  2. « D’où viennent les chiffres ? » : « Des sources officielles : URSSAF, CARMF,
+     impots.gouv.fr, BOFiP, Légifrance et les conseils de l’Ordre. Le simulateur, le guide des
+     déclarations, les fiches de licence et le guide du remplaçant disent quand ils ont été
+     vérifiés pour la dernière fois. »
+  3. « Qui fait ces outils ? » : « L’équipe d’Hippodoc, fondée par un médecin remplaçant. Les
+     outils partent des questions que les médecins nous posent. » (« L’équipe d’Hippodoc » est
+     un lien vers `/qui-sommes-nous` ; le schéma garde le texte seul.)
+- Scène de fin : « Et pour tout le reste, il y a Hippodoc », « Tes journées, tes rétrocessions,
+  tes factures : Hippodoc calcule URSSAF, CARMF et impôts au fil de l’année, et te montre ce
+  qu’il te reste. », bouton blanc « Essayer 30 jours gratuits » (`PRICING.trialDays`).
+- JSON-LD : `CollectionPage` (`dateModified` = `OUTILS_LAST_UPDATED_ISO`, 2026-12-07) et son
+  `ItemList` des cinq outils en ligne, dans l'ordre de la page (simulateur, licence, guide du
+  remplaçant, guide des déclarations, calculette) ; `BreadcrumbList` (Accueil sans barre finale,
+  puis Outils gratuits) ; `FAQPage`. Aucun `WebApplication` (le simulateur et la calculette ont
+  le leur).
+- Image de partage : pastille « Outils gratuits », titre « Tes outils de médecin, gratuits et au
+  même endroit », fond ciel, elle « par ici » (`/partage/outils-4505c22e.jpg`). `PLANCHER_FAQ` :
+  101 pages, 604 questions. `lastmod` : 2026-12-07 (`OUTILS_LAST_UPDATED_ISO`, date du dernier
+  changement de la liste ou du texte).
+
+**Habillage de `/outils`** (`src/styles/outils.css`, servie à cette page seule, tout sous `.ou`,
+aucune classe utilitaire) :
+- Ciel : recette de `licence.css`, resserrée sous 560 px (92 et 68 px) pour le premier écran.
+  Mascotte « par ici » (elle) à partir de 1 024 px seulement, comme `/tarifs` : 260 px, copie
+  dans `src/assets/outils/mascotte-f-par-ici.webp`, rognée par la feuille sable, à 36 px du titre ;
+  cadre `aspect-ratio` hors du flux avec `min-height: 0` (WebKit).
+- Carte du simulateur : ciel de matin, eau, soleil derrière la carte jaune du Super-Net. À partir
+  de 760 px, texte à gauche, aperçu à droite (relevé blanc, barre en trois parts à leur poids
+  réel, trois lignes) ; de 640 à 759 px, relevé et Super-Net sous le texte ; sous 640 px, le
+  Super-Net seul, sous le bouton. Le jaune : le bouton et la carte du Super-Net. Les trois
+  couleurs des parts et la teinte de survol des lignes (`#F4F7FE`) sont reprises de
+  `TroisCases.astro`, `FenetreProduit.astro` et `Questions.astro` : `da.css` n'en a pas de jeton.
+- Groupes en feuilles à lignes (recette de `Questions.astro`) : lien étendu à toute la ligne
+  (`::after`, nom accessible = le titre), anneau de focus sur la ligne, concentrique à la
+  feuille ; deux colonnes à partir de 900 px, lignes de même hauteur. Preuve en 14 px derrière
+  une coche dessinée, en retrait suspendu. Au téléphone, l'icône à côté du titre, phrase et
+  preuve dessous.
+- Lignes « En préparation » : ni chevron, ni teinte, ni main ; titres en `--ink-2` (jamais
+  d'opacité). « Il te manque un outil ? » et l'article dans une bande `--sky-soft` au bas de la
+  même feuille ; à partir de 900 px, leurs liens alignés par une sous-grille (avant Chrome 117,
+  sans elle, le lien suit son titre ; rien ne casse).
+- Sans changer un caractère du texte, des `<span class="nb">` gardent ensemble une partie de
+  preuve et son « · », une date, « 2042-C PRO », un mot à traits d'union, un nombre et son mot ;
+  sous 340 px, « de médecin, » du `<h1>` tient ensemble (sinon « médecin, » restait seul).
+- Questions : feuille ciel, gabarit `.qa`. Scène de fin : celle de `/tarifs`.
+
+**Menu, tiroir et pied : contenu nouveau ou modifié** (`Header.astro`, `Footer.astro`) :
+- Barre : « Comment ça marche », « Pour qui », « Tarifs », « Outils gratuits » (nouveau : le
+  bouton de la liste, à la place de « Ressources »), « Blog » (lien de la barre, sans
+  explication). « Simulateur » quitte la barre pour la liste.
+- Liste « Outils gratuits » (titre, explication) :
+  - « Simulateur Super-Net », « Ce qu’il te reste vraiment, en 2 minutes » (nouvelle) ;
+  - « Guide des déclarations », « 2035, 2042-C PRO, DSFU : la bonne case » (avant : « 2035,
+    2042-C PRO et DSFU expliquées ») ;
+  - « Licence de remplacement », « Ton conseil de l’Ordre, fac par fac » (nouvelle) ;
+  - « Guide du remplaçant », « PDF offert : licence, contrat, cotisations » (inchangée) ;
+  - « Tous les outils » (vers `/outils`), « La calculette fiscale, et ceux qui arrivent »
+    (nouvelle).
+  Retirées avec « Ressources » : « Calculette fiscale », « Ta 2035 reportée en 2042-C PRO et
+  DSFU » ; « Blog », « Conseils pour médecins remplaçants » ; « FAQ », « Toutes les réponses sur
+  Hippodoc ».
+- Tiroir : carte du simulateur inchangée (« Simulateur Super-Net », « Gratuit, en 2 minutes : ce
+  qu’il te reste vraiment ») ; première feuille « Comment ça marche », « Pour qui », « Tarifs »,
+  « Blog » ; l'étiquette « Outils gratuits » (« Ressources » avant) ; seconde feuille : les quatre
+  autres lignes de la liste, dans son ordre, avec leurs explications (« Guide des déclarations »,
+  « Licence de remplacement », « Guide du remplaçant », « Tous les outils »).
+- Pied : « Produit », Comment ça marche, Pour qui, Tarifs, FAQ (venue de « Ressources »),
+  Comparatif des logiciels (le simulateur en sort) ; « Outils gratuits » (« Ressources » avant),
+  Simulateur Super-Net, Guide des déclarations, Calculette fiscale, Licence de remplacement
+  (nouveau), Guide du remplaçant (PDF), Tous les outils (nouveau) ; « À propos », Qui
+  sommes-nous ?, Blog (venu de « Ressources »), contact@hippodoc.fr, 07 56 89 89 61. Au-delà de
+  sept liens dans « Outils gratuits », n'y garder que les plus utilisés et « Tous les outils ».
+- La FAQ (16 clics en 30 jours, spec § 1) reste dans le pied et sur `/tarifs` ; la calculette
+  (10) dans le pied, les pages du guide des déclarations et `/outils`. La licence de remplacement
+  (§ 9.ia) reçoit un lien sur toutes les pages (liste, tiroir, pied) : le point « À décider » de
+  § 9.ia est tranché.
+
+**Contenu modifié** :
+- Article `outils-numeriques-indispensables-cabinet` : un paragraphe ajouté juste après celui qui
+  commence par « 🔥 **Liste non exhaustive !** » : « Pour la gestion de ton activité
+  (cotisations, impôts, licence de remplacement), retrouve [les outils gratuits
+  d’Hippodoc](/outils). » `updatedDate` (25 septembre 2026) et `blog-meta.json` inchangés : un
+  lien n'est pas une mise à jour du contenu.
+- `llms.txt` (`src/pages/llms.txt.ts`), section des pages, après la ligne de la licence, une ligne
+  nouvelle : « [Outils gratuits](https://www.hippodoc.fr/outils): Les outils gratuits d'Hippodoc
+  pour les médecins, rangés par besoin : simulateur Super-Net, calculette fiscale, guide des
+  déclarations, licence de remplacement, guide du remplaçant. » La ligne du guide du remplaçant
+  disait « Guide offert de 26 pages », faux depuis § 9.he (le PDF en a 35) : elle lit
+  maintenant `GUIDE_REMPLACANT.pages`, « Guide offert de 35 pages ».
+
+**Mesure (PostHog)** (`MESURE_ENTETE_PIED` réécrite, ligne « § 9.il (7 décembre 2026) :
+Ressources remplacé par Outils gratuits et Blog ») :
+- **Arrêtées** à la mise en ligne : `landing_nav_resources` (le bouton « Ressources »),
+  `landing_resource_calculette`, `landing_resource_faq`, `landing_mobile_resource_calculette`,
+  `landing_mobile_resource_faq`.
+- **Déplacées, même nom** (séries continues, à lire avec cette rupture) : `landing_nav_simulateur`
+  (lien de la barre, devenu la première ligne de la liste : il demande un geste de plus sur
+  ordinateur) ; `landing_resource_blog` (ligne de « Ressources », devenue le lien « Blog » de la
+  barre) et `landing_mobile_resource_blog` (de la feuille des ressources à la première feuille
+  du tiroir) ; `landing_resource_guide-declarations`, `landing_resource_guide-remplacant` et leurs
+  `landing_mobile_…` (nouvelle liste, nouvel ordre) ; `landing_footer_simulateur`,
+  `landing_footer_faq`, `landing_footer_blog` (changent de colonne). `landing_mobile_nav_simulateur`
+  (carte du tiroir) ne bouge pas.
+- **Nouvelles** : `landing_nav_outils` (le bouton « Outils gratuits »),
+  `landing_resource_licence-remplacement`, `landing_resource_outils`,
+  `landing_mobile_resource_licence-remplacement`, `landing_mobile_resource_outils`,
+  `landing_footer_licence-remplacement`, `landing_footer_outils`.
+- **Page `/outils`** : `outils_fil_accueil`, `outils_simulateur`, `outils_outil_<id>` par ligne
+  (`licence`, `guide-remplacant`, `guide-declarations`, `calculette` ; `cotations` et `contrat`
+  sont pris par les outils en préparation), `outils_suggestion_chat`,
+  `outils_article_outils_numeriques`, `outils_faq_equipe` ; l'essai porte
+  `data-track="cta_signup_outils"` (les entonnoirs lisent `cta_signup_*`). Les plis des
+  questions n'ont pas de nom, comme sur `/licence-remplacement` et `/tarifs` (l'autocapture
+  relève quand même le clic).
+
+**Base de mesure, seuil et repli.** Relevée le 7 décembre 2026 par l'outil PostHog
+(`execute-sql`, projet de hippodoc.fr), 30 jours glissants, hôte `www.hippodoc.fr` ; chiffres
+ordinateur / téléphone. Si la mise en ligne a lieu plus tard, relancer ces requêtes le jour même.
+- Clics du menu (`$autocapture`, `data-ph`) : `landing_mobile_menu_open` 5 / 540 ;
+  `landing_mobile_login` 1 / 201 ; `landing_nav_pricing` 76 / 0 ; `landing_nav_comment_ca_marche`
+  76 / 0 ; `landing_nav_simulateur` 67 / 0 ; `landing_nav_pour_qui` 59 / 0 ;
+  `landing_resource_blog` 55 / 0 ; `landing_resource_simulateur` 42 / 0 (place d'avant § 9.gj,
+  encore dans la fenêtre) ; `landing_resource_guide-remplacant` 39 / 0 ;
+  `landing_resource_guide-declarations` 32 / 0 ; `landing_mobile_nav_pricing` 0 / 30 ;
+  `landing_nav_logo` 17 / 10 ; `landing_mobile_resource_blog` 1 / 23 ;
+  `landing_mobile_resource_guide-remplacant` 0 / 20 ; `landing_mobile_resource_simulateur` 0 / 17 ;
+  `landing_mobile_resource_guide-declarations` 0 / 15 ; `landing_resource_faq` 13 / 0 ;
+  `landing_mobile_nav_simulateur` 1 / 12 ; `landing_mobile_nav_comment_ca_marche` 0 / 13 ;
+  `landing_mobile_nav_pour_qui` 0 / 10 ; `landing_nav_resources` 7 / 0 ;
+  `landing_resource_calculette` 7 / 0 ; `landing_mobile_resource_faq` 0 / 4 ;
+  `landing_mobile_resource_calculette` 0 / 3.
+- Le simulateur : clics vers `/simulateur` depuis une autre page du site (tout lien dont
+  l'adresse est `/simulateur`) : ordinateur 110, dont 87 depuis l'en-tête ; téléphone 39, dont 11
+  depuis l'en-tête. Pages vues de `/simulateur` : 266 / 260. Simulations
+  (`public_simulator_used`) : 274 / 216.
+- **Pourquoi des clics, et pas le référent que prévoyaient la spec et le plan** : `$referrer` ne
+  compte que 13 arrivées venues du site sur ordinateur, parce que posthog-js garde le premier
+  référent de la visite (souvent Google) une fois le consentement donné. Les clics (autocapture,
+  sans consentement nécessaire) mesurent les arrivées depuis le site.
+- **Le chiffre qui décide** : les clics vers `/simulateur` depuis une autre page du site, sur
+  ordinateur (le téléphone garde la carte du simulateur en tête du tiroir). Requête, à rejouer
+  telle quelle :
+  `SELECT properties.$device_type AS appareil, countIf(match(elements_chain, 'data-ph="landing_(mobile_)?(nav|resource)_simulateur"')) AS depuis_en_tete, count() AS tous_liens_vers_simulateur FROM events WHERE event = '$autocapture' AND timestamp > now() - INTERVAL 30 DAY AND properties.$host = 'www.hippodoc.fr' AND properties.$pathname != '/simulateur' AND match(elements_chain, 'href="(https://www.hippodoc.fr)?/simulateur"') GROUP BY appareil`
+- **Le seuil et le repli** : si ce chiffre tombe de 20 % sur les 30 jours qui suivent la mise en
+  ligne (88 ou moins pour une base de 110), et que les simulations sur ordinateur baissent aussi
+  (base 274), « Simulateur » reprend dans la barre la place de « Pour qui » (59 clics sur
+  ordinateur, le moins cliqué de la barre d'avant) et quitte la liste. Le repli est mesuré : il
+  tient (ci-dessous). La série `landing_nav_simulateur` seule baissera par construction (le lien
+  est passé dans la liste) : elle éclaire, elle ne décide pas.
+- **Après** : comparaison à 30 jours (PostHog, mêmes requêtes) et à 28 et 56 jours (Search
+  Console).
+
+**Vérifié** :
+- Construction : 116 pages, 113 dans le sitemap (`/outils`, `lastmod` 2026-12-07).
+  `verify-site.mjs` : 0 erreur, les 12 avertissements d'avant ; « Outils : 5 en ligne, 2 en
+  préparation, mêmes adresses dans la page, le JSON-LD et le menu » ; « En-tête et pied :
+  114 pages, mêmes liens et même mesure que l'accueil » ; 8 486 liens internes (8 257 avant le
+  nouveau menu). Chaque clause de « 4 novodecies » vue en échec sur un build modifié exprès
+  (deux liens dans une ligne, une ligne hors du sitemap, un lien en préparation, une préparation
+  sans `data-etat`, l'ordre de l'`ItemList`, un second `btn-brand`, un lien sans `data-ph`,
+  `llms.txt` sans `/outils`, un article voisin absent, un lien du menu vers une page qui n'est pas
+  un outil ; l'article sans lien vers `/outils` avant sa phrase), puis verte ; la garde du titre
+  de l'article, essayée de même, arrête la construction.
+- Fichiers du build, contre celui d'avant le chantier : nouveaux, `/outils` et son image de
+  partage. Changés : toutes les pages, par l'en-tête, le pied et le nom de la feuille commune
+  (`_astro_assets.BeZzLovz.css` devient `_astro_assets.BW61kIOb.css` : comparée bloc par bloc,
+  933 puis 935 blocs, seules les règles `hd-*` changent, aucune règle de Tailwind ajoutée ni
+  retirée) ; le sitemap, `llms.txt`, l'article des outils numériques ; et les 34 pages de la
+  licence, par le nom de leur feuille seulement (`licence-conseils.DXjrAh5g.css` devient
+  `licence.DXjrAh5g.css`, même contenu : Vite nomme le morceau d'après le module partagé,
+  maintenant que `/outils` importe `licence-conseils.ts` ; aucun effet à l'écran ni pour le
+  SEO). Le changement de menu seul (tâche 3) : hors `<header>`, `<footer>` et le nom de la
+  feuille commune, aucune différence sur 123 fichiers HTML, XML, TXT et JSON. `/outils` charge
+  les mêmes scripts que `/licence-remplacement`, aucun îlot.
+- `/outils` (Chromium, 320 à 1 440 px) : aucune page qui défile de côté ; aucun mot seul en fin
+  de `<h1>`, de chapô ou de phrase de ligne ; à 390 × 844, première visite, bas du bouton du
+  simulateur à 690 px, haut de la bannière cookies à 704 (WebKit : 684 et 705) ; nom accessible
+  de chaque lien de ligne = son titre, un appui au bout de la preuve mène à l'outil ; un seul
+  `btn-brand`. À 375 × 667 et 360 × 640, le bouton reste sous la bannière (plus bas, « Défauts
+  relevés »). Espacement de texte agrandi et texte à 200 % : rien ne défile de côté.
+- En-tête, air de chaque côté de la barre, avant puis après : 960 px, 17,8 puis 24,2 px police
+  chargée, 27,6 puis 35,5 bloquée ; 1 024 px, 49,8 puis 56,2, et 59,6 puis 67,5 ; 1 180 px et
+  au-delà, 76,6 puis 83,8, et 86,5 puis 95,4. Chaque libellé sur une ligne. « Simulateur » à la
+  place de « Pour qui » (le repli) : une ligne partout, 15,1 px d'air à 960 px police chargée,
+  27,5 bloquée.
+- Espacement de texte agrandi (WCAG 1.4.12) : le critère est tenu (les libellés de plusieurs mots
+  passent sur deux lignes, 45 à 46,5 px de haut dans la pastille de 60 px ; rien ne se perd ni ne
+  se chevauche). L'assertion du plan « chaque libellé sur une ligne » ne passe pas, comme avant :
+  il manque 140 px à 960 (159 avant), 76 à 1 024 (95), 27 à 1 180 et au-delà (48). Avant, à
+  960 px, « Comment ça marche » prenait trois lignes et sortait de la pastille. Pas une
+  régression.
+- Liste fermée : ses cinq liens sont dans l'arbre d'accessibilité (`ariaSnapshot`), opacité 0 ;
+  aucun point sous le bouton ne touche la liste, un clic à 40 px sous lui ne navigue pas. Clavier :
+  Tab depuis « Tarifs » donne le bouton et ouvre la liste, puis ses cinq liens, puis « Blog », et
+  la liste se referme. Tablette tactile (1 024 × 768) : un appui sur le bouton ouvre la liste, un
+  second sur « Licence de remplacement » y mène. Liste dans la fenêtre à toutes les largeurs.
+- Tiroir : à 390 × 844, sans défilement, 11 px de libre (3 avant : une ligne à deux étages de
+  moins), police chargée et bloquée ; WebKit en iframe, 14 px. À 320 et 360 × 640, rien de coupé
+  (le milieu défile, comme avant). Avec l'espacement agrandi, il défile à 390 × 844 (101 px ;
+  114 avant).
+- Pied : à 1 024 et 1 180 px, aucune colonne ne déborde ni ne passe sous la plaque des soutiens
+  (police chargée, bloquée, espacement agrandi). Hauteur : à 390 px, 979 puis 1 075 px sur
+  l'accueil (+96 : deux liens de plus, trois libellés sur deux lignes), 1 109 puis 1 205 sur
+  `/tarifs` ; à 1 180 px, 488 puis 532.
+- Page en cours : le bouton porte `is-current` sur 42 pages (`/outils`, `/simulateur`, `/guide`,
+  `/guide-declarations` et ses trois pages filles, `/licence-remplacement` et ses 33 fiches ; 69
+  avant, quand « Ressources » couvrait le blog) ; « Blog » sur les articles et les pages de thème ;
+  un seul par page ; soulignés en contrastes forcés.
+- WebKit (WebKitGTK 2.52) : liste au survol et au focus à 1 280 px, verre de la pastille peint,
+  liste nette au-dessus ; `is-current` ; tiroir à 447 px, et en iframe à 390, 360 et 320 px ;
+  `/outils` à 1 280, 1 024, 768, 600 px et en iframe à 390 et 320 : mêmes mesures que Chromium
+  (0 à 1 px d'écart de taille, lignes de texte d'un pixel plus basses), mascotte 260 × 336 dans
+  les deux (`min-height: 0`), montants du Super-Net sans milliers collés.
+- Lighthouse (local, `npx serve`) : `/outils` 100, 100, 100, 100 au téléphone et sur ordinateur,
+  CLS 0 ; l'accueil, 100, 100, 100, 100 au téléphone et sur ordinateur (liste fermée dans la page).
+
+**Défauts relevés, hors chantier (non corrigés)** :
+- Fil d'Ariane : l'élément « Accueil » du `BreadcrumbList` pointe vers `https://www.hippodoc.fr/`
+  (barre finale) sur `/simulateur`, vers `https://www.hippodoc.fr` sur `/licence-remplacement` et
+  `/outils`. À aligner quand les outils passeront au fil Accueil › Outils gratuits › outil
+  (spec § 7).
+- La calculette s'appelle « HippoCalc » dans son JSON-LD, « Calculette fiscale » partout
+  ailleurs.
+- `/guide-declarations/calculette` n'a pas de `lastmod` dans le sitemap.
+- Liste « Outils gratuits » : Échap ne la ferme pas (aucun script ; déjà le cas de
+  « Ressources ») ; fermée, son texte est trouvé par la recherche dans la page (un mot surligné
+  invisible, sans que la liste s'ouvre), effet du choix de l'opacité ; WebKitGTK la fond de 1 à 0
+  en 150 ms au premier chargement à froid (la base faisait de même avec « Ressources » ; Chromium
+  jamais). Safari sur iPhone n'a pas pu être essayé : un appui sur un `<button>` n'y donne pas le
+  focus mais pose `:hover`, qui ouvre la liste (comme « Ressources »).
+- Espacement de texte agrandi : la barre ne tient pas sur une ligne (ci-dessus), avant comme
+  après. Avec lui seulement, deux défauts du pied déjà présents : « contact@hippodoc.fr » sort de
+  19 px de sa colonne à 640 px ; 1 px de défilement de côté à 320 px sur l'accueil.
+- Petits téléphones, bannière cookies affichée : sur `/tarifs`, à 360 × 640, le bouton de l'offre
+  annuelle (bas à 517 px) passe sous la bannière (haut à 500) ; à 375 × 667, il tient (517 et
+  527). Sur `/outils`, le bouton du simulateur ne tient à aucune des deux : à 375 × 667, les
+  contenus du fil d'Ariane au bouton font à eux seuls 437 px ; sous la pastille de l'en-tête
+  (bas à 70 px), avec l'ombre du bouton, il ne resterait que 15 px pour tous leurs écarts ; à
+  360 × 640, contenus, pastille et ombre font déjà 542 px, et la bannière commence à 500. Seule
+  390 × 844 est exigée (spec § 5) ; tenir les deux autres demanderait de retirer ou réduire du
+  contenu du premier écran (fil d'Ariane, pastille, chapô, corps du titre).
+- La page de la calculette dit « Tout reste dans ton navigateur. Rien n'est envoyé. »
+  (`src/pages/guide-declarations/calculette.astro`) ; l'autocapture de PostHog peut envoyer le
+  montant d'un résultat cliqué (point 1 des écarts).
+
+**Ce qui revient au propriétaire** :
+1. À la mise en ligne : exporter de Search Console les 28 jours d'avant (clics, impressions,
+   position de `/simulateur`, `/guide-declarations*`, la calculette, `/licence-remplacement*`,
+   `/faq`) et demander l'indexation de `/outils` et de `/licence-remplacement`. La session n'a pas
+   accès à Search Console.
+2. La calculette, « Rien n'est envoyé » : poser `ph-no-capture` sur les boutons de résultat (rien
+   ne part plus de leur texte), ou reformuler la phrase.
+3. `/tarifs` à 360 × 640 (et `/outils` à 375 × 667 et 360 × 640) : faut-il tenir ces tailles ?
+   C'est une décision de contenu.
+4. Espacement de texte agrandi, « une ligne par libellé » : un chantier si voulu (il manque
+   140 px à 960 px ; resserrer les écarts n'en donne que 32 ; à partir de 1 180 px, des écarts
+   de 23 px au lieu de 30 suffiraient, mais changeraient l'air de la barre pour tous).
+5. Relire les textes nouveaux et modifiés ci-dessus (page, menu, pied, article, `llms.txt`), et
+   dire si les trois défauts SEO relevés (fil d'Ariane, « HippoCalc », `lastmod` de la
+   calculette) se corrigent dans un lot à part.
+
+**Fichiers** : `src/data/outils.ts`, `src/pages/outils/index.astro`, `src/styles/outils.css`,
+`src/assets/outils/mascotte-f-par-ici.webp`, `src/components/Header.astro`,
+`src/components/Footer.astro`, `src/styles/da.css`, `src/lib/partage-pages.ts`,
+`src/lib/pages-lastmod.ts`, `src/pages/llms.txt.ts`,
+`src/content/blog/outils-numeriques-indispensables-cabinet.md`, `scripts/verify-site.mjs`,
+`CLAUDE.md`, `MIGRATION.md`, `docs/superpowers/specs/2026-12-07-page-outils-menu-design.md`.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

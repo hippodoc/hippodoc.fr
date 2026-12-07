@@ -290,13 +290,18 @@ Trois colonnes, comme aujourd'hui (la marque passe à gauche à partir de 1 180 
 ### Avant et après la mise en ligne
 - **Base relevée avant la mise en ligne** (30 jours), sur www.hippodoc.fr :
   - PostHog : clics `landing_nav_simulateur` (ordinateur) et `landing_mobile_nav_simulateur`
-    (téléphone) ; arrivées sur `/simulateur` depuis une autre page du site, séparées ordinateur
-    et téléphone ; simulations lancées.
+    (téléphone) ; clics vers `/simulateur` depuis une autre page du site (tout lien dont
+    l'adresse est `/simulateur`, en-tête compris), séparés ordinateur et téléphone ;
+    simulations lancées. Relevée le 7 décembre 2026 : `MIGRATION.md` § 9.il.
   - Search Console (28 jours) : clics, impressions, position de `/simulateur`,
     `/guide-declarations*`, la calculette, `/licence-remplacement*`, `/faq`.
-- **Le chiffre qui décide** : les arrivées sur `/simulateur` depuis une autre page du site, sur
-  ordinateur (le téléphone garde la carte du simulateur en tête du tiroir). Les clics de
-  l'en-tête baisseront par construction : ils éclairent, ils ne décident pas.
+- **Le chiffre qui décide** : les clics vers `/simulateur` depuis une autre page du site, sur
+  ordinateur (base : 110 en 30 jours, dont 87 depuis l'en-tête ; le téléphone garde la carte
+  du simulateur en tête du tiroir). Changé pendant la construction (7 décembre 2026) : les
+  arrivées comptées par le référent (`$referrer`), prévues d'abord, ne voyaient que 13 venues
+  du site, parce que posthog-js garde le premier référent de la visite (souvent Google).
+  La série `landing_nav_simulateur` seule baissera par construction (le lien passe de la
+  barre à la liste) : elle éclaire, elle ne décide pas.
 - **Le seuil** : − 20 % sur 30 jours par rapport à la base, avec les simulations lancées qui
   baissent aussi. Alors « Simulateur » reprend dans la barre la place de « Pour qui » (le moins
   cliqué), et quitte la liste.
@@ -342,8 +347,10 @@ Décidée maintenant, parce que les adresses se figent dès la première page.
 9. **Les liens qui changent de place gardent leur `data-ph`** (continuité des séries PostHog).
 10. **Les pages d'outils existantes ne changent pas** pendant ce chantier (fil d'Ariane,
     JSON-LD).
-11. **Le repli prévu** si le simulateur perd plus de 20 % de ses arrivées internes sur
-    ordinateur : « Simulateur » à la place de « Pour qui ».
+11. **Le repli prévu** si les clics vers `/simulateur` depuis les autres pages du site, sur
+    ordinateur, baissent de 20 % (simulations en baisse aussi) : « Simulateur » à la place de
+    « Pour qui » (§ 6 ; chiffre changé pendant la construction, le référent ne voyait presque
+    rien).
 12. **Un lien de `/outils` vers l'article « 15 outils numériques du médecin généraliste »**, et
     une phrase de l'article vers `/outils` (contenu modifié, signalé dans `MIGRATION.md`, sans
     changer sa date de mise à jour).
