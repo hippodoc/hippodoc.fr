@@ -47,6 +47,10 @@ const groupes = GROUPES.map((g) => ({ ...g, outils: outilsDuGroupe(g.id) })).fil
 const ARTICLE_OUTILS = 'outils-numeriques-indispensables-cabinet';
 const articleOutils = await getEntry('blog', ARTICLE_OUTILS);
 if (!articleOutils) throw new Error(`/outils : l'article ${ARTICLE_OUTILS} n'existe plus`);
+/* Le lien se lit « Les {titre} » : le titre doit commencer par le nombre d'outils. */
+if (!/^\d+ outils\b/.test(articleOutils.data.title)) {
+  throw new Error(`/outils : le titre de l'article ${ARTICLE_OUTILS} (« ${articleOutils.data.title} ») ne commence plus par « <nombre> outils » : le texte du lien « Les … » de /outils est à revoir`);
+}
 
 /* Questions : la troisième commence par un lien (l'équipe) ; le schéma en garde le texte seul. */
 const faq: { question: string; lien?: { href: string; ph: string; texte: string }; suite: string }[] = [

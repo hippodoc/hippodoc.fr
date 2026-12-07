@@ -1929,7 +1929,8 @@ for (const url of urls) {
      - un élément `data-etat="en-ligne"` (lignes et carte du simulateur) n'a pas exactement un
        lien `<a href>`, ou si ce lien ne mène pas à une page du sitemap ;
      - une ligne `data-etat="en-preparation"` contient un lien : un outil qui n'existe pas encore
-       ne mène nulle part ;
+       ne mène nulle part ; leur nombre n'est pas celui du registre (la clause passerait à vide) ;
+     - l'article outils-numeriques-indispensables-cabinet ne renvoie pas à /outils dans son corps ;
      - l'ItemList du CollectionPage ne liste pas, dans l'ordre de la page, exactement les adresses
        (absolues) des éléments en ligne ;
      - le <main> n'a pas exactement un bouton jaune (`btn-brand`, celui du simulateur) ;
@@ -2000,6 +2001,19 @@ for (const url of urls) {
       for (const [, slug] of bloc.matchAll(/'([a-z0-9-]+)'/g)) {
         if (!existsSync(resolve(root, 'src/content/blog', `${slug}.md`))) fail(`outils : src/data/outils.ts cite l'article voisin « ${slug} », qui n'existe pas`);
       }
+    }
+    // Le nombre de lignes en préparation de la page est celui du registre : sans cela, un gabarit
+    // qui perdrait `data-etat="en-preparation"` ferait passer la clause « aucun lien » à vide.
+    const nbPrepRegistre = (registre.match(/\betat:\s*'en-preparation'/g) ?? []).length;
+    if (enPreparation !== nbPrepRegistre) fail(`outils : /outils a ${enPreparation} élément(s) data-etat="en-preparation", le registre src/data/outils.ts en compte ${nbPrepRegistre}`);
+    // L'article des outils de consultation renvoie à /outils, dans le corps (§ 9.il).
+    const fichierArticleOutils = resolve(dist, 'blog/outils-numeriques-indispensables-cabinet/index.html');
+    if (!existsSync(fichierArticleOutils)) fail('outils : l\'article outils-numeriques-indispensables-cabinet n\'est pas construit');
+    else {
+      const ha = readFileSync(fichierArticleOutils, 'utf8');
+      const debutCorps = ha.search(/<[a-z][a-z0-9-]*\b[^>]*\bdata-blog-zone="corps"/i);
+      const corps = debutCorps < 0 ? '' : elementEntier(ha, debutCorps);
+      if (!/<a\b[^>]*\bhref="\/outils"/i.test(corps)) fail('outils : l\'article outils-numeriques-indispensables-cabinet ne renvoie pas à /outils');
     }
     // La liste « Outils gratuits » de l'en-tête (§ 9.il) : des outils en ligne, puis /outils.
     const debutMenu = html.search(/<div\b[^>]*\sclass="hd-res-menu\b/);
