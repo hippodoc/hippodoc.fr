@@ -1,244 +1,325 @@
 # Outil de cotations en médecine générale — conception
 
 Date : 7 décembre 2026. Chantier 2 de la boîte à outils publique (après `/outils`, MIGRATION.md
-§ 9.il). Adresses décidées en § 7 de `2026-12-07-page-outils-menu-design.md` : `/outils/cotations`
-et une page par acte, `/outils/cotations/<acte>`.
+§ 9.il). Adresses : `/outils/cotations` et une page par acte, `/outils/cotations/<acte>` (règle du
+§ 7 de `2026-12-07-page-outils-menu-design.md`). Ce document intègre quatre relectures (§ 12).
 
 ## 1. L'intention
 
 Le propriétaire (médecin, fondateur d'Hippodoc) veut « un super outil hyper pertinent et intuitif
-pour les cotations », dans la boîte à outils gratuite, pour tous les médecins, d'abord la médecine
-générale. Deux attentes, comme pour toute la boîte : **de la valeur** (le médecin repart avec la
-bonne cotation, sans doute) et **du trafic par Google**. Sa consigne pour ce chantier : « je te fais
-confiance, fais ce qui te paraît le plus cohérent ; on doit être dans l'excellence ». Toutes les
-décisions de ce document sont donc les miennes, sauf ce qui est cité comme venant de lui ; elles
-sont listées en § 10 pour qu'il les relise.
+pour les cotations », dans la boîte à outils gratuite, d'abord pour la médecine générale. Deux
+attentes : **de la valeur** (le médecin repart avec la bonne cotation, sans doute, sans risque
+d'indu) et **du trafic par Google**. Sa consigne : « je te fais confiance, fais ce qui te paraît le
+plus cohérent ; on doit être dans l'excellence », puis, sur les questions de la relecture : « t'es
+le boss ». Les décisions de ce document sont donc les miennes ; elles sont listées en § 11.
 
 ### Ce qui fonde les choix
 
-- **Demande** (Keyword Planner, France, décembre 2026) : ccam 9 900 ; ngap 2 900 ; cotation ECG
-  1 600 ; cotation médecine générale 1 300 ; cotation frottis 720 ; APC 480 ; DEQP003 480 ; cotation
-  visite à domicile 260 ; cotation suture 260 ; cotation téléconsultation 210 ; retrait implant 210 ;
-  holter 70 ; dossier MDPH 50 ; échographie en médecine générale 50. La demande est une longue
-  traîne « cotation + un acte », plus une requête de tête, « cotation médecine générale ».
-- **Concurrents** : OMNIPrat (URML Pays de la Loire avec l'Assurance Maladie : NGAP et CCAM du
-  secteur 1, sans les DOM ni les indemnités de montagne, une trentaine de fiches) ; CotaMG (outil
-  bénévole d'un généraliste ingénieur, qui ajoute les majorations possibles) ; Cotation Santé
-  (application mobile). Il faut faire nettement mieux : exactitude prouvée, explication de chaque
-  ligne, finition.
+- **Demande** (Keyword Planner, France, décembre 2026 ; variantes additionnées par la revue SEO) :
+  ECG ≈ 2 300 (cotation ecg 1 600, deqp003 480) ; consultations longues GL1 à GL3 ≈ 2 000 (codes
+  nouveaux depuis le 1er janvier 2026) ; « cotation médecine générale » et variantes ≈ 2 400 ;
+  frottis ≈ 1 100 (dont jkhd001 320) ; visite longue (VL) ≈ 1 000 ; dossier MDPH (MPH) ≈ 770 ;
+  soins non programmés (SNP, SAS) ≈ 600 ; sortie d'hospitalisation ≈ 590 ; suture ≈ 420 ;
+  visite à domicile ≈ 340 ; implant contraceptif ≈ 300 ; garde régulée ≈ 280 ; téléconsultation
+  210 ; spirométrie 210 ; certificat de décès 130. ccam (9 900) et ngap (2 900) restent à ameli.
+- **Résultats de recherche aujourd'hui** : billets de blog, un PDF syndical de novembre 2023 (G à
+  26,50 €), des thèses, le forum d'ameli, souvent aux tarifs périmés. Une page juste, datée et
+  sourcée peut gagner.
+- **Concurrents** :
+  - OMNIPrat (URML Pays de la Loire avec l'Assurance Maladie) : métropole et DROM, tarifs selon le
+    secteur, une cinquantaine de fiches dont des associations d'actes (revue experte, d'après son
+    site ; à revérifier au plan).
+  - CotaMG (outil bénévole d'un généraliste ingénieur, qui ajoute les majorations possibles) ;
+    Cotation Santé (application mobile). À revérifier de la même façon.
+  - Il faut faire nettement mieux sur trois points qu'aucun ne réunit : chaque ligne prouvée par le
+    texte exact et sa page, le point de vue du remplaçant, la finition.
 - **Ce qui existe chez nous** :
-  - L'application avait un guide des cotations (`roshangbd/hippodocfinary`,
-    `src/data/cotations/medecine-generale.ts`, 71 actes, « mise à jour 01/01/2026 »), retiré de son
-    menu le 6 décembre 2026 parce qu'en préparation (§ 9.ik). Il n'est **pas une source** : il cite
-    OMNIPrat (un concurrent), a des doublons de codes au sens différent (MIS, CCP) et des tarifs à
-    revérifier. Il sert de liste de contrôle des actes à couvrir, rien de plus.
-  - Les majorations de la permanence des soins régulée y sont, elles, sourcées et testées
-    (`src/__tests__/pdsa/majorations-officielles.test.ts` : article 22-3 de la NGAP, décision UNCAM du
-    29 octobre 2024, circulaire CNAM CIR-32/2024 ; huit codes CRS, CRD, CRN, CRM, VRS, VRD, VRN, VRM ;
-    grilles 2025 et 2026). Point de départ, revérifié comme le reste.
+  - L'ancien guide de l'application (`roshangbd/hippodocfinary`, `src/data/cotations/`, 71 actes)
+    n'est **pas une source** : il cite OMNIPrat, a des codes en double au sens différent (MIS,
+    CCP), facture des certificats non remboursables en G, et se trompe sur MHP, IFD et le forfait
+    décès (revue experte). Liste de contrôle seulement.
+  - Les majorations de la permanence des soins régulée de l'application sont sourcées et testées
+    (`src/__tests__/pdsa/majorations-officielles.test.ts`) : point de départ, revérifié. Un conflit
+    y est à trancher sur le texte : la hausse de 2026 des visites régulées (l'application) contre
+    des visites non régulées (une présentation de l'URPS Île-de-France).
 - **Accès aux sources** : ameli.fr refuse les lectures automatiques depuis l'environnement de
-  travail (403, en direct comme par l'agent de lecture web). Légifrance est lisible par l'API
-  officielle (outil de données publiques de la session) ; l'ATIH est joignable. La NGAP, le tableau
-  des tarifs et les fiches CCAM d'ameli seront fournis par le propriétaire (téléchargés dans son
-  navigateur) : c'est une étape du plan, pas une hypothèse.
+  travail ; Légifrance est lisible par l'API officielle. Les documents d'ameli seront fournis par le
+  propriétaire (étape du plan).
 
 ## 2. Objectifs, non-objectifs, anti-objectifs
 
 **Objectifs**
-1. Un assistant, « Ma consultation » : le médecin dit où (cabinet, domicile, téléconsultation),
-   pour qui (âge, médecin traitant, ALD), quand (jour, nuit, dimanche, garde régulée) et ce qu'il a
-   fait ; l'outil rend la cotation à saisir, son montant, et **pourquoi**, ligne par ligne, avec le
-   texte qui l'autorise ; et ce qu'il ne peut pas ajouter, avec la règle qui l'interdit.
-2. Une page par acte pour les actes les plus cherchés (§ 6), qui répond à la question telle qu'elle
-   est tapée (« cotation ECG ») et mène à l'assistant pré-rempli.
-3. **Zéro chiffre ni règle sans source** : chaque tarif, chaque cumul, chaque condition vient d'un
-   texte officiel cité, avec sa date ; la date de vérification est affichée ; un contrôle se relance
-   à chaque avenant de la convention ou décision de l'UNCAM.
-4. Des cas d'école (situations réelles et leur cotation attendue) validés par un médecin (le
-   propriétaire), qui servent de tests au moteur.
-5. Pensé pour les remplaçants autant que pour les installés : les majorations du médecin traitant
-   se posent du point de vue de celui qu'on remplace, les gardes régulées sont couvertes.
+1. **L'assistant** : le médecin décrit sa consultation ; l'outil rend ce qu'il saisit dans son
+   logiciel (codes, modificateurs, code d'association, indicateur de parcours, tiers payant
+   obligatoire), le montant, et pourquoi, ligne par ligne, avec le texte qui l'autorise ; ce qu'il
+   ne peut pas ajouter, avec la règle ; ce que la caisse peut lui demander.
+2. **Les pages d'actes** du lot 1 (§ 8), qui répondent dès le premier écran à la question tapée et
+   embarquent l'assistant pré-rempli.
+3. **Le moyeu** `/outils/cotations` : l'assistant et le tableau complet des actes de la base, la
+   meilleure page pour « cotation médecine générale ».
+4. **Zéro valeur ni règle sans source**, chacune avec sa date d'effet ; date de vérification
+   affichée ; contrôle mensuel et à chaque texte nouveau.
+5. **Pensé remplaçant** : la relation au médecin traitant se pose du point de vue du remplacé, le
+   secteur du remplacé est demandé, les gardes régulées sont couvertes.
 
-**Non-objectifs (ce chantier)**
-- Les autres spécialités (pédiatrie, gynécologie…) : plus tard, le moteur doit pouvoir les porter.
-- Les départements d'outre-mer (leurs majorations propres) et les indemnités kilométriques de
-  montagne : la page le dit clairement, sans calcul approché.
-- Les dépassements d'honoraires (secteur 2, OPTAM) : l'outil donne le tarif opposable et le dit.
-- La recherche plein texte de toute la CCAM (9 900 recherches pour « ccam » : la requête appartient
-  à ameli ; on ne la vise pas).
-- Toute saisie ou télétransmission : l'outil dit quoi saisir, il ne facture pas.
-- La reprise de l'assistant dans l'application (elle pourra lier vers l'outil public plus tard).
+**Non-objectifs (lot 1)**
+- Les autres spécialités ; les DROM (lot suivant prioritaire : OMNIPrat les couvre) ; le calcul des
+  dépassements d'honoraires (l'outil donne le tarif opposable et le dit) ; la recherche de toute la
+  CCAM ; toute saisie ou télétransmission ; la part du patient ; la reprise dans l'application.
 
-**Anti-objectifs (échec même si « ça marche »)**
-- Un montant, un cumul ou une condition affiché sans texte qui le prouve, ou faux.
-- Une « optimisation » qui pousse à coter ce qui n'a pas été fait, ou un gain promis (« gagne plus
-  en cotant mieux ») : l'outil dit la règle, il ne promet rien.
-- Une information sur le patient qui part chez PostHog (âge, ALD) ou un montant dans un attribut.
-- Un outil plus lent ou plus confus que ceux des concurrents, ou une page qui a l'air finie et ne
-  l'est pas.
-- Une adresse d'acte mal choisie (elles sont figées dès la mise en ligne).
+**Anti-objectifs**
+- Une valeur, un cumul ou une condition sans texte qui le prouve, ou faux.
+- **Pousser à surcoter** : majoration déduite de l'heure du téléphone, « urgence » cochée par
+  défaut, le mieux payé de deux codes choisi à la place du médecin, les mots « optimiser », « manque à
+  gagner », « pense à ajouter », tout gain promis.
+- Une information sur le patient envoyée à PostHog ; un montant dans un attribut.
+- Un outil plus lent ou plus lourd que ceux des concurrents ; une question qui ne change rien.
+- Une adresse d'acte mal choisie (figée dès la mise en ligne).
 
 ## 3. Contraintes (CLAUDE.md, telles quelles)
 
 - Adresses figées, sans barre finale ; noms d'adresse en français clair, sans code, tarif, année,
-  ni « ngap » ou « ccam » (conception de /outils, § 7).
-- Zéro JS client hors îlots d'outils : l'assistant est un îlot React (`client:visible`), comme le
-  simulateur, avec l'état d'attente avant hydratation (bloc `ssr` de la feuille, « Outils (îlots
-  React…) ») ; les pages d'actes et le moyeu sont statiques.
-- Le contenu porteur de SEO est dans le HTML statique : rien de fermé par un composant Radix ;
-  plis en `<details>`.
-- DA 2026, sans classe Tailwind dans les pages ; une feuille `src/styles/cotations.css` partagée par
-  le moyeu, les pages d'actes et l'îlot (classes `co-*`).
-- Contrat SEO par page, `PARTAGE_PAGES`, `STATIC_LASTMOD`, FAQ égale au `FAQPage` (« 4 septies »),
-  `verify-site.mjs` vert, Lighthouse ≥ 95.
-- Vie privée (§ 9.im) : `ph-sensitive` sur la racine de l'îlot ; les événements explicites ne
-  portent ni l'âge ni l'ALD ni aucun montant ; aucun montant calculé dans un attribut.
-- Tout texte nouveau se signale dans MIGRATION.md (§ 9.io et suivantes).
-- Le registre `src/data/outils.ts` et ses règles (preuve calculée, « En préparation », menu).
-- Moteur de Safari vérifié ; tactile (Chromium `hasTouch`) pour les contrôles de l'assistant.
+  ni « ngap » ou « ccam ».
+- Zéro JS client hors îlots d'outils : l'assistant est un îlot React (`client:visible`) avec l'état
+  d'attente d'avant hydratation (bloc `ssr` de la feuille) ; tout ce qui porte le référencement est
+  dans le HTML statique (tableaux, réponses, plis en `<details>`, rien de fermé par Radix).
+- DA 2026 sans classe Tailwind dans les pages ; feuille partagée `src/styles/cotations.css`
+  (classes `co-*`) ; **pas de jaune dans l'assistant** (un montant facturé n'est pas « ce qu'il te
+  reste ») ; pas de libellés en capitales.
+- Contrat SEO, `PARTAGE_PAGES`, `STATIC_LASTMOD`, FAQ = `FAQPage`, `verify-site.mjs`, Lighthouse ≥ 95.
+- Vie privée (§ 9.im) : `ph-sensitive` sur la racine de l'îlot ; aucun montant ni attribut patient
+  dans un événement ou un attribut.
+- Textes nouveaux signalés dans MIGRATION.md (§ 9.io et suivantes) ; registre `src/data/outils.ts`.
+- WebKit ; tactile (Chromium `hasTouch`) ; bulle de chat et bannière cookies (premier écran, barre
+  collante).
 
 ## 4. Les approches
 
-- **A. Assistant + une page par acte, sur une base sourcée (retenue).** Un moteur de règles en
-  TypeScript lit des données générées depuis des relevés de textes officiels ; l'assistant et les
-  pages les lisent. Le plus long, le seul qui tienne l'exigence : chaque ligne s'explique.
-- **B. Pages d'actes seules.** Bon pour Google, mais laisse le vrai problème (cumuls, majorations)
-  au médecin ; CotaMG le traite déjà. Écartée.
-- **C. Reprendre le guide de l'application (fiches filtrables).** Rapide, mais sur une base non
-  sourcée et sans calcul des cumuls. Écartée.
+- **A. Assistant + pages d'actes + moyeu, sur une base sourcée et datée (retenue).**
+- B. Pages d'actes seules : laisse le vrai problème (cumuls, régimes horaires) au médecin. Écartée.
+- C. Reprendre le guide de l'application : base non sourcée et fautive, aucun cumul. Écartée.
 
-Choix du propriétaire : délégué ; choix retenu : A.
+## 5. La base
 
-## 5. La base : sources, relevés, données
+### Sources, par rang
+1. **Textes publiés au Journal officiel** : convention médicale du 4 juin 2024 (approuvée par
+   l'arrêté du 20 juin 2024) et ses avenants ; décisions de l'UNCAM qui modifient la NGAP ou la CCAM.
+2. **Nomenclatures en vigueur** : NGAP datée (ameli) ; CCAM de l'Assurance Maladie (livre I,
+   dispositions générales ; livre III, règles de facturation ; fiches des actes avec leurs tarifs).
+3. **Documents de l'Assurance Maladie** : tableaux des tarifs, circulaires publiées, cahiers des
+   charges régionaux de la permanence des soins (ARS).
+4. **Recoupement seulement, jamais seule source** : tables d'incompatibilités de SESAM-Vitale,
+   présentations syndicales et d'URPS, OMNIPrat (comparer, ne jamais copier).
+- Quand un texte se tait ou que deux lectures existent : l'outil ne tranche pas ; il dit le point
+  contesté et donne les deux lectures (« À vérifier »). La pratique du propriétaire ne remplace
+  jamais un texte : un désaccord se résout avant la mise en ligne.
 
-Même méthode que la licence fac par fac (§ 9.ia), pour la même raison : rien n'est écrit à la main.
+### Méthode (celle de la licence, § 9.ia)
+- `outils/cotations/sources/` : les documents, datés, avec leur provenance (un document trop lourd
+  est remplacé par son adresse, sa date et son empreinte).
+- `outils/cotations/releves/` : un relevé par règle — extrait mot pour mot, document, page ou
+  article, version.
+- `outils/cotations/fiches/` : une fiche par code (libellé, tarif par secteur, conditions, cumuls
+  permis et interdits, modificateurs), chaque champ renvoyant à un relevé.
+- `node outils/cotations/assembler.mjs` écrit `src/data/cotations/*.ts` et **refuse** une valeur sans
+  relevé, un code en double, une règle qu'aucun cas positif et aucun cas négatif n'exerce (§ 7).
+- **Dates** : chaque valeur porte `depuis` et, s'il y a lieu, `jusquAu` ; une valeur annoncée et pas
+  encore en vigueur est « prévue » (le comité d'alerte peut la suspendre : il a reporté à janvier
+  2026 des mesures de juillet 2025). Le moteur calcule à la **date de l'acte**.
+- `node outils/cotations/controle-sources.mjs`, chaque mois : interroge le Journal officiel
+  (Légifrance) pour toute décision UNCAM, avenant ou arrêté nouveau ; signale aussi la période du
+  comité d'alerte (juin). S'il trouve du nouveau, le propriétaire retélécharge les documents d'ameli
+  concernés. Le contrôle échoue seul, sans bloquer la construction du site.
+- À surveiller dès le lot 1 : l'avenant 1 (consultation de la ménopause, permanence des soins), la
+  refonte de la CCAM (codes qui changeront), le comité d'alerte de juin.
 
-- `outils/cotations/sources/` : les documents officiels, datés, chacun avec sa provenance —
-  NGAP (ameli, PDF, version datée), tableau des tarifs des médecins généralistes (ameli, page
-  enregistrée en PDF par le propriétaire), fiches CCAM des actes couverts (ameli, ou CCAM
-  descriptive de l'ATIH pour les libellés), textes du Journal officiel (convention médicale du
-  4 juin 2024 et son arrêté d'approbation, avenants, décisions UNCAM qui modifient la NGAP ou la
-  CCAM, lus sur Légifrance). Un document trop lourd pour le dépôt y est remplacé par son adresse,
-  sa date et son empreinte.
-- `outils/cotations/releves/` : un relevé par règle — l'extrait mot pour mot, le document, la page
-  ou l'article, la date de la version.
-- `outils/cotations/fiches/` : une fiche par acte ou majoration (code, libellé, tarif, conditions,
-  cumuls permis et interdits), chaque champ renvoyant à un relevé.
-- `node outils/cotations/assembler.mjs` écrit `src/data/cotations/*.ts` et **refuse** une valeur
-  sans relevé, un relevé sans document, un code en double.
-- `node outils/cotations/controle-sources.mjs` : chaque mois et à chaque avenant ou décision UNCAM,
-  revérifie les versions des documents ; un écart arrête la publication jusqu'à relecture.
-- Affichage : « Tarifs et règles vérifiés le … sur les textes officiels », avec les liens ;
-  `COTATIONS_LAST_UPDATED_ISO` (`pages-lastmod.ts`) ne se relève qu'après ce contrôle.
-- **Périmètre de la base, lot 1** : la « carte des situations » (§ 7) fixe la liste exacte ; à titre
-  indicatif, consultations et visites de base, téléconsultation, majorations d'âge, du médecin
-  traitant et de coordination, majorations horaires et de déplacement, les huit codes de la
-  permanence des soins régulée, les actes techniques les plus faits en médecine générale (ECG,
-  frottis, sutures, ablation de corps étranger, spirométrie, et ceux que la carte retiendra), et les
-  règles de cumul entre consultation et acte technique et entre actes techniques.
+### Couverture du lot 1 (fixée par la carte des situations, § 7)
+Consultations et visites de base (G, VG et majoration de déplacement, indemnités kilométriques
+avec la règle du médecin le plus proche, l'abattement et la majoration de montagne), téléconsultation
+(et la condition du patient connu, avec ses exceptions), consultations et visites longues (GL1 à GL3,
+VL, VSP), consultation initiale du médecin traitant (IMT), dossier MDPH (MPH), sorties
+d'hospitalisation (MSH, MIC), examens obligatoires de l'enfant (COE et suivants, par examen),
+majorations d'âge et de coordination, régimes horaires (garde régulée CRx/VRx, soins non programmés
+du SAS en journée, horaires de garde sans régulation, urgence au sens de la NGAP), et les actes
+techniques fréquents avec leurs règles de cumul (ECG, frottis, biopsie cutanée, ponction ou
+infiltration articulaire, DIU et implant, spirométrie, sutures et association de deux actes). Les
+montants sont ceux des textes, à relever ; aucun n'est écrit ici.
 
 ## 6. Ce que voit le médecin
 
+### L'assistant
+- **Une page, résultat en direct, aucune question inutile.** Chaque règle déclare les réponses
+  qu'elle lit ; une question n'apparaît que si une règle accessible depuis les réponses déjà données
+  la lit. Le cas courant montre trois rangées (où, quand, patient) et les actes ; « en ALD »,
+  « urgence », « adressé par le 15 ou le SAS », « secteur du remplacé » n'apparaissent que là où ils
+  changent une ligne, sous l'appui qui les rend utiles, sans rien déplacer au-dessus.
+- **Ordre** : le contexte (où, quand, de garde ou non, date de l'acte : aujourd'hui par défaut),
+  puis le patient, puis les actes.
+- **Réglages par défaut qui n'ajoutent jamais d'argent** : cabinet, jour ouvré, adulte, pas de garde,
+  pas d'urgence ; l'outil montre alors G et son montant, y compris avant l'hydratation. Jamais de
+  « nuit » déduite de l'horloge : une suggestion d'un appui (« Il est 23 h 40 : nuit ? »).
+- **Le patient vu par le remplaçant** : « Ce patient est… » du remplacé ou le mien ; d'un associé ;
+  d'un autre médecin traitant, de passage ; sans médecin traitant (ou moins de 16 ans) ; me choisit
+  aujourd'hui comme médecin traitant. Âges par tranches qui changent une règle (dont 2, 6, 16, 26 et
+  80 ans) ; un examen obligatoire de l'enfant se choisit (« lequel ? »).
+- **Régimes horaires séparés** : « De garde ? », « Adressé par le 15 ou le SAS ? », « Urgence au
+  sens de la NGAP ? » (définition affichée, « non » par défaut) ; tranches dont samedi à partir de
+  12 h, 19 h–21 h et ponts.
+- **Les actes** : les six à huit plus fréquents en pastilles, puis un champ de recherche (noms,
+  synonymes, codes). Cocher un acte ouvre sa sous-question (taille et siège d'une suture…).
+- **Le résultat**, lisible en trois secondes : une ligne par code — le code (jeton qui ne se coupe
+  pas, chiffres tabulaires), une raison de huit mots au plus, le montant ; sous chaque ligne, la
+  source en petit ; un appui ouvre l'extrait exact, la version du document et le lien vers sa page.
+  Puis le total, à l'encre (pas de jaune). « Ne pas ajouter » : trois codes au plus, ceux qu'on
+  ajouterait de bonne foi, barrés, avec la règle. « À vérifier » : des questions oui / non (une
+  condition qui change la ligne devient une question). Deux codes valides possibles : les deux, avec
+  leurs conditions, sans choisir le mieux payé.
+- **Ce qu'on saisit** : exactement ce que prend le logiciel (code d'activité, modificateurs, code
+  d'association, indicateur de parcours, tiers payant obligatoire). Bouton « Copier » et copie par
+  code ; ce que le collage donne se vérifie dans trois logiciels avant la mise en ligne.
+- **« Patient suivant »** : garde le contexte, efface le patient et les actes (la garde).
+- **Adresse partageable** : toutes les réponses dans l'adresse, pour envoyer un cas à un confrère.
+- **Téléphone** : ciel court (fil d'Ariane, titre en deux lignes, date sous le résultat, pas de
+  mascotte sous 1 024 px) ; « où » en contrôle segmenté (« Téléconsultation » doit tenir à 320 px),
+  âges en grille, « quand » en deux colonnes ; aucun menu déroulant ; cibles de 44 px. Une barre
+  collante en bas (codes, total, « Détail ») tant que le résultat complet est hors écran, à 72 px au
+  moins du bord droit ou bulle de chat masquée sur ces pages, jamais sur la bannière cookies, avec
+  `scroll-padding-bottom`. **Ordinateur** : deux colonnes, résultat collant à droite.
+- **Accessibilité** : boutons radio natifs dans `fieldset` et `legend`, cases pour les actes ; un
+  `role="status"` caché, différé, annonce « Cotation : G plus M E G, 35 euros » (pas toute la zone
+  en `aria-live`) ; le résultat est une région titrée avec un lien d'évitement ; codes épelés dans
+  leur nom accessible ; choix visibles en contrastes forcés ; « Copié » annoncé.
+- **Signaler une erreur** : un lien qui ouvre le chat (`data-ouvre-chat`, adresse e-mail en `href`).
+- La ligne d'honnêteté, une seule : « Établi d'après la NGAP et la CCAM en vigueur le {date de
+  l'acte}, vérifiées le {date}. Les textes font foi ; chaque ligne renvoie au sien. »
+
 ### Le moyeu `/outils/cotations`
-- Ciel : fil d'Ariane (Accueil › Outils gratuits › Cotations), `<h1>` « Cotations en médecine
-  générale », une ligne qui dit ce que fait l'outil et la date de vérification.
-- Première feuille : **l'assistant**, visible dès le premier écran sur téléphone (règle du premier
-  écran, comme `/outils`).
-- Puis « Les actes » : les pages d'actes (titre, code, tarif) et, pour chaque autre acte de la base,
-  une ligne avec son code et son tarif (statique, indexable).
-- « Comment on vérifie » : les sources et la date, la règle des avenants, ce qui n'est pas couvert
-  (DOM, montagne, secteur 2).
-- Questions (gabarit `.qa`), scène de fin.
+- `<title>` « Cotations en médecine générale : codes et tarifs {année des données} ».
+- Ciel court, l'assistant dans la première feuille (premier écran au téléphone).
+- **Le tableau des actes**, statique : code, libellé, tarif, date d'effet, condition en une ligne,
+  une ancre par ligne ; les actes qui ont une page y renvoient (code dans le texte du lien).
+- « Ce qui a changé » : journal daté des changements de tarifs et de règles.
+- « Comment on vérifie » : rang des sources, date, ce qui n'est pas couvert (DROM, secteur 2 :
+  tarif opposable seulement).
+- Auteur et relecture : le médecin qui a validé, nommé, avec la date (seulement s'il a validé).
 
-### L'assistant « Ma consultation »
-Une seule page, pas d'étapes à cliquer en tunnel ; chaque réponse met le résultat à jour.
-```
-Où ?              [Cabinet] [Domicile] [Téléconsultation]
-Pour qui ?        Âge [moins de 2 ans · 2 à 5 ans · 6 à 79 ans · 80 ans et plus]
-                  Patient du médecin traitant ? (toi, ou celui que tu remplaces)  [Oui] [Non]
-                  En ALD pour ce motif ?  [Oui] [Non]
-Quand ?           [Jour ouvré] [Samedi après-midi] [Dimanche ou férié] [Nuit 20 h–0 h / 6 h–8 h] [0 h–6 h]
-                  Appel régulé (15, SAS) ?  [Oui] [Non]
-Qu'as-tu fait ?   ☐ ECG  ☐ Frottis  ☐ Suture  …  (liste de la carte des situations)
-
-Ce que tu saisis      G + MEG + DEQP003             Total : …,.. €
-Pourquoi              G : consultation au cabinet — NGAP, art. … ; MEG : enfant de moins de 6 ans — …
-Tu ne peux pas ajouter  MCG : non cumulable avec … — NGAP, art. …
-À vérifier            Téléconsultation : patient vu en présentiel dans les 12 derniers mois — …
-```
-(maquette textuelle : les réponses exactes viennent de la base ; la mise en page se maquette au plan)
-- Le libellé des choix suit le cas d'un remplaçant (« celui que tu remplaces »).
-- Le résultat est une zone `aria-live` ; les montants y sont, jamais dans un attribut.
-- Bouton « Copier la cotation » (texte à coller dans le logiciel).
-- Lien d'une page d'acte vers l'assistant pré-rempli (`?acte=ecg`, lu après le montage).
-- Calcul local, instantané, sans réseau.
-
-### Les pages d'actes, lot 1
-`/outils/cotations/ecg`, `/outils/cotations/frottis`, `/outils/cotations/visite-a-domicile`,
-`/outils/cotations/suture`, `/outils/cotations/teleconsultation` (choisies par la demande et la
-pratique de médecine générale ; liste à confirmer par la revue SEO et la carte des situations).
-Chacune : `<h1>` « Cotation de … en médecine générale », le code et le tarif en tête, les conditions,
-**le cumul avec la consultation** (la question la plus posée), deux ou trois exemples chiffrés tirés
-du moteur (jamais écrits à la main), les erreurs fréquentes, les sources et la date, une FAQ, le lien
-vers l'assistant pré-rempli. Statique, aucun îlot.
+### Les pages d'actes
+- **Lot 1** : `/outils/cotations/ecg`, `/outils/cotations/consultation-longue` (GL1 à GL3),
+  `/outils/cotations/frottis`, `/outils/cotations/visite-longue`, `/outils/cotations/dossier-mdph`,
+  `/outils/cotations/visite-a-domicile`.
+- **Lot 2** (dans l'ordre de la demande) : suture, soins-non-programmes, teleconsultation,
+  spirometrie, implant-contraceptif, certificat-de-deces, garde-regulee ; « sortie-hospitalisation » et
+  « majoration-urgence » après vérification que la demande vient de médecins.
+- **Une page n'existe que si l'acte a ses propres règles, pièges et exemples** ; sinon il reste une
+  ligne du moyeu.
+- `<title>` et `<h1>` avec le code : « Cotation ECG (DEQP003) : tarif et cumul avec G ».
+- **Premier écran** : une phrase-réponse (code, tarif, cumul avec la consultation, total) ; un petit
+  tableau des associations courantes, calculé par le moteur ; « En vigueur depuis … · vérifié le … » ;
+  le bouton vers l'assistant. Puis les conditions, les pièges, ce que la caisse peut demander, les
+  sources, la FAQ, deux ou trois actes voisins. L'assistant, pré-rempli pour l'acte, est embarqué
+  plus bas (`client:visible`) : aucun saut, aucune mauvaise réponse le temps du chargement.
+- Le moyeu, lui, applique les réponses de l'adresse avant d'afficher un résultat (état d'attente).
 
 ## 7. La carte des situations et les cas d'école
 
-- Avant le code : un tableau des situations couvertes (lieu × patient × moment × actes) et, pour
-  chacune, la cotation attendue et ses sources. Il fixe le périmètre exact du lot 1.
-- Une revue par un spécialiste de la facturation (agent dédié, sur les textes) puis **la validation
-  du propriétaire, médecin** : il coche chaque cas ; un cas non validé ne sort pas.
-- Les cas validés deviennent les tests du moteur (`node --test`, sans dépendance nouvelle) et sont
-  rejoués par `verify-site.mjs` sur les exemples affichés des pages d'actes.
+- **La carte** : un tableau des situations couvertes (contexte × patient × actes), chacune avec sa
+  cotation attendue et ses sources ; il fixe le périmètre exact du lot 1 et la liste des « ≤ 3
+  appuis » (les douze situations les plus fréquentes : enfant, 80 ans et plus, domicile, G + ECG,
+  suture, nuit régulée…).
+- **Les cas d'école** : environ 150, dont **au moins 40 % négatifs** (cumul interdit, condition non
+  remplie, hors champ : DROM, secteur 2 non OPTAM) ; des cas de part et d'autre de chaque changement
+  de date. **Chaque cas cite sa source** ; chaque règle est exercée par au moins un cas positif et un
+  négatif (l'assembleur le vérifie).
+- **Invariants** testés sur toutes les combinaisons : jamais deux codes exclusifs ensemble, jamais une
+  majoration sans la réponse qui l'ouvre, jamais une valeur hors de ses dates.
+- **Relecture** : un agent spécialiste de la facturation relit chaque cas sur les textes ; le
+  propriétaire, médecin, valide les cas de la pratique courante (une cinquantaine, dans un tableau à
+  cocher) et y ajoute les rejets réels qu'il a connus. Ses écarts avec OMNIPrat sont examinés un par
+  un, sans copier.
+- Les cas deviennent les tests du moteur (`node --test`, sans dépendance nouvelle) ; `verify-site.mjs`
+  vérifie que chaque exemple affiché par une page est un cas du moteur.
+- Le moteur combine librement les règles validées ; une combinaison hors de la base s'affiche
+  « non couverte », avec ce qui manque.
 
-## 8. Mesure, menu, registre, référencement
+## 8. Référencement, mesure, menu, registre
 
-- **Mesure** : `data-ph` sur tout ce qui se clique (`cotations_*`) ; événements explicites de
-  l'assistant (`cotations_assistant_*` : lieu, moment, actes cochés, copie) sans âge, sans ALD,
-  sans montant ; `ph-sensitive` sur la racine de l'îlot.
-- **Registre `/outils`** : « Cotations » passe en ligne (`/outils/cotations`, preuve calculée : nombre
-  d'actes de la base et date de vérification) ; « En préparation » ne garde que le contrat.
-- **Menu** : « Cotations » entre dans la liste « Outils gratuits » (après le simulateur) et dans la
-  colonne du pied (sept liens) ; mesures aux sept largeurs, `MESURE_ENTETE_PIED`.
-- **Fils d'Ariane** : la première page sous `/outils/…` fait passer les outils existants au fil
-  Accueil › Outils gratuits › outil (conception de /outils, § 7 ; CLAUDE.md « Les outils gratuits ») :
-  `/simulateur`, `/guide-declarations` et ses pages, la calculette, `/licence-remplacement` et ses
-  fiches, `/guide`. Leur adresse ne change pas ; le changement se prouve par script (seul le fil
-  change, à l'écran et dans le `BreadcrumbList`).
-- **JSON-LD** : moyeu — `WebApplication` (comme le simulateur), `BreadcrumbList`, `FAQPage` ; pages
-  d'actes — `BreadcrumbList`, `FAQPage`, et le type que la revue SEO retiendra.
-- `PARTAGE_PAGES`, `STATIC_LASTMOD` (`COTATIONS_LAST_UPDATED_ISO`), `llms.txt`, une ligne par page.
-- `verify-site.mjs` : un contrôle des cotations (chaque page d'acte affiche le code et le tarif de
-  la base ; chaque exemple affiché est un cas du moteur ; la date de vérification est présente).
+- **JSON-LD** : moyeu — `WebApplication` avec `@id` et offre gratuite (0 €), sans note ; pages
+  d'actes — `WebPage` avec `about` → `DefinedTerm` (code), `lastReviewed`, `reviewedBy`, `citation`,
+  `BreadcrumbList` ; `FAQPage` (trois à cinq vraies questions) partout. Jamais `Product` ni `Offer`
+  pour un tarif.
+- **Dates** : `lastmod` et `dateModified` de chaque page tirés des règles qu'elle utilise (pas une
+  date commune à toutes les pages) ; « vérifié le » (`lastReviewed`) peut avancer chaque mois,
+  `dateModified` seulement quand une valeur ou un texte change.
+- **Liens** : `/outils` (« Cotations » en ligne, preuve : nombre de codes et date), le moyeu vers
+  chaque page, chaque page vers le moyeu et deux ou trois voisines ; une phrase dans quatre articles
+  (`checklist-ultime-medecin-remplacant`, `pdsa-exoneration-gardes-regulees`,
+  `maitrise-ton-logiciel-metier-en-30-min`, `outils-numeriques-indispensables-cabinet`), signalée.
+- **Registre** : `requete` de l'entrée « cotations » : « cotation médecine générale ».
+- **Menu** : « Cotations » entre dans la liste « Outils gratuits » et dans le pied **après le bilan à
+  30 jours du simulateur (6 janvier 2027)** si le lancement tombe avant, pour ne pas fausser sa
+  mesure ; d'ici là, le moyeu est joint par `/outils`. Mesure aux sept largeurs ; le tiroir doit tenir
+  à 390 × 844 sans défiler (sinon, une forme plus courte qui garde tout).
+- **Fils d'Ariane** : les outils existants passent à Accueil › Outils gratuits › outil (règle de
+  /outils), une semaine après le lancement, preuve par script que seul le fil change.
+- **Mesure** : `data-ph` `cotations_*` ; événements de l'assistant sans âge, sans relation au patient,
+  sans montant (contexte, actes cochés, copie, « Patient suivant », passage d'une page d'acte à
+  l'assistant) ; base Search Console de 28 jours avant le lancement (site entier et requêtes
+  contenant cotation, ngap, deqp003, jkhd001) ; indexation demandée le jour même ; points à 2, 4, 8 et
+  12 semaines (pages explorées non indexées, position par requête, taux de clic, actes demandés sans
+  page) ; cible à 90 jours : chaque page du lot 1 dans les dix premiers, le moyeu dans les vingt.
 
 ## 9. Lots
 
-- **Lot 1 (ce chantier)** : sources et relevés, carte des situations, cas validés, moteur et tests,
-  assistant, moyeu, cinq pages d'actes, registre, menu, fils d'Ariane, docs.
-- **Ensuite** : d'autres actes (pages par demande), autres spécialités, DOM, indemnités
-  kilométriques, et l'application qui lie vers l'outil.
+- **Lot 1** : sources et relevés, carte et cas d'école, moteur et tests, assistant, moyeu, six pages
+  d'actes, registre ; puis menu et fils d'Ariane aux dates dites en § 8 ; liens des articles.
+- **Ensuite** : lot 2 des pages, DROM, « Ce qui change au 1er janvier », contexte gardé sur
+  l'appareil, autres spécialités, lien depuis l'application.
 
-## 10. Mes décisions (à vérifier en lisant)
+## 10. Ce que le propriétaire fournira
 
-1. Approche A (assistant + pages d'actes sur base sourcée).
-2. Lot 1 limité à la médecine générale, secteur 1 (tarifs opposables), métropole.
-3. La base de l'application n'est pas une source ; ses majorations de garde sont un point de
-   départ revérifié.
-4. Méthode « relevés → fiches → assembleur qui refuse » de la licence, avec contrôle à chaque
-   avenant.
-5. Les cas d'école validés par toi (médecin) sont la condition de mise en ligne et les tests du moteur.
-6. Assistant sur une seule page, pensé remplaçant (« celui que tu remplaces »), gardes régulées
-   comprises.
-7. Cinq pages d'actes au lot 1 : ECG, frottis, visite à domicile, suture, téléconsultation.
-8. « Cotations » dans la liste « Outils gratuits » et le pied ; fils d'Ariane des outils existants
-   alignés.
-9. Rien sur le patient ni aucun montant vers PostHog.
+- Les documents d'ameli qu'on ne peut lire d'ici (NGAP datée, tableaux de tarifs, fiches CCAM des
+  actes couverts), nommés un par un au plan, au moment où ils servent.
+- La validation d'une cinquantaine de cas de la pratique courante, et ses rejets réels.
+- L'accord pour son nom en « relu par » sur ce qu'il a validé.
+- L'export Search Console d'avant le lancement.
 
-## 11. Ce qui reste au plan
+## 11. Mes décisions (à vérifier en lisant)
 
-- Les textes exacts (titres, descriptions, FAQ, lignes d'explication), à signaler dans MIGRATION.md.
-- La carte des situations et la liste exacte des actes et majorations du lot 1.
-- La forme exacte du moteur (données déclaratives des cumuls, ordre d'application des
-  majorations), la maquette de l'assistant et sa mesure au téléphone.
-- Le type JSON-LD des pages d'actes.
-- Les documents à demander au propriétaire, nommés un par un, et le moment où on les lui demande.
+1. Approche A, lot 1 en médecine générale, métropole, tarifs opposables des secteurs 1 et 2 (secteur
+   du remplacé demandé), sans calcul des dépassements.
+2. La base de l'application n'est pas une source ; ses majorations de garde sont revérifiées.
+3. Rang des sources (§ 5) ; un point contesté s'affiche avec ses deux lectures.
+4. Chaque valeur datée, moteur à la date de l'acte, valeurs « prévues » à part.
+5. Environ 150 cas sourcés, 40 % négatifs ; ta validation porte sur la cinquantaine de cas courants.
+6. Questions qui n'apparaissent que si elles changent la réponse ; réglages par défaut sans majoration ;
+   aucune majoration tirée de l'horloge.
+7. Le patient vu du point de vue du remplacé ; régimes horaires séparés (garde, SAS, urgence).
+8. Pas de jaune dans l'assistant ; deux codes possibles affichés tous les deux.
+9. Six pages au lot 1 (ECG, consultations longues, frottis, visite longue, dossier MDPH, visite à
+   domicile).
+10. Menu après le 6 janvier 2027 si le lancement est plus tôt ; fils d'Ariane une semaine après.
+11. Rien sur le patient ni aucun montant vers PostHog.
+
+## 12. Les relectures, et ce qu'elles ont changé
+
+- **Relecteur de construction** : moteur qui combine les règles (les cas sont des tests) et état
+  « non couvert » ; rang des sources ; mise à jour par le Journal officiel ; menu hors de la fenêtre de
+  mesure du simulateur ; tiroir mesuré.
+- **Spécialiste de la facturation** : régimes horaires séparés (garde, SAS, urgence) ; relation au
+  médecin traitant vue du remplaçant (MCG et MOP non facturables pour les patients du remplacé) et
+  secteur du remplacé ; corrections (OMNIPrat couvre les DROM ; majoration de montagne depuis 2026 ;
+  l'ATIH n'est pas une source de tarifs ; l'ALD ne change le code que dans quelques cas ; tranches
+  d'âge à 16 et 26 ans) ; couverture du lot 1 ; dates et valeurs prévues ; 150 cas dont 40 % négatifs
+  et invariants ; vocabulaire interdit ; sortie prête à saisir.
+- **SEO senior** : pages du lot 1 rechoisies par la demande additionnée ; code dans le titre ; tableau
+  statique du moyeu ; pas de page mince ; dates par page et journal des changements ; types JSON-LD ;
+  liens des articles ; fils d'Ariane une semaine après le lancement ; plan de mesure.
+- **Webdesigner senior** : questions qui n'apparaissent qu'utiles ; réglages par défaut sans argent et
+  ≤ 3 appuis pour les cas fréquents ; jamais l'horloge ; actes en pastilles et recherche ; résultat
+  lisible en trois secondes, sources dépliables, pas de jaune ; « Patient suivant » ; téléphone et
+  barre collante ; assistant embarqué dans les pages d'actes ; accessibilité.
+
+## 13. Ce qui reste au plan
+
+- La carte des situations et la liste exacte des codes, les textes (titres, FAQ, lignes), la maquette
+  de l'assistant et ses mesures, la forme du moteur, les documents à demander et quand.
