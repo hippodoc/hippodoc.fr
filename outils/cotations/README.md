@@ -95,11 +95,16 @@ node -e "const d=require('./outils/cotations/sources/index.json'); const ids=new
   2024 ne contient que « Vous pouvez consulter l'intégralité du texte avec ses images à partir de
   l'extrait du Journal officiel électronique authentifié accessible en bas de page » (relevé
   `jo-arrete-2024-06-20-convention-annexe`). Ses tarifs et son calendrier se liront dans le PDF
-  authentifié du Journal officiel (`jo-convention-2024-06-04`, à fournir) ; sa signature
-  électronique se vérifie avec `pdfsig`.
-- **ameli.fr** refuse les lectures automatiques (HTTP 403) : ses documents sont `a-fournir`, le
-  propriétaire les télécharge (liste et clics : rapport de la tâche 1,
-  `.superpowers/sdd/2026-12-07-cotations-base/task-1-report.md`).
+  authentifié du Journal officiel (`jo-convention-2024-06-04`) ; sa signature électronique se
+  vérifie avec `pdfsig`. Fourni le 7 décembre 2026 (`sources/documents/`, 724 pages), il est
+  `present` au registre (tâche 5).
+- **ameli.fr** refuse les lectures automatiques (HTTP 403) : le propriétaire télécharge ses
+  documents (liste et clics : rapport de la tâche 1,
+  `.superpowers/sdd/2026-12-07-cotations-base/task-1-report.md`). Ceux qu'il a fournis le
+  7 décembre 2026 (`sources/documents/LISEZMOI.md`) sont `present` au registre depuis la tâche 5,
+  avec leur empreinte et la version imprimée sur chacun ; restent `a-fournir` les deux circulaires
+  (CIR-32/2024, CIR-14/2025) et le cahier des charges régional de la permanence des soins (le lot 1
+  couvre les actes datés à partir du 1er janvier 2026, et l'outil est national).
 - **La CCAM** est demandée en un seul fichier (`ameli-ccam-complete` : la « CCAM à imprimer » en
   Excel de la page du codage des actes, ou, à défaut, le fichier de la version actuelle de la CCAM
   en ligne). Fournie le 7 décembre 2026 : version 85, applicable le 15 décembre 2026 (lecture :

@@ -17,9 +17,9 @@
     "rang": 1,
     "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919",
     "version": "2024-06-04",
-    "empreinte": null,
-    "fichier": null,
-    "statut": "a-fournir"
+    "empreinte": "47567258492240e6187d0928eb3daa7f500cfcc771ff09a8062e7555e212d6bf",
+    "fichier": "documents/jo-2024-06-21-arrete-convention-medicale.pdf",
+    "statut": "present"
   },
   {
     "id": "jo-decision-uncam-2024-01-15",
@@ -89,25 +89,25 @@
   },
   {
     "id": "ameli-ngap",
-    "titre": "Nomenclature générale des actes professionnels (NGAP), version en vigueur",
+    "titre": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
     "emetteur": "Assurance Maladie (ameli.fr)",
     "rang": 2,
     "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap",
-    "version": "a-preciser",
-    "empreinte": null,
-    "fichier": null,
-    "statut": "a-fournir"
+    "version": "2026-11-16",
+    "empreinte": "edd9e7af07feafc54e3cb79c15bd58df06a9efe1806f75b3ac7df102b7253603",
+    "fichier": "documents/ameli-ngap-2026-11-16.pdf",
+    "statut": "present"
   },
   {
     "id": "ameli-ccam-livres-1-3",
-    "titre": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur",
+    "titre": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
     "emetteur": "Assurance Maladie (ameli.fr)",
     "rang": 2,
     "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
-    "version": "a-preciser",
-    "empreinte": null,
-    "fichier": null,
-    "statut": "a-fournir"
+    "version": "2026-11-16",
+    "empreinte": "46a73ccaf28d116f2e24aac7af2a23324dea970e34e1567c89af58ecdfa478af",
+    "fichier": "documents/ameli-liste-actes-prestations-livres-1-3-2026-11-16.pdf",
+    "statut": "present"
   },
   {
     "id": "ameli-ccam-complete",
@@ -118,6 +118,17 @@
     "version": "version 85 applicable 15/12/2026",
     "empreinte": "90ba3f916bf15dd095ec68f2392e73075eac6298a32095c1f850aaeb40510c17",
     "fichier": "documents/ameli-ccam-v85-2026-12-15.xls",
+    "statut": "present"
+  },
+  {
+    "id": "ameli-ccam-annexe-24",
+    "titre": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+    "emetteur": "Assurance Maladie (ameli.fr) : annexe 24 de la convention nationale du 4 juin 2024",
+    "rang": 2,
+    "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes",
+    "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+    "empreinte": "01fc9764737b7b88c25f7d23a285f2aacd22a1cf0772b51acf5b787771ce07a7",
+    "fichier": "documents/ameli-ccam-annexe-24-tarifs.pdf",
     "statut": "present"
   },
   {
@@ -133,36 +144,69 @@
   },
   {
     "id": "ameli-memo-facturation-mg",
-    "titre": "Convention médicale, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (le plus récent)",
+    "titre": "Convention médicale 2024, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (« Facturation au 01 janvier 2026 »)",
     "emetteur": "Assurance Maladie (ameli.fr)",
     "rang": 3,
     "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes",
-    "version": "a-preciser",
-    "empreinte": null,
-    "fichier": null,
-    "statut": "a-fournir"
+    "version": "2026-01-01",
+    "empreinte": "53569f40e83b678a84567c7e26f4b90563f6494db3a9076ec29d7b3a1a011a70",
+    "fichier": "documents/ameli-memo-facturation-mg-2026-01-v2.pdf",
+    "statut": "present"
   },
   {
     "id": "ameli-memo-telemedecine",
-    "titre": "Convention médicale, mémo facturation, télémédecine, métropole (le plus récent)",
+    "titre": "Télémédecine, facturation en métropole (« Facturation : actualisation au 01 janvier 2026 »)",
     "emetteur": "Assurance Maladie (ameli.fr)",
     "rang": 3,
     "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes",
-    "version": "a-preciser",
-    "empreinte": null,
-    "fichier": null,
-    "statut": "a-fournir"
+    "version": "2026-01-01",
+    "empreinte": "bfc9b10b9477d23fc7315f681310875b95fc5981c6bfd23b6d5d7365f1f4ad64",
+    "fichier": "documents/ameli-memo-telemedecine-metropole-2026-01-01.pdf",
+    "statut": "present"
   },
   {
     "id": "ameli-memo-secteur-2",
-    "titre": "Convention médicale, mémo facturation des médecins de secteur 2 non adhérents à l'OPTAM, métropole (le plus récent)",
+    "titre": "Convention médicale 2024, facturation activité libérale secteur 2 non OPTAM, exemples de facturation les plus courants aux tarifs en métropole (« Facturation : au 01 janvier 2026 »)",
     "emetteur": "Assurance Maladie (ameli.fr)",
     "rang": 3,
     "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes",
-    "version": "a-preciser",
-    "empreinte": null,
-    "fichier": null,
-    "statut": "a-fournir"
+    "version": "2026-01-01",
+    "empreinte": "8605aa86ff4b258aa04fe7523d474019f337f97ffecf26a285dcae8035f51f08",
+    "fichier": "documents/ameli-memo-secteur-2-non-optam-2026-01.pdf",
+    "statut": "present"
+  },
+  {
+    "id": "ameli-memo-visites-longues-vsp",
+    "titre": "Convention médicale 2024, mémo facturation des consultations très complexes au domicile du patient (VL) et des visites de soins palliatifs (VSP) (« Facturation : 22 décembre 2024 »)",
+    "emetteur": "Assurance Maladie (ameli.fr)",
+    "rang": 3,
+    "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes",
+    "version": "2024-12-22",
+    "empreinte": "790a9ac2660f6e9b4f99d9b8ddbee556aaf3fe118415645bb73e4c52f482cac7",
+    "fichier": "documents/ameli-facturation-visites-longues-vsp.pdf",
+    "statut": "present"
+  },
+  {
+    "id": "ameli-exemples-courants-metropole",
+    "titre": "Convention médicale 2024, facturation activité libérale conventionnée – exemples de facturation les plus courants aux tarifs en métropole (« Facturation : au 01 janvier 2026 »)",
+    "emetteur": "Assurance Maladie (ameli.fr)",
+    "rang": 3,
+    "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes",
+    "version": "2026-01-01",
+    "empreinte": "6b003d2ee93511e5bdd06189bce97a41171a8cb211637354ba52e1be5cd5cc86",
+    "fichier": "documents/ameli-exemples-courants-metropole-2026-01.pdf",
+    "statut": "present"
+  },
+  {
+    "id": "ameli-exemples-courants-drom",
+    "titre": "Convention médicale 2024, facturation activité libérale conventionnée – exemples de facturation les plus courants aux tarifs DROM (hors Mayotte) (« Facturation : 01 janvier 2026 »)",
+    "emetteur": "Assurance Maladie (ameli.fr)",
+    "rang": 3,
+    "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes",
+    "version": "2026-01-01",
+    "empreinte": "d38410f70fe598b8031edab6fac0753a63bfc3c24586fa5f9501359c79e895b1",
+    "fichier": "documents/ameli-exemples-courants-drom-2026-01.pdf",
+    "statut": "present"
   },
   {
     "id": "ameli-cir-32-2024",
