@@ -92,9 +92,10 @@ const phMobile = (ph: string) => `landing_mobile_${ph.replace('landing_', '')}`;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const pageEnCours = (href: string) => (currentPath === href ? 'page' : undefined);
 const sousPage = (prefixe: string) => currentPath === prefixe || currentPath.startsWith(`${prefixe}/`);
-/* Le bouton « Outils gratuits » prend la couleur de marque sur les pages des
-   outils et leurs sous-pages ; le lien « Blog », sur les articles et les thèmes. */
-const dansOutils = ['/outils', '/simulateur', '/guide-declarations', '/licence-remplacement', '/guide'].some(sousPage);
+/* Le bouton « Outils gratuits » prend la couleur de marque sur les pages de sa
+   liste et leurs sous-pages (tirées de `outilsItems` : un outil qui quitte la
+   liste ne le colore plus) ; le lien « Blog », sur les articles et les thèmes. */
+const dansOutils = outilsItems.some((item) => sousPage(item.href));
 const dansBlog = currentPath.startsWith(`${BLOG.href}/`);
 ---
 
