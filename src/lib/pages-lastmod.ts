@@ -30,6 +30,13 @@ export const GUIDE_REMPLACANT_LAST_UPDATED_ISO = '2026-11-15';
  *  de revue éditoriale, et non leur date de création. */
 export const GUIDE_SOUS_PAGES_LAST_UPDATED_ISO = '2026-08-23';
 
+/** /guide-declarations/calculette : dernier changement de son contenu, la page ou l'îlot
+ *  (libellés des cases CE, CN et CI, aides, forfaits du secteur 1, règle des 34 %), mis en
+ *  ligne le 25 novembre 2026 (MIGRATION.md § 9.hr). Prouvé par construction : le `<main>`
+ *  du HTML change ce jour-là, et pas depuis (§ 9.im). À relever quand un texte de la page ou
+ *  de l'îlot, ou un calcul du moteur, change ; jamais pour un habillage. */
+export const CALCULETTE_LAST_UPDATED_ISO = '2026-11-25';
+
 /** Accueil : épure de novembre 2026 (MIGRATION.md § 9.eu), textes coupés,
  *  huit questions au lieu de dix, sections déplacées. Mise en ligne le
  *  13 novembre 2026 (PR 144) ; ligne fine du premier écran retouchée le
@@ -66,6 +73,7 @@ export const STATIC_LASTMOD: Record<string, string> = {
   '/guide-declarations/dsfu-pamc': GUIDE_SOUS_PAGES_LAST_UPDATED_ISO,
   '/guide-declarations/2042-c-pro': GUIDE_SOUS_PAGES_LAST_UPDATED_ISO,
   '/guide-declarations/medecin-remplacant': GUIDE_SOUS_PAGES_LAST_UPDATED_ISO,
+  '/guide-declarations/calculette': CALCULETTE_LAST_UPDATED_ISO,
   '/comparatif': COMPARATIF_LAST_UPDATED_ISO,
   /** Page du PDF offert : suit la date « À jour au » de l'édition (§ 9.di). */
   '/guide': GUIDE_REMPLACANT_LAST_UPDATED_ISO,

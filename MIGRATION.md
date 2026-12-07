@@ -16842,6 +16842,43 @@ annonçait encore les deux premiers.
 - Feuille commune et feuille de l'accueil : mêmes noms qu'avant (aucun mot du composant ne crée de classe). Accueil :
   `ACCUEIL_LAST_UPDATED_ISO` au 6 décembre 2026.
 
+### 9.im Trois défauts SEO corrigés : `lastmod` de la calculette, son nom, « Accueil » du fil d'Ariane (7 décembre 2026)
+
+Relevés pendant le chantier de la page Outils gratuits (§ 9.il, « Défauts relevés, hors chantier ») ; corrigés
+dans un lot à part. Numéro § 9.im : le § 9.il est sur la branche de `/outils`, pas encore fusionnée.
+
+- **`lastmod` de `/guide-declarations/calculette`** : la page était la seule page d'outil sans `lastmod` dans le
+  sitemap. Nouvelle constante `CALCULETTE_LAST_UPDATED_ISO = '2026-11-25'` (`src/lib/pages-lastmod.ts`), entrée de
+  `STATIC_LASTMOD` (verify-site compare déjà le sitemap à cette table). La date est celle du dernier changement de
+  contenu, prouvée par construction : `main` construit juste avant les fusions du 25 novembre 2026 (`d8d50dd^1`),
+  juste après (`dc884b8`, PR 213, § 9.hr) et aujourd'hui. Le `<main>` du HTML change le 25 novembre (cases CE et
+  CN : « Total Excédent (col. 4) » → « Ligne 38 (total des lignes 34 à 37) », « Total Insuffisance (col. 5) » →
+  « Ligne 45 (total des lignes 39 à 44) » ; CI : « Exo zones déficitaires » → « Exo PDSA (art. 151 ter) »), avec
+  les aides, les forfaits du secteur 1 et la règle des 34 % de l'îlot ; depuis, `<main>`, titre, description et
+  JSON-LD sont identiques à l'octet. Jamais la date de construction. Règle de relève : CLAUDE.md, « Outils ».
+- **Nom de la calculette** : « HippoCalc » à l'écran (`<h1>`, avertissement de fin, début de la description,
+  liens des pages filles du guide) et dans le JSON-LD ; « Calculette fiscale » dans le menu, le pied, l'image de
+  partage et `/outils`. **Décision du propriétaire (7 décembre 2026)** : `name` reste « HippoCalc », le nom que
+  la page affiche ; le `WebApplication` reçoit `alternateName: 'Calculette fiscale'`. Le fil d'Ariane garde
+  « HippoCalc ». **Contenu modifié** : données structurées seulement (un champ ajouté) ; aucun mot visible ne
+  change. Non traité, signalé : `llms.txt` appelle la page « Calculette PAMC » (sur `main` comme sur la branche
+  de `/outils`), un troisième nom, à trancher par le propriétaire.
+- **« Accueil » du fil d'Ariane** : `` `${SITE_URL}/` `` (barre finale) sur neuf pages, `SITE_URL` sur les autres
+  (articles, thèmes, `/tarifs`, `/licence-remplacement` et ses fiches ; `/outils` sur sa branche). Alignés sur la
+  canonique de l'accueil, sans barre finale : `/simulateur`, `/faq`, `/qui-sommes-nous`, `/comparatif`,
+  `/guide-declarations`, ses trois pages filles (`GuideSousPage.astro`) et la calculette.
+- **Contrôle ajouté** (`verify-site.mjs`, boucle des pages du sitemap) : dans tout `BreadcrumbList` (cherché à
+  toute profondeur du JSON-LD), la position 1 est « Accueil » → `https://www.hippodoc.fr`, et aucun maillon n'a de
+  barre finale ; échoue aussi s'il ne lit aucun fil (contrôle à vide). Essai par mutation : sur le build de `main`,
+  il échoue sur les neuf pages et sur elles seules ; 105 fils lus sur 112 pages.
+- **Preuve** (période d'observation SEO) : script de comparaison des deux builds, fichier par fichier, qui
+  n'admet que les trois changements voulus (JSON-LD comparé objet par objet et à l'octet après correction attendue,
+  HTML hors JSON-LD identique, sitemap identique au `lastmod` près). 1 428 fichiers de chaque côté, 1 418
+  identiques ; changent les neuf pages ci-dessus (JSON-LD seul) et `sitemap-0.xml` (une ligne). La feuille commune
+  et toutes les autres gardent leur nom. `npm run build` (115 pages, 112 dans le sitemap) et `verify-site.mjs`
+  passent.
+- **Restent sans `lastmod`** (hors de ce lot, à dater si voulu) : `/qui-sommes-nous` et les quatre pages légales.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

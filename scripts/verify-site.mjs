@@ -47,6 +47,7 @@ for (const u of urls) {
 }
 
 const titles = new Map();
+let filsVerifies = 0;
 const descriptions = new Map();
 
 for (const url of urls) {
@@ -120,6 +121,32 @@ for (const url of urls) {
     }
   }
 
+  // Fil d'Ariane (§ 9.im) : « Accueil » s'écrivait `https://www.hippodoc.fr/` sur neuf pages et
+  // `https://www.hippodoc.fr` sur les autres. Un seul accueil, sa canonique (sans barre finale) ;
+  // aucun maillon avec barre finale (politique d'URL). Cherché à toute profondeur (`@graph`,
+  // tableau, `breadcrumb` d'un `WebPage`).
+  const fils = [];
+  const chercheFils = (n) => {
+    if (Array.isArray(n)) return n.forEach(chercheFils);
+    if (!n || typeof n !== 'object') return;
+    if (n['@type'] === 'BreadcrumbList') fils.push(n);
+    Object.values(n).forEach(chercheFils);
+  };
+  for (const [, block] of ldBlocks) { try { chercheFils(JSON.parse(block)); } catch {} }
+  for (const fil of fils) {
+    filsVerifies++;
+    const maillons = fil.itemListElement ?? [];
+    const premier = maillons.find((m) => m.position === 1);
+    if (premier?.name !== 'Accueil' || premier?.item !== SITE) {
+      fail(`${url} : BreadcrumbList, position 1 « ${premier?.name} » → ${premier?.item} ; attendu « Accueil » → ${SITE} (canonique de l'accueil)`);
+    }
+    for (const m of maillons) {
+      if (m === premier) continue;
+      const cible = typeof m.item === 'string' ? m.item : m.item?.['@id'];
+      if (typeof cible === 'string' && cible.endsWith('/')) fail(`${url} : BreadcrumbList, position ${m.position} avec barre finale : ${cible}`);
+    }
+  }
+
   // hiérarchie des titres : un saut (h1 → h3) casse la navigation par titres
   // des lecteurs d'écran. En avertissement, car le footer partagé ouvre sur des
   // <h3> et rend le défaut facile à réintroduire sur une page peu structurée.
@@ -142,6 +169,9 @@ for (const url of urls) {
   }
   if (!html.includes('name="twitter:card"')) fail(`${url} : balise twitter:card absente`);
 }
+// Un contrôle qui ne lit aucun fil d'Ariane passerait à vide (balise de script renommée, par exemple).
+if (filsVerifies === 0) fail('BreadcrumbList : aucun fil d\'Ariane lu dans les pages du sitemap, le contrôle de « Accueil » ne porte sur rien');
+else console.log(`Fils d'Ariane : ${filsVerifies} BreadcrumbList contrôlés`);
 
 /* 1 bis. Inventaire réel de dist/ — sert aux deux contrôles suivants.
    Un audit manuel avait révélé trois angles morts que ce script ne voyait pas :
