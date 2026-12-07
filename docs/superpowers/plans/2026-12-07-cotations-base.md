@@ -211,6 +211,67 @@ Livrable : `outils/cotations/carte.md`, relue par un agent spécialiste de la fa
 
 ---
 
+### Task 4b : Le moteur compte les kilomètres (question numérique, ligne à quantité)
+
+Ajoutée le 7 décembre 2026 (décision du contrôleur, relecture de la carte) : la page « visite à
+domicile » du lot 1 donne les indemnités kilométriques. Le moteur reste générique : il ne connaît ni
+« IK » ni « km » ; ce qu'il faut calculer est écrit, sourcé, dans `outils/cotations/carte.md`,
+section « Les IK » (lecture A de l'abattement : 2 km à l'aller et 2 km au retour en plaine, 1 et 1 en
+montagne ; distance aller saisie par le médecin, en kilomètres entiers).
+
+**Files :** Modify `src/lib/cotations/types.ts`, `conditions.ts`, `moteur.ts`,
+`src/lib/cotations/test/base-exemple.ts`, `src/lib/cotations/test/moteur.test.ts`,
+`outils/cotations/assembler.mjs` (et ses modules), `outils/cotations/test/assembler.test.mjs` et
+ses fixtures, `outils/cotations/consigne-fiches.md`.
+
+**Interfaces :**
+- `Valeur` gagne `number`.
+- `Question.type` gagne `'nombre'`, avec `min: number` et `max: number` (entiers ; `defaut` entier
+  entre les deux, celui qui n'ajoute pas d'argent : 0 pour une distance) ; `reponseValide` n'accepte
+  qu'un entier fini dans `[min, max]` (sinon `undefined`, donc le défaut).
+- `Condition` gagne `{ q: string; plusDe: number }` : vraie si la réponse est un nombre
+  strictement supérieur ; une réponse qui n'est pas un nombre ne la vérifie pas ; inconnue : `null`.
+- `Regle` (type `ajout` seulement) gagne `quantite?: { q: string; moins: number; allerRetour: boolean }` :
+  quantité = `(allerRetour ? 2 : 1) × (réponse − moins)`. Quantité ≤ 0 : pas de ligne, et rien dans
+  « Ne pas ajouter ».
+- `Ligne` gagne `quantite?: number` (seulement sur une ligne à quantité) ; son montant = arrondi au
+  centime, demi vers le haut, de tarif × quantité × taux, en entiers (comme `centimes`) ; le total
+  l'additionne.
+- Utilité : une question `nombre` est utile tant qu'une règle en vigueur qui la lit (dans `si`, ou
+  comme `quantite.q`) n'est pas fausse ; `questionsLues` d'une règle ne change pas, l'analyse lit
+  `quantite.q` à part.
+- Assembleur : refuse une `quantite` hors d'une règle `ajout`, dont `q` n'est pas une question
+  `nombre`, dont `moins` n'apparaît pas comme nombre entier isolé dans un relevé de rang 1 à 3 de la
+  règle, ou avec `allerRetour: true` sans « aller » et « retour » dans un tel relevé ; refuse
+  `plusDe` sur une question qui n'est pas `nombre`, une question `nombre` sans `min`/`max` entiers ou
+  dont le défaut sort de l'intervalle ; contrôle les réponses numériques des cas par `reponseValide`.
+  Une règle à quantité est « exercée » par un cas positif où sa ligne sort avec une quantité > 0,
+  et un cas négatif où elle ne sort pas.
+
+- [ ] **Step 1 : tests du moteur qui échouent** (`moteur.test.ts`, sur la base d'exemple étendue d'un
+  code `IKX` à 0,61 € et d'une question `distance` de 0 à 300, défaut 0) :
+  `nombre : un entier dans l'intervalle est gardé, 2.5, -1, 301, "12" et NaN prennent le défaut` ;
+  `plusDe : 3 > 2 vrai, 2 > 2 faux, sans réponse faux` ;
+  `ligne à quantité : distance 7, moins 2, aller et retour → quantite 10, montant 6,10 €, total compris` ;
+  `ligne à quantité : distance 2 → pas de ligne, rien dans « Ne pas ajouter »` ;
+  `ligne à quantité : distance 1, moins 1 → pas de ligne ; distance 9, moins 1, aller seul → 8` ;
+  `ligne à quantité au taux 0,5 : 0,61 × 10 × 0,5 = 3,05 €` (arrondi exact, sans dérive) ;
+  `la question numérique est utile tant que la règle à quantité n'est pas fausse, inutile sinon, et
+  sa réponse ignorée quand elle est inutile` ;
+  `une exclusion retire une ligne à quantité comme une autre` ;
+  `ordre des règles indifférent avec une règle à quantité`.
+  Run : `npm run test:cotations` ; Expected : ces tests FAIL, les autres PASS.
+- [ ] **Step 2 : le moteur** (types, conditions, moteur) ; Run : `npm run test:cotations` ;
+  Expected : PASS.
+- [ ] **Step 3 : tests de l'assembleur qui échouent** (une fixture `mauvais-*` par refus ci-dessus,
+  et une base valide avec une règle à quantité, exercée), puis l'assembleur ; Run :
+  `npm run test:cotations` ; Expected : PASS ; deux passages donnent le même `base.ts`, octet pour octet.
+- [ ] **Step 4 : consigne** : `consigne-fiches.md` dit comment écrire une question `nombre`, une
+  condition `plusDe` et une règle à quantité, avec l'exemple des IK de la carte.
+- [ ] **Step 5 : commit** `Cotations : le moteur compte les kilomètres`.
+
+---
+
 ### Task 5 : Les relevés et les fiches du lot 1 (après l'arrêt A)
 
 Livrable : relevés de tous les documents fournis, fiches de toutes les questions, codes et règles de

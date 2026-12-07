@@ -136,7 +136,9 @@ le boss ». Les décisions de ce document sont donc les miennes ; elles sont lis
 ### Couverture du lot 1 (fixée par la carte des situations, § 7)
 Consultations et visites de base (G, VG et majoration de déplacement, indemnités kilométriques
 avec la règle du médecin le plus proche, l'abattement et la majoration de montagne), téléconsultation
-(et la condition du patient connu, avec ses exceptions), consultations et visites longues (GL1 à GL3,
+(et le parcours de soins qui conditionne sa prise en charge, avec ses exceptions ; les textes de 2024
+ne posent pas, pour le médecin, de condition de « patient connu » : NGAP p. 34-35, convention
+p. 134-136, relu par la carte), consultations et visites longues (GL1 à GL3,
 VL, VSP), consultation initiale du médecin traitant (IMT), dossier MDPH (MPH), sorties
 d'hospitalisation (MSH, MIC), examens obligatoires de l'enfant (COE et suivants, par examen),
 majorations d'âge et de coordination, régimes horaires (garde régulée CRx/VRx, soins non programmés
