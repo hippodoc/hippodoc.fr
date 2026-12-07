@@ -47,6 +47,12 @@ Un fichier JSON par famille (`questions.json`, `consultations.json`, `majoration
 | `nature` | `acte`, `majoration`, `forfait` ou `indemnite` |
 | `saisie` | ce qu'on saisit dans le logiciel : `activite`, `phase`, `modificateurs` (liste), `parcours`, `tiersPayantObligatoire` (oui ou non), tous facultatifs ; jamais `association`, que le moteur pose depuis la règle d'association |
 | `tarifs` | au moins un tarif |
+| `sources` | les relevés où se lit le libellé (au moins un) |
+
+- **Le libellé est écrit dans l'extrait** d'au moins un des relevés de rang 1 à 3 du code (la ligne
+  du tableau de la NGAP ou de la CCAM, l'article qui le crée) : à la casse, aux espaces (insécables
+  et fines comprises), aux apostrophes (’ et ') et aux tirets (– — et -) près, en mots entiers ; les
+  accents comptent. Un libellé se recopie, il ne se résume pas.
 
 Un tarif : `secteur` (`tous`, `s1` ou `s2` ; celui du secteur répondu passe avant `tous`), `montant`
 (en euros, positif, **deux décimales au plus**), `depuis`, `jusquAu` (facultatif), `statut`,
@@ -56,8 +62,11 @@ Un tarif : `secteur` (`tous`, `s1` ou `s2` ; celui du secteur répondu passe ava
   entier : « 30 », « 30,00 », « 30,0 », suivi ou non de « € » ou d'« euros » ; espaces ordinaires,
   insécables et fines confondues ; milliers séparés par une espace (« 1 250,00 »). 12,73 ne se lit
   pas dans 112,73, ni 30 dans 30,50. Les autres relevés de la liste peuvent dater le tarif (son
-  entrée en vigueur, un report du comité d'alerte) sans écrire le montant. Un montant qui « se
-  déduit » (coefficient × valeur de la lettre clé) n'est écrit nulle part : il est refusé.
+  entrée en vigueur, un report du comité d'alerte) sans écrire le montant : **au moins un** relevé
+  de rang 1 à 3 l'écrit, pas forcément tous (décidé le 7 décembre 2026). Un montant qui « se
+  déduit » (coefficient × valeur de la lettre clé) n'est écrit nulle part : il est refusé, et l'acte
+  n'entre dans la base que si un document de rang 1 à 3 (mémo, tableau des tarifs, annexe 24) écrit
+  le montant lui-même (`consigne-releve.md`, règle 2).
 - Deux tarifs d'un même code, d'un même secteur et d'un même statut ne se chevauchent pas dans le
   temps (`jusquAu` est exclu : l'ancien finit le jour où le nouveau commence). Un tarif `prevue` peut
   recouvrir le tarif en vigueur : il ne s'applique jamais, et le remplacera le jour où on le passe
@@ -123,8 +132,8 @@ Une règle par version, chacune son identifiant, suffixé de sa date de début :
 
 ## Les sources
 
-- Chaque tarif, chaque règle et chaque cas cite au moins un relevé ; une question peut n'en citer
-  aucun.
+- Chaque code (son libellé), chaque tarif, chaque règle et chaque cas cite au moins un relevé ; une
+  question peut n'en citer aucun.
 - Chaque relevé cité existe ; son document est au registre (`sources/index.json`) ; un document
   `a-fournir` n'est jamais cité (on le fournit, on le relève, on le passe `present`).
 - Rang 4 (recoupement) : jamais seul. À côté d'un relevé de rang 1 à 3, il peut figurer.
@@ -149,7 +158,8 @@ Les cas d'école (`cas/*.json`, tâche 6) sont des listes de :
   "sources": ["…"], "valideParMedecin": null }
 ```
 
-Sans `--sans-cas`, chaque règle **en vigueur** est exercée par :
+Sans `--sans-cas`, chaque règle **en vigueur** est exercée par (définition décidée le 7 décembre
+2026) :
 
 - un **cas positif** : un cas daté dans la période de la règle, dont les réponses effectives (celles
   que lit le moteur, `reponsesEffectives`) rendent sa condition vraie ;
@@ -170,11 +180,15 @@ rangée, pour qu'elle ne dépende ni de l'ordre des fichiers ni de celui des cha
 - les codes par nomenclature (NGAP, puis CCAM), par nature (acte, majoration, forfait, indemnité),
   puis par code : c'est l'ordre des lignes du résultat, après le code de base ;
 - les tarifs par secteur (`tous`, `s1`, `s2`), date, puis statut ; les règles par identifiant ;
-- les champs dans l'ordre des types.
+- les champs dans l'ordre des types ;
+- `releves` : exactement les relevés que citent ses questions, codes, tarifs et règles (pas ceux que
+  seuls les cas citent), par identifiant, chacun avec `document`, `titreDocument` (le titre au
+  registre), `localisation`, `adresse` (`null` s'il n'en a pas), `extrait` et `version` : ce que
+  l'assistant montre d'un appui sur une ligne.
 
 Elle ne porte aucune date d'assemblage : relancé sans changement, l'assembleur réécrit le même
 fichier, à l'octet près. `verifieLe` est la date de relevé (`releveLe`) la plus récente parmi les
-relevés que la base cite.
+relevés que la base cite (décidé le 7 décembre 2026).
 
 ## Les commandes
 
@@ -207,14 +221,15 @@ produit ce refus et lui seul (`test/assembler.test.mjs`).
 | Avant le lot 1 | `depuis 2025-12-22 avant le 2026-01-01 (…)` | `mauvais-depuis-avant-2026` |
 | Code mal écrit | `code mal écrit (CCAM : quatre majuscules et trois chiffres)` | `mauvais-code-mal-ecrit` |
 | En double (code, identifiant de règle, relevé, question, cas, document) | `code en double « A1 » (fichier, fichier)` | `mauvais-code-double`, `mauvais-regle-double`, `mauvais-releve-double`, `mauvais-question-double`, `mauvais-cas-double`, `mauvais-document-double` |
-| Aucune source | `aucune source` | `mauvais-aucune-source` |
+| Aucune source (tarif, code, règle, cas) | `aucune source` | `mauvais-aucune-source`, `mauvais-code-sans-source` |
 | Source inconnue | `source inconnue « … »` | `mauvais-source-inconnue`, `mauvais-cas-source-inconnue` |
 | Relevé sans document du registre | `document « … » absent du registre` | `mauvais-releve-sans-document` |
 | Document à fournir cité | `la source « … » vient d'un document à fournir (« … »)` | `mauvais-a-fournir-cite` |
 | Rang 4 seul | `sources de rang 4 seulement (…) : le recoupement ne fonde jamais seul une valeur` | `mauvais-rang-4-seul` |
 | Version à préciser hors « à fournir » | `version « a-preciser » réservée à un document à fournir (statut « … »)` | `mauvais-version-a-preciser` |
 | Relevé en ligne sans adresse | `adresse manque (document en ligne « … »)` | `mauvais-adresse-manque` |
-| Montant hors de l'extrait | `montant 12,73 absent des extraits de ses relevés de rang 1 à 3 (« … »)` | `mauvais-montant-hors-extrait` |
+| Montant hors de l'extrait, dont le montant calculé d'un coefficient | `montant 12,73 absent des extraits de ses relevés de rang 1 à 3 (« … ») : un montant se relève là où il est écrit, jamais calculé d'un coefficient (consigne-releve.md, règle 2)` | `mauvais-montant-hors-extrait`, `mauvais-montant-coefficient` |
+| Libellé hors de l'extrait | `libellé « … » absent des extraits de ses relevés de rang 1 à 3 (« … »)` | `mauvais-libelle-hors-extrait` |
 | Trop de décimales | `montant 47,735 : plus de deux décimales` ; `taux 0,3333333 : plus de six décimales` | `mauvais-decimales-montant`, `mauvais-decimales-taux` |
 | Tarifs qui se chevauchent | `deux tarifs « tous » en vigueur se chevauchent (…)` | `mauvais-tarifs-chevauches` |
 | Code inconnu | `code inconnu « Q9 » (code)` | `mauvais-code-inconnu` |

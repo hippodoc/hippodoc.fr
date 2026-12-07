@@ -20,7 +20,16 @@
  *
  * Il importe le moteur lui-même (`.ts` : Node 22 efface les types) pour lire les conditions comme
  * lui. La base écrite ne dépend ni de la date du jour ni de l'ordre des fichiers : relancé sans
- * changement, il réécrit le même fichier, à l'octet près.
+ * changement, il réécrit le même fichier, à l'octet près. Elle porte les relevés qu'elle cite
+ * (`releves` : l'extrait, l'endroit, la version et le titre du document), que l'assistant montre.
+ *
+ * Décidé le 7 décembre 2026 (contrôleur du plan) :
+ * - un montant est écrit dans l'extrait d'AU MOINS UN des relevés de rang 1 à 3 de son tarif (les
+ *   autres peuvent dater le tarif) ; un montant calculé d'un coefficient est refusé
+ *   (`consigne-releve.md`, règle 2) ; un libellé de code se lit de même dans un de ses relevés ;
+ * - un cas n'exerce une règle que s'il est daté dans sa période, et une règle dont la condition ne
+ *   lit rien (« toujours ») ne demande pas de cas négatif ;
+ * - `verifieLe` est la date de relevé la plus récente parmi les relevés que la base cite.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -46,14 +55,19 @@ const CLES = {
   fiche: ['questions', 'codes', 'regles'],
   question: ['id', 'libelle', 'type', 'options', 'defaut', 'aide', 'sources'],
   option: ['valeur', 'libelle'],
-  code: ['code', 'nomenclature', 'libelle', 'nature', 'saisie', 'tarifs'],
+  code: ['code', 'nomenclature', 'libelle', 'nature', 'saisie', 'tarifs', 'sources'],
   saisie: ['activite', 'phase', 'modificateurs', 'parcours', 'tiersPayantObligatoire'],
   tarif: ['secteur', 'montant', 'depuis', 'jusquAu', 'statut', 'sources'],
   regle: ['id', 'type', 'si', 'code', 'garde', 'retire', 'taux', 'codeAssociation', 'raison', 'priorite', 'depuis', 'jusquAu', 'statut', 'sources'],
   cas: ['id', 'titre', 'courant', 'negatif', 'reponses', 'attendu', 'sources', 'valideParMedecin'],
   attendu: ['statut', 'lignes', 'total', 'nePasAjouter', 'aVerifier'],
   ligneAttendue: ['code', 'montant'],
+  base: ['verifieLe', 'questions', 'codes', 'regles', 'releves'],
+  releve: ['document', 'titreDocument', 'localisation', 'adresse', 'extrait', 'version'],
 };
+
+/** Ce que dit le refus d'un montant qu'aucun extrait n'écrit (règle 2 de la consigne de relevé). */
+const REGLE_2 = "un montant se relève là où il est écrit, jamais calculé d'un coefficient (consigne-releve.md, règle 2)";
 
 /** Les champs propres à chaque type de règle, et ceux qu'il exige. */
 const PROPRES = {
@@ -137,6 +151,36 @@ export function contientMontant(extrait, montant) {
   const cherche = canonique(...montant.toFixed(2).split('.'));
   const nombres = /(?<![\d,.])(\d{1,3}(?: \d{3})+|\d+)(?:,(\d+))?(?![\d])(?![,.]\d)/g;
   for (const m of texte.matchAll(nombres)) if (canonique(m[1], m[2]) === cherche) return true;
+  return false;
+}
+
+/**
+ * Un texte ramené à ce qu'on compare pour un libellé : composition Unicode (NFC), casse, espaces
+ * (insécables et fines comprises, en une seule), apostrophes et tirets typographiques.
+ */
+const pourComparer = (t) =>
+  t
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[\u2018\u2019\u02bc\u2032`]/g, "'")
+    .replace(/[\u2010-\u2015\u2212]/g, '-')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/**
+ * Le libellé est-il écrit dans l'extrait ? À la casse, aux espaces, aux apostrophes et aux tirets
+ * typographiques près, et en mots entiers (« Majoration » ne se lit pas dans « Majorations ») ; les
+ * accents comptent : un libellé se recopie.
+ */
+export function contientLibelle(extrait, libelle) {
+  const texte = pourComparer(extrait);
+  const cherche = pourComparer(libelle);
+  if (!cherche) return false;
+  for (let i = texte.indexOf(cherche); i !== -1; i = texte.indexOf(cherche, i + 1)) {
+    const avant = texte[i - 1] ?? ' ';
+    const apres = texte[i + cherche.length] ?? ' ';
+    if (!/[\p{L}\p{N}]/u.test(avant) && !/[\p{L}\p{N}]/u.test(apres)) return true;
+  }
   return false;
 }
 
@@ -595,9 +639,17 @@ export function assembler({ dossier, sortie = null, sansCas = false }) {
       if (c.nomenclature === 'CCAM' && !CODE_CCAM.test(c.code)) bon = refus(ou, 'code mal écrit (CCAM : quatre majuscules et trois chiffres)');
       if (c.nomenclature === 'NGAP' && !CODE_NGAP.test(c.code)) bon = refus(ou, "code mal écrit (NGAP : une majuscule, puis jusqu'à six majuscules ou chiffres)");
     }
-    bon = texte(c, 'libelle', ou) && bon;
+    const libelleBon = texte(c, 'libelle', ou);
+    bon = libelleBon && bon;
     bon = champ(c, 'nature', ou, (v) => NATURES.includes(v), NATURES.map(g).join(', ')) && bon;
     sansMotInterdit(c.libelle, 'libelle', ou);
+    // Le libellé se lit dans un relevé de rang 1 à 3 parmi les sources du code.
+    const sourcesDuCode = sourcesDe(c, ou, { requises: true, rang4: true });
+    if (sourcesDuCode === null) bon = false;
+    const fondentLeLibelle = (sourcesDuCode ?? []).filter((x) => x.doc.rang !== 4);
+    if (libelleBon && fondentLeLibelle.length > 0 && !fondentLeLibelle.some((x) => contientLibelle(x.releve.extrait, c.libelle))) {
+      bon = refus(ou, `libellé ${g(c.libelle)} absent des extraits de ses relevés de rang 1 à 3 (${fondentLeLibelle.map((x) => g(x.releve.id)).join(', ')})`);
+    }
     if (!('saisie' in c)) bon = refus(ou, 'saisie manque');
     else if (!estObjet(c.saisie)) bon = refus(ou, 'saisie doit être un objet');
     else {
@@ -629,7 +681,7 @@ export function assembler({ dossier, sortie = null, sansCas = false }) {
         // sources ; les autres peuvent dater le tarif (une entrée en vigueur, un report).
         const fondateurs = (connus ?? []).filter((x) => x.doc.rang !== 4);
         if (decimalesBonnes && fondateurs.length > 0 && !fondateurs.some((x) => contientMontant(x.releve.extrait, t.montant))) {
-          tarifBon = refus(ouTarif, `montant ${nombreFr(t.montant)} absent des extraits de ses relevés de rang 1 à 3 (${fondateurs.map((x) => g(x.releve.id)).join(', ')})`);
+          tarifBon = refus(ouTarif, `montant ${nombreFr(t.montant)} absent des extraits de ses relevés de rang 1 à 3 (${fondateurs.map((x) => g(x.releve.id)).join(', ')}) : ${REGLE_2}`);
         }
         if (tarifBon && decimalesBonnes && connus !== null) tarifsValides.push(t);
         else bon = false;
@@ -726,11 +778,10 @@ export function assembler({ dossier, sortie = null, sansCas = false }) {
 
   // 4. La base, rangée : questions dans l'ordre des fiches (l'ordre d'affichage), codes par
   // nomenclature, nature puis code (l'ordre des lignes), tarifs par secteur, date et statut, règles
-  // par identifiant (le moteur ne dépend pas de leur ordre).
+  // par identifiant (le moteur ne dépend pas de leur ordre), relevés cités par identifiant.
   const cites = new Set();
   const citer = (x) => x.sources.forEach((s) => cites.add(s));
-  const base = {
-    verifieLe: '',
+  const brute = {
     questions: questions
       .filter((x) => x.valide)
       .map(({ valeur: q }) => {
@@ -741,24 +792,36 @@ export function assembler({ dossier, sortie = null, sansCas = false }) {
       .filter((x) => x.valide)
       .map(({ valeur: c }) => c)
       .sort((a, b) => parOrdre(NOMENCLATURES, a.nomenclature) - parOrdre(NOMENCLATURES, b.nomenclature) || parOrdre(NATURES, a.nature) - parOrdre(NATURES, b.nature) || comparer(a.code, b.code))
-      .map((c) =>
-        ranger(
-          {
-            ...c,
-            saisie: ranger(c.saisie, CLES.saisie),
-            tarifs: [...c.tarifs]
-              .sort((a, b) => parOrdre(SECTEURS, a.secteur) - parOrdre(SECTEURS, b.secteur) || comparer(a.depuis, b.depuis) || parOrdre(STATUTS, a.statut) - parOrdre(STATUTS, b.statut))
-              .map((t) => (citer(t), ranger(t, CLES.tarif))),
-          },
-          CLES.code,
-        ),
-      ),
+      .map((c) => {
+        citer(c);
+        const tarifs = [...c.tarifs].sort(
+          (a, b) => parOrdre(SECTEURS, a.secteur) - parOrdre(SECTEURS, b.secteur) || comparer(a.depuis, b.depuis) || parOrdre(STATUTS, a.statut) - parOrdre(STATUTS, b.statut),
+        );
+        tarifs.forEach(citer);
+        return ranger({ ...c, saisie: ranger(c.saisie, CLES.saisie), tarifs: tarifs.map((t) => ranger(t, CLES.tarif)) }, CLES.code);
+      }),
     regles: reglesValides
       .map(({ valeur: r }) => r)
       .sort((a, b) => comparer(a.id, b.id))
-      .map((r) => (citer(r), ranger({ ...r, si: rangerCondition(r.si) }, CLES.regle))),
+      .map((r) => {
+        citer(r);
+        return ranger({ ...r, si: rangerCondition(r.si) }, CLES.regle);
+      }),
   };
-  base.verifieLe = [...cites].map((s) => releves.get(s)?.releveLe ?? '').sort().at(-1) ?? '';
+  // Les relevés que la base cite (questions, codes, tarifs, règles ; pas les cas), par identifiant, et
+  // la date de vérification : celle du plus récent d'entre eux.
+  const citesRanges = [...cites].sort(comparer);
+  brute.releves = Object.fromEntries(
+    citesRanges
+      .filter((id) => releves.has(id))
+      .map((id) => {
+        const r = releves.get(id);
+        const releve = { ...r, titreDocument: registre.get(r.document)?.titre, adresse: r.adresse ?? null };
+        return [id, ranger(releve, CLES.releve)];
+      }),
+  );
+  brute.verifieLe = citesRanges.map((s) => releves.get(s)?.releveLe ?? '').sort().at(-1) ?? '';
+  const base = ranger(brute, CLES.base);
   const fichierDeRegle = new Map(reglesValides.map((x) => [x.valeur.id, x.fichier]));
 
   // 5. Les cas : leur forme et leurs sources, puis chaque règle en vigueur exercée par un cas positif
@@ -847,8 +910,8 @@ function ecrireBase(base) {
  * fichier généré par outils/cotations/assembler.mjs — ne pas modifier à la main.
  * Ses questions, codes, tarifs et règles viennent des fiches (outils/cotations/fiches/), dont chaque
  * valeur cite un relevé mot pour mot (outils/cotations/releves/) d'un document du registre
- * (outils/cotations/sources/index.json). Pour la changer : les fiches (outils/cotations/consigne-fiches.md),
- * puis node outils/cotations/assembler.mjs.
+ * (outils/cotations/sources/index.json) ; « releves » porte les extraits qu'elle cite. Pour la changer :
+ * les fiches (outils/cotations/consigne-fiches.md), puis node outils/cotations/assembler.mjs.
  */
 import type { Base } from '../../lib/cotations/types.ts';
 

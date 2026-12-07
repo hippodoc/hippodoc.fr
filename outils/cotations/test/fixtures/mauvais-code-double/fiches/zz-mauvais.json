@@ -3,7 +3,7 @@
     {
       "code": "A1",
       "nomenclature": "NGAP",
-      "libelle": "Code fictif A1",
+      "libelle": "Consultation au cabinet (fictive)",
       "nature": "acte",
       "saisie": {},
       "tarifs": [
@@ -16,6 +16,9 @@
             "exemple-texte-officiel-art-1"
           ]
         }
+      ],
+      "sources": [
+        "exemple-nomenclature-p-2-a1"
       ]
     }
   ]

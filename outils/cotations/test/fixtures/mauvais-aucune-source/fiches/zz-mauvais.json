@@ -3,7 +3,7 @@
     {
       "code": "Q3",
       "nomenclature": "NGAP",
-      "libelle": "Code fictif Q3",
+      "libelle": "Consultation au cabinet (fictive)",
       "nature": "majoration",
       "saisie": {},
       "tarifs": [
@@ -14,6 +14,9 @@
           "statut": "en-vigueur",
           "sources": []
         }
+      ],
+      "sources": [
+        "exemple-nomenclature-p-2-a1"
       ]
     }
   ]

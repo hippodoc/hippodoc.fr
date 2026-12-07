@@ -225,11 +225,12 @@ test('réglages par défaut : sans autre réponse que la date, la base du cabine
 test('une règle déjà décidée par les réponses du dessus ne rend pas la question utile', () => {
   const mini: Base = {
     verifieLe: '2026-12-07',
+    releves: {},
     questions: [
       { id: 'lieu', libelle: 'Où', type: 'choix', options: [{ valeur: 'cabinet', libelle: 'Cabinet' }, { valeur: 'domicile', libelle: 'Domicile' }], defaut: 'cabinet', sources: [] },
       { id: 'ald', libelle: 'ALD ?', type: 'oui-non', defaut: false, sources: [] },
     ],
-    codes: [{ code: 'X', nomenclature: 'NGAP', libelle: 'X', nature: 'acte', saisie: {}, tarifs: [{ secteur: 'tous', montant: 1, depuis: '2020-01-01', statut: 'en-vigueur', sources: [] }] }],
+    codes: [{ code: 'X', nomenclature: 'NGAP', libelle: 'X', nature: 'acte', saisie: {}, tarifs: [{ secteur: 'tous', montant: 1, depuis: '2020-01-01', statut: 'en-vigueur', sources: [] }], sources: [] }],
     regles: [
       { id: 'base-x', type: 'base', si: { toujours: true }, code: 'X', raison: 'X', depuis: '2020-01-01', statut: 'en-vigueur', sources: [] },
       {

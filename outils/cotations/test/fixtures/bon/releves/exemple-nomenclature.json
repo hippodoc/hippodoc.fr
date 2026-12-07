@@ -3,11 +3,54 @@
   "releveLe": "2026-12-06",
   "releves": [
     {
+      "id": "exemple-nomenclature-p-2-a1",
+      "document": "exemple-nomenclature",
+      "localisation": "Page 2, tableau « Actes », colonnes Code | Libellé | Tarif",
+      "adresse": "https://exemple.invalid/nomenclature.pdf#page=2",
+      "extrait": "A1 | Consultation au cabinet (fictive) | 30,00 €",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-06"
+    },
+    {
+      "id": "exemple-nomenclature-p-2-v1",
+      "document": "exemple-nomenclature",
+      "localisation": "Page 2, tableau « Actes », colonnes Code | Libellé | Tarif secteur 1 | Tarif secteur 2",
+      "adresse": "https://exemple.invalid/nomenclature.pdf#page=2",
+      "extrait": "V1 | Visite à domicile (fictive) | 40,00 € | 35,00 €",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-06"
+    },
+    {
       "id": "exemple-nomenclature-p-3",
       "document": "exemple-nomenclature",
       "localisation": "Page 3, tableau « Majorations », colonnes Code | Libellé | Tarif",
       "adresse": "https://exemple.invalid/nomenclature.pdf#page=3",
-      "extrait": "M1 | Majoration enfant (fictive) | 5,00 €",
+      "extrait": "M1 | Majoration de l’enfant (fictive) | 5,00 €",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-06"
+    },
+    {
+      "id": "exemple-nomenclature-p-3-mt",
+      "document": "exemple-nomenclature",
+      "localisation": "Page 3, tableau « Majorations », colonnes Code | Libellé | Tarif",
+      "adresse": "https://exemple.invalid/nomenclature.pdf#page=3",
+      "extrait": "MT | MAJORATION DU PATIENT SUIVI (FICTIVE) | 3,00 €",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-06"
+    },
+    {
+      "id": "exemple-nomenclature-p-4-zzzz901",
+      "document": "exemple-nomenclature",
+      "localisation": "Page 4, tableau « Actes techniques », colonnes Code | Libellé | Tarif",
+      "extrait": "ZZZZ901 | Acte technique fictif – premier | 47,73 €",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-06"
+    },
+    {
+      "id": "exemple-nomenclature-p-4-zzzz902",
+      "document": "exemple-nomenclature",
+      "localisation": "Page 4, tableau « Actes techniques », colonnes Code | Libellé | Tarif",
+      "extrait": "ZZZZ902 | Acte technique fictif – second | 33,41 €",
       "version": "2026-11-16",
       "releveLe": "2026-12-06"
     }

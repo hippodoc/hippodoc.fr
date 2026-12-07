@@ -15,7 +15,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, wri
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { assembler, contientMontant } from '../assembler.mjs';
+import { assembler, contientLibelle, contientMontant } from '../assembler.mjs';
 import { coter } from '../../../src/lib/cotations/moteur.ts';
 
 const ici = dirname(fileURLToPath(import.meta.url));
@@ -42,6 +42,7 @@ function dossier(nom = 'bon') {
 
 const F = 'fiches/zz-mauvais.json';
 const ART = (n) => `exemple-texte-officiel-art-${n}`;
+const REGLE_2 = "un montant se relève là où il est écrit, jamais calculé d'un coefficient (consigne-releve.md, règle 2)";
 
 /** Chaque fixture `mauvais-*`, ses options et le refus exact qu'elle doit produire, seul. */
 const REFUS = {
@@ -55,7 +56,10 @@ const REFUS = {
   'mauvais-source-inconnue': [{ sansCas: true }, `cotations : règle « verification-source-inconnue » (${F}) : source inconnue « ${ART(99)} »`],
   'mauvais-releve-sans-document': [{ sansCas: true }, 'cotations : relevé « exemple-inconnu-art-1 » (releves/zz-mauvais.json) : document « exemple-inconnu » absent du registre'],
   'mauvais-a-fournir-cite': [{ sansCas: true }, `cotations : règle « verification-a-fournir » (${F}) : la source « exemple-a-fournir-p-1 » vient d'un document à fournir (« exemple-a-fournir »)`],
-  'mauvais-montant-hors-extrait': [{ sansCas: true }, `cotations : code « Q2 », tarif 1 (${F}) : montant 12,73 absent des extraits de ses relevés de rang 1 à 3 (« ${ART(4)} »)`],
+  'mauvais-montant-hors-extrait': [{ sansCas: true }, `cotations : code « Q2 », tarif 1 (${F}) : montant 12,73 absent des extraits de ses relevés de rang 1 à 3 (« ${ART(4)} ») : ${REGLE_2}`],
+  'mauvais-montant-coefficient': [{ sansCas: true }, `cotations : code « Q6 », tarif 1 (${F}) : montant 7,68 absent des extraits de ses relevés de rang 1 à 3 (« ${ART(11)} », « ${ART(12)} ») : ${REGLE_2}`],
+  'mauvais-libelle-hors-extrait': [{ sansCas: true }, `cotations : code « Q7 » (${F}) : libellé « Consultation longue (fictive) » absent des extraits de ses relevés de rang 1 à 3 (« exemple-nomenclature-p-2-a1 »)`],
+  'mauvais-code-sans-source': [{ sansCas: true }, `cotations : code « Q8 » (${F}) : aucune source`],
   'mauvais-exclusion-contradictoire': [{ sansCas: true }, 'cotations : exclusions en cycle (contradictoires) : M1 retire ZZZZ901 (règle « exclusion-m1-t1 »), ZZZZ901 retire M1 (règle « exclusion-t1-m1 »)'],
   'mauvais-exclusions-en-cycle': [{ sansCas: true }, 'cotations : exclusions en cycle (contradictoires) : M1 retire MT (règle « exclusion-m1-mt »), MT retire ZZZZ901 (règle « exclusion-mt-t1-cabinet »), ZZZZ901 retire M1 (règle « exclusion-t1-m1 »)'],
   'mauvais-code-inconnu': [{ sansCas: true }, `cotations : règle « ajout-code-inconnu » (${F}) : code inconnu « Q9 » (code)`],
@@ -125,6 +129,29 @@ test('bon : accepté, cas compris ; la base écrite se charge et le moteur la co
   const ids = BASE.regles.map((r) => r.id);
   assert.deepEqual(ids, [...ids].sort());
   assert.equal(BASE.verifieLe, '2026-12-07');
+
+  // Les relevés de la base : exactement ceux que citent questions, codes, tarifs et règles (pas ceux
+  // que seuls les cas citent, ni les autres), rangés par identifiant, avec le titre de leur document.
+  const fiches = readdirSync(join(d, 'fiches')).map((f) => JSON.parse(readFileSync(join(d, 'fiches', f), 'utf8')));
+  const cites = new Set(
+    fiches.flatMap((f) => [
+      ...(f.questions ?? []).flatMap((q) => q.sources),
+      ...(f.codes ?? []).flatMap((c) => [...c.sources, ...c.tarifs.flatMap((t) => t.sources)]),
+      ...(f.regles ?? []).flatMap((r) => r.sources),
+    ]),
+  );
+  assert.deepEqual(Object.keys(BASE.releves), [...cites].sort());
+  assert.equal(BASE.releves['exemple-texte-officiel-art-20'], undefined, 'cité par un cas seulement');
+  assert.deepEqual(BASE.releves['exemple-nomenclature-p-4-zzzz901'], {
+    document: 'exemple-nomenclature',
+    titreDocument: "Nomenclature fictive (essai de l'assembleur)",
+    localisation: 'Page 4, tableau « Actes techniques », colonnes Code | Libellé | Tarif',
+    adresse: null,
+    extrait: 'ZZZZ901 | Acte technique fictif \u2013 premier | 47,73\u202f€',
+    version: '2026-11-16',
+  });
+  assert.equal(BASE.releves[ART(1)].adresse, 'https://exemple.invalid/texte-officiel#article-1');
+  for (const c of BASE.codes) assert.ok(c.sources.length > 0, c.code);
 
   // Les cas du dossier, rejoués : le moteur cote la base écrite sans lever d'erreur, et chaque cas
   // donne son attendu (le dossier d'essai est cohérent).
@@ -205,6 +232,8 @@ const VARIANTES = [
   ['secteur aux mauvaises options', (d) => modifier(d, 'fiches/questions.json', (f) => (f.questions[6].options[1].valeur = 's3')), 'cotations : question « secteur » (fiches/questions.json) : secteur doit être une question « choix » aux options « s1 » et « s2 » (identifiant réservé)'],
   ['défaut hors des options', (d) => modifier(d, 'fiches/questions.json', (f) => (f.questions[2].defaut = 'jardin')), 'cotations : question « lieu » (fiches/questions.json) : defaut doit être une réponse que la question accepte'],
   ['taux hors de 0 à 1', (d) => modifier(d, 'fiches/actes-techniques.json', (f) => (f.regles.find((r) => r.id === 'association-t2').taux = 1.5)), 'cotations : règle « association-t2 » (fiches/actes-techniques.json) : taux doit être un nombre de 0 (exclu) à 1'],
+  ['code à la source inconnue', (d) => modifier(d, 'fiches/consultations.json', (f) => (f.codes[0].sources = ['exemple-inconnu'])), 'cotations : code « A1 » (fiches/consultations.json) : source inconnue « exemple-inconnu »'],
+  ['code sans liste de sources', (d) => modifier(d, 'fiches/consultations.json', (f) => delete f.codes[0].sources), 'cotations : code « A1 » (fiches/consultations.json) : sources manque'],
   ['règle sans condition', (d) => modifier(d, 'fiches/actes-techniques.json', (f) => delete f.regles.find((r) => r.id === 'ajout-t1').si), 'cotations : règle « ajout-t1 » (fiches/actes-techniques.json) : si manque'],
   ['sources qui ne sont pas une liste', (d) => modifier(d, 'fiches/actes-techniques.json', (f) => (f.regles.find((r) => r.id === 'ajout-t1').sources = 'exemple-texte-officiel-art-4')), "cotations : règle « ajout-t1 » (fiches/actes-techniques.json) : sources doit être une liste d'identifiants de relevés"],
   ['fichier de cas qui n\'est pas une liste', (d) => writeFileSync(join(d, 'cas/zz.json'), '{}'), 'cotations : cas/zz.json : doit être une liste de cas', { sansCas: false }],
@@ -241,6 +270,17 @@ test('exclusions croisées : acceptées à des périodes disjointes, refusées d
   const cycle = ['cotations : exclusions en cycle (contradictoires) : M1 retire ZZZZ901 (règle « exclusion-m1-t1-2027-01-01 »), ZZZZ901 retire M1 (règle « exclusion-t1-m1 »)'];
   assert.deepEqual(avec((t1m1) => (t1m1.jusquAu = '2027-01-02')), cycle);
   assert.deepEqual(avec((t1m1, m1t1) => (m1t1.statut = 'prevue')), cycle);
+});
+
+test('libellé : retrouvé à la casse, aux espaces, aux apostrophes et aux tirets près, en mots entiers', () => {
+  const extrait = 'M1 | MAJORATION de l\u2019enfant\u00a0\u2013 visite\u202fà domicile | 5,00 €';
+  for (const libelle of ["Majoration de l'enfant - visite à domicile", 'majoration DE L\u2018ENFANT \u2014 visite à  domicile', 'Majoration de l\u2019enfant']) {
+    assert.equal(contientLibelle(extrait, libelle), true, libelle);
+  }
+  // Les accents comptent (le libellé se recopie), et un libellé ne se lit pas dans un mot plus long.
+  for (const libelle of ['Majoration de l\'enfant - visite a domicile', 'Majorations', 'oration de', 'Majoration de l\'enfant - visite à domicile 2']) {
+    assert.equal(contientLibelle(extrait, libelle), false, libelle);
+  }
 });
 
 test('montant : les formes écrites acceptées, et un nombre seulement en entier', () => {

@@ -27,8 +27,11 @@ relevés, et l'assembleur refuse toute valeur qui n'en a pas.
    de césure se recolle ; un trait d'union qui fait partie du mot reste.
 2. **Rien de déduit.** Jamais une valeur tirée d'un autre document, d'un calcul, d'une habitude ou
    de la mémoire. Un montant qui n'est pas écrit dans l'extrait n'existe pas pour la base, même s'il
-   « se déduit » d'un coefficient : on relève alors le coefficient **et** la valeur de la lettre clé,
-   chacun dans son document.
+   « se déduit » d'un coefficient et de la valeur d'une lettre clé. Un acte coté par coefficient
+   (« K 4 ») n'entre dans la base que si **le montant lui-même** est écrit dans un document de rang 1
+   à 3 (mémo de facturation, tableau des tarifs, annexe 24 de la CCAM) : on relève ce montant là où
+   il est écrit (le coefficient peut se relever aussi, pour la fiche). Sinon, l'acte reste hors de la
+   base. L'assembleur refuse un montant qu'aucun extrait n'écrit (décidé le 7 décembre 2026).
 3. **Extrait entier.** Ne pas couper une phrase au milieu d'une condition (« sauf… », « à
    l'exception de… », « dans la limite de… »). S'il faut abréger un long article, faire plusieurs
    relevés de phrases entières plutôt qu'un extrait troué. Jamais de « […] » dans un extrait.

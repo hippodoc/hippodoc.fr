@@ -61,11 +61,13 @@ export interface Tarif extends Datee { secteur: 's1' | 's2' | 'tous'; montant: n
 /**
  * Un code et ce qu'on en saisit dans le logiciel. `saisie.association` (le code d'association de la
  * CCAM) ne s'écrit pas dans la base : le moteur le pose sur la ligne, depuis la règle d'association.
+ * `sources` : les relevés où se lit son libellé (l'assembleur l'y cherche).
  */
 export interface Code { code: string; nomenclature: 'NGAP' | 'CCAM'; libelle: string;
   nature: 'acte' | 'majoration' | 'forfait' | 'indemnite'; tarifs: Tarif[];
   saisie: { activite?: string; phase?: string; modificateurs?: string[]; parcours?: string; tiersPayantObligatoire?: boolean;
-    association?: string } }
+    association?: string };
+  sources: string[] }
 
 /**
  * Une règle datée, qui s'applique quand `si` est vraie :
@@ -88,7 +90,19 @@ export interface Regle extends Datee { id: string;
   si: Condition; code?: string; garde?: string; retire?: string; taux?: number; codeAssociation?: string;
   raison: string; priorite?: number }
 
-export interface Base { questions: Question[]; codes: Code[]; regles: Regle[]; verifieLe: Iso }
+/**
+ * Un relevé, tel que la base le porte pour l'afficher : l'extrait mot pour mot, l'endroit, la version
+ * du document lu et son titre, l'adresse où le lire (`null` pour un document fourni sans page en
+ * ligne). Registre et relevés : `outils/cotations/` (README, consigne-releve.md).
+ */
+export interface Releve { document: string; titreDocument: string; localisation: string; adresse: string | null; extrait: string; version: string }
+
+/**
+ * La base. `releves` : exactement les relevés que citent ses questions, codes, tarifs et règles, par
+ * identifiant ; le moteur ne les lit pas, l'assistant les montre (« un appui ouvre l'extrait »).
+ * `verifieLe` : la date de relevé la plus récente parmi eux.
+ */
+export interface Base { questions: Question[]; codes: Code[]; regles: Regle[]; releves: Record<string, Releve>; verifieLe: Iso }
 
 /** Une ligne du résultat : montant en euros, arrondi au centime (demi vers le haut) de tarif × taux. */
 export interface Ligne { code: string; libelle: string; taux: number; montant: number; raison: string; sources: string[]; saisie: Code['saisie'] }

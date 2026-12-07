@@ -3,22 +3,56 @@
     {
       "code": "M1",
       "nomenclature": "NGAP",
-      "libelle": "Majoration fictive de l'enfant",
+      "libelle": "Majoration de l'enfant (fictive)",
       "nature": "majoration",
       "saisie": {},
       "tarifs": [
-        { "secteur": "tous", "montant": 5, "depuis": "2026-01-01", "jusquAu": "2026-07-01", "statut": "en-vigueur", "sources": ["exemple-texte-officiel-art-3", "exemple-nomenclature-p-3"] },
-        { "secteur": "tous", "montant": 6, "depuis": "2026-07-01", "statut": "en-vigueur", "sources": ["exemple-texte-officiel-art-8"] }
+        {
+          "secteur": "tous",
+          "montant": 5,
+          "depuis": "2026-01-01",
+          "jusquAu": "2026-07-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "exemple-texte-officiel-art-3",
+            "exemple-nomenclature-p-3"
+          ]
+        },
+        {
+          "secteur": "tous",
+          "montant": 6,
+          "depuis": "2026-07-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "exemple-texte-officiel-art-8"
+          ]
+        }
+      ],
+      "sources": [
+        "exemple-nomenclature-p-3"
       ]
     },
     {
       "code": "MT",
       "nomenclature": "NGAP",
-      "libelle": "Majoration fictive du patient suivi",
+      "libelle": "Majoration du patient suivi (fictive)",
       "nature": "majoration",
-      "saisie": { "parcours": "T" },
+      "saisie": {
+        "parcours": "T"
+      },
       "tarifs": [
-        { "secteur": "tous", "montant": 3, "depuis": "2026-01-01", "statut": "en-vigueur", "sources": ["exemple-texte-officiel-art-6"] }
+        {
+          "secteur": "tous",
+          "montant": 3,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "exemple-texte-officiel-art-6"
+          ]
+        }
+      ],
+      "sources": [
+        "exemple-nomenclature-p-3-mt"
       ]
     }
   ],
@@ -26,61 +60,99 @@
     {
       "id": "ajout-m1-enfant",
       "type": "ajout",
-      "si": { "q": "age", "egal": "enfant" },
+      "si": {
+        "q": "age",
+        "egal": "enfant"
+      },
       "code": "M1",
       "raison": "Patient de moins de six ans",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
-      "sources": ["exemple-texte-officiel-art-3", "exemple-recoupement-p-1"]
+      "sources": [
+        "exemple-texte-officiel-art-3",
+        "exemple-recoupement-p-1"
+      ]
     },
     {
       "id": "ajout-m1-tout-patient",
       "type": "ajout",
-      "si": { "toujours": true },
+      "si": {
+        "toujours": true
+      },
       "code": "M1",
       "raison": "Majoration pour tout patient (prévue)",
       "depuis": "2026-09-01",
       "statut": "prevue",
-      "sources": ["exemple-texte-officiel-art-8"]
+      "sources": [
+        "exemple-texte-officiel-art-8"
+      ]
     },
     {
       "id": "ajout-mt-cabinet",
       "type": "ajout",
-      "si": { "tous": [{ "q": "lieu", "egal": "cabinet" }, { "q": "patient", "egal": "suivi" }] },
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "patient",
+            "egal": "suivi"
+          }
+        ]
+      },
       "code": "MT",
       "raison": "Patient suivi, au cabinet",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
-      "sources": ["exemple-texte-officiel-art-6"]
+      "sources": [
+        "exemple-texte-officiel-art-6"
+      ]
     },
     {
       "id": "ne-pas-ajouter-mt-remplace",
       "type": "ne-pas-ajouter",
-      "si": { "q": "patient", "egal": "remplace" },
+      "si": {
+        "q": "patient",
+        "egal": "remplace"
+      },
       "code": "MT",
       "raison": "Patient du médecin remplacé : pas de majoration MT",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
-      "sources": ["exemple-texte-officiel-art-6"]
+      "sources": [
+        "exemple-texte-officiel-art-6"
+      ]
     },
     {
       "id": "verification-age-2026-01-01",
       "type": "verification",
-      "si": { "q": "age", "egal": "enfant" },
+      "si": {
+        "q": "age",
+        "egal": "enfant"
+      },
       "raison": "L'âge est-il attesté par le carnet de santé ?",
       "depuis": "2026-01-01",
       "jusquAu": "2026-07-01",
       "statut": "en-vigueur",
-      "sources": ["exemple-texte-officiel-art-10"]
+      "sources": [
+        "exemple-texte-officiel-art-10"
+      ]
     },
     {
       "id": "verification-age-2026-07-01",
       "type": "verification",
-      "si": { "q": "age", "egal": "enfant" },
+      "si": {
+        "q": "age",
+        "egal": "enfant"
+      },
       "raison": "L'âge est-il attesté par une pièce d'identité ?",
       "depuis": "2026-07-01",
       "statut": "en-vigueur",
-      "sources": ["exemple-texte-officiel-art-10"]
+      "sources": [
+        "exemple-texte-officiel-art-10"
+      ]
     }
   ]
 }

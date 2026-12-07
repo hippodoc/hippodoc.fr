@@ -1,0 +1,24 @@
+{
+  "document": "exemple-texte-officiel",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "exemple-texte-officiel-art-11",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 11",
+      "adresse": "https://exemple.invalid/texte-officiel#article-11",
+      "extrait": "Article 11. La consultation longue (fictive) Q6 est cotée K 4.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "exemple-texte-officiel-art-12",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 12",
+      "adresse": "https://exemple.invalid/texte-officiel#article-12",
+      "extrait": "Article 12. La valeur de la lettre clé K est fixée à 1,92 €.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

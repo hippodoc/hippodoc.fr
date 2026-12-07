@@ -36,6 +36,8 @@ const DEPUIS = '2020-01-01';
 
 export const BASE_EXEMPLE: Base = {
   verifieLe: '2026-12-07',
+  // Les sources de cet exemple ne renvoient à aucun relevé : le moteur ne lit pas `releves`.
+  releves: {},
   questions: [
     { id: 'dateActe', libelle: "Date de l'acte", type: 'date', defaut: '', sources: [] },
     {
@@ -119,6 +121,7 @@ export const BASE_EXEMPLE: Base = {
   codes: [
     {
       code: 'A1',
+      sources: ['exemple-libelle-a1'],
       nomenclature: 'NGAP',
       libelle: 'Consultation au cabinet (fictive)',
       nature: 'acte',
@@ -131,6 +134,7 @@ export const BASE_EXEMPLE: Base = {
     },
     {
       code: 'A2',
+      sources: ['exemple-libelle-a2'],
       nomenclature: 'NGAP',
       libelle: 'Visite à domicile (fictive)',
       nature: 'acte',
@@ -142,6 +146,7 @@ export const BASE_EXEMPLE: Base = {
     },
     {
       code: 'M1',
+      sources: ['exemple-libelle-m1'],
       nomenclature: 'NGAP',
       libelle: 'Majoration enfant (fictive)',
       nature: 'majoration',
@@ -153,6 +158,7 @@ export const BASE_EXEMPLE: Base = {
     },
     {
       code: 'M2',
+      sources: ['exemple-libelle-m2'],
       nomenclature: 'NGAP',
       libelle: "Majoration d'urgence (fictive)",
       nature: 'majoration',
@@ -161,6 +167,7 @@ export const BASE_EXEMPLE: Base = {
     },
     {
       code: 'MT',
+      sources: ['exemple-libelle-mt'],
       nomenclature: 'NGAP',
       libelle: 'Majoration du médecin traitant (fictive)',
       nature: 'majoration',
@@ -169,6 +176,7 @@ export const BASE_EXEMPLE: Base = {
     },
     {
       code: 'T1',
+      sources: ['exemple-libelle-t1'],
       nomenclature: 'CCAM',
       libelle: 'Acte technique 1 (fictif)',
       nature: 'acte',
@@ -177,6 +185,7 @@ export const BASE_EXEMPLE: Base = {
     },
     {
       code: 'T2',
+      sources: ['exemple-libelle-t2'],
       nomenclature: 'CCAM',
       libelle: 'Acte technique 2 (fictif)',
       nature: 'acte',
