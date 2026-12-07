@@ -14,7 +14,10 @@
  *   entière d'une ligne de tableau, dans un relevé dont la localisation dit « en euros », et dont le
  *   code prestation (« CCE ») est écrit dans la même ligne ;
  * - `ne-pas-ajouter-base/` (tâche 5, ronde 1) : `bon/` plus un « ne pas ajouter » sur le code que la
- *   règle de base pose ; accepté, et le moteur dit ce qui reste (rien, ici).
+ *   règle de base pose ; accepté, et le moteur dit ce qui reste (rien, ici) ;
+ * - `bon-modificateur/` (tâche 5, famille 5) : `bon/` plus un modificateur fictif de la CCAM (un code
+ *   d'un seul caractère, de nature « majoration », comme M), ajouté par une règle, et le cas qui
+ *   l'exerce ; accepté, et sa ligne suit celle de l'acte.
  */
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -134,6 +137,9 @@ const REFUS = {
   'mauvais-quantites-differentes': [{ sansCas: true }, `cotations : ajouts du code IKX à des quantités différentes, qui peuvent être vrais ensemble (une seule ligne : laquelle ?) : règle « ajout-ikx-a-pied » (${F}), règle « ajout-ikx-aller-retour » (${F})`],
   // Ronde 1 de la famille 2 : un caractère de contrôle (la couche de texte d'un PDF en met là où la page montre une espace).
   'mauvais-releve-caractere-controle': [{ sansCas: true }, `cotations : relevé « exemple-nomenclature-p-9 » (releves/zz-mauvais.json) : ${CONTROLE('0007', 4)}`],
+  // Famille 5 : un modificateur de la CCAM (M) est un code d'un seul caractère, de nature « majoration » seulement.
+  'mauvais-modificateur-acte': [{ sansCas: true }, `cotations : code « Y » (${F}) : code mal écrit (CCAM : un code d'un seul caractère est un modificateur, de nature « majoration » ; un acte : quatre majuscules et trois chiffres)`],
+  'mauvais-modificateur-deux-caracteres': [{ sansCas: true }, `cotations : code « YZ » (${F}) : code mal écrit (CCAM : quatre majuscules et trois chiffres, ou, pour un modificateur, une majuscule ou un chiffre)`],
 };
 
 test('chaque fixture mauvais-* a son refus attendu, et réciproquement', () => {
@@ -604,4 +610,41 @@ test("défaut d'une question nombre : comparé au plus grand de min et du seuil 
   assert.deepEqual(essai({ defaut: 3 }, { id: 'verification-loin', type: 'verification', si: { q: 'distance', plusDe: 2 }, raison: 'Le trajet est-il le plus court ?' }), []);
   // Sous deux « non », il en remet : refusé.
   assert.equal(essai({ defaut: 3 }, ajout({ non: { non: { q: 'distance', plusDe: 2 } } })).length, 1);
+});
+
+// ——— Tâche 5, famille 5 : le code d'un modificateur de la CCAM ———
+
+test("bon-modificateur : un modificateur de la CCAM (un seul caractère, nature « majoration ») est accepté, cas compris ; sa ligne suit celle de l'acte", async () => {
+  const d = dossier('bon-modificateur');
+  const sortie = join(d, 'sortie', 'base.ts');
+  const { erreurs, base } = assembler({ dossier: d, sortie, sansCas: false });
+  assert.deepEqual(erreurs, []);
+  const { BASE } = await import(pathToFileURL(sortie).href);
+  assert.deepEqual(BASE, base);
+  // Rangé avec les codes de la CCAM, après les actes (nature « majoration ») : sa ligne vient après celle de l'acte.
+  assert.deepEqual(BASE.codes.map((c) => c.code), ['A1', 'V1', 'M1', 'MT', 'ZZZZ901', 'ZZZZ902', 'Y']);
+  const y = BASE.codes.find((c) => c.code === 'Y');
+  assert.deepEqual([y.nomenclature, y.nature, y.tarifs.map((t) => t.montant)], ['CCAM', 'majoration', [26.88]]);
+  const [cas] = JSON.parse(readFileSync(join(d, 'cas', 'zz-modificateur.json'), 'utf8'));
+  const r = coter(BASE, cas.reponses);
+  assert.equal(r.statut, cas.attendu.statut);
+  assert.deepEqual(r.lignes.map((l) => ({ code: l.code, montant: l.montant })), cas.attendu.lignes);
+  assert.equal(r.total, cas.attendu.total);
+  // Un chiffre aussi (les modificateurs 7 et 3 de la rubrique 19.03) ; le format d'un acte, lui, ne change pas.
+  const chiffre = dossier('bon-modificateur');
+  modifier(chiffre, 'fiches/zz-modificateur.json', (f) => {
+    f.codes[0].code = '7';
+    f.regles[0].code = '7';
+  });
+  modifier(chiffre, 'releves/zz-modificateur.json', (f) => (f.releves[0].extrait = "7 | Modificateur fictif d'urgence | 26,88 €"));
+  modifier(chiffre, 'cas/zz-modificateur.json', (c) => (c[0].attendu.lignes[2].code = '7'));
+  assert.deepEqual(assembler({ dossier: chiffre, sortie: null, sansCas: false }).erreurs, []);
+  const minuscule = dossier('bon-modificateur');
+  modifier(minuscule, 'fiches/zz-modificateur.json', (f) => {
+    f.codes[0].code = 'y';
+    f.regles[0].code = 'y';
+  });
+  assert.deepEqual(assembler({ dossier: minuscule, sortie: null, sansCas: true }).erreurs, [
+    'cotations : code « y » (fiches/zz-modificateur.json) : code mal écrit (CCAM : quatre majuscules et trois chiffres, ou, pour un modificateur, une majuscule ou un chiffre)',
+  ]);
 });

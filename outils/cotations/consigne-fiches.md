@@ -59,7 +59,7 @@ Un fichier JSON par famille (`questions.json`, `consultations.json`, `majoration
 
 | Champ | Contenu |
 |---|---|
-| `code` | NGAP : une majuscule, puis jusqu'à six majuscules ou chiffres (`G`, `GL1`, `MEG`) ; CCAM : quatre majuscules et trois chiffres (`DEQP003`) |
+| `code` | NGAP : une majuscule, puis jusqu'à six majuscules ou chiffres (`G`, `GL1`, `MEG`) ; CCAM : quatre majuscules et trois chiffres (`DEQP003`), ou, pour un modificateur de la CCAM (rubrique 19.03 : `M`, `F`, `R`, `7`…), un seul caractère, majuscule ou chiffre, et alors de nature `majoration` seulement (plus bas) |
 | `nomenclature` | `NGAP` ou `CCAM` |
 | `libelle` | le libellé du texte |
 | `nature` | `acte`, `majoration`, `forfait` ou `indemnite` |
@@ -67,6 +67,12 @@ Un fichier JSON par famille (`questions.json`, `consultations.json`, `majoration
 | `tarifs` | au moins un tarif |
 | `sources` | les relevés où se lit le libellé (au moins un) |
 
+- **Un modificateur de la CCAM est une ligne ordinaire** (décidé le 7 décembre 2026, tâche 5, famille
+  5 ; carte, M10) : code d'un seul caractère (`M`), nomenclature `CCAM`, nature `majoration`, un tarif
+  dans chaque grille, ajouté par une règle `ajout` sur la ligne de l'acte qui l'admet. Rangé après les
+  actes de la CCAM (plus bas, « Ce que l'assembleur écrit »), sa ligne suit celle de l'acte. Un code
+  d'un seul caractère de nature `acte` (ou forfait, indemnité), ou un code de deux caractères, est
+  refusé ; un acte de la CCAM garde ses quatre majuscules et trois chiffres.
 - **Le libellé est écrit dans l'extrait** d'au moins un des relevés de rang 1 à 3 du code (la ligne
   du tableau de la NGAP ou de la CCAM, l'article qui le crée) : à la casse, aux espaces (insécables
   et fines comprises), aux apostrophes (’ et ') et aux tirets (– — et -) près, en mots entiers ; les
@@ -342,7 +348,7 @@ produit ce refus et lui seul (`test/assembler.test.mjs`).
 | Caractère de contrôle (U+0000 à U+001F) dans l'extrait d'un relevé | `caractère de contrôle U+0007 dans l'extrait (signe 4) : la couche de texte du PDF code ainsi une espace ou un signe de la page ; écrire ce que montre la page (consigne-releve.md, règle 1)` | `mauvais-releve-caractere-controle` (retour à la ligne, tabulation : `VARIANTES`) |
 | Période à l'envers | `jusquAu (…) doit suivre depuis (…)` | `mauvais-dates-inversees` |
 | Avant le lot 1 | `depuis 2025-12-22 avant le 2026-01-01 (…)` | `mauvais-depuis-avant-2026` |
-| Code mal écrit | `code mal écrit (CCAM : quatre majuscules et trois chiffres)` | `mauvais-code-mal-ecrit` |
+| Code mal écrit | `code mal écrit (CCAM : quatre majuscules et trois chiffres)` ; un modificateur : `code mal écrit (CCAM : un code d'un seul caractère est un modificateur, de nature « majoration » ; un acte : quatre majuscules et trois chiffres)` (nature `acte`), `code mal écrit (CCAM : quatre majuscules et trois chiffres, ou, pour un modificateur, une majuscule ou un chiffre)` (nature `majoration`) | `mauvais-code-mal-ecrit`, `mauvais-modificateur-acte`, `mauvais-modificateur-deux-caracteres` (et `bon-modificateur`, accepté) |
 | En double (code, identifiant de règle, relevé, question, cas, document) | `code en double « A1 » (fichier, fichier)` | `mauvais-code-double`, `mauvais-regle-double`, `mauvais-releve-double`, `mauvais-question-double`, `mauvais-cas-double`, `mauvais-document-double` |
 | Aucune source (tarif, code, règle, cas) | `aucune source` | `mauvais-aucune-source`, `mauvais-code-sans-source` |
 | Source inconnue | `source inconnue « … »` | `mauvais-source-inconnue`, `mauvais-cas-source-inconnue` |

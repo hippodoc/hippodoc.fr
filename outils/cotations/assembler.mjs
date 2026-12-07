@@ -158,6 +158,12 @@ const ID_QUESTION = /^[a-z][a-zA-Z0-9]*$/;
 const ID_TIRETS = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CODE_NGAP = /^[A-Z][A-Z0-9]{0,6}$/;
 const CODE_CCAM = /^[A-Z]{4}\d{3}$/;
+/**
+ * Un modificateur de la CCAM (rubrique 19.03 : M, F, P, S, U, R, 7…) : un seul caractère, majuscule ou
+ * chiffre. Il n'est admis que pour un code de nature « majoration » (décidé le 7 décembre 2026, tâche 5,
+ * famille 5 : le modificateur M est une ligne ordinaire, carte M10) ; un acte garde son format.
+ */
+const CODE_MODIFICATEUR = /^[A-Z0-9]$/;
 
 // ——— Outils ———
 
@@ -778,7 +784,13 @@ function verifierCodes(ctx, codes) {
     const nomenclatureBonne = ctx.champ(c, 'nomenclature', ou, (v) => NOMENCLATURES.includes(v), NOMENCLATURES.map(g).join(' ou '));
     bon = nomenclatureBonne && bon;
     if (nomenclatureBonne && estTexte(c.code)) {
-      if (c.nomenclature === 'CCAM' && !CODE_CCAM.test(c.code)) bon = ctx.refus(ou, 'code mal écrit (CCAM : quatre majuscules et trois chiffres)');
+      if (c.nomenclature === 'CCAM' && !CODE_CCAM.test(c.code)) {
+        if (c.nature === 'majoration') {
+          if (!CODE_MODIFICATEUR.test(c.code)) bon = ctx.refus(ou, 'code mal écrit (CCAM : quatre majuscules et trois chiffres, ou, pour un modificateur, une majuscule ou un chiffre)');
+        } else if (CODE_MODIFICATEUR.test(c.code)) {
+          bon = ctx.refus(ou, "code mal écrit (CCAM : un code d'un seul caractère est un modificateur, de nature « majoration » ; un acte : quatre majuscules et trois chiffres)");
+        } else bon = ctx.refus(ou, 'code mal écrit (CCAM : quatre majuscules et trois chiffres)');
+      }
       if (c.nomenclature === 'NGAP' && !CODE_NGAP.test(c.code)) bon = ctx.refus(ou, "code mal écrit (NGAP : une majuscule, puis jusqu'à six majuscules ou chiffres)");
     }
     const libelleBon = ctx.texte(c, 'libelle', ou);
