@@ -32,7 +32,7 @@ export const Q_DATE_ACTE = 'dateActe';
 export const Q_SECTEUR = 'secteur';
 
 /** Une date ISO qui existe au calendrier (« 2026-02-31 », non), par le seul calcul sur la chaîne. */
-function estDate(v: unknown): v is Iso {
+export function estDate(v: unknown): v is Iso {
   const m = typeof v === 'string' ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(v) : null;
   if (!m) return false;
   const [annee, mois, jour] = [Number(m[1]), Number(m[2]), Number(m[3])];
@@ -45,7 +45,7 @@ function estDate(v: unknown): v is Iso {
  * En vigueur le jour `date` : statut « en-vigueur » (une valeur « prevue » ne s'applique jamais) et
  * `depuis` ≤ date < `jusquAu`. Des dates ISO se comparent comme des chaînes.
  */
-function enVigueur(d: Datee, date: Iso): boolean {
+export function enVigueur(d: Datee, date: Iso): boolean {
   return d.statut === 'en-vigueur' && d.depuis <= date && (d.jusquAu === undefined || date < d.jusquAu);
 }
 
@@ -62,8 +62,11 @@ function codeDe(r: Regle): string {
   return r.code;
 }
 
-/** La réponse si elle a la forme de sa question, sinon `undefined` (la question prendra son défaut). */
-function reponseValide(q: Question, v: Valeur | undefined): Valeur | undefined {
+/**
+ * La réponse si elle a la forme de sa question, sinon `undefined` (la question prendra son défaut).
+ * L'assembleur s'en sert aussi pour contrôler les valeurs des conditions et des cas.
+ */
+export function reponseValide(q: Question, v: Valeur | undefined): Valeur | undefined {
   const valeurs = q.options?.map((o) => o.valeur);
   switch (q.type) {
     case 'oui-non':

@@ -15,7 +15,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, wri
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { assembler, contientLibelle, contientMontant } from '../assembler.mjs';
+import { assembler, contientLibelle, contientMontant, contientTaux } from '../assembler.mjs';
 import { coter } from '../../../src/lib/cotations/moteur.ts';
 
 const ici = dirname(fileURLToPath(import.meta.url));
@@ -42,6 +42,8 @@ function dossier(nom = 'bon') {
 
 const F = 'fiches/zz-mauvais.json';
 const ART = (n) => `exemple-texte-officiel-art-${n}`;
+const AT = 'fiches/actes-techniques.json';
+const CZ = 'cas/zz-mauvais.json';
 const REGLE_2 = "un montant se relève là où il est écrit, jamais calculé d'un coefficient (consigne-releve.md, règle 2)";
 
 /** Chaque fixture `mauvais-*`, ses options et le refus exact qu'elle doit produire, seul. */
@@ -60,8 +62,8 @@ const REFUS = {
   'mauvais-montant-coefficient': [{ sansCas: true }, `cotations : code « Q6 », tarif 1 (${F}) : montant 7,68 absent des extraits de ses relevés de rang 1 à 3 (« ${ART(11)} », « ${ART(12)} ») : ${REGLE_2}`],
   'mauvais-libelle-hors-extrait': [{ sansCas: true }, `cotations : code « Q7 » (${F}) : libellé « Consultation longue (fictive) » absent des extraits de ses relevés de rang 1 à 3 (« exemple-nomenclature-p-2-a1 »)`],
   'mauvais-code-sans-source': [{ sansCas: true }, `cotations : code « Q8 » (${F}) : aucune source`],
-  'mauvais-exclusion-contradictoire': [{ sansCas: true }, 'cotations : exclusions en cycle (contradictoires) : M1 retire ZZZZ901 (règle « exclusion-m1-t1 »), ZZZZ901 retire M1 (règle « exclusion-t1-m1 »)'],
-  'mauvais-exclusions-en-cycle': [{ sansCas: true }, 'cotations : exclusions en cycle (contradictoires) : M1 retire MT (règle « exclusion-m1-mt »), MT retire ZZZZ901 (règle « exclusion-mt-t1-cabinet »), ZZZZ901 retire M1 (règle « exclusion-t1-m1 »)'],
+  'mauvais-exclusion-contradictoire': [{ sansCas: true }, `cotations : exclusions en cycle (contradictoires) : M1 retire ZZZZ901 (règle « exclusion-m1-t1 », ${F}), ZZZZ901 retire M1 (règle « exclusion-t1-m1 », ${AT})`],
+  'mauvais-exclusions-en-cycle': [{ sansCas: true }, `cotations : exclusions en cycle (contradictoires) : M1 retire MT (règle « exclusion-m1-mt », ${F}), MT retire ZZZZ901 (règle « exclusion-mt-t1-cabinet », ${AT}), ZZZZ901 retire M1 (règle « exclusion-t1-m1 », ${AT})`],
   'mauvais-code-inconnu': [{ sansCas: true }, `cotations : règle « ajout-code-inconnu » (${F}) : code inconnu « Q9 » (code)`],
   'mauvais-question-non-declaree': [{ sansCas: true }, `cotations : règle « verification-urgence » (${F}) : question non déclarée « urgence »`],
   'mauvais-mot-interdit': [{ sansCas: true }, `cotations : règle « verification-mot-interdit » (${F}) : mot interdit « Pense à ajouter » dans raison`],
@@ -88,6 +90,16 @@ const REFUS = {
   'mauvais-sans-cas-positif': [{ sansCas: false }, `cotations : règle « verification-domicile-enfant-suivi » (${F}) : aucun cas ne la rend vraie (cas positif)`],
   'mauvais-sans-cas-negatif': [{ sansCas: false }, `cotations : règle « verification-cabinet-ou-s2 » (${F}) : aucun cas ne la rend fausse en répondant à « lieu », « secteur » (cas négatif)`],
   'mauvais-non-exercee': [{ sansCas: false }, `cotations : règle « verification-octobre » (${F}) : aucun cas ne l'exerce (ni positif ni négatif)`],
+  'mauvais-negatif-cache': [{ sansCas: false }, `cotations : règle « verification-secteur-2 » (${F}) : aucun cas ne la rend fausse en répondant à « secteur » (cas négatif)`],
+  'mauvais-cas-reponse-inconnue': [{ sansCas: false }, `cotations : cas « cas-urgence », reponses (${CZ}) : champ inconnu « urgence »`],
+  'mauvais-cas-valeur-impossible': [{ sansCas: false }, `cotations : cas « cas-domicil », reponses (${CZ}) : valeur impossible pour la question « lieu » : "domicil"`],
+  'mauvais-cas-code-inconnu': [{ sansCas: false }, `cotations : cas « cas-code-inconnu », attendu (${CZ}) : code inconnu « Q9 » (lignes)`],
+  'mauvais-cas-rang-4-seul': [{ sansCas: false }, `cotations : cas « cas-recoupement » (${CZ}) : sources de rang 4 seulement (« exemple-recoupement-p-1 ») : le recoupement ne fonde jamais seul une valeur`],
+  'mauvais-releve-champ-inconnu': [{ sansCas: true }, 'cotations : relevé « exemple-nomenclature-p-9 » (releves/zz-mauvais.json) : champ inconnu « adress »'],
+  'mauvais-releve-version': [{ sansCas: true }, `cotations : relevé « ${ART(30)} » (releves/zz-mauvais.json) : version « 2026-06-01 » différente de celle du document au registre (« 2025-12-01 »)`],
+  'mauvais-fiche-vide': [{ sansCas: true }, "cotations : base incomplète : aucune question, aucun code, aucune règle dans les fiches (l'assembleur n'écrit jamais une base vide)"],
+  'mauvais-taux-hors-extrait': [{ sansCas: true }, `cotations : règle « association-trois-quarts » (${F}) : taux 0,75 (75 %) absent des extraits de ses relevés de rang 1 à 3 (« ${ART(5)} »)`],
+  'mauvais-montant-nombre-nu': [{ sansCas: true }, `cotations : code « Q10 », tarif 1 (${F}) : montant 30 absent des extraits de ses relevés de rang 1 à 3 (« ${ART(31)} ») : ${REGLE_2}`],
   'mauvais-sans-fiche': [{ sansCas: true }, 'cotations : aucune fiche dans fiches/ : rien à assembler'],
   'mauvais-sans-cas-du-tout': [{ sansCas: false }, "cotations : aucun cas dans cas/ : rien n'exerce les règles (lancer avec --sans-cas tant que les cas ne sont pas écrits)"],
 };
@@ -236,6 +248,14 @@ const VARIANTES = [
   ['code sans liste de sources', (d) => modifier(d, 'fiches/consultations.json', (f) => delete f.codes[0].sources), 'cotations : code « A1 » (fiches/consultations.json) : sources manque'],
   ['règle sans condition', (d) => modifier(d, 'fiches/actes-techniques.json', (f) => delete f.regles.find((r) => r.id === 'ajout-t1').si), 'cotations : règle « ajout-t1 » (fiches/actes-techniques.json) : si manque'],
   ['sources qui ne sont pas une liste', (d) => modifier(d, 'fiches/actes-techniques.json', (f) => (f.regles.find((r) => r.id === 'ajout-t1').sources = 'exemple-texte-officiel-art-4')), "cotations : règle « ajout-t1 » (fiches/actes-techniques.json) : sources doit être une liste d'identifiants de relevés"],
+  ['champ inconnu au registre', (d) => modifier(d, 'sources/index.json', (r) => (r[3].note = 'à revoir')), 'cotations : document « exemple-recoupement » (sources/index.json) : champ inconnu « note »'],
+  ['champ inconnu dans un fichier de relevés', (d) => modifier(d, 'releves/exemple-recoupement.json', (f) => (f.source = 'x')), 'cotations : releves/exemple-recoupement.json : champ inconnu « source »'],
+  ['mot interdit à espace insécable', (d) => modifier(d, 'fiches/questions.json', (f) => (f.questions[3].aide = 'Sinon, manque\u00a0à gagner.')), 'cotations : question « age » (fiches/questions.json) : mot interdit « manque à gagner » dans aide'],
+  ['exclusion datée de 2025, qui ferait un cycle : un seul refus', (d) => modifier(d, AT, (f) => f.regles.push({ ...f.regles.find((r) => r.id === 'exclusion-t1-m1'), id: 'exclusion-m1-t1', garde: 'M1', retire: 'ZZZZ901', depuis: '2025-12-22' })), `cotations : règle « exclusion-m1-t1 » (${AT}) : depuis 2025-12-22 avant le 2026-01-01 (le lot 1 couvre les actes datés à partir du 1er janvier 2026 : écrire 2026-01-01)`],
+  ['cas : date de l\'acte impossible', (d) => modifier(d, 'cas/cas.json', (c) => (c[0].reponses.dateActe = '2026-02-30')), 'cotations : cas « cabinet-adulte-suivi », reponses (cas/cas.json) : valeur impossible pour la question « dateActe » : "2026-02-30"', { sansCas: false }],
+  ['cas : réponse du mauvais type', (d) => modifier(d, 'cas/cas.json', (c) => (c[0].reponses.lieu = true)), 'cotations : cas « cabinet-adulte-suivi », reponses (cas/cas.json) : valeur impossible pour la question « lieu » : true', { sansCas: false }],
+  ['cas : acte inconnu', (d) => modifier(d, 'cas/cas.json', (c) => (c[0].reponses.actes = ['t3'])), 'cotations : cas « cabinet-adulte-suivi », reponses (cas/cas.json) : valeur impossible pour la question « actes » : ["t3"]', { sansCas: false }],
+  ['cas : code inconnu dans « Ne pas ajouter »', (d) => modifier(d, 'cas/cas.json', (c) => (c[1].attendu.nePasAjouter = ['M1', 'Q9'])), 'cotations : cas « domicile-enfant-remplace-deux-actes », attendu (cas/cas.json) : code inconnu « Q9 » (nePasAjouter)', { sansCas: false }],
   ['fichier de cas qui n\'est pas une liste', (d) => writeFileSync(join(d, 'cas/zz.json'), '{}'), 'cotations : cas/zz.json : doit être une liste de cas', { sansCas: false }],
 ];
 
@@ -267,9 +287,18 @@ test('exclusions croisées : acceptées à des périodes disjointes, refusées d
     return assembler({ dossier: d, sortie: null, sansCas: true }).erreurs;
   };
   assert.deepEqual(avec((t1m1) => (t1m1.jusquAu = '2027-01-01')), []);
-  const cycle = ['cotations : exclusions en cycle (contradictoires) : M1 retire ZZZZ901 (règle « exclusion-m1-t1-2027-01-01 »), ZZZZ901 retire M1 (règle « exclusion-t1-m1 »)'];
+  const cycle = [`cotations : exclusions en cycle (contradictoires) : M1 retire ZZZZ901 (règle « exclusion-m1-t1-2027-01-01 », ${AT}), ZZZZ901 retire M1 (règle « exclusion-t1-m1 », ${AT})`];
   assert.deepEqual(avec((t1m1) => (t1m1.jusquAu = '2027-01-02')), cycle);
   assert.deepEqual(avec((t1m1, m1t1) => (m1t1.statut = 'prevue')), cycle);
+});
+
+test('taux : écrit en pourcentage dans l\'extrait, en nombre entier', () => {
+  for (const [extrait, taux] of [['facturé à 50 % de sa valeur', 0.5], ['à 50% des honoraires', 0.5], ['à 50\u00a0% des honoraires', 0.5], ['cinquante : 50 pour cent', 0.5], ['à 100 %', 1], ['à 75 %', 0.75], ['à 33,3333 %', 0.333333]]) {
+    assert.equal(contientTaux(extrait, taux), true, `${extrait} / ${taux}`);
+  }
+  for (const [extrait, taux] of [['à 150 % de sa valeur', 0.5], ['à 0,5 de sa valeur', 0.5], ['à 50 euros', 0.5], ['à 5,0 %', 0.5], ['code 50 : 2', 0.5]]) {
+    assert.equal(contientTaux(extrait, taux), false, `${extrait} / ${taux}`);
+  }
 });
 
 test('libellé : retrouvé à la casse, aux espaces, aux apostrophes et aux tirets près, en mots entiers', () => {
@@ -284,9 +313,17 @@ test('libellé : retrouvé à la casse, aux espaces, aux apostrophes et aux tire
 });
 
 test('montant : les formes écrites acceptées, et un nombre seulement en entier', () => {
-  for (const extrait of ['30', 'à 30.', '30,00', '30,0', '30 €', '30,00 €', '30 euros', '30\u00a0€', '30,00\u202f€', 'de\u2009 30 €']) {
+  // Un montant entier ne se lit qu'avec ses décimales ou suivi de « € » ou d'« euros » : « 30 jours »
+  // ou « article 30 » ne le fondent pas.
+  for (const extrait of ['30,00', '30,0', '30 €', '30€', '30,00 €', '30 euros', '30 Euros', '30\u00a0€', '30,00\u202f€', 'de\u2009 30 €', 'est de 30 euro.']) {
     assert.equal(contientMontant(extrait, 30), true, extrait);
   }
+  for (const extrait of ['30', 'à 30.', 'article 30 du texte', 'tous les 30 jours', 'C30 : 30 jours', 'YYYY030 | Acte | 47,73 €', '30e jour']) {
+    assert.equal(contientMontant(extrait, 30), false, extrait);
+  }
+  assert.equal(contientMontant('DEQP003 | ECG | 14,26 €', 3), false);
+  assert.equal(contientMontant('DEQP003 | ECG | 14,26 €', 14.26), true);
+  assert.equal(contientMontant('DEQP003 | ECG | 14,26', 14.26), true);
   assert.equal(contientMontant('16,50 €', 16.5), true);
   assert.equal(contientMontant('16,5 €', 16.5), true);
   assert.equal(contientMontant('1 250,00 €', 1250), true);

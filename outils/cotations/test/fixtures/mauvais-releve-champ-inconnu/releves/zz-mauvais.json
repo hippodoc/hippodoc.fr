@@ -1,0 +1,15 @@
+{
+  "document": "exemple-nomenclature",
+  "releveLe": "2026-12-06",
+  "releves": [
+    {
+      "id": "exemple-nomenclature-p-9",
+      "document": "exemple-nomenclature",
+      "localisation": "Page 9",
+      "adress": "https://exemple.invalid/nomenclature.pdf#page=9",
+      "extrait": "Page 9 : une adresse au nom mal écrit.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-06"
+    }
+  ]
+}

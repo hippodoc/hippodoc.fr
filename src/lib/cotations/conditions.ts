@@ -1,13 +1,14 @@
 /**
  * Cotations (MIGRATION.md § 9.io) : les conditions des règles. Sans dépendance : l'assembleur
- * (`outils/cotations/assembler.mjs`) importe aussi `vraie` et `questionsLues` (node efface les types).
+ * (`outils/cotations/assembler.mjs`) importe aussi `vraie`, `questionsLues`, `lignesLues` et `egales`
+ * (node efface les types).
  * Conception : docs/superpowers/specs/2026-12-07-cotations-design.md (§ 6 l'assistant) ; plan :
  * docs/superpowers/plans/2026-12-07-cotations-base.md (tâche 2).
  */
 import type { Condition, Reponses, Valeur } from './types.ts';
 
 /** Même valeur ; deux listes sont égales si elles ont les mêmes éléments, dans n'importe quel ordre. */
-function egales(a: Valeur | undefined, b: Valeur): boolean {
+export function egales(a: Valeur | undefined, b: Valeur): boolean {
   if (Array.isArray(a) && Array.isArray(b)) {
     const sa = new Set(a);
     const sb = new Set(b);

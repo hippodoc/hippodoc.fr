@@ -1,0 +1,25 @@
+[
+  {
+    "id": "cas-code-inconnu",
+    "titre": "Un cas",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "Q9",
+          "montant": 30
+        }
+      ]
+    },
+    "sources": [
+      "exemple-texte-officiel-art-1"
+    ],
+    "valideParMedecin": null
+  }
+]

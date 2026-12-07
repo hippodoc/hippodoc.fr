@@ -15,27 +15,35 @@
  *   node outils/cotations/assembler.mjs --sec        # contrôle seulement, n'écrit rien
  *
  * Sortie : 0 quand tout est accepté (la base est écrite, sauf avec --sec) ; 1 quand l'assembleur
- * refuse (tous les refus sont listés, rien n'est écrit), et aussi quand il n'y a aucune fiche : il
- * n'écrit jamais une base vide ; 2 pour une option inconnue.
+ * refuse (tous les refus sont listés, rien n'est écrit), et aussi quand il n'y a aucune fiche, ou
+ * que les fiches n'ont pas de question, de code ou de règle : il n'écrit jamais une base vide ; 2
+ * pour une option inconnue.
  *
- * Il importe le moteur lui-même (`.ts` : Node 22 efface les types) pour lire les conditions comme
- * lui. La base écrite ne dépend ni de la date du jour ni de l'ordre des fichiers : relancé sans
- * changement, il réécrit le même fichier, à l'octet près. Elle porte les relevés qu'elle cite
- * (`releves` : l'extrait, l'endroit, la version et le titre du document), que l'assistant montre.
+ * Il importe le moteur lui-même (`.ts` : Node 22 efface les types) pour lire conditions, dates et
+ * réponses comme lui. La base écrite ne dépend ni de la date du jour ni de l'ordre des fichiers :
+ * relancé sans changement, il réécrit le même fichier, à l'octet près. Elle porte les relevés
+ * qu'elle cite (`releves` : l'extrait, l'endroit, la version et le titre du document), que
+ * l'assistant montre.
  *
  * Décidé le 7 décembre 2026 (contrôleur du plan) :
  * - un montant est écrit dans l'extrait d'AU MOINS UN des relevés de rang 1 à 3 de son tarif (les
  *   autres peuvent dater le tarif) ; un montant calculé d'un coefficient est refusé
- *   (`consigne-releve.md`, règle 2) ; un libellé de code se lit de même dans un de ses relevés ;
+ *   (`consigne-releve.md`, règle 2) ; un libellé de code, le taux d'une association se lisent de même
+ *   dans un de leurs relevés ;
  * - un cas n'exerce une règle que s'il est daté dans sa période, et une règle dont la condition ne
  *   lit rien (« toujours ») ne demande pas de cas négatif ;
  * - `verifieLe` est la date de relevé la plus récente parmi les relevés que la base cite.
+ *
+ * L'ordre du travail (une fonction par étape) : registre, relevés, fiches (questions, codes,
+ * règles), contrôles entre les règles, base rangée, cas et règles exercées, écriture.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { lignesLues, questionsLues, vraie } from '../../src/lib/cotations/conditions.ts';
-import { reponsesEffectives } from '../../src/lib/cotations/moteur.ts';
+import { egales, lignesLues, questionsLues, vraie } from '../../src/lib/cotations/conditions.ts';
+import { enVigueur, estDate, reponsesEffectives, reponseValide } from '../../src/lib/cotations/moteur.ts';
+
+// ——— Constantes ———
 
 /** Le lot 1 couvre les actes datés à partir de ce jour (décision du 7 décembre 2026). */
 const DEBUT_DU_LOT = '2026-01-01';
@@ -52,6 +60,9 @@ const STATUTS_RESULTAT = ['ok', 'non-couvert', 'hors-champ'];
 
 /** Les champs de chaque objet, dans l'ordre où la base les écrit ; tout autre champ est refusé. */
 const CLES = {
+  document: ['id', 'titre', 'emetteur', 'rang', 'adresse', 'version', 'empreinte', 'fichier', 'statut'],
+  fichierReleves: ['document', 'releveLe', 'releves'],
+  releveLu: ['id', 'document', 'localisation', 'adresse', 'extrait', 'version', 'releveLe'],
   fiche: ['questions', 'codes', 'regles'],
   question: ['id', 'libelle', 'type', 'options', 'defaut', 'aide', 'sources'],
   option: ['valeur', 'libelle'],
@@ -65,9 +76,6 @@ const CLES = {
   base: ['verifieLe', 'questions', 'codes', 'regles', 'releves'],
   releve: ['document', 'titreDocument', 'localisation', 'adresse', 'extrait', 'version'],
 };
-
-/** Ce que dit le refus d'un montant qu'aucun extrait n'écrit (règle 2 de la consigne de relevé). */
-const REGLE_2 = "un montant se relève là où il est écrit, jamais calculé d'un coefficient (consigne-releve.md, règle 2)";
 
 /** Les champs propres à chaque type de règle, et ceux qu'il exige. */
 const PROPRES = {
@@ -86,8 +94,9 @@ const SUR_LA_LIGNE = ['association', 'verification'];
 
 /**
  * Les mots interdits dans tout texte de la base (Global Constraints du plan) : ni optimisation, ni
- * manque à gagner, ni « pense à ajouter », ni promesse de gain. La liste est mécanique ; la relecture
- * fait le reste.
+ * manque à gagner, ni « pense à ajouter », ni promesse de gain. Lus sur le texte aux espaces
+ * normalisées (une insécable compte pour une espace). La liste est mécanique ; la relecture fait le
+ * reste.
  */
 const MOTS_INTERDITS = [
   /optimis\p{L}*/iu,
@@ -101,26 +110,35 @@ const MOTS_INTERDITS = [
   /augmente[rz]? (?:tes|vos) (?:revenus|honoraires|gains)/iu,
 ];
 
+/** Ce que dit le refus d'un montant qu'aucun extrait n'écrit (règle 2 de la consigne de relevé). */
+const REGLE_2 = "un montant se relève là où il est écrit, jamais calculé d'un coefficient (consigne-releve.md, règle 2)";
+
+/** Au-delà, la recherche des exclusions vraies ensemble ne cherche pas, et refuse par prudence. */
+const COMBINAISONS_AU_PLUS = 100_000;
+const ACTES_CITES_AU_PLUS = 12;
+
 const ID_QUESTION = /^[a-z][a-zA-Z0-9]*$/;
 const ID_TIRETS = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CODE_NGAP = /^[A-Z][A-Z0-9]{0,6}$/;
 const CODE_CCAM = /^[A-Z]{4}\d{3}$/;
 
+// ——— Outils ———
+
 const estObjet = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const estTexte = (v) => typeof v === 'string' && v.trim() !== '';
 const estListeDeTextes = (v) => Array.isArray(v) && v.every(estTexte);
+/** Une réponse possible (`Valeur` du moteur) : un texte, un booléen ou une liste de textes. */
+const estValeur = (v) => typeof v === 'string' || typeof v === 'boolean' || (Array.isArray(v) && v.every((x) => typeof x === 'string'));
 const g = (x) => `« ${x} »`;
 const nombreFr = (n) => String(n).replace('.', ',');
+const comparer = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+const parOrdre = (liste, x) => liste.indexOf(x);
+/** `\s` couvre, en JavaScript, l'espace insécable (U+00A0) et les espaces fines (U+2007, U+2009, U+202F). */
+const espacesNormalisees = (t) => t.replace(/\s+/g, ' ');
 
-/** Une date ISO qui existe au calendrier (même définition que le moteur). */
-function estDate(v) {
-  const m = typeof v === 'string' ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(v) : null;
-  if (!m) return false;
-  const [annee, mois, jour] = [Number(m[1]), Number(m[2]), Number(m[3])];
-  const bissextile = annee % 4 === 0 && (annee % 100 !== 0 || annee % 400 === 0);
-  const jours = [31, bissextile ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-  return mois >= 1 && mois <= 12 && jour >= 1 && jour <= jours[mois - 1];
-}
+/** La période d'une valeur datée : [depuis, jusquAu[. */
+const fin = (d) => d.jusquAu ?? FIN_DES_TEMPS;
+const plage = (d) => (d.jusquAu ? `du ${d.depuis} au ${d.jusquAu} exclu` : `à partir du ${d.depuis}`);
 
 /** Le nombre de décimales d'un nombre tel que JSON l'a lu (47.735 : 3 ; 1e-7 : 7). */
 function decimales(n) {
@@ -128,9 +146,6 @@ function decimales(n) {
   const apres = (mantisse.split('.')[1] ?? '').length;
   return Math.max(0, apres - Number(exposant ?? 0));
 }
-
-/** Une réponse possible (`Valeur` du moteur) : un texte, un booléen ou une liste de textes. */
-const estValeur = (v) => typeof v === 'string' || typeof v === 'boolean' || (Array.isArray(v) && v.every((x) => typeof x === 'string'));
 
 /** « 30,00 » et « 30 » s'écrivent pareil : partie entière, puis décimales sans zéro final. */
 function canonique(entier, decimal = '') {
@@ -140,32 +155,50 @@ function canonique(entier, decimal = '') {
 }
 
 /**
- * Le montant est-il écrit dans l'extrait ? Formes acceptées : « 30 », « 30,00 », « 30,0 », suivis ou
- * non de « € » ou d'« euros » ; espaces ordinaires, insécables et fines confondues ; milliers
- * séparés par une espace (« 1 250,00 »). Un nombre ne compte qu'entier : 12,73 n'est pas dans
- * 112,73, ni 30 dans 30,50.
+ * Les nombres d'un extrait, en entier seulement : ni collés à une lettre (« DEQP003 », « C30 », « 1er »),
+ * ni à un autre chiffre, ni coupés d'une virgule (« 12,73 » n'est pas dans « 112,73 »). Milliers
+ * séparés par une espace (« 1 250,00 »). Chacun avec sa valeur, s'il a des décimales, et ce qui suit.
+ */
+function nombresDe(extrait) {
+  const texte = espacesNormalisees(extrait);
+  const motif = /(?<![\p{L}\d,.])(\d{1,3}(?: \d{3})+|\d+)(?:,(\d+))?(?![\p{L}\d])(?![,.]\d)/gu;
+  return [...texte.matchAll(motif)].map((m) => ({
+    valeur: canonique(m[1], m[2]),
+    avecDecimales: m[2] !== undefined,
+    suite: texte.slice(m.index + m[0].length),
+  }));
+}
+
+/**
+ * Le montant est-il écrit dans l'extrait ? Un montant à centimes (14,26) s'y lit comme nombre entier ;
+ * un montant rond (30) seulement avec ses décimales (« 30,00 », « 30,0 ») ou suivi de « € » ou
+ * d'« euros » : « 30 jours » ou « article 30 » ne le fondent pas.
  */
 export function contientMontant(extrait, montant) {
-  // `\s` couvre, en JavaScript, l'espace insécable (U+00A0) et les espaces fines (U+2007, U+2009, U+202F).
-  const texte = extrait.replace(/\s+/g, ' ');
   const cherche = canonique(...montant.toFixed(2).split('.'));
-  const nombres = /(?<![\d,.])(\d{1,3}(?: \d{3})+|\d+)(?:,(\d+))?(?![\d])(?![,.]\d)/g;
-  for (const m of texte.matchAll(nombres)) if (canonique(m[1], m[2]) === cherche) return true;
-  return false;
+  const rond = Number.isInteger(montant);
+  return nombresDe(extrait).some((n) => n.valeur === cherche && (!rond || n.avecDecimales || /^ ?(?:€|euros?(?!\p{L}))/iu.test(n.suite)));
 }
+
+/** Le taux est-il écrit dans l'extrait, en pourcentage (0,5 : « 50 % », « 50% », « 50 pour cent ») ? */
+export function contientTaux(extrait, taux) {
+  const cherche = canonique(...pourcentage(taux).toFixed(4).split('.'));
+  return nombresDe(extrait).some((n) => n.valeur === cherche && /^ ?(?:%|pour cent(?!\p{L}))/iu.test(n.suite));
+}
+const pourcentage = (taux) => Math.round(taux * 1_000_000) / 10_000;
 
 /**
  * Un texte ramené à ce qu'on compare pour un libellé : composition Unicode (NFC), casse, espaces
  * (insécables et fines comprises, en une seule), apostrophes et tirets typographiques.
  */
 const pourComparer = (t) =>
-  t
-    .normalize('NFC')
-    .toLowerCase()
-    .replace(/[\u2018\u2019\u02bc\u2032`]/g, "'")
-    .replace(/[\u2010-\u2015\u2212]/g, '-')
-    .replace(/\s+/g, ' ')
-    .trim();
+  espacesNormalisees(
+    t
+      .normalize('NFC')
+      .toLowerCase()
+      .replace(/[‘’ʼ′`]/g, "'")
+      .replace(/[‐-―−]/g, '-'),
+  ).trim();
 
 /**
  * Le libellé est-il écrit dans l'extrait ? À la casse, aux espaces, aux apostrophes et aux tirets
@@ -184,10 +217,11 @@ export function contientLibelle(extrait, libelle) {
   return false;
 }
 
-/** Le texte en mots interdits, s'il en a : le passage trouvé, tel qu'il est écrit. */
+/** Le texte en mots interdits, s'il en a : le passage trouvé, espaces normalisées. */
 function motInterdit(texte) {
+  const normalise = espacesNormalisees(texte);
   for (const re of MOTS_INTERDITS) {
-    const m = re.exec(texte);
+    const m = re.exec(normalise);
     if (m) return m[0];
   }
   return null;
@@ -226,36 +260,31 @@ function conditionBienEcrite(c) {
   }
 }
 
-/** La feuille peut-elle être vraie pour une réponse que la question accepte ? */
-function valeurPossible(feuille, question) {
-  const valeurs = (question.options ?? []).map((o) => o.valeur);
-  const parmi = (v) => valeurs.includes(v);
-  if ('egal' in feuille) {
-    const v = feuille.egal;
-    if (question.type === 'oui-non') return typeof v === 'boolean';
-    if (question.type === 'date') return estDate(v);
-    if (question.type === 'choix') return typeof v === 'string' && parmi(v);
-    return Array.isArray(v) && v.every(parmi) && new Set(v).size === v.length;
-  }
-  if ('dans' in feuille) {
-    if (question.type === 'choix') return feuille.dans.every(parmi);
-    if (question.type === 'date') return feuille.dans.every(estDate);
-    return false;
-  }
-  return question.type === 'actes' && parmi(feuille.contient);
+/**
+ * Une réponse que la question accepte telle quelle : le moteur la garderait (`reponseValide`), sans
+ * rien en retirer (un acte inconnu, un doublon).
+ */
+function reponsePossible(question, v) {
+  if (!estValeur(v)) return false;
+  const lue = reponseValide(question, v);
+  return lue !== undefined && egales(lue, v) && (!Array.isArray(v) || new Set(v).size === v.length);
 }
 
-/** La période d'une valeur datée : [depuis, jusquAu[. */
-const fin = (d) => d.jusquAu ?? FIN_DES_TEMPS;
-const plage = (d) => (d.jusquAu ? `du ${d.depuis} au ${d.jusquAu} exclu` : `à partir du ${d.depuis}`);
+/** La feuille d'une condition peut-elle être vraie pour une réponse que la question accepte ? */
+function valeurPossible(feuille, question) {
+  if ('egal' in feuille) return reponsePossible(question, feuille.egal);
+  if ('dans' in feuille) return ['choix', 'date'].includes(question.type) && feuille.dans.every((x) => reponsePossible(question, x));
+  return question.type === 'actes' && reponsePossible(question, [feuille.contient]);
+}
 
 /**
  * Des règles peuvent-elles être vraies le même jour, pour les mêmes réponses ? Leurs périodes se
  * recoupent, et une réponse à chaque question qu'elles lisent les rend toutes vraies. Les réponses
  * essayées : les options de la question (oui et non pour « oui-non ») ; pour une question « actes »,
  * toutes les listes faites des actes que les conditions citent (plus, s'il y en a, un acte qu'elles
- * ne citent pas) ; pour une date, celles que les conditions citent et une autre. Au-delà de 100 000
- * combinaisons, l'assembleur ne cherche pas et répond oui (il refusera plutôt que de laisser passer).
+ * ne citent pas) ; pour une date, celles que les conditions citent et une autre. Au-delà de
+ * `COMBINAISONS_AU_PLUS` combinaisons ou de `ACTES_CITES_AU_PLUS` actes cités pour une question,
+ * l'assembleur ne cherche pas et répond oui (il refusera plutôt que de laisser passer).
  */
 function peuventEtreVraiesEnsemble(regles, questions) {
   const debut = regles.map((r) => r.depuis).sort().at(-1);
@@ -266,27 +295,26 @@ function peuventEtreVraiesEnsemble(regles, questions) {
   const domaines = [];
   for (const id of lues) {
     const q = questions.get(id);
-    const ici = citees.filter((f) => f.q === id);
-    let domaine;
     if (!q) return true;
-    if (q.type === 'oui-non') domaine = [true, false];
-    else if (q.type === 'choix') domaine = q.options.map((o) => o.valeur);
-    else if (q.type === 'date') domaine = [...new Set([...ici.flatMap((f) => ('egal' in f ? [f.egal] : f.dans ?? [])), '\u0000autre'])];
+    const ici = citees.filter((f) => f.q === id);
+    if (q.type === 'oui-non') domaines.push([true, false]);
+    else if (q.type === 'choix') domaines.push(q.options.map((o) => o.valeur));
+    else if (q.type === 'date') domaines.push([...new Set([...ici.flatMap((f) => ('egal' in f ? [f.egal] : (f.dans ?? []))), '\u0000autre'])]);
     else {
       const valeurs = q.options.map((o) => o.valeur);
       const nommes = [...new Set(ici.flatMap((f) => ('contient' in f ? [f.contient] : Array.isArray(f.egal) ? f.egal : [])))].filter((v) => valeurs.includes(v));
-      if (nommes.length > 12) return true;
+      if (nommes.length > ACTES_CITES_AU_PLUS) return true;
       const autre = valeurs.find((v) => !nommes.includes(v));
-      domaine = [];
+      const domaine = [];
       for (let masque = 0; masque < 2 ** nommes.length; masque++) {
         const liste = nommes.filter((_, i) => masque & (2 ** i));
         domaine.push(liste);
         if (autre !== undefined) domaine.push([...liste, autre]);
       }
+      domaines.push(domaine);
     }
-    domaines.push(domaine);
   }
-  if (domaines.reduce((n, d) => n * d.length, 1) > 100_000) return true;
+  if (domaines.reduce((n, d) => n * d.length, 1) > COMBINAISONS_AU_PLUS) return true;
   const reponses = {};
   const essayer = (i) => {
     if (i === lues.length) return regles.every((r) => vraie(r.si, reponses));
@@ -307,7 +335,7 @@ function peuventEtreVraiesEnsemble(regles, questions) {
  */
 function cyclesDExclusion(exclusions, questions) {
   const aretes = new Map();
-  for (const r of [...exclusions].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+  for (const r of [...exclusions].sort((a, b) => comparer(a.id, b.id))) {
     if (!aretes.has(r.garde)) aretes.set(r.garde, []);
     aretes.get(r.garde).push(r);
   }
@@ -316,8 +344,7 @@ function cyclesDExclusion(exclusions, questions) {
   for (const depart of noeuds) {
     const chemin = [depart];
     const suivre = (code) => {
-      const voisins = [...new Set((aretes.get(code) ?? []).map((r) => r.retire))].sort();
-      for (const v of voisins) {
+      for (const v of [...new Set((aretes.get(code) ?? []).map((r) => r.retire))].sort()) {
         if (v === depart) cycles.push([...chemin]);
         else if (v > depart && !chemin.includes(v)) {
           chemin.push(v);
@@ -366,58 +393,51 @@ function rangerCondition(c) {
   return { q: c.q, contient: c.contient };
 }
 
-const parOrdre = (liste, x) => liste.indexOf(x);
-const comparer = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+// ——— Le contexte d'un assemblage : les refus, les contrôles de champ communs, ce qui est lu ———
 
-/**
- * Assemble le dossier `dossier` (qui contient `sources/index.json`, `releves/`, `fiches/` et `cas/`).
- * `sortie` : le fichier à écrire (`null` : ne rien écrire, c'est `--sec`) ; `sansCas` : ne pas lire
- * les cas, ni contrôler que chaque règle est exercée. Rend les refus (`erreurs`, messages préfixés
- * « cotations : »), la base quand il n'y en a aucun, et un résumé (nombres de fiches, de questions,
- * de codes, de règles et de cas). Rien n'est écrit quand il y a un refus.
- */
-export function assembler({ dossier, sortie = null, sansCas = false }) {
+function nouveauContexte(dossier) {
   const erreurs = [];
-  /** Un refus ; rend `false`, pour écrire `bon = refus(…)`. */
+  /** Un refus situé ; rend `false`, pour écrire `bon = refus(…)`. */
   const refus = (ou, texte) => {
     erreurs.push(`cotations : ${ou} : ${texte}`);
+    return false;
+  };
+  /** Un refus qui ne tient à aucun élément (dossier vide, cycle d'exclusions). */
+  const signaler = (texte) => {
+    erreurs.push(`cotations : ${texte}`);
     return false;
   };
   /** L'endroit d'un élément : « règle « x » (fiches/f.json) », « code « X », tarif 2 (fiches/f.json) ». */
   const lieu = (quoi, objet, cle, rang, fichier, detail = '') =>
     `${quoi} ${estObjet(objet) && estTexte(objet[cle]) ? g(objet[cle]) : rang}${detail} (${fichier})`;
-  const resume = { fiches: 0, questions: 0, codes: 0, regles: 0, cas: 0 };
-
   const lire = (relatif) => {
     try {
       return { ok: true, valeur: JSON.parse(readFileSync(join(dossier, relatif), 'utf8')) };
     } catch (e) {
-      erreurs.push(`cotations : ${relatif} : JSON illisible (${e.message})`);
+      signaler(`${relatif} : JSON illisible (${e.message})`);
       return { ok: false };
     }
   };
-
   /** Champs inconnus d'un objet : refusés (une coquille sur un champ facultatif passerait sinon). */
   const inconnus = (objet, cles, ou) => {
-    for (const k of Object.keys(objet)) if (!cles.includes(k)) refus(ou, `champ inconnu ${g(k)}`);
-  };
-  /** Un champ texte non vide, présent sauf s'il est facultatif. Rend faux s'il est refusé. */
-  const texte = (objet, k, ou, facultatif = false) => {
-    if (!(k in objet)) return facultatif || refus(ou, `${k} manque`);
-    return estTexte(objet[k]) || refus(ou, `${k} doit être un texte non vide`);
+    let bon = true;
+    for (const k of Object.keys(objet)) if (!cles.includes(k)) bon = refus(ou, `champ inconnu ${g(k)}`);
+    return bon;
   };
   /** Un champ qui passe `test`, présent sauf s'il est facultatif. Rend faux s'il est refusé. */
   const champ = (objet, k, ou, test, attendu, facultatif = false) => {
-    if (!(k in objet)) return facultatif || refus(ou, `${k} manque`);
+    if (!Object.hasOwn(objet, k)) return facultatif || refus(ou, `${k} manque`);
     return test(objet[k]) || refus(ou, `${k} doit être ${attendu}`);
   };
-  /** `depuis`, `jusquAu`, `statut` d'une valeur datée (règle ou tarif). */
+  /** Un champ texte non vide. */
+  const texte = (objet, k, ou, facultatif = false) => champ(objet, k, ou, estTexte, 'un texte non vide', facultatif);
+  /** `depuis`, `jusquAu`, `statut` d'une valeur datée (règle ou tarif) ; faux dès qu'un refus tombe. */
   const periode = (objet, ou) => {
     let ok = champ(objet, 'depuis', ou, estDate, 'une date AAAA-MM-JJ');
     ok = champ(objet, 'jusquAu', ou, estDate, 'une date AAAA-MM-JJ', true) && ok;
     ok = champ(objet, 'statut', ou, (v) => STATUTS.includes(v), `${g('en-vigueur')} ou ${g('prevue')}`) && ok;
     if (estDate(objet.depuis) && objet.depuis < DEBUT_DU_LOT) {
-      refus(ou, `depuis ${objet.depuis} avant le ${DEBUT_DU_LOT} (le lot 1 couvre les actes datés à partir du 1er janvier 2026 : écrire ${DEBUT_DU_LOT})`);
+      ok = refus(ou, `depuis ${objet.depuis} avant le ${DEBUT_DU_LOT} (le lot 1 couvre les actes datés à partir du 1er janvier 2026 : écrire ${DEBUT_DU_LOT})`);
     }
     if (estDate(objet.depuis) && estDate(objet.jusquAu) && !(objet.depuis < objet.jusquAu)) {
       ok = refus(ou, `jusquAu (${objet.jusquAu}) doit suivre depuis (${objet.depuis})`);
@@ -428,357 +448,418 @@ export function assembler({ dossier, sortie = null, sansCas = false }) {
   const vus = (quoi) => {
     const premiers = new Map();
     return (id, fichier) => {
-      if (premiers.has(id)) {
-        erreurs.push(`cotations : ${quoi} en double ${g(id)} (${premiers.get(id)}, ${fichier})`);
-        return false;
-      }
+      if (premiers.has(id)) return signaler(`${quoi} en double ${g(id)} (${premiers.get(id)}, ${fichier})`);
       premiers.set(id, fichier);
       return true;
     };
   };
+  return { dossier, erreurs, refus, signaler, lieu, lire, inconnus, champ, texte, periode, vus, registre: new Map(), registreLu: false, releves: new Map() };
+}
 
-  // 1. Le registre des documents. Un document refusé reste inscrit (`valide: false`) : ses relevés
-  // ne sont pas refusés une seconde fois pour lui.
-  // Sans registre lisible, les relevés ne sont pas refusés un à un pour leur document.
-  const registre = new Map();
-  let registreLu = false;
-  if (!existsSync(join(dossier, 'sources/index.json'))) erreurs.push('cotations : sources/index.json manque');
-  else {
-    const { ok, valeur } = lire('sources/index.json');
-    if (ok && !Array.isArray(valeur)) erreurs.push('cotations : sources/index.json : le registre doit être une liste de documents');
-    else if (ok) {
-      registreLu = true;
-      const nouveau = vus('document');
-      valeur.forEach((doc, i) => {
-        const ou = lieu('document', doc, 'id', i + 1, 'sources/index.json');
-        if (!estObjet(doc)) return refus(ou, 'doit être un objet');
-        let bon = texte(doc, 'id', ou);
-        for (const k of ['titre', 'emetteur', 'adresse', 'version']) bon = texte(doc, k, ou) && bon;
-        bon = champ(doc, 'rang', ou, (v) => [1, 2, 3, 4].includes(v), '1, 2, 3 ou 4') && bon;
-        bon = champ(doc, 'statut', ou, (v) => STATUTS_DOCUMENT.includes(v), STATUTS_DOCUMENT.map(g).join(', ')) && bon;
-        bon = champ(doc, 'empreinte', ou, (v) => v === null || estTexte(v), 'un texte ou null') && bon;
-        bon = champ(doc, 'fichier', ou, (v) => v === null || estTexte(v), 'un texte ou null') && bon;
-        if (doc.statut === 'present' && doc.fichier === null) bon = refus(ou, 'fichier doit être un chemin (document présent)');
-        if (doc.version === 'a-preciser' && STATUTS_DOCUMENT.includes(doc.statut) && doc.statut !== 'a-fournir') {
-          refus(ou, `version ${g('a-preciser')} réservée à un document à fournir (statut ${g(doc.statut)})`);
-        }
-        if (estTexte(doc.id) && nouveau(doc.id, 'sources/index.json')) registre.set(doc.id, { ...doc, valide: bon });
-      });
+/**
+ * Les sources d'un élément : chacune un relevé connu, d'un document qui n'est plus à fournir ; pas
+ * seulement des relevés de rang 4 (quand `rang4`). Rend les relevés valides qu'il cite (avec leur
+ * document), ou `null` si la liste elle-même est refusée. Un relevé inconnu, ou déjà refusé, rend le
+ * verdict sur le rang incertain : on ne le prononce pas.
+ */
+function sourcesDe(ctx, objet, ou, { requises, rang4 }) {
+  if (!Object.hasOwn(objet, 'sources')) return ctx.refus(ou, 'sources manque') || null;
+  if (!estListeDeTextes(objet.sources)) return ctx.refus(ou, "sources doit être une liste d'identifiants de relevés") || null;
+  if (requises && objet.sources.length === 0) return ctx.refus(ou, 'aucune source') || null;
+  const connus = [];
+  let incertain = false;
+  for (const s of objet.sources) {
+    const r = ctx.releves.get(s);
+    if (!r) ctx.refus(ou, `source inconnue ${g(s)}`);
+    else if (r.valide && ctx.registre.get(r.document).statut === 'a-fournir') {
+      ctx.refus(ou, `la source ${g(s)} vient d'un document à fournir (${g(r.document)})`);
     }
+    if (r?.valide) connus.push({ releve: r, doc: ctx.registre.get(r.document) });
+    else incertain = true;
   }
+  if (rang4 && !incertain && connus.length > 0 && connus.every((x) => x.doc.rang === 4)) {
+    ctx.refus(ou, `sources de rang 4 seulement (${objet.sources.map(g).join(', ')}) : le recoupement ne fonde jamais seul une valeur`);
+  }
+  return connus;
+}
 
-  // 2. Les relevés. De même, un relevé refusé reste inscrit (`valide: false`) : ce qui le cite n'est
-  // pas refusé une seconde fois.
-  const releves = new Map();
-  const nouveauReleve = vus('relevé');
-  for (const nom of fichiersJson(join(dossier, 'releves'))) {
+/** Les relevés de rang 1 à 3 parmi des sources lues : ceux qui peuvent fonder une valeur. */
+const fondateurs = (connus) => (connus ?? []).filter((x) => x.doc.rang !== 4);
+const nommes = (liste) => liste.map((x) => g(x.releve.id)).join(', ');
+
+function sansMotInterdit(ctx, texteLu, nomChamp, ou) {
+  const mot = typeof texteLu === 'string' ? motInterdit(texteLu) : null;
+  return mot ? ctx.refus(ou, `mot interdit ${g(mot)} dans ${nomChamp}`) : true;
+}
+
+// ——— 1. Le registre des documents ———
+
+/**
+ * Un document refusé reste inscrit (`valide: false`) : ses relevés ne sont pas refusés une seconde
+ * fois pour lui. Sans registre lisible, les relevés ne sont pas refusés un à un pour leur document.
+ */
+function lireRegistre(ctx) {
+  const chemin = 'sources/index.json';
+  if (!existsSync(join(ctx.dossier, chemin))) return ctx.signaler(`${chemin} manque`);
+  const { ok, valeur } = ctx.lire(chemin);
+  if (!ok) return false;
+  if (!Array.isArray(valeur)) return ctx.signaler(`${chemin} : le registre doit être une liste de documents`);
+  ctx.registreLu = true;
+  const nouveau = ctx.vus('document');
+  valeur.forEach((doc, i) => {
+    const ou = ctx.lieu('document', doc, 'id', i + 1, chemin);
+    if (!estObjet(doc)) return ctx.refus(ou, 'doit être un objet');
+    let bon = ctx.inconnus(doc, CLES.document, ou);
+    bon = ctx.texte(doc, 'id', ou) && bon;
+    for (const k of ['titre', 'emetteur', 'adresse', 'version']) bon = ctx.texte(doc, k, ou) && bon;
+    bon = ctx.champ(doc, 'rang', ou, (v) => [1, 2, 3, 4].includes(v), '1, 2, 3 ou 4') && bon;
+    bon = ctx.champ(doc, 'statut', ou, (v) => STATUTS_DOCUMENT.includes(v), STATUTS_DOCUMENT.map(g).join(', ')) && bon;
+    bon = ctx.champ(doc, 'empreinte', ou, (v) => v === null || estTexte(v), 'un texte ou null') && bon;
+    bon = ctx.champ(doc, 'fichier', ou, (v) => v === null || estTexte(v), 'un texte ou null') && bon;
+    if (doc.statut === 'present' && doc.fichier === null) bon = ctx.refus(ou, 'fichier doit être un chemin (document présent)');
+    if (doc.version === 'a-preciser' && STATUTS_DOCUMENT.includes(doc.statut) && doc.statut !== 'a-fournir') {
+      bon = ctx.refus(ou, `version ${g('a-preciser')} réservée à un document à fournir (statut ${g(doc.statut)})`);
+    }
+    if (estTexte(doc.id) && nouveau(doc.id, chemin)) ctx.registre.set(doc.id, { ...doc, valide: bon });
+  });
+  return true;
+}
+
+// ——— 2. Les relevés ———
+
+/**
+ * Un relevé refusé reste inscrit (`valide: false`) : ce qui le cite n'est pas refusé une seconde
+ * fois. La version d'un relevé est celle de son document au registre (un document à fournir n'en a
+ * pas encore).
+ */
+function lireReleves(ctx) {
+  const nouveau = ctx.vus('relevé');
+  for (const nom of fichiersJson(join(ctx.dossier, 'releves'))) {
     const fichier = `releves/${nom}`;
-    const { ok, valeur } = lire(fichier);
+    const { ok, valeur } = ctx.lire(fichier);
     if (!ok) continue;
+    if (estObjet(valeur)) ctx.inconnus(valeur, CLES.fichierReleves, fichier);
     if (!estObjet(valeur) || !estTexte(valeur.document) || !estDate(valeur.releveLe) || !Array.isArray(valeur.releves)) {
-      erreurs.push(`cotations : ${fichier} : doit être un objet { document, releveLe, releves }`);
+      ctx.signaler(`${fichier} : doit être un objet { document, releveLe, releves }`);
       continue;
     }
     valeur.releves.forEach((r, i) => {
-      const ou = lieu('relevé', r, 'id', i + 1, fichier);
-      if (!estObjet(r)) return refus(ou, 'doit être un objet');
-      let bon = texte(r, 'id', ou);
-      for (const k of ['document', 'localisation', 'extrait', 'version']) bon = texte(r, k, ou) && bon;
-      bon = champ(r, 'releveLe', ou, estDate, 'une date AAAA-MM-JJ') && bon;
-      bon = champ(r, 'adresse', ou, (v) => v === null || estTexte(v), 'un texte ou null', true) && bon;
-      if (estTexte(r.document) && r.document !== valeur.document) bon = refus(ou, `document doit être ${g(valeur.document)} (celui du fichier)`);
-      const doc = registre.get(r.document);
-      if (registreLu && estTexte(r.document) && r.document === valeur.document && !doc) refus(ou, `document ${g(r.document)} absent du registre`);
-      if (doc?.statut === 'texte-en-ligne' && (r.adresse ?? null) === null) {
-        refus(ou, `adresse manque (document en ligne ${g(doc.id)})`);
+      const ou = ctx.lieu('relevé', r, 'id', i + 1, fichier);
+      if (!estObjet(r)) return ctx.refus(ou, 'doit être un objet');
+      let bon = ctx.inconnus(r, CLES.releveLu, ou);
+      bon = ctx.texte(r, 'id', ou) && bon;
+      for (const k of ['document', 'localisation', 'extrait', 'version']) bon = ctx.texte(r, k, ou) && bon;
+      bon = ctx.champ(r, 'releveLe', ou, estDate, 'une date AAAA-MM-JJ') && bon;
+      bon = ctx.champ(r, 'adresse', ou, (v) => v === null || estTexte(v), 'un texte ou null', true) && bon;
+      if (estTexte(r.document) && r.document !== valeur.document) bon = ctx.refus(ou, `document doit être ${g(valeur.document)} (celui du fichier)`);
+      // Son document au registre (celui de son fichier ; un relevé qui en nomme un autre est déjà refusé).
+      const doc = r.document === valeur.document ? ctx.registre.get(r.document) : undefined;
+      if (ctx.registreLu && r.document === valeur.document && !doc) ctx.refus(ou, `document ${g(r.document)} absent du registre`);
+      if (doc?.statut === 'texte-en-ligne' && (r.adresse ?? null) === null) bon = ctx.refus(ou, `adresse manque (document en ligne ${g(doc.id)})`);
+      if (doc?.valide && doc.statut !== 'a-fournir' && estTexte(r.version) && r.version !== doc.version) {
+        bon = ctx.refus(ou, `version ${g(r.version)} différente de celle du document au registre (${g(doc.version)})`);
       }
-      if (estTexte(r.id) && nouveauReleve(r.id, fichier)) releves.set(r.id, { ...r, fichier, valide: bon && doc?.valide === true });
+      if (estTexte(r.id) && nouveau(r.id, fichier)) ctx.releves.set(r.id, { ...r, fichier, valide: bon && doc?.valide === true });
     });
   }
+}
 
-  /**
-   * Les sources d'un élément : chacune un relevé connu, d'un document qui n'est plus à fournir ; pas
-   * seulement des relevés de rang 4. Rend les relevés valides qu'il cite (avec leur document), ou
-   * `null` si la liste elle-même est refusée. Un relevé inconnu, ou déjà refusé, rend le verdict sur
-   * le rang incertain : on ne le prononce pas.
-   */
-  const sourcesDe = (objet, ou, { requises, rang4 }) => {
-    if (!('sources' in objet)) return refus(ou, 'sources manque') || null;
-    if (!estListeDeTextes(objet.sources)) return refus(ou, "sources doit être une liste d'identifiants de relevés") || null;
-    if (requises && objet.sources.length === 0) return refus(ou, 'aucune source') || null;
-    const connus = [];
-    let incertain = false;
-    for (const s of objet.sources) {
-      const r = releves.get(s);
-      if (!r) refus(ou, `source inconnue ${g(s)}`);
-      else if (r.valide && registre.get(r.document).statut === 'a-fournir') {
-        refus(ou, `la source ${g(s)} vient d'un document à fournir (${g(r.document)})`);
-      }
-      if (r?.valide) connus.push({ releve: r, doc: registre.get(r.document) });
-      else incertain = true;
-    }
-    if (rang4 && !incertain && connus.length > 0 && connus.every((x) => x.doc.rang === 4)) {
-      refus(ou, `sources de rang 4 seulement (${objet.sources.map(g).join(', ')}) : le recoupement ne fonde jamais seul une valeur`);
-    }
-    return connus;
-  };
-  const sansMotInterdit = (texteLu, nomChamp, ou) => {
-    const mot = typeof texteLu === 'string' ? motInterdit(texteLu) : null;
-    if (mot) refus(ou, `mot interdit ${g(mot)} dans ${nomChamp}`);
-  };
+// ——— 3. Les fiches ———
 
-  // 3. Les fiches.
-  const nomsFiches = fichiersJson(join(dossier, 'fiches'));
-  resume.fiches = nomsFiches.length;
-  if (nomsFiches.length === 0) erreurs.push('cotations : aucune fiche dans fiches/ : rien à assembler');
-  // Chaque élément des fiches : { valeur, fichier, rang (dans sa liste), valide (après contrôle) }.
-  const questions = [];
-  const codes = [];
-  const regles = [];
-  const listes = { questions, codes, regles };
-  for (const nom of nomsFiches) {
+/** Chaque élément des fiches : { valeur, fichier, rang (dans sa liste), valide (après contrôle) }. */
+function lireFiches(ctx) {
+  const noms = fichiersJson(join(ctx.dossier, 'fiches'));
+  const listes = { questions: [], codes: [], regles: [] };
+  for (const nom of noms) {
     const fichier = `fiches/${nom}`;
-    const { ok, valeur } = lire(fichier);
+    const { ok, valeur } = ctx.lire(fichier);
     if (!ok) continue;
     if (!estObjet(valeur)) {
-      erreurs.push(`cotations : ${fichier} : la fiche doit être un objet { questions, codes, regles }`);
+      ctx.signaler(`${fichier} : la fiche doit être un objet { questions, codes, regles }`);
       continue;
     }
-    inconnus(valeur, CLES.fiche, fichier);
+    ctx.inconnus(valeur, CLES.fiche, fichier);
     for (const k of CLES.fiche) {
-      if (!(k in valeur)) continue;
-      if (!Array.isArray(valeur[k])) refus(fichier, `${k} doit être une liste`);
+      if (!Object.hasOwn(valeur, k)) continue;
+      if (!Array.isArray(valeur[k])) ctx.refus(fichier, `${k} doit être une liste`);
       else for (const [i, x] of valeur[k].entries()) listes[k].push({ valeur: x, fichier, rang: i + 1 });
     }
   }
-  resume.questions = questions.length;
-  resume.codes = codes.length;
-  resume.regles = regles.length;
+  return { noms, ...listes };
+}
 
-  // 3 a. Les questions. `declarees` : la première question de chaque identifiant (une condition
-  // qui en cite une autre est refusée) ; `valides` : celles qui ont passé tous les contrôles (les
-  // valeurs des conditions ne se lisent que sur elles, pour qu'une erreur ne s'en répète pas d'autres).
+/**
+ * Les questions. `declarees` : la première question de chaque identifiant (une condition ou un cas
+ * qui en cite une autre est refusé) ; `valides` : celles qui ont passé tous les contrôles (les
+ * valeurs ne se lisent que sur elles, pour qu'une erreur ne s'en répète pas d'autres).
+ */
+function verifierQuestions(ctx, questions) {
   const declarees = new Map();
   const valides = new Map();
-  const nouvelleQuestion = vus('question');
+  const nouvelle = ctx.vus('question');
   for (const item of questions) {
     const q = item.valeur;
-    const ou = lieu('question', q, 'id', item.rang, item.fichier);
+    const ou = ctx.lieu('question', q, 'id', item.rang, item.fichier);
     if (!estObjet(q)) {
-      refus(ou, 'doit être un objet');
+      ctx.refus(ou, 'doit être un objet');
       continue;
     }
-    inconnus(q, CLES.question, ou);
-    let bon = champ(q, 'id', ou, (v) => typeof v === 'string' && ID_QUESTION.test(v), 'un identifiant en lettres et chiffres, commençant par une minuscule (dateActe)');
-    bon = texte(q, 'libelle', ou) && bon;
-    bon = texte(q, 'aide', ou, true) && bon;
-    const typeBon = champ(q, 'type', ou, (v) => TYPES_QUESTION.includes(v), TYPES_QUESTION.map(g).join(', '));
+    let bon = ctx.inconnus(q, CLES.question, ou);
+    bon = ctx.champ(q, 'id', ou, (v) => typeof v === 'string' && ID_QUESTION.test(v), 'un identifiant en lettres et chiffres, commençant par une minuscule (dateActe)') && bon;
+    bon = ctx.texte(q, 'libelle', ou) && bon;
+    bon = ctx.texte(q, 'aide', ou, true) && bon;
+    const typeBon = ctx.champ(q, 'type', ou, (v) => TYPES_QUESTION.includes(v), TYPES_QUESTION.map(g).join(', '));
     bon = typeBon && bon;
-    if (typeBon) {
-      const avecOptions = q.type === 'choix' || q.type === 'actes';
-      if (!avecOptions && 'options' in q) bon = refus(ou, `options ne sert pas à une question ${g(q.type)}`);
-      if (avecOptions && !('options' in q)) bon = refus(ou, 'options manque');
-      else if (avecOptions && (!Array.isArray(q.options) || q.options.length === 0)) bon = refus(ou, 'options doit être une liste non vide');
-      else if (avecOptions) {
-        const prises = new Set();
-        q.options.forEach((o, i) => {
-          const ouOption = lieu('question', q, 'id', item.rang, item.fichier, `, option ${i + 1}`);
-          if (!estObjet(o)) {
-            bon = refus(ouOption, 'doit être un objet { valeur, libelle }');
-            return;
-          }
-          inconnus(o, CLES.option, ouOption);
-          const valeurBonne = champ(o, 'valeur', ouOption, (v) => typeof v === 'string' && ID_TIRETS.test(v), 'un identifiant en minuscules, chiffres et tirets');
-          bon = texte(o, 'libelle', ouOption) && valeurBonne && bon;
-          if (valeurBonne && prises.has(o.valeur)) bon = refus(ouOption, `valeur ${g(o.valeur)} déjà prise par une autre option`);
-          prises.add(o.valeur);
-          sansMotInterdit(o.libelle, 'libelle', ouOption);
-        });
-      }
-      if (q.id === 'dateActe' && q.type !== 'date') bon = refus(ou, `type doit être ${g('date')} (identifiant réservé)`);
-      if (q.id === 'secteur' && (q.type !== 'choix' || !(q.options ?? []).every((o) => ['s1', 's2'].includes(o?.valeur)))) {
-        bon = refus(ou, `secteur doit être une question ${g('choix')} aux options ${g('s1')} et ${g('s2')} (identifiant réservé)`);
-      }
+    if (typeBon) bon = optionsBonnes(ctx, q, item) && bon;
+    if (!Object.hasOwn(q, 'defaut')) bon = ctx.refus(ou, 'defaut manque');
+    else if (bon && !((q.type === 'date' && q.defaut === '') || reponsePossible(q, q.defaut))) {
+      bon = ctx.refus(ou, 'defaut doit être une réponse que la question accepte');
     }
-    if (!('defaut' in q)) bon = refus(ou, 'defaut manque');
-    else if (bon) {
-      const options = (q.options ?? []).map((o) => o.valeur);
-      const d = q.defaut;
-      const defautBon =
-        q.type === 'oui-non' ? typeof d === 'boolean'
-        : q.type === 'date' ? d === '' || estDate(d)
-        : q.type === 'choix' ? typeof d === 'string' && options.includes(d)
-        : Array.isArray(d) && d.every((v) => options.includes(v)) && new Set(d).size === d.length;
-      if (!defautBon) bon = refus(ou, 'defaut doit être une réponse que la question accepte');
-    }
-    sansMotInterdit(q.libelle, 'libelle', ou);
-    sansMotInterdit(q.aide, 'aide', ou);
-    if (sourcesDe(q, ou, { requises: false, rang4: true }) === null) bon = false;
-    const unique = estTexte(q.id) ? nouvelleQuestion(q.id, item.fichier) : true;
+    bon = sansMotInterdit(ctx, q.libelle, 'libelle', ou) && bon;
+    bon = sansMotInterdit(ctx, q.aide, 'aide', ou) && bon;
+    if (sourcesDe(ctx, q, ou, { requises: false, rang4: true }) === null) bon = false;
+    const unique = estTexte(q.id) ? nouvelle(q.id, item.fichier) : true;
     if (unique && estTexte(q.id)) declarees.set(q.id, q);
     if (unique && bon) valides.set(q.id, q);
     item.valide = unique && bon;
   }
+  return { declarees, valides };
+}
 
-  // 3 b. Les codes et leurs tarifs. `codesDeclares` : tous les codes écrits (une règle qui en cite un
-  // autre est refusée).
+/** Les options d'une question (pour `choix` et `actes` seulement), et les identifiants réservés. */
+function optionsBonnes(ctx, q, item) {
+  const ou = ctx.lieu('question', q, 'id', item.rang, item.fichier);
+  let bon = true;
+  const avecOptions = q.type === 'choix' || q.type === 'actes';
+  if (!avecOptions && Object.hasOwn(q, 'options')) bon = ctx.refus(ou, `options ne sert pas à une question ${g(q.type)}`);
+  if (avecOptions && !Object.hasOwn(q, 'options')) bon = ctx.refus(ou, 'options manque');
+  else if (avecOptions && (!Array.isArray(q.options) || q.options.length === 0)) bon = ctx.refus(ou, 'options doit être une liste non vide');
+  else if (avecOptions) {
+    const prises = new Set();
+    q.options.forEach((o, i) => {
+      const ouOption = ctx.lieu('question', q, 'id', item.rang, item.fichier, `, option ${i + 1}`);
+      if (!estObjet(o)) {
+        bon = ctx.refus(ouOption, 'doit être un objet { valeur, libelle }');
+        return;
+      }
+      bon = ctx.inconnus(o, CLES.option, ouOption) && bon;
+      const valeurBonne = ctx.champ(o, 'valeur', ouOption, (v) => typeof v === 'string' && ID_TIRETS.test(v), 'un identifiant en minuscules, chiffres et tirets');
+      bon = ctx.texte(o, 'libelle', ouOption) && valeurBonne && bon;
+      if (valeurBonne && prises.has(o.valeur)) bon = ctx.refus(ouOption, `valeur ${g(o.valeur)} déjà prise par une autre option`);
+      prises.add(o.valeur);
+      bon = sansMotInterdit(ctx, o.libelle, 'libelle', ouOption) && bon;
+    });
+  }
+  if (q.id === 'dateActe' && q.type !== 'date') bon = ctx.refus(ou, `type doit être ${g('date')} (identifiant réservé)`);
+  if (q.id === 'secteur' && (q.type !== 'choix' || !(q.options ?? []).every((o) => ['s1', 's2'].includes(o?.valeur)))) {
+    bon = ctx.refus(ou, `secteur doit être une question ${g('choix')} aux options ${g('s1')} et ${g('s2')} (identifiant réservé)`);
+  }
+  return bon;
+}
+
+/** Les codes et leurs tarifs. Rend tous les codes écrits (une règle qui en cite un autre est refusée). */
+function verifierCodes(ctx, codes) {
   const codesDeclares = new Set();
-  const nouveauCode = vus('code');
+  const nouveau = ctx.vus('code');
   for (const item of codes) {
     const c = item.valeur;
-    const ou = lieu('code', c, 'code', item.rang, item.fichier);
+    const ou = ctx.lieu('code', c, 'code', item.rang, item.fichier);
     if (!estObjet(c)) {
-      refus(ou, 'doit être un objet');
+      ctx.refus(ou, 'doit être un objet');
       continue;
     }
-    inconnus(c, CLES.code, ou);
-    let bon = texte(c, 'code', ou);
-    const nomenclatureBonne = champ(c, 'nomenclature', ou, (v) => NOMENCLATURES.includes(v), NOMENCLATURES.map(g).join(' ou '));
+    let bon = ctx.inconnus(c, CLES.code, ou);
+    bon = ctx.texte(c, 'code', ou) && bon;
+    const nomenclatureBonne = ctx.champ(c, 'nomenclature', ou, (v) => NOMENCLATURES.includes(v), NOMENCLATURES.map(g).join(' ou '));
     bon = nomenclatureBonne && bon;
     if (nomenclatureBonne && estTexte(c.code)) {
-      if (c.nomenclature === 'CCAM' && !CODE_CCAM.test(c.code)) bon = refus(ou, 'code mal écrit (CCAM : quatre majuscules et trois chiffres)');
-      if (c.nomenclature === 'NGAP' && !CODE_NGAP.test(c.code)) bon = refus(ou, "code mal écrit (NGAP : une majuscule, puis jusqu'à six majuscules ou chiffres)");
+      if (c.nomenclature === 'CCAM' && !CODE_CCAM.test(c.code)) bon = ctx.refus(ou, 'code mal écrit (CCAM : quatre majuscules et trois chiffres)');
+      if (c.nomenclature === 'NGAP' && !CODE_NGAP.test(c.code)) bon = ctx.refus(ou, "code mal écrit (NGAP : une majuscule, puis jusqu'à six majuscules ou chiffres)");
     }
-    const libelleBon = texte(c, 'libelle', ou);
+    const libelleBon = ctx.texte(c, 'libelle', ou);
     bon = libelleBon && bon;
-    bon = champ(c, 'nature', ou, (v) => NATURES.includes(v), NATURES.map(g).join(', ')) && bon;
-    sansMotInterdit(c.libelle, 'libelle', ou);
+    bon = ctx.champ(c, 'nature', ou, (v) => NATURES.includes(v), NATURES.map(g).join(', ')) && bon;
+    bon = sansMotInterdit(ctx, c.libelle, 'libelle', ou) && bon;
     // Le libellé se lit dans un relevé de rang 1 à 3 parmi les sources du code.
-    const sourcesDuCode = sourcesDe(c, ou, { requises: true, rang4: true });
-    if (sourcesDuCode === null) bon = false;
-    const fondentLeLibelle = (sourcesDuCode ?? []).filter((x) => x.doc.rang !== 4);
-    if (libelleBon && fondentLeLibelle.length > 0 && !fondentLeLibelle.some((x) => contientLibelle(x.releve.extrait, c.libelle))) {
-      bon = refus(ou, `libellé ${g(c.libelle)} absent des extraits de ses relevés de rang 1 à 3 (${fondentLeLibelle.map((x) => g(x.releve.id)).join(', ')})`);
+    const sources = sourcesDe(ctx, c, ou, { requises: true, rang4: true });
+    if (sources === null) bon = false;
+    const fondent = fondateurs(sources);
+    if (libelleBon && fondent.length > 0 && !fondent.some((x) => contientLibelle(x.releve.extrait, c.libelle))) {
+      bon = ctx.refus(ou, `libellé ${g(c.libelle)} absent des extraits de ses relevés de rang 1 à 3 (${nommes(fondent)})`);
     }
-    if (!('saisie' in c)) bon = refus(ou, 'saisie manque');
-    else if (!estObjet(c.saisie)) bon = refus(ou, 'saisie doit être un objet');
-    else {
-      const s = c.saisie;
-      const ouSaisie = lieu('code', c, 'code', item.rang, item.fichier, ', saisie');
-      inconnus(s, CLES.saisie, ouSaisie);
-      for (const k of ['activite', 'phase', 'parcours']) bon = texte(s, k, ouSaisie, true) && bon;
-      bon = champ(s, 'modificateurs', ouSaisie, estListeDeTextes, 'une liste de textes', true) && bon;
-      bon = champ(s, 'tiersPayantObligatoire', ouSaisie, (v) => typeof v === 'boolean', 'oui ou non (true, false)', true) && bon;
-    }
-    const tarifsValides = [];
-    if (!('tarifs' in c)) bon = refus(ou, 'tarifs manque');
-    else if (!Array.isArray(c.tarifs) || c.tarifs.length === 0) bon = refus(ou, 'tarifs doit être une liste non vide');
-    else {
-      c.tarifs.forEach((t, i) => {
-        const ouTarif = lieu('code', c, 'code', item.rang, item.fichier, `, tarif ${i + 1}`);
-        if (!estObjet(t)) {
-          bon = refus(ouTarif, 'doit être un objet');
-          return;
-        }
-        inconnus(t, CLES.tarif, ouTarif);
-        let tarifBon = champ(t, 'secteur', ouTarif, (v) => SECTEURS.includes(v), SECTEURS.map(g).join(', '));
-        const montantBon = champ(t, 'montant', ouTarif, (v) => typeof v === 'number' && Number.isFinite(v) && v > 0, 'un nombre positif');
-        tarifBon = periode(t, ouTarif) && montantBon && tarifBon;
-        const decimalesBonnes = montantBon && decimales(t.montant) <= 2;
-        if (montantBon && !decimalesBonnes) refus(ouTarif, `montant ${nombreFr(t.montant)} : plus de deux décimales`);
-        const connus = sourcesDe(t, ouTarif, { requises: true, rang4: true });
-        // Le montant doit être écrit dans l'extrait d'au moins un relevé de rang 1 à 3 parmi ses
-        // sources ; les autres peuvent dater le tarif (une entrée en vigueur, un report).
-        const fondateurs = (connus ?? []).filter((x) => x.doc.rang !== 4);
-        if (decimalesBonnes && fondateurs.length > 0 && !fondateurs.some((x) => contientMontant(x.releve.extrait, t.montant))) {
-          tarifBon = refus(ouTarif, `montant ${nombreFr(t.montant)} absent des extraits de ses relevés de rang 1 à 3 (${fondateurs.map((x) => g(x.releve.id)).join(', ')}) : ${REGLE_2}`);
-        }
-        if (tarifBon && decimalesBonnes && connus !== null) tarifsValides.push(t);
-        else bon = false;
-      });
-    }
-    // Deux tarifs d'un même secteur et d'un même statut ne se recouvrent pas dans le temps ; un tarif
-    // « prévu » peut recouvrir celui en vigueur (il ne s'applique jamais, et le remplacera).
-    const vusTarifs = [];
-    for (const t of tarifsValides) {
-      for (const autre of vusTarifs) {
-        if (autre.secteur === t.secteur && autre.statut === t.statut && t.depuis < fin(autre) && autre.depuis < fin(t)) {
-          const [a, b] = [autre, t].sort((x, y) => comparer(x.depuis, y.depuis));
-          bon = refus(ou, `deux tarifs ${g(t.secteur)} ${t.statut === 'prevue' ? 'prévus' : 'en vigueur'} se chevauchent (${plage(a)} ; ${plage(b)})`);
-        }
-      }
-      vusTarifs.push(t);
-    }
-    const unique = estTexte(c.code) ? nouveauCode(c.code, item.fichier) : true;
+    bon = saisieBonne(ctx, c, item) && bon;
+    bon = tarifsBons(ctx, c, item) && bon;
+    const unique = estTexte(c.code) ? nouveau(c.code, item.fichier) : true;
     if (estTexte(c.code)) codesDeclares.add(c.code);
     item.valide = unique && bon;
   }
+  return codesDeclares;
+}
 
-  // 3 c. Les règles.
-  const nouvelleRegle = vus('identifiant de règle');
+function saisieBonne(ctx, c, item) {
+  const ou = ctx.lieu('code', c, 'code', item.rang, item.fichier);
+  if (!Object.hasOwn(c, 'saisie')) return ctx.refus(ou, 'saisie manque');
+  if (!estObjet(c.saisie)) return ctx.refus(ou, 'saisie doit être un objet');
+  const s = c.saisie;
+  const ouSaisie = ctx.lieu('code', c, 'code', item.rang, item.fichier, ', saisie');
+  let bon = ctx.inconnus(s, CLES.saisie, ouSaisie);
+  for (const k of ['activite', 'phase', 'parcours']) bon = ctx.texte(s, k, ouSaisie, true) && bon;
+  bon = ctx.champ(s, 'modificateurs', ouSaisie, estListeDeTextes, 'une liste de textes', true) && bon;
+  return ctx.champ(s, 'tiersPayantObligatoire', ouSaisie, (v) => typeof v === 'boolean', 'oui ou non (true, false)', true) && bon;
+}
+
+/**
+ * Les tarifs d'un code : chacun daté, sourcé, son montant écrit dans un de ses relevés de rang 1 à 3 ;
+ * deux tarifs d'un même secteur et d'un même statut ne se recouvrent pas (un tarif « prévu » peut
+ * recouvrir celui en vigueur : il ne s'applique jamais, et le remplacera).
+ */
+function tarifsBons(ctx, c, item) {
+  const ou = ctx.lieu('code', c, 'code', item.rang, item.fichier);
+  if (!Object.hasOwn(c, 'tarifs')) return ctx.refus(ou, 'tarifs manque');
+  if (!Array.isArray(c.tarifs) || c.tarifs.length === 0) return ctx.refus(ou, 'tarifs doit être une liste non vide');
+  let bon = true;
+  const valides = [];
+  c.tarifs.forEach((t, i) => {
+    const ouTarif = ctx.lieu('code', c, 'code', item.rang, item.fichier, `, tarif ${i + 1}`);
+    if (!estObjet(t)) {
+      bon = ctx.refus(ouTarif, 'doit être un objet');
+      return;
+    }
+    let tarifBon = ctx.inconnus(t, CLES.tarif, ouTarif);
+    tarifBon = ctx.champ(t, 'secteur', ouTarif, (v) => SECTEURS.includes(v), SECTEURS.map(g).join(', ')) && tarifBon;
+    const montantBon = ctx.champ(t, 'montant', ouTarif, (v) => typeof v === 'number' && Number.isFinite(v) && v > 0, 'un nombre positif');
+    tarifBon = ctx.periode(t, ouTarif) && montantBon && tarifBon;
+    const decimalesBonnes = montantBon && decimales(t.montant) <= 2;
+    if (montantBon && !decimalesBonnes) tarifBon = ctx.refus(ouTarif, `montant ${nombreFr(t.montant)} : plus de deux décimales`);
+    const sources = sourcesDe(ctx, t, ouTarif, { requises: true, rang4: true });
+    if (sources === null) tarifBon = false;
+    // Au moins un relevé de rang 1 à 3 écrit le montant ; les autres peuvent dater le tarif (une
+    // entrée en vigueur, un report).
+    const fondent = fondateurs(sources);
+    if (decimalesBonnes && fondent.length > 0 && !fondent.some((x) => contientMontant(x.releve.extrait, t.montant))) {
+      tarifBon = ctx.refus(ouTarif, `montant ${nombreFr(t.montant)} absent des extraits de ses relevés de rang 1 à 3 (${nommes(fondent)}) : ${REGLE_2}`);
+    }
+    if (tarifBon) valides.push(t);
+    else bon = false;
+  });
+  for (const [i, t] of valides.entries()) {
+    for (const autre of valides.slice(0, i)) {
+      if (autre.secteur === t.secteur && autre.statut === t.statut && t.depuis < fin(autre) && autre.depuis < fin(t)) {
+        const [a, b] = [autre, t].sort((x, y) => comparer(x.depuis, y.depuis));
+        bon = ctx.refus(ou, `deux tarifs ${g(t.secteur)} ${t.statut === 'prevue' ? 'prévus' : 'en vigueur'} se chevauchent (${plage(a)} ; ${plage(b)})`);
+      }
+    }
+  }
+  return bon;
+}
+
+/** Les règles. Rend celles qui ont passé tous les contrôles (les seules lues entre règles). */
+function verifierRegles(ctx, regles, { declarees, valides }, codesDeclares) {
+  const nouvelle = ctx.vus('identifiant de règle');
   const reglesValides = [];
   for (const item of regles) {
     const r = item.valeur;
-    const ou = lieu('règle', r, 'id', item.rang, item.fichier);
+    const ou = ctx.lieu('règle', r, 'id', item.rang, item.fichier);
     if (!estObjet(r)) {
-      refus(ou, 'doit être un objet');
+      ctx.refus(ou, 'doit être un objet');
       continue;
     }
-    inconnus(r, CLES.regle, ou);
-    let bon = champ(r, 'id', ou, (v) => typeof v === 'string' && ID_TIRETS.test(v), 'un identifiant en minuscules, chiffres et tirets');
-    const typeBon = champ(r, 'type', ou, (v) => TYPES_REGLE.includes(v), TYPES_REGLE.map(g).join(', '));
+    let bon = ctx.inconnus(r, CLES.regle, ou);
+    bon = ctx.champ(r, 'id', ou, (v) => typeof v === 'string' && ID_TIRETS.test(v), 'un identifiant en minuscules, chiffres et tirets') && bon;
+    const typeBon = ctx.champ(r, 'type', ou, (v) => TYPES_REGLE.includes(v), TYPES_REGLE.map(g).join(', '));
     bon = typeBon && bon;
-    bon = texte(r, 'raison', ou) && bon;
-    bon = champ(r, 'priorite', ou, Number.isInteger, 'un nombre entier', true) && bon;
-    bon = periode(r, ou) && bon;
-    sansMotInterdit(r.raison, 'raison', ou);
-    if (sourcesDe(r, ou, { requises: true, rang4: true }) === null) bon = false;
-
-    // Les champs de son type : ceux qu'il exige, et rien de ceux des autres types ; les codes qu'elle
-    // cite existent.
-    if (typeBon) {
-      for (const k of CHAMPS_DE_TYPE) {
-        if (k in r && !PROPRES[r.type].includes(k)) bon = refus(ou, `${g(k)} ne sert pas à une règle ${g(r.type)}`);
-      }
-      for (const k of EXIGES[r.type]) if (!(k in r)) bon = refus(ou, `une règle ${g(r.type)} demande ${g(k)}`);
-      for (const k of ['code', 'garde', 'retire', 'codeAssociation']) {
-        if (k in r && PROPRES[r.type].includes(k) && !estTexte(r[k])) bon = refus(ou, `${k} doit être un texte non vide`);
-      }
-      if ('taux' in r && r.type === 'association') {
-        if (typeof r.taux !== 'number' || !(r.taux > 0 && r.taux <= 1)) bon = refus(ou, 'taux doit être un nombre de 0 (exclu) à 1');
-        else if (decimales(r.taux) > 6) bon = refus(ou, `taux ${nombreFr(r.taux)} : plus de six décimales`);
-      }
-      for (const k of ['code', 'garde', 'retire']) {
-        if (PROPRES[r.type].includes(k) && estTexte(r[k]) && !codesDeclares.has(r[k])) bon = refus(ou, `code inconnu ${g(r[k])} (${k})`);
-      }
-    }
-
-    // La condition : bien écrite, sur des questions déclarées, avec des valeurs qu'elles acceptent ;
-    // une condition « ligne » seulement là où la ligne existe déjà.
-    if (!('si' in r)) bon = refus(ou, 'si manque');
-    else if (!conditionBienEcrite(r.si)) bon = refus(ou, `condition mal écrite : ${JSON.stringify(r.si)}`);
-    else {
-      if (typeBon && !SUR_LA_LIGNE.includes(r.type) && lignesLues(r.si).length > 0) {
-        bon = refus(ou, "condition « ligne » hors d'une association ou d'une vérification");
-      }
-      for (const code of lignesLues(r.si)) if (!codesDeclares.has(code)) bon = refus(ou, `code inconnu ${g(code)} (condition « ligne »)`);
-      for (const id of questionsLues(r.si)) if (!declarees.has(id)) bon = refus(ou, `question non déclarée ${g(id)}`);
-      for (const f of feuilles(r.si)) {
-        if (!('q' in f) || !declarees.has(f.q)) continue;
-        if (!valides.has(f.q)) bon = false; // la question est refusée : ses valeurs ne se lisent pas
-        else if (!valeurPossible(f, valides.get(f.q))) bon = refus(ou, `valeur impossible pour la question ${g(f.q)} : ${JSON.stringify(f)}`);
-      }
-    }
-    if (estTexte(r.id) && !nouvelleRegle(r.id, item.fichier)) bon = false;
+    bon = ctx.texte(r, 'raison', ou) && bon;
+    bon = ctx.champ(r, 'priorite', ou, Number.isInteger, 'un nombre entier', true) && bon;
+    bon = ctx.periode(r, ou) && bon;
+    bon = sansMotInterdit(ctx, r.raison, 'raison', ou) && bon;
+    const sources = sourcesDe(ctx, r, ou, { requises: true, rang4: true });
+    if (sources === null) bon = false;
+    if (typeBon) bon = champsDuTypeBons(ctx, r, ou, codesDeclares, sources) && bon;
+    bon = conditionBonne(ctx, r, ou, typeBon, declarees, valides, codesDeclares) && bon;
+    if (estTexte(r.id) && !nouvelle(r.id, item.fichier)) bon = false;
     item.valide = bon;
     if (bon) reglesValides.push(item);
   }
+  return reglesValides;
+}
 
-  // 3 d. Entre les règles : « ne pas ajouter » un code de base ; exclusions en cycle.
-  const bases = reglesValides.filter((x) => x.valeur.type === 'base').map((x) => x.valeur).sort((a, b) => comparer(a.id, b.id));
+/**
+ * Les champs du type d'une règle : ceux qu'il exige, et rien de ceux des autres types ; les codes
+ * qu'elle cite existent ; le taux d'une association est écrit, en pourcentage, dans un de ses
+ * relevés de rang 1 à 3 (il fait le montant de la ligne).
+ */
+function champsDuTypeBons(ctx, r, ou, codesDeclares, sources) {
+  let bon = true;
+  for (const k of CHAMPS_DE_TYPE) {
+    if (Object.hasOwn(r, k) && !PROPRES[r.type].includes(k)) bon = ctx.refus(ou, `${g(k)} ne sert pas à une règle ${g(r.type)}`);
+  }
+  for (const k of EXIGES[r.type]) if (!Object.hasOwn(r, k)) bon = ctx.refus(ou, `une règle ${g(r.type)} demande ${g(k)}`);
+  for (const k of ['code', 'garde', 'retire', 'codeAssociation']) {
+    if (Object.hasOwn(r, k) && PROPRES[r.type].includes(k) && !estTexte(r[k])) bon = ctx.refus(ou, `${k} doit être un texte non vide`);
+  }
+  if (Object.hasOwn(r, 'taux') && r.type === 'association') {
+    if (typeof r.taux !== 'number' || !(r.taux > 0 && r.taux <= 1)) bon = ctx.refus(ou, 'taux doit être un nombre de 0 (exclu) à 1');
+    else if (decimales(r.taux) > 6) bon = ctx.refus(ou, `taux ${nombreFr(r.taux)} : plus de six décimales`);
+    else {
+      const fondent = fondateurs(sources);
+      if (fondent.length > 0 && !fondent.some((x) => contientTaux(x.releve.extrait, r.taux))) {
+        bon = ctx.refus(ou, `taux ${nombreFr(r.taux)} (${nombreFr(pourcentage(r.taux))} %) absent des extraits de ses relevés de rang 1 à 3 (${nommes(fondent)})`);
+      }
+    }
+  }
+  for (const k of ['code', 'garde', 'retire']) {
+    if (PROPRES[r.type].includes(k) && estTexte(r[k]) && !codesDeclares.has(r[k])) bon = ctx.refus(ou, `code inconnu ${g(r[k])} (${k})`);
+  }
+  return bon;
+}
+
+/**
+ * La condition d'une règle : bien écrite, sur des questions déclarées, avec des valeurs qu'elles
+ * acceptent ; une condition « ligne » seulement là où la ligne existe déjà, sur un code écrit.
+ */
+function conditionBonne(ctx, r, ou, typeBon, declarees, valides, codesDeclares) {
+  if (!Object.hasOwn(r, 'si')) return ctx.refus(ou, 'si manque');
+  if (!conditionBienEcrite(r.si)) return ctx.refus(ou, `condition mal écrite : ${JSON.stringify(r.si)}`);
+  let bon = true;
+  if (typeBon && !SUR_LA_LIGNE.includes(r.type) && lignesLues(r.si).length > 0) {
+    bon = ctx.refus(ou, "condition « ligne » hors d'une association ou d'une vérification");
+  }
+  for (const code of lignesLues(r.si)) if (!codesDeclares.has(code)) bon = ctx.refus(ou, `code inconnu ${g(code)} (condition « ligne »)`);
+  for (const id of questionsLues(r.si)) if (!declarees.has(id)) bon = ctx.refus(ou, `question non déclarée ${g(id)}`);
+  for (const f of feuilles(r.si)) {
+    if (!('q' in f) || !declarees.has(f.q)) continue;
+    if (!valides.has(f.q)) bon = false; // la question est refusée : ses valeurs ne se lisent pas
+    else if (!valeurPossible(f, valides.get(f.q))) bon = ctx.refus(ou, `valeur impossible pour la question ${g(f.q)} : ${JSON.stringify(f)}`);
+  }
+  return bon;
+}
+
+// ——— 4. Entre les règles ———
+
+/** « Ne pas ajouter » un code qu'une règle de base met sur la ligne ; exclusions en cycle. */
+function verifierEntreRegles(ctx, reglesValides, questionsValides) {
+  const fichierDe = new Map(reglesValides.map((x) => [x.valeur.id, x.fichier]));
+  const bases = reglesValides.map((x) => x.valeur).filter((r) => r.type === 'base').sort((a, b) => comparer(a.id, b.id));
   for (const { valeur: r, fichier } of reglesValides) {
     if (r.type !== 'ne-pas-ajouter') continue;
     const b = bases.find((x) => x.code === r.code);
-    if (b) refus(`règle ${g(r.id)} (${fichier})`, `${g('ne pas ajouter')} le code ${r.code}, que la règle de base ${g(b.id)} met sur la ligne`);
+    if (b) ctx.refus(`règle ${g(r.id)} (${fichier})`, `${g('ne pas ajouter')} le code ${r.code}, que la règle de base ${g(b.id)} met sur la ligne`);
   }
-  const exclusions = reglesValides.filter((x) => x.valeur.type === 'exclusion').map((x) => x.valeur);
-  for (const cycle of cyclesDExclusion(exclusions, valides)) {
-    erreurs.push(`cotations : exclusions en cycle (contradictoires) : ${cycle.map((r) => `${r.garde} retire ${r.retire} (règle ${g(r.id)})`).join(', ')}`);
+  const exclusions = reglesValides.map((x) => x.valeur).filter((r) => r.type === 'exclusion');
+  for (const cycle of cyclesDExclusion(exclusions, questionsValides)) {
+    ctx.signaler(`exclusions en cycle (contradictoires) : ${cycle.map((r) => `${r.garde} retire ${r.retire} (règle ${g(r.id)}, ${fichierDe.get(r.id)})`).join(', ')}`);
   }
+}
 
-  // 4. La base, rangée : questions dans l'ordre des fiches (l'ordre d'affichage), codes par
-  // nomenclature, nature puis code (l'ordre des lignes), tarifs par secteur, date et statut, règles
-  // par identifiant (le moteur ne dépend pas de leur ordre), relevés cités par identifiant.
+// ——— 5. La base, rangée ———
+
+/**
+ * Questions dans l'ordre des fiches (l'ordre d'affichage), codes par nomenclature, nature puis code
+ * (l'ordre des lignes), tarifs par secteur, date et statut, règles par identifiant (le moteur ne
+ * dépend pas de leur ordre) ; puis les relevés que la base cite (questions, codes, tarifs, règles ;
+ * pas les cas), par identifiant, et la date de vérification : celle du plus récent d'entre eux.
+ */
+function construireBase(ctx, { questions, codes }, reglesValides) {
   const cites = new Set();
   const citer = (x) => x.sources.forEach((s) => cites.add(s));
   const brute = {
@@ -808,99 +889,160 @@ export function assembler({ dossier, sortie = null, sansCas = false }) {
         return ranger({ ...r, si: rangerCondition(r.si) }, CLES.regle);
       }),
   };
-  // Les relevés que la base cite (questions, codes, tarifs, règles ; pas les cas), par identifiant, et
-  // la date de vérification : celle du plus récent d'entre eux.
-  const citesRanges = [...cites].sort(comparer);
+  const ids = [...cites].sort(comparer).filter((id) => ctx.releves.has(id));
   brute.releves = Object.fromEntries(
-    citesRanges
-      .filter((id) => releves.has(id))
-      .map((id) => {
-        const r = releves.get(id);
-        const releve = { ...r, titreDocument: registre.get(r.document)?.titre, adresse: r.adresse ?? null };
-        return [id, ranger(releve, CLES.releve)];
-      }),
+    ids.map((id) => {
+      const r = ctx.releves.get(id);
+      return [id, ranger({ ...r, titreDocument: ctx.registre.get(r.document)?.titre, adresse: r.adresse ?? null }, CLES.releve)];
+    }),
   );
-  brute.verifieLe = citesRanges.map((s) => releves.get(s)?.releveLe ?? '').sort().at(-1) ?? '';
-  const base = ranger(brute, CLES.base);
-  const fichierDeRegle = new Map(reglesValides.map((x) => [x.valeur.id, x.fichier]));
+  brute.verifieLe = ids.map((id) => ctx.releves.get(id).releveLe).sort().at(-1) ?? '';
+  return ranger(brute, CLES.base);
+}
 
-  // 5. Les cas : leur forme et leurs sources, puis chaque règle en vigueur exercée par un cas positif
-  // (sa condition vraie) et un cas négatif (qui répond à toutes les questions qu'elle lit, et la rend
-  // fausse), le cas daté dans sa période.
+// ——— 6. Les cas, et les règles qu'ils exercent ———
+
+/**
+ * Les cas : leur forme ; leurs réponses, à des questions déclarées et que ces questions acceptent
+ * (la date de l'acte se lit même sans question) ; les codes attendus, écrits dans une fiche ; leurs
+ * sources (rang 4 jamais seul).
+ */
+function lireCas(ctx, { declarees, valides }, codesDeclares) {
+  const noms = fichiersJson(join(ctx.dossier, 'cas'));
+  const cas = [];
+  const nouveau = ctx.vus('cas');
+  for (const nom of noms) {
+    const fichier = `cas/${nom}`;
+    const { ok, valeur } = ctx.lire(fichier);
+    if (!ok) continue;
+    if (!Array.isArray(valeur)) {
+      ctx.signaler(`${fichier} : doit être une liste de cas`);
+      continue;
+    }
+    valeur.forEach((c, i) => {
+      const ou = ctx.lieu('cas', c, 'id', i + 1, fichier);
+      if (!estObjet(c)) return ctx.refus(ou, 'doit être un objet');
+      let bon = ctx.inconnus(c, CLES.cas, ou);
+      bon = ctx.champ(c, 'id', ou, (v) => typeof v === 'string' && ID_TIRETS.test(v), 'un identifiant en minuscules, chiffres et tirets') && bon;
+      bon = ctx.texte(c, 'titre', ou) && bon;
+      for (const k of ['courant', 'negatif']) bon = ctx.champ(c, k, ou, (v) => typeof v === 'boolean', 'oui ou non (true, false)') && bon;
+      bon = ctx.champ(c, 'valideParMedecin', ou, (v) => v === null || (estObjet(v) && Object.keys(v).join() === 'le' && estDate(v.le)), 'null ou { le: AAAA-MM-JJ }') && bon;
+      if (ctx.champ(c, 'reponses', ou, estObjet, 'un objet de réponses')) {
+        const ouReponses = ctx.lieu('cas', c, 'id', i + 1, fichier, ', reponses');
+        for (const [k, v] of Object.entries(c.reponses)) {
+          const question = valides.get(k);
+          if (k === 'dateActe' && !declarees.has(k)) {
+            if (!estDate(v)) bon = ctx.refus(ouReponses, `valeur impossible pour la question ${g(k)} : ${JSON.stringify(v)}`);
+          } else if (!declarees.has(k)) bon = ctx.refus(ouReponses, `champ inconnu ${g(k)}`);
+          else if (question && !reponsePossible(question, v)) bon = ctx.refus(ouReponses, `valeur impossible pour la question ${g(k)} : ${JSON.stringify(v)}`);
+        }
+      } else bon = false;
+      bon = attenduBon(ctx, c, ctx.lieu('cas', c, 'id', i + 1, fichier, ', attendu'), ou, codesDeclares) && bon;
+      if (sourcesDe(ctx, c, ou, { requises: true, rang4: true }) === null) bon = false;
+      if (estTexte(c.id) && !nouveau(c.id, fichier)) bon = false;
+      if (bon) cas.push({ ...c, fichier });
+    });
+  }
+  return { noms, cas };
+}
+
+function attenduBon(ctx, c, ouAttendu, ou, codesDeclares) {
+  if (!Object.hasOwn(c, 'attendu')) return ctx.refus(ou, 'attendu manque');
+  if (!estObjet(c.attendu)) return ctx.refus(ou, 'attendu doit être un objet');
+  const a = c.attendu;
+  let bon = ctx.inconnus(a, CLES.attendu, ouAttendu);
+  bon = ctx.champ(a, 'statut', ouAttendu, (v) => STATUTS_RESULTAT.includes(v), STATUTS_RESULTAT.map(g).join(', ')) && bon;
+  const ligneBonne = (l) => estObjet(l) && Object.keys(l).every((k) => CLES.ligneAttendue.includes(k)) && estTexte(l.code) && typeof l.montant === 'number';
+  const lignesBonnes = ctx.champ(a, 'lignes', ouAttendu, (v) => Array.isArray(v) && v.every(ligneBonne), 'une liste de { code, montant }', true);
+  bon = lignesBonnes && bon;
+  bon = ctx.champ(a, 'total', ouAttendu, (v) => typeof v === 'number' && Number.isFinite(v), 'un nombre', true) && bon;
+  const nePasAjouterBon = ctx.champ(a, 'nePasAjouter', ouAttendu, (v) => Array.isArray(v) && v.every(estTexte), 'une liste de codes', true);
+  bon = nePasAjouterBon && bon;
+  bon = ctx.champ(a, 'aVerifier', ouAttendu, (v) => Number.isInteger(v) && v >= 0, 'un nombre entier', true) && bon;
+  const codes = [
+    ...(lignesBonnes ? (a.lignes ?? []).map((l) => [l.code, 'lignes']) : []),
+    ...(nePasAjouterBon ? (a.nePasAjouter ?? []).map((code) => [code, 'nePasAjouter']) : []),
+  ];
+  for (const [code, ouCode] of codes) if (!codesDeclares.has(code)) bon = ctx.refus(ouAttendu, `code inconnu ${g(code)} (${ouCode})`);
+  return bon;
+}
+
+/**
+ * Chaque règle en vigueur est exercée par un cas positif (daté dans sa période, sa condition vraie
+ * sur les réponses effectives) et un cas négatif (daté dans sa période, qui répond lui-même à chaque
+ * question qu'elle lit, réponse gardée telle quelle par le moteur, et qui la rend fausse). Une
+ * condition qui ne lit rien ne demande pas de cas négatif ; une règle prévue n'est pas contrôlée.
+ * Pour une association ou une vérification, les lignes lues sont celles que le cas attend.
+ */
+function verifierCouverture(ctx, base, cas, fichierDeRegle) {
+  const joues = cas.map((c) => {
+    const effectives = reponsesEffectives(base, c.reponses);
+    return { c, effectives, lignes: (c.attendu.lignes ?? []).map((l) => l.code) };
+  });
+  // La réponse écrite est celle que le moteur lit : ni cachée (question inutile), ni écartée.
+  const repond = (c, effectives, q) => Object.hasOwn(c.reponses, q) && egales(c.reponses[q], effectives[q]);
+  for (const r of base.regles) {
+    if (r.statut !== 'en-vigueur') continue;
+    const lues = questionsLues(r.si);
+    const surLaLigne = SUR_LA_LIGNE.includes(r.type);
+    let positif = false;
+    let negatif = lues.length === 0 && lignesLues(r.si).length === 0;
+    for (const { c, effectives, lignes } of joues) {
+      if (!enVigueur(r, effectives.dateActe)) continue;
+      if (vraie(r.si, effectives, surLaLigne ? lignes : undefined)) positif = true;
+      else if (lues.every((q) => repond(c, effectives, q))) negatif = true;
+    }
+    const ou = `règle ${g(r.id)} (${fichierDeRegle.get(r.id)})`;
+    if (!positif && !negatif) ctx.refus(ou, "aucun cas ne l'exerce (ni positif ni négatif)");
+    else if (!positif) ctx.refus(ou, 'aucun cas ne la rend vraie (cas positif)');
+    else if (!negatif) ctx.refus(ou, `aucun cas ne la rend fausse en répondant à ${lues.map(g).join(', ')} (cas négatif)`);
+  }
+}
+
+// ——— L'assemblage ———
+
+/**
+ * Assemble le dossier `dossier` (qui contient `sources/index.json`, `releves/`, `fiches/` et `cas/`).
+ * `sortie` : le fichier à écrire (`null` : ne rien écrire, c'est `--sec`) ; `sansCas` : ne pas lire
+ * les cas, ni contrôler que chaque règle est exercée. Rend les refus (`erreurs`, messages préfixés
+ * « cotations : »), la base quand il n'y en a aucun, et un résumé (nombres de fiches, de questions,
+ * de codes, de règles et de cas). Rien n'est écrit quand il y a un refus.
+ */
+export function assembler({ dossier, sortie = null, sansCas = false }) {
+  const ctx = nouveauContexte(dossier);
+  lireRegistre(ctx);
+  lireReleves(ctx);
+  const fiches = lireFiches(ctx);
+  const resume = { fiches: fiches.noms.length, questions: fiches.questions.length, codes: fiches.codes.length, regles: fiches.regles.length, cas: 0 };
+  if (fiches.noms.length === 0) ctx.signaler('aucune fiche dans fiches/ : rien à assembler');
+  else {
+    const manque = [
+      ...(fiches.questions.length === 0 ? ['aucune question'] : []),
+      ...(fiches.codes.length === 0 ? ['aucun code'] : []),
+      ...(fiches.regles.length === 0 ? ['aucune règle'] : []),
+    ];
+    if (manque.length > 0) ctx.signaler(`base incomplète : ${manque.join(', ')} dans les fiches (l'assembleur n'écrit jamais une base vide)`);
+  }
+  const questions = verifierQuestions(ctx, fiches.questions);
+  const codesDeclares = verifierCodes(ctx, fiches.codes);
+  const reglesValides = verifierRegles(ctx, fiches.regles, questions, codesDeclares);
+  verifierEntreRegles(ctx, reglesValides, questions.valides);
+  const base = construireBase(ctx, fiches, reglesValides);
+
   if (!sansCas) {
-    const nomsCas = fichiersJson(join(dossier, 'cas'));
-    const cas = [];
-    const nouveauCas = vus('cas');
-    for (const nom of nomsCas) {
-      const fichier = `cas/${nom}`;
-      const { ok, valeur } = lire(fichier);
-      if (!ok) continue;
-      if (!Array.isArray(valeur)) {
-        erreurs.push(`cotations : ${fichier} : doit être une liste de cas`);
-        continue;
-      }
-      valeur.forEach((c, i) => {
-        const ou = lieu('cas', c, 'id', i + 1, fichier);
-        if (!estObjet(c)) return refus(ou, 'doit être un objet');
-        inconnus(c, CLES.cas, ou);
-        let bon = champ(c, 'id', ou, (v) => typeof v === 'string' && ID_TIRETS.test(v), 'un identifiant en minuscules, chiffres et tirets');
-        bon = texte(c, 'titre', ou) && bon;
-        for (const k of ['courant', 'negatif']) bon = champ(c, k, ou, (v) => typeof v === 'boolean', 'oui ou non (true, false)') && bon;
-        bon = champ(c, 'reponses', ou, (v) => estObjet(v) && Object.values(v).every(estValeur), 'un objet de réponses (texte, oui/non ou liste)') && bon;
-        bon = champ(c, 'valideParMedecin', ou, (v) => v === null || (estObjet(v) && Object.keys(v).join() === 'le' && estDate(v.le)), 'null ou { le: AAAA-MM-JJ }') && bon;
-        if (!('attendu' in c)) bon = refus(ou, 'attendu manque');
-        else if (!estObjet(c.attendu)) bon = refus(ou, 'attendu doit être un objet');
-        else {
-          const a = c.attendu;
-          const ouAttendu = lieu('cas', c, 'id', i + 1, fichier, ', attendu');
-          inconnus(a, CLES.attendu, ouAttendu);
-          bon = champ(a, 'statut', ouAttendu, (v) => STATUTS_RESULTAT.includes(v), STATUTS_RESULTAT.map(g).join(', ')) && bon;
-          const ligneBonne = (l) => estObjet(l) && Object.keys(l).every((k) => CLES.ligneAttendue.includes(k)) && estTexte(l.code) && typeof l.montant === 'number';
-          bon = champ(a, 'lignes', ouAttendu, (v) => Array.isArray(v) && v.every(ligneBonne), 'une liste de { code, montant }', true) && bon;
-          bon = champ(a, 'total', ouAttendu, (v) => typeof v === 'number' && Number.isFinite(v), 'un nombre', true) && bon;
-          bon = champ(a, 'nePasAjouter', ouAttendu, (v) => Array.isArray(v) && v.every(estTexte), 'une liste de codes', true) && bon;
-          bon = champ(a, 'aVerifier', ouAttendu, (v) => Number.isInteger(v) && v >= 0, 'un nombre entier', true) && bon;
-        }
-        if (sourcesDe(c, ou, { requises: true, rang4: false }) === null) bon = false;
-        if (estTexte(c.id) && !nouveauCas(c.id, fichier)) bon = false;
-        if (bon) cas.push({ ...c, fichier });
-      });
-    }
+    const { noms, cas } = lireCas(ctx, questions, codesDeclares);
     resume.cas = cas.length;
-    if (nomsCas.length === 0) erreurs.push("cotations : aucun cas dans cas/ : rien n'exerce les règles (lancer avec --sans-cas tant que les cas ne sont pas écrits)");
-    else if (erreurs.length === 0) {
-      const joues = cas.map((c) => {
-        const effectives = reponsesEffectives(base, c.reponses);
-        return { c, effectives, date: effectives.dateActe, lignes: (c.attendu.lignes ?? []).map((l) => l.code) };
-      });
-      for (const r of base.regles) {
-        if (r.statut !== 'en-vigueur') continue; // une règle prévue ne s'applique jamais : rien à exercer
-        const lues = questionsLues(r.si);
-        const surLaLigne = SUR_LA_LIGNE.includes(r.type);
-        // Une condition qui ne lit rien (« toujours ») ne peut être fausse : pas de cas négatif.
-        const peutEtreFausse = lues.length > 0 || lignesLues(r.si).length > 0;
-        let positif = false;
-        let negatif = !peutEtreFausse;
-        for (const { c, effectives, date, lignes } of joues) {
-          if (!(estDate(date) && r.depuis <= date && date < fin(r))) continue;
-          const v = vraie(r.si, effectives, surLaLigne ? lignes : undefined);
-          if (v) positif = true;
-          else if (lues.every((q) => q in c.reponses)) negatif = true;
-        }
-        const ou = `règle ${g(r.id)} (${fichierDeRegle.get(r.id)})`;
-        if (!positif && !negatif) refus(ou, "aucun cas ne l'exerce (ni positif ni négatif)");
-        else if (!positif) refus(ou, 'aucun cas ne la rend vraie (cas positif)');
-        else if (!negatif) refus(ou, `aucun cas ne la rend fausse en répondant à ${lues.map(g).join(', ')} (cas négatif)`);
-      }
-    }
+    if (noms.length === 0) ctx.signaler("aucun cas dans cas/ : rien n'exerce les règles (lancer avec --sans-cas tant que les cas ne sont pas écrits)");
+    // Une base mal formée ne se rejoue pas : la couverture ne se lit que si tout le reste est accepté.
+    else if (ctx.erreurs.length === 0) verifierCouverture(ctx, base, cas, new Map(reglesValides.map((x) => [x.valeur.id, x.fichier])));
   }
 
-  if (erreurs.length > 0) return { erreurs, resume };
+  if (ctx.erreurs.length > 0) return { erreurs: ctx.erreurs, resume };
   if (sortie) {
     mkdirSync(dirname(sortie), { recursive: true });
     writeFileSync(sortie, ecrireBase(base));
   }
-  return { erreurs, base, resume };
+  return { erreurs: ctx.erreurs, base, resume };
 }
 
 /** Le fichier TypeScript de la base : un en-tête, le type, les données. Sans date d'assemblage. */
@@ -919,7 +1061,8 @@ export const BASE: Base = ${JSON.stringify(base, null, 2)};
 `;
 }
 
-// La commande.
+// ——— La commande ———
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const options = process.argv.slice(2);
   const inconnues = options.filter((o) => !['--sec', '--sans-cas'].includes(o));
@@ -941,5 +1084,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     process.exit(1);
   }
   console.log(`✓ base valide (vérifiée le ${base.verifieLe})${sansCas ? '' : ', chaque règle exercée par les cas'}`);
-  if (!sec) console.log(`✓ écrit : src/data/cotations/base.ts`);
+  if (!sec) console.log('✓ écrit : src/data/cotations/base.ts');
 }

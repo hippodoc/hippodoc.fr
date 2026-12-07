@@ -1,0 +1,20 @@
+[
+  {
+    "id": "cas-urgence",
+    "titre": "Un cas",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "urgence": true
+    },
+    "attendu": {
+      "statut": "ok"
+    },
+    "sources": [
+      "exemple-texte-officiel-art-1"
+    ],
+    "valideParMedecin": null
+  }
+]

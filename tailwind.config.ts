@@ -30,7 +30,12 @@ export default {
 	   reviendraient sous `prefers-color-scheme` et s'appliqueraient pour de bon. */
 	darkMode: ["class"],
 	content: {
-		files: ["./src/**/*.{astro,ts,tsx,md,mdx}"],
+		/* Sauf la base des cotations (`src/data/cotations/`), écrite par
+		   l'assembleur (outils/cotations/assembler.mjs) : elle porte les extraits
+		   des textes officiels mot pour mot, et « 20 h-0 h/6 h-8 h » y ferait lire
+		   `h-0` à Tailwind. Une règle de plus dans la feuille commune changerait
+		   son nom, donc le HTML de toutes les pages (MIGRATION.md § 9.io). */
+		files: ["./src/**/*.{astro,ts,tsx,md,mdx}", "!./src/data/cotations/**"],
 		/* Retire du texte que lit Tailwind tout mot qui contient le préfixe
 		   « dark » suivi de deux-points. Le fichier, lui, n'est pas modifié. */
 		transform: (contenu: string) => contenu.replace(/[^\s"'`]*\bdark:[^\s"'`]*/g, ''),

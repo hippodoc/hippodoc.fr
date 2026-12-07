@@ -1,0 +1,15 @@
+{
+  "document": "exemple-texte-officiel",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "exemple-texte-officiel-art-31",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 31",
+      "adresse": "https://exemple.invalid/texte-officiel#article-31",
+      "extrait": "Article 31. La consultation se cote une fois par période de 30 jours.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

@@ -59,9 +59,12 @@ Un tarif : `secteur` (`tous`, `s1` ou `s2` ; celui du secteur répondu passe ava
 `sources` (au moins une).
 
 - **Le montant est écrit dans l'extrait** d'au moins un de ses relevés de rang 1 à 3, en nombre
-  entier : « 30 », « 30,00 », « 30,0 », suivi ou non de « € » ou d'« euros » ; espaces ordinaires,
-  insécables et fines confondues ; milliers séparés par une espace (« 1 250,00 »). 12,73 ne se lit
-  pas dans 112,73, ni 30 dans 30,50. Les autres relevés de la liste peuvent dater le tarif (son
+  entier : ni collé à une lettre ou à un chiffre (3 ne se lit pas dans « DEQP003 », ni 30 dans
+  « C30 »), ni coupé d'une virgule (12,73 ne se lit pas dans 112,73, ni 30 dans 30,50) ; espaces
+  ordinaires, insécables et fines confondues ; milliers séparés par une espace (« 1 250,00 »). Un
+  montant à centimes (14,26) se lit tel quel ; un **montant rond** (30) seulement avec ses
+  décimales (« 30,00 », « 30,0 ») ou suivi de « € » ou d'« euros » (« 30 € », « 30€ », « 30 euros ») :
+  « 30 jours » ou « article 30 » ne le fondent pas. Les autres relevés de la liste peuvent dater le tarif (son
   entrée en vigueur, un report du comité d'alerte) sans écrire le montant : **au moins un** relevé
   de rang 1 à 3 l'écrit, pas forcément tous (décidé le 7 décembre 2026). Un montant qui « se
   déduit » (coefficient × valeur de la lettre clé) n'est écrit nulle part : il est refusé, et l'acte
@@ -89,6 +92,9 @@ défaut), `depuis`, `jusquAu`, `statut`, `sources` (au moins une). Puis, selon l
 | `hors-champ` | — | le cas sort du périmètre, `raison` dit pourquoi |
 
 - Un champ propre à un autre type est refusé ; un champ exigé qui manque aussi.
+- **Le taux d'une association est écrit**, en pourcentage, dans l'extrait d'au moins un de ses
+  relevés de rang 1 à 3 : 0,5 se lit « 50 % » (« 50% », « 50 pour cent »), 1 se lit « 100 % ». C'est
+  lui qui fait le montant de la ligne.
 - Les codes cités (`code`, `garde`, `retire`, condition `ligne`) sont écrits dans une fiche.
 - Jamais de `ne-pas-ajouter` sur un code qu'une règle `base` met sur la ligne.
 
@@ -111,8 +117,10 @@ Jamais de cycle — A retire B et B retire A, ou A retire B, B retire C, C retir
 règles qui **peuvent être vraies ensemble** : leurs périodes se recoupent (statut compris : une
 exclusion prévue compte déjà) et une même réponse à chaque question qu'elles lisent les rend toutes
 vraies. Deux exclusions croisées à des conditions qui s'excluent (l'une au cabinet, l'autre à
-domicile) passent. L'assembleur essaie toutes les réponses que les conditions distinguent ; au-delà
-de 100 000 combinaisons, il refuse par prudence.
+domicile) passent. L'assembleur essaie toutes les réponses que les conditions distinguent ; il
+refuse par prudence, sans chercher, au-delà de 100 000 combinaisons, ou quand les conditions
+citent plus de 12 actes d'une même question « actes ». Le refus nomme chaque règle du cycle et sa
+fiche.
 
 ### Une règle qui change à une date
 
@@ -138,14 +146,18 @@ Une règle par version, chacune son identifiant, suffixé de sa date de début :
   `a-fournir` n'est jamais cité (on le fournit, on le relève, on le passe `present`).
 - Rang 4 (recoupement) : jamais seul. À côté d'un relevé de rang 1 à 3, il peut figurer.
 - Le registre : la version `a-preciser` seulement pour un document `a-fournir` ; le relevé d'un
-  document `texte-en-ligne` porte son `adresse`.
+  document `texte-en-ligne` porte son `adresse` ; la version d'un relevé est celle de son document
+  au registre (un relevé d'une version ancienne est refusé : on le relève de nouveau).
+- Registre et relevés refusent aussi tout champ inconnu : une coquille (`adress`) ne devient pas une
+  adresse absente.
 
 ## Les mots interdits
 
 Dans tout `libelle` (question, option, code), `aide` et `raison` : « optimiser » et sa famille,
 « maximiser », « rentabiliser », « manque à gagner », « pense à ajouter », « n'oublie pas d'ajouter »,
 « gagner plus », « rapporter plus », « augmenter tes revenus » (honoraires, gains). La liste est
-mécanique (`MOTS_INTERDITS`) ; toute autre promesse de gain reste interdite, à la relecture.
+mécanique (`MOTS_INTERDITS`) et se lit aux espaces normalisées (« manque à gagner » écrit avec une
+espace insécable est trouvé) ; toute autre promesse de gain reste interdite, à la relecture.
 
 ## Les cas, et la règle exercée
 
@@ -163,12 +175,20 @@ Sans `--sans-cas`, chaque règle **en vigueur** est exercée par (définition d�
 
 - un **cas positif** : un cas daté dans la période de la règle, dont les réponses effectives (celles
   que lit le moteur, `reponsesEffectives`) rendent sa condition vraie ;
-- un **cas négatif** : un cas daté dans sa période, qui **répond lui-même** (la clé est dans
-  `reponses`) à chaque question que la règle lit, et dont les réponses effectives la rendent fausse.
-  Une condition qui ne lit rien (`toujours`) ne peut être fausse : elle ne demande pas de cas négatif.
+- un **cas négatif** : un cas daté dans sa période, qui **répond lui-même** à chaque question que la
+  règle lit (la clé est dans `reponses`, et le moteur garde cette réponse telle quelle : ni cachée
+  parce que la question est inutile, ni écartée parce qu'elle est mal écrite), et dont les réponses
+  effectives la rendent fausse. Une condition qui ne lit rien (`toujours`) ne peut être fausse : elle
+  ne demande pas de cas négatif.
 
 Pour une association ou une vérification, les lignes lues sont celles de `attendu.lignes`. Une règle
-prévue n'est pas contrôlée. Chaque cas cite au moins un relevé, et ses relevés existent.
+prévue n'est pas contrôlée.
+
+Un cas est contrôlé comme une règle : ses réponses vont à des questions déclarées (la date de l'acte
+se lit même sans question) et chacune est une réponse que la question accepte telle quelle (option
+existante, oui ou non, date qui existe, actes connus sans doublon) ; les codes de `attendu.lignes`
+et de `attendu.nePasAjouter` sont écrits dans une fiche ; il cite au moins un relevé, ses relevés
+existent, et le rang 4 ne suffit jamais seul.
 
 ## Ce que l'assembleur écrit
 
@@ -200,8 +220,8 @@ npm run test:cotations                                 # le moteur, et l'assembl
 ```
 
 Sortie : **0**, tout est accepté (la base est écrite, sauf avec `--sec`) ; **1**, un refus au moins
-(tous sont listés, rien n'est écrit), et aussi quand `fiches/` est vide ou absent : l'assembleur
-n'écrit jamais une base vide ; **2**, une option inconnue. Le registre et les relevés se contrôlent
+(tous sont listés, rien n'est écrit), et aussi quand `fiches/` est vide ou absent, ou que les fiches
+n'ont aucune question, aucun code ou aucune règle : l'assembleur n'écrit jamais une base vide ; **2**, une option inconnue. Le registre et les relevés se contrôlent
 même sans fiche.
 
 ## Les refus
@@ -216,7 +236,7 @@ produit ce refus et lui seul (`test/assembler.test.mjs`).
 | JSON illisible | `JSON illisible (…)` | `mauvais-json` |
 | Champ manquant | `raison manque` | `mauvais-champ-manquant` |
 | Champ mal typé | `priorite doit être un nombre entier` | `mauvais-champ-mal-type` |
-| Champ inconnu | `champ inconnu « jusqu_au »` | `mauvais-champ-inconnu` |
+| Champ inconnu (fiches, cas, registre, relevés) | `champ inconnu « jusqu_au »` | `mauvais-champ-inconnu`, `mauvais-releve-champ-inconnu` |
 | Période à l'envers | `jusquAu (…) doit suivre depuis (…)` | `mauvais-dates-inversees` |
 | Avant le lot 1 | `depuis 2025-12-22 avant le 2026-01-01 (…)` | `mauvais-depuis-avant-2026` |
 | Code mal écrit | `code mal écrit (CCAM : quatre majuscules et trois chiffres)` | `mauvais-code-mal-ecrit` |
@@ -225,29 +245,34 @@ produit ce refus et lui seul (`test/assembler.test.mjs`).
 | Source inconnue | `source inconnue « … »` | `mauvais-source-inconnue`, `mauvais-cas-source-inconnue` |
 | Relevé sans document du registre | `document « … » absent du registre` | `mauvais-releve-sans-document` |
 | Document à fournir cité | `la source « … » vient d'un document à fournir (« … »)` | `mauvais-a-fournir-cite` |
-| Rang 4 seul | `sources de rang 4 seulement (…) : le recoupement ne fonde jamais seul une valeur` | `mauvais-rang-4-seul` |
+| Rang 4 seul (règle, tarif, code, question, cas) | `sources de rang 4 seulement (…) : le recoupement ne fonde jamais seul une valeur` | `mauvais-rang-4-seul`, `mauvais-cas-rang-4-seul` |
 | Version à préciser hors « à fournir » | `version « a-preciser » réservée à un document à fournir (statut « … »)` | `mauvais-version-a-preciser` |
 | Relevé en ligne sans adresse | `adresse manque (document en ligne « … »)` | `mauvais-adresse-manque` |
-| Montant hors de l'extrait, dont le montant calculé d'un coefficient | `montant 12,73 absent des extraits de ses relevés de rang 1 à 3 (« … ») : un montant se relève là où il est écrit, jamais calculé d'un coefficient (consigne-releve.md, règle 2)` | `mauvais-montant-hors-extrait`, `mauvais-montant-coefficient` |
+| Relevé d'une autre version que son document | `version « 2026-06-01 » différente de celle du document au registre (« 2025-12-01 »)` | `mauvais-releve-version` |
+| Montant hors de l'extrait, dont le montant calculé d'un coefficient et le montant rond écrit nu (« 30 jours ») | `montant 12,73 absent des extraits de ses relevés de rang 1 à 3 (« … ») : un montant se relève là où il est écrit, jamais calculé d'un coefficient (consigne-releve.md, règle 2)` | `mauvais-montant-hors-extrait`, `mauvais-montant-coefficient`, `mauvais-montant-nombre-nu` |
+| Taux hors de l'extrait | `taux 0,75 (75 %) absent des extraits de ses relevés de rang 1 à 3 (« … »)` | `mauvais-taux-hors-extrait` |
 | Libellé hors de l'extrait | `libellé « … » absent des extraits de ses relevés de rang 1 à 3 (« … »)` | `mauvais-libelle-hors-extrait` |
 | Trop de décimales | `montant 47,735 : plus de deux décimales` ; `taux 0,3333333 : plus de six décimales` | `mauvais-decimales-montant`, `mauvais-decimales-taux` |
 | Tarifs qui se chevauchent | `deux tarifs « tous » en vigueur se chevauchent (…)` | `mauvais-tarifs-chevauches` |
-| Code inconnu | `code inconnu « Q9 » (code)` | `mauvais-code-inconnu` |
+| Code inconnu (règle ; lignes et « Ne pas ajouter » d'un cas) | `code inconnu « Q9 » (code)` ; `code inconnu « Q9 » (lignes)` | `mauvais-code-inconnu`, `mauvais-cas-code-inconnu` |
 | Question non déclarée | `question non déclarée « urgence »` | `mauvais-question-non-declaree` |
 | Condition mal écrite | `condition mal écrite : {…}` | `mauvais-condition` |
-| Valeur impossible | `valeur impossible pour la question « lieu » : {…}` | `mauvais-valeur-condition` |
+| Valeur impossible (condition, réponse d'un cas) | `valeur impossible pour la question « lieu » : {…}` ; `… : "domicil"` | `mauvais-valeur-condition`, `mauvais-cas-valeur-impossible` |
+| Réponse d'un cas à une question non déclarée | `champ inconnu « urgence »` (endroit : `cas « … », reponses`) | `mauvais-cas-reponse-inconnue` |
 | « ligne » hors association et vérification | `condition « ligne » hors d'une association ou d'une vérification` | `mauvais-ligne-hors-association` |
 | Champ d'un autre type | `« codeAssociation » ne sert pas à une règle « ajout »` | `mauvais-champ-hors-type` |
 | Champ exigé par le type | `une règle « association » demande « taux »` | `mauvais-regle-incomplete` |
 | « Ne pas ajouter » un code de base | `« ne pas ajouter » le code A1, que la règle de base « … » met sur la ligne` | `mauvais-ne-pas-ajouter-base` |
-| Exclusions en cycle | `exclusions en cycle (contradictoires) : M1 retire ZZZZ901 (règle « … »), ZZZZ901 retire M1 (règle « … »)` (sans endroit) | `mauvais-exclusion-contradictoire`, `mauvais-exclusions-en-cycle` |
+| Exclusions en cycle | `exclusions en cycle (contradictoires) : M1 retire ZZZZ901 (règle « … », fiches/…), ZZZZ901 retire M1 (règle « … », fiches/…)` (sans autre endroit) | `mauvais-exclusion-contradictoire`, `mauvais-exclusions-en-cycle` |
 | Mot interdit | `mot interdit « Pense à ajouter » dans raison` | `mauvais-mot-interdit` |
-| Règle non exercée | `aucun cas ne la rend vraie (cas positif)` ; `aucun cas ne la rend fausse en répondant à « … » (cas négatif)` ; `aucun cas ne l'exerce (ni positif ni négatif)` | `mauvais-sans-cas-positif`, `mauvais-sans-cas-negatif`, `mauvais-non-exercee` |
+| Règle non exercée | `aucun cas ne la rend vraie (cas positif)` ; `aucun cas ne la rend fausse en répondant à « … » (cas négatif)` ; `aucun cas ne l'exerce (ni positif ni négatif)` | `mauvais-sans-cas-positif`, `mauvais-sans-cas-negatif`, `mauvais-negatif-cache` (la seule réponse qui la rendrait fausse est cachée par le moteur), `mauvais-non-exercee` |
 | Aucune fiche | `aucune fiche dans fiches/ : rien à assembler` (sans endroit) | `mauvais-sans-fiche` |
+| Base incomplète | `base incomplète : aucune question, aucun code, aucune règle dans les fiches (…)` (sans endroit) | `mauvais-fiche-vide` |
 | Aucun cas | `aucun cas dans cas/ : rien n'exerce les règles (…)` (sans endroit) | `mauvais-sans-cas-du-tout` |
 
 Les mêmes gabarits servent au registre, aux relevés et aux cas (« manque », « doit être… »,
 « champ inconnu ») ; leurs variantes (registre absent, options d'une question, identifiants réservés,
-valeur par défaut, taux hors de 0 à 1…) sont essayées une à une dans le même test (`VARIANTES`).
+valeur par défaut, taux hors de 0 à 1, date ou type d'une réponse de cas, mot interdit à espace
+insécable…) sont essayées une à une dans le même test (`VARIANTES`).
 Un élément refusé ne fait pas refuser ce qui le cite : un défaut, un message. Le contrôle des cas
 ne tourne que lorsque tout le reste est accepté : une base mal formée ne se rejoue pas.

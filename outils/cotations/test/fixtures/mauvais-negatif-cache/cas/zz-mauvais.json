@@ -1,0 +1,21 @@
+[
+  {
+    "id": "outre-mer-secteur-2",
+    "titre": "Outre-mer, secteur 2 : la question du secteur est cachée",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "region": "outre-mer",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "aVerifier": 1
+    },
+    "sources": [
+      "exemple-texte-officiel-art-7"
+    ],
+    "valideParMedecin": null
+  }
+]
