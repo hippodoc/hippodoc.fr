@@ -9673,11 +9673,13 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Consultation IMT à domicile : le texte parle d’une consultation et ne dit rien du lieu. Cas non couvert.",
+      "raison": "Consultation IMT à domicile : le texte parle d’une consultation et ne dit rien du lieu. Cas non couvert. À domicile, la visite longue (VL) vaut pour la première visite d’un patient en ALD qui te déclare médecin traitant : coche « Visite longue à domicile », raison « première visite, patient en ALD ».",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-83-art-18-2"
+        "ameli-ngap-p-83-art-18-2",
+        "ameli-ngap-p-44-art-15-2-3-d",
+        "ameli-memo-visites-longues-vsp-p-2-d"
       ]
     },
     {
@@ -11172,6 +11174,37 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "hors-champ-sans-patient-sans-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "sans-patient"
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "teleexpertise-donnee"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "teleexpertise-demandee"
+            }
+          }
+        ]
+      },
+      "raison": "Sans le patient : coche la téléexpertise donnée ou la demande de téléexpertise.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-36-art-14-9-4-hors-presence",
+        "ameli-ngap-p-39-art-14-9-6-dossier"
+      ]
+    },
+    {
       "id": "hors-champ-te2-et-rqd",
       "type": "hors-champ",
       "si": {
@@ -12370,7 +12403,7 @@ export const BASE: Base = {
         ]
       },
       "code": "MIS",
-      "raison": "Majoration d’une consultation, pas d’une visite",
+      "raison": "Non ajoutée : voir « À vérifier »",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -12651,7 +12684,7 @@ export const BASE: Base = {
         ]
       },
       "code": "MUT",
-      "raison": "Majoration d’une consultation, pas d’une visite",
+      "raison": "Non ajoutée : voir « À vérifier »",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -12765,7 +12798,7 @@ export const BASE: Base = {
         ]
       },
       "code": "PIV",
-      "raison": "Majoration d’une consultation, pas d’une visite",
+      "raison": "Non ajoutée : voir « À vérifier »",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -12827,6 +12860,70 @@ export const BASE: Base = {
         "ameli-memo-telemedecine-p-1-consultations-complexes",
         "ameli-ngap-p-75-art-15-9-b-piv",
         "ameli-ngap-p-72-art-15-9-b-mtx"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-rqd-famille-au-dela",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "famille-au-dela"
+          },
+          {
+            "q": "actes",
+            "contient": "teleexpertise-demandee"
+          }
+        ]
+      },
+      "code": "RQD",
+      "raison": "La demande reste facturable seule : choisis « sans le patient ».",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-39-40-art-14-9-6-limite",
+        "ameli-ngap-p-40-art-14-9-6-derogation",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-rqd-teleconsultation-hors-parcours",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "non": {
+              "q": "relation",
+              "egal": "mt"
+            }
+          },
+          {
+            "q": "tcParcours",
+            "egal": "non"
+          },
+          {
+            "q": "actes",
+            "contient": "teleexpertise-demandee"
+          }
+        ]
+      },
+      "code": "RQD",
+      "raison": "La demande reste facturable seule : choisis « sans le patient ».",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-39-40-art-14-9-6-limite",
+        "ameli-ngap-p-40-art-14-9-6-derogation",
+        "jo-convention-2024-06-04-p-134-art-87-3"
       ]
     },
     {
@@ -13633,6 +13730,30 @@ export const BASE: Base = {
         "ameli-ngap-p-74-art-15-9-b-mis",
         "ameli-ngap-p-74-art-15-9-b-mis-une-fois",
         "ameli-memo-facturation-mg-p-5-mis"
+      ]
+    },
+    {
+      "id": "verification-mis-piv-domicile",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          }
+        ]
+      },
+      "raison": "MIS ou PIV à domicile : elles majorent une « consultation initiale » (NGAP, article 15.9 b), mais la NGAP appelle aussi « consultation » un acte fait chez le patient (« Consultation réalisée au domicile du patient », article 15.2.3). Le texte se lit des deux façons : l’outil ne les ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-74-art-15-9-b-mis",
+        "ameli-ngap-p-75-art-15-9-b-piv",
+        "ameli-ngap-p-43-art-15-2-3-a"
       ]
     },
     {
@@ -14526,6 +14647,31 @@ export const BASE: Base = {
         "ameli-ngap-p-27-28-art-14-1-6",
         "jo-convention-2024-06-04-p-78-art-49-4-mut",
         "jo-convention-2024-06-04-p-18-19-art-18-3"
+      ]
+    },
+    {
+      "id": "verification-mut-domicile",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "adressage-4j"
+          }
+        ]
+      },
+      "raison": "MUT à domicile : la MUT est celle de « la consultation du médecin traitant adressant le patient » (NGAP, article 14.1.6), mais la NGAP appelle aussi « consultation » un acte fait chez le patient (« Consultation réalisée au domicile du patient », article 15.2.3). Le texte se lit des deux façons : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
+        "ameli-ngap-p-27-28-art-14-1-6",
+        "jo-convention-2024-06-04-p-78-art-49-4-mut",
+        "ameli-ngap-p-43-art-15-2-3-a"
       ]
     },
     {

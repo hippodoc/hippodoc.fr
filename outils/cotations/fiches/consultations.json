@@ -3345,11 +3345,13 @@
           }
         ]
       },
-      "raison": "Consultation IMT à domicile : le texte parle d’une consultation et ne dit rien du lieu. Cas non couvert.",
+      "raison": "Consultation IMT à domicile : le texte parle d’une consultation et ne dit rien du lieu. Cas non couvert. À domicile, la visite longue (VL) vaut pour la première visite d’un patient en ALD qui te déclare médecin traitant : coche « Visite longue à domicile », raison « première visite, patient en ALD ».",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-83-art-18-2"
+        "ameli-ngap-p-83-art-18-2",
+        "ameli-ngap-p-44-art-15-2-3-d",
+        "ameli-memo-visites-longues-vsp-p-2-d"
       ]
     },
     {
