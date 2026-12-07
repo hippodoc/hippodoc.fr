@@ -23862,7 +23862,7 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Deuxième ou troisième patient de l’établissement ? La majoration de déplacement se facture pour trois patients au plus par déplacement.",
+      "raison": "Deuxième ou troisième patient de l’établissement ? La majoration de déplacement peut être facturée pour chaque patient dans la limite de trois par déplacement.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -24039,7 +24039,7 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Deuxième ou troisième patient de l’établissement ? La majoration de déplacement se facture pour chaque patient, dans la limite de trois par déplacement.",
+      "raison": "Deuxième ou troisième patient de l’établissement ? La majoration de déplacement peut être facturée pour chaque patient dans la limite de trois par déplacement.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
