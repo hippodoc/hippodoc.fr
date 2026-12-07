@@ -423,6 +423,131 @@
               {
                 "q": "choixMajoration",
                 "egal": "deplacement"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "neurodegeneratif"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "80-ald"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "80",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "premiere-visite"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "choisit"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "0-5",
+                      "6-15",
+                      "16-25",
+                      "26-79",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "soins-palliatifs"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  }
+                ]
               }
             ]
           }
@@ -486,6 +611,131 @@
               {
                 "q": "choixMajoration",
                 "egal": "deplacement"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "neurodegeneratif"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "80-ald"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "80",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "premiere-visite"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "choisit"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "0-5",
+                      "6-15",
+                      "16-25",
+                      "26-79",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "soins-palliatifs"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  }
+                ]
               }
             ]
           },
@@ -769,20 +1019,143 @@
             ]
           },
           {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
             "q": "mu",
             "egal": true
           },
           {
-            "un": [
-              {
-                "q": "justifiee",
-                "egal": false
-              },
-              {
-                "q": "choixMajoration",
-                "egal": "urgence"
-              }
-            ]
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "premiere-visite"
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "0-5",
+                        "6-15",
+                        "16-25",
+                        "26-79",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -794,6 +1167,334 @@
         "ameli-ngap-p-25-art-14-1",
         "ameli-ngap-p-25-art-14-1-cumul",
         "ameli-ngap-p-29-art-14-2-3"
+      ]
+    },
+    {
+      "id": "ajout-mu-choix",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "urgence"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "premiere-visite"
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "0-5",
+                        "6-15",
+                        "16-25",
+                        "26-79",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "code": "MU",
+      "raison": "Consultations interrompues pour partir sur-le-champ",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-25-art-14-1",
+        "ameli-ngap-p-25-art-14-1-cumul",
+        "ameli-ngap-p-29-art-14-2-3"
+      ]
+    },
+    {
+      "id": "verification-mu-visite-longue",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Départ sur-le-champ avec une visite longue ou une VSP : aucun texte ne prévoit ni n’exclut la MU avec la visite longue (ou la VSP) ; elle n’est pas ajoutée.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-25-art-14-1",
+        "jo-decision-uncam-2024-10-29-art-7-ix",
+        "jo-decision-uncam-2024-01-15-art-5-iii",
+        "ameli-memo-visites-longues-vsp-p-2-note",
+        "ameli-ngap-p-44-art-15-2-3-a-c-trimestre",
+        "ameli-ngap-p-44-art-15-2-3-b-vsp"
+      ]
+    },
+    {
+      "id": "verification-mu-visite-longue-justifiee",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "dans": [
+              "a-preciser",
+              "urgence"
+            ]
+          },
+          {
+            "un": [
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Départ sur-le-champ avec une visite longue ou une VSP : aucun texte ne prévoit ni n’exclut la MU avec la visite longue (ou la VSP) ; elle n’est pas ajoutée.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-25-art-14-1",
+        "jo-decision-uncam-2024-10-29-art-7-ix",
+        "jo-decision-uncam-2024-01-15-art-5-iii",
+        "ameli-memo-visites-longues-vsp-p-2-note",
+        "ameli-ngap-p-44-art-15-2-3-a-c-trimestre",
+        "ameli-ngap-p-44-art-15-2-3-b-vsp"
       ]
     },
     {
@@ -841,6 +1542,18 @@
           {
             "q": "choixMajoration",
             "egal": "a-preciser"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                }
+              ]
+            }
           }
         ]
       },
@@ -1085,6 +1798,137 @@
                   {
                     "q": "mu",
                     "egal": true
+                  },
+                  {
+                    "non": {
+                      "un": [
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "neurodegeneratif"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "80-ald"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            },
+                            {
+                              "q": "age",
+                              "dans": [
+                                "80",
+                                "81-plus"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "choisit"
+                            },
+                            {
+                              "q": "age",
+                              "dans": [
+                                "0-5",
+                                "6-15",
+                                "16-25",
+                                "26-79",
+                                "81-plus"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "soins-palliatifs"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            }
+                          ]
+                        }
+                      ]
+                    }
                   }
                 ]
               }
@@ -1181,6 +2025,137 @@
                   {
                     "q": "mu",
                     "egal": true
+                  },
+                  {
+                    "non": {
+                      "un": [
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "neurodegeneratif"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "80-ald"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            },
+                            {
+                              "q": "age",
+                              "dans": [
+                                "80",
+                                "81-plus"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "choisit"
+                            },
+                            {
+                              "q": "age",
+                              "dans": [
+                                "0-5",
+                                "6-15",
+                                "16-25",
+                                "26-79",
+                                "81-plus"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "soins-palliatifs"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            }
+                          ]
+                        }
+                      ]
+                    }
                   }
                 ]
               }
@@ -1265,10 +2240,139 @@
             "egal": true
           },
           {
-            "q": "choixMajoration",
-            "dans": [
-              "urgence",
-              "deplacement"
+            "un": [
+              {
+                "q": "choixMajoration",
+                "dans": [
+                  "urgence",
+                  "deplacement"
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "neurodegeneratif"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "80-ald"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "80",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "premiere-visite"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "choisit"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "0-5",
+                      "6-15",
+                      "16-25",
+                      "26-79",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "soins-palliatifs"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  }
+                ]
+              }
             ]
           },
           {
@@ -1348,10 +2452,139 @@
             "egal": true
           },
           {
-            "q": "choixMajoration",
-            "dans": [
-              "urgence",
-              "deplacement"
+            "un": [
+              {
+                "q": "choixMajoration",
+                "dans": [
+                  "urgence",
+                  "deplacement"
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "neurodegeneratif"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "80-ald"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "80",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "premiere-visite"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "choisit"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "0-5",
+                      "6-15",
+                      "16-25",
+                      "26-79",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "soins-palliatifs"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  }
+                ]
+              }
             ]
           },
           {
@@ -1525,85 +2758,46 @@
       ]
     },
     {
-      "id": "verification-ik-medecin-le-plus-proche",
+      "id": "verification-ik-distance",
       "type": "verification",
       "si": {
-        "un": [
+        "tous": [
           {
-            "ligne": "IK"
+            "un": [
+              {
+                "ligne": "IK"
+              },
+              {
+                "ligne": "IKM"
+              }
+            ]
           },
           {
-            "ligne": "IKM"
+            "non": {
+              "tous": [
+                {
+                  "ligne": "MDM"
+                },
+                {
+                  "ligne": "IK"
+                }
+              ]
+            }
           }
         ]
       },
-      "raison": "Es-tu le médecin le plus proche du patient ? Sinon, le remboursement ne dépasse pas l’indemnité calculée pour ce médecin, sauf pour le médecin traitant, dans la limite de 10 km en zone urbaine et de 30 km en zone rurale.",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-20-art-13-c-3",
-        "ameli-ngap-p-20-art-13-c-3-derogation"
-      ]
-    },
-    {
-      "id": "verification-ik-retour",
-      "type": "verification",
-      "si": {
-        "un": [
-          {
-            "ligne": "IK"
-          },
-          {
-            "ligne": "IKM"
-          }
-        ]
-      },
-      "raison": "Le retour fait-il la même distance que l’aller ? Le calcul le suppose.",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-19-art-13-c-1"
-      ]
-    },
-    {
-      "id": "verification-ik-remplacant",
-      "type": "verification",
-      "si": {
-        "un": [
-          {
-            "ligne": "IK"
-          },
-          {
-            "ligne": "IKM"
-          }
-        ]
-      },
-      "raison": "Remplaçant : la distance se compte-t-elle depuis le cabinet où tu remplaces ? Tu adoptes la situation du remplacé : lecture à confirmer.",
+      "raison": "Distance aller comptée depuis ton cabinet (si tu remplaces : celui du remplacé, lecture à confirmer), retour supposé égal. Si un généraliste exerce plus près du patient, la caisse ne rembourse pas plus que l’indemnité calculée pour lui, sauf pour le médecin traitant, dans la limite de 10 km en zone urbaine et de 30 km en zone rurale (NGAP, article 13 C).",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-20-art-13-c-3",
+        "ameli-ngap-p-20-art-13-c-3-derogation",
         "jo-convention-2024-06-04-p-9-art-10-4"
       ]
     },
     {
-      "id": "verification-ik-zone-montagne",
-      "type": "verification",
-      "si": {
-        "ligne": "IKM"
-      },
-      "raison": "Montagne : le texte ne dit pas si c’est le cabinet, le domicile du patient ou la route qui compte ; l’outil suit ta réponse sur le déplacement.",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-19-art-13-c",
-        "ameli-ngap-p-19-art-13-c-1",
-        "ameli-ngap-p-21-art-13-c-4",
-        "jo-convention-2024-06-04-p-128-art-80-3"
-      ]
-    },
-    {
-      "id": "verification-ik-plaine-cabinet-montagne",
+      "id": "verification-ik-distance-cabinet-montagne",
       "type": "verification",
       "si": {
         "tous": [
@@ -1615,14 +2809,33 @@
           }
         ]
       },
-      "raison": "Ton cabinet ou le domicile du patient est en zone de montagne, et le déplacement est compté en plaine (IK) : le texte ne dit pas quel point du trajet compte.",
+      "raison": "Distance aller comptée depuis ton cabinet (si tu remplaces : celui du remplacé, lecture à confirmer), retour supposé égal. Si un généraliste exerce plus près du patient, la caisse ne rembourse pas plus que l’indemnité calculée pour lui, sauf pour le médecin traitant, dans la limite de 10 km en zone urbaine et de 30 km en zone rurale (NGAP, article 13 C). Ton cabinet ou le domicile du patient est en zone de montagne, et le trajet est compté en plaine : le texte ne dit pas quel point du trajet compte.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-20-art-13-c-3",
+        "ameli-ngap-p-20-art-13-c-3-derogation",
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-21-art-13-c-4",
+        "ameli-ngap-p-29-art-14-2-5"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne",
+      "type": "verification",
+      "si": {
+        "ligne": "IKM"
+      },
+      "raison": "Montagne : le texte ne dit pas quel point du trajet compte (cabinet, domicile du patient, route) ; l’outil suit ta réponse.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-19-art-13-c",
         "ameli-ngap-p-19-art-13-c-1",
         "ameli-ngap-p-21-art-13-c-4",
-        "ameli-ngap-p-29-art-14-2-5"
+        "jo-convention-2024-06-04-p-128-art-80-3"
       ]
     },
     {
@@ -2119,7 +3332,7 @@
           }
         ]
       },
-      "raison": "À 80 ans : la VL de première visite se facture pour un patient en ALD ; sans ALD, « âgé de plus de 80 ans » se lit dès 80 ans ou à partir de 81 ans. Le texte se lit des deux façons.",
+      "raison": "À 80 ans, la VL de première visite est sûre si le patient est en ALD (NGAP, article 15.2.3 d). Sans ALD, seule la condition « âgé de plus de 80 ans » est en question : dès 80 ans ou à partir de 81 ans, le texte se lit des deux façons. L’outil ne l’ajoute donc pas.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -2399,6 +3612,7 @@
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a",
         "ameli-ngap-p-67-art-15-9-a-non-cumul",
         "jo-convention-2024-06-04-p-176-annexe-1-art-1-vl",

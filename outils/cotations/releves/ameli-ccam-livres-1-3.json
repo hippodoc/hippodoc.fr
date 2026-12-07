@@ -55,6 +55,15 @@
       "extrait": "1° L'indemnité due au professionnel de santé est calculée pour chaque déplacement à partir de son domicile professionnel et en fonction de la distance parcourue sous déduction d'un nombre de kilomètres fixé à 2 sur le trajet tant aller que retour. Cet abattement est réduit à 1 km en montagne et en haute montagne dont les zones sont définies par la Loi n°85-30 du 9 janvier 1985 relative au développement et à la protection de la montagne.",
       "version": "2026-11-16",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-4, X (l’arrêté du 27 mars 1972 modifié pour toutes les professions ; en-tête p. 168), article 11, titre et A jusqu’à « … noté sur la feuille de maladie. », p. 173 ; aucune date en marge du passage (la seule date de la page, 06/09/23, est en marge du « Cas particulier des sages-femmes »)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=173",
+      "extrait": "Article 11 -Actes multiples au cours de la même séance A. Actes effectués dans la même séance qu'une consultation Les honoraires de la consultation et de la visite ne se cumulent pas avec ceux d'autres actes exécutés au cours de la même séance, sauf exception prévue ci-dessous. Par extension, les majorations prévues à la NGAP ne peuvent pas être appliquées à des actes techniques figurant à la CCAM et les modificateurs prévus au chapitre 19.03 de la CCAM ne peuvent pas être appliqués aux actes relevant de la NGAP. Seul l'acte dont les honoraires sont les plus élevés est noté sur la feuille de maladie.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
     }
   ]
 }
