@@ -121,7 +121,7 @@ for (const url of urls) {
     }
   }
 
-  // Fil d'Ariane (§ 9.im) : « Accueil » s'écrivait `https://www.hippodoc.fr/` sur neuf pages et
+  // Fil d'Ariane (§ 9.in) : « Accueil » s'écrivait `https://www.hippodoc.fr/` sur neuf pages et
   // `https://www.hippodoc.fr` sur les autres. Un seul accueil, sa canonique (sans barre finale) ;
   // aucun maillon avec barre finale (politique d'URL). Cherché à toute profondeur (`@graph`,
   // tableau, `breadcrumb` d'un `WebPage`).
@@ -640,18 +640,19 @@ if (motsAccueil < MOTS_ACCUEIL_MIN) {
 // les ressources avec leur ligne d'explication, l'essai puis « Se connecter ».
 // Logo et bouton « Ressources » nommés en § 9.hw (1er décembre 2026) : ils
 // étaient les deux seuls contrôles de l'en-tête relevés sans nom stable.
+// § 9.il (7 décembre 2026) : Ressources remplacé par Outils gratuits et Blog.
 const MESURE_ENTETE_PIED = [
   'header : a | / | landing_nav_logo |  |  | Hippodoc',
   'header : a | /#sous-la-surface | landing_nav_comment_ca_marche |  |  | Comment ça marche',
   'header : a | /#parcours | landing_nav_pour_qui |  |  | Pour qui',
-  'header : a | /simulateur | landing_nav_simulateur |  |  | Simulateur',
   'header : a | /tarifs | landing_nav_pricing |  |  | Tarifs',
-  'header : button |  | landing_nav_resources |  |  | Ressources',
+  'header : button |  | landing_nav_outils |  |  | Outils gratuits',
+  'header : a | /simulateur | landing_nav_simulateur |  |  | Simulateur Super-Net Ce qu’il te reste vraiment, en 2 minutes',
+  'header : a | /guide-declarations | landing_resource_guide-declarations |  |  | Guide des déclarations 2035, 2042-C PRO, DSFU : la bonne case',
+  'header : a | /licence-remplacement | landing_resource_licence-remplacement |  |  | Licence de remplacement Ton conseil de l’Ordre, fac par fac',
   'header : a | /guide | landing_resource_guide-remplacant |  |  | Guide du remplaçant PDF offert : licence, contrat, cotisations',
-  'header : a | /guide-declarations | landing_resource_guide-declarations |  |  | Guide des déclarations 2035, 2042-C PRO et DSFU expliquées',
-  'header : a | /guide-declarations/calculette | landing_resource_calculette |  |  | Calculette fiscale Ta 2035 reportée en 2042-C PRO et DSFU',
-  'header : a | /blog | landing_resource_blog |  |  | Blog Conseils pour médecins remplaçants',
-  'header : a | /faq | landing_resource_faq |  |  | FAQ Toutes les réponses sur Hippodoc',
+  'header : a | /outils | landing_resource_outils |  |  | Tous les outils La calculette fiscale, et ceux qui arrivent',
+  'header : a | /blog | landing_resource_blog |  |  | Blog',
   'header : a | https://app.hippodoc.fr/auth | landing_login_header |  |  | Connexion',
   'header : a | https://app.hippodoc.fr/auth | landing_login_header_mobile |  |  | Connexion',
   'header : a | https://app.hippodoc.fr/auth?tab=signup |  | cta_signup_header |  | Essai gratuit 30j',
@@ -661,11 +662,11 @@ const MESURE_ENTETE_PIED = [
   'header : a | /#sous-la-surface | landing_mobile_nav_comment_ca_marche |  |  | Comment ça marche',
   'header : a | /#parcours | landing_mobile_nav_pour_qui |  |  | Pour qui',
   'header : a | /tarifs | landing_mobile_nav_pricing |  |  | Tarifs',
+  'header : a | /blog | landing_mobile_resource_blog |  |  | Blog',
+  'header : a | /guide-declarations | landing_mobile_resource_guide-declarations |  |  | Guide des déclarations 2035, 2042-C PRO, DSFU : la bonne case',
+  'header : a | /licence-remplacement | landing_mobile_resource_licence-remplacement |  |  | Licence de remplacement Ton conseil de l’Ordre, fac par fac',
   'header : a | /guide | landing_mobile_resource_guide-remplacant |  |  | Guide du remplaçant PDF offert : licence, contrat, cotisations',
-  'header : a | /guide-declarations | landing_mobile_resource_guide-declarations |  |  | Guide des déclarations 2035, 2042-C PRO et DSFU expliquées',
-  'header : a | /guide-declarations/calculette | landing_mobile_resource_calculette |  |  | Calculette fiscale Ta 2035 reportée en 2042-C PRO et DSFU',
-  'header : a | /blog | landing_mobile_resource_blog |  |  | Blog Conseils pour médecins remplaçants',
-  'header : a | /faq | landing_mobile_resource_faq |  |  | FAQ Toutes les réponses sur Hippodoc',
+  'header : a | /outils | landing_mobile_resource_outils |  |  | Tous les outils La calculette fiscale, et ceux qui arrivent',
   'header : a | https://app.hippodoc.fr/auth?tab=signup |  | cta_signup_header_mobile |  | Essai gratuit 30 jours',
   'header : a | https://app.hippodoc.fr/auth | landing_mobile_login |  |  | Se connecter',
   'footer : a | / | landing_footer_home |  |  | Hippodoc',
@@ -674,15 +675,17 @@ const MESURE_ENTETE_PIED = [
   'footer : a | https://www.instagram.com/hippodoc.fr/ | landing_footer_instagram |  |  | Instagram',
   'footer : a | /#sous-la-surface | landing_footer_comment-ca-marche |  |  | Comment ça marche',
   'footer : a | /#parcours | landing_footer_pour-qui |  |  | Pour qui',
-  'footer : a | /simulateur | landing_footer_simulateur |  |  | Simulateur Super-Net',
   'footer : a | /tarifs | landing_footer_tarifs |  |  | Tarifs',
-  'footer : a | /comparatif | landing_footer_comparatif |  |  | Comparatif des logiciels',
-  'footer : a | /guide-declarations | landing_footer_guide-declarations |  |  | Guide des déclarations',
-  'footer : a | /guide | landing_footer_guide-remplacant |  |  | Guide du remplaçant (PDF)',
-  'footer : a | /guide-declarations/calculette | landing_footer_calculette |  |  | Calculette fiscale',
-  'footer : a | /blog | landing_footer_blog |  |  | Blog',
   'footer : a | /faq | landing_footer_faq |  |  | FAQ',
+  'footer : a | /comparatif | landing_footer_comparatif |  |  | Comparatif des logiciels',
+  'footer : a | /simulateur | landing_footer_simulateur |  |  | Simulateur Super-Net',
+  'footer : a | /guide-declarations | landing_footer_guide-declarations |  |  | Guide des déclarations',
+  'footer : a | /guide-declarations/calculette | landing_footer_calculette |  |  | Calculette fiscale',
+  'footer : a | /licence-remplacement | landing_footer_licence-remplacement |  |  | Licence de remplacement',
+  'footer : a | /guide | landing_footer_guide-remplacant |  |  | Guide du remplaçant (PDF)',
+  'footer : a | /outils | landing_footer_outils |  |  | Tous les outils',
   'footer : a | /qui-sommes-nous | landing_footer_qui-sommes-nous |  |  | Qui sommes-nous ?',
+  'footer : a | /blog | landing_footer_blog |  |  | Blog',
   'footer : a | mailto:contact@hippodoc.fr | landing_footer_email |  |  | contact@hippodoc.fr',
   'footer : a | tel:+33756898961 | landing_footer_phone |  |  | 07 56 89 89 61',
   'footer : a | /mentions-legales | landing_footer_mentions-legales |  |  | Mentions légales',
@@ -1127,7 +1130,7 @@ const estRepereFaq = (signes, chiffresAdmis) =>
    Compte du 13 novembre 2026. Au-dessus (nouvel article, nouvelle question) : un
    avertissement, relever le plancher. En dessous : une erreur, ne l'abaisser que si la
    disparition est voulue. */
-const PLANCHER_FAQ = { pages: 100, questions: 601 };
+const PLANCHER_FAQ = { pages: 101, questions: 604 };
 /* Écarts connus entre l'écran et le schéma, déclarés un par un. Chaque passage sort un
    avertissement par exception ; une exception qui ne correspond plus à rien (page ou
    question disparue, texte qui n'est plus à l'écran) fait échouer le contrôle : on la
@@ -1530,6 +1533,23 @@ for (const [motif, message] of [
 const politique = readFileSync(resolve(dist, 'politique-confidentialite/index.html'), 'utf8');
 if (!politique.includes('data-mesure="refuser"') || !politique.includes('mesure-etat')) {
   fail("politique-confidentialite : le bouton d'opposition à la mesure d'audience est absent de la page rendue — l'exemption CNIL exige qu'il soit accessible");
+}
+
+/* 4 vicies. La calculette dit « Rien n'est envoyé » (MIGRATION.md § 9.im).
+   L'autocapture de PostHog envoie le texte de l'élément cliqué : un clic sur un
+   résultat envoyait son montant. `ph-sensitive` sur la racine de l'îlot (et sur
+   la liste des toasts, rendue hors de l'îlot, qui cite des montants) garde le
+   clic sans aucun texte. Sans elle, la phrase de la page redevient fausse. */
+const calculette = readFileSync(resolve(dist, 'guide-declarations/calculette/index.html'), 'utf8');
+if (/Rien n(?:'|&#39;|’)est envoyé/.test(calculette)) {
+  const racineCalc = calculette.match(/<section class="([^"]*\bcalc-ile\b[^"]*)"/)?.[1] ?? '';
+  if (!/\bph-sensitive\b/.test(racineCalc)) {
+    fail("/guide-declarations/calculette : la racine de l'îlot (.calc-ile) n'a plus `ph-sensitive` — l'autocapture enverrait les montants cliqués, la page dit « Rien n'est envoyé »");
+  }
+  const srcCalc = readFileSync(resolve(root, 'src/components/calculette/CalculetteApp.tsx'), 'utf8');
+  if (!/<Toaster\b[^>]*className="[^"]*\bph-sensitive\b/.test(srcCalc)) {
+    fail("CalculetteApp.tsx : le <Toaster> n'a plus `ph-sensitive` — un toast cite un montant calculé, la page dit « Rien n'est envoyé »");
+  }
 }
 
 /* 4 duodecies. Crisp ne se charge qu'au clic.
@@ -1946,6 +1966,145 @@ for (const url of urls) {
     if (width !== ogL || height !== ogH) {
       fail(`${url} : og:image déclarée ${ogL}×${ogH}, fichier réel ${width}×${height}`);
     }
+  }
+}
+/* 4 novodecies. La page des outils gratuits (MIGRATION.md § 9.il).
+   /outils range les outils par besoin, d'après le registre src/data/outils.ts : une ligne
+   (`<li data-outil data-etat>`) par outil, la carte du simulateur en tête. La page, son JSON-LD et
+   llms.txt doivent dire la même chose. Le contrôle échoue (message « outils : … ») si :
+     - /outils n'est pas dans le sitemap ;
+     - un élément `data-etat="en-ligne"` (lignes et carte du simulateur) n'a pas exactement un
+       lien `<a href>`, ou si ce lien ne mène pas à une page du sitemap ;
+     - une ligne `data-etat="en-preparation"` contient un lien : un outil qui n'existe pas encore
+       ne mène nulle part ; leur nombre n'est pas celui du registre (la clause passerait à vide) ;
+     - l'article outils-numeriques-indispensables-cabinet ne renvoie pas à /outils dans son corps ;
+     - l'ItemList du CollectionPage ne liste pas, dans l'ordre de la page, exactement les adresses
+       (absolues) des éléments en ligne ;
+     - le <main> n'a pas exactement un bouton jaune (`btn-brand`, celui du simulateur) ;
+     - un <a> ou un <button> du <main> n'a ni `data-ph` ni `data-track` ;
+     - llms.txt ne cite pas /outils (l'adresse seulement : le contrôle ne lit pas son texte) ;
+     - un article voisin d'un outil (`articlesVoisins` du registre) n'existe pas ;
+     - un lien de la liste « Outils gratuits » de l'en-tête (`.hd-res-menu a`), hors /outils,
+       n'a pas pour adresse celle d'un élément `data-etat="en-ligne"` de /outils (le menu ne
+       mène qu'à des outils en ligne), ou la liste ne mène pas à /outils. L'en-tête est le même
+       sur toutes les pages (« 4 quater bis ») : celui de /outils suffit ;
+     - le titre d'un lien de cette liste (`.hd-res-t`), ou le libellé d'un lien de la colonne
+       « Outils gratuits » du pied (introuvable : échec), hors /outils, ne commence pas par le titre
+       de la ligne (ou de la carte du simulateur) de /outils qui a la même adresse. */
+{
+  const avant = errors.length;
+  const fichierOutils = resolve(dist, 'outils/index.html');
+  if (!cheminsSitemap.has('/outils')) fail('outils : /outils absente du sitemap');
+  if (!existsSync(fichierOutils)) fail('outils : /outils n’est pas construite (dist/outils/index.html absent)');
+  else {
+    const html = readFileSync(fichierOutils, 'utf8');
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+    if (!main) fail('outils : /outils sans <main>');
+    // L'élément qui commence à `debut`, jusqu'à sa balise fermante (les éléments de même nom
+    // qu'il contient sont comptés).
+    const elementEntier = (h, debut) => {
+      const nom = h.slice(debut).match(/^<([a-z][a-z0-9-]*)/i)[1];
+      const jeton = new RegExp(`<(/?)${nom}\\b[^>]*>`, 'gi');
+      jeton.lastIndex = debut;
+      let profondeur = 0;
+      for (let m; (m = jeton.exec(h)); ) {
+        profondeur += m[1] ? -1 : 1;
+        if (profondeur === 0) return h.slice(debut, jeton.lastIndex);
+      }
+      return h.slice(debut);
+    };
+    const enLigne = [];
+    const hrefsEnLigne = new Set();
+    const titreDeLaPage = new Map(); // adresse → titre de la ligne (ou de la carte) de /outils
+    const net = (t) => texteDe(t).replace(/[\u00a0\u202f]/g, ' ').replace(/\s+/g, ' ').trim();
+    let enPreparation = 0;
+    for (const m of main.matchAll(/<([a-z][a-z0-9-]*)\b[^>]*\bdata-etat="([^"]*)"[^>]*>/gi)) {
+      const el = elementEntier(main, m.index);
+      const outil = m[0].match(/\bdata-outil="([^"]*)"/)?.[1] ?? '?';
+      if (m[2] === 'en-ligne') {
+        const liens = [...el.matchAll(/<a\b([^>]*)>/gi)];
+        const href = liens[0]?.[1].match(/\bhref="([^"]*)"/)?.[1];
+        if (liens.length !== 1 || !href) { fail(`outils : la ligne « ${outil} » (en ligne) a ${liens.length} lien(s), il en faut exactement un, avec son adresse`); continue; }
+        const chemin = href.replace(SITE, '').split(/[?#]/)[0].replace(/\/$/, '') || '/';
+        if (!cheminsSitemap.has(chemin)) fail(`outils : la ligne « ${outil} » mène à ${href}, qui n'est pas une page du sitemap`);
+        enLigne.push(`${SITE}${chemin === '/' ? '' : chemin}`);
+        hrefsEnLigne.add(href);
+        const titre = el.match(/<(?:a|h2)\b[^>]*\bclass="[^"]*\bou-(?:ligne|sim)-t\b[^"]*"[^>]*>([\s\S]*?)<\/(?:a|h2)>/i)?.[1];
+        if (!titre) fail(`outils : la ligne « ${outil} » n'a pas de titre (ou-ligne-t, ou-sim-t)`);
+        else titreDeLaPage.set(href, net(titre));
+      } else if (m[2] === 'en-preparation') {
+        enPreparation++;
+        if (/<a\b/i.test(el)) fail(`outils : la ligne « ${outil} » est en préparation et contient un lien`);
+      } else fail(`outils : la ligne « ${outil} » a un état inconnu (data-etat « ${m[2]} »)`);
+    }
+    if (!enLigne.length) fail('outils : aucun élément data-etat="en-ligne" dans la page');
+    const collection = ldDe(html).find((b) => b['@type'] === 'CollectionPage');
+    const liste = collection?.mainEntity;
+    const schema = [...(liste?.itemListElement ?? [])].sort((a, b) => a.position - b.position).map((e) => e.url);
+    if (liste?.['@type'] !== 'ItemList' || schema.join('\n') !== enLigne.join('\n') || (liste.numberOfItems !== undefined && liste.numberOfItems !== enLigne.length)) {
+      fail(`outils : l'ItemList du CollectionPage (${schema.join(', ') || 'vide'}) n'est pas la liste des outils en ligne de la page, dans son ordre (${enLigne.join(', ')})`);
+    }
+    const jaunes = (main.match(/\bclass="[^"]*\bbtn-brand\b[^"]*"/g) ?? []).length;
+    if (jaunes !== 1) fail(`outils : ${jaunes} bouton(s) jaune(s) (btn-brand) dans le <main>, il en faut un, celui du simulateur`);
+    for (const [balise, nom] of main.matchAll(/<(a|button)\b[^>]*>/gi)) {
+      if (!/\bdata-(?:ph|track)="[^"]+"/.test(balise)) fail(`outils : un <${nom}> du <main> sans data-ph ni data-track (${balise.slice(0, 100)})`);
+    }
+    const llmsTxt = existsSync(resolve(dist, 'llms.txt')) ? readFileSync(resolve(dist, 'llms.txt'), 'utf8') : '';
+    if (!llmsTxt.includes(`(${SITE}/outils)`)) fail(`outils : llms.txt ne cite pas (${SITE}/outils)`);
+    const registre = readFileSync(resolve(root, 'src/data/outils.ts'), 'utf8');
+    for (const [, bloc] of registre.matchAll(/articlesVoisins:\s*\[([^\]]*)\]/g)) {
+      for (const [, slug] of bloc.matchAll(/'([a-z0-9-]+)'/g)) {
+        if (!existsSync(resolve(root, 'src/content/blog', `${slug}.md`))) fail(`outils : src/data/outils.ts cite l'article voisin « ${slug} », qui n'existe pas`);
+      }
+    }
+    // Le nombre de lignes en préparation de la page est celui du registre : sans cela, un gabarit
+    // qui perdrait `data-etat="en-preparation"` ferait passer la clause « aucun lien » à vide.
+    const nbPrepRegistre = (registre.match(/\betat:\s*'en-preparation'/g) ?? []).length;
+    if (enPreparation !== nbPrepRegistre) fail(`outils : /outils a ${enPreparation} élément(s) data-etat="en-preparation", le registre src/data/outils.ts en compte ${nbPrepRegistre}`);
+    // L'article des outils de consultation renvoie à /outils, dans le corps (§ 9.il).
+    const fichierArticleOutils = resolve(dist, 'blog/outils-numeriques-indispensables-cabinet/index.html');
+    if (!existsSync(fichierArticleOutils)) fail('outils : l\'article outils-numeriques-indispensables-cabinet n\'est pas construit');
+    else {
+      const ha = readFileSync(fichierArticleOutils, 'utf8');
+      const debutCorps = ha.search(/<[a-z][a-z0-9-]*\b[^>]*\bdata-blog-zone="corps"/i);
+      const corps = debutCorps < 0 ? '' : elementEntier(ha, debutCorps);
+      if (!/<a\b[^>]*\bhref="\/outils"/i.test(corps)) fail('outils : l\'article outils-numeriques-indispensables-cabinet ne renvoie pas à /outils');
+    }
+    // La liste « Outils gratuits » de l'en-tête (§ 9.il) : des outils en ligne, puis /outils.
+    const debutMenu = html.search(/<div\b[^>]*\sclass="hd-res-menu\b/);
+    const liensMenu = debutMenu < 0 ? [] : [...elementEntier(html, debutMenu).matchAll(/<a\b[^>]*\shref="([^"]*)"/gi)].map((m) => m[1]);
+    if (!liensMenu.length) fail(`outils : la liste « Outils gratuits » de l'en-tête (.hd-res-menu) est introuvable ou sans lien`);
+    else {
+      if (!liensMenu.includes('/outils')) fail(`outils : la liste « Outils gratuits » de l'en-tête ne mène pas à /outils (${liensMenu.join(', ')})`);
+      for (const href of liensMenu.filter((h) => h !== '/outils')) {
+        if (!hrefsEnLigne.has(href)) fail(`outils : la liste « Outils gratuits » de l'en-tête mène à ${href}, qui n'est l'adresse d'aucun outil en ligne de /outils (${[...hrefsEnLigne].join(', ')})`);
+      }
+      // Les titres de la liste de l'en-tête reprennent ceux de /outils.
+      const menu = elementEntier(html, debutMenu);
+      for (const [, attrs, interieur] of menu.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+        const href = attrs.match(/\bhref="([^"]*)"/)?.[1];
+        if (!href || href === '/outils' || !titreDeLaPage.has(href)) continue;
+        const t = net(interieur.match(/<span\b[^>]*\bclass="hd-res-t"[^>]*>([\s\S]*?)<\/span>/i)?.[1] ?? '');
+        if (!t.startsWith(titreDeLaPage.get(href))) fail(`outils : l'en-tête titre ${href} « ${t} », /outils « ${titreDeLaPage.get(href)} » : le titre du menu doit commencer par celui de la page`);
+      }
+    }
+    // La colonne « Outils gratuits » du pied : mêmes outils, mêmes noms (le libellé peut les prolonger).
+    const debutColonne = html.search(/<h3\b[^>]*>\s*Outils gratuits\s*<\/h3>/i);
+    const finColonne = debutColonne < 0 ? -1 : html.indexOf('</ul>', debutColonne);
+    if (finColonne < 0) fail(`outils : la colonne « Outils gratuits » du pied est introuvable`);
+    else {
+      const colonne = html.slice(debutColonne, finColonne);
+      const liens = [...colonne.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
+      if (!liens.some((m) => /\bhref="\/outils"/.test(m[1]))) fail(`outils : la colonne « Outils gratuits » du pied ne mène pas à /outils`);
+      for (const [, attrs, interieur] of liens) {
+        const href = attrs.match(/\bhref="([^"]*)"/)?.[1];
+        if (!href || href === '/outils') continue;
+        const libelle = net(interieur);
+        if (!titreDeLaPage.has(href)) fail(`outils : la colonne « Outils gratuits » du pied mène à ${href} (« ${libelle} »), qui n'est l'adresse d'aucun outil en ligne de /outils`);
+        else if (!libelle.startsWith(titreDeLaPage.get(href))) fail(`outils : le pied libelle ${href} « ${libelle} », /outils « ${titreDeLaPage.get(href)} » : le libellé du pied doit commencer par le titre de la page`);
+      }
+    }
+    if (errors.length === avant) console.log(`Outils : ${enLigne.length} en ligne, ${enPreparation} en préparation, mêmes adresses dans la page, le JSON-LD et le menu`);
   }
 }
 /* 4 octodecies. Images de partage (MIGRATION.md § 9.ha) : chaque page du sitemap a la sienne

@@ -1,0 +1,332 @@
+---
+/**
+ * /outils — les outils gratuits d'Hippodoc, rangés par besoin (MIGRATION.md § 9.il ;
+ * conception : docs/superpowers/specs/2026-12-07-page-outils-menu-design.md, § 5).
+ * Tout vient du registre `src/data/outils.ts` : la carte du simulateur, puis un groupe par
+ * besoin qui a au moins un outil en ligne (une ligne par outil, avec sa preuve), puis la
+ * feuille de fin de liste (outils en préparation, suggestion, article des outils de
+ * consultation), les questions et la scène de fin. Zéro JS : des liens.
+ * La page ne vise pas la requête du simulateur (son titre ne le nomme pas) : elle range et
+ * relie. Un seul bouton jaune dans le <main>, celui du simulateur.
+ *
+ * Mesure (autocapture) : `outils_fil_accueil`, `outils_simulateur`, `outils_outil_<id>` par
+ * ligne, `outils_suggestion_chat` (ouvre le chat), `outils_article_outils_numeriques`,
+ * `outils_faq_equipe` ; l'essai porte `data-track="cta_signup_outils"` (entonnoirs `cta_signup_*`).
+ * `verify-site.mjs` (« 4 novodecies ») vérifie les lignes, leurs liens et l'ItemList.
+ *
+ * Habillage : `src/styles/outils.css` (servie à cette page seule), tout sous `.ou`, aucune
+ * classe utilitaire. Mascotte : sa copie de `src/assets/outils/` (jamais celle de
+ * `src/assets/partage/`, lue par chemin), affichée à partir de 1 024 px.
+ */
+import { getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import '@/styles/outils.css';
+import parIci from '@/assets/outils/mascotte-f-par-ici.webp';
+import { APP_URL, PRICING, SITE_URL } from '@/lib/site';
+import { DEMO_ANNEE, DEMO_SUPER_NET, euros, insecable } from '@/data/demoAccueil';
+import {
+  GROUPES,
+  OUTILS_EN_LIGNE,
+  OUTILS_EN_PREPARATION,
+  OUTILS_LAST_UPDATED_ISO,
+  SIMULATEUR,
+  outilsDuGroupe,
+} from '@/data/outils';
+
+const path = '/outils';
+const title = 'Outils gratuits du médecin\u00a0: impôts, cotisations, licence';
+const description =
+  'Simulateur Super-Net, calculette 2035, guide des déclarations, licence de remplacement fac par fac\u00a0: les outils gratuits d’Hippodoc, sans compte.';
+
+const groupes = GROUPES.map((g) => ({ ...g, outils: outilsDuGroupe(g.id) })).filter((g) => g.outils.length > 0);
+
+/* L'article des outils de consultation : son titre (« 15 outils… ») vient de son frontmatter. */
+const ARTICLE_OUTILS = 'outils-numeriques-indispensables-cabinet';
+const articleOutils = await getEntry('blog', ARTICLE_OUTILS);
+if (!articleOutils) throw new Error(`/outils : l'article ${ARTICLE_OUTILS} n'existe plus`);
+/* Le lien se lit « Les {titre} » : le titre doit commencer par le nombre d'outils. */
+if (!/^\d+ outils\b/.test(articleOutils.data.title)) {
+  throw new Error(`/outils : le titre de l'article ${ARTICLE_OUTILS} (« ${articleOutils.data.title} ») ne commence plus par « <nombre> outils » : le texte du lien « Les … » de /outils est à revoir`);
+}
+
+/* Questions : la troisième commence par un lien (l'équipe) ; le schéma en garde le texte seul. */
+const faq: { question: string; lien?: { href: string; ph: string; texte: string }; suite: string }[] = [
+  {
+    question: 'Ces outils sont-ils vraiment gratuits\u00a0?',
+    suite: 'Oui, et sans compte\u00a0: rien à créer, rien à installer. Le logiciel Hippodoc t’est proposé après le résultat, jamais avant.',
+  },
+  {
+    question: 'D’où viennent les chiffres\u00a0?',
+    suite:
+      'Des sources officielles\u00a0: URSSAF, CARMF, impots.gouv.fr, BOFiP, Légifrance et les conseils de l’Ordre. Le simulateur, le guide des déclarations, les fiches de licence et le guide du remplaçant disent quand ils ont été vérifiés pour la dernière fois.',
+  },
+  {
+    question: 'Qui fait ces outils\u00a0?',
+    lien: { href: '/qui-sommes-nous', ph: 'outils_faq_equipe', texte: 'L’équipe d’Hippodoc' },
+    suite: ', fondée par un médecin remplaçant. Les outils partent des questions que les médecins nous posent.',
+  },
+];
+
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${SITE_URL}${path}`,
+  name: title,
+  description,
+  inLanguage: 'fr-FR',
+  dateModified: OUTILS_LAST_UPDATED_ISO,
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: OUTILS_EN_LIGNE.length,
+    itemListElement: OUTILS_EN_LIGNE.map((o, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${SITE_URL}${o.href}`,
+      name: o.titre,
+    })),
+  },
+};
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Outils gratuits', item: `${SITE_URL}${path}` },
+  ],
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((q) => ({
+    '@type': 'Question',
+    name: q.question,
+    acceptedAnswer: { '@type': 'Answer', text: `${q.lien?.texte ?? ''}${q.suite}` },
+  })),
+};
+
+/* Icônes des outils : traits ronds, comme les chevrons de l'en-tête. Un outil en ligne sans
+   icône arrête la construction. */
+const trace = (d: string) =>
+  `<svg class="ou-ic" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICONES: Record<string, string> = {
+  // Un cadran et son aiguille.
+  simulateur: trace('<path d="M4.5 18a8.5 8.5 0 1 1 15 0"/><path d="m12 14 3.5-4"/><circle cx="12" cy="14" r="1"/>'),
+  // Une toque de diplômé.
+  licence: trace('<path d="M2 9.5 12 5l10 4.5L12 14z"/><path d="M6 11.3V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.7"/><path d="M22 9.5V14"/>'),
+  // Un livre ouvert.
+  'guide-remplacant': trace('<path d="M12 7c-1.8-1.3-4.5-2-8-2v13c3.5 0 6.2.7 8 2 1.8-1.3 4.5-2 8-2V5c-3.5 0-6.2.7-8 2z"/><path d="M12 7v13"/>'),
+  // Une loupe sur une feuille.
+  'guide-declarations': trace('<path d="M10 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6l5 5v2"/><path d="M13 3v5h5"/><circle cx="15.5" cy="15.5" r="3"/><path d="m17.7 17.7 2.8 2.8"/>'),
+  // Une calculette.
+  calculette: trace('<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="3.5" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/>'),
+};
+for (const o of OUTILS_EN_LIGNE) if (!ICONES[o.id]) throw new Error(`/outils : l'outil « ${o.id} » n'a pas d'icône`);
+const chevron =
+  '<svg class="ou-chev" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+
+/* Ce qui tient ensemble, sans changer un caractère du texte (`<span class="nb">`, un bloc en
+   ligne : il passe entier à la ligne suivante, et ne se coupe que s'il est plus large qu'elle).
+   Une preuve à points médians : chaque partie avec son « · » (une ligne ne commence jamais par
+   « · »). Ailleurs : une date (« 22 novembre 2026 »), « 2042-C PRO », un mot à traits d'union
+   (« e-mail », sinon coupé au trait d'union), un nombre et le mot qui le suit (« 2 minutes »),
+   avec la ponctuation qui les suit (un bloc en ligne la laissait commencer la ligne suivante). */
+const MOIS = 'janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre';
+const TENIR = new RegExp(`(?:\\d{1,2} (?:${MOIS}) \\d{4}|2042-C PRO|[\\wÀ-ÿ’]+(?:-[\\wÀ-ÿ’]+)+|\\d+ [\\wÀ-ÿ’]+)[.,;)]*`, 'g');
+function tenir(texte: string): { t: string; nb: boolean }[] {
+  if (texte.includes(' · ')) {
+    const parties = texte.split(' · ');
+    return parties.flatMap((t, i) => (i < parties.length - 1 ? [{ t: `${t} ·`, nb: true }, { t: ' ', nb: false }] : [{ t, nb: true }]));
+  }
+  const morceaux: { t: string; nb: boolean }[] = [];
+  let i = 0;
+  for (const m of texte.matchAll(TENIR)) {
+    if (m.index > i) morceaux.push({ t: texte.slice(i, m.index), nb: false });
+    morceaux.push({ t: m[0], nb: true });
+    i = m.index + m[0].length;
+  }
+  if (i < texte.length) morceaux.push({ t: texte.slice(i), nb: false });
+  return morceaux;
+}
+
+/* L'aperçu du simulateur : le compte fictif de l'accueil (src/data/demoAccueil.ts). La barre
+   montre le poids de chaque part (les couleurs des parts de l'accueil, `rang` 1 à 3). */
+const parts = [
+  { nom: 'URSSAF', montant: DEMO_ANNEE.urssaf, rang: 1 },
+  { nom: 'CARMF', montant: DEMO_ANNEE.carmf, rang: 2 },
+  { nom: 'Impôts', montant: DEMO_ANNEE.impots, rang: 3 },
+];
+
+/* La mascotte : elle, « par ici », vers le titre (décor, à partir de 1 024 px). Mêmes largeurs
+   et mêmes formats que celle de /tarifs. */
+const [mascotteAvif, mascotteWebp] = await Promise.all(
+  (['avif', 'webp'] as const).map((format) => getImage({ src: parIci, format, width: 375, widths: [250, 375, 500] }))
+);
+---
+
+<BaseLayout {title} {description} {path} jsonLd={[collectionSchema, breadcrumbSchema, faqSchema]} bodyClass="da-fond">
+  <Fragment slot="head">
+    <meta name="theme-color" content="#C9DEFF" />
+  </Fragment>
+  <Header />
+  <main class="ou">
+    <section class="ou-tete da-bloc">
+      <div class="wrap">
+        <nav aria-label="Fil d'Ariane" class="ou-fil">
+          <ol role="list">
+            <li><a href="/" data-ph="outils_fil_accueil">Accueil</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page">Outils gratuits</li>
+          </ol>
+        </nav>
+        <div class="ou-intro">
+          {/* Chaque point médian reste avec le mot qui le précède : sur deux lignes (320 px), aucune
+               ne commence par « · ». Le texte ne change pas. */}
+          <p class="ou-pastille"><span class="nb">Gratuits ·</span> <span class="nb">sans compte ·</span> <span class="nb">sources officielles</span></p>
+          <h1 class="aff">Tes outils <span class="ou-h1-de">de médecin,</span> gratuits et au même endroit</h1>
+          <p class="lead">
+            Cotisations, impôts, déclarations, licence de remplacement&nbsp;: des outils conçus par un médecin, pour les internes, les
+            remplaçants et les installés.
+          </p>
+        </div>
+      </div>
+      {/* Elle montre le titre, rognée par la feuille sable qui remonte sur le ciel. */}
+      <picture class="ou-mascotte">
+        <source type="image/avif" srcset={mascotteAvif.srcSet.attribute} sizes="260px" />
+        <img src={mascotteWebp.src} srcset={mascotteWebp.srcSet.attribute} sizes="260px" alt="" width={mascotteWebp.attributes.width} height={mascotteWebp.attributes.height} loading="lazy" decoding="async" />
+      </picture>
+    </section>
+
+    <section class="band ou-sable da-bloc">
+      <div class="wrap">
+        <div class="ou-sim" data-outil={SIMULATEUR.id} data-etat="en-ligne">
+          <div class="ou-sim-txt">
+            <p class="ou-sim-sur"><Fragment set:html={ICONES[SIMULATEUR.id]} /> Le plus utilisé</p>
+            {/* « Super-Net » ne se coupe pas au trait d'union (la police n'a pas de trait d'union
+                 insécable), comme dans accueil/Guides.astro. */}
+            <h2 class="ou-sim-t">{SIMULATEUR.titre.split('Super-Net').map((m, i) => <Fragment>{i > 0 && <span class="nb">Super-Net</span>}{m}</Fragment>)}</h2>
+            <p class="ou-sim-p">{tenir(SIMULATEUR.phrase).map((m) => (m.nb ? <span class="nb">{m.t}</span> : m.t))}</p>
+            {/* La preuve sous le bouton : sur téléphone, le bouton reste dans le premier écran
+                 (390 × 844, bannière cookies affichée). */}
+            <a href={SIMULATEUR.href} class="btn btn-brand" data-ph="outils_simulateur">Lancer le simulateur</a>
+            <p class="ou-preuve">{tenir(SIMULATEUR.preuve!).map((m) => (m.nb ? <span class="nb">{m.t}</span> : m.t))}</p>
+          </div>
+          {/* Ce que fait l'outil : l'encaissé, ses trois parts (une barre à leur poids), puis le
+               Super-Net, qui sort de l'eau devant le soleil. Sous 640 px, le Super-Net seul. */}
+          <div class="ou-sim-apercu" aria-hidden="true">
+            <div class="ou-sim-releve">
+              <p class="ou-sim-encaisse">
+                <span class="ou-sim-l">Encaissé en {DEMO_ANNEE.an}</span>{' '}
+                <span class="ou-sim-m">{insecable(euros(DEMO_ANNEE.encaisse))}</span>
+              </p>
+              <span class="ou-sim-barre">
+                {parts.map((p) => <i class={`ou-p${p.rang}`} style={`flex-grow:${p.montant}`}></i>)}
+              </span>
+              <ul class="ou-sim-parts" role="list">
+                {parts.map((p) => (
+                  <li class={`ou-p${p.rang}`}>
+                    <span class="ou-sim-l">{p.nom}</span>{' '}<span class="ou-sim-m">{insecable(euros(p.montant))}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="ou-sim-scene">
+              <span class="ou-sim-soleil"></span>
+              <p class="ou-sim-net">
+                <span class="ou-sim-l">Super-Net</span>{' '}
+                <span class="ou-sim-m">{insecable(euros(DEMO_SUPER_NET))}</span>
+              </p>
+            </div>
+            <span class="ou-sim-eau"></span>
+          </div>
+        </div>
+
+        {groupes.map((g) => (
+          <section class="ou-groupe" aria-labelledby={`groupe-${g.id}`}>
+            <h2 id={`groupe-${g.id}`}>{g.titre}</h2>
+            <p class="ou-groupe-l">{g.ligne}</p>
+            <ul class="ou-feuille" role="list">
+              {g.outils.map((o) => (
+                <li class="ou-ligne" data-outil={o.id} data-etat="en-ligne">
+                  <Fragment set:html={ICONES[o.id]} />
+                  <div class="ou-ligne-txt">
+                    <a class="ou-ligne-t" href={o.href} data-ph={`outils_outil_${o.id}`}>{o.titre}</a>
+                    <p class="ou-ligne-p">{tenir(o.phrase).map((m) => (m.nb ? <span class="nb">{m.t}</span> : m.t))}</p>
+                    <p class="ou-preuve">{tenir(o.preuve!).map((m) => (m.nb ? <span class="nb">{m.t}</span> : m.t))}</p>
+                  </div>
+                  <Fragment set:html={chevron} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+        {/* Une seule feuille : les outils en préparation, puis la suggestion et l'article. */}
+        <section class="ou-fin-liste" aria-labelledby="en-preparation">
+          <h2 id="en-preparation">En préparation</h2>
+          <div class="ou-fin-feuille">
+            <ul class="ou-prep" role="list">
+              {OUTILS_EN_PREPARATION.map((o) => (
+                <li class="ou-ligne ou-ligne-prep" data-outil={o.id} data-etat="en-preparation">
+                  <div class="ou-ligne-txt">
+                    <p class="ou-ligne-t">{o.titre}</p>
+                    <p class="ou-ligne-p">{tenir(o.phrase).map((m) => (m.nb ? <span class="nb">{m.t}</span> : m.t))}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div class="ou-fin-bloc">
+              <p class="ou-fin-t">Il te manque un outil&nbsp;?</p>
+              <p class="ou-fin-p">Dis-nous lequel&nbsp;: on construit les suivants d’après ce que les médecins nous demandent.</p>
+              <a class="ou-fin-lien" href="mailto:contact@hippodoc.fr" data-ouvre-chat data-ph="outils_suggestion_chat">Dis-le-nous</a>
+            </div>
+            <div class="ou-fin-bloc">
+              <p class="ou-fin-t">Tu cherches des outils pour tes consultations&nbsp;?</p>
+              <a class="ou-fin-lien" href={`/blog/${ARTICLE_OUTILS}`} data-ph="outils_article_outils_numeriques">Les {articleOutils.data.title}</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="band ou-ciel da-bloc" aria-labelledby="questions">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 id="questions">Questions fréquentes</h2>
+        </div>
+        <div class="ou-faq">
+          {faq.map((q) => (
+            <details class="qa">
+              <summary>
+                <span class="qa-t">{q.question}</span>
+                <svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg>
+              </summary>
+              <div class="qa-in"><p>{q.lien && <a href={q.lien.href} data-ph={q.lien.ph}>{q.lien.texte}</a>}{q.suite}</p></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="fin da-bloc">
+      <div class="wrap fin-copy">
+        <h2>Et pour tout le reste, il y a Hippodoc</h2>
+        <p class="lead">
+          Tes journées, tes rétrocessions, tes factures&nbsp;: Hippodoc calcule URSSAF, CARMF et impôts au fil de l’année, et te montre ce
+          qu’il te reste.
+        </p>
+        <a href={`${APP_URL}/auth?tab=signup`} data-track="cta_signup_outils" class="btn btn-line">Essayer {PRICING.trialDays} jours gratuits</a>
+      </div>
+      {/* Décor : le soleil de l'accueil se lève sur l'eau du pied de page. */}
+      <div class="horizon" aria-hidden="true">
+        <span class="sun"></span>
+        <span class="wave w3"></span>
+        <span class="wave w4"></span>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

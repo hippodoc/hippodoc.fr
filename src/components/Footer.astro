@@ -11,12 +11,17 @@ import regionIdf from '@/assets/accueil/partenaires/region-idf.png';
  * phase 5a (MIGRATION.md § 9.ed). Il n'y a plus de copie à tenir en double.
  * Rangé par intention depuis § 9.gj (le modèle des pieds de Linear, Notion,
  * Indy) : la marque (logo, phrase, réseaux, soutiens), trois colonnes
- * (« Produit », « Ressources », « À propos »), puis une bande en petit pour les
- * pages légales, « Préférences cookies » et le ©. Avant : une seule colonne de
- * seize liens où se mêlaient outils, blog, entreprise et pages légales, trois
- * articles qui semblaient des sous-parties du comparatif, et le téléphone et
- * l'e-mail donnés deux fois. L'adresse du siège n'y est plus : elle est dans
+ * (« Produit », « Outils gratuits », « À propos »), puis une bande en petit pour
+ * les pages légales, « Préférences cookies » et le ©. Avant : une seule colonne
+ * de seize liens où se mêlaient outils, blog, entreprise et pages légales,
+ * trois articles qui semblaient des sous-parties du comparatif, et le téléphone
+ * et l'e-mail donnés deux fois. L'adresse du siège n'y est plus : elle est dans
  * les mentions légales.
+ * Depuis § 9.il (7 décembre 2026), « Outils gratuits » remplace « Ressources »,
+ * du même mot que la liste de l'en-tête : les outils en ligne, puis « Tous les
+ * outils » (/outils). Au-delà de sept liens, n'y garder que les plus utilisés
+ * et « Tous les outils ». La FAQ passe dans « Produit », le blog dans
+ * « À propos ».
  * Chaque lien porte un `data-ph="landing_footer_*"` (les liens de colonnes n'en
  * avaient pas : ils n'étaient pas mesurés). `landing_footer_phone` et
  * `landing_footer_email` passent des pastilles rondes aux lignes d'« À propos »
@@ -45,25 +50,27 @@ const colonnes = [
     liens: [
       { href: '/#sous-la-surface', label: 'Comment ça marche', ph: 'landing_footer_comment-ca-marche' },
       { href: '/#parcours', label: 'Pour qui', ph: 'landing_footer_pour-qui' },
-      { href: '/simulateur', label: 'Simulateur Super-Net', ph: 'landing_footer_simulateur' },
       { href: '/tarifs', label: 'Tarifs', ph: 'landing_footer_tarifs' },
+      { href: '/faq', label: 'FAQ', ph: 'landing_footer_faq' },
       { href: '/comparatif', label: 'Comparatif des logiciels', ph: 'landing_footer_comparatif' },
     ],
   },
   {
-    titre: 'Ressources',
+    titre: 'Outils gratuits',
     liens: [
+      { href: '/simulateur', label: 'Simulateur Super-Net', ph: 'landing_footer_simulateur' },
       { href: '/guide-declarations', label: 'Guide des déclarations', ph: 'landing_footer_guide-declarations' },
-      { href: '/guide', label: 'Guide du remplaçant (PDF)', ph: 'landing_footer_guide-remplacant' },
       { href: '/guide-declarations/calculette', label: 'Calculette fiscale', ph: 'landing_footer_calculette' },
-      { href: '/blog', label: 'Blog', ph: 'landing_footer_blog' },
-      { href: '/faq', label: 'FAQ', ph: 'landing_footer_faq' },
+      { href: '/licence-remplacement', label: 'Licence de remplacement', ph: 'landing_footer_licence-remplacement' },
+      { href: '/guide', label: 'Guide du remplaçant (PDF)', ph: 'landing_footer_guide-remplacant' },
+      { href: '/outils', label: 'Tous les outils', ph: 'landing_footer_outils' },
     ],
   },
   {
     titre: 'À propos',
     liens: [
       { href: '/qui-sommes-nous', label: 'Qui sommes-nous\u00a0?', ph: 'landing_footer_qui-sommes-nous' },
+      { href: '/blog', label: 'Blog', ph: 'landing_footer_blog' },
       { href: 'mailto:contact@hippodoc.fr', label: 'contact@hippodoc.fr', ph: 'landing_footer_email' },
       { href: 'tel:+33756898961', label: '07 56 89 89 61', ph: 'landing_footer_phone', nb: true },
     ],

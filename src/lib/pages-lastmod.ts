@@ -33,7 +33,7 @@ export const GUIDE_SOUS_PAGES_LAST_UPDATED_ISO = '2026-08-23';
 /** /guide-declarations/calculette : dernier changement de son contenu, la page ou l'îlot
  *  (libellés des cases CE, CN et CI, aides, forfaits du secteur 1, règle des 34 %), mis en
  *  ligne le 25 novembre 2026 (MIGRATION.md § 9.hr). Prouvé par construction : le `<main>`
- *  du HTML change ce jour-là, et pas depuis (§ 9.im). À relever quand un texte de la page ou
+ *  du HTML change ce jour-là, et pas depuis (§ 9.in). À relever quand un texte de la page ou
  *  de l'îlot, ou un calcul du moteur, change ; jamais pour un habillage. */
 export const CALCULETTE_LAST_UPDATED_ISO = '2026-11-25';
 
@@ -68,6 +68,11 @@ export const TARIFS_LAST_UPDATED_ISO = '2026-11-15';
  *  simulateur est revérifié, jamais à la date d'un simple habillage. */
 export const SIMULATEUR_LAST_UPDATED_ISO = '2026-11-22';
 
+/** /outils (les outils gratuits, rangés par besoin : MIGRATION.md § 9.il) : date du dernier
+ *  changement de la liste des outils (registre `src/data/outils.ts`) ou du texte de la page,
+ *  jamais celle d'une construction. Page créée le 7 décembre 2026. */
+export const OUTILS_LAST_UPDATED_ISO = '2026-12-07';
+
 export const STATIC_LASTMOD: Record<string, string> = {
   '/guide-declarations': GUIDE_DECLARATIONS_LAST_UPDATED_ISO,
   '/guide-declarations/dsfu-pamc': GUIDE_SOUS_PAGES_LAST_UPDATED_ISO,
@@ -83,4 +88,5 @@ export const STATIC_LASTMOD: Record<string, string> = {
   '/faq': FAQ_LAST_UPDATED_ISO,
   '/tarifs': TARIFS_LAST_UPDATED_ISO,
   '/simulateur': SIMULATEUR_LAST_UPDATED_ISO,
+  '/outils': OUTILS_LAST_UPDATED_ISO,
 };

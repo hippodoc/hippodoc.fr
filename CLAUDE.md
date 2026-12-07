@@ -55,7 +55,8 @@ l'accueil (MIGRATION.md § 9.eb), l'en-tête, le pied, la police, la bannière c
 bulle de chat (phase 5a, § 9.ed), `/tarifs`, `/faq`, `/qui-sommes-nous` et `/essai`
 (5b, § 9.ee), `/blog`, les pages de série (retirées en § 9.fq) et les 48 articles
 (5c, § 9.ej ; refaits en § 9.fj à 9.fl), `/simulateur` (§ 9.ek), le guide des déclarations
-et la calculette (§ 9.el), `/guide`, `/comparatif`, les quatre pages légales et la 404 (§ 9.em). Une nouvelle page se fait dans la DA, sans
+et la calculette (§ 9.el), `/guide`, `/comparatif`, les quatre pages légales et la 404 (§ 9.em),
+puis la licence de remplacement (§ 9.ia) et `/outils` (§ 9.il). Une nouvelle page se fait dans la DA, sans
 classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
 
 - **Feuille** : `src/styles/da.css` (police, jetons, `.btn`, `.wrap`, feuilles `.band`,
@@ -73,33 +74,74 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   (`MESURE_ENTETE_PIED`), vérifie sur chaque page du build les mêmes liens que sur
   l'accueil et le micro-script du tiroir une seule fois après le pied ; une page sans
   en-tête se déclare dans `PAGES_SANS_ENTETE`.
-  Contenu (§ 9.gj, d'après les clics de 90 jours) : menu « Comment ça marche »,
-  « Pour qui » (ancres de l'accueil), « Simulateur », « Tarifs » (page /tarifs), puis
-  « Ressources » (guide du remplaçant, guide des déclarations, calculette, blog, FAQ :
-  un titre et une ligne d'explication, sur ordinateur comme dans le tiroir).
-  Tiroir (§ 9.gk), sous 960 px : en haut, la copie de la pastille (le mot au même
+  Contenu (§ 9.il, 7 décembre 2026 ; avant, « Ressources » de § 9.gj) : barre
+  « Comment ça marche », « Pour qui » (ancres de l'accueil), « Tarifs » (page /tarifs),
+  le bouton « Outils gratuits » et sa liste, puis « Blog » (`hd-mot`). La liste, dans cet
+  ordre, un titre et une ligne d'explication par lien : Simulateur Super-Net, Guide des
+  déclarations, Licence de remplacement, Guide du remplaçant, puis « Tous les outils »
+  (/outils : sous un filet, en couleur de marque, avec son chevron ; son explication nomme
+  la calculette). Elle s'ouvre sous son bouton, ses titres alignés sur le mot « Outils ».
+  Elle s'écrit à la main dans `Header.astro` (`outilsItems` : les titres du registre de
+  /outils, des explications plus courtes que ses phrases, et mesurées) ; `verify-site.mjs` (« 4 novodecies ») vérifie que
+  chacun de ses liens, hors /outils, mène à un outil en ligne de /outils. La FAQ et la
+  calculette ne sont plus dans l'en-tête : la FAQ reste dans le pied et sur /tarifs, la
+  calculette dans le pied, les pages du guide des déclarations et /outils.
+  Fermée, la liste n'est que transparente et sans clic (`opacity: 0`,
+  `pointer-events: none`), jamais masquée par `visibility` : un lecteur d'écran qui lit à
+  la flèche atteint ses liens, et le focus de l'un d'eux l'ouvre (survol et
+  `:focus-within`). Limites connues, sans script : Échap ne la ferme pas, et la recherche
+  dans la page trouve son texte quand elle est fermée ; WebKitGTK la fond de 1 à 0 au
+  premier chargement à froid (déjà le cas de « Ressources »).
+  Repli décidé (§ 9.il) : si les clics vers /simulateur depuis les autres pages du site,
+  sur ordinateur (tout lien dont l'adresse est /simulateur ; base de 110 en 30 jours,
+  relevée le 7 décembre 2026), tombent à 88 ou moins (− 20 %) sur les 30 jours qui
+  suivent la mise en ligne, avec les simulations sur ordinateur en baisse aussi,
+  « Simulateur » reprend dans la barre la place de « Pour qui » et quitte la liste
+  (mesuré : il tient, 15 px d'air à 960 px). Si la mise en ligne a lieu après le
+  7 décembre 2026, la base se relève le jour même (requête en § 9.il) et le seuil se
+  recalcule (− 20 % de la nouvelle base). Ce chiffre ne se lit pas par le référent
+  (`$referrer`) : posthog-js garde le premier référent de la visite (souvent Google).
+  Tiroir (§ 9.gk, § 9.il), sous 960 px : en haut, la copie de la pastille (le mot au même
   endroit, la croix exactement à la place du bouton du menu, mêmes marges
   intérieures aux paliers de 340 et 360 px) ; la carte du simulateur (ciel et soleil) ;
-  « Comment ça marche », « Pour qui », « Tarifs » dans une feuille à lignes ; les
-  ressources dans une seconde ; en bas, « Essai gratuit 30 jours » sur toute la largeur
+  « Comment ça marche », « Pour qui », « Tarifs », « Blog » dans une feuille à lignes ;
+  l'étiquette « Outils gratuits », puis les autres liens de la liste, dans son ordre et
+  avec leur explication, dans une seconde (la liste de l'ordinateur et cette seconde
+  feuille se tirent de `outilsItems` ; la première feuille, de `navItems` et « Blog ») ;
+  en bas, « Essai gratuit 30 jours » sur toute la largeur
   et « Déjà un compte ? Se connecter » (sur une ligne quand la fenêtre fait moins de
   520 px de haut). Sous 600 px, la pastille s'ouvre vers le bas (`clip-path` de la forme
   de la pastille à la feuille entière, 10 et 12 px de voile autour) ; de 600 à 959 px,
   un panneau à droite de 400 px au plus. Le milieu défile seul, un fondu au-dessus de la
-  bande du bas le signale ; à 390 × 844, tout tient sans défiler (ne pas l'allonger sans
-  le remesurer).
+  bande du bas le signale ; à 390 × 844, tout tient sans défiler (11 px de marge depuis
+  § 9.il ; ne pas l'allonger sans le remesurer).
   Connexion : en toutes lettres à partir de 600 px ; de 360 à 599 px, une pastille ronde
   à l'icône de compte (`landing_login_header_mobile`), la place prise sur les marges de
   360 à 389 px ; sous 360 px, dans le tiroir seulement. De 960 à 1 179 px, écarts de
-  20 px et corps de 15 px (cinq entrées ; 18 px d'air de chaque côté du menu à 960 px).
+  20 px et corps de 15 px (cinq entrées ; 24 px d'air de chaque côté de la barre à
+  960 px, police chargée, 35 px police bloquée).
   Un libellé d'un seul mot porte `hd-mot` (il ne rétrécit pas : la largeur minimale de
-  44 px remplace celle du contenu). Page en cours : `aria-current="page"` et couleur de
-  marque, soulignée en contrastes forcés. Pied : la marque, trois colonnes (« Produit »,
-  « Ressources », « À propos »), une bande légale ; la marque passe à gauche des
+  44 px remplace celle du contenu). Page en cours : `aria-current="page"` sur le lien de
+  la page exacte, et couleur de marque, soulignée en contrastes forcés ; le bouton
+  « Outils gratuits » prend `is-current` sur les pages de sa liste et leurs sous-pages,
+  tirées de `outilsItems` (un outil qui quitte la liste ne le colore plus), le lien
+  « Blog » sur les articles et les pages de thème. Pied : la marque, trois colonnes
+  (« Produit » : Comment ça marche, Pour qui, Tarifs, FAQ, Comparatif des logiciels ;
+  « Outils gratuits », du même mot que la liste : Simulateur Super-Net, Guide des
+  déclarations, Calculette fiscale, Licence de remplacement, Guide du remplaçant (PDF),
+  Tous les outils, et au-delà de sept liens, seulement les plus utilisés et « Tous les
+  outils » ; « À propos » : Qui sommes-nous ?, Blog, e-mail, téléphone), une bande
+  légale ; la marque passe à gauche des
   colonnes à partir de 1 180 px seulement (en dessous, elle n'avait pas la place de la
   plaque des soutiens). Tout lien du pied porte un `data-ph="landing_footer_*"`.
+  Un lien qui change de place garde son `data-ph` (séries PostHog continues ; § 9.il
+  liste les séries arrêtées, déplacées et créées).
   Un lien ajouté à l'en-tête ou au pied : le mesurer à 320, 360, 390, 600, 960, 1 024 et
   1 180 px, police chargée et bloquée, et avec l'espacement de texte agrandi (WCAG 1.4.12).
+  Avec l'espacement agrandi, le critère est tenu (les libellés de plusieurs mots passent
+  sur deux lignes dans la pastille, rien ne se perd ni ne se chevauche), mais pas « une
+  ligne par libellé », déjà avant § 9.il (il manque 140 px à 960 px, 159 avant) : ce
+  n'est pas une régression, c'est un chantier possible.
   ⚠️ À l'écran, l'en-tête est tenu à la fenêtre (`position: fixed` sous `@media screen`,
   § 9.ev), pas collé dans le flux : ne pas le remettre en `sticky`. Un élément collé dont
   un contrôle se trouve dans la bande de `scroll-padding-top` fait remonter la page à
@@ -256,9 +298,9 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
 - ⚠️ **Pièges du moteur de Safari** (§ 9.ep, § 9.eq). Le site se conçoit dans Chromium : ces
   écarts ne s'y voient pas, ils se vérifient dans WebKit (« Vérification avant push »).
   Un cadre `aspect-ratio` posé hors du flux (`position: absolute`) y prend la hauteur de
-  son contenu : lui donner `min-height: 0` (les six cadres de mascotte : `/faq` deux
-  fois, `/tarifs`, accueil, `/simulateur`, `/guide-declarations` ; un nouveau cadre de ce
-  genre le reçoit d'office).
+  son contenu : lui donner `min-height: 0` (les sept cadres de mascotte : `/faq` deux
+  fois, `/tarifs`, accueil, `/simulateur`, `/guide-declarations`, `/outils` ; un nouveau
+  cadre de ce genre le reçoit d'office).
   `font-variant-numeric: tabular-nums` élargit aussi l'espace dans Chromium (fonction
   `tnum` de la police), pas dans Safari : ne jamais compenser par `word-spacing` ; pour
   des chiffres alignés au milieu de mots, la face « Google Sans Flex Chiffres » de
@@ -342,7 +384,8 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   autre `<details>`, que le schéma n'a pas, dans l'élément qui contient les plis du
   schéma ; un second bloc `FAQPage` dans la page, une question deux fois dans le schéma,
   un `FAQPage` ailleurs qu'à la racine d'un JSON-LD (`@graph`, tableau) ou illisible ; un
-  compte de pages ou de questions sous `PLANCHER_FAQ` (58 pages, 392 questions : une page
+  compte de pages ou de questions sous `PLANCHER_FAQ` (101 pages, 604 questions au
+  7 décembre 2026 : une page
   qui perd son schéma, une rubrique retirée du schéma et restée à l'écran). Ce plancher
   se relève à chaque article ou question ajoutés (un avertissement le demande) et ne
   s'abaisse que si la disparition est voulue.
@@ -405,7 +448,7 @@ construction par le générateur des articles ; l'accueil a un fichier rendu ave
 ajoute : `verify-site.mjs` (« 4 octodecies ») échoue sinon. Planche à regarder avant de pousser :
 `node scripts/apercu-partage.mjs`. Constantes partagées (URLs, tarifs, schémas Organization/SoftwareApplication,
 PRODUCT_DEFINITION réutilisée mot pour mot) : `src/lib/site.ts`.
-**Fil d'Ariane** (§ 9.im) : dans tout `BreadcrumbList`, « Accueil » est `SITE_URL`, la canonique de
+**Fil d'Ariane** (§ 9.in) : dans tout `BreadcrumbList`, « Accueil » est `SITE_URL`, la canonique de
 l'accueil, sans barre finale (jamais `` `${SITE_URL}/` ``), et aucun maillon n'a de barre finale ;
 `verify-site.mjs` le vérifie sur chaque page du sitemap.
 `/essai` est noindex et exclu du sitemap (filtre dans `astro.config.mjs`).
@@ -420,6 +463,90 @@ l'accueil, sans barre finale (jamais `` `${SITE_URL}/` ``), et aucun maillon n'a
 Ce qu'un conseil ne publie pas reste `null` et la fiche le dit ; jamais d'adresse nominative.
 Surveillance : `node outils/licence-conseils/controle-pages.mjs` chaque mois et en octobre ; une page
 changée se relève de nouveau. Une adresse de fiche est figée comme les autres.
+
+## Les outils gratuits (`/outils`, § 9.il)
+
+La page qui range les outils gratuits par besoin (conception :
+`docs/superpowers/specs/2026-12-07-page-outils-menu-design.md`) : `src/pages/outils/index.astro`,
+feuille `src/styles/outils.css` (classes `ou-*`), zéro JS. Territoire : l'exercice et l'argent
+du médecin (cotations, contrats, cotisations, impôts, installation, revenus), jamais un
+calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React…) », plus bas.
+
+- **Registre** : `src/data/outils.ts`, une entrée par outil, en ligne ou en préparation (`id`,
+  titre, phrase, groupe, état, adresse, `profils`, `requete`, `articlesVoisins`, preuve). La page,
+  son `ItemList` et son JSON-LD se construisent d'ici : le simulateur en carte, en tête, puis
+  une ligne par outil en ligne dans son groupe (ordre : « Coter et facturer », « Contrats et
+  démarches », « Cotisations et impôts », « Revenus et carrière » ; un groupe sans outil en
+  ligne ne s'affiche pas). L'`id` fait le `data-ph` de la ligne (`outils_outil_<id>`) : il ne
+  change pas, et un `id` retiré ne se réutilise pas. Un outil en ligne sans icône
+  (`ICONES` de la page) arrête la construction.
+- **Preuves** (une par ligne) : calculées depuis les constantes et les données
+  (`SIMULATEUR_LAST_UPDATED_ISO`, `CONSEILS_LICENCE`, `GUIDE_REMPLACANT`, `boussoleData.ts`,
+  `CALCULETTE_EXAMPLES`), jamais écrites à la main ; une adresse et une preuve si et seulement
+  si l'outil est en ligne (la construction s'arrête sinon). La calculette dit « N exemples
+  prêts à charger » (`CALCULETTE_EXAMPLES.length`, 14 au 7 décembre 2026), pas « Tes montants
+  restent dans ton navigateur » : l'autocapture de
+  PostHog envoie le texte de l'élément cliqué, et un résultat de la calculette est dans un
+  bouton. Une phrase qui promet que rien ne part se vérifie contre l'autocapture.
+- **« En préparation »** : seulement les outils dont le chantier est ouvert (titre et phrase,
+  sans lien, sans date, sans « CCAM » ni « NGAP »). Un outil y entre quand son chantier
+  s'ouvre et en sort quand il est en ligne, ou trois mois après son entrée s'il ne l'est pas.
+  Le registre n'a pas de champ de date : ce délai se vérifie à la main, à chaque chantier.
+- **Un seul bouton jaune** dans le `<main>`, celui du simulateur ; l'essai de la scène de fin
+  est un `btn-line` (`data-track="cta_signup_outils"`).
+- **Premier écran** : à 390 × 844, bannière cookies affichée, le bouton « Lancer le
+  simulateur » est visible sans défiler (bas à 690 px, bannière à 704 ; sa preuve est sous le
+  bouton pour cela). Ne pas allonger le haut sans le remesurer. Il ne tient pas à 375 × 667
+  (contenus du fil d'Ariane au bouton 437 px, pastille de l'en-tête 70, ombre 5 : il ne
+  resterait que 15 px pour tous les écarts, bannière à 527) ni à 360 × 640 (les contenus,
+  la pastille et l'ombre font déjà 542 px, bannière à 500) : décision de contenu laissée au
+  propriétaire.
+- **Filtre « Je suis »** : reporté vers dix outils en ligne ; les `profils` du registre sont
+  gardés pour lui, non rendus.
+- **Adresses et requêtes des outils suivants** (conception § 7, décidé avant la première
+  page) : un outil sous `/outils/<outil>`, ses pages sous `/outils/<outil>/<page>` (cotations :
+  `/outils/cotations` et une page par acte, `/outils/cotations/<acte>`, à confirmer dans sa
+  conception ; « Combien gagne un médecin ? » : une adresse par profil, pas une page à
+  onglets). Des mots français en clair, sans code, tarif, année, ni « ngap » ou « ccam » :
+  codes et montants vont dans le titre, le `<h1>` et le texte. Une requête visée, une page qui
+  la porte : `requete` et `articlesVoisins` du registre disent la requête de chaque outil et
+  les articles qui la touchent déjà, à départager avant de construire. Avant de mettre « rosp »
+  dans une adresse, vérifier ce qu'en fait la convention médicale de 2024. À la première page
+  `/outils/…`, son fil d'Ariane est Accueil › Outils gratuits › outil, et les outils existants
+  passent au même fil à ce moment-là. Leur adresse ne change jamais (adresses figées) ; leur
+  fil et leur JSON-LD, pas avant.
+- **Contrôle « 4 novodecies »** (`verify-site.mjs`, messages « outils : … ») : il échoue si
+  /outils manque au sitemap ; si un élément `data-etat="en-ligne"` (lignes et carte du
+  simulateur) n'a pas exactement un lien, vers une page du sitemap ; si une ligne
+  `data-etat="en-preparation"` a un lien, ou si leur nombre n'est pas celui du registre ; si
+  un `data-etat` a une autre valeur que ces deux ; si
+  l'`ItemList` du `CollectionPage` n'est pas, dans l'ordre de la page, la liste des adresses
+  en ligne ; si le `<main>` n'a pas exactement un `btn-brand` ; si un `<a>` ou un `<button>`
+  du `<main>` n'a ni `data-ph` ni `data-track` ; si `llms.txt` ne cite pas /outils ; si un
+  article d'`articlesVoisins` n'existe pas ; si l'article
+  `outils-numeriques-indispensables-cabinet` n'est pas construit, ou ne renvoie pas à /outils
+  dans son corps ; si un
+  lien de la liste « Outils gratuits » de l'en-tête, hors /outils, n'est l'adresse d'aucun
+  outil en ligne de la page, ou si la liste ne mène pas à /outils.
+- **Garde de construction** : le lien de fin de liste vers l'article des outils de
+  consultation se lit « Les {titre de l'article} » (« Les 15 outils numériques du médecin
+  généraliste ») ; la page refuse de se construire si ce titre ne commence plus par
+  « <nombre> outils ».
+- **Le menu** : la liste « Outils gratuits » de l'en-tête et la colonne du pied s'écrivent à
+  la main (voir « Un seul en-tête, un seul pied ») ; le contrôle tient la liste de l'en-tête
+  alignée sur la page. Un outil mis en ligne : son entrée du registre et son icône,
+  `OUTILS_LAST_UPDATED_ISO`, puis, s'il entre dans la liste ou le pied, `Header.astro` ou
+  `Footer.astro`, `MESURE_ENTETE_PIED` et la mesure aux sept largeurs. Se relisent aussi,
+  parce qu'ils nomment les outils à la main : l'explication de « Tous les outils » (« La
+  calculette fiscale, et ceux qui arrivent » : ce que la liste ne montre pas) ; le `title`,
+  la description et le chapô de /outils ; la deuxième réponse de sa FAQ (les outils qui
+  disent leur date de vérification) ; la ligne de /outils dans `src/pages/llms.txt.ts`. Le
+  `<h1>` reste sans « Tous » tant que la page compte cinq outils. Repli du simulateur dans
+  la barre : voir « Un seul en-tête, un seul pied ».
+- `OUTILS_LAST_UPDATED_ISO` (`src/lib/pages-lastmod.ts` : `lastmod` du sitemap et
+  `dateModified` du `CollectionPage`) : date du dernier changement de la liste ou du texte de
+  la page, jamais celle d'un build ; le changement de l'en-tête ne touche le `lastmod` d'aucune
+  page.
 
 ## Blog
 
@@ -927,7 +1054,7 @@ changée se relève de nouveau. Une adresse de fiche est figée comme les autres
   kilométrique ou de nouvelles limites de repas (chaque février) : mettre à jour ce module et les
   textes qui les citent (pied du pli, articles du blog).
 - `/guide-declarations/calculette` → `src/components/calculette/CalculetteApp.tsx`,
-  100 % local (moteur `src/lib/calc/dsPamc.ts`), persistance localStorage. Nom (§ 9.im, décision
+  100 % local (moteur `src/lib/calc/dsPamc.ts`), persistance localStorage. Nom (§ 9.in, décision
   du propriétaire) : « HippoCalc » à l'écran et dans `name` du JSON-LD, « Calculette fiscale » dans
   le menu, le pied, `/outils` (§ 9.il) et `alternateName`. `lastmod` : `CALCULETTE_LAST_UPDATED_ISO`
   (`src/lib/pages-lastmod.ts`), à relever quand un texte de la page ou de l'îlot, ou un calcul du
@@ -936,6 +1063,12 @@ changée se relève de nouveau. Une adresse de fiche est figée comme les autres
   l'îlot et sur ce que Radix rend dans `<body>`. Les `.tsx` gardent leurs utilitaires ;
   leurs couleurs sont recouvertes une par une dans cette feuille : une nouvelle classe de
   couleur dans un `.tsx` s'y ajoute, sinon elle sort dans l'ancienne palette.
+  La page dit « Rien n'est envoyé » (§ 9.im). La racine de l'îlot et le `<Toaster>` portent
+  `ph-sensitive` : l'autocapture garde le clic sans aucun texte (`ph-no-capture`
+  supprimerait tout le clic). Cette classe ne masque pas les attributs : aucun montant
+  calculé dans un `aria-label`, un `title`, un `data-*` ou un `style`. Un montant affiché
+  dans un portail (bulle, liste, dialogue) reçoit `ph-sensitive` sur son contenu.
+  `verify-site.mjs` (« 4 vicies ») garde les deux classes.
   Impression (§ 9.es) : le dernier bloc de la feuille, `@media print`, le seul hors de
   `@media screen`. Il retire tout ce qui n'est ni le titre, ni les résultats, ni
   l'avertissement de fin, et met les résultats sur deux colonnes : les quatorze exemples
@@ -981,7 +1114,7 @@ changée se relève de nouveau. Une adresse de fiche est figée comme les autres
   même clé que l'app). Bannière cookies incluse ; « Préférences cookies » au footer.
   Crisp ne se charge qu'à un clic explicite : sur la bulle, ou sur un lien qui porte
   `data-ouvre-chat` (§ 9.gu, § 9.gw : l'offre des internes de `/tarifs`, de l'accueil et de
-  `/faq`). Deux liens `.lien` dans une même phrase : leurs zones de toucher de 44 px se
+  `/faq` ; § 9.il : « Dis-le-nous » de `/outils`, `outils_suggestion_chat`). Deux liens `.lien` dans une même phrase : leurs zones de toucher de 44 px se
   recouvrent sur deux lignes qui se suivent (règle dans `accueil/Tarifs.astro`). Un tel
   lien garde un vrai `href` (une adresse e-mail) : c'est ce qu'il fait sans script. Ne
   jamais brancher l'ouverture du chat sur un geste passif (défilement, survol, arrivée) :
@@ -991,7 +1124,7 @@ changée se relève de nouveau. Une adresse de fiche est figée comme les autres
 
 ## Vérification avant push
 
-1. `npm run build` (115 pages au 6 décembre 2026, dont 112 dans le sitemap : une de plus par
+1. `npm run build` (116 pages au 7 décembre 2026, dont 113 dans le sitemap : une de plus par
    nouvel article) puis `node scripts/verify-site.mjs`.
 2. Si les îlots ont changé : test navigateur (le pattern Playwright est dans l'historique
    de session ; Chromium : `/opt/pw-browsers/chromium`).

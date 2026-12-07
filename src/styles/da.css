@@ -274,8 +274,9 @@ html:has(.da-fond) { scroll-padding-top: calc(84px + env(safe-area-inset-top, 0p
 :where(.da) .logo-word span { color: var(--brand-2); }
 
 /* ───────── En-tête : une pastille qui flotte ─────────
-   Mécanique reprise de Header.astro : menu Ressources en CSS (survol et
-   focus-within), tiroir mobile piloté par la case #mobile-menu-toggle. */
+   Mécanique reprise de Header.astro : liste « Outils gratuits » en CSS
+   (survol et focus-within), tiroir mobile piloté par la case
+   #mobile-menu-toggle. */
 /* L'en-tête couvre toute la largeur, la pastille 1120 px au plus : hors de la
    pastille, du voile et du tiroir, les clics traversent vers la page. */
 :where(.da) .hd { position: sticky; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 50; height: 60px; margin: 10px 0 -70px; pointer-events: none; -webkit-tap-highlight-color: transparent; }
@@ -344,17 +345,24 @@ html:has(.da-fond) { scroll-padding-top: calc(84px + env(safe-area-inset-top, 0p
 :where(.da) .hd-links > a { min-width: 44px; justify-content: center; }
 :where(.da) .hd-links > a.hd-mot { flex-shrink: 0; }
 :where(.da) .hd-links a:hover { color: var(--ink); }
-/* Page en cours (« Simulateur », « Tarifs ») : la couleur de marque, comme le
-   bouton « Ressources » sur ses pages. § 9.gj */
-:where(.da) .hd-links > a[aria-current="page"] { color: var(--brand); }
+/* Page en cours (« Tarifs », « Blog ») : la couleur de marque, comme le bouton
+   « Outils gratuits » sur les pages des outils (§ 9.gj). « Blog » la prend
+   aussi sur les articles et les thèmes (`is-current`, § 9.il). */
+:where(.da) .hd-links > a[aria-current="page"], :where(.da) .hd-links > a.is-current { color: var(--brand); }
 :where(.da) .hd-res { position: relative; }
 :where(.da) .hd-res-btn { gap: 4px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
 :where(.da) .hd-res-btn.is-current { color: var(--brand); }
 :where(.da) .hd-res:hover .hd-res-btn, :where(.da) .hd-res:focus-within .hd-res-btn { color: var(--ink); }
 :where(.da) .hd-res-btn svg { transition: rotate 200ms var(--ease); }
 :where(.da) .hd-res:hover .hd-res-btn svg, :where(.da) .hd-res:focus-within .hd-res-btn svg { rotate: 180deg; }
-:where(.da) .hd-res-pop { position: absolute; right: -16px; top: 100%; z-index: 1; padding-top: 14px; visibility: hidden; opacity: 0; transition: opacity 150ms ease, visibility 150ms; }
-:where(.da) .hd-res:hover .hd-res-pop, :where(.da) .hd-res:focus-within .hd-res-pop { visibility: visible; opacity: 1; }
+/* La liste « Outils gratuits » (§ 9.il). Fermée, elle n'est que transparente
+   et sans clic : elle reste dans l'arbre d'accessibilité (un lecteur d'écran
+   qui lit à la flèche atteint ses liens ; masquée par `visibility`, il ne les
+   atteignait pas), et le focus d'un de ses liens l'ouvre. Aucun clic ne tombe
+   dans la liste fermée. Elle s'ouvre sous le bouton, ses titres alignés sur
+   son mot (8 px de feuille, 14 px de lien). */
+:where(.da) .hd-res-pop { position: absolute; left: -22px; top: 100%; z-index: 1; padding-top: 14px; opacity: 0; pointer-events: none; transition: opacity 150ms ease; }
+:where(.da) .hd-res:hover .hd-res-pop, :where(.da) .hd-res:focus-within .hd-res-pop { opacity: 1; pointer-events: auto; }
 :where(.da) .hd-res-menu { width: 320px; padding: 8px; border-radius: var(--r-md); background: var(--paper); box-shadow: var(--clay); }
 /* Un titre et une ligne d'explication par lien (§ 9.gj). La ligne est en
    --ink-2 : --ink-3 ne descend jamais sous 14 px (§ 9.fm). */
@@ -363,6 +371,10 @@ html:has(.da-fond) { scroll-padding-top: calc(84px + env(safe-area-inset-top, 0p
 :where(.da) .hd-res-d { color: var(--ink-2); font-size: 14px; font-weight: 400; line-height: 1.35; }
 :where(.da) .hd-res-menu a:hover { background: var(--sky-soft); }
 :where(.da) .hd-res-menu a[aria-current="page"] .hd-res-t { color: var(--brand); }
+/* « Tous les outils », le dernier lien : sous un filet, en couleur de marque,
+   avec son chevron (maquette du 7 décembre 2026, § 9.il). */
+:where(.da) .hd-res-menu a.hd-res-tous { margin-top: 6px; padding-top: 13px; border-top: 1px solid var(--line); border-radius: 0 0 var(--r-sm) var(--r-sm); }
+:where(.da) .hd-res-tous .hd-res-t { display: inline-flex; align-items: center; gap: 2px; color: var(--brand); }
 
 :where(.da) .hd-end { display: flex; align-items: center; gap: 4px; }
 :where(.da) .hd-login { display: none; align-items: center; min-height: 44px; padding: 0 14px; border-radius: var(--r-pill); font-size: 15.5px; font-weight: 560; color: var(--ink-2); text-decoration: none; transition: color 160ms var(--ease); }
@@ -447,7 +459,10 @@ html:has(.da-fond) { scroll-padding-top: calc(84px + env(safe-area-inset-top, 0p
 :where(.da) .hd-ligne-2 { min-height: 60px; padding-block: 9px; }
 :where(.da) .hd-ligne-txt { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
 :where(.da) .hd-ligne-2 .hd-ligne-t { font-size: 16px; }
-:where(.da) .hd-ligne-d { font-size: 14px; font-weight: var(--tw); line-height: 1.35; color: var(--ink-2); }
+/* Une explication qui passe sur deux lignes (sous 375 px) les équilibre, comme
+   celle de la carte : sans, un mot y restait seul (« case », « fac »,
+   « arrivent », § 9.il). */
+:where(.da) .hd-ligne-d { font-size: 14px; font-weight: var(--tw); line-height: 1.35; color: var(--ink-2); text-wrap-style: balance; }
 :where(.da) .hd-chev { flex: none; margin-left: auto; color: var(--ink-3); }
 :where(.da) .hd-chev-fl { margin: 0; color: var(--ink); }
 :where(.da) .hd-ligne:active { background: var(--sky-soft); }
@@ -483,10 +498,12 @@ html:has(.da-fond) { scroll-padding-top: calc(84px + env(safe-area-inset-top, 0p
 }
 
 /* Contrastes forcés : la couleur de marque disparaît, la page en cours se
-   souligne ; les feuilles et le tiroir gardent un contour. */
+   souligne ; les feuilles, le tiroir et la liste « Outils gratuits » gardent
+   un contour (l'ombre de la liste disparaît : sans lui, rien ne la séparait de
+   la page, § 9.il). */
 @media (forced-colors: active) {
-  :where(.da) .hd-links > a[aria-current="page"], :where(.da) .hd-res-btn.is-current, :where(.da) .hd-res-menu a[aria-current="page"] .hd-res-t, :where(.da) .hd-drawer-nav a[aria-current="page"] :is(.hd-ligne-t, .hd-vedette-t) { text-decoration-line: underline; text-underline-offset: 4px; }
-  :where(.da) .hd-drawer, :where(.da) .hd-feuille, :where(.da) .hd-vedette { border: 1px solid CanvasText; }
+  :where(.da) .hd-links > a[aria-current="page"], :where(.da) .hd-links > a.is-current, :where(.da) .hd-res-btn.is-current, :where(.da) .hd-res-menu a[aria-current="page"] .hd-res-t, :where(.da) .hd-drawer-nav a[aria-current="page"] :is(.hd-ligne-t, .hd-vedette-t) { text-decoration-line: underline; text-underline-offset: 4px; }
+  :where(.da) .hd-drawer, :where(.da) .hd-feuille, :where(.da) .hd-vedette, :where(.da) .hd-res-menu { border: 1px solid CanvasText; }
 }
 
 /* Contenu du tiroir en cascade (§ 9.do) : chaque ligne glisse de 12 px avec un
@@ -524,12 +541,13 @@ html:has(.da-fond) { scroll-padding-top: calc(84px + env(safe-area-inset-top, 0p
 /* ───────── Pied : l'eau profonde ───────── */
 :where(.da) .ft { --focus: #FFFFFF; position: relative; z-index: 1; background: linear-gradient(var(--deep), var(--deep-2)); color: var(--on-deep-2); font-size: 16px; }
 /* Rangé par intention (§ 9.gj) : la marque, puis trois colonnes (« Produit »,
-   « Ressources », « À propos »), puis la bande légale. Téléphone : la marque,
-   « Produit » et « Ressources » côte à côte, « À propos » dessous sur toute la
-   largeur (l'adresse e-mail n'y est jamais coupée). À partir de 640 px, les
-   trois colonnes sur une rangée, sous la marque ; à partir de 1 180 px, la
-   marque à leur gauche. De 960 à 1 179 px, à sa gauche, la marque n'avait que
-   263 px : la plaque des soutiens se repliait et des libellés se coupaient. */
+   « Outils gratuits » depuis § 9.il, « À propos »), puis la bande légale.
+   Téléphone : la marque, « Produit » et « Outils gratuits » côte à côte,
+   « À propos » dessous sur toute la largeur (l'adresse e-mail n'y est jamais
+   coupée). À partir de 640 px, les trois colonnes sur une rangée, sous la
+   marque ; à partir de 1 180 px, la marque à leur gauche. De 960 à 1 179 px,
+   à sa gauche, la marque n'avait que 263 px : la plaque des soutiens se
+   repliait et des libellés se coupaient. */
 :where(.da) .ft-in { display: grid; gap: 32px; padding-top: 36px; padding-bottom: 30px; }
 :where(.da) .ft a, :where(.da) .ft-prefs { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-deep-2); text-decoration: none; transition: color 160ms var(--ease); }
 :where(.da) .ft a:hover, :where(.da) .ft-prefs:hover { color: var(--paper); }
