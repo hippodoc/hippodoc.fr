@@ -98,6 +98,17 @@ Lecture : par l'outil Légifrance de la session, ou par la base ouverte de la DI
 Un texte publié seulement en image au Journal officiel (une annexe en fac-similé) se lit dans le PDF
 du Journal officiel authentifié ; s'il n'est pas lisible d'ici, il n'a pas de relevé.
 
+La convention du 4 juin 2024 (`jo-convention-2024-06-04`, PDF du JORF du 21 juin 2024, 724 pages) a
+une couche de texte qui paraît sans espaces : elles y sont codées par le caractère U+0003 (constaté
+le 7 décembre 2026, tâche 5). Lue avec `pdftotext -layout`, puis U+0003 remplacé par une espace,
+« Ͳ » (U+0372) par le trait d'union et « ɉ » (U+0249) par l'apostrophe droite « ' » (glyphe vu à
+400 points par pouce, page 128), elle redonne le texte, à découper par programme comme ailleurs. Les
+puces des listes (« x » dans cette couche, « • » à l'écran) ne sont pas du texte : l'extrait ne les
+garde pas. Chaque extrait se relit ensuite sur la page affichée (`pdftoppm -r 150 -f N -l N -png`).
+`adresse` : l'adresse du registre suivie de `#page=N` (rang de la page dans le fichier) ;
+`localisation` : l'article et la page du fichier (le Journal officiel imprime « Texte 22 sur 110 »,
+sans numéro de page).
+
 ## Pour un document d'ameli
 
 Le fichier est fourni par le propriétaire (ameli refuse les lectures automatiques). Avant de

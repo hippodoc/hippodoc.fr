@@ -1,0 +1,15 @@
+{
+  "document": "ameli-memo-telemedecine",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "ameli-memo-telemedecine-p-1-tcg",
+      "document": "ameli-memo-telemedecine",
+      "localisation": "Page 1, tableau « Médecin généraliste ou spécialiste en médecine générale », ligne « Téléconsultation du médecin traitant », 6 ans et plus, colonnes (sans intitulé) | (sans intitulé) | Médecin S1 ou S2 OPTAM ou S2 sans OPTAM si respect des tarifs opposables | Médecin S2 sans OPTAM (si non application des tarifs opposables)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "Téléconsultation du médecin traitant | 6 ans et plus | TCG = 25 € | TC = 23 €",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "document": "ameli-ccam-livres-1-3",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "ameli-ccam-livres-1-3-p-18-art-iii-2-modificateur-r",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-2 (modificateurs), modificateur R, p. 18",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=18",
+      "extrait": "Réalisation d'un acte de chirurgie plastique des téguments de la face, du cou, de la main et des doigts, ou d'un acte sur des plaies ou brûlures de la face ou des mains ; ce modificateur s'applique également à l'acte d'anesthésie réanimation correspondant : le code est R.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-3, A, point 5, p. 20",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=20",
+      "extrait": "5. le cumul à 100% des honoraires de l’acte de prélèvement cervicovaginal (JKHD001) avec ceux de la consultation dans le cadre du dépistage du cancer du col utérin selon les recommandations de la HAS en vigueur.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "document": "ameli-memo-facturation-mg",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "ameli-memo-facturation-mg-p-1-g",
+      "document": "ameli-memo-facturation-mg",
+      "localisation": "Page 1, tableau « Médecin généraliste ou spécialiste en médecine générale », ligne « Consultation du médecin traitant », 6 ans et plus, colonnes (sans intitulé) | (sans intitulé) | Médecin S1 ou S2 OPTAM ou S2 sans OPTAM si respect des tarifs opposables | Médecin S2 sans OPTAM (si non application des tarifs opposables)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "Consultation du médecin traitant | 6 ans et plus | G (30 €) | C (23€)",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-facturation-mg-p-1-cod",
+      "document": "ameli-memo-facturation-mg",
+      "localisation": "Page 1, tableau « Médecin généraliste ou spécialiste en médecine générale », ligne « Examen de suivi médical de l'enfant et de l'adolescent », de 0 à 6 ans, colonnes (sans intitulé) | (sans intitulé) | Médecin S1 ou S2 OPTAM ou S2 sans OPTAM si respect des tarifs opposables | Médecin S2 sans OPTAM (si non application des tarifs opposables)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "Examen de suivi médical de l'enfant et de l'adolescent | De 0 à 6 ans | COD (35€) | COV (28€)",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-facturation-mg-p-1-cob",
+      "document": "ameli-memo-facturation-mg",
+      "localisation": "Page 1, tableau « Médecin généraliste ou spécialiste en médecine générale », ligne « Examen de suivi médical de l'enfant et de l'adolescent », 6 à 18 ans, colonnes (sans intitulé) | (sans intitulé) | Médecin S1 ou S2 OPTAM ou S2 sans OPTAM si respect des tarifs opposables | Médecin S2 sans OPTAM (si non application des tarifs opposables)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "Examen de suivi médical de l'enfant et de l'adolescent | 6 à 18 ans | COB (30€) | COA (23€)",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-facturation-mg-p-2-ccp",
+      "document": "ameli-memo-facturation-mg",
+      "localisation": "Page 2, tableau, ligne CCP, colonnes Code facturation | (sans intitulé) | Tarif",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=2",
+      "extrait": "CCP Première Consultation de santé sexuelle, de Contraception et de Prévention des maladies sexuellement transmissibles | Quel patient ? Jeunes de moins de 26 ans Comment ? Permet d’aborder des sujets relatifs à la santé sexuelle et reproductive dans une approche globale. Lors de cette consultation le médecin ou la sage-femme donne en particulier des informations sur les méthodes contraceptives et sur les infections sexuellement transmissibles. Il conseille, prescrit et explique l’emploi de la méthode choisie et ses éventuelles interactions médicamenteuses. Quand ? Une consultation au plus par patient, droit à l’anonymat (utilisant le cas échéant le NIR anonyme 2 55 55 55 CCC 042/XX pour la mineure et 1 55 55 55 CCC 042/XX pour le mineur). | 47,50 € Facturée à tarif opposable (code CCX pour FSP)",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-facturation-mg-p-2-coe",
+      "document": "ameli-memo-facturation-mg",
+      "localisation": "Page 2, tableau, ligne COE, colonnes Code facturation | (sans intitulé) | Tarif",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=2",
+      "extrait": "COE Consultation Obligatoire Enfant | Quel patient ? Elle valorise les 3 consultations obligatoires du nourrisson donnant lieu à certificat* Quand ? Possibilité de facturer dans les 8 jours qui suivent la naissance, au cours du 9e mois ou du 10e mois et au cours du 24e mois ou du 25e mois de l’enfant * Pour les autres examens obligatoires de l’enfant les codes à utiliser : COD pour les moins de 6 ans et COB pour les 6 ans et plus | 60€ Facturée à tarif opposable (code CCX pour FSP)",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-facturation-mg-p-3-imt",
+      "document": "ameli-memo-facturation-mg",
+      "localisation": "Page 3, tableau, ligne IMT, colonnes Code facturation | (sans intitulé) | Tarif",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=3",
+      "extrait": "IMT Consultation initiale d'inscription d'un médecin traitant pour un patient relevant d'une ALD exonérante | Quel patient ? Patient relevant d'une affection longue durée ouvrant droit à une exonération du ticket modérateur. Quand ? Une seule fois par patient | 60 € facturé à titre opposable",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-facturation-mg-p-4-mph-apa",
+      "document": "ameli-memo-facturation-mg",
+      "localisation": "Page 4, tableau, ligne MPH « Remplissage du dossier pour l’obtention de l’allocation personnalisée d’autonomie (APA) », colonnes Code facturation | (sans intitulé) | Tarif",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=4",
+      "extrait": "MPH Consultation très complexe dans le cadre de l’amélioration de la prise en charge des personnes avec handicap ou en perte d'autonomie Remplissage du dossier pour l’obtention de l’allocation personnalisée d’autonomie (APA) | Quel patient ? Patient dont vous n’êtes pas le médecin traitant ou qui a moins de 80 ans Comment ? remplissage du dossier pour l’obtention de l’allocation personnalisée d’autonomie (APA). Quand ? La MPH est facturable une seule fois par patient au titre du remplissage du dossier pour l’obtention de l’APA. Pour un même patient une seule cotation MPH ou GL3 (article 15-2) peut être facturée. | 60 € Facturée à tarif opposable (code CCE pour FSP)",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-facturation-mg-p-4-mph-mdph",
+      "document": "ameli-memo-facturation-mg",
+      "localisation": "Page 4, tableau, ligne MPH « Remplissage complet du premier certificat médical de la MDPH », colonnes Code facturation | (sans intitulé) | Tarif",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=4",
+      "extrait": "MPH Consultation très complexe dans le cadre de l’amélioration de la prise en charge des personnes avec handicap ou en perte d'autonomie Remplissage complet du premier certificat médical de la MDPH | Quel patient ? Patient demandant le remplissage du certificat médical pour son premier dépôt de dossier MDPH Comment ? Un certificat est considéré comme complet lorsqu’il contient les informations sur le retentissement de la pathologie concernée dans la vie quotidienne, familiale, sociale et professionnelle ou scolaire. +/- Les différents comptes rendus médicaux, paramédicaux ainsi que des informations complémentaires au certificat avec l’accord du patient + En cas de déficiences sensorielles les volets CERFA ORL ou ophtalmologique doivent être joints Quand ? Facturable une seule fois par patient au titre du remplissage du certificat médical complet au premier dépôt de dossier MDPH du patient. Non facturable pour le remplissage du certificat médical simplifié ou pour les volets CERFA ORL ou ophtalmologique. | 60 € Facturée à tarif opposable (code CCE pour FSP)",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-facturation-mg-p-6-gl1",
+      "document": "ameli-memo-facturation-mg",
+      "localisation": "Page 6, tableau, ligne GL1, colonnes Code facturation | (sans intitulé) | Tarif (note du tableau : « *Uniquement facturable par le médecin traitant »)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=6",
+      "extrait": "GL1* Consultation longue de sortie d’hospitalisation | Quel patient ? Patient de 80 ans ou plus sortant d’hospitalisation Comment ? Toute action permettant d’éviter une réhospitalisation : Evaluation de l’état médical du patient et son autonomie dans son contexte familial et social, …)/ Réévaluation de l’efficacité et la tolérance du traitement./Veille à l’adéquation entre les besoins du patient et les moyens mis en place. Quand ? Dans les 45 jours après la sortie d’une hospitalisation une fois par an et par patient. Pour une même hospitalisation une seule des cotations suivantes peut être facturée au patient selon le contexte : GL1, majoration MIC (article 15. 5 a) ou majoration MSH (article 15. 5 b). | 60 € Facturée à tarif opposable",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-facturation-mg-p-6-gl2",
+      "document": "ameli-memo-facturation-mg",
+      "localisation": "Page 6, tableau, ligne GL2, colonnes Code facturation | (sans intitulé) | Tarif (note du tableau : « *Uniquement facturable par le médecin traitant »)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=6",
+      "extrait": "GL2* Consultation longue de déprescription de patients hyperpolymédiqués | Quel patient ? Patient de 80 ans ou plus ayant au moins 10 lignes de traitements médicamenteux. Comment ? Cette consultation s’appuie sur un bilan de médication réalisé en pharmacie sur prescription du médecin traitant. Quand ? Une fois par an et par patient. Un bilan médication réalisé par le pharmacien en amont ( en accès direct ou quel que soit le prescripteur) est requis pour facturer la GL2. | 60 € Facturée à tarif opposable",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-memo-facturation-mg-p-6-gl3",
+      "document": "ameli-memo-facturation-mg",
+      "localisation": "Page 6, tableau, ligne GL3, colonnes Code facturation | (sans intitulé) | Tarif (note du tableau : « *Uniquement facturable par le médecin traitant »)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=6",
+      "extrait": "GL3* Consultation longue d’orientation vers un parcours médico-social | Quel patient ? Patient de 80 ans ou plus Comment ? Remplissage du dossier pour l’obtention de l’allocation personnalisée d’autonomie (APA) Quand ? La GL3 est facturable une seule fois par patient au titre du remplissage du dossier pour l’obtention de l’APA. Pour un même patient une seule cotation : MPH ou GL3 (article 15.2) peut être facturée au titre du remplissage de l’APA. | 60 € Facturée à tarif opposable",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "document": "ameli-ccam-complete",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "ameli-ccam-complete-l-2",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 2 (intitulés), colonnes E | G | H | I | J | K",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-18827",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 18827, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "JKGD004 | Ablation d'un dispositif intra-utérin, par voie vaginale | 1 | 0 | |",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27469",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27469, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZJA002 | Parage et/ou suture de plaie superficielle de la peau de moins de 3 cm de grand axe, en dehors de la face | 1 | 0 | 26,60 | 24,21",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27471",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27471, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZJA017 | Parage et/ou suture de plaie superficielle de la peau de 3 cm à 10 cm de grand axe, en dehors de la face | 1 | 0 | 53,95 | 40,07",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27473",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27473, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZJA015 | Parage et/ou suture de plaie superficielle de la peau de plus de 10 cm de grand axe, en dehors de la face | 1 | 0 | 64,29 | 46,07",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27475",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27475, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QAJA013 | Parage et/ou suture de plaie superficielle de la peau de la face de moins de 3 cm de grand axe | 1 | 0 | 31,35 | 31,35",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27486",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27486, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZJA016 | Parage et/ou suture de plaie profonde de la peau et des tissus mous de moins de 3 cm de grand axe, en dehors de la face et de la main | 1 | 0 | 50,99 | 47,13",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27493",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27493, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QAJA004 | Parage et/ou suture de plaie profonde de la peau et des tissus mous de la face de moins de 3 cm de grand axe | 1 | 0 | 62,70 | 62,70",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27501",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27501, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QAJA009 | Parage initial d'un délabrement des tissus mous de la face | 1 | 0 | 223,18 | 155,78",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27506",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27506, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QCJA001 | Parage et/ou suture de plaie profonde de la peau et des tissus mous de la main | 1 | 0 | 62,70 | 62,70",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-28168",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 28168, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZLA004 | Pose d'implant pharmacologique souscutané | 1 | 0 | 18,77 | 14,92",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-28170",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 28170, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZGA002 | Ablation ou changement d'implant pharmacologique souscutané | 1 | 0 | 41,80 | 41,80",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-30783",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 30783, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "M | Majoration pour soins d'urgence faits au cabinet du médecin généraliste, du pédiatre ou de la sage-femme, après examen en urgence d'un patient Facturation : par exception, le modificateur s’applique pour la suture de plaie réalisée en urgence par un médecin généraliste ou un pédiatre, au domicile du patient | | | 26,88 | 26,88",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27464",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27464, colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "En cas de parage et/ou de suture de plaies multiples, additionner les longueurs des plaies traitées, par localisation et par type de plaies.",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27467",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27467, colonnes Code | Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "16.03.03.01 | Parage et/ou suture de plaie superficielle de la peau et du tissu cellulaire souscutané",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27482",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27482, colonnes Code | Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "16.03.03.02 | Parage et/ou suture de plaie profonde de la peau et des tissus mous",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27483",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27483, colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Avec ou sans : suture de muscle et de fascia",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27484",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27484, colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "À l'exclusion de : - réparation de plaie de la peau et des tissus mous avec lésion tendineuse, vasculaire, nerveuse ou viscérale ; coder la réparation de la lésion principale. - parage et/ou suture de plaie pulpo-unguéale (cf 16.04.02)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-28169",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 28169, colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Pose d'implant contraceptif souscutané",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-28171",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 28171, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 28170) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, P, S, U] | Ablation d'implant contraceptif souscutané",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-30767",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 30767, colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Dans le cadre d’une affection ou la suspicion d'une affection mettant en danger la vie du patient ou l'intégrité de son organisme et entraînant la mobilisation rapide des ressources humaines et matérielles : - Réalisation d'un acte non prévu 8 heures auparavant et réalisé soit, entre 20 heures et 8 heures soit, le dimanche ou un jour férié. - Réalisation d’un acte de 8 heures à 20 heures dans un délai maximum de 6 heures après l’admission du patient dans un établissement mentionné au d de l’article L. 162-22-6 du code de la sécurité sociale.",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

@@ -1,0 +1,1637 @@
+{
+  "codes": [
+    {
+      "code": "G",
+      "nomenclature": "NGAP",
+      "libelle": "consultation au cabinet du médecin généraliste",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 30,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-1-g",
+            "ameli-tarifs-mg-p-2-g",
+            "jo-convention-2024-06-04-p-122-art-74-30"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-226-annexe-2-g",
+        "jo-decision-uncam-2024-10-29-art-6-ii-g-vg"
+      ]
+    },
+    {
+      "code": "TCG",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation à distance réalisée entre un patient et un médecin généraliste ou une sage-femme dit « téléconsultant »",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 25,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-telemedecine-p-1-tcg"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-229-annexe-2-tcg"
+      ]
+    },
+    {
+      "code": "COE",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation obligatoire de l’enfant",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 60,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-2-coe"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-229-annexe-2-coe"
+      ]
+    },
+    {
+      "code": "COD",
+      "nomenclature": "NGAP",
+      "libelle": "Examens obligatoires de l’enfant de 0 à moins de 6 ans pour le médecin généraliste exerçant en secteur à tarif opposable ou ayant adhéré à l’option pratique tarifaire maîtrisée ou pour les médecins en secteur à honoraires différents en cas de respect du tarif opposable",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 35,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-1-cod"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-226-annexe-2-cod",
+        "jo-decision-uncam-2024-10-29-art-6-ii-cod-cob"
+      ]
+    },
+    {
+      "code": "COB",
+      "nomenclature": "NGAP",
+      "libelle": "Examens obligatoires de l’enfant de 6 ans et plus pour le médecin généraliste exerçant en secteur à tarif opposable ou ayant adhéré à l’option pratique tarifaire maîtrisée ou pour les médecins en secteur à honoraires différents en cas de respect du tarif opposable",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 30,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-1-cob"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-227-annexe-2-cob",
+        "jo-decision-uncam-2024-10-29-art-6-ii-cod-cob"
+      ]
+    },
+    {
+      "code": "GL1",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation de sortie d’hospitalisation",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 60,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-6-gl1",
+            "jo-decision-uncam-2024-10-29-art-6-ii-d"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-227-annexe-2-gl1",
+        "jo-decision-uncam-2024-10-29-art-6-ii-gl"
+      ]
+    },
+    {
+      "code": "GL2",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation de déprescription de patients hyperpolymédiqués",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 60,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-6-gl2",
+            "jo-decision-uncam-2024-10-29-art-6-ii-d"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-227-annexe-2-gl2",
+        "jo-decision-uncam-2024-10-29-art-6-ii-gl"
+      ]
+    },
+    {
+      "code": "GL3",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation d’orientation vers un parcours médico-social",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 60,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-6-gl3",
+            "jo-decision-uncam-2024-10-29-art-6-ii-d"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-227-annexe-2-gl3",
+        "jo-decision-uncam-2024-10-29-art-6-ii-gl"
+      ]
+    },
+    {
+      "code": "IMT",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation initiale d’inscription d’un médecin en tant que médecin traitant pour un patient relevant d’une ALD exonérante",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 60,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-3-imt"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-229-annexe-2-imt"
+      ]
+    },
+    {
+      "code": "MPH",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation très complexe dans le cadre de l’amélioration de la prise en charge des personnes avec handicap ou en perte d’autonomie",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 60,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-4-mph-mdph"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-67-68-art-15-9-a-mph",
+        "jo-decision-uncam-2025-11-07-art-2-ii"
+      ]
+    },
+    {
+      "code": "CCP",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation de contraception et de prévention",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 47.5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-2-ccp"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-228-annexe-2-ccp"
+      ]
+    }
+  ],
+  "regles": [
+    {
+      "id": "base-g-cabinet",
+      "type": "base",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "dossier"
+                },
+                {
+                  "q": "dossier",
+                  "egal": "apa"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "80",
+                    "81-plus"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "code": "G",
+      "raison": "Consultation au cabinet",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-226-annexe-2-g",
+        "jo-decision-uncam-2024-10-29-art-6-ii-g-vg",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "base-tcg",
+      "type": "base",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "un": [
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "tcParcours",
+                "dans": [
+                  "oriente",
+                  "exception"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "TCG",
+      "raison": "Téléconsultation dans le parcours de soins",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-8-iii-c",
+        "jo-convention-2024-06-04-p-134-art-87-3",
+        "jo-convention-2024-06-04-p-134-135-art-87-4"
+      ]
+    },
+    {
+      "id": "base-cob-16-25",
+      "type": "base",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          },
+          {
+            "q": "examenEnfant",
+            "egal": "autre"
+          },
+          {
+            "q": "age",
+            "egal": "16-25"
+          }
+        ]
+      },
+      "code": "COB",
+      "raison": "Examen obligatoire de l'enfant, 6 ans et plus",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-vii-b",
+        "ameli-memo-facturation-mg-p-1-cob"
+      ]
+    },
+    {
+      "id": "base-gl3-apa",
+      "type": "base",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "dossier",
+                "egal": "apa"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "GL3",
+      "raison": "Dossier APA, patient de plus de 80 ans",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-c",
+        "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "base-mph-apa-medecin-traitant",
+      "type": "base",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "dossier",
+                "egal": "apa"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MPH",
+      "raison": "Dossier APA (code prestation CCE)",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-xiv-b",
+        "jo-convention-2024-06-04-p-126-art-78-1-mph-apa",
+        "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "ajout-coe",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          },
+          {
+            "q": "examenEnfant",
+            "dans": [
+              "coe-8j",
+              "coe-8-10m",
+              "coe-23-25m"
+            ]
+          },
+          {
+            "q": "age",
+            "egal": "0-5"
+          }
+        ]
+      },
+      "code": "COE",
+      "raison": "Examen obligatoire donnant lieu à certificat",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-32-art-14-9-coe"
+      ]
+    },
+    {
+      "id": "ajout-cod",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          },
+          {
+            "q": "examenEnfant",
+            "egal": "autre"
+          },
+          {
+            "q": "age",
+            "egal": "0-5"
+          }
+        ]
+      },
+      "code": "COD",
+      "raison": "Examen obligatoire de l'enfant, moins de 6 ans",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "ajout-cob-6-15",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          },
+          {
+            "q": "examenEnfant",
+            "egal": "autre"
+          },
+          {
+            "q": "age",
+            "egal": "6-15"
+          }
+        ]
+      },
+      "code": "COB",
+      "raison": "Examen obligatoire de l'enfant, 6 ans et plus",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "ajout-gl1",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "80",
+              "81-plus"
+            ]
+          },
+          {
+            "q": "hospitDelai",
+            "dans": [
+              "30j",
+              "45j"
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "hospitMotif",
+                "egal": "autre"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "45j"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "GL1",
+      "raison": "Sortie d'hospitalisation depuis 45 jours au plus",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-a",
+        "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "ajout-gl2",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "deprescription"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "80",
+              "81-plus"
+            ]
+          }
+        ]
+      },
+      "code": "GL2",
+      "raison": "Déprescription, au moins 10 lignes de traitement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-b",
+        "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "ajout-mph-mdph",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "mdph"
+          }
+        ]
+      },
+      "code": "MPH",
+      "raison": "Premier certificat MDPH complet (code prestation CCE)",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-68-art-15-9-a-mph-1",
+        "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "ajout-mph-changement-mt",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "changement-mt"
+          }
+        ]
+      },
+      "code": "MPH",
+      "raison": "Passage de dossier, handicap sévère (code prestation CCE)",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-69-art-15-9-a-mph-2",
+        "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "ajout-mph-apa",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "apa"
+          },
+          {
+            "un": [
+              {
+                "q": "relation",
+                "dans": [
+                  "associe",
+                  "autre-mt",
+                  "sans-mt",
+                  "choisit"
+                ]
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25",
+                  "26-79"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MPH",
+      "raison": "Dossier APA (code prestation CCE)",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-xiv-b",
+        "jo-convention-2024-06-04-p-126-art-78-1-mph-apa",
+        "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "ajout-imt",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "imt"
+          },
+          {
+            "q": "relation",
+            "egal": "choisit"
+          },
+          {
+            "q": "imtAld",
+            "egal": true
+          }
+        ]
+      },
+      "code": "IMT",
+      "raison": "Patient en ALD qui te déclare médecin traitant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-83-art-18-2"
+      ]
+    },
+    {
+      "id": "ajout-ccp",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ccp"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15",
+              "16-25"
+            ]
+          }
+        ]
+      },
+      "code": "CCP",
+      "raison": "Première consultation de contraception, moins de 26 ans",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-31-art-14-8"
+      ]
+    },
+    {
+      "id": "exclusion-coe-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "COE",
+      "retire": "G",
+      "raison": "L'examen obligatoire COE remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-32-art-14-9-coe"
+      ]
+    },
+    {
+      "id": "exclusion-cod-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "COD",
+      "retire": "G",
+      "raison": "L'examen obligatoire COD remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "exclusion-cob-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "COB",
+      "retire": "G",
+      "raison": "L'examen obligatoire COB remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "exclusion-gl1-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "GL1",
+      "retire": "G",
+      "raison": "La consultation longue GL1 remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-a"
+      ]
+    },
+    {
+      "id": "exclusion-gl2-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "GL2",
+      "retire": "G",
+      "raison": "La consultation longue GL2 remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-b"
+      ]
+    },
+    {
+      "id": "exclusion-mph-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MPH",
+      "retire": "G",
+      "raison": "La consultation très complexe MPH remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "exclusion-imt-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "IMT",
+      "retire": "G",
+      "raison": "La consultation IMT remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-83-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-ccp-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "CCP",
+      "retire": "G",
+      "raison": "La consultation CCP remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-31-art-14-8"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-imt",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "imt"
+          },
+          {
+            "un": [
+              {
+                "q": "relation",
+                "dans": [
+                  "mt",
+                  "associe",
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "imtAld",
+                "egal": false
+              }
+            ]
+          }
+        ]
+      },
+      "code": "IMT",
+      "raison": "Réservée au patient en ALD qui te choisit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-83-art-18-2"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ccp",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ccp"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "26-79",
+              "80",
+              "81-plus"
+            ]
+          }
+        ]
+      },
+      "code": "CCP",
+      "raison": "Réservée aux moins de 26 ans",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-31-art-14-8"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-coe",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          },
+          {
+            "q": "examenEnfant",
+            "dans": [
+              "coe-8j",
+              "coe-8-10m",
+              "coe-23-25m"
+            ]
+          },
+          {
+            "q": "age",
+            "dans": [
+              "6-15",
+              "16-25",
+              "26-79",
+              "80",
+              "81-plus"
+            ]
+          }
+        ]
+      },
+      "code": "COE",
+      "raison": "Examens du nourrisson, jusqu'à 25 mois",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-32-art-14-9-coe"
+      ]
+    },
+    {
+      "id": "verification-precise-relation",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "relation",
+            "egal": "a-preciser"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "priorite": 10,
+      "raison": "Précise qui est le médecin traitant du patient : toi, ou le médecin que tu remplaces ; un associé ; un autre médecin ; personne.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-ngap-p-83-art-18-2",
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "verification-precise-examen-enfant",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          },
+          {
+            "q": "examenEnfant",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "priorite": 10,
+      "raison": "Précise l'examen obligatoire : lequel ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-32-art-14-9-coe",
+        "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "verification-precise-hospitalisation",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "un": [
+              {
+                "q": "hospitMotif",
+                "egal": "a-preciser"
+              },
+              {
+                "q": "hospitDelai",
+                "egal": "a-preciser"
+              }
+            ]
+          }
+        ]
+      },
+      "priorite": 10,
+      "raison": "Précise le séjour à l'hôpital et le délai depuis la sortie : la cotation en dépend.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-a",
+        "ameli-ngap-p-52-art-15-5-a",
+        "ameli-ngap-p-52-53-art-15-5-b"
+      ]
+    },
+    {
+      "id": "verification-precise-dossier",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "priorite": 10,
+      "raison": "Précise le dossier : certificat MDPH, APA ou passage de dossier entre médecins traitants ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-67-68-art-15-9-a-mph",
+        "jo-decision-uncam-2024-10-29-art-7-viii-c"
+      ]
+    },
+    {
+      "id": "verification-imt-une-fois",
+      "type": "verification",
+      "si": {
+        "ligne": "IMT"
+      },
+      "raison": "Première IMT pour ce patient ? Elle ne se facture qu'une fois.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-83-art-18-2"
+      ]
+    },
+    {
+      "id": "verification-ccp-une-fois",
+      "type": "verification",
+      "si": {
+        "ligne": "CCP"
+      },
+      "raison": "Première CCP de ce patient ? Elle ne se facture qu'une fois.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-31-art-14-8-une-fois"
+      ]
+    },
+    {
+      "id": "verification-ccp-anonymat",
+      "type": "verification",
+      "si": {
+        "ligne": "CCP"
+      },
+      "raison": "Le patient demande l'anonymat ? Utilise alors un NIR anonyme.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-32-art-14-8-anonymat",
+        "ameli-memo-facturation-mg-p-2-ccp"
+      ]
+    },
+    {
+      "id": "verification-coe-certificat",
+      "type": "verification",
+      "si": {
+        "ligne": "COE"
+      },
+      "raison": "Certificat de santé adressé à la PMI dans les huit jours ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-32-art-14-9-certificat"
+      ]
+    },
+    {
+      "id": "verification-coe-maternite",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          },
+          {
+            "q": "examenEnfant",
+            "egal": "coe-8j"
+          },
+          {
+            "ligne": "COE"
+          }
+        ]
+      },
+      "raison": "Examen des huit premiers jours : pris en charge au titre de l'assurance maternité.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-33-art-14-9-maternite"
+      ]
+    },
+    {
+      "id": "verification-examen-r2132-1",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "ligne": "COD"
+          },
+          {
+            "ligne": "COB"
+          }
+        ]
+      },
+      "raison": "L'examen est-il l'un des examens obligatoires de l'article R. 2132-1 du code de la santé publique ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "verification-cob-16-25",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          },
+          {
+            "q": "examenEnfant",
+            "egal": "autre"
+          },
+          {
+            "q": "age",
+            "egal": "16-25"
+          }
+        ]
+      },
+      "raison": "COB après 15 ans : la NGAP dit « à partir de 6 ans », sans limite d'âge ; le mémo d'ameli dit « 6 à 18 ans ».",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-vii-b",
+        "ameli-memo-facturation-mg-p-1-cob"
+      ]
+    },
+    {
+      "id": "verification-gl-une-fois-par-an",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "ligne": "GL1"
+          },
+          {
+            "ligne": "GL2"
+          }
+        ]
+      },
+      "raison": "Pas déjà facturée cette année pour ce patient ? Chaque consultation longue se facture une fois par an.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "verification-gl1-un-par-sejour",
+      "type": "verification",
+      "si": {
+        "ligne": "GL1"
+      },
+      "raison": "Aucune MIC ni MSH déjà facturée pour ce séjour ? Une seule de GL1, MIC ou MSH par hospitalisation.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-a"
+      ]
+    },
+    {
+      "id": "verification-gl2-dix-lignes",
+      "type": "verification",
+      "si": {
+        "ligne": "GL2"
+      },
+      "raison": "Au moins 10 lignes de traitements médicamenteux ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-b"
+      ]
+    },
+    {
+      "id": "verification-gl2-bilan-medication",
+      "type": "verification",
+      "si": {
+        "ligne": "GL2"
+      },
+      "raison": "Un bilan de médication a-t-il été fait en pharmacie ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-b",
+        "ameli-memo-facturation-mg-p-6-gl2"
+      ]
+    },
+    {
+      "id": "verification-gl-80-ans",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "age",
+            "egal": "80"
+          },
+          {
+            "un": [
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "« Plus de 80 ans » : dès 80 ans, comme le lit le mémo d'ameli (« 80 ans ou plus »), ou à partir de 81 ans ? Le texte se lit des deux façons.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1"
+      ]
+    },
+    {
+      "id": "verification-gl3-ou-mph",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "dossier",
+                "egal": "apa"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Une seule GL3 ou MPH par patient. Le mémo d'ameli réserve la MPH du dossier APA au patient dont tu n'es pas le médecin traitant, ou de moins de 80 ans ; la convention ouvre cette MPH sans condition d'âge.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-c",
+        "ameli-memo-facturation-mg-p-4-mph-apa",
+        "jo-convention-2024-06-04-p-126-art-78-1-mph-apa",
+        "ameli-memo-facturation-mg-p-6-gl3"
+      ]
+    },
+    {
+      "id": "verification-mph-apa-sans-gl3",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "apa"
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "dossier"
+                },
+                {
+                  "q": "dossier",
+                  "egal": "apa"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "80",
+                    "81-plus"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "ligne": "MPH"
+          }
+        ]
+      },
+      "raison": "Pas de GL3 déjà facturée pour cette demande d'APA ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-126-art-78-1-mph-apa",
+        "jo-decision-uncam-2024-10-29-art-7-xiv-b"
+      ]
+    },
+    {
+      "id": "verification-mph-mdph-certificat",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "mdph"
+          },
+          {
+            "ligne": "MPH"
+          }
+        ]
+      },
+      "raison": "Premier dépôt à la MDPH, avec le certificat complet (ni le certificat simplifié, ni les seuls volets ORL ou ophtalmologique) ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-69-art-15-9-a-mph-1-facturation"
+      ]
+    },
+    {
+      "id": "verification-mph-mdph-une-fois",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "mdph"
+          },
+          {
+            "ligne": "MPH"
+          }
+        ]
+      },
+      "raison": "Première MPH pour un certificat MDPH de ce patient ? Elle ne se facture qu'une fois.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-69-art-15-9-a-mph-1-facturation"
+      ]
+    },
+    {
+      "id": "verification-mph-handicap-severe",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "changement-mt"
+          },
+          {
+            "ligne": "MPH"
+          }
+        ]
+      },
+      "raison": "Handicap sévère : le patient a-t-il besoin d'un aidant dans les actes essentiels de la vie quotidienne ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-69-art-15-9-a-mph-2"
+      ]
+    },
+    {
+      "id": "verification-mph-deux-medecins-traitants",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "changement-mt"
+          },
+          {
+            "ligne": "MPH"
+          }
+        ]
+      },
+      "raison": "L'ancien et le nouveau médecin traitant facturent chacun la MPH.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-69-art-15-9-a-mph-2"
+      ]
+    },
+    {
+      "id": "verification-tcg-territorialite",
+      "type": "verification",
+      "si": {
+        "ligne": "TCG"
+      },
+      "raison": "Es-tu sur le même territoire que le patient ? Sauf exceptions : orientation par le SAS après l'échec d'un rendez-vous sur le territoire, zone où l'offre de soins est insuffisante.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-34-art-14-9-3-a-territorialite"
+      ]
+    },
+    {
+      "id": "verification-tcg-seuil-20",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "non": {
+              "q": "relation",
+              "egal": "mt"
+            }
+          },
+          {
+            "ligne": "TCG"
+          }
+        ]
+      },
+      "raison": "Tes téléconsultations restent-elles sous 20 % de ton activité conventionnée de l'année ? Celles de ta patientèle médecin traitant ne comptent pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-135-136-art-87-7"
+      ]
+    }
+  ]
+}

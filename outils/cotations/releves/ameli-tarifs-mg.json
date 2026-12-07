@@ -1,0 +1,33 @@
+{
+  "document": "ameli-tarifs-mg",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "ameli-tarifs-mg-p-2-g",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 2, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (les notes (1) et (2) sont à la page 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=2",
+      "extrait": "G : consultation pour le médecin généraliste ou spécialiste de médecine générale (1) | 30,00 | 36,00 | 36,00 | 36,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-24-notes-1-2",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 24, notes (1) et (2) des tableaux",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=24",
+      "extrait": "(1) Médecin en secteur à tarif opposable ou ayant adhéré à l’option pratique tarifaire maîtrisée ou pour les médecins en secteur à honoraires différents en cas de respect du tarif opposable. (2) Médecin secteur 2 non optam en cas de non respect du tarif opposable (avec dépassement)",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-24-note-4",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 24, note (4) des tableaux",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=24",
+      "extrait": "(4) La majoration F s’applique à partir du samedi midi uniquement pour les consultations réalisées par le médecin généraliste de garde au cabinet. La majoration s’applique à partir du samedi midi pour la visite à domicile justifiée des spécialistes.",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+{
+  "document": "ameli-ngap",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "ameli-ngap-p-226-annexe-2-g",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne G, p. 226",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=226",
+      "extrait": "G – consultation au cabinet du médecin généraliste",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-226-annexe-2-vg",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne VG, p. 226",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=226",
+      "extrait": "VG – visite au domicile du patient du médecin généraliste",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-226-annexe-2-cod",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne COD, p. 226",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=226",
+      "extrait": "COD – Examens obligatoires de l’enfant de 0 à moins de 6 ans pour le médecin généraliste exerçant en secteur à tarif opposable ou ayant adhéré à l’option pratique tarifaire maîtrisée ou pour les médecins en secteur à honoraires différents en cas de respect du tarif opposable",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-227-annexe-2-cob",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne COB, p. 227",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=227",
+      "extrait": "COB – Examens obligatoires de l’enfant de 6 ans et plus pour le médecin généraliste exerçant en secteur à tarif opposable ou ayant adhéré à l’option pratique tarifaire maîtrisée ou pour les médecins en secteur à honoraires différents en cas de respect du tarif opposable",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-227-annexe-2-gl1",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne GL1, p. 227",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=227",
+      "extrait": "GL1 – Consultation de sortie d’hospitalisation",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-227-annexe-2-gl2",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne GL2, p. 227",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=227",
+      "extrait": "GL2 – Consultation de déprescription de patients hyperpolymédiqués",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-227-annexe-2-gl3",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne GL3, p. 227",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=227",
+      "extrait": "GL3 – Consultation d’orientation vers un parcours médico-social",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-228-annexe-2-ccp",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne CCP, p. 228",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=228",
+      "extrait": "CCP – Consultation de contraception et de prévention",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-229-annexe-2-coe",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne COE, p. 229",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=229",
+      "extrait": "COE – Consultation obligatoire de l’enfant",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-229-annexe-2-imt",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne IMT, p. 229",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=229",
+      "extrait": "IMT – Consultation initiale d’inscription d’un médecin en tant que médecin traitant pour un patient relevant d’une ALD exonérante",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-229-annexe-2-tcg",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne TCG, p. 229",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=229",
+      "extrait": "TCG – Consultation à distance réalisée entre un patient et un médecin généraliste ou une sage-femme dit « téléconsultant »",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-19-art-13-c",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 13, C (indemnité kilométrique), premier alinéa, p. 19",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=19",
+      "extrait": "Lorsque la résidence du malade et le domicile professionnel du professionnel de santé ne sont pas situés dans la même agglomération, et lorsque la distance qui les sépare est supérieure à 2 km en plaine ou 1 km en montagne, les frais de déplacement sont remboursés sur la base d'une indemnité horokilométrique dont la valeur unitaire est déterminée dans les mêmes conditions que celles des lettres clés prévues à l'article 2. Elle est facturée en plaine avec le code IK et en montagne avec le code IKM. Pour l'indemnité kilométrique « à pied ou à ski » le code à facturer est IKS.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-19-art-13-c-mu-md",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 13, C, deuxième alinéa, p. 19",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=19",
+      "extrait": "Pour les visites réalisées par les médecins généralistes, l'indemnité horokilométrique mentionnée ci-dessus est remboursée à la condition que la visite ouvre droit à la majoration d'urgence (MU) prévue à l'article 14-1 ou à la majoration de déplacement prévue à l'article 14-2.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-19-art-13-c-1",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 13, C, 1°, premier alinéa, p. 19",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=19",
+      "extrait": "1° L'indemnité due au professionnel de santé est calculée pour chaque déplacement à partir de son domicile professionnel et en fonction de la distance parcourue sous déduction d'un nombre de kilomètres fixé à 2 sur le trajet tant aller que retour. Cet abattement est réduit à 1 km en montagne et en haute montagne dont les zones sont définies par la Loi n°85-30 du 9 janvier 1985 relative au développement et à la protection de la montagne.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-23-art-13-1",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 13.1, p. 23",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=23",
+      "extrait": "Lorsque, au cours d'un même déplacement, le médecin, le chirurgien-dentiste ou l'auxiliaire médical intervient dans un établissement assurant l'hébergement des personnes âgées, pour effectuer des actes sur plus d'un patient, les frais de déplacement ne peuvent être facturés, selon les modalités prévues par l'article 13 ci-dessus, qu'une seule fois.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-24-art-14-nuit",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14, deuxième alinéa, p. 24",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=24",
+      "extrait": "Sont considérés comme actes de nuit les actes effectués entre 20 heures et 8 heures, mais ces actes ne donnent lieu à majoration que si l'appel au praticien a été fait entre 19 heures et 7 heures.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-25-art-14-1",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.1, premier alinéa, p. 25",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=25",
+      "extrait": "Lorsque le médecin exerçant la médecine générale est amené à interrompre ses consultations et à quitter immédiatement son cabinet soit à la demande du centre de réception et de régulation des appels du service d'aide médicale urgente (Centre 15), soit à la demande expresse et motivée du patient, la visite ou les actes de premier recours qu'il effectue donnent lieu en sus des honoraires normaux et, le cas échéant, des indemnités horokilométriques, à une majoration forfaitaire d'urgence.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-26-art-14-1-3",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.1.3, premier et deuxième alinéas, p. 26",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=26",
+      "extrait": "La consultation réalisée sous 48 heures par la sage-femme ou le médecin correspondant non médecin traitant sollicité par le médecin régulateur du Service d'accès aux soins, ouvre droit, en sus des honoraires, à une majoration, dénommée \"soins non programmés (SNP)\". Lorsque cette consultation a lieu entre 19h et 21h le médecin correspondant facture en sus de la cotation SNP la majoration SHE.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-28-art-14-2",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.2, premier alinéa, p. 28",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=28",
+      "extrait": "Lorsque le médecin généraliste ou le gériatre se déplace au domicile d’une personne la visite qu'il effectue donne lieu, en sus des honoraires et, le cas échéant, des indemnités horokilométriques, à la majoration de déplacement MD dès lors que la situation de la personne ne permet pas d’envisager une consultation au cabinet.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-29-art-14-2-3",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.2, 3, p. 29",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=29",
+      "extrait": "3-La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-29-art-14-2-4",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.2, 4, p. 29",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=29",
+      "extrait": "4-Lorsque, au cours d'un même déplacement, le médecin généraliste ou le gériatre intervient dans un établissement assurant l'hébergement des personnes âgées tel que mentionné à l'article 13-1 pour effectuer des actes sur plus d'un patient, cette majoration peut être facturée pour chaque patient dans la limite de trois par déplacement.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-31-art-14-7",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.7, p. 31",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=31",
+      "extrait": "Les consultations et les visites, effectuées par le médecin généraliste conventionné à destination d'un enfant jusqu’à la veille incluse de ses six ans, ouvrent droit, en sus des honoraires, à une majoration dénommée « majoration enfant pour les médecins généralistes (MEG) ». Ces consultations donnent lieu à une mise à jour du carnet de santé de l'enfant.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-31-art-14-8",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.8, premier alinéa, p. 31",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=31",
+      "extrait": "La consultation de santé sexuelle, de contraception et de prévention est dénommée CCP. Cette consultation à fort enjeu de santé publique est réservée aux jeunes de moins de 26 ans et prise en charge dans les conditions définies à l’alinéa 21° de l’article L. 160-14 du code de la sécurité sociale.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-31-art-14-8-une-fois",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.8, quatrième alinéa, p. 31",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=31",
+      "extrait": "Elle peut être réalisée par un médecin généraliste, un gynécologue, un gynécologue-obstétricien, un pédiatre ou une sage-femme. Elle ne peut être facturée qu’une seule fois par patient.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-32-art-14-8-anonymat",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.8, dernier alinéa, p. 32",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=32",
+      "extrait": "Le médecin ou la sage-femme doit informer du droit à l’anonymat pour cette prestation et doit respecter la décision du patient en utilisant le cas échéant un NIR anonyme.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-32-art-14-9-coe",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.9, premier alinéa, p. 32",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=32",
+      "extrait": "Les consultations du nourrisson pour les examens médicaux obligatoires mentionnés à l’article R.2132-2 du Code de santé publique, dans les huit jours suivant sa naissance, du jour des 8 mois jusqu’à la veille du jour des 10 mois inclus, du jour des 23 mois jusqu’à la veille du jour des 25 mois incluse, réalisées par le pédiatre ou le médecin généraliste sont dénommées COE.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-32-art-14-9-certificat",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.9, quatrième alinéa (« Lors de ces consultations, le médecin »), p. 32",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=32",
+      "extrait": "Lors de ces consultations, le médecin : - pratique un examen complet de l’enfant tel que défini par l’article R.2132-1 du code de la santé publique et mentionne les résultats dans le carnet de santé de l’enfant ; - le cas échéant établit le certificat de santé correspondant à l'âge de l'enfant sur l’imprimé inséré dans le carnet de santé et l'adresse, dans un délai de huit jours, au médecin responsable du service de la protection maternelle et infantile du département de résidence des parents ou de la personne chargée de la garde de l'enfant, conformément à l’article R.2132-3 du code de santé publique.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-33-art-14-9-maternite",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.9, sixième alinéa, p. 33",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=33",
+      "extrait": "Conformément aux articles L.160-9 du Code de la sécurité sociale et L.2132-2 du code de la santé publique, la première consultation dans les huit jours suivant la naissance est prise en charge au titre de l’assurance maternité et les suivantes sont prises en charge au titre de l’assurance maladie.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-34-art-14-9-3-a-territorialite",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.9.3, A, deuxième alinéa, p. 34",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=34",
+      "extrait": "La téléconsultation s’inscrit également dans le principe d’une réponse territorialisée, c’est-à-dire que seul un médecin du même territoire que le patient peut réaliser la téléconsultation. Il existe des exceptions à ce principe de territorialité lorsque le patient est orienté par le régulateur du service d’accès aux soins en cas d’échec d’une prise de rendez-vous sur le territoire ou lorsque le patient réside dans une zone caractérisée par une insuffisance de l’offre de soins. Ces exceptions sont mentionnées à la convention médicale en vigueur.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-35-art-14-9-3-a-tc",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.9.3, A, p. 35",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=35",
+      "extrait": "La téléconsultation est facturable, avec le code TC, par les médecins téléconsultants généralistes ou spécialistes non adhérents aux dispositifs de pratique tarifaire maîtrisée lorsqu'ils ne respectent pas les tarifs opposables.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-43-art-15-2-3-a",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.2.3, a, p. 43",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=43",
+      "extrait": "a) Consultation réalisée au domicile du patient atteint de maladie neurodégénérative par le médecin traitant La visite très complexe, réalisée par le médecin traitant au domicile du patient, si possible en présence des aidants habituels, concerne les patients en ALD pour une pathologie neurodégénérative identifiée dont notamment la maladie d’Alzheimer, la maladie de Parkinson, la sclérose en plaque, les pathologies neurodégénératives de l’enfant.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-44-art-15-2-3-c",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.2.3, c, p. 44",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=44",
+      "extrait": "c) Consultation réalisée au domicile du patient de 80 ans et plus en ALD par le médecin traitant",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-44-art-15-2-3-d",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.2.3, d, p. 44",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=44",
+      "extrait": "d) Première consultation du médecin réalisée au domicile d’un patient n’ayant pas ou devant changer de médecin traitant et souhaitant déclarer celui-ci comme médecin traitant Lorsque le médecin se déplace pour la première fois au domicile d’un patient qui va entrer dans sa patientèle Médecin traitant (patient n’ayant pas ou devant changer de médecin traitant) et étant en incapacité de se déplacer pour raison médicale, la visite très complexe peut être facturée si ce patient est soit bénéficiaire d’une exonération du ticket modérateur au titre de l’ALD soit âgé de plus de 80 ans.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-48-art-15-2-5",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.2.5, p. 48",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=48",
+      "extrait": "La majoration MOP est facturable en sus des consultations, téléconsultations ou visites réalisées auprès des patients âgés de plus de 80 ans. Cette majoration est réservée aux médecins exerçant en secteur à honoraires opposables et à ceux ayant adhéré aux dispositifs de pratique tarifaire maîtrisée. Elle bénéficie aux médecins pour les patients dont ils ne sont pas le médecin traitant et pour les médecins généralistes en l'absence du médecin traitant.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-51-art-15-5-c2s",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.5, premier alinéa, p. 51",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=51",
+      "extrait": "Ces majorations peuvent être cotée dès lors que le médecin est en secteur à honoraires opposables ou en secteur à honoraires différents adhérant aux dispositifs de pratique tarifaire maîtrisée tels que définis aux articles 40 et suivants de la convention nationale organisant les rapports entre les médecins libéraux et l’Assurance Maladie approuvée par arrêté du 20 octobre 2016. Par dérogation, le médecin traitant en secteur à honoraires différents n’ayant pas adhéré aux dispositifs de pratique tarifaire maîtrisée précités, peut coter la MIC ou la MSH pour les bénéficiaires du droit à complémentaire santé solidaire dans le respect des articles L. 861-1 du code de la sécurité sociale et suivants.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-52-art-15-5-a",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.5, a (MIC), p. 52",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=52",
+      "extrait": "Dans le cadre du parcours de soins d’un patient insuffisant cardiaque, la consultation longue et complexe à domicile ou au cabinet, réalisée par le médecin traitant, en présence des aidants habituels, concerne les patients insuffisants cardiaques polypathologiques et polymédicamentés, ayant été hospitalisés en unité de court séjour, pour un épisode de décompensation de leur pathologie. Au cours de cette consultation à réaliser avant la fin du 2ème mois suivant la sortie d’hospitalisation, le médecin traitant : - évalue le niveau d’information du patient et sa compréhension de la pathologie, des signes d’alarme et de son traitement, - réévalue et apprécie l’efficacité ainsi que la tolérance du traitement, - met en œuvre un plan de soins en concertation avec le cardiologue correspondant, sur la nécessité de consultations spécialisées complémentaires, sur toute action permettant d’éviter une réhospitalisation en urgence, - veille à l’adéquation entre les besoins du patient et les moyens mis en place.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-52-53-art-15-5-b",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.5, b (MSH), p. 52 et 53",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=52",
+      "extrait": "Lorsque le médecin traitant effectue une consultation ou une visite, après une hospitalisation avec notion de sévérité (complication, comorbidités), dans un service de court séjour ou de psychiatrie, pour une intervention chirurgicale ou pour une pathologie chronique grave, il peut coter une majoration dénommée « majoration de sortie d’hospitalisation » (MSH) pour la consultation effectuée dans les 30 jours suivant l’hospitalisation et réalisée dans les conditions suivantes : Cette consultation, longue et complexe, concerne les patients polypathologiques, présentant une altération de l’autonomie nécessitant un suivi médical rapproché spécifique et la coordination avec au moins un intervenant paramédical, dans les suites d’un séjour hospitalier qui a présenté : - soit la nécessité d’un recours à une intervention chirurgicale, - soit pendant lequel a été diagnostiquée une pathologie chronique grave ou la décompensation d’une pathologie chronique grave préexistante.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-67-68-art-15-9-a-mph",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.9, a, consultation MPH, p. 67 et 68",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=67",
+      "extrait": "- Consultation très complexe dans le cadre de l’amélioration de la prise en charge des personnes avec handicap ou en perte d’autonomie : MPH Cette consultation très complexe réalisée par un médecin doit donner lieu à l’inscription dans le dossier médical du patient du code consultation MPH. Afin de facturer la consultation très complexe le code prestation à transmettre à l’Assurance Maladie sur la feuille de soins (électronique ou papier) est CCE. Elle est facturable dans les trois contextes suivants (1), (2) et (3).",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-68-art-15-9-a-mph-1",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.9, a, consultation MPH, contexte 1, p. 68",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=68",
+      "extrait": "1) Remplissage complet du premier certificat médical de la MDPH La consultation très complexe MPH permet de valoriser le travail de remplissage complet du certificat médical obligatoire, permettant à la MDPH d’attribuer les droits et prestations à la personne en situation de handicap de façon pertinente.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-69-art-15-9-a-mph-1-facturation",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.9, a, consultation MPH, contexte 1, deux derniers alinéas, p. 69",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=69",
+      "extrait": "La facturation de la MPH n’est pas autorisée pour le remplissage du certificat médical simplifié ou pour les volets CERFA ORL ou ophtalmologique. La MPH est facturable une seule fois par patient au titre du remplissage du certificat médical complet tel décrit ci-dessus joint au premier dépôt de dossier MDPH du patient.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-69-art-15-9-a-mph-2",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.9, a, consultation MPH, contexte 2, p. 69",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=69",
+      "extrait": "2) Passage de dossier entre l’ancien et le nouveau médecin traitant pour des patients avec handicap sévère La consultation très complexe MPH permet de valoriser le travail d’échanges d’informations entre l’ancien et le nouveau médecin traitant ou entre un pédiatre et le nouveau médecin traitant (hors ou en présence du patient) permettant de favoriser une continuité de prise en charge dans les meilleurs conditions du patient en situation de handicap sévère. La situation de handicap sévère est comprise ici comme l’altération des capacités de décision ou d’action dans les actes essentiels de la vie quotidienne, nécessitant la présence d’un aidant. L’ancien et le nouveau médecin traitant facturent chacun la MPH.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-69-art-15-9-a-mph-3",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.9, a, consultation MPH, contexte 3, p. 69",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=69",
+      "extrait": "3) Remplissage du dossier pour l’obtention de l’allocation personnalisée d’autonomie (APA) La MPH est facturable une seule fois par patient au titre du remplissage du dossier pour l’obtention de l’APA. Pour un même patient une seule cotation MPH ou GL3 (article 15-2) peut être facturée.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-74-art-15-9-b-mis",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.9, b, majoration MIS, p. 74",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=74",
+      "extrait": "- Majoration MIS pour une consultation initiale, très complexe, d’information et d’organisation de la prise en charge d’un patient atteint d’un cancer, d’une pathologie neurologique grave, d’une pathologie neurodégénérative ou d’un trouble du neuro-développement Dans le cadre du parcours coordonné de soins, la consultation initiale d’information et d’organisation de la prise en charge d’un patient intervient après une consultation d’annonce pour : - une pathologie grave. Par pathologie grave, on entend : cancer, pathologie neurologique avec potentiel évolutif et/ou à caractère chronique, pathologie neuro dégénérative. - un trouble du neuro-développement selon la définition dans les recommandations de la HAS.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-75-art-15-9-b-piv",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.9, b, majoration PIV, p. 75",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=75",
+      "extrait": "- Majoration PIV pour la consultation initiale, très complexe, d’information et d’organisation de la prise en charge d’un patient ayant une infection par le virus de l’immunodéficience humaine Dans le cadre du parcours coordonné de soins, la consultation initiale d’information et d’organisation de la prise en charge d’un patient intervient après une consultation d’annonce pour une infection par le virus de l’immunodéficience humaine.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-77-art-16",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 16, premier alinéa, p. 77",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=77",
+      "extrait": "Lorsque le praticien visite à domicile plusieurs malades de la même famille habitant ensemble, seul le premier acte est compté pour une visite ; les suivants sont considérés comme des consultations, il ne peut être compté plus de deux consultations en sus de la première visite.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-83-art-18-2",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 18.2, premier et deuxième alinéas, p. 83",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=83",
+      "extrait": "Cette consultation dénommée [IMT] est facturable lorsque le médecin est déclaré médecin traitant d'un patient relevant d'une affection longue durée ouvrant droit à une exonération du ticket modérateur. L'IMT doit être facturée à tarif opposable et n'est facturable qu'une seule fois par patient.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

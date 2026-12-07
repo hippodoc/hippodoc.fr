@@ -1,0 +1,980 @@
+{
+  "questions": [
+    {
+      "id": "dateActe",
+      "libelle": "Date de l'acte",
+      "type": "date",
+      "defaut": "",
+      "sources": []
+    },
+    {
+      "id": "territoire",
+      "libelle": "Tu exerces…",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "metropole",
+          "libelle": "en France métropolitaine"
+        },
+        {
+          "valeur": "drom",
+          "libelle": "en Guadeloupe, Martinique, Guyane, à La Réunion ou à Mayotte"
+        }
+      ],
+      "defaut": "metropole",
+      "sources": [
+        "ameli-tarifs-mg-p-2-g"
+      ]
+    },
+    {
+      "id": "lieu",
+      "libelle": "Où vois-tu le patient ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "cabinet",
+          "libelle": "au cabinet"
+        },
+        {
+          "valeur": "domicile",
+          "libelle": "à domicile (y compris en établissement pour personnes âgées)"
+        },
+        {
+          "valeur": "teleconsultation",
+          "libelle": "en téléconsultation"
+        }
+      ],
+      "defaut": "cabinet",
+      "sources": [
+        "ameli-ngap-p-226-annexe-2-g",
+        "ameli-ngap-p-226-annexe-2-vg",
+        "ameli-ngap-p-229-annexe-2-tcg",
+        "ameli-ngap-p-23-art-13-1"
+      ]
+    },
+    {
+      "id": "rangDomicile",
+      "libelle": "Ce patient est…",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "premier",
+          "libelle": "le premier patient vu lors de ce déplacement"
+        },
+        {
+          "valeur": "famille",
+          "libelle": "un patient suivant de la même famille, au même domicile (2e ou 3e)"
+        },
+        {
+          "valeur": "famille-au-dela",
+          "libelle": "le 4e patient ou plus de la même famille"
+        },
+        {
+          "valeur": "etablissement",
+          "libelle": "un patient suivant du même établissement pour personnes âgées (2e ou 3e)"
+        },
+        {
+          "valeur": "etablissement-au-dela",
+          "libelle": "le 4e patient ou plus de cet établissement"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-29-art-14-2-4",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite"
+      ]
+    },
+    {
+      "id": "jour",
+      "libelle": "Quel jour ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "ouvre",
+          "libelle": "du lundi au vendredi"
+        },
+        {
+          "valeur": "samedi-matin",
+          "libelle": "le samedi avant midi"
+        },
+        {
+          "valeur": "samedi-aprem",
+          "libelle": "le samedi à partir de midi"
+        },
+        {
+          "valeur": "pont",
+          "libelle": "un lundi veille ou un vendredi lendemain de jour férié"
+        },
+        {
+          "valeur": "dimanche-ferie",
+          "libelle": "un dimanche ou un jour férié"
+        }
+      ],
+      "defaut": "ouvre",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
+        "jo-decision-uncam-2025-03-19-art-2",
+        "jo-decision-uncam-2024-10-29-art-7-ii",
+        "ameli-tarifs-mg-p-24-note-4"
+      ]
+    },
+    {
+      "id": "heure",
+      "libelle": "À quelle heure ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "jour",
+          "libelle": "de 8 h à 19 h"
+        },
+        {
+          "valeur": "19-20",
+          "libelle": "de 19 h à 20 h"
+        },
+        {
+          "valeur": "20-21",
+          "libelle": "de 20 h à 21 h"
+        },
+        {
+          "valeur": "21-24",
+          "libelle": "de 21 h à minuit"
+        },
+        {
+          "valeur": "0-6",
+          "libelle": "de minuit à 6 h"
+        },
+        {
+          "valeur": "6-8",
+          "libelle": "de 6 h à 8 h"
+        }
+      ],
+      "defaut": "jour",
+      "sources": [
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
+        "ameli-ngap-p-26-art-14-1-3"
+      ]
+    },
+    {
+      "id": "garde",
+      "libelle": "Tu interviens à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins (tu es de garde, ou tu remplaces le médecin de garde indisponible) ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite"
+      ]
+    },
+    {
+      "id": "adresse",
+      "libelle": "Le patient t'est adressé par…",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "non",
+          "libelle": "personne"
+        },
+        {
+          "valeur": "sas",
+          "libelle": "le SAS (service d'accès aux soins), pour une prise en charge sous 48 heures"
+        },
+        {
+          "valeur": "15",
+          "libelle": "le 15 (régulation médicale de l'aide médicale urgente)"
+        }
+      ],
+      "defaut": "non",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-2",
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6"
+      ]
+    },
+    {
+      "id": "sas24h",
+      "libelle": "Visite faite dans les 24 heures qui suivent l'appel du SAS ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-5"
+      ]
+    },
+    {
+      "id": "urgence",
+      "libelle": "Urgence au sens de la NGAP ?",
+      "type": "oui-non",
+      "defaut": false,
+      "aide": "NGAP, article 14 : « une affection ou la suspicion d'une affection mettant en jeu la vie du patient ou l'intégrité de son organisme et nécessitant la mobilisation rapide de ressources humaines et matérielles ».",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-ii",
+        "jo-decision-uncam-2024-10-29-art-8-iii-d"
+      ]
+    },
+    {
+      "id": "justifiee",
+      "libelle": "La situation du patient ne permet pas de le recevoir au cabinet ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "mu",
+      "libelle": "Tu as interrompu tes consultations pour partir sur-le-champ, à la demande du 15 ou à la demande expresse et motivée du patient ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "ameli-ngap-p-25-art-14-1"
+      ]
+    },
+    {
+      "id": "montagne",
+      "libelle": "Ton cabinet ou le domicile du patient est-il en zone de montagne (loi Montagne) ?",
+      "type": "oui-non",
+      "defaut": false,
+      "aide": "Toute la Corse en relève depuis le 1er janvier 2026.",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-8-ii",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "appel19h7h",
+      "libelle": "La demande t'est parvenue entre 19 h et 7 h ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
+      "id": "choixMajoration",
+      "libelle": "Deux majorations sont possibles et ne se cumulent pas : laquelle factures-tu ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser (aucune des deux)"
+        },
+        {
+          "valeur": "urgence",
+          "libelle": "la majoration d'urgence (MU ; la nuit, MN ou MM ; le dimanche ou un jour férié, F)"
+        },
+        {
+          "valeur": "deplacement",
+          "libelle": "la majoration de déplacement (MD ; la nuit, MDN ou MDI ; le dimanche ou un jour férié, MDD)"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "memeAgglomeration",
+      "libelle": "Ton cabinet et la résidence du patient sont-ils dans la même agglomération, ou à moins de 2 km (1 km en montagne) ?",
+      "type": "oui-non",
+      "defaut": true,
+      "sources": [
+        "ameli-ngap-p-19-art-13-c"
+      ]
+    },
+    {
+      "id": "trajetMontagne",
+      "libelle": "Le déplacement se fait-il en montagne (territoires de la loi Montagne ; toute la Corse depuis le 1er janvier 2026) ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "distanceAller",
+      "libelle": "Distance de ton cabinet au domicile du patient, à l'aller (km)",
+      "type": "nombre",
+      "min": 0,
+      "max": 300,
+      "defaut": 0,
+      "aide": "En kilomètres entiers, arrondis à l'unité inférieure.",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-1"
+      ]
+    },
+    {
+      "id": "age",
+      "libelle": "Âge du patient",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "0-5",
+          "libelle": "moins de 6 ans"
+        },
+        {
+          "valeur": "6-15",
+          "libelle": "de 6 à 15 ans"
+        },
+        {
+          "valeur": "16-25",
+          "libelle": "de 16 à 25 ans"
+        },
+        {
+          "valeur": "26-79",
+          "libelle": "de 26 à 79 ans"
+        },
+        {
+          "valeur": "80",
+          "libelle": "80 ans, pas encore 81"
+        },
+        {
+          "valeur": "81-plus",
+          "libelle": "81 ans et plus"
+        }
+      ],
+      "defaut": "26-79",
+      "sources": [
+        "ameli-ngap-p-31-art-14-7",
+        "jo-decision-uncam-2024-10-29-art-7-vii-b",
+        "jo-convention-2024-06-04-p-134-135-art-87-4",
+        "ameli-ngap-p-31-art-14-8",
+        "ameli-ngap-p-48-art-15-2-5",
+        "ameli-ngap-p-44-art-15-2-3-c",
+        "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "relation",
+      "libelle": "Ce patient est…",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "mt",
+          "libelle": "le mien, ou celui du médecin que je remplace"
+        },
+        {
+          "valeur": "associe",
+          "libelle": "celui d'un associé (même cabinet ou maison de santé)"
+        },
+        {
+          "valeur": "autre-mt",
+          "libelle": "celui d'un autre médecin traitant (de passage)"
+        },
+        {
+          "valeur": "sans-mt",
+          "libelle": "sans médecin traitant"
+        },
+        {
+          "valeur": "choisit",
+          "libelle": "il me choisit aujourd'hui comme médecin traitant (ou le médecin que je remplace)"
+        }
+      ],
+      "defaut": "a-preciser",
+      "aide": "Remplaçant : tu factures comme le médecin que tu remplaces, qui est son médecin traitant ; pas de MCG (convention, art. 10-4 et 18-3).",
+      "sources": [
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2",
+        "jo-decision-uncam-2024-10-29-art-7-i"
+      ]
+    },
+    {
+      "id": "adresseParMt",
+      "libelle": "Son médecin traitant te l'a adressé (plan ou séquence de soins), et tu lui fais un retour écrit ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-i"
+      ]
+    },
+    {
+      "id": "sollicite4j",
+      "libelle": "Son médecin traitant, un urgentiste d'un service d'urgence autorisé ou le régulateur du 15 t'a sollicité, et tu le reçois dans les 4 jours ouvrés ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6"
+      ]
+    },
+    {
+      "id": "tcParcours",
+      "libelle": "Le patient t'est-il orienté par son médecin traitant, ou relève-t-il d'une exception au parcours de soins, organisée dans un cadre territorial ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "oriente",
+          "libelle": "orienté par son médecin traitant"
+        },
+        {
+          "valeur": "exception",
+          "libelle": "exception organisée dans un cadre territorial (moins de 16 ans ; pas de médecin traitant désigné, ou médecin traitant pas disponible dans le délai compatible avec son état ; urgence ; établissement pour personnes âgées dépendantes ou pour adultes handicapés ; personne écrouée)"
+        },
+        {
+          "valeur": "non",
+          "libelle": "ni l'un ni l'autre"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3",
+        "jo-convention-2024-06-04-p-134-135-art-87-4"
+      ]
+    },
+    {
+      "id": "actes",
+      "libelle": "Qu'as-tu fait en plus ?",
+      "type": "actes",
+      "options": [
+        {
+          "valeur": "ecg",
+          "libelle": "Électrocardiogramme"
+        },
+        {
+          "valeur": "frottis",
+          "libelle": "Frottis (prélèvement cervicovaginal)"
+        },
+        {
+          "valeur": "articulaire",
+          "libelle": "Ponction, évacuation ou infiltration d'une articulation"
+        },
+        {
+          "valeur": "diu",
+          "libelle": "Stérilet (dispositif intra-utérin)"
+        },
+        {
+          "valeur": "implant",
+          "libelle": "Implant contraceptif (pose, retrait ou changement)"
+        },
+        {
+          "valeur": "suture",
+          "libelle": "Suture d'une plaie (parage et/ou suture)"
+        },
+        {
+          "valeur": "biopsie",
+          "libelle": "Biopsie de peau"
+        },
+        {
+          "valeur": "spirometrie",
+          "libelle": "Spirométrie"
+        },
+        {
+          "valeur": "examen-enfant",
+          "libelle": "Examen obligatoire de l'enfant"
+        },
+        {
+          "valeur": "apres-hospit",
+          "libelle": "Consultation après une hospitalisation"
+        },
+        {
+          "valeur": "deprescription",
+          "libelle": "Consultation longue de déprescription (80 ans et plus, au moins 10 médicaments, après un bilan de médication en pharmacie)"
+        },
+        {
+          "valeur": "dossier",
+          "libelle": "Dossier MDPH ou APA, ou passage de dossier entre médecins traitants (handicap sévère)"
+        },
+        {
+          "valeur": "visite-longue",
+          "libelle": "Visite longue à domicile"
+        },
+        {
+          "valeur": "soins-palliatifs",
+          "libelle": "Visite de soins palliatifs"
+        },
+        {
+          "valeur": "imt",
+          "libelle": "Première consultation comme médecin traitant d'un patient en ALD"
+        },
+        {
+          "valeur": "ccp",
+          "libelle": "Première consultation de santé sexuelle, de contraception et de prévention (moins de 26 ans)"
+        },
+        {
+          "valeur": "annonce",
+          "libelle": "Consultation initiale d'information et d'organisation de la prise en charge, après une consultation d'annonce"
+        },
+        {
+          "valeur": "adressage-4j",
+          "libelle": "J'adresse mon patient à un autre spécialiste, pour une prise en charge dans les 4 jours ouvrés"
+        },
+        {
+          "valeur": "teleexpertise-donnee",
+          "libelle": "Téléexpertise donnée à un professionnel de santé, sans le patient"
+        },
+        {
+          "valeur": "teleexpertise-demandee",
+          "libelle": "Demande de téléexpertise à un médecin ou à une sage-femme"
+        }
+      ],
+      "defaut": [],
+      "sources": []
+    },
+    {
+      "id": "frottisDepistage",
+      "libelle": "Frottis de dépistage du cancer du col, selon les recommandations de la HAS ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5"
+      ]
+    },
+    {
+      "id": "articulaireGeste",
+      "libelle": "Quel geste ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "ponction",
+          "libelle": "ponction ou cytoponction"
+        },
+        {
+          "valeur": "evacuation",
+          "libelle": "évacuation de collection"
+        },
+        {
+          "valeur": "injection",
+          "libelle": "injection ou infiltration"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9"
+      ]
+    },
+    {
+      "id": "articulaireSiege",
+      "libelle": "Où ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "membre-superieur",
+          "libelle": "articulation ou bourse du membre supérieur"
+        },
+        {
+          "valeur": "membre-inferieur",
+          "libelle": "articulation ou bourse du membre inférieur"
+        },
+        {
+          "valeur": "rachis",
+          "libelle": "articulation vertébrale postérieure (infiltration)"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9"
+      ]
+    },
+    {
+      "id": "diuGeste",
+      "libelle": "Quel geste ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "pose",
+          "libelle": "pose"
+        },
+        {
+          "valeur": "changement",
+          "libelle": "changement"
+        },
+        {
+          "valeur": "ablation-prehension",
+          "libelle": "ablation par un matériel intra-utérin de préhension"
+        },
+        {
+          "valeur": "ablation-simple",
+          "libelle": "ablation sans matériel de préhension"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-10",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
+      "id": "implantGeste",
+      "libelle": "Quel geste ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "pose",
+          "libelle": "pose"
+        },
+        {
+          "valeur": "ablation-changement",
+          "libelle": "retrait ou changement"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ccam-complete-l-28168",
+        "ameli-ccam-complete-l-28169",
+        "ameli-ccam-complete-l-28170",
+        "ameli-ccam-complete-l-28171"
+      ]
+    },
+    {
+      "id": "plaie",
+      "libelle": "Quelle plaie ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "superficielle-face",
+          "libelle": "superficielle (peau et tissu sous-cutané), de la face"
+        },
+        {
+          "valeur": "superficielle-main",
+          "libelle": "superficielle, de la main"
+        },
+        {
+          "valeur": "superficielle-ailleurs",
+          "libelle": "superficielle, ailleurs"
+        },
+        {
+          "valeur": "profonde-face",
+          "libelle": "profonde (peau et tissus mous, avec ou sans suture de muscle et de fascia), de la face"
+        },
+        {
+          "valeur": "profonde-main",
+          "libelle": "profonde, de la main"
+        },
+        {
+          "valeur": "profonde-ailleurs",
+          "libelle": "profonde, ailleurs"
+        },
+        {
+          "valeur": "autre",
+          "libelle": "avec lésion d'un tendon, d'un vaisseau, d'un nerf ou d'un viscère, plaie pulpo-unguéale, délabrement de la face, ou plaies de natures ou de sièges différents"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ccam-complete-l-27467",
+        "ameli-ccam-complete-l-27482",
+        "ameli-ccam-complete-l-27483",
+        "ameli-ccam-complete-l-27484",
+        "ameli-ccam-complete-l-27469",
+        "ameli-ccam-complete-l-27475",
+        "ameli-ccam-complete-l-27486",
+        "ameli-ccam-complete-l-27493",
+        "ameli-ccam-complete-l-27506",
+        "ameli-ccam-complete-l-27501",
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-livres-1-3-p-18-art-iii-2-modificateur-r"
+      ]
+    },
+    {
+      "id": "plaieLongueur",
+      "libelle": "Longueur de la plaie (grand axe) ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "moins-3",
+          "libelle": "moins de 3 cm"
+        },
+        {
+          "valeur": "3-10",
+          "libelle": "de 3 à 10 cm"
+        },
+        {
+          "valeur": "plus-10",
+          "libelle": "plus de 10 cm"
+        }
+      ],
+      "defaut": "a-preciser",
+      "aide": "Plusieurs plaies de même nature au même endroit : additionne leurs longueurs.",
+      "sources": [
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-complete-l-27469",
+        "ameli-ccam-complete-l-27471",
+        "ameli-ccam-complete-l-27473"
+      ]
+    },
+    {
+      "id": "soinsUrgence",
+      "libelle": "Soins faits en urgence ?",
+      "type": "oui-non",
+      "defaut": false,
+      "aide": "Un jour ouvré, au cabinet : soins d'urgence faits après avoir examiné le patient en urgence (modificateur M). La nuit, le dimanche ou un jour férié : acte non prévu 8 heures auparavant, pour une affection ou la suspicion d'une affection mettant en jeu la vie du patient ou l'intégrité de son organisme.",
+      "sources": [
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-complete-l-30767",
+        "ameli-ccam-complete-l-28171"
+      ]
+    },
+    {
+      "id": "spiroBpco",
+      "libelle": "Dépistage de la BPCO : plus de 40 ans, plus de 20 paquets par an, questionnaire de la HAS positif, et tu as suivi la formation à la spirométrie ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-11"
+      ]
+    },
+    {
+      "id": "examenEnfant",
+      "libelle": "Quel examen obligatoire ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "coe-8j",
+          "libelle": "dans les huit jours suivant la naissance"
+        },
+        {
+          "valeur": "coe-8-10m",
+          "libelle": "du jour des 8 mois à la veille du jour des 10 mois"
+        },
+        {
+          "valeur": "coe-23-25m",
+          "libelle": "du jour des 23 mois à la veille du jour des 25 mois"
+        },
+        {
+          "valeur": "autre",
+          "libelle": "un autre examen obligatoire"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-32-art-14-9-coe",
+        "ameli-memo-facturation-mg-p-2-coe",
+        "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "hospitMotif",
+      "libelle": "Le patient et son séjour à l'hôpital",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "insuffisance-cardiaque",
+          "libelle": "insuffisant cardiaque polypathologique et polymédicamenté, hospitalisé en unité de court séjour pour un épisode de décompensation de sa pathologie (consultation en présence des aidants habituels)"
+        },
+        {
+          "valeur": "severe",
+          "libelle": "patient polypathologique, présentant une altération de l'autonomie nécessitant un suivi médical rapproché spécifique et la coordination avec au moins un intervenant paramédical, après un séjour en court séjour ou en psychiatrie avec intervention chirurgicale, ou pendant lequel a été diagnostiquée une pathologie chronique grave ou la décompensation d'une pathologie chronique grave préexistante"
+        },
+        {
+          "valeur": "autre",
+          "libelle": "autre patient ou autre séjour"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-52-art-15-5-a",
+        "ameli-ngap-p-52-53-art-15-5-b",
+        "jo-decision-uncam-2024-10-29-art-7-viii-a"
+      ]
+    },
+    {
+      "id": "hospitDelai",
+      "libelle": "Sortie de l'hôpital il y a…",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "30j",
+          "libelle": "30 jours au plus"
+        },
+        {
+          "valeur": "45j",
+          "libelle": "de 31 à 45 jours"
+        },
+        {
+          "valeur": "2mois",
+          "libelle": "de 46 jours à la fin du 2e mois"
+        },
+        {
+          "valeur": "plus",
+          "libelle": "plus longtemps"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-52-art-15-5-a",
+        "ameli-ngap-p-52-53-art-15-5-b",
+        "jo-decision-uncam-2024-10-29-art-7-viii-a"
+      ]
+    },
+    {
+      "id": "dossier",
+      "libelle": "Quel dossier ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "mdph",
+          "libelle": "premier certificat médical complet pour la MDPH"
+        },
+        {
+          "valeur": "apa",
+          "libelle": "dossier d'allocation personnalisée d'autonomie (APA)"
+        },
+        {
+          "valeur": "changement-mt",
+          "libelle": "passage du dossier entre l'ancien et le nouveau médecin traitant (handicap sévère)"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-68-art-15-9-a-mph-1",
+        "ameli-ngap-p-69-art-15-9-a-mph-2",
+        "ameli-ngap-p-69-art-15-9-a-mph-3",
+        "jo-decision-uncam-2024-10-29-art-7-viii-c"
+      ]
+    },
+    {
+      "id": "vlContexte",
+      "libelle": "Pour quelle raison ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "neurodegeneratif",
+          "libelle": "maladie neurodégénérative en ALD"
+        },
+        {
+          "valeur": "80-ald",
+          "libelle": "80 ans et plus, en ALD"
+        },
+        {
+          "valeur": "premiere-visite",
+          "libelle": "première visite d'un patient qui ne peut se déplacer et va te déclarer médecin traitant (ALD, ou plus de 80 ans)"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-43-art-15-2-3-a",
+        "ameli-ngap-p-44-art-15-2-3-c",
+        "ameli-ngap-p-44-art-15-2-3-d"
+      ]
+    },
+    {
+      "id": "imtAld",
+      "libelle": "Le patient est en ALD exonérante ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "ameli-ngap-p-83-art-18-2"
+      ]
+    },
+    {
+      "id": "annonceMotif",
+      "libelle": "Après une consultation d'annonce de…",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "mis",
+          "libelle": "un cancer, une pathologie neurologique grave (avec potentiel évolutif ou à caractère chronique), une pathologie neurodégénérative, ou un trouble du neuro-développement"
+        },
+        {
+          "valeur": "piv",
+          "libelle": "une infection par le VIH"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-74-art-15-9-b-mis",
+        "ameli-ngap-p-75-art-15-9-b-piv"
+      ]
+    },
+    {
+      "id": "secteur",
+      "libelle": "Ton secteur (remplaçant : celui du médecin remplacé)",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "s1",
+          "libelle": "secteur 1, ou secteur 2 avec OPTAM ou OPTAM-ACO"
+        },
+        {
+          "valeur": "s2",
+          "libelle": "secteur 2 sans OPTAM, au tarif opposable"
+        }
+      ],
+      "defaut": "s2",
+      "aide": "Remplaçant : c'est le secteur du médecin que tu remplaces (convention, art. 10-4). Avec un dépassement d'honoraires, la cotation change (C, V, COV, COA, TC) et l'outil ne la couvre pas.",
+      "sources": [
+        "ameli-ccam-complete-l-2",
+        "ameli-tarifs-mg-p-24-notes-1-2",
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "jo-convention-2024-06-04-p-122-art-74-depassement",
+        "ameli-memo-secteur-2-p-1-lettre-cle-c",
+        "jo-decision-uncam-2024-10-29-art-7-vii-b",
+        "ameli-ngap-p-35-art-14-9-3-a-tc",
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "c2s",
+      "libelle": "Patient bénéficiaire de la complémentaire santé solidaire ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "ameli-ngap-p-51-art-15-5-c2s"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3596 @@
+/**
+ * Cotations (MIGRATION.md § 9.io) : la base que lit le moteur (src/lib/cotations/moteur.ts).
+ * fichier généré par outils/cotations/assembler.mjs — ne pas modifier à la main.
+ * Ses questions, codes, tarifs et règles viennent des fiches (outils/cotations/fiches/), dont chaque
+ * valeur cite un relevé mot pour mot (outils/cotations/releves/) d'un document du registre
+ * (outils/cotations/sources/index.json) ; « releves » porte les extraits qu'elle cite. Pour la changer :
+ * les fiches (outils/cotations/consigne-fiches.md), puis node outils/cotations/assembler.mjs.
+ */
+import type { Base } from '../../lib/cotations/types.ts';
+
+export const BASE: Base = {
+  "verifieLe": "2026-12-07",
+  "questions": [
+    {
+      "id": "dateActe",
+      "libelle": "Date de l'acte",
+      "type": "date",
+      "defaut": "",
+      "sources": []
+    },
+    {
+      "id": "territoire",
+      "libelle": "Tu exerces…",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "metropole",
+          "libelle": "en France métropolitaine"
+        },
+        {
+          "valeur": "drom",
+          "libelle": "en Guadeloupe, Martinique, Guyane, à La Réunion ou à Mayotte"
+        }
+      ],
+      "defaut": "metropole",
+      "sources": [
+        "ameli-tarifs-mg-p-2-g"
+      ]
+    },
+    {
+      "id": "lieu",
+      "libelle": "Où vois-tu le patient ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "cabinet",
+          "libelle": "au cabinet"
+        },
+        {
+          "valeur": "domicile",
+          "libelle": "à domicile (y compris en établissement pour personnes âgées)"
+        },
+        {
+          "valeur": "teleconsultation",
+          "libelle": "en téléconsultation"
+        }
+      ],
+      "defaut": "cabinet",
+      "sources": [
+        "ameli-ngap-p-226-annexe-2-g",
+        "ameli-ngap-p-226-annexe-2-vg",
+        "ameli-ngap-p-229-annexe-2-tcg",
+        "ameli-ngap-p-23-art-13-1"
+      ]
+    },
+    {
+      "id": "rangDomicile",
+      "libelle": "Ce patient est…",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "premier",
+          "libelle": "le premier patient vu lors de ce déplacement"
+        },
+        {
+          "valeur": "famille",
+          "libelle": "un patient suivant de la même famille, au même domicile (2e ou 3e)"
+        },
+        {
+          "valeur": "famille-au-dela",
+          "libelle": "le 4e patient ou plus de la même famille"
+        },
+        {
+          "valeur": "etablissement",
+          "libelle": "un patient suivant du même établissement pour personnes âgées (2e ou 3e)"
+        },
+        {
+          "valeur": "etablissement-au-dela",
+          "libelle": "le 4e patient ou plus de cet établissement"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-29-art-14-2-4",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite"
+      ]
+    },
+    {
+      "id": "jour",
+      "libelle": "Quel jour ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "ouvre",
+          "libelle": "du lundi au vendredi"
+        },
+        {
+          "valeur": "samedi-matin",
+          "libelle": "le samedi avant midi"
+        },
+        {
+          "valeur": "samedi-aprem",
+          "libelle": "le samedi à partir de midi"
+        },
+        {
+          "valeur": "pont",
+          "libelle": "un lundi veille ou un vendredi lendemain de jour férié"
+        },
+        {
+          "valeur": "dimanche-ferie",
+          "libelle": "un dimanche ou un jour férié"
+        }
+      ],
+      "defaut": "ouvre",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
+        "jo-decision-uncam-2025-03-19-art-2",
+        "jo-decision-uncam-2024-10-29-art-7-ii",
+        "ameli-tarifs-mg-p-24-note-4"
+      ]
+    },
+    {
+      "id": "heure",
+      "libelle": "À quelle heure ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "jour",
+          "libelle": "de 8 h à 19 h"
+        },
+        {
+          "valeur": "19-20",
+          "libelle": "de 19 h à 20 h"
+        },
+        {
+          "valeur": "20-21",
+          "libelle": "de 20 h à 21 h"
+        },
+        {
+          "valeur": "21-24",
+          "libelle": "de 21 h à minuit"
+        },
+        {
+          "valeur": "0-6",
+          "libelle": "de minuit à 6 h"
+        },
+        {
+          "valeur": "6-8",
+          "libelle": "de 6 h à 8 h"
+        }
+      ],
+      "defaut": "jour",
+      "sources": [
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
+        "ameli-ngap-p-26-art-14-1-3"
+      ]
+    },
+    {
+      "id": "garde",
+      "libelle": "Tu interviens à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins (tu es de garde, ou tu remplaces le médecin de garde indisponible) ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite"
+      ]
+    },
+    {
+      "id": "adresse",
+      "libelle": "Le patient t'est adressé par…",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "non",
+          "libelle": "personne"
+        },
+        {
+          "valeur": "sas",
+          "libelle": "le SAS (service d'accès aux soins), pour une prise en charge sous 48 heures"
+        },
+        {
+          "valeur": "15",
+          "libelle": "le 15 (régulation médicale de l'aide médicale urgente)"
+        }
+      ],
+      "defaut": "non",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "jo-decision-uncam-2024-10-29-art-7-xix-22-2",
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6"
+      ]
+    },
+    {
+      "id": "sas24h",
+      "libelle": "Visite faite dans les 24 heures qui suivent l'appel du SAS ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-5"
+      ]
+    },
+    {
+      "id": "urgence",
+      "libelle": "Urgence au sens de la NGAP ?",
+      "type": "oui-non",
+      "defaut": false,
+      "aide": "NGAP, article 14 : « une affection ou la suspicion d'une affection mettant en jeu la vie du patient ou l'intégrité de son organisme et nécessitant la mobilisation rapide de ressources humaines et matérielles ».",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-ii",
+        "jo-decision-uncam-2024-10-29-art-8-iii-d"
+      ]
+    },
+    {
+      "id": "justifiee",
+      "libelle": "La situation du patient ne permet pas de le recevoir au cabinet ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "mu",
+      "libelle": "Tu as interrompu tes consultations pour partir sur-le-champ, à la demande du 15 ou à la demande expresse et motivée du patient ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "ameli-ngap-p-25-art-14-1"
+      ]
+    },
+    {
+      "id": "montagne",
+      "libelle": "Ton cabinet ou le domicile du patient est-il en zone de montagne (loi Montagne) ?",
+      "type": "oui-non",
+      "defaut": false,
+      "aide": "Toute la Corse en relève depuis le 1er janvier 2026.",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-8-ii",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "appel19h7h",
+      "libelle": "La demande t'est parvenue entre 19 h et 7 h ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
+      "id": "choixMajoration",
+      "libelle": "Deux majorations sont possibles et ne se cumulent pas : laquelle factures-tu ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser (aucune des deux)"
+        },
+        {
+          "valeur": "urgence",
+          "libelle": "la majoration d'urgence (MU ; la nuit, MN ou MM ; le dimanche ou un jour férié, F)"
+        },
+        {
+          "valeur": "deplacement",
+          "libelle": "la majoration de déplacement (MD ; la nuit, MDN ou MDI ; le dimanche ou un jour férié, MDD)"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "memeAgglomeration",
+      "libelle": "Ton cabinet et la résidence du patient sont-ils dans la même agglomération, ou à moins de 2 km (1 km en montagne) ?",
+      "type": "oui-non",
+      "defaut": true,
+      "sources": [
+        "ameli-ngap-p-19-art-13-c"
+      ]
+    },
+    {
+      "id": "trajetMontagne",
+      "libelle": "Le déplacement se fait-il en montagne (territoires de la loi Montagne ; toute la Corse depuis le 1er janvier 2026) ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "distanceAller",
+      "libelle": "Distance de ton cabinet au domicile du patient, à l'aller (km)",
+      "type": "nombre",
+      "min": 0,
+      "max": 300,
+      "defaut": 0,
+      "aide": "En kilomètres entiers, arrondis à l'unité inférieure.",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-1"
+      ]
+    },
+    {
+      "id": "age",
+      "libelle": "Âge du patient",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "0-5",
+          "libelle": "moins de 6 ans"
+        },
+        {
+          "valeur": "6-15",
+          "libelle": "de 6 à 15 ans"
+        },
+        {
+          "valeur": "16-25",
+          "libelle": "de 16 à 25 ans"
+        },
+        {
+          "valeur": "26-79",
+          "libelle": "de 26 à 79 ans"
+        },
+        {
+          "valeur": "80",
+          "libelle": "80 ans, pas encore 81"
+        },
+        {
+          "valeur": "81-plus",
+          "libelle": "81 ans et plus"
+        }
+      ],
+      "defaut": "26-79",
+      "sources": [
+        "ameli-ngap-p-31-art-14-7",
+        "jo-decision-uncam-2024-10-29-art-7-vii-b",
+        "jo-convention-2024-06-04-p-134-135-art-87-4",
+        "ameli-ngap-p-31-art-14-8",
+        "ameli-ngap-p-48-art-15-2-5",
+        "ameli-ngap-p-44-art-15-2-3-c",
+        "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "relation",
+      "libelle": "Ce patient est…",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "mt",
+          "libelle": "le mien, ou celui du médecin que je remplace"
+        },
+        {
+          "valeur": "associe",
+          "libelle": "celui d'un associé (même cabinet ou maison de santé)"
+        },
+        {
+          "valeur": "autre-mt",
+          "libelle": "celui d'un autre médecin traitant (de passage)"
+        },
+        {
+          "valeur": "sans-mt",
+          "libelle": "sans médecin traitant"
+        },
+        {
+          "valeur": "choisit",
+          "libelle": "il me choisit aujourd'hui comme médecin traitant (ou le médecin que je remplace)"
+        }
+      ],
+      "defaut": "a-preciser",
+      "aide": "Remplaçant : tu factures comme le médecin que tu remplaces, qui est son médecin traitant ; pas de MCG (convention, art. 10-4 et 18-3).",
+      "sources": [
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2",
+        "jo-decision-uncam-2024-10-29-art-7-i"
+      ]
+    },
+    {
+      "id": "adresseParMt",
+      "libelle": "Son médecin traitant te l'a adressé (plan ou séquence de soins), et tu lui fais un retour écrit ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-i"
+      ]
+    },
+    {
+      "id": "sollicite4j",
+      "libelle": "Son médecin traitant, un urgentiste d'un service d'urgence autorisé ou le régulateur du 15 t'a sollicité, et tu le reçois dans les 4 jours ouvrés ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6"
+      ]
+    },
+    {
+      "id": "tcParcours",
+      "libelle": "Le patient t'est-il orienté par son médecin traitant, ou relève-t-il d'une exception au parcours de soins, organisée dans un cadre territorial ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "oriente",
+          "libelle": "orienté par son médecin traitant"
+        },
+        {
+          "valeur": "exception",
+          "libelle": "exception organisée dans un cadre territorial (moins de 16 ans ; pas de médecin traitant désigné, ou médecin traitant pas disponible dans le délai compatible avec son état ; urgence ; établissement pour personnes âgées dépendantes ou pour adultes handicapés ; personne écrouée)"
+        },
+        {
+          "valeur": "non",
+          "libelle": "ni l'un ni l'autre"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3",
+        "jo-convention-2024-06-04-p-134-135-art-87-4"
+      ]
+    },
+    {
+      "id": "actes",
+      "libelle": "Qu'as-tu fait en plus ?",
+      "type": "actes",
+      "options": [
+        {
+          "valeur": "ecg",
+          "libelle": "Électrocardiogramme"
+        },
+        {
+          "valeur": "frottis",
+          "libelle": "Frottis (prélèvement cervicovaginal)"
+        },
+        {
+          "valeur": "articulaire",
+          "libelle": "Ponction, évacuation ou infiltration d'une articulation"
+        },
+        {
+          "valeur": "diu",
+          "libelle": "Stérilet (dispositif intra-utérin)"
+        },
+        {
+          "valeur": "implant",
+          "libelle": "Implant contraceptif (pose, retrait ou changement)"
+        },
+        {
+          "valeur": "suture",
+          "libelle": "Suture d'une plaie (parage et/ou suture)"
+        },
+        {
+          "valeur": "biopsie",
+          "libelle": "Biopsie de peau"
+        },
+        {
+          "valeur": "spirometrie",
+          "libelle": "Spirométrie"
+        },
+        {
+          "valeur": "examen-enfant",
+          "libelle": "Examen obligatoire de l'enfant"
+        },
+        {
+          "valeur": "apres-hospit",
+          "libelle": "Consultation après une hospitalisation"
+        },
+        {
+          "valeur": "deprescription",
+          "libelle": "Consultation longue de déprescription (80 ans et plus, au moins 10 médicaments, après un bilan de médication en pharmacie)"
+        },
+        {
+          "valeur": "dossier",
+          "libelle": "Dossier MDPH ou APA, ou passage de dossier entre médecins traitants (handicap sévère)"
+        },
+        {
+          "valeur": "visite-longue",
+          "libelle": "Visite longue à domicile"
+        },
+        {
+          "valeur": "soins-palliatifs",
+          "libelle": "Visite de soins palliatifs"
+        },
+        {
+          "valeur": "imt",
+          "libelle": "Première consultation comme médecin traitant d'un patient en ALD"
+        },
+        {
+          "valeur": "ccp",
+          "libelle": "Première consultation de santé sexuelle, de contraception et de prévention (moins de 26 ans)"
+        },
+        {
+          "valeur": "annonce",
+          "libelle": "Consultation initiale d'information et d'organisation de la prise en charge, après une consultation d'annonce"
+        },
+        {
+          "valeur": "adressage-4j",
+          "libelle": "J'adresse mon patient à un autre spécialiste, pour une prise en charge dans les 4 jours ouvrés"
+        },
+        {
+          "valeur": "teleexpertise-donnee",
+          "libelle": "Téléexpertise donnée à un professionnel de santé, sans le patient"
+        },
+        {
+          "valeur": "teleexpertise-demandee",
+          "libelle": "Demande de téléexpertise à un médecin ou à une sage-femme"
+        }
+      ],
+      "defaut": [],
+      "sources": []
+    },
+    {
+      "id": "frottisDepistage",
+      "libelle": "Frottis de dépistage du cancer du col, selon les recommandations de la HAS ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5"
+      ]
+    },
+    {
+      "id": "articulaireGeste",
+      "libelle": "Quel geste ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "ponction",
+          "libelle": "ponction ou cytoponction"
+        },
+        {
+          "valeur": "evacuation",
+          "libelle": "évacuation de collection"
+        },
+        {
+          "valeur": "injection",
+          "libelle": "injection ou infiltration"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9"
+      ]
+    },
+    {
+      "id": "articulaireSiege",
+      "libelle": "Où ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "membre-superieur",
+          "libelle": "articulation ou bourse du membre supérieur"
+        },
+        {
+          "valeur": "membre-inferieur",
+          "libelle": "articulation ou bourse du membre inférieur"
+        },
+        {
+          "valeur": "rachis",
+          "libelle": "articulation vertébrale postérieure (infiltration)"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9"
+      ]
+    },
+    {
+      "id": "diuGeste",
+      "libelle": "Quel geste ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "pose",
+          "libelle": "pose"
+        },
+        {
+          "valeur": "changement",
+          "libelle": "changement"
+        },
+        {
+          "valeur": "ablation-prehension",
+          "libelle": "ablation par un matériel intra-utérin de préhension"
+        },
+        {
+          "valeur": "ablation-simple",
+          "libelle": "ablation sans matériel de préhension"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-10",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
+      "id": "implantGeste",
+      "libelle": "Quel geste ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "pose",
+          "libelle": "pose"
+        },
+        {
+          "valeur": "ablation-changement",
+          "libelle": "retrait ou changement"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ccam-complete-l-28168",
+        "ameli-ccam-complete-l-28169",
+        "ameli-ccam-complete-l-28170",
+        "ameli-ccam-complete-l-28171"
+      ]
+    },
+    {
+      "id": "plaie",
+      "libelle": "Quelle plaie ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "superficielle-face",
+          "libelle": "superficielle (peau et tissu sous-cutané), de la face"
+        },
+        {
+          "valeur": "superficielle-main",
+          "libelle": "superficielle, de la main"
+        },
+        {
+          "valeur": "superficielle-ailleurs",
+          "libelle": "superficielle, ailleurs"
+        },
+        {
+          "valeur": "profonde-face",
+          "libelle": "profonde (peau et tissus mous, avec ou sans suture de muscle et de fascia), de la face"
+        },
+        {
+          "valeur": "profonde-main",
+          "libelle": "profonde, de la main"
+        },
+        {
+          "valeur": "profonde-ailleurs",
+          "libelle": "profonde, ailleurs"
+        },
+        {
+          "valeur": "autre",
+          "libelle": "avec lésion d'un tendon, d'un vaisseau, d'un nerf ou d'un viscère, plaie pulpo-unguéale, délabrement de la face, ou plaies de natures ou de sièges différents"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ccam-complete-l-27467",
+        "ameli-ccam-complete-l-27482",
+        "ameli-ccam-complete-l-27483",
+        "ameli-ccam-complete-l-27484",
+        "ameli-ccam-complete-l-27469",
+        "ameli-ccam-complete-l-27475",
+        "ameli-ccam-complete-l-27486",
+        "ameli-ccam-complete-l-27493",
+        "ameli-ccam-complete-l-27506",
+        "ameli-ccam-complete-l-27501",
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-livres-1-3-p-18-art-iii-2-modificateur-r"
+      ]
+    },
+    {
+      "id": "plaieLongueur",
+      "libelle": "Longueur de la plaie (grand axe) ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "moins-3",
+          "libelle": "moins de 3 cm"
+        },
+        {
+          "valeur": "3-10",
+          "libelle": "de 3 à 10 cm"
+        },
+        {
+          "valeur": "plus-10",
+          "libelle": "plus de 10 cm"
+        }
+      ],
+      "defaut": "a-preciser",
+      "aide": "Plusieurs plaies de même nature au même endroit : additionne leurs longueurs.",
+      "sources": [
+        "ameli-ccam-complete-l-27464",
+        "ameli-ccam-complete-l-27469",
+        "ameli-ccam-complete-l-27471",
+        "ameli-ccam-complete-l-27473"
+      ]
+    },
+    {
+      "id": "soinsUrgence",
+      "libelle": "Soins faits en urgence ?",
+      "type": "oui-non",
+      "defaut": false,
+      "aide": "Un jour ouvré, au cabinet : soins d'urgence faits après avoir examiné le patient en urgence (modificateur M). La nuit, le dimanche ou un jour férié : acte non prévu 8 heures auparavant, pour une affection ou la suspicion d'une affection mettant en jeu la vie du patient ou l'intégrité de son organisme.",
+      "sources": [
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-complete-l-30767",
+        "ameli-ccam-complete-l-28171"
+      ]
+    },
+    {
+      "id": "spiroBpco",
+      "libelle": "Dépistage de la BPCO : plus de 40 ans, plus de 20 paquets par an, questionnaire de la HAS positif, et tu as suivi la formation à la spirométrie ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-11"
+      ]
+    },
+    {
+      "id": "examenEnfant",
+      "libelle": "Quel examen obligatoire ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "coe-8j",
+          "libelle": "dans les huit jours suivant la naissance"
+        },
+        {
+          "valeur": "coe-8-10m",
+          "libelle": "du jour des 8 mois à la veille du jour des 10 mois"
+        },
+        {
+          "valeur": "coe-23-25m",
+          "libelle": "du jour des 23 mois à la veille du jour des 25 mois"
+        },
+        {
+          "valeur": "autre",
+          "libelle": "un autre examen obligatoire"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-32-art-14-9-coe",
+        "ameli-memo-facturation-mg-p-2-coe",
+        "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "hospitMotif",
+      "libelle": "Le patient et son séjour à l'hôpital",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "insuffisance-cardiaque",
+          "libelle": "insuffisant cardiaque polypathologique et polymédicamenté, hospitalisé en unité de court séjour pour un épisode de décompensation de sa pathologie (consultation en présence des aidants habituels)"
+        },
+        {
+          "valeur": "severe",
+          "libelle": "patient polypathologique, présentant une altération de l'autonomie nécessitant un suivi médical rapproché spécifique et la coordination avec au moins un intervenant paramédical, après un séjour en court séjour ou en psychiatrie avec intervention chirurgicale, ou pendant lequel a été diagnostiquée une pathologie chronique grave ou la décompensation d'une pathologie chronique grave préexistante"
+        },
+        {
+          "valeur": "autre",
+          "libelle": "autre patient ou autre séjour"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-52-art-15-5-a",
+        "ameli-ngap-p-52-53-art-15-5-b",
+        "jo-decision-uncam-2024-10-29-art-7-viii-a"
+      ]
+    },
+    {
+      "id": "hospitDelai",
+      "libelle": "Sortie de l'hôpital il y a…",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "30j",
+          "libelle": "30 jours au plus"
+        },
+        {
+          "valeur": "45j",
+          "libelle": "de 31 à 45 jours"
+        },
+        {
+          "valeur": "2mois",
+          "libelle": "de 46 jours à la fin du 2e mois"
+        },
+        {
+          "valeur": "plus",
+          "libelle": "plus longtemps"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-52-art-15-5-a",
+        "ameli-ngap-p-52-53-art-15-5-b",
+        "jo-decision-uncam-2024-10-29-art-7-viii-a"
+      ]
+    },
+    {
+      "id": "dossier",
+      "libelle": "Quel dossier ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "mdph",
+          "libelle": "premier certificat médical complet pour la MDPH"
+        },
+        {
+          "valeur": "apa",
+          "libelle": "dossier d'allocation personnalisée d'autonomie (APA)"
+        },
+        {
+          "valeur": "changement-mt",
+          "libelle": "passage du dossier entre l'ancien et le nouveau médecin traitant (handicap sévère)"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-68-art-15-9-a-mph-1",
+        "ameli-ngap-p-69-art-15-9-a-mph-2",
+        "ameli-ngap-p-69-art-15-9-a-mph-3",
+        "jo-decision-uncam-2024-10-29-art-7-viii-c"
+      ]
+    },
+    {
+      "id": "vlContexte",
+      "libelle": "Pour quelle raison ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "neurodegeneratif",
+          "libelle": "maladie neurodégénérative en ALD"
+        },
+        {
+          "valeur": "80-ald",
+          "libelle": "80 ans et plus, en ALD"
+        },
+        {
+          "valeur": "premiere-visite",
+          "libelle": "première visite d'un patient qui ne peut se déplacer et va te déclarer médecin traitant (ALD, ou plus de 80 ans)"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-43-art-15-2-3-a",
+        "ameli-ngap-p-44-art-15-2-3-c",
+        "ameli-ngap-p-44-art-15-2-3-d"
+      ]
+    },
+    {
+      "id": "imtAld",
+      "libelle": "Le patient est en ALD exonérante ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "ameli-ngap-p-83-art-18-2"
+      ]
+    },
+    {
+      "id": "annonceMotif",
+      "libelle": "Après une consultation d'annonce de…",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "mis",
+          "libelle": "un cancer, une pathologie neurologique grave (avec potentiel évolutif ou à caractère chronique), une pathologie neurodégénérative, ou un trouble du neuro-développement"
+        },
+        {
+          "valeur": "piv",
+          "libelle": "une infection par le VIH"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-74-art-15-9-b-mis",
+        "ameli-ngap-p-75-art-15-9-b-piv"
+      ]
+    },
+    {
+      "id": "secteur",
+      "libelle": "Ton secteur (remplaçant : celui du médecin remplacé)",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "s1",
+          "libelle": "secteur 1, ou secteur 2 avec OPTAM ou OPTAM-ACO"
+        },
+        {
+          "valeur": "s2",
+          "libelle": "secteur 2 sans OPTAM, au tarif opposable"
+        }
+      ],
+      "defaut": "s2",
+      "aide": "Remplaçant : c'est le secteur du médecin que tu remplaces (convention, art. 10-4). Avec un dépassement d'honoraires, la cotation change (C, V, COV, COA, TC) et l'outil ne la couvre pas.",
+      "sources": [
+        "ameli-ccam-complete-l-2",
+        "ameli-tarifs-mg-p-24-notes-1-2",
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "jo-convention-2024-06-04-p-122-art-74-depassement",
+        "ameli-memo-secteur-2-p-1-lettre-cle-c",
+        "jo-decision-uncam-2024-10-29-art-7-vii-b",
+        "ameli-ngap-p-35-art-14-9-3-a-tc",
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "c2s",
+      "libelle": "Patient bénéficiaire de la complémentaire santé solidaire ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "ameli-ngap-p-51-art-15-5-c2s"
+      ]
+    }
+  ],
+  "codes": [
+    {
+      "code": "CCP",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation de contraception et de prévention",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 47.5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-2-ccp"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-228-annexe-2-ccp"
+      ]
+    },
+    {
+      "code": "COB",
+      "nomenclature": "NGAP",
+      "libelle": "Examens obligatoires de l’enfant de 6 ans et plus pour le médecin généraliste exerçant en secteur à tarif opposable ou ayant adhéré à l’option pratique tarifaire maîtrisée ou pour les médecins en secteur à honoraires différents en cas de respect du tarif opposable",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 30,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-1-cob"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-227-annexe-2-cob",
+        "jo-decision-uncam-2024-10-29-art-6-ii-cod-cob"
+      ]
+    },
+    {
+      "code": "COD",
+      "nomenclature": "NGAP",
+      "libelle": "Examens obligatoires de l’enfant de 0 à moins de 6 ans pour le médecin généraliste exerçant en secteur à tarif opposable ou ayant adhéré à l’option pratique tarifaire maîtrisée ou pour les médecins en secteur à honoraires différents en cas de respect du tarif opposable",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 35,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-1-cod"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-226-annexe-2-cod",
+        "jo-decision-uncam-2024-10-29-art-6-ii-cod-cob"
+      ]
+    },
+    {
+      "code": "COE",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation obligatoire de l’enfant",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 60,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-2-coe"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-229-annexe-2-coe"
+      ]
+    },
+    {
+      "code": "G",
+      "nomenclature": "NGAP",
+      "libelle": "consultation au cabinet du médecin généraliste",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 30,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-1-g",
+            "ameli-tarifs-mg-p-2-g",
+            "jo-convention-2024-06-04-p-122-art-74-30"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-226-annexe-2-g",
+        "jo-decision-uncam-2024-10-29-art-6-ii-g-vg"
+      ]
+    },
+    {
+      "code": "GL1",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation de sortie d’hospitalisation",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 60,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-6-gl1",
+            "jo-decision-uncam-2024-10-29-art-6-ii-d"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-227-annexe-2-gl1",
+        "jo-decision-uncam-2024-10-29-art-6-ii-gl"
+      ]
+    },
+    {
+      "code": "GL2",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation de déprescription de patients hyperpolymédiqués",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 60,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-6-gl2",
+            "jo-decision-uncam-2024-10-29-art-6-ii-d"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-227-annexe-2-gl2",
+        "jo-decision-uncam-2024-10-29-art-6-ii-gl"
+      ]
+    },
+    {
+      "code": "GL3",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation d’orientation vers un parcours médico-social",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 60,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-6-gl3",
+            "jo-decision-uncam-2024-10-29-art-6-ii-d"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-227-annexe-2-gl3",
+        "jo-decision-uncam-2024-10-29-art-6-ii-gl"
+      ]
+    },
+    {
+      "code": "IMT",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation initiale d’inscription d’un médecin en tant que médecin traitant pour un patient relevant d’une ALD exonérante",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 60,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-3-imt"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-229-annexe-2-imt"
+      ]
+    },
+    {
+      "code": "MPH",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation très complexe dans le cadre de l’amélioration de la prise en charge des personnes avec handicap ou en perte d’autonomie",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 60,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-facturation-mg-p-4-mph-mdph"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-67-68-art-15-9-a-mph",
+        "jo-decision-uncam-2025-11-07-art-2-ii"
+      ]
+    },
+    {
+      "code": "TCG",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation à distance réalisée entre un patient et un médecin généraliste ou une sage-femme dit « téléconsultant »",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 25,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-memo-telemedecine-p-1-tcg"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-229-annexe-2-tcg"
+      ]
+    }
+  ],
+  "regles": [
+    {
+      "id": "ajout-ccp",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ccp"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15",
+              "16-25"
+            ]
+          }
+        ]
+      },
+      "code": "CCP",
+      "raison": "Première consultation de contraception, moins de 26 ans",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-31-art-14-8"
+      ]
+    },
+    {
+      "id": "ajout-cob-6-15",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          },
+          {
+            "q": "examenEnfant",
+            "egal": "autre"
+          },
+          {
+            "q": "age",
+            "egal": "6-15"
+          }
+        ]
+      },
+      "code": "COB",
+      "raison": "Examen obligatoire de l'enfant, 6 ans et plus",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "ajout-cod",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          },
+          {
+            "q": "examenEnfant",
+            "egal": "autre"
+          },
+          {
+            "q": "age",
+            "egal": "0-5"
+          }
+        ]
+      },
+      "code": "COD",
+      "raison": "Examen obligatoire de l'enfant, moins de 6 ans",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "ajout-coe",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          },
+          {
+            "q": "examenEnfant",
+            "dans": [
+              "coe-8j",
+              "coe-8-10m",
+              "coe-23-25m"
+            ]
+          },
+          {
+            "q": "age",
+            "egal": "0-5"
+          }
+        ]
+      },
+      "code": "COE",
+      "raison": "Examen obligatoire donnant lieu à certificat",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-32-art-14-9-coe"
+      ]
+    },
+    {
+      "id": "ajout-gl1",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "80",
+              "81-plus"
+            ]
+          },
+          {
+            "q": "hospitDelai",
+            "dans": [
+              "30j",
+              "45j"
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "hospitMotif",
+                "egal": "autre"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "45j"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "GL1",
+      "raison": "Sortie d'hospitalisation depuis 45 jours au plus",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-a",
+        "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "ajout-gl2",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "deprescription"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "80",
+              "81-plus"
+            ]
+          }
+        ]
+      },
+      "code": "GL2",
+      "raison": "Déprescription, au moins 10 lignes de traitement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-b",
+        "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "ajout-imt",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "imt"
+          },
+          {
+            "q": "relation",
+            "egal": "choisit"
+          },
+          {
+            "q": "imtAld",
+            "egal": true
+          }
+        ]
+      },
+      "code": "IMT",
+      "raison": "Patient en ALD qui te déclare médecin traitant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-83-art-18-2"
+      ]
+    },
+    {
+      "id": "ajout-mph-apa",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "apa"
+          },
+          {
+            "un": [
+              {
+                "q": "relation",
+                "dans": [
+                  "associe",
+                  "autre-mt",
+                  "sans-mt",
+                  "choisit"
+                ]
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25",
+                  "26-79"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MPH",
+      "raison": "Dossier APA (code prestation CCE)",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-xiv-b",
+        "jo-convention-2024-06-04-p-126-art-78-1-mph-apa",
+        "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "ajout-mph-changement-mt",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "changement-mt"
+          }
+        ]
+      },
+      "code": "MPH",
+      "raison": "Passage de dossier, handicap sévère (code prestation CCE)",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-69-art-15-9-a-mph-2",
+        "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "ajout-mph-mdph",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "mdph"
+          }
+        ]
+      },
+      "code": "MPH",
+      "raison": "Premier certificat MDPH complet (code prestation CCE)",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-68-art-15-9-a-mph-1",
+        "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "base-cob-16-25",
+      "type": "base",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          },
+          {
+            "q": "examenEnfant",
+            "egal": "autre"
+          },
+          {
+            "q": "age",
+            "egal": "16-25"
+          }
+        ]
+      },
+      "code": "COB",
+      "raison": "Examen obligatoire de l'enfant, 6 ans et plus",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-vii-b",
+        "ameli-memo-facturation-mg-p-1-cob"
+      ]
+    },
+    {
+      "id": "base-g-cabinet",
+      "type": "base",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "dossier"
+                },
+                {
+                  "q": "dossier",
+                  "egal": "apa"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "80",
+                    "81-plus"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "code": "G",
+      "raison": "Consultation au cabinet",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-226-annexe-2-g",
+        "jo-decision-uncam-2024-10-29-art-6-ii-g-vg",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "base-gl3-apa",
+      "type": "base",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "dossier",
+                "egal": "apa"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "GL3",
+      "raison": "Dossier APA, patient de plus de 80 ans",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-c",
+        "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "base-mph-apa-medecin-traitant",
+      "type": "base",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "dossier",
+                "egal": "apa"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MPH",
+      "raison": "Dossier APA (code prestation CCE)",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-xiv-b",
+        "jo-convention-2024-06-04-p-126-art-78-1-mph-apa",
+        "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "base-tcg",
+      "type": "base",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "un": [
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "tcParcours",
+                "dans": [
+                  "oriente",
+                  "exception"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "TCG",
+      "raison": "Téléconsultation dans le parcours de soins",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-8-iii-c",
+        "jo-convention-2024-06-04-p-134-art-87-3",
+        "jo-convention-2024-06-04-p-134-135-art-87-4"
+      ]
+    },
+    {
+      "id": "exclusion-ccp-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "CCP",
+      "retire": "G",
+      "raison": "La consultation CCP remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-31-art-14-8"
+      ]
+    },
+    {
+      "id": "exclusion-cob-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "COB",
+      "retire": "G",
+      "raison": "L'examen obligatoire COB remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "exclusion-cod-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "COD",
+      "retire": "G",
+      "raison": "L'examen obligatoire COD remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "exclusion-coe-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "COE",
+      "retire": "G",
+      "raison": "L'examen obligatoire COE remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-32-art-14-9-coe"
+      ]
+    },
+    {
+      "id": "exclusion-gl1-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "GL1",
+      "retire": "G",
+      "raison": "La consultation longue GL1 remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-a"
+      ]
+    },
+    {
+      "id": "exclusion-gl2-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "GL2",
+      "retire": "G",
+      "raison": "La consultation longue GL2 remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-b"
+      ]
+    },
+    {
+      "id": "exclusion-imt-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "IMT",
+      "retire": "G",
+      "raison": "La consultation IMT remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-83-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-mph-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "MPH",
+      "retire": "G",
+      "raison": "La consultation très complexe MPH remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ccp",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ccp"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "26-79",
+              "80",
+              "81-plus"
+            ]
+          }
+        ]
+      },
+      "code": "CCP",
+      "raison": "Réservée aux moins de 26 ans",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-31-art-14-8"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-coe",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          },
+          {
+            "q": "examenEnfant",
+            "dans": [
+              "coe-8j",
+              "coe-8-10m",
+              "coe-23-25m"
+            ]
+          },
+          {
+            "q": "age",
+            "dans": [
+              "6-15",
+              "16-25",
+              "26-79",
+              "80",
+              "81-plus"
+            ]
+          }
+        ]
+      },
+      "code": "COE",
+      "raison": "Examens du nourrisson, jusqu'à 25 mois",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-32-art-14-9-coe"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-imt",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "imt"
+          },
+          {
+            "un": [
+              {
+                "q": "relation",
+                "dans": [
+                  "mt",
+                  "associe",
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "imtAld",
+                "egal": false
+              }
+            ]
+          }
+        ]
+      },
+      "code": "IMT",
+      "raison": "Réservée au patient en ALD qui te choisit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-83-art-18-2"
+      ]
+    },
+    {
+      "id": "verification-ccp-anonymat",
+      "type": "verification",
+      "si": {
+        "ligne": "CCP"
+      },
+      "raison": "Le patient demande l'anonymat ? Utilise alors un NIR anonyme.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-32-art-14-8-anonymat",
+        "ameli-memo-facturation-mg-p-2-ccp"
+      ]
+    },
+    {
+      "id": "verification-ccp-une-fois",
+      "type": "verification",
+      "si": {
+        "ligne": "CCP"
+      },
+      "raison": "Première CCP de ce patient ? Elle ne se facture qu'une fois.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-31-art-14-8-une-fois"
+      ]
+    },
+    {
+      "id": "verification-cob-16-25",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          },
+          {
+            "q": "examenEnfant",
+            "egal": "autre"
+          },
+          {
+            "q": "age",
+            "egal": "16-25"
+          }
+        ]
+      },
+      "raison": "COB après 15 ans : la NGAP dit « à partir de 6 ans », sans limite d'âge ; le mémo d'ameli dit « 6 à 18 ans ».",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-vii-b",
+        "ameli-memo-facturation-mg-p-1-cob"
+      ]
+    },
+    {
+      "id": "verification-coe-certificat",
+      "type": "verification",
+      "si": {
+        "ligne": "COE"
+      },
+      "raison": "Certificat de santé adressé à la PMI dans les huit jours ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-32-art-14-9-certificat"
+      ]
+    },
+    {
+      "id": "verification-coe-maternite",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          },
+          {
+            "q": "examenEnfant",
+            "egal": "coe-8j"
+          },
+          {
+            "ligne": "COE"
+          }
+        ]
+      },
+      "raison": "Examen des huit premiers jours : pris en charge au titre de l'assurance maternité.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-33-art-14-9-maternite"
+      ]
+    },
+    {
+      "id": "verification-examen-r2132-1",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "ligne": "COD"
+          },
+          {
+            "ligne": "COB"
+          }
+        ]
+      },
+      "raison": "L'examen est-il l'un des examens obligatoires de l'article R. 2132-1 du code de la santé publique ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "verification-gl-80-ans",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "age",
+            "egal": "80"
+          },
+          {
+            "un": [
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "« Plus de 80 ans » : dès 80 ans, comme le lit le mémo d'ameli (« 80 ans ou plus »), ou à partir de 81 ans ? Le texte se lit des deux façons.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1"
+      ]
+    },
+    {
+      "id": "verification-gl-une-fois-par-an",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "ligne": "GL1"
+          },
+          {
+            "ligne": "GL2"
+          }
+        ]
+      },
+      "raison": "Pas déjà facturée cette année pour ce patient ? Chaque consultation longue se facture une fois par an.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "verification-gl1-un-par-sejour",
+      "type": "verification",
+      "si": {
+        "ligne": "GL1"
+      },
+      "raison": "Aucune MIC ni MSH déjà facturée pour ce séjour ? Une seule de GL1, MIC ou MSH par hospitalisation.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-a"
+      ]
+    },
+    {
+      "id": "verification-gl2-bilan-medication",
+      "type": "verification",
+      "si": {
+        "ligne": "GL2"
+      },
+      "raison": "Un bilan de médication a-t-il été fait en pharmacie ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-b",
+        "ameli-memo-facturation-mg-p-6-gl2"
+      ]
+    },
+    {
+      "id": "verification-gl2-dix-lignes",
+      "type": "verification",
+      "si": {
+        "ligne": "GL2"
+      },
+      "raison": "Au moins 10 lignes de traitements médicamenteux ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-b"
+      ]
+    },
+    {
+      "id": "verification-gl3-ou-mph",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "dossier",
+                "egal": "apa"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Une seule GL3 ou MPH par patient. Le mémo d'ameli réserve la MPH du dossier APA au patient dont tu n'es pas le médecin traitant, ou de moins de 80 ans ; la convention ouvre cette MPH sans condition d'âge.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-c",
+        "ameli-memo-facturation-mg-p-4-mph-apa",
+        "jo-convention-2024-06-04-p-126-art-78-1-mph-apa",
+        "ameli-memo-facturation-mg-p-6-gl3"
+      ]
+    },
+    {
+      "id": "verification-imt-une-fois",
+      "type": "verification",
+      "si": {
+        "ligne": "IMT"
+      },
+      "raison": "Première IMT pour ce patient ? Elle ne se facture qu'une fois.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-83-art-18-2"
+      ]
+    },
+    {
+      "id": "verification-mph-apa-sans-gl3",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "apa"
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "dossier"
+                },
+                {
+                  "q": "dossier",
+                  "egal": "apa"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "80",
+                    "81-plus"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "ligne": "MPH"
+          }
+        ]
+      },
+      "raison": "Pas de GL3 déjà facturée pour cette demande d'APA ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-126-art-78-1-mph-apa",
+        "jo-decision-uncam-2024-10-29-art-7-xiv-b"
+      ]
+    },
+    {
+      "id": "verification-mph-deux-medecins-traitants",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "changement-mt"
+          },
+          {
+            "ligne": "MPH"
+          }
+        ]
+      },
+      "raison": "L'ancien et le nouveau médecin traitant facturent chacun la MPH.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-69-art-15-9-a-mph-2"
+      ]
+    },
+    {
+      "id": "verification-mph-handicap-severe",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "changement-mt"
+          },
+          {
+            "ligne": "MPH"
+          }
+        ]
+      },
+      "raison": "Handicap sévère : le patient a-t-il besoin d'un aidant dans les actes essentiels de la vie quotidienne ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-69-art-15-9-a-mph-2"
+      ]
+    },
+    {
+      "id": "verification-mph-mdph-certificat",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "mdph"
+          },
+          {
+            "ligne": "MPH"
+          }
+        ]
+      },
+      "raison": "Premier dépôt à la MDPH, avec le certificat complet (ni le certificat simplifié, ni les seuls volets ORL ou ophtalmologique) ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-69-art-15-9-a-mph-1-facturation"
+      ]
+    },
+    {
+      "id": "verification-mph-mdph-une-fois",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "mdph"
+          },
+          {
+            "ligne": "MPH"
+          }
+        ]
+      },
+      "raison": "Première MPH pour un certificat MDPH de ce patient ? Elle ne se facture qu'une fois.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-69-art-15-9-a-mph-1-facturation"
+      ]
+    },
+    {
+      "id": "verification-precise-dossier",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Précise le dossier : certificat MDPH, APA ou passage de dossier entre médecins traitants ?",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-67-68-art-15-9-a-mph",
+        "jo-decision-uncam-2024-10-29-art-7-viii-c"
+      ]
+    },
+    {
+      "id": "verification-precise-examen-enfant",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "examen-enfant"
+          },
+          {
+            "q": "examenEnfant",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Précise l'examen obligatoire : lequel ?",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-32-art-14-9-coe",
+        "jo-decision-uncam-2024-10-29-art-7-vii-b"
+      ]
+    },
+    {
+      "id": "verification-precise-hospitalisation",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "un": [
+              {
+                "q": "hospitMotif",
+                "egal": "a-preciser"
+              },
+              {
+                "q": "hospitDelai",
+                "egal": "a-preciser"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Précise le séjour à l'hôpital et le délai depuis la sortie : la cotation en dépend.",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii-a",
+        "ameli-ngap-p-52-art-15-5-a",
+        "ameli-ngap-p-52-53-art-15-5-b"
+      ]
+    },
+    {
+      "id": "verification-precise-relation",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "relation",
+            "egal": "a-preciser"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "80",
+                  "81-plus"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Précise qui est le médecin traitant du patient : toi, ou le médecin que tu remplaces ; un associé ; un autre médecin ; personne.",
+      "priorite": 10,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-ngap-p-83-art-18-2",
+        "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "verification-tcg-seuil-20",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "non": {
+              "q": "relation",
+              "egal": "mt"
+            }
+          },
+          {
+            "ligne": "TCG"
+          }
+        ]
+      },
+      "raison": "Tes téléconsultations restent-elles sous 20 % de ton activité conventionnée de l'année ? Celles de ta patientèle médecin traitant ne comptent pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-135-136-art-87-7"
+      ]
+    },
+    {
+      "id": "verification-tcg-territorialite",
+      "type": "verification",
+      "si": {
+        "ligne": "TCG"
+      },
+      "raison": "Es-tu sur le même territoire que le patient ? Sauf exceptions : orientation par le SAS après l'échec d'un rendez-vous sur le territoire, zone où l'offre de soins est insuffisante.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-34-art-14-9-3-a-territorialite"
+      ]
+    }
+  ],
+  "releves": {
+    "ameli-ccam-complete-l-18827": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 18827, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "JKGD004 | Ablation d'un dispositif intra-utérin, par voie vaginale | 1 | 0 | |",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-2": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 2 (intitulés), colonnes E | G | H | I | J | K",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27464": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27464, colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "En cas de parage et/ou de suture de plaies multiples, additionner les longueurs des plaies traitées, par localisation et par type de plaies.",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27467": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27467, colonnes Code | Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "16.03.03.01 | Parage et/ou suture de plaie superficielle de la peau et du tissu cellulaire souscutané",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27469": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27469, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZJA002 | Parage et/ou suture de plaie superficielle de la peau de moins de 3 cm de grand axe, en dehors de la face | 1 | 0 | 26,60 | 24,21",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27471": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27471, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZJA017 | Parage et/ou suture de plaie superficielle de la peau de 3 cm à 10 cm de grand axe, en dehors de la face | 1 | 0 | 53,95 | 40,07",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27473": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27473, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZJA015 | Parage et/ou suture de plaie superficielle de la peau de plus de 10 cm de grand axe, en dehors de la face | 1 | 0 | 64,29 | 46,07",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27475": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27475, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QAJA013 | Parage et/ou suture de plaie superficielle de la peau de la face de moins de 3 cm de grand axe | 1 | 0 | 31,35 | 31,35",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27482": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27482, colonnes Code | Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "16.03.03.02 | Parage et/ou suture de plaie profonde de la peau et des tissus mous",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27483": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27483, colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Avec ou sans : suture de muscle et de fascia",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27484": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27484, colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "À l'exclusion de : - réparation de plaie de la peau et des tissus mous avec lésion tendineuse, vasculaire, nerveuse ou viscérale ; coder la réparation de la lésion principale. - parage et/ou suture de plaie pulpo-unguéale (cf 16.04.02)",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27486": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27486, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZJA016 | Parage et/ou suture de plaie profonde de la peau et des tissus mous de moins de 3 cm de grand axe, en dehors de la face et de la main | 1 | 0 | 50,99 | 47,13",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27493": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27493, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QAJA004 | Parage et/ou suture de plaie profonde de la peau et des tissus mous de la face de moins de 3 cm de grand axe | 1 | 0 | 62,70 | 62,70",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27501": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27501, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QAJA009 | Parage initial d'un délabrement des tissus mous de la face | 1 | 0 | 223,18 | 155,78",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-27506": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 27506, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QCJA001 | Parage et/ou suture de plaie profonde de la peau et des tissus mous de la main | 1 | 0 | 62,70 | 62,70",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-28168": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 28168, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZLA004 | Pose d'implant pharmacologique souscutané | 1 | 0 | 18,77 | 14,92",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-28169": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 28169, colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Pose d'implant contraceptif souscutané",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-28170": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 28170, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QZGA002 | Ablation ou changement d'implant pharmacologique souscutané | 1 | 0 | 41,80 | 41,80",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-28171": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 28171, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 28170) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, P, S, U] | Ablation d'implant contraceptif souscutané",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-30767": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 30767, colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Dans le cadre d’une affection ou la suspicion d'une affection mettant en danger la vie du patient ou l'intégrité de son organisme et entraînant la mobilisation rapide des ressources humaines et matérielles : - Réalisation d'un acte non prévu 8 heures auparavant et réalisé soit, entre 20 heures et 8 heures soit, le dimanche ou un jour férié. - Réalisation d’un acte de 8 heures à 20 heures dans un délai maximum de 6 heures après l’admission du patient dans un établissement mentionné au d de l’article L. 162-22-6 du code de la sécurité sociale.",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-30783": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 30783, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "M | Majoration pour soins d'urgence faits au cabinet du médecin généraliste, du pédiatre ou de la sage-femme, après examen en urgence d'un patient Facturation : par exception, le modificateur s’applique pour la suture de plaie réalisée en urgence par un médecin généraliste ou un pédiatre, au domicile du patient | | | 26,88 | 26,88",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-livres-1-3-p-18-art-iii-2-modificateur-r": {
+      "document": "ameli-ccam-livres-1-3",
+      "titreDocument": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
+      "localisation": "Livre III, article III-2 (modificateurs), modificateur R, p. 18",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=18",
+      "extrait": "Réalisation d'un acte de chirurgie plastique des téguments de la face, du cou, de la main et des doigts, ou d'un acte sur des plaies ou brûlures de la face ou des mains ; ce modificateur s'applique également à l'acte d'anesthésie réanimation correspondant : le code est R.",
+      "version": "2026-11-16"
+    },
+    "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5": {
+      "document": "ameli-ccam-livres-1-3",
+      "titreDocument": "Liste des actes et des prestations (CCAM), livre I (dispositions générales) et livre III (dispositions diverses), version en vigueur du 16/11/2026",
+      "localisation": "Livre III, article III-3, A, point 5, p. 20",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=20",
+      "extrait": "5. le cumul à 100% des honoraires de l’acte de prélèvement cervicovaginal (JKHD001) avec ceux de la consultation dans le cadre du dépistage du cancer du col utérin selon les recommandations de la HAS en vigueur.",
+      "version": "2026-11-16"
+    },
+    "ameli-memo-facturation-mg-p-1-cob": {
+      "document": "ameli-memo-facturation-mg",
+      "titreDocument": "Convention médicale 2024, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (« Facturation au 01 janvier 2026 »)",
+      "localisation": "Page 1, tableau « Médecin généraliste ou spécialiste en médecine générale », ligne « Examen de suivi médical de l'enfant et de l'adolescent », 6 à 18 ans, colonnes (sans intitulé) | (sans intitulé) | Médecin S1 ou S2 OPTAM ou S2 sans OPTAM si respect des tarifs opposables | Médecin S2 sans OPTAM (si non application des tarifs opposables)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "Examen de suivi médical de l'enfant et de l'adolescent | 6 à 18 ans | COB (30€) | COA (23€)",
+      "version": "2026-01-01"
+    },
+    "ameli-memo-facturation-mg-p-1-cod": {
+      "document": "ameli-memo-facturation-mg",
+      "titreDocument": "Convention médicale 2024, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (« Facturation au 01 janvier 2026 »)",
+      "localisation": "Page 1, tableau « Médecin généraliste ou spécialiste en médecine générale », ligne « Examen de suivi médical de l'enfant et de l'adolescent », de 0 à 6 ans, colonnes (sans intitulé) | (sans intitulé) | Médecin S1 ou S2 OPTAM ou S2 sans OPTAM si respect des tarifs opposables | Médecin S2 sans OPTAM (si non application des tarifs opposables)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "Examen de suivi médical de l'enfant et de l'adolescent | De 0 à 6 ans | COD (35€) | COV (28€)",
+      "version": "2026-01-01"
+    },
+    "ameli-memo-facturation-mg-p-1-g": {
+      "document": "ameli-memo-facturation-mg",
+      "titreDocument": "Convention médicale 2024, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (« Facturation au 01 janvier 2026 »)",
+      "localisation": "Page 1, tableau « Médecin généraliste ou spécialiste en médecine générale », ligne « Consultation du médecin traitant », 6 ans et plus, colonnes (sans intitulé) | (sans intitulé) | Médecin S1 ou S2 OPTAM ou S2 sans OPTAM si respect des tarifs opposables | Médecin S2 sans OPTAM (si non application des tarifs opposables)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "Consultation du médecin traitant | 6 ans et plus | G (30 €) | C (23€)",
+      "version": "2026-01-01"
+    },
+    "ameli-memo-facturation-mg-p-2-ccp": {
+      "document": "ameli-memo-facturation-mg",
+      "titreDocument": "Convention médicale 2024, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (« Facturation au 01 janvier 2026 »)",
+      "localisation": "Page 2, tableau, ligne CCP, colonnes Code facturation | (sans intitulé) | Tarif",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=2",
+      "extrait": "CCP Première Consultation de santé sexuelle, de Contraception et de Prévention des maladies sexuellement transmissibles | Quel patient ? Jeunes de moins de 26 ans Comment ? Permet d’aborder des sujets relatifs à la santé sexuelle et reproductive dans une approche globale. Lors de cette consultation le médecin ou la sage-femme donne en particulier des informations sur les méthodes contraceptives et sur les infections sexuellement transmissibles. Il conseille, prescrit et explique l’emploi de la méthode choisie et ses éventuelles interactions médicamenteuses. Quand ? Une consultation au plus par patient, droit à l’anonymat (utilisant le cas échéant le NIR anonyme 2 55 55 55 CCC 042/XX pour la mineure et 1 55 55 55 CCC 042/XX pour le mineur). | 47,50 € Facturée à tarif opposable (code CCX pour FSP)",
+      "version": "2026-01-01"
+    },
+    "ameli-memo-facturation-mg-p-2-coe": {
+      "document": "ameli-memo-facturation-mg",
+      "titreDocument": "Convention médicale 2024, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (« Facturation au 01 janvier 2026 »)",
+      "localisation": "Page 2, tableau, ligne COE, colonnes Code facturation | (sans intitulé) | Tarif",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=2",
+      "extrait": "COE Consultation Obligatoire Enfant | Quel patient ? Elle valorise les 3 consultations obligatoires du nourrisson donnant lieu à certificat* Quand ? Possibilité de facturer dans les 8 jours qui suivent la naissance, au cours du 9e mois ou du 10e mois et au cours du 24e mois ou du 25e mois de l’enfant * Pour les autres examens obligatoires de l’enfant les codes à utiliser : COD pour les moins de 6 ans et COB pour les 6 ans et plus | 60€ Facturée à tarif opposable (code CCX pour FSP)",
+      "version": "2026-01-01"
+    },
+    "ameli-memo-facturation-mg-p-3-imt": {
+      "document": "ameli-memo-facturation-mg",
+      "titreDocument": "Convention médicale 2024, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (« Facturation au 01 janvier 2026 »)",
+      "localisation": "Page 3, tableau, ligne IMT, colonnes Code facturation | (sans intitulé) | Tarif",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=3",
+      "extrait": "IMT Consultation initiale d'inscription d'un médecin traitant pour un patient relevant d'une ALD exonérante | Quel patient ? Patient relevant d'une affection longue durée ouvrant droit à une exonération du ticket modérateur. Quand ? Une seule fois par patient | 60 € facturé à titre opposable",
+      "version": "2026-01-01"
+    },
+    "ameli-memo-facturation-mg-p-4-mph-apa": {
+      "document": "ameli-memo-facturation-mg",
+      "titreDocument": "Convention médicale 2024, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (« Facturation au 01 janvier 2026 »)",
+      "localisation": "Page 4, tableau, ligne MPH « Remplissage du dossier pour l’obtention de l’allocation personnalisée d’autonomie (APA) », colonnes Code facturation | (sans intitulé) | Tarif",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=4",
+      "extrait": "MPH Consultation très complexe dans le cadre de l’amélioration de la prise en charge des personnes avec handicap ou en perte d'autonomie Remplissage du dossier pour l’obtention de l’allocation personnalisée d’autonomie (APA) | Quel patient ? Patient dont vous n’êtes pas le médecin traitant ou qui a moins de 80 ans Comment ? remplissage du dossier pour l’obtention de l’allocation personnalisée d’autonomie (APA). Quand ? La MPH est facturable une seule fois par patient au titre du remplissage du dossier pour l’obtention de l’APA. Pour un même patient une seule cotation MPH ou GL3 (article 15-2) peut être facturée. | 60 € Facturée à tarif opposable (code CCE pour FSP)",
+      "version": "2026-01-01"
+    },
+    "ameli-memo-facturation-mg-p-4-mph-mdph": {
+      "document": "ameli-memo-facturation-mg",
+      "titreDocument": "Convention médicale 2024, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (« Facturation au 01 janvier 2026 »)",
+      "localisation": "Page 4, tableau, ligne MPH « Remplissage complet du premier certificat médical de la MDPH », colonnes Code facturation | (sans intitulé) | Tarif",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=4",
+      "extrait": "MPH Consultation très complexe dans le cadre de l’amélioration de la prise en charge des personnes avec handicap ou en perte d'autonomie Remplissage complet du premier certificat médical de la MDPH | Quel patient ? Patient demandant le remplissage du certificat médical pour son premier dépôt de dossier MDPH Comment ? Un certificat est considéré comme complet lorsqu’il contient les informations sur le retentissement de la pathologie concernée dans la vie quotidienne, familiale, sociale et professionnelle ou scolaire. +/- Les différents comptes rendus médicaux, paramédicaux ainsi que des informations complémentaires au certificat avec l’accord du patient + En cas de déficiences sensorielles les volets CERFA ORL ou ophtalmologique doivent être joints Quand ? Facturable une seule fois par patient au titre du remplissage du certificat médical complet au premier dépôt de dossier MDPH du patient. Non facturable pour le remplissage du certificat médical simplifié ou pour les volets CERFA ORL ou ophtalmologique. | 60 € Facturée à tarif opposable (code CCE pour FSP)",
+      "version": "2026-01-01"
+    },
+    "ameli-memo-facturation-mg-p-6-gl1": {
+      "document": "ameli-memo-facturation-mg",
+      "titreDocument": "Convention médicale 2024, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (« Facturation au 01 janvier 2026 »)",
+      "localisation": "Page 6, tableau, ligne GL1, colonnes Code facturation | (sans intitulé) | Tarif (note du tableau : « *Uniquement facturable par le médecin traitant »)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=6",
+      "extrait": "GL1* Consultation longue de sortie d’hospitalisation | Quel patient ? Patient de 80 ans ou plus sortant d’hospitalisation Comment ? Toute action permettant d’éviter une réhospitalisation : Evaluation de l’état médical du patient et son autonomie dans son contexte familial et social, …)/ Réévaluation de l’efficacité et la tolérance du traitement./Veille à l’adéquation entre les besoins du patient et les moyens mis en place. Quand ? Dans les 45 jours après la sortie d’une hospitalisation une fois par an et par patient. Pour une même hospitalisation une seule des cotations suivantes peut être facturée au patient selon le contexte : GL1, majoration MIC (article 15. 5 a) ou majoration MSH (article 15. 5 b). | 60 € Facturée à tarif opposable",
+      "version": "2026-01-01"
+    },
+    "ameli-memo-facturation-mg-p-6-gl2": {
+      "document": "ameli-memo-facturation-mg",
+      "titreDocument": "Convention médicale 2024, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (« Facturation au 01 janvier 2026 »)",
+      "localisation": "Page 6, tableau, ligne GL2, colonnes Code facturation | (sans intitulé) | Tarif (note du tableau : « *Uniquement facturable par le médecin traitant »)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=6",
+      "extrait": "GL2* Consultation longue de déprescription de patients hyperpolymédiqués | Quel patient ? Patient de 80 ans ou plus ayant au moins 10 lignes de traitements médicamenteux. Comment ? Cette consultation s’appuie sur un bilan de médication réalisé en pharmacie sur prescription du médecin traitant. Quand ? Une fois par an et par patient. Un bilan médication réalisé par le pharmacien en amont ( en accès direct ou quel que soit le prescripteur) est requis pour facturer la GL2. | 60 € Facturée à tarif opposable",
+      "version": "2026-01-01"
+    },
+    "ameli-memo-facturation-mg-p-6-gl3": {
+      "document": "ameli-memo-facturation-mg",
+      "titreDocument": "Convention médicale 2024, mémo facturation du médecin généraliste ou spécialiste en médecine générale, métropole (« Facturation au 01 janvier 2026 »)",
+      "localisation": "Page 6, tableau, ligne GL3, colonnes Code facturation | (sans intitulé) | Tarif (note du tableau : « *Uniquement facturable par le médecin traitant »)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=6",
+      "extrait": "GL3* Consultation longue d’orientation vers un parcours médico-social | Quel patient ? Patient de 80 ans ou plus Comment ? Remplissage du dossier pour l’obtention de l’allocation personnalisée d’autonomie (APA) Quand ? La GL3 est facturable une seule fois par patient au titre du remplissage du dossier pour l’obtention de l’APA. Pour un même patient une seule cotation : MPH ou GL3 (article 15.2) peut être facturée au titre du remplissage de l’APA. | 60 € Facturée à tarif opposable",
+      "version": "2026-01-01"
+    },
+    "ameli-memo-secteur-2-p-1-lettre-cle-c": {
+      "document": "ameli-memo-secteur-2",
+      "titreDocument": "Convention médicale 2024, facturation activité libérale secteur 2 non OPTAM, exemples de facturation les plus courants aux tarifs en métropole (« Facturation : au 01 janvier 2026 »)",
+      "localisation": "Page 1, texte sous le titre",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "Pour les médecins en secteur 2 non OPTAM facturant des dépassements, la lettre-clé C est utilisée depuis le 22 décembre 2024 par toutes les spécialités pour la facturation des consultations hormis les psychiatres et les neurologues qui doivent utiliser la lettre-clé CP.",
+      "version": "2026-01-01"
+    },
+    "ameli-memo-telemedecine-p-1-tcg": {
+      "document": "ameli-memo-telemedecine",
+      "titreDocument": "Télémédecine, facturation en métropole (« Facturation : actualisation au 01 janvier 2026 »)",
+      "localisation": "Page 1, tableau « Médecin généraliste ou spécialiste en médecine générale », ligne « Téléconsultation du médecin traitant », 6 ans et plus, colonnes (sans intitulé) | (sans intitulé) | Médecin S1 ou S2 OPTAM ou S2 sans OPTAM si respect des tarifs opposables | Médecin S2 sans OPTAM (si non application des tarifs opposables)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "Téléconsultation du médecin traitant | 6 ans et plus | TCG = 25 € | TC = 23 €",
+      "version": "2026-01-01"
+    },
+    "ameli-ngap-p-19-art-13-c": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 13, C (indemnité kilométrique), premier alinéa, p. 19",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=19",
+      "extrait": "Lorsque la résidence du malade et le domicile professionnel du professionnel de santé ne sont pas situés dans la même agglomération, et lorsque la distance qui les sépare est supérieure à 2 km en plaine ou 1 km en montagne, les frais de déplacement sont remboursés sur la base d'une indemnité horokilométrique dont la valeur unitaire est déterminée dans les mêmes conditions que celles des lettres clés prévues à l'article 2. Elle est facturée en plaine avec le code IK et en montagne avec le code IKM. Pour l'indemnité kilométrique « à pied ou à ski » le code à facturer est IKS.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-19-art-13-c-1": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 13, C, 1°, premier alinéa, p. 19",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=19",
+      "extrait": "1° L'indemnité due au professionnel de santé est calculée pour chaque déplacement à partir de son domicile professionnel et en fonction de la distance parcourue sous déduction d'un nombre de kilomètres fixé à 2 sur le trajet tant aller que retour. Cet abattement est réduit à 1 km en montagne et en haute montagne dont les zones sont définies par la Loi n°85-30 du 9 janvier 1985 relative au développement et à la protection de la montagne.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-19-art-13-c-mu-md": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 13, C, deuxième alinéa, p. 19",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=19",
+      "extrait": "Pour les visites réalisées par les médecins généralistes, l'indemnité horokilométrique mentionnée ci-dessus est remboursée à la condition que la visite ouvre droit à la majoration d'urgence (MU) prévue à l'article 14-1 ou à la majoration de déplacement prévue à l'article 14-2.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-226-annexe-2-cod": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Annexe 2 (lettres clés), ligne COD, p. 226",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=226",
+      "extrait": "COD – Examens obligatoires de l’enfant de 0 à moins de 6 ans pour le médecin généraliste exerçant en secteur à tarif opposable ou ayant adhéré à l’option pratique tarifaire maîtrisée ou pour les médecins en secteur à honoraires différents en cas de respect du tarif opposable",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-226-annexe-2-g": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Annexe 2 (lettres clés), ligne G, p. 226",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=226",
+      "extrait": "G – consultation au cabinet du médecin généraliste",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-226-annexe-2-vg": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Annexe 2 (lettres clés), ligne VG, p. 226",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=226",
+      "extrait": "VG – visite au domicile du patient du médecin généraliste",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-227-annexe-2-cob": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Annexe 2 (lettres clés), ligne COB, p. 227",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=227",
+      "extrait": "COB – Examens obligatoires de l’enfant de 6 ans et plus pour le médecin généraliste exerçant en secteur à tarif opposable ou ayant adhéré à l’option pratique tarifaire maîtrisée ou pour les médecins en secteur à honoraires différents en cas de respect du tarif opposable",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-227-annexe-2-gl1": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Annexe 2 (lettres clés), ligne GL1, p. 227",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=227",
+      "extrait": "GL1 – Consultation de sortie d’hospitalisation",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-227-annexe-2-gl2": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Annexe 2 (lettres clés), ligne GL2, p. 227",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=227",
+      "extrait": "GL2 – Consultation de déprescription de patients hyperpolymédiqués",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-227-annexe-2-gl3": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Annexe 2 (lettres clés), ligne GL3, p. 227",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=227",
+      "extrait": "GL3 – Consultation d’orientation vers un parcours médico-social",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-228-annexe-2-ccp": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Annexe 2 (lettres clés), ligne CCP, p. 228",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=228",
+      "extrait": "CCP – Consultation de contraception et de prévention",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-229-annexe-2-coe": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Annexe 2 (lettres clés), ligne COE, p. 229",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=229",
+      "extrait": "COE – Consultation obligatoire de l’enfant",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-229-annexe-2-imt": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Annexe 2 (lettres clés), ligne IMT, p. 229",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=229",
+      "extrait": "IMT – Consultation initiale d’inscription d’un médecin en tant que médecin traitant pour un patient relevant d’une ALD exonérante",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-229-annexe-2-tcg": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Annexe 2 (lettres clés), ligne TCG, p. 229",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=229",
+      "extrait": "TCG – Consultation à distance réalisée entre un patient et un médecin généraliste ou une sage-femme dit « téléconsultant »",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-23-art-13-1": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 13.1, p. 23",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=23",
+      "extrait": "Lorsque, au cours d'un même déplacement, le médecin, le chirurgien-dentiste ou l'auxiliaire médical intervient dans un établissement assurant l'hébergement des personnes âgées, pour effectuer des actes sur plus d'un patient, les frais de déplacement ne peuvent être facturés, selon les modalités prévues par l'article 13 ci-dessus, qu'une seule fois.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-24-art-14-nuit": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14, deuxième alinéa, p. 24",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=24",
+      "extrait": "Sont considérés comme actes de nuit les actes effectués entre 20 heures et 8 heures, mais ces actes ne donnent lieu à majoration que si l'appel au praticien a été fait entre 19 heures et 7 heures.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-25-art-14-1": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.1, premier alinéa, p. 25",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=25",
+      "extrait": "Lorsque le médecin exerçant la médecine générale est amené à interrompre ses consultations et à quitter immédiatement son cabinet soit à la demande du centre de réception et de régulation des appels du service d'aide médicale urgente (Centre 15), soit à la demande expresse et motivée du patient, la visite ou les actes de premier recours qu'il effectue donnent lieu en sus des honoraires normaux et, le cas échéant, des indemnités horokilométriques, à une majoration forfaitaire d'urgence.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-26-art-14-1-3": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.1.3, premier et deuxième alinéas, p. 26",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=26",
+      "extrait": "La consultation réalisée sous 48 heures par la sage-femme ou le médecin correspondant non médecin traitant sollicité par le médecin régulateur du Service d'accès aux soins, ouvre droit, en sus des honoraires, à une majoration, dénommée \"soins non programmés (SNP)\". Lorsque cette consultation a lieu entre 19h et 21h le médecin correspondant facture en sus de la cotation SNP la majoration SHE.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-28-art-14-2": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.2, premier alinéa, p. 28",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=28",
+      "extrait": "Lorsque le médecin généraliste ou le gériatre se déplace au domicile d’une personne la visite qu'il effectue donne lieu, en sus des honoraires et, le cas échéant, des indemnités horokilométriques, à la majoration de déplacement MD dès lors que la situation de la personne ne permet pas d’envisager une consultation au cabinet.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-29-art-14-2-3": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.2, 3, p. 29",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=29",
+      "extrait": "3-La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-29-art-14-2-4": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.2, 4, p. 29",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=29",
+      "extrait": "4-Lorsque, au cours d'un même déplacement, le médecin généraliste ou le gériatre intervient dans un établissement assurant l'hébergement des personnes âgées tel que mentionné à l'article 13-1 pour effectuer des actes sur plus d'un patient, cette majoration peut être facturée pour chaque patient dans la limite de trois par déplacement.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-31-art-14-7": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.7, p. 31",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=31",
+      "extrait": "Les consultations et les visites, effectuées par le médecin généraliste conventionné à destination d'un enfant jusqu’à la veille incluse de ses six ans, ouvrent droit, en sus des honoraires, à une majoration dénommée « majoration enfant pour les médecins généralistes (MEG) ». Ces consultations donnent lieu à une mise à jour du carnet de santé de l'enfant.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-31-art-14-8": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.8, premier alinéa, p. 31",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=31",
+      "extrait": "La consultation de santé sexuelle, de contraception et de prévention est dénommée CCP. Cette consultation à fort enjeu de santé publique est réservée aux jeunes de moins de 26 ans et prise en charge dans les conditions définies à l’alinéa 21° de l’article L. 160-14 du code de la sécurité sociale.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-31-art-14-8-une-fois": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.8, quatrième alinéa, p. 31",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=31",
+      "extrait": "Elle peut être réalisée par un médecin généraliste, un gynécologue, un gynécologue-obstétricien, un pédiatre ou une sage-femme. Elle ne peut être facturée qu’une seule fois par patient.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-32-art-14-8-anonymat": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.8, dernier alinéa, p. 32",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=32",
+      "extrait": "Le médecin ou la sage-femme doit informer du droit à l’anonymat pour cette prestation et doit respecter la décision du patient en utilisant le cas échéant un NIR anonyme.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-32-art-14-9-certificat": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.9, quatrième alinéa (« Lors de ces consultations, le médecin »), p. 32",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=32",
+      "extrait": "Lors de ces consultations, le médecin : - pratique un examen complet de l’enfant tel que défini par l’article R.2132-1 du code de la santé publique et mentionne les résultats dans le carnet de santé de l’enfant ; - le cas échéant établit le certificat de santé correspondant à l'âge de l'enfant sur l’imprimé inséré dans le carnet de santé et l'adresse, dans un délai de huit jours, au médecin responsable du service de la protection maternelle et infantile du département de résidence des parents ou de la personne chargée de la garde de l'enfant, conformément à l’article R.2132-3 du code de santé publique.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-32-art-14-9-coe": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.9, premier alinéa, p. 32",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=32",
+      "extrait": "Les consultations du nourrisson pour les examens médicaux obligatoires mentionnés à l’article R.2132-2 du Code de santé publique, dans les huit jours suivant sa naissance, du jour des 8 mois jusqu’à la veille du jour des 10 mois inclus, du jour des 23 mois jusqu’à la veille du jour des 25 mois incluse, réalisées par le pédiatre ou le médecin généraliste sont dénommées COE.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-33-art-14-9-maternite": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.9, sixième alinéa, p. 33",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=33",
+      "extrait": "Conformément aux articles L.160-9 du Code de la sécurité sociale et L.2132-2 du code de la santé publique, la première consultation dans les huit jours suivant la naissance est prise en charge au titre de l’assurance maternité et les suivantes sont prises en charge au titre de l’assurance maladie.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-34-art-14-9-3-a-territorialite": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.9.3, A, deuxième alinéa, p. 34",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=34",
+      "extrait": "La téléconsultation s’inscrit également dans le principe d’une réponse territorialisée, c’est-à-dire que seul un médecin du même territoire que le patient peut réaliser la téléconsultation. Il existe des exceptions à ce principe de territorialité lorsque le patient est orienté par le régulateur du service d’accès aux soins en cas d’échec d’une prise de rendez-vous sur le territoire ou lorsque le patient réside dans une zone caractérisée par une insuffisance de l’offre de soins. Ces exceptions sont mentionnées à la convention médicale en vigueur.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-35-art-14-9-3-a-tc": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 14.9.3, A, p. 35",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=35",
+      "extrait": "La téléconsultation est facturable, avec le code TC, par les médecins téléconsultants généralistes ou spécialistes non adhérents aux dispositifs de pratique tarifaire maîtrisée lorsqu'ils ne respectent pas les tarifs opposables.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-43-art-15-2-3-a": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.2.3, a, p. 43",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=43",
+      "extrait": "a) Consultation réalisée au domicile du patient atteint de maladie neurodégénérative par le médecin traitant La visite très complexe, réalisée par le médecin traitant au domicile du patient, si possible en présence des aidants habituels, concerne les patients en ALD pour une pathologie neurodégénérative identifiée dont notamment la maladie d’Alzheimer, la maladie de Parkinson, la sclérose en plaque, les pathologies neurodégénératives de l’enfant.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-44-art-15-2-3-c": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.2.3, c, p. 44",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=44",
+      "extrait": "c) Consultation réalisée au domicile du patient de 80 ans et plus en ALD par le médecin traitant",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-44-art-15-2-3-d": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.2.3, d, p. 44",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=44",
+      "extrait": "d) Première consultation du médecin réalisée au domicile d’un patient n’ayant pas ou devant changer de médecin traitant et souhaitant déclarer celui-ci comme médecin traitant Lorsque le médecin se déplace pour la première fois au domicile d’un patient qui va entrer dans sa patientèle Médecin traitant (patient n’ayant pas ou devant changer de médecin traitant) et étant en incapacité de se déplacer pour raison médicale, la visite très complexe peut être facturée si ce patient est soit bénéficiaire d’une exonération du ticket modérateur au titre de l’ALD soit âgé de plus de 80 ans.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-48-art-15-2-5": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.2.5, p. 48",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=48",
+      "extrait": "La majoration MOP est facturable en sus des consultations, téléconsultations ou visites réalisées auprès des patients âgés de plus de 80 ans. Cette majoration est réservée aux médecins exerçant en secteur à honoraires opposables et à ceux ayant adhéré aux dispositifs de pratique tarifaire maîtrisée. Elle bénéficie aux médecins pour les patients dont ils ne sont pas le médecin traitant et pour les médecins généralistes en l'absence du médecin traitant.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-51-art-15-5-c2s": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.5, premier alinéa, p. 51",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=51",
+      "extrait": "Ces majorations peuvent être cotée dès lors que le médecin est en secteur à honoraires opposables ou en secteur à honoraires différents adhérant aux dispositifs de pratique tarifaire maîtrisée tels que définis aux articles 40 et suivants de la convention nationale organisant les rapports entre les médecins libéraux et l’Assurance Maladie approuvée par arrêté du 20 octobre 2016. Par dérogation, le médecin traitant en secteur à honoraires différents n’ayant pas adhéré aux dispositifs de pratique tarifaire maîtrisée précités, peut coter la MIC ou la MSH pour les bénéficiaires du droit à complémentaire santé solidaire dans le respect des articles L. 861-1 du code de la sécurité sociale et suivants.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-52-53-art-15-5-b": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.5, b (MSH), p. 52 et 53",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=52",
+      "extrait": "Lorsque le médecin traitant effectue une consultation ou une visite, après une hospitalisation avec notion de sévérité (complication, comorbidités), dans un service de court séjour ou de psychiatrie, pour une intervention chirurgicale ou pour une pathologie chronique grave, il peut coter une majoration dénommée « majoration de sortie d’hospitalisation » (MSH) pour la consultation effectuée dans les 30 jours suivant l’hospitalisation et réalisée dans les conditions suivantes : Cette consultation, longue et complexe, concerne les patients polypathologiques, présentant une altération de l’autonomie nécessitant un suivi médical rapproché spécifique et la coordination avec au moins un intervenant paramédical, dans les suites d’un séjour hospitalier qui a présenté : - soit la nécessité d’un recours à une intervention chirurgicale, - soit pendant lequel a été diagnostiquée une pathologie chronique grave ou la décompensation d’une pathologie chronique grave préexistante.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-52-art-15-5-a": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.5, a (MIC), p. 52",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=52",
+      "extrait": "Dans le cadre du parcours de soins d’un patient insuffisant cardiaque, la consultation longue et complexe à domicile ou au cabinet, réalisée par le médecin traitant, en présence des aidants habituels, concerne les patients insuffisants cardiaques polypathologiques et polymédicamentés, ayant été hospitalisés en unité de court séjour, pour un épisode de décompensation de leur pathologie. Au cours de cette consultation à réaliser avant la fin du 2ème mois suivant la sortie d’hospitalisation, le médecin traitant : - évalue le niveau d’information du patient et sa compréhension de la pathologie, des signes d’alarme et de son traitement, - réévalue et apprécie l’efficacité ainsi que la tolérance du traitement, - met en œuvre un plan de soins en concertation avec le cardiologue correspondant, sur la nécessité de consultations spécialisées complémentaires, sur toute action permettant d’éviter une réhospitalisation en urgence, - veille à l’adéquation entre les besoins du patient et les moyens mis en place.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-67-68-art-15-9-a-mph": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.9, a, consultation MPH, p. 67 et 68",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=67",
+      "extrait": "- Consultation très complexe dans le cadre de l’amélioration de la prise en charge des personnes avec handicap ou en perte d’autonomie : MPH Cette consultation très complexe réalisée par un médecin doit donner lieu à l’inscription dans le dossier médical du patient du code consultation MPH. Afin de facturer la consultation très complexe le code prestation à transmettre à l’Assurance Maladie sur la feuille de soins (électronique ou papier) est CCE. Elle est facturable dans les trois contextes suivants (1), (2) et (3).",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-68-art-15-9-a-mph-1": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.9, a, consultation MPH, contexte 1, p. 68",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=68",
+      "extrait": "1) Remplissage complet du premier certificat médical de la MDPH La consultation très complexe MPH permet de valoriser le travail de remplissage complet du certificat médical obligatoire, permettant à la MDPH d’attribuer les droits et prestations à la personne en situation de handicap de façon pertinente.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-69-art-15-9-a-mph-1-facturation": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.9, a, consultation MPH, contexte 1, deux derniers alinéas, p. 69",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=69",
+      "extrait": "La facturation de la MPH n’est pas autorisée pour le remplissage du certificat médical simplifié ou pour les volets CERFA ORL ou ophtalmologique. La MPH est facturable une seule fois par patient au titre du remplissage du certificat médical complet tel décrit ci-dessus joint au premier dépôt de dossier MDPH du patient.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-69-art-15-9-a-mph-2": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.9, a, consultation MPH, contexte 2, p. 69",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=69",
+      "extrait": "2) Passage de dossier entre l’ancien et le nouveau médecin traitant pour des patients avec handicap sévère La consultation très complexe MPH permet de valoriser le travail d’échanges d’informations entre l’ancien et le nouveau médecin traitant ou entre un pédiatre et le nouveau médecin traitant (hors ou en présence du patient) permettant de favoriser une continuité de prise en charge dans les meilleurs conditions du patient en situation de handicap sévère. La situation de handicap sévère est comprise ici comme l’altération des capacités de décision ou d’action dans les actes essentiels de la vie quotidienne, nécessitant la présence d’un aidant. L’ancien et le nouveau médecin traitant facturent chacun la MPH.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-69-art-15-9-a-mph-3": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.9, a, consultation MPH, contexte 3, p. 69",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=69",
+      "extrait": "3) Remplissage du dossier pour l’obtention de l’allocation personnalisée d’autonomie (APA) La MPH est facturable une seule fois par patient au titre du remplissage du dossier pour l’obtention de l’APA. Pour un même patient une seule cotation MPH ou GL3 (article 15-2) peut être facturée.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-74-art-15-9-b-mis": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.9, b, majoration MIS, p. 74",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=74",
+      "extrait": "- Majoration MIS pour une consultation initiale, très complexe, d’information et d’organisation de la prise en charge d’un patient atteint d’un cancer, d’une pathologie neurologique grave, d’une pathologie neurodégénérative ou d’un trouble du neuro-développement Dans le cadre du parcours coordonné de soins, la consultation initiale d’information et d’organisation de la prise en charge d’un patient intervient après une consultation d’annonce pour : - une pathologie grave. Par pathologie grave, on entend : cancer, pathologie neurologique avec potentiel évolutif et/ou à caractère chronique, pathologie neuro dégénérative. - un trouble du neuro-développement selon la définition dans les recommandations de la HAS.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-75-art-15-9-b-piv": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.9, b, majoration PIV, p. 75",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=75",
+      "extrait": "- Majoration PIV pour la consultation initiale, très complexe, d’information et d’organisation de la prise en charge d’un patient ayant une infection par le virus de l’immunodéficience humaine Dans le cadre du parcours coordonné de soins, la consultation initiale d’information et d’organisation de la prise en charge d’un patient intervient après une consultation d’annonce pour une infection par le virus de l’immunodéficience humaine.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-77-art-16": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 16, premier alinéa, p. 77",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=77",
+      "extrait": "Lorsque le praticien visite à domicile plusieurs malades de la même famille habitant ensemble, seul le premier acte est compté pour une visite ; les suivants sont considérés comme des consultations, il ne peut être compté plus de deux consultations en sus de la première visite.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-83-art-18-2": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 18.2, premier et deuxième alinéas, p. 83",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=83",
+      "extrait": "Cette consultation dénommée [IMT] est facturable lorsque le médecin est déclaré médecin traitant d'un patient relevant d'une affection longue durée ouvrant droit à une exonération du ticket modérateur. L'IMT doit être facturée à tarif opposable et n'est facturable qu'une seule fois par patient.",
+      "version": "2026-11-16"
+    },
+    "ameli-tarifs-mg-p-2-g": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 2, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (les notes (1) et (2) sont à la page 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=2",
+      "extrait": "G : consultation pour le médecin généraliste ou spécialiste de médecine générale (1) | 30,00 | 36,00 | 36,00 | 36,00",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-24-note-4": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 24, note (4) des tableaux",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=24",
+      "extrait": "(4) La majoration F s’applique à partir du samedi midi uniquement pour les consultations réalisées par le médecin généraliste de garde au cabinet. La majoration s’applique à partir du samedi midi pour la visite à domicile justifiée des spécialistes.",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-24-notes-1-2": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 24, notes (1) et (2) des tableaux",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=24",
+      "extrait": "(1) Médecin en secteur à tarif opposable ou ayant adhéré à l’option pratique tarifaire maîtrisée ou pour les médecins en secteur à honoraires différents en cas de respect du tarif opposable. (2) Médecin secteur 2 non optam en cas de non respect du tarif opposable (avec dépassement)",
+      "version": "2026-12-03"
+    },
+    "jo-convention-2024-06-04-p-122-art-74-30": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 74 (la consultation de référence), cinquième alinéa et premier point de sa liste, page 122 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=122",
+      "extrait": "Reconnaissant la spécificité des prises en charge de certaines spécialités en secteur à honoraires opposables et en secteur à honoraires différents adhérant aux dispositifs de pratique tarifaire maitrisée ou en secteur à honoraires différents lorsque la consultation ou la visite est facturée à tarif opposable, les partenaires conventionnels proposent de revaloriser, immédiatement sauf disposition contraire à l’issue du délai défini à l’article L. 162-14-1-1 du code de la sécurité sociale, leur tarif de la consultation de référence : La consultation de référence des médecins généralistes est revalorisée à 30€ ;",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-122-art-74-depassement": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 74 (la consultation de référence), quatrième alinéa, page 122 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=122",
+      "extrait": "Pour les médecins de secteur 2 n’ayant pas adhérés au dispositif de pratique tarifaire maîtrisé, la cotation de la consultation de référence avec dépassement s’effectue sous la cotation C (ou V pour les visites) et CP pour les psychiatres et les neurologues. Pour les psychiatres, la prise en charge intensive continue d'un épisode de décompensation psychique définit à l’article 15.2.4 de la NGAP sera facturée avec la lettre-clé CP affectée du coefficient 0,8.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-122-art-74-reference": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 74 (la consultation de référence), troisième alinéa et sa liste, page 122 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=122",
+      "extrait": "La facturation de la consultation de référence s’effectue sous les cotations suivantes pour les médecins exerçant en secteur à honoraires opposables et en secteur à honoraires différents adhérant aux dispositifs de pratique tarifaire maitrisée ou en secteur à honoraires différents lorsque la consultation ou la visite est facturée à tarif opposable : G (VG pour la visite) pour les médecins généralistes ; CNP (ou VNP pour la visite) pour les psychiatres et les neurologues ; CS (VS pour la visite) pour les médecins spécialistes des autres spécialités.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-126-art-78-1-mph-apa": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 78-1 (la consultation longue du médecin traitant), neuvième alinéa, page 126 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=126",
+      "extrait": "Une consultation avec remplissage du dossier pour l’obtention de l’allocation personnalisée d’autonomie (APA) sans condition d’âge sera facturable par les médecins, quelle que soit leur spécialité, via la cotation de la majoration MPH définie à l’Article 15.9 – Consultations et majorations très complexes de la NGAP. Pour une même demande APA, la majoration MPH ne peut être facturée si une GL3 a été facturée.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-128-art-80-3": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 80-3 (les visites réalisées dans la Collectivité territoriale de Corse), page 128 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=128",
+      "extrait": "À titre dérogatoire, au regard des spécificités territoriales du territoire montagneux et insulaire présentant le caractère d'« île-montagne », les partenaires conviennent que l'ensemble du territoire de la Collectivité de Corse bénéficie des dispositions applicables aux communes relevant de la loi Montagne le 01 janvier 2026.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-134-135-art-87-4": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 87-4 (les exceptions au parcours de soins), page 134 et 135 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=134",
+      "extrait": "Les patients relevant des situations suivantes sont exonérés du respect du parcours de soins coordonné : patients âgés de moins de 16 ans ; patients recourant à une spécialité en accès direct spécifique ; patients ne disposant pas de médecin traitant désigné ou dont le médecin traitant n’est pas disponible dans le délai compatible avec leur état de santé ; patients en situation d’urgence, telle que définie au 2° de l’article R. 160-6 du code de la sécurité sociale ; patients résidant en établissement pour personnes âgées dépendantes ou établissements accueillant ou accompagnant des personnes adultes handicapées, souvent éloignées de leur domicile initial ; patients écroués. Dans ces situations, le recours aux téléconsultations doit être organisé dans un cadre territorial par les communautés professionnelles territoriales de santé (CPTS), équipes de soins primaires (ESP), équipes de soins spécialisés (ESS), maisons de santé pluriprofessionnelles (MSP) du territoire ou une organisation territoriale de téléconsultation validée et référencée par la CPL.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-134-art-87-3": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 87-3 (principes conditionnant la prise en charge de la téléconsultation), premier alinéa et 1, page 134 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=134",
+      "extrait": "Le respect cumulatif des principes prévus au présent article conditionne la prise en charge de la téléconsultation par l’Assurance maladie. 1. Le respect du parcours de soins coordonné Les téléconsultations s’organisent dans le respect du parcours de soins coordonné, tel que défini dans la présente convention. Ainsi, pour que la téléconsultation ouvre droit à la facturation à l’Assurance maladie, les patients en bénéficiant doivent être orientés initialement par leur médecin traitant dans les cas où ce n’est pas ce dernier qui la réalise.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-135-136-art-87-7": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 87-7 (l’encadrement de la pratique médicale en téléconsultation), deuxième et troisième alinéas, page 135 et 136 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=135",
+      "extrait": "Les partenaires conventionnels s’accordent pour considérer un seuil maximal d’actes réalisés en téléconsultation à hauteur de 20% du volume d’activité globale conventionnée du médecin, sur une année civile. Pour les psychiatres, ce seuil est porté à 40%. N’entrent pas dans le champ de l’encadrement de l’activité réalisée à distance, les téléconsultations du médecin traitant auprès de sa patientèle médecin traitant, ni les téléexpertises.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-18-19-art-18-3": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 18-3 (les médecins assimilés au médecin traitant), page 18 et 19 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=18",
+      "extrait": "Lorsque le médecin traitant désigné est indisponible, les partenaires conventionnels estiment que peuvent être considérés, dans le cadre du parcours de soins, comme médecin traitant : le médecin remplaçant qui assure, pour la continuité des soins, la prise en charge du patient ; tout médecin de même spécialité exerçant au sein d'un même cabinet médical ou d’une maison de santé pluriprofessionnelle, dès lors qu’ils se sont enregistrés auprès de l’organisme d’Assurance maladie comme exerçant dans ce cadre.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-18-art-18-2": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 18-2 (les modalités de choix du médecin traitant), quatrième alinéa, page 18 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=18",
+      "extrait": "L'assuré peut changer à tout moment de médecin traitant. La date de modification correspond à la date de signature du formulaire.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-9-art-10-4": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 10-4 (les remplaçants), « Le médecin remplaçant », deuxième et troisième alinéas, page 9 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=9",
+      "extrait": "Il adopte la situation du remplacé au regard des droits et obligations qui découlent de la présente convention, à l'exception du droit permanent à dépassement (DP) et de l’aide conventionnelle maternité, paternité, adoption. En conséquence, le médecin remplaçant ne peut remplacer, dans le cadre conventionnel, un médecin déconventionné. Son activité est assimilée à celle du médecin remplacé au regard de la facturation à l’Assurance maladie.",
+      "version": "2024-06-04"
+    },
+    "jo-decision-uncam-2024-10-29-art-5-iv-10": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 5, IV (article III-3, paragraphe A, point 10, du livre III)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685631",
+      "extrait": "« 10. Pour les médecins gynécologues médicaux et obstétricaux et les médecins généralistes, le cumul à 100 % des honoraires des actes suivants avec ceux de la consultation de référence ou coordonnée à tarif opposable : « JKLD001 : Pose d'un dispositif intra-utérin ; « JKKD001 : Changement d'un dispositif intra-utérin ; « JKGD001 : Ablation d'un dispositif intra-utérin par un matériel intra-utérin de préhension, par voie vaginale ;",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-5-iv-11": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 5, IV (article III-3, paragraphe A, point 11, du livre III)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685631",
+      "extrait": "« 11. Le cumul à 100 % des honoraires de l'acte de mesure de la capacité vitale lente et de l'expiration forcée, avec enregistrement [Spirométrie standard] (GLQP012) avec ceux de la consultation de référence ou coordonnée à tarif opposable pour les pneumologues et les médecins généralistes, dans le cadre du dépistage de la BPCO pour des patients à risque. « Le patient doit avoir plus de 40 ans, consommer plus de 20 paquets de cigarettes par an et avoir été détecté à risque dans le questionnaire dépistage BPCO de la HAS. Le médecin doit avoir suivi une formation spécifique à la spirométrie. Un seul cumul avec une consultation est facturable par an par patient ;",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-5-iv-9": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 5, IV (article III-3, paragraphe A, point 9, du livre III)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685631",
+      "extrait": "« 9. Pour les médecins rhumatologues, les médecins généralistes et les médecins spécialistes en médecine physique et de réadaptation, le cumul à 100 % des honoraires des actes suivants avec ceux de la consultation de référence ou coordonnée à tarif opposable : « LHLB001 : Infiltration thérapeutique d'articulation vertébrale postérieure, par voie transcutanée sans guidage ; « MZJB001 : Evacuation de collection articulaire du membre supérieur, par voie transcutanée sans guidage ; « MZHB002 : Ponction ou cytoponction d'une articulation du membre supérieur, par voie transcutanée sans guidage ; « MZLB001 : Injection thérapeutique d'agent pharmacologique dans une articulation ou une bourse séreuse du membre supérieur, par voie transcutanée sans guidage ; « NZJB001 : Evacuation de collection articulaire du membre inférieur, par voie transcutanée sans guidage ; « NZHB002 : Ponction ou cytoponction d'une articulation du membre inférieur, par voie transcutanée sans guidage ; « NZLB001 : Injection thérapeutique d'agent pharmacologique dans une articulation ou une bourse séreuse du membre inférieur, par voie transcutanée sans guidage ;",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-6-ii-cod-cob": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 6, II, b (annexe 2 de la NGAP, lettres-clés)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685632",
+      "extrait": "« COD : Examens obligatoires de l'enfant de 0 à moins de 6 ans pour le médecin généraliste exerçant en secteur à tarif opposable ou ayant adhéré à l'option pratique tarifaire maîtrisée ou pour les médecins en secteur à honoraires différents en cas de respect du tarif opposable. « COB : Examens obligatoires de l'enfant de 6 ans et plus pour le médecin généraliste exerçant en secteur à tarif opposable ou ayant adhéré à l'option pratique tarifaire maîtrisée ou pour les médecins en secteur à honoraires différents en cas de respect du tarif opposable.",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-6-ii-d": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 6, II, d",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685632",
+      "extrait": "d) Les lettres-clés susmentionnées au II dont les codes sont : « GL1 », « GL2 » et « GL3 » seront effectives au 1er janvier 2026 ;",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-6-ii-g-vg": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 6, II, b (annexe 2 de la NGAP, lettres-clés)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685632",
+      "extrait": "« G : consultation au cabinet du médecin généraliste. « VG : visite au domicile du patient du médecin généraliste.",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-6-ii-gl": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 6, II, b (annexe 2 de la NGAP, lettres-clés)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685632",
+      "extrait": "« GL1 : Consultation de sortie d'hospitalisation. « GL2 : Consultation de déprescription de patients hyperpolymédiqués. « GL3 : Consultation d'orientation vers un parcours médico-social » ;",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-7-i": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 7, I (article 2 bis des dispositions générales de la NGAP)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685633",
+      "extrait": "« Art. 2 bis. - Majorations de coordination Dans le cadre du parcours de soins coordonnés (consultations à la demande du médecin traitant pour des soins itératifs, consultations de médecin en accès spécifique, consultations à la demande du médecin correspondant) le médecin qui procède à un retour d'information vers le médecin traitant facture en sus de la consultation une majoration de coordination : - MCS pour le médecin spécialiste correspondant ; - MCC pour le cardiologue en cumul avec la CSC ; - MCG pour le médecin généraliste. Ces majorations sont ouvertes uniquement aux médecins exerçant en secteur à honoraires opposables, par les praticiens ayant adhéré aux dispositifs de pratique tarifaire maîtrisée tels que définis dans la convention médicale en vigueur et par les médecins exerçant dans le secteur à honoraires différents ou titulaires du droit permanent à dépassement lorsqu'ils pratiquent les tarifs opposables. Par dérogation pour un enfant de moins de 16 ans et en l'absence de médecin traitant la MCS et la MCC sont facturables. La majoration de coordination ne peut pas se cumuler avec la facturation d'un dépassement autorisé (DA) prévu par la convention médicale en vigueur. »",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-7-ii": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 7, II (article 14 des dispositions générales de la NGAP, premier paragraphe)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685633",
+      "extrait": "II. - Le premier paragraphe de l'article 14 est modifié et rédigé de la manière suivante : « Lorsque le médecin intervient pour un patient en situation d'urgence, correspondant à une affection ou la suspicion d'une affection mettant en jeu la vie du patient ou l'intégrité de son organisme et nécessitant la mobilisation rapide de ressources humaines et matérielles, et pour les autres professions en cas d'urgence justifiée par l'état du malade, les actes effectués la nuit ou le dimanche et jours fériés, donnent lieu, en plus des honoraires normaux et, le cas échéant, de l'indemnité de déplacement, à une majoration. »",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-7-iii-14-1-5": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 7, III (article 14.1.5 des dispositions générales de la NGAP)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685633",
+      "extrait": "III. - A compter du 1er janvier 2026, après l'article 14.1.4, les articles suivants sont insérés : « Art. 14.1.5. - Majoration pour la visite réalisée au domicile du patient dans les 24 heures suivant l'appel de la régulation du SAS. Lorsque le médecin intervient au domicile du patient dans les 24 heures suivant l'appel de la régulation du SAS, il facture la majoration “MVR”. Cette majoration est applicable lorsque la visite est facturée à tarif opposable, et cumulable avec les majorations SNP, SHE et le code prestation MCY.",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 7, III (article 14.1.6 des dispositions générales de la NGAP)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685633",
+      "extrait": "« Art. 14.1.6. - Majoration des consultations en cas d'intervention sur demande du médecin correspondant dans les 4 jours ouvrés. La consultation du médecin traitant adressant le patient à un autre spécialiste pour une intervention dans les 4 jours ouvrés est valorisée par la majoration MUT. La consultation réalisée dans les 4 jours ouvrés par le médecin correspondant sollicité par le médecin traitant, le médecin urgentiste exerçant au sein d'un service d'urgence autorisé ou le médecin régulateur du Centre 15 est valorisée par la majoration MCU. Les majorations ne sont pas cumulables avec les autres majorations applicables dans le cadre de la permanence des soins (article 22-3). Ces majorations ne peuvent être facturées qu'en cas de respect des tarifs opposables. »",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-7-vii-b": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 7, VII, b (article 14.9 des dispositions générales de la NGAP)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685633",
+      "extrait": "b) Après les mots : « sont dénommées COE. », il est inséré les deux alinéas suivants : « Pour les autres examens obligatoires de l'enfant mentionnés à l'article R. 2132-1 et les médecins exerçant en secteur à tarif opposable ou ayant adhéré à l'option pratique tarifaire maîtrisée ou pour les médecins en secteur à honoraires différents en cas de respect du tarif opposable, le médecin généraliste facture le code COD pour les enfants de moins de 6 ans, COB pour les enfants à partir de 6 ans ; le pédiatre facture le code COH pour les enfants de moins de 2 ans, COK pour les enfants de 2 à moins de 6 ans et COG pour les enfants à partir de 6 ans. Pour les médecins en secteur 2 non OPTAM avec dépassements, le médecin généraliste facture COV pour les moins de 6 ans et COA pour les enfants plus âgés ; le pédiatre facture COJ pour les moins de 2 ans et COA pour les enfants plus âgés. » ;",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-7-viii": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 7, VIII (article 15.2 des dispositions générales de la NGAP, premier alinéa)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685633",
+      "extrait": "VIII. - Après l'article 15.1 est inséré l'article suivant qui sera applicable au 1er janvier 2026 : « Art. 15.2. - La consultation longue du médecin traitant de la personne âgée de plus de 80 ans. Les consultations longues du médecin traitant GL1, GL2 et GL3 sont facturables au tarif opposable, chacune une fois par patient de plus de 80 ans et par an.",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-7-viii-a": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 7, VIII (article 15.2, a : GL1)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685633",
+      "extrait": "a) La consultation longue de sortie d'hospitalisation : Le médecin traitant facture une consultation dénommée GL1 lorsqu'il réalise une consultation dans les 45 jours après la sortie d'une hospitalisation de son patient de plus de 80 ans. Au cours de cette consultation, le médecin traitant met en œuvre toute action permettant d'éviter une réhospitalisation : - il évalue l'état médical du patient et son autonomie dans son contexte familial et social ; - il évalue le niveau d'information du patient et sa compréhension de la pathologie, de l'observance des traitements et des bilans nécessaires, de la reconnaissance des signes d'alarme ; - il réévalue l'efficacité et la tolérance du traitement ; - il veille à l'adéquation entre les besoins du patient et les moyens mis en place ; - il renseigne le dossier médical du patient. Pour une même hospitalisation une seule cotation GL1 ou MIC ou MSH (articles 15.2 et 15.5) peut être facturée.",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-7-viii-b": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 7, VIII (article 15.2, b : GL2)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685633",
+      "extrait": "b) La consultation longue de déprescription de patients hyperpolymédiqués : Le médecin traitant facture une consultation dénommée GL2 lorsqu'il réalise une consultation longue de déprescription pour son patient de plus de 80 ans ayant au moins 10 lignes de traitements médicamenteux. Cette consultation s'appuie sur un bilan de médication réalisé en pharmacie sur prescription du médecin traitant ;",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-7-viii-c": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 7, VIII (article 15.2, c : GL3)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685633",
+      "extrait": "c) La consultation longue d'orientation vers un parcours médico-social : Le médecin traitant facture une consultation dénommée GL3 lorsqu'il réalise une consultation avec remplissage du dossier pour l'obtention de l'allocation personnalisée d'autonomie (APA) pour un patient de plus de 80 ans. Pour un même patient une seule cotation GL3 ou MPH (articles 15.2 et 15.9) peut être facturée. »",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-7-xiv-b": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 7, XIV, b (article 15.9 a des dispositions générales de la NGAP, MPH)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685633",
+      "extrait": "b) A compter du 1er janvier 2026, l'alinéa relatif à « la consultation très complexe dans le cadre de l'amélioration de la prise en charge des personnes avec handicap : MPH » est ainsi modifiée : - la dernière phrase du premier alinéa est remplacée comme suit : « Elle est facturable dans les trois contextes suivants (1), (2) et (3). » ; - il est ajouté un point 3 ainsi rédigé : « 3) Remplissage du dossier pour l'obtention de l'allocation personnalisée d'autonomie (APA) La MPH est facturable une seule fois par patient au titre du remplissage du dossier pour l'obtention de l'APA. Pour un même patient une seule cotation MPH ou GL3 (article 15-2) peut être facturée. » ;",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-7-xix-22-2": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 7, XIX, a (article 22-2 des dispositions générales de la NGAP)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685633",
+      "extrait": "« Art. 22-2. - Majoration pour les consultations réalisées en urgence par le médecin traitant en réponse à une demande du centre de régulation des appels dans le cadre de l'aide médicale urgente. La consultation réalisée en urgence par le médecin traitant du patient dans les 48 heures suivant la demande du centre de régulation médicale des urgences pendant les horaires habituels de ses consultations est cumulable avec la majoration MRT (majoration médecin traitant régulation). Le médecin doit pouvoir attester d'avoir été appelé par la régulation médicale. Cette majoration peut être facturée quel que soit le secteur d'exercice uniquement en cas de respect des tarifs opposables. Elle n'est pas cumulable avec les majorations facturées dans le cadre du SAS : SNP ; les majorations de PDSA (article 22.3) ; les majorations d'urgence (article 14) et la majoration MHP (article 22.4). Lorsque le médecin accepte de prendre en charge le patient entre 19h et 21h sur demande de la régulation médicale, il peut facturer en sus de la cotation MRT la majoration SHE.",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-7-xix-22-3": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 7, XIX, a (article 22-3 des dispositions générales de la NGAP, premier alinéa et liste)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685633",
+      "extrait": "« Art. 22-3. - Les soins non programmés régulés en période de permanence des soins ambulatoires. Lorsque le médecin - inscrit sur le tableau tenu par le conseil départemental de l'Ordre des médecins en son nom ou au titre de l'association de permanence des soins à laquelle il appartient - intervient à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins, il facture la consultation (visite) de référence à tarif opposable et bénéficie des majorations spécifiques : - majoration spécifique de nuit 20 h-0 h/6 h-8 h en cas de consultation au cabinet (CRN) ou en visite (VRN) ; - majoration spécifique de milieu de nuit 0 h-6 h en cas de consultation au cabinet (CRM) ou en visite (VRM) ; - majoration spécifique de dimanche et jours fériés en cas de consultation au cabinet (CRD) ou en visite (VRD) ; - majoration spécifique de samedi, lundi veille de jour férié et vendredi lendemain de jour férié (VRS).",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 7, XIX, a (article 22-3 des dispositions générales de la NGAP, alinéas suivant la liste)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685633",
+      "extrait": "Ces majorations sont également applicables, à titre exceptionnel, par le médecin non inscrit au tableau de garde, qui intervient sur appel du médecin régulateur en remplacement du médecin de permanence indisponible. Lorsque, au cours d'un même déplacement, le médecin de garde intervient sur appel du régulateur dans un établissement assurant l'hébergement des personnes âgées ou au domicile d'un patient pour effectuer des actes sur plus d'un patient, la majoration ne peut être facturée qu'une seule fois. Ces majorations spécifiques ne sont pas cumulables avec les majorations d'urgence de nuit, de dimanche et jours fériés (prévue à l'article 14 de la NGAP), avec les majorations SNP, SHE, ni avec les majorations de déplacements (prévues à l'article 14.2 de la NGAP) ; à l'exception des indemnités kilométriques (IK) de l'article 13 (C) des conditions générales de la NGAP. Elles ne sont pas cumulables avec les rémunérations forfaitaires de régulation dans la même plage horaire.",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-8-ii": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 8, II (article 14.2 des dispositions générales de la NGAP, point 5)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685635",
+      "extrait": "II. - A compter du 1er janvier 2026, avant le dernier alinéa de l'article 14.2 il est inséré le paragraphe suivant : « 5 - Si l'un ou l'autre des domiciles du patient ou du cabinet du médecin se situe en zone montagne (au sens de la loi Montagne et de ses évolutions en vigueur), le médecin généraliste ou le gériatre facture le code MDM. »",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-8-iii-c": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 8, III, c (article 14.9.3 des dispositions générales de la NGAP)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685635",
+      "extrait": "c) Le sixième et le septième paragraphe sont remplacés par le paragraphe suivant : « Pour le médecin exerçant en secteur à tarif opposable ou ayant adhéré à l'option pratique tarifaire maîtrisée ou en secteur à honoraires différents lorsque le tarif opposable est respecté : - le généraliste ou spécialiste de médecine générale facture le code TCG ; - le pédiatre facture : pour l'enfant de moins de deux ans le code TCH ; pour l'enfant de deux ans à moins de six ans le code TCK et pour l'enfant de 6 ans et plus le code TCS ; - les autres spécialités facturent le code TCS. » ;",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2024-10-29-art-8-iii-d": {
+      "document": "jo-decision-uncam-2024-10-29",
+      "titreDocument": "Décision du 29 octobre 2024 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 8, III, d (article 14.9.3 des dispositions générales de la NGAP)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050685635",
+      "extrait": "d) La première phrase du neuvième paragraphe est modifiée comme suit : « Les actes respectivement nommés TCG, TCS, TCH, TCK et TC ne sont pas facturables avec la majoration MCS et les majorations d'urgence de l'article 14 (F, MM, MN). »",
+      "version": "2024-10-29"
+    },
+    "jo-decision-uncam-2025-03-19-art-2": {
+      "document": "jo-decision-uncam-2025-03-19",
+      "titreDocument": "Décision du 19 mars 2025 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'assurance maladie",
+      "localisation": "Article 2 (article 22-3 des dispositions générales de la NGAP, quatrième tiret)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000051435984",
+      "extrait": "L'article III-4-I du Livre III de la décision UNCAM susvisée est modifié comme suit : I. - Le quatrième tiret de l'article 22-3 est remplacé comme suit : « - majoration spécifique de samedi, lundi veille de jour férié et vendredi lendemain de jour férié en cas de consultation au cabinet (CRS) ou en visite (VRS) »",
+      "version": "2025-03-19"
+    },
+    "jo-decision-uncam-2025-11-07-art-2-ii": {
+      "document": "jo-decision-uncam-2025-11-07",
+      "titreDocument": "Décision du 7 novembre 2025 de l'Union nationale des caisses d'assurance maladie relative à la liste des actes et prestations pris en charge par l'Assurance maladie",
+      "localisation": "Article 2, II (article 15.9 a des dispositions générales de la NGAP, libellé de la MPH)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000052987554",
+      "extrait": "II. - Au libellé de la consultation « MPH » de l'article 15.9 a, après les mots : « des personnes avec handicap », sont insérés les mots : « ou en perte d'autonomie ».",
+      "version": "2025-11-07"
+    }
+  }
+};
