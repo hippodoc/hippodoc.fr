@@ -5,7 +5,9 @@
       "nomenclature": "NGAP",
       "libelle": "Demande d'avis fictive",
       "nature": "acte",
-      "saisie": {},
+      "saisie": {
+        "codePrestation": "CCE"
+      },
       "tarifs": [
         {
           "secteur": "tous",

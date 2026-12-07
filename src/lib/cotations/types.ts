@@ -66,14 +66,16 @@ export type Condition =
 export interface Tarif extends Datee { secteur: 's1' | 's2' | 'tous'; montant: number }
 
 /**
- * Un code et ce qu'on en saisit dans le logiciel. `saisie.association` (le code d'association de la
- * CCAM) ne s'écrit pas dans la base : le moteur le pose sur la ligne, depuis la règle d'association.
+ * Un code et ce qu'on en saisit dans le logiciel. `saisie.codePrestation` : le code prestation à
+ * transmettre quand il n'est pas le code lui-même (« CCE » pour la MPH, NGAP art. 15.9 ; l'assembleur
+ * le cherche dans un relevé du code). `saisie.association` (le code d'association de la CCAM) ne
+ * s'écrit pas dans la base : le moteur le pose sur la ligne, depuis la règle d'association.
  * `sources` : les relevés où se lit son libellé (l'assembleur l'y cherche).
  */
 export interface Code { code: string; nomenclature: 'NGAP' | 'CCAM'; libelle: string;
   nature: 'acte' | 'majoration' | 'forfait' | 'indemnite'; tarifs: Tarif[];
   saisie: { activite?: string; phase?: string; modificateurs?: string[]; parcours?: string; tiersPayantObligatoire?: boolean;
-    association?: string };
+    codePrestation?: string; association?: string };
   sources: string[] }
 
 /**

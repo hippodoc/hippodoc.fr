@@ -586,6 +586,15 @@ test('la saisie d’une ligne est une copie, pas celle de la base', () => {
   assert.deepEqual(coter(B, dom).lignes[0].saisie, { modificateurs: ['X'] });
 });
 
+test('le code prestation de la saisie passe sur la ligne, en copie', () => {
+  // Tâche 5, famille 1, ronde 1 : le code prestation (CCE de la MPH) se saisit avec la ligne.
+  const avecCode: Base = { ...B, codes: B.codes.map((c) => (c.code === 'A1' ? { ...c, saisie: { codePrestation: 'CCE' } } : c)) };
+  const r = coter(avecCode, cab);
+  assert.deepEqual({ ...r.lignes[0].saisie }, { codePrestation: 'CCE' });
+  r.lignes[0].saisie.codePrestation = 'X';
+  assert.deepEqual(avecCode.codes.find((c) => c.code === 'A1')?.saisie, { codePrestation: 'CCE' });
+});
+
 test('« non » sur une question inconnue reste indécise', () => {
   // Revue, point 8 : M2 s'écrit « à domicile, et l'urgence n'est pas “non” » ; à domicile, la
   // question « urgence » doit rester utile.

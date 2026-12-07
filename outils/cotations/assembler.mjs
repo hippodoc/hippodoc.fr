@@ -47,9 +47,14 @@
  *   ni un seuil `plusDe` posé sur elle (un défaut n'ajoute jamais d'argent) ;
  * - deux ajouts d'un même code à des quantités différentes ne peuvent pas être vrais ensemble ;
  * - l'abattement ne se lit pas dans un numéro d'article ou de page (« Article 41 », « p. 19 »).
+ * Ronde 1 de la famille 1 : un « ne pas ajouter » sur un code qu'une règle de base pose est permis (il
+ * l'emporte : le code ne se facture pas dans cette situation, et le moteur le gère) ; le code
+ * prestation (`saisie.codePrestation`, CCE de la MPH) s'écrit dans un relevé de rang 1 à 3 du code ;
+ * le défaut d'une question « nombre » se compare au plus grand du minimum et du seuil, et seulement
+ * aux seuils qui mettent de l'argent sur la ligne (feuilles positives des règles « ajout » et « base »).
  *
  * L'ordre du travail (une fonction par étape) : registre, relevés, fiches (questions, codes,
- * règles), contrôles entre les règles (« ne pas ajouter » une base, cycles, « seul l'acte le plus
+ * règles), contrôles entre les règles (ajouts à quantités différentes, cycles, « seul l'acte le plus
  * élevé »), base rangée, cas et règles exercées, écriture.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -82,7 +87,7 @@ const CLES = {
   question: ['id', 'libelle', 'type', 'options', 'min', 'max', 'defaut', 'aide', 'sources'],
   option: ['valeur', 'libelle'],
   code: ['code', 'nomenclature', 'libelle', 'nature', 'saisie', 'tarifs', 'sources'],
-  saisie: ['activite', 'phase', 'modificateurs', 'parcours', 'tiersPayantObligatoire'],
+  saisie: ['activite', 'phase', 'modificateurs', 'parcours', 'tiersPayantObligatoire', 'codePrestation'],
   tarif: ['secteur', 'montant', 'depuis', 'jusquAu', 'statut', 'sources'],
   regle: ['id', 'type', 'si', 'code', 'quantite', 'garde', 'retire', 'plusEleve', 'taux', 'codeAssociation', 'raison', 'priorite', 'depuis', 'jusquAu', 'statut', 'sources'],
   quantite: ['q', 'moins', 'allerRetour'],
@@ -286,6 +291,21 @@ function feuilles(c) {
   if ('un' in c) return c.un.flatMap(feuilles);
   if ('non' in c) return feuilles(c.non);
   return [c];
+}
+
+/** Les règles qui mettent un code sur la ligne : un défaut ne doit jamais rendre vraie leur condition. */
+const QUI_AJOUTENT = ['ajout', 'base'];
+
+/**
+ * Les feuilles d'une condition lues « positivement » (sous un nombre pair de « non ») : celles qui,
+ * vraies, peuvent rendre vraie la condition entière.
+ */
+function feuillesPositives(c, positif = true, ici = new Set()) {
+  if ('tous' in c) c.tous.forEach((x) => feuillesPositives(x, positif, ici));
+  else if ('un' in c) c.un.forEach((x) => feuillesPositives(x, positif, ici));
+  else if ('non' in c) feuillesPositives(c.non, !positif, ici);
+  else if (positif) ici.add(c);
+  return ici;
 }
 
 /** Une condition bien formée, au sens du type `Condition` du moteur. */
@@ -757,7 +777,12 @@ function verifierCodes(ctx, codes) {
     if (libelleBon && fondent.length > 0 && !fondent.some((x) => contientLibelle(x.releve.extrait, c.libelle))) {
       bon = ctx.refus(ou, `libellé ${g(c.libelle)} absent des extraits de ses relevés de rang 1 à 3 (${nommes(fondent)})`);
     }
-    bon = saisieBonne(ctx, c, item) && bon;
+    const saisieBonneIci = saisieBonne(ctx, c, item);
+    bon = saisieBonneIci && bon;
+    const prestation = saisieBonneIci ? c.saisie.codePrestation : undefined;
+    if (estTexte(prestation) && fondent.length > 0 && !fondent.some((x) => contientLibelle(x.releve.extrait, prestation))) {
+      bon = ctx.refus(ou, `codePrestation ${g(prestation)} absent des extraits de ses relevés de rang 1 à 3 (${nommes(fondent)})`);
+    }
     bon = tarifsBons(ctx, c, item) && bon;
     const unique = estTexte(c.code) ? nouveau(c.code, item.fichier) : true;
     if (estTexte(c.code)) codesDeclares.add(c.code);
@@ -773,7 +798,7 @@ function saisieBonne(ctx, c, item) {
   const s = c.saisie;
   const ouSaisie = ctx.lieu('code', c, 'code', item.rang, item.fichier, ', saisie');
   let bon = ctx.inconnus(s, CLES.saisie, ouSaisie);
-  for (const k of ['activite', 'phase', 'parcours']) bon = ctx.texte(s, k, ouSaisie, true) && bon;
+  for (const k of ['activite', 'phase', 'parcours', 'codePrestation']) bon = ctx.texte(s, k, ouSaisie, true) && bon;
   bon = ctx.champ(s, 'modificateurs', ouSaisie, estListeDeTextes, 'une liste de textes', true) && bon;
   return ctx.champ(s, 'tiersPayantObligatoire', ouSaisie, (v) => typeof v === 'boolean', 'oui ou non (true, false)', true) && bon;
 }
@@ -906,7 +931,7 @@ function quantiteBonne(ctx, r, ou, declarees, valides, sources) {
   if (!declarees.has(x.q)) bon = ctx.refus(ou, `question non déclarée ${g(x.q)} (quantite)`);
   else if (!question) bon = false; // la question est refusée : son type ne se lit pas
   else if (question.type !== 'nombre') bon = ctx.refus(ou, `quantite lit ${g(x.q)}, une question ${g(question.type)} : il faut une question ${g('nombre')}`);
-  else if (question.defaut > x.moins) bon = ctx.refus(ou, `le défaut de ${g(x.q)} (${question.defaut}) dépasse l'abattement (moins ${x.moins}) : ${UN_DEFAUT}`);
+  else if (question.defaut > Math.max(question.min, x.moins)) bon = ctx.refus(ou, `le défaut de ${g(x.q)} (${question.defaut}) dépasse l'abattement (moins ${x.moins}) : ${UN_DEFAUT}`);
   const fondent = fondateurs(sources);
   if (fondent.length > 0 && !fondent.some((s) => contientEntier(s.releve.extrait, x.moins))) {
     bon = ctx.refus(ou, `moins ${x.moins} (quantite) absent des extraits de ses relevés de rang 1 à 3 (${nommes(fondent)}) : l'abattement s'y lit en nombre entier`);
@@ -931,13 +956,14 @@ function conditionBonne(ctx, r, ou, typeBon, declarees, valides, codesDeclares) 
   }
   for (const code of lignesLues(r.si)) if (!codesDeclares.has(code)) bon = ctx.refus(ou, `code inconnu ${g(code)} (condition « ligne »)`);
   for (const id of questionsLues(r.si)) if (!declarees.has(id)) bon = ctx.refus(ou, `question non déclarée ${g(id)}`);
+  const ajoutent = typeBon && QUI_AJOUTENT.includes(r.type) ? feuillesPositives(r.si) : new Set();
   for (const f of feuilles(r.si)) {
     if (!('q' in f) || !declarees.has(f.q)) continue;
     const question = valides.get(f.q);
     if (!question) bon = false; // la question est refusée : ses valeurs ne se lisent pas
     else if ('plusDe' in f && question.type !== 'nombre') bon = ctx.refus(ou, `plusDe sur ${g(f.q)}, une question ${g(question.type)} : il faut une question ${g('nombre')}`);
     else if (!valeurPossible(f, question)) bon = ctx.refus(ou, `valeur impossible pour la question ${g(f.q)} : ${JSON.stringify(f)}`);
-    else if ('plusDe' in f && question.defaut > f.plusDe) bon = ctx.refus(ou, `le défaut de ${g(f.q)} (${question.defaut}) dépasse le seuil (plusDe ${f.plusDe}) : ${UN_DEFAUT}`);
+    else if ('plusDe' in f && ajoutent.has(f) && question.defaut > Math.max(question.min, f.plusDe)) bon = ctx.refus(ou, `le défaut de ${g(f.q)} (${question.defaut}) dépasse le seuil (plusDe ${f.plusDe}) : ${UN_DEFAUT}`);
   }
   return bon;
 }
@@ -945,9 +971,11 @@ function conditionBonne(ctx, r, ou, typeBon, declarees, valides, codesDeclares) 
 // ——— 4. Entre les règles ———
 
 /**
- * « Ne pas ajouter » un code qu'une règle de base met sur la ligne ; exclusions en cycle ; deux ajouts
- * d'un même code à des quantités différentes qui peuvent être vrais ensemble (le moteur ne garde
- * qu'une ligne par code, celle de la première règle : la quantité dépendrait de l'ordre des règles).
+ * Exclusions en cycle ; deux ajouts d'un même code à des quantités différentes qui peuvent être vrais
+ * ensemble (le moteur ne garde qu'une ligne par code, celle de la première règle : la quantité
+ * dépendrait de l'ordre des règles). Un « ne pas ajouter » sur un code qu'une règle de base pose est
+ * permis (décidé en ronde 1 de la famille 1) : il l'emporte, le code ne se facture pas dans cette
+ * situation ; sans autre ligne, le moteur rend « non couvert » avec « Ne pas ajouter ».
  */
 function verifierEntreRegles(ctx, reglesValides, questionsValides) {
   const fichierDe = new Map(reglesValides.map((x) => [x.valeur.id, x.fichier]));
@@ -958,12 +986,6 @@ function verifierEntreRegles(ctx, reglesValides, questionsValides) {
       if (a.code !== b.code || quantiteLue(a) === quantiteLue(b) || !peuventEtreVraiesEnsemble([a, b], questionsValides)) continue;
       ctx.signaler(`ajouts du code ${a.code} à des quantités différentes, qui peuvent être vrais ensemble (une seule ligne : laquelle ?) : ${[a, b].map((r) => `règle ${g(r.id)} (${fichierDe.get(r.id)})`).join(', ')}`);
     }
-  }
-  const bases = reglesValides.map((x) => x.valeur).filter((r) => r.type === 'base').sort((a, b) => comparer(a.id, b.id));
-  for (const { valeur: r, fichier } of reglesValides) {
-    if (r.type !== 'ne-pas-ajouter') continue;
-    const b = bases.find((x) => x.code === r.code);
-    if (b) ctx.refus(`règle ${g(r.id)} (${fichier})`, `${g('ne pas ajouter')} le code ${r.code}, que la règle de base ${g(b.id)} met sur la ligne`);
   }
   const exclusions = reglesValides.map((x) => x.valeur).filter((r) => r.type === 'exclusion');
   for (const cycle of cyclesDExclusion(exclusions, questionsValides)) {

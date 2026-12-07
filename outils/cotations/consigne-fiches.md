@@ -28,7 +28,7 @@ Un fichier JSON par famille (`questions.json`, `consultations.json`, `majoration
 | `type` | `choix`, `oui-non`, `date`, `actes` (une liste de cases) ou `nombre` (un nombre entier) |
 | `options` | pour `choix` et `actes` seulement : `{ valeur, libelle }`, `valeur` en minuscules, chiffres et tirets, sans doublon |
 | `min`, `max` | pour `nombre` seulement, et alors tous deux : des nombres entiers, bornes comprises |
-| `defaut` | une réponse que la question accepte : celle qui **n'ajoute jamais d'argent** (0 pour une distance ; pour une question `nombre`, au plus l'abattement de chaque règle à quantité qui la lit et chaque seuil `plusDe` posé sur elle) |
+| `defaut` | une réponse que la question accepte : celle qui **n'ajoute jamais d'argent** (0 pour une distance ; pour une question `nombre`, au plus le plus grand de son `min` et de l'abattement de chaque règle à quantité qui la lit, ou de chaque seuil `plusDe` qui ajoute : plus bas) |
 | `aide` | facultatif |
 | `sources` | les relevés qui fondent la question ; la liste peut être vide (la date de l'acte, la liste des actes ne sont pas des valeurs) |
 
@@ -41,10 +41,14 @@ Un fichier JSON par famille (`questions.json`, `consultations.json`, `majoration
   maximum de 300) ou « 12 » écrit en texte valent le défaut. Le médecin arrondit, et à l'unité
   inférieure (ce qui n'ajoute jamais d'argent) : l'`aide` le dit (« En kilomètres entiers, arrondis à
   l'unité inférieure. »).
-- Le défaut d'une question `nombre` ne dépasse ni le `moins` d'une règle à quantité qui la lit, ni un
-  seuil `plusDe` posé sur elle : sans réponse, la ligne sortirait (« le défaut de « distance » (3)
-  dépasse l'abattement (moins 2) : un défaut n'ajoute jamais d'argent »). Égal, il passe : la
-  quantité est nulle, la condition fausse.
+- Le défaut d'une question `nombre` ne dépasse pas le plus grand de son `min` et du `moins` d'une
+  règle à quantité qui la lit, ni le plus grand de son `min` et d'un seuil `plusDe` posé sur elle
+  dans une règle `ajout` ou `base`, hors d'un « non » (une feuille « positive » : sous un nombre pair
+  de « non ») : sans réponse, la ligne sortirait (« le défaut de « distance » (3) dépasse
+  l'abattement (moins 2) : un défaut n'ajoute jamais d'argent »). Égal, il passe : la quantité est
+  nulle, la condition fausse ; égal au `min`, aussi (aucune réponse n'est plus basse). Un seuil sous
+  un « non », ou dans une règle qui ne met pas de code sur la ligne (vérification, exclusion…), ne
+  compte pas.
 
 ## Les codes
 
@@ -54,7 +58,7 @@ Un fichier JSON par famille (`questions.json`, `consultations.json`, `majoration
 | `nomenclature` | `NGAP` ou `CCAM` |
 | `libelle` | le libellé du texte |
 | `nature` | `acte`, `majoration`, `forfait` ou `indemnite` |
-| `saisie` | ce qu'on saisit dans le logiciel : `activite`, `phase`, `modificateurs` (liste), `parcours`, `tiersPayantObligatoire` (oui ou non), tous facultatifs ; jamais `association`, que le moteur pose depuis la règle d'association |
+| `saisie` | ce qu'on saisit dans le logiciel : `activite`, `phase`, `modificateurs` (liste), `parcours`, `tiersPayantObligatoire` (oui ou non), `codePrestation` (le code prestation à transmettre quand ce n'est pas le code lui-même : « CCE » pour la MPH, « MTX » pour MIS et PIV ; écrit, en mot entier, dans l'extrait d'un relevé de rang 1 à 3 du code), tous facultatifs ; jamais `association`, que le moteur pose depuis la règle d'association |
 | `tarifs` | au moins un tarif |
 | `sources` | les relevés où se lit le libellé (au moins un) |
 
@@ -110,7 +114,11 @@ défaut), `depuis`, `jusquAu`, `statut`, `sources` (au moins une). Puis, selon l
   relevés de rang 1 à 3 : 0,5 se lit « 50 % » (« 50% », « 50 pour cent »), 1 se lit « 100 % ». C'est
   lui qui fait le montant de la ligne.
 - Les codes cités (`code`, `garde`, `retire`, condition `ligne`) sont écrits dans une fiche.
-- Jamais de `ne-pas-ajouter` sur un code qu'une règle `base` met sur la ligne.
+- Un `ne-pas-ajouter` peut viser un code qu'une règle `base` met sur la ligne (décidé en ronde 1 de la
+  famille 1 : la téléconsultation hors parcours, C3 de la carte) : il dit que le code ne se facture
+  pas dans cette situation, et il l'emporte. S'il ne reste aucune ligne, le moteur rend « non
+  couvert » avec « Ne pas ajouter » et « Aucun code ne reste sur la ligne » ; une alternative vidée
+  ainsi est écartée.
 
 ### Les conditions
 
@@ -158,8 +166,8 @@ condition « ligne » ne le voit pas). Une exclusion retire une ligne à quantit
 - `moins` (l'abattement) : un nombre entier, positif ou nul, **écrit en nombre entier** dans l'extrait
   d'un relevé de rang 1 à 3 de la règle (« sous déduction d'un nombre de kilomètres fixé à 2 » : 2) ;
   ni collé à une lettre ou à un chiffre, ni à décimales, comme un montant ; un nombre qui suit
-  « Article », « article », « art. » ou « p. » est un renvoi, il ne compte pas (« Article 41 » ne
-  fonde pas `moins: 41`). Le défaut de `q` ne le dépasse pas (plus haut, « Les questions »).
+  immédiatement « Article », « article », « Articles », « art. » ou « p. » (une espace au plus entre
+  les deux) est un renvoi, il ne compte pas (« Article 41 » ne fonde pas `moins: 41`). Le défaut de `q` ne le dépasse pas (plus haut, « Les questions »).
 - Deux règles `ajout` d'un même code, à des quantités différentes (abattement, aller et retour, ou
   l'une sans quantité), ne peuvent pas être vraies ensemble : le moteur ne garde qu'une ligne par code,
   celle de la première règle, et la quantité dépendrait de l'ordre des règles. L'assembleur le
@@ -341,6 +349,7 @@ produit ce refus et lui seul (`test/assembler.test.mjs`).
 | Montant hors de l'extrait, dont le montant calculé d'un coefficient, le montant rond écrit nu (« 30 jours ») et la cellule ronde d'un tableau sans « en euros » ou qui n'est pas le nombre seul | `montant 12,73 absent des extraits de ses relevés de rang 1 à 3 (« … ») : un montant se relève là où il est écrit, jamais calculé d'un coefficient (consigne-releve.md, règle 2)` | `mauvais-montant-hors-extrait`, `mauvais-montant-coefficient`, `mauvais-montant-nombre-nu`, `mauvais-montant-cellule-sans-euros`, `mauvais-montant-hors-cellule` |
 | Taux hors de l'extrait | `taux 0,75 (75 %) absent des extraits de ses relevés de rang 1 à 3 (« … »)` | `mauvais-taux-hors-extrait` |
 | Libellé hors de l'extrait | `libellé « … » absent des extraits de ses relevés de rang 1 à 3 (« … »)` | `mauvais-libelle-hors-extrait` |
+| Code prestation hors de l'extrait | `codePrestation « CCX » absent des extraits de ses relevés de rang 1 à 3 (« … »)` | `mauvais-code-prestation-hors-extrait` |
 | Trop de décimales | `montant 47,735 : plus de deux décimales` ; `taux 0,3333333 : plus de six décimales` | `mauvais-decimales-montant`, `mauvais-decimales-taux` |
 | Tarifs qui se chevauchent | `deux tarifs « tous » en vigueur se chevauchent (…)` | `mauvais-tarifs-chevauches` |
 | Code inconnu (règle ; lignes et « Ne pas ajouter » d'un cas) | `code inconnu « Q9 » (code)` ; `code inconnu « Q9 » (lignes)` | `mauvais-code-inconnu`, `mauvais-cas-code-inconnu` |
@@ -361,7 +370,6 @@ produit ce refus et lui seul (`test/assembler.test.mjs`).
 | « ligne » hors association et vérification | `condition « ligne » hors d'une association ou d'une vérification` | `mauvais-ligne-hors-association` |
 | Champ d'un autre type | `« codeAssociation » ne sert pas à une règle « ajout »` ; `« quantite » ne sert pas à une règle « verification »` | `mauvais-champ-hors-type`, `mauvais-quantite-hors-ajout` |
 | Champ exigé par le type | `une règle « association » demande « taux »` | `mauvais-regle-incomplete` |
-| « Ne pas ajouter » un code de base | `« ne pas ajouter » le code A1, que la règle de base « … » met sur la ligne` | `mauvais-ne-pas-ajouter-base` |
 | Exclusions en cycle | `exclusions en cycle (contradictoires) : M1 retire ZZZZ901 (règle « … », fiches/…), ZZZZ901 retire M1 (règle « … », fiches/…)` (sans autre endroit) | `mauvais-exclusion-contradictoire`, `mauvais-exclusions-en-cycle` |
 | Mot interdit | `mot interdit « Pense à ajouter » dans raison` | `mauvais-mot-interdit` |
 | Règle non exercée | `aucun cas ne la rend vraie (cas positif)` ; `aucun cas ne la rend fausse en répondant à « … » (cas négatif)` ; `aucun cas ne l'exerce (ni positif ni négatif)` ; règle à quantité : `aucun cas ne fait sortir sa ligne, avec une quantité positive (cas positif)`, `aucun cas ne la laisse sans ligne (cas négatif) : … quantité nulle ou négative en répondant à « distance »` | `mauvais-sans-cas-positif`, `mauvais-sans-cas-negatif`, `mauvais-negatif-cache` (la seule réponse qui la rendrait fausse est cachée par le moteur), `mauvais-non-exercee`, `mauvais-quantite-sans-cas-positif` (2 km : condition vraie, quantité nulle), `mauvais-quantite-sans-cas-negatif` |

@@ -41,7 +41,10 @@ relevés, et l'assembleur refuse toute valeur qui n'en a pas.
    rond écrit sans décimales ni « € » (« 10 ») ne fonde un tarif que s'il forme à lui seul une
    cellule de la ligne **et** que la `localisation` dit « en euros », recopié du titre du tableau ou
    de l'intitulé de la colonne (« tableau « Article 1 Tarifs en vigueur en euros » ») ; un tableau
-   sans unité écrite ne fonde pas un montant rond (`consigne-fiches.md`, « Les codes »).
+   sans unité écrite ne fonde pas un montant rond (`consigne-fiches.md`, « Les codes »). Un tableau
+   « en euros » peut avoir d'autres colonnes de nombres (un coefficient, un code association, un
+   numéro) : l'assembleur ne sait pas lire les colonnes, donc la fiche ne cite un tel relevé comme
+   montant que pour la cellule de la colonne des tarifs, celle que nomme la localisation.
 5. **Localisation précise** : article (et alinéa ou point s'il y en a), annexe, titre et chapitre de
    la NGAP, page du PDF (numéro imprimé, sinon rang de la page dans le fichier, à dire lequel).
 6. **Version** : celle du document lu — pour le Journal officiel, la date du texte (ex.

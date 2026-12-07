@@ -11,7 +11,10 @@
  * - `bon-quantite/` (tâche 4b) : `bon/` plus une question « nombre » et une règle à quantité (une
  *   indemnité fictive au kilomètre), exercées par leurs cas ; accepté comme `bon/` ;
  * - `bon-tableau/` (tâche 5) : `bon/` plus un code dont le tarif rond (« 10 ») est une cellule
- *   entière d'une ligne de tableau, dans un relevé dont la localisation dit « en euros ».
+ *   entière d'une ligne de tableau, dans un relevé dont la localisation dit « en euros », et dont le
+ *   code prestation (« CCE ») est écrit dans la même ligne ;
+ * - `ne-pas-ajouter-base/` (tâche 5, ronde 1) : `bon/` plus un « ne pas ajouter » sur le code que la
+ *   règle de base pose ; accepté, et le moteur dit ce qui reste (rien, ici).
  */
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -78,7 +81,6 @@ const REFUS = {
   'mauvais-ligne-hors-association': [{ sansCas: true }, `cotations : règle « ajout-sur-ligne » (${F}) : condition « ligne » hors d'une association ou d'une vérification`],
   'mauvais-champ-hors-type': [{ sansCas: true }, `cotations : règle « ajout-avec-association » (${F}) : « codeAssociation » ne sert pas à une règle « ajout »`],
   'mauvais-regle-incomplete': [{ sansCas: true }, `cotations : règle « association-sans-taux » (${F}) : une règle « association » demande « taux »`],
-  'mauvais-ne-pas-ajouter-base': [{ sansCas: true }, `cotations : règle « ne-pas-ajouter-a1 » (${F}) : « ne pas ajouter » le code A1, que la règle de base « base-a1-cabinet » met sur la ligne`],
   'mauvais-decimales-montant': [{ sansCas: true }, `cotations : code « Q5 », tarif 1 (${F}) : montant 47,735 : plus de deux décimales`],
   'mauvais-decimales-taux': [{ sansCas: true }, `cotations : règle « association-tiers » (${F}) : taux 0,3333333 : plus de six décimales`],
   'mauvais-version-a-preciser': [{ sansCas: true }, 'cotations : document « exemple-recoupement » (sources/index.json) : version « a-preciser » réservée à un document à fournir (statut « texte-en-ligne »)'],
@@ -125,6 +127,7 @@ const REFUS = {
   'mauvais-montant-cellule-sans-euros': [{ sansCas: true }, `cotations : code « Q21 », tarif 1 (${F}) : montant 10 absent des extraits de ses relevés de rang 1 à 3 (« exemple-texte-officiel-annexe-2-q21 ») : ${REGLE_2}`],
   'mauvais-montant-hors-cellule': [{ sansCas: true }, `cotations : code « Q22 », tarif 1 (${F}) : montant 10 absent des extraits de ses relevés de rang 1 à 3 (« exemple-texte-officiel-annexe-3-q22 ») : ${REGLE_2}`],
   'mauvais-nombre-defaut-au-dela-moins': [{ sansCas: true }, `cotations : règle « ajout-ikx-defaut » (${F}) : le défaut de « distance » (3) dépasse l'abattement (moins 2) : un défaut n'ajoute jamais d'argent`],
+  'mauvais-code-prestation-hors-extrait': [{ sansCas: true }, `cotations : code « Q23 » (${F}) : codePrestation « CCX » absent des extraits de ses relevés de rang 1 à 3 (« exemple-nomenclature-p-2-a1 »)`],
   'mauvais-quantites-differentes': [{ sansCas: true }, `cotations : ajouts du code IKX à des quantités différentes, qui peuvent être vrais ensemble (une seule ligne : laquelle ?) : règle « ajout-ikx-a-pied » (${F}), règle « ajout-ikx-aller-retour » (${F})`],
 };
 
@@ -298,7 +301,8 @@ const VARIANTES = [
   ['plusEleve à false', (d) => writeFileSync(join(d, F), JSON.stringify({ regles: [regle4b({ id: 'exclusion-v1-a1', type: 'exclusion', si: { toujours: true }, garde: 'V1', retire: 'A1', plusEleve: false, raison: "Seul l'acte le plus élevé est facturé" })] })), `cotations : règle « exclusion-v1-a1 » (${F}) : plusEleve doit être true (sinon, ne pas l'écrire)`],
   ['plusEleve hors d\'une exclusion', (d) => writeFileSync(join(d, F), JSON.stringify({ regles: [regle4b({ id: 'ajout-mt-plus-eleve', type: 'ajout', si: { q: 'lieu', egal: 'domicile' }, code: 'MT', plusEleve: true, raison: 'Patient suivi, à domicile' })] })), `cotations : règle « ajout-mt-plus-eleve » (${F}) : « plusEleve » ne sert pas à une règle « ajout »`],
   // Tâche 5 (mineurs reportés de la tâche 4b).
-  ['défaut au-delà d\'un seuil plusDe : la condition serait vraie sans réponse', (d) => writeFileSync(join(d, F), JSON.stringify({ questions: [{ ...DISTANCE, defaut: 3 }], regles: [regle4b({ id: 'verification-loin', type: 'verification', si: { q: 'distance', plusDe: 2 }, raison: 'Le trajet est-il le plus court ?' })] })), `cotations : règle « verification-loin » (${F}) : le défaut de « distance » (3) dépasse le seuil (plusDe 2) : un défaut n'ajoute jamais d'argent`],
+  ['défaut au-delà d\'un seuil plusDe : la ligne sortirait sans réponse', (d) => writeFileSync(join(d, F), JSON.stringify({ questions: [{ ...DISTANCE, defaut: 3 }], regles: [regle4b({ id: 'ajout-mt-loin', type: 'ajout', si: { q: 'distance', plusDe: 2 }, code: 'MT', raison: 'Patient suivi, loin' })] })), `cotations : règle « ajout-mt-loin » (${F}) : le défaut de « distance » (3) dépasse le seuil (plusDe 2) : un défaut n'ajoute jamais d'argent`],
+  ['code prestation qui n\'est pas un texte', (d) => modifier(d, 'fiches/consultations.json', (f) => (f.codes[0].saisie = { codePrestation: 3 })), 'cotations : code « A1 », saisie (fiches/consultations.json) : codePrestation doit être un texte non vide'],
   ['abattement lu dans le numéro de l\'article : ne compte pas', (d) => writeFileSync(join(d, F), JSON.stringify({ questions: [DISTANCE], regles: [regle4b({ id: 'ajout-mt-quarante-et-un', type: 'ajout', si: { q: 'lieu', egal: 'domicile' }, code: 'MT', quantite: { q: 'distance', moins: 41, allerRetour: false }, raison: 'Patient suivi, à domicile' })] })), `cotations : règle « ajout-mt-quarante-et-un » (${F}) : moins 41 (quantite) absent des extraits de ses relevés de rang 1 à 3 (« ${ART(41)} ») : l'abattement s'y lit en nombre entier`],
   ['cas : distance qui n\'est pas un entier', (d) => { writeFileSync(join(d, F), JSON.stringify({ questions: [DISTANCE] })); modifier(d, 'cas/cas.json', (c) => (c[0].reponses.distance = 2.5)); }, 'cotations : cas « cabinet-adulte-suivi », reponses (cas/cas.json) : valeur impossible pour la question « distance » : 2.5', { sansCas: false }],
 ];
@@ -539,4 +543,51 @@ test('un défaut égal à l\'abattement ou au seuil est accepté (la quantité e
   const d = dossier('mauvais-nombre-defaut-au-dela-moins');
   modifier(d, F, (f) => (f.questions[0].defaut = 2));
   assert.deepEqual(assembler({ dossier: d, sortie: null, sansCas: true }).erreurs, []);
+});
+
+// ——— Tâche 5, famille 1, ronde 1 ———
+
+test('ne-pas-ajouter-base : un « ne pas ajouter » sur le code de base est accepté ; le moteur dit ce qui reste', async () => {
+  const d = dossier('ne-pas-ajouter-base');
+  const sortie = join(d, 'sortie', 'base.ts');
+  const { erreurs } = assembler({ dossier: d, sortie, sansCas: true });
+  assert.deepEqual(erreurs, []);
+  const { BASE } = await import(pathToFileURL(sortie).href);
+  const remplace = coter(BASE, { dateActe: '2026-03-02', lieu: 'cabinet', patient: 'remplace' });
+  assert.equal(remplace.statut, 'non-couvert');
+  assert.deepEqual(remplace.lignes, []);
+  assert.ok(remplace.nePasAjouter.some((x) => x.code === 'A1'));
+  assert.deepEqual(remplace.aVerifier.map((v) => v.question), ['Aucun code ne reste sur la ligne : voir « Ne pas ajouter ».']);
+  // Pour un autre patient, la règle est fausse : A1 reste.
+  const suivi = coter(BASE, { dateActe: '2026-03-02', lieu: 'cabinet', patient: 'suivi' });
+  assert.equal(suivi.statut, 'ok');
+  assert.equal(suivi.lignes[0].code, 'A1');
+});
+
+test('code prestation : gardé dans la base, porté par la ligne', () => {
+  const { erreurs, base } = assembler({ dossier: dossier('bon-tableau'), sortie: null, sansCas: true });
+  assert.deepEqual(erreurs, []);
+  assert.deepEqual(base.codes.find((c) => c.code === 'Q20').saisie, { codePrestation: 'CCE' });
+  const avecLigne = { ...base, regles: [...base.regles, { id: 'ajout-q20', type: 'ajout', si: { toujours: true }, code: 'Q20', raison: 'Essai', depuis: '2026-01-01', statut: 'en-vigueur', sources: [] }] };
+  const ligne = coter(avecLigne, { dateActe: '2026-03-02', lieu: 'cabinet' }).lignes.find((l) => l.code === 'Q20');
+  assert.deepEqual(ligne.saisie, { codePrestation: 'CCE' });
+});
+
+test("défaut d'une question nombre : comparé au plus grand de min et du seuil ; seuls les seuils qui ajoutent comptent", () => {
+  const essai = (question, regle) => {
+    const d = dossier();
+    writeFileSync(join(d, F), JSON.stringify({ questions: [{ ...DISTANCE, ...question }], regles: [regle4b(regle)] }));
+    return assembler({ dossier: d, sortie: null, sansCas: true }).erreurs;
+  };
+  const ajout = (si, extra = {}) => ({ id: 'ajout-mt-loin', type: 'ajout', si, code: 'MT', raison: 'Patient suivi, loin', ...extra });
+  // Égal au seuil : accepté.
+  assert.deepEqual(essai({ defaut: 2 }, ajout({ q: 'distance', plusDe: 2 })), []);
+  // Un minimum au-dessus du seuil ou de l'abattement : le défaut peut être ce minimum.
+  assert.deepEqual(essai({ min: 3, defaut: 3 }, ajout({ q: 'distance', plusDe: 2 })), []);
+  assert.deepEqual(essai({ min: 3, defaut: 3 }, ajout({ q: 'lieu', egal: 'domicile' }, { quantite: { q: 'distance', moins: 2, allerRetour: true } })), []);
+  // Sous un « non », ou dans une règle qui n'ajoute rien, le seuil ne met pas d'argent sur la ligne.
+  assert.deepEqual(essai({ defaut: 3 }, ajout({ non: { q: 'distance', plusDe: 2 } })), []);
+  assert.deepEqual(essai({ defaut: 3 }, { id: 'verification-loin', type: 'verification', si: { q: 'distance', plusDe: 2 }, raison: 'Le trajet est-il le plus court ?' }), []);
+  // Sous deux « non », il en remet : refusé.
+  assert.equal(essai({ defaut: 3 }, ajout({ non: { non: { q: 'distance', plusDe: 2 } } })).length, 1);
 });
