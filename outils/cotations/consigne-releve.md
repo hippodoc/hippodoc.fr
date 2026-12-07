@@ -62,6 +62,7 @@ Un fichier par document : `releves/<id du document>.json`.
       "id": "jo-decision-uncam-2024-10-29-art-1-1",
       "document": "jo-decision-uncam-2024-10-29",
       "localisation": "Article 1er, 1°",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI…",
       "extrait": "…le texte, mot pour mot…",
       "version": "2024-10-29",
       "releveLe": "2026-12-07"
@@ -73,15 +74,20 @@ Un fichier par document : `releves/<id du document>.json`.
 - `id` : l'id du document, puis la localisation en minuscules sans accents (`-art-2-3-b`,
   `-annexe-1-p-12`) ; unique dans toute la base, jamais réutilisé pour un autre passage.
 - `document` : l'id du registre ; il doit exister dans `sources/index.json`.
+- `localisation` : l'endroit dans le document, en mots (article, alinéa, annexe, page), sans adresse.
+- `adresse` : la page où lire le passage. Pour le Journal officiel, la page Légifrance de l'article
+  (`https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI…`) ; pour un document fourni, l'adresse
+  du document au registre, suivie de `#page=N` pour un PDF.
 - Les fichiers sont en UTF-8 ; l'extrait garde ses caractères (espaces insécables comprises : la
   normalisation ne touche que la suite d'espaces, pas leur nature).
 
 ## Pour le Journal officiel
 
-Adresse à citer : la page Légifrance du texte (`https://www.legifrance.gouv.fr/jorf/id/JORFTEXT…`),
-celle que tout le monde peut ouvrir, dans l'entrée du registre ; et, à la fin de `localisation`,
-après « ; », la page de l'article (`https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI…`). Lecture : par l'outil Légifrance de la session, ou par la base
-ouverte de la DILA (`https://echanges.dila.gouv.fr/OPENDATA/JORF/`), qui est la même base de textes.
+Adresses à citer : la page Légifrance du texte (`https://www.legifrance.gouv.fr/jorf/id/JORFTEXT…`),
+celle que tout le monde peut ouvrir, dans l'entrée du registre ; la page Légifrance de l'article
+(`https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI…`) dans le champ `adresse` du relevé.
+Lecture : par l'outil Légifrance de la session, ou par la base ouverte de la DILA
+(`https://echanges.dila.gouv.fr/OPENDATA/JORF/`), qui est la même base de textes.
 Un texte publié seulement en image au Journal officiel (une annexe en fac-similé) se lit dans le PDF
 du Journal officiel authentifié ; s'il n'est pas lisible d'ici, il n'a pas de relevé.
 
@@ -90,4 +96,4 @@ du Journal officiel authentifié ; s'il n'est pas lisible d'ici, il n'a pas de r
 Le fichier est fourni par le propriétaire (ameli refuse les lectures automatiques). Avant de
 relever : ranger le fichier dans `sources/`, calculer son empreinte (`sha256sum`), mettre à jour son
 entrée du registre (`fichier`, `empreinte`, `version` lue sur le document, `statut: "present"`).
-Un relevé cite la page du PDF.
+Un relevé cite la page du PDF (`localisation` en mots, `adresse` avec `#page=N`).

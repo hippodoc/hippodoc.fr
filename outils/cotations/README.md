@@ -17,8 +17,10 @@ documents (sources/)  →  relevés mot pour mot (releves/)  →  fiches (fiches
    (ou qu'on n'a pas le droit de recopier) n'est pas rangé dans le dépôt : il reste représenté par
    son adresse, sa date et son empreinte.
 2. **Les relevés** : `releves/<document>.json`, un relevé par passage utile (un tarif, une
-   condition, un cumul, une date) : l'extrait mot pour mot, l'endroit exact (article, annexe, page),
-   la version du document, la date du relevé. Règles : `consigne-releve.md`.
+   condition, un cumul, une date) : `{ id, document, localisation, adresse, extrait, version,
+   releveLe }`, soit l'extrait mot pour mot, l'endroit exact en mots (article, annexe, page),
+   l'adresse où le lire (pour le Journal officiel, la page Légifrance de l'article), la version du
+   document, la date du relevé. Règles : `consigne-releve.md`.
 3. **Les fiches** (tâche 5) : une fiche par code (libellé, tarif par secteur, conditions, cumuls
    permis et interdits, modificateurs) ; chaque champ renvoie à un relevé.
 4. **L'assembleur** (tâche 3, `node outils/cotations/assembler.mjs`) écrit
@@ -60,12 +62,12 @@ Un tableau ; une entrée par document :
 
 | Champ | Contenu |
 |---|---|
-| `id` | identifiant en minuscules, mots séparés par des tirets ; préfixe selon l'émetteur : `jo-` (Journal officiel), `legi-` (article de code consolidé), `ameli-`, `ars-`, `urps-`, `cnam-`, `omniprat-`, `atih-`. Une fiche CCAM : `ameli-ccam-<code>`. Jamais renommé ni réutilisé. |
+| `id` | identifiant en minuscules, mots séparés par des tirets ; préfixe selon l'émetteur : `jo-` (Journal officiel), `legi-` (article de code consolidé), `ameli-`, `ars-`, `urps-`, `cnam-`, `omniprat-`, `atih-`. Une fiche CCAM, si une est un jour demandée : `ameli-ccam-<code>`. Jamais renommé ni réutilisé. |
 | `titre` | le titre exact du document. |
 | `emetteur` | qui le publie. |
 | `rang` | 1, 2, 3 ou 4 (tableau ci-dessus). |
 | `adresse` | la page où on le lit ou le télécharge (pour le Journal officiel : la page Légifrance du texte). |
-| `version` | la date du texte (ISO) ou le numéro de version imprimé sur le document ; `a-preciser` tant qu'un document à fournir n'est pas arrivé (on lira alors sa version sur le document). |
+| `version` | la date du texte (ISO) ou le numéro de version imprimé sur le document ; pour un site sans version (OMNIPrat), la date de son inscription au registre (on n'en tire aucun relevé). `a-preciser` **seulement** pour un document `a-fournir` pas encore arrivé : on lira sa version sur le document en le passant à `present`. |
 | `empreinte` | `sha256` du fichier tel qu'il a été lu, sinon `null`. |
 | `fichier` | chemin du fichier dans `sources/`, sinon `null`. |
 | `statut` | `present` (le fichier est dans `sources/`), `texte-en-ligne` (lisible en ligne, pas de fichier gardé), `a-fournir` (le propriétaire doit le télécharger). |
@@ -96,11 +98,14 @@ node -e "const d=require('./outils/cotations/sources/index.json'); const ids=new
 - **ameli.fr** refuse les lectures automatiques (HTTP 403) : ses documents sont `a-fournir`, le
   propriétaire les télécharge (liste et clics : rapport de la tâche 1,
   `.superpowers/sdd/2026-12-07-cotations-base/task-1-report.md`).
-- **Les codes des fiches CCAM à demander** sont nommés d'après le Journal officiel quand il les cite
-  (décision du 29 octobre 2024, articles 1 et 5 : 12 codes) et, sinon, d'après la liste analytique de la CCAM
-  descriptive 2026 de l'ATIH (`atih-ccam-descriptive-2026`, rang 4) : cette liste ne sert qu'à
-  nommer la fiche, jamais à fonder un tarif ou une règle ; le libellé se confirme sur la fiche
-  d'ameli.
+- **La CCAM** est demandée en un seul fichier (`ameli-ccam-complete` : la « CCAM à imprimer » en
+  Excel de la page du codage des actes, ou, à défaut, le fichier de la version actuelle de la CCAM
+  en ligne). Une fiche d'acte ne se demandera que pour un code dont ce fichier n'a pas le tarif ou
+  les règles. Les 30 codes du lot 1 sont listés plus bas ; ils sont nommés d'après le Journal
+  officiel quand il les cite (décision du 29 octobre 2024, articles 1 et 5 : 12 codes) et, sinon,
+  d'après la liste analytique de la CCAM descriptive 2026 de l'ATIH (`atih-ccam-descriptive-2026`,
+  rang 4) : cette liste ne sert qu'à nommer les codes, jamais à fonder un tarif ou une règle ; le
+  libellé se confirme dans la CCAM d'ameli.
 - **OMNIPrat** (`omniprat.org`) refuse aussi (HTTP 403) : il ne sert qu'au recoupement, dans un
   navigateur.
 - **Les cahiers des charges des ARS** sont lisibles d'ici (`ars.sante.fr` répond) : il suffit que le
@@ -133,7 +138,8 @@ permanence des soins en établissement, la permanence dentaire, la régulation e
 juniors ; l'arrêté du 29 mars 2024 (stations thermales).
 
 À relever ensuite : l'article R. 6315-1 du code de la santé publique (horaires de la permanence des
-soins, pour la majoration MHP), entrée `legi-csp-r6315-1`.
+soins, pour la majoration MHP). L'outil Légifrance n'en rend que des extraits coupés : il entrera au
+registre quand il aura été lu en entier (base LEGI de la DILA, ou Légifrance dans un navigateur).
 
 ## La couverture du lot 1, document par document
 
@@ -147,7 +153,17 @@ soins, pour la majoration MHP), entrée `legi-csp-r6315-1`.
 | Sorties d'hospitalisation (MSH, MIC) | 29/10/2024 art. 7 VIII a (une seule de GL1, MIC, MSH) | NGAP (art. 15.5) ; tarifs |
 | Examens obligatoires de l'enfant (COE, COD, COB, COV, COA) | 29/10/2024 art. 6 II, art. 7 VII | NGAP (art. 14.9) ; tarifs |
 | Majorations d'âge et de coordination (MEG, MCG) | 29/10/2024 art. 7 I et VII d | NGAP (art. 14.7) ; tarifs ; convention |
-| Régimes horaires : garde régulée (CRx, VRx), SAS (SNP, SHE, MVR), horaires de garde sans régulation (MHP), urgence (art. 14), MRT | 29/10/2024 art. 7 II, III, XIX, art. 8 I ; 19/03/2025 art. 2 (CRS) | NGAP (art. 14, 14.1.3) ; tarifs ; CSP R. 6315-1 ; cahier des charges de l'ARS ; circulaire CIR-32/2024 (CRS avant le 9 avril 2025) |
-| Actes techniques et cumuls (ECG, frottis, biopsie cutanée, ponction ou infiltration articulaire, DIU, implant, spirométrie, sutures, association de deux actes) | 29/10/2024 art. 5 (cumuls avec la consultation, à partir du 1er janvier 2026) ; 07/11/2025 art. 2 I | fiches CCAM (30 codes) ; CCAM livres I et III |
+| Régimes horaires : garde régulée (CRx, VRx), SAS (SNP, SHE, MVR), horaires de garde sans régulation (MHP), urgence (art. 14), MRT | 29/10/2024 art. 7 II, III, XIX, art. 8 I ; 19/03/2025 art. 2 (CRS) | NGAP (art. 14, 14.1.3) ; tarifs ; CSP R. 6315-1 ; cahier des charges de l'ARS ; circulaire CIR-32/2024 (CRS avant l'entrée en vigueur de la décision du 19 mars 2025, au lendemain du JO du 8 avril 2025) |
+| Actes techniques et cumuls (ECG, frottis, biopsie cutanée, ponction ou infiltration articulaire, DIU, implant, spirométrie, sutures, association de deux actes) | 29/10/2024 art. 5 (cumuls avec la consultation, à partir du 1er janvier 2026) ; 07/11/2025 art. 2 I | CCAM complète (30 codes, ci-dessous) ; CCAM livres I et III |
 | Secteur 2 (tarif opposable) | — | mémo secteur 2 non OPTAM ; tarifs |
 | Dates des revalorisations reportées (comité d'alerte de 2025) | — | circulaire CIR-14/2025 |
+
+Les 30 codes CCAM du lot 1, à lire dans la CCAM complète : DEQP003 (ECG) ; JKHD001 (frottis) ;
+QZHA001 (biopsie dermoépidermique) ; MZHB002, NZHB002 (ponction d'articulation), MZJB001, NZJB001
+(évacuation de collection articulaire), MZLB001, NZLB001 (injection dans une articulation ou une
+bourse séreuse), LHLB001 (infiltration d'articulation vertébrale postérieure), tous sans guidage ;
+JKLD001, JKKD001, JKGD004, JKGD001 (pose, changement, ablations de DIU) ; QZLA004, QZGA002 (pose,
+ablation ou changement d'implant pharmacologique sous-cutané) ; GLQP012 (spirométrie standard) ;
+sutures superficielles QZJA002, QZJA017, QZJA015 (hors face) et QAJA013, QAJA005, QAJA002 (face),
+profondes QZJA016, QZJA012, QZJA001 (hors face et main), QAJA004, QAJA006, QAJA012 (face) et QCJA001
+(main).
