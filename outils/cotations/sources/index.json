@@ -111,25 +111,25 @@
   },
   {
     "id": "ameli-ccam-complete",
-    "titre": "CCAM de l'Assurance Maladie, version en vigueur, en un seul fichier (« CCAM à imprimer », Excel ; à défaut, fichier de la version actuelle de la CCAM en ligne)",
+    "titre": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
     "emetteur": "Assurance Maladie (ameli.fr)",
     "rang": 2,
     "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
-    "version": "a-preciser",
-    "empreinte": null,
-    "fichier": null,
-    "statut": "a-fournir"
+    "version": "version 85 applicable 15/12/2026",
+    "empreinte": "90ba3f916bf15dd095ec68f2392e73075eac6298a32095c1f850aaeb40510c17",
+    "fichier": "documents/ameli-ccam-v85-2026-12-15.xls",
+    "statut": "present"
   },
   {
     "id": "ameli-tarifs-mg",
-    "titre": "Tarifs conventionnels des médecins généralistes et spécialistes (page ameli, tableau de la métropole)",
+    "titre": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
     "emetteur": "Assurance Maladie (ameli.fr)",
     "rang": 3,
     "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes",
-    "version": "a-preciser",
-    "empreinte": null,
-    "fichier": null,
-    "statut": "a-fournir"
+    "version": "2026-12-03",
+    "empreinte": "123046b29f95cd71b3a9ffbe88d8a23629fbadaecdf0e7cca5ad47a90ead07d2",
+    "fichier": "documents/ameli-tarifs-conventionnels-mg-2026-12-03.pdf",
+    "statut": "present"
   },
   {
     "id": "ameli-memo-facturation-mg",

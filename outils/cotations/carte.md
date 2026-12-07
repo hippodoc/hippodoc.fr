@@ -3,14 +3,17 @@
 Cotations de médecine générale, plan 1, tâche 4. Écrite le 7 décembre 2026 d'après les dix
 documents officiels fournis par le propriétaire (`sources/documents/`), relue par un spécialiste de
 la facturation (ronde 1 : ses points et les décisions du contrôleur sont appliqués, chaque page
-relue avant d'écrire). Elle fixe le périmètre exact du lot 1 : les questions de
+relue avant d'écrire), puis complétée le même jour par les deux documents de la seconde demande au
+propriétaire, l'« arrêt A bis » : la page des tarifs d'ameli et la CCAM version 85 (ronde 1 bis).
+Elle fixe le périmètre exact du lot 1 : les questions de
 l'assistant, chaque situation couverte avec sa cotation attendue et le texte qui la fonde, les douze
 situations à trois appuis au plus, les points contestés, et ce qui reste dehors.
 
-En chiffres (relue par la facturation, ronde 1) : 38 questions, 18 actes à cocher, 49 codes NGAP
-(47 avec un montant lisible ; CRS n'en a pas, RQD l'écrit « 10 », N14) et 14 codes CCAM, 151 situations numérotées (A1 à J4), plus
-les 12 associations de l'ECG (I19) et la table I22, douze situations à trois appuis au plus,
-26 points contestés, muets, à confirmer ou tranchés, 14 manques (« introuvable »).
+En chiffres (ronde 1 bis) : 42 questions, 20 actes à cocher, 49 codes NGAP, tous avec un montant
+écrit, et 30 codes CCAM (29 avec leurs deux tarifs ; JKGD004 n'en a aucun et ne sert qu'à « Ne pas
+ajouter »), 177 situations numérotées (A1 à J4), plus les 27 associations de l'ECG (I19 et I50) et
+la table I22, douze situations à trois appuis au plus, 27 points contestés, muets, à confirmer ou
+tranchés, 15 manques relevés (« introuvable »), dont 6 levés par l'arrêt A bis et 1 en partie.
 
 Règle d'écriture : aucun code, montant ou règle n'est écrit de mémoire. Chaque montant est recopié
 tel que le document l'écrit, avec la page. Ce qui ne se trouve dans aucun document fourni est dit
@@ -33,10 +36,16 @@ calcule ; aucun total n'est un chiffre du texte, sauf mention).
 | **EXM** | `ameli-exemples-courants-metropole-2026-01.pdf` | 3 | « au 01 janvier 2026 » |
 | **EXD** | `ameli-exemples-courants-drom-2026-01.pdf` | 3 | « 01 janvier 2026 » |
 | **VLV** | `ameli-facturation-visites-longues-vsp.pdf` | 3 | « Facturation : 22 décembre 2024 » |
+| **V85** | `ameli-ccam-v85-2026-12-15.xls` : « CNAM - CCAM version 85 applicable 15/12/2026 » (« CCAM à imprimer », Excel, feuille « CCAM ») | 2 | version 85, applicable le 15/12/2026 |
+| **TAR** | `ameli-tarifs-conventionnels-mg-2026-12-03.pdf` : page « Tarifs conventionnels des médecins généralistes et spécialistes » d'ameli, enregistrée en PDF par le propriétaire le 7 décembre 2026 | 3 | « 03 décembre 2026 » ; tableau « Actes/consultations » (p. 1-12, sans titre d'unité) et tableau « Majorations/indemnités », « Tarifs en euros au 1er janvier 2026 » (p. 13-24) ; colonne « Métropole » |
 | **Relevé …** | un relevé déjà fait du Journal officiel (`releves/jo-*.json`, tâche 1) | 1 | — |
 
 - « p. » : le rang de la page dans le fichier PDF. Pour la NGAP, c'est aussi le numéro imprimé en
-  pied de page ; la LAP, l'A24 et le JO n'impriment pas de numéro (le JO : « Texte 22 sur 110 »).
+  pied de page ; la LAP, l'A24, le JO et TAR n'impriment pas de numéro (le JO : « Texte 22 sur 110 »).
+- « l. » : pour la V85, le numéro de ligne de la feuille « CCAM » (code en colonne E, texte en G,
+  activité en H, phase en I, tarifs en J « Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) » et K
+  « Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro) ») ; lecture du fichier : README,
+  « La CCAM en Excel ».
 - Lu avec `pdftotext -layout`. ⚠️ La couche de texte du JO a perdu les espaces de beaucoup de lignes
   (« Majorationdumédecin… ») et écrit le trait d'union « Ͳ » : un relevé du JO se recopie sur la page
   lue à l'écran, pas sur cette couche (§ 8).
@@ -74,11 +83,15 @@ relecteur :
    20 % de l'activité (JO p. 135-136, art. 87-7), qui ne vaut pas pour la patientèle du médecin
    traitant (JO p. 136). Le parcours décide de la prise en charge (« conditionne la prise en charge »,
    JO p. 134) : c'est une question (`tcParcours`, § 2) ; la territorialité reste en « À vérifier ».
-2. **Sutures, implant contraceptif et ablation simple de DIU sortent du lot 1** : aucun document
-   fourni ne donne le libellé des codes de suture (QZJA…, QAJA…, QCJA001) ni de l'implant (QZLA004,
-   QZGA002), donc rien ne relie une taille ou un siège de plaie à un code ; l'ablation simple de DIU
-   (JKGD004) a un libellé (JO p. 304) mais aucun tarif dans l'A24 (§ 7). Tous attendent la « CCAM à
-   imprimer » (arrêt A bis) ; rien n'est écrit pour eux d'ici là.
+2. **Sutures, implant contraceptif et ablation simple de DIU entrent au lot 1 avec la CCAM
+   version 85** (ronde 1 bis). Ses libellés relient la nature de la plaie (superficielle ou profonde),
+   son siège (face, main, ailleurs) et sa longueur à un code (V85 l. 27462-27507), et nomment
+   l'implant (l. 28168-28171). Aucun de ces actes n'est dans les dérogations de cumul (LAP p. 20-22) :
+   avec la consultation, « Seul l'acte dont les honoraires sont les plus élevés est noté » (NGAP
+   p. 15). L'ablation simple de DIU (JKGD004) n'a aucun tarif (cellules de tarif vides, V85 l. 18827 ;
+   absente de l'A24) : la consultation seule, et « Ne pas ajouter JKGD004 ». Le lot 1 couvre sutures
+   et implant au cabinet, un jour ouvré de 8 h à 20 h, hors garde, SAS, 15 et MCU, et sans
+   modificateur de la CCAM ; ailleurs, « non couvert » (§ 4, I28 à I53 ; P27 ; N5).
 3. **La hausse de 2026 des visites de permanence des soins touche les visites régulées et les
    visites justifiées non régulées** (JO p. 81, art. 50-3, « après régulation ou non » ; JO p. 188) ;
    seule sa date d'effet reste à confirmer (P1, § 6).
@@ -101,9 +114,9 @@ réponse qui manque (point M5, § 8).
 | 1 | `territoire` | Tu exerces… | `metropole` : en France métropolitaine ; `drom` : en Guadeloupe, Martinique, Guyane, à La Réunion ou à Mayotte | `metropole` | toujours (une ligne discrète, en tête : un médecin des DROM sait tout de suite que l'outil ne le couvre pas, et rien d'autre ne s'affiche) | règle hors-champ « DROM » | JO p. 170 (colonnes Métropole / Guadeloupe Martinique / Guyane Réunion / Mayotte) ; EXD p. 1 (G 36 € dans les DROM) ; MG p. 7 |
 | 2 | `lieu` | Où vois-tu le patient ? | `cabinet` : au cabinet ; `domicile` : à domicile (y compris en établissement pour personnes âgées) ; `teleconsultation` : en téléconsultation | `cabinet` | toujours | G, VG, TCG et tout ce qui en dépend | NGAP p. 226 (« G – consultation au cabinet du médecin généraliste », « VG – visite au domicile du patient du médecin généraliste »), p. 229 (TCG) ; relevé jo-decision-uncam-2024-10-29-art-6-ii-g-vg |
 | 3 | `rangDomicile` | Ce patient est… | `a-preciser` : à préciser ; `premier` : le premier patient vu lors de ce déplacement ; `famille` : un patient suivant de la même famille, au même domicile (2e ou 3e) ; `famille-au-dela` : le 4e patient ou plus de la même famille ; `etablissement` : un patient suivant du même établissement pour personnes âgées (2e ou 3e) ; `etablissement-au-dela` : le 4e patient ou plus de cet établissement | `a-preciser` | `lieu` = domicile | VG ou G, MD et ses formes, VRx, IK | « seul le premier acte est compté pour une visite ; les suivants sont considérés comme des consultations, il ne peut être compté plus de deux consultations en sus de la première visite » (NGAP p. 77, art. 16) ; établissement : « les frais de déplacement ne peuvent être facturés… qu'une seule fois » (NGAP p. 23, art. 13.1), MD « pour chaque patient dans la limite de trois par déplacement » (NGAP p. 29, art. 14.2, 4) ; garde : « la majoration ne peut être facturée qu'une seule fois » (NGAP p. 90) |
-| 4 | `jour` | Quel jour ? | `ouvre` : du lundi au vendredi, ou le samedi avant midi ; `samedi-aprem` : le samedi à partir de midi ; `pont` : un lundi veille ou un vendredi lendemain de jour férié ; `dimanche-ferie` : un dimanche ou un jour férié | `ouvre` | toujours | majorations de garde, MDD, F, MHP | NGAP p. 90 (CRD/VRD « dimanche et jours fériés » ; CRS/VRS « samedi, lundi veille de jour férié et vendredi lendemain de jour férié ») ; JO p. 180 et p. 188, notes (2) « La majoration MDD s'applique à partir du samedi midi pour la visite à domicile justifiée » et (3) pour F ; NGAP p. 24 (art. 14 : dimanche et jours fériés) |
+| 4 | `jour` | Quel jour ? | `ouvre` : du lundi au vendredi, ou le samedi avant midi ; `samedi-aprem` : le samedi à partir de midi ; `pont` : un lundi veille ou un vendredi lendemain de jour férié ; `dimanche-ferie` : un dimanche ou un jour férié | `ouvre` | toujours | majorations de garde, MDD, F, MHP | NGAP p. 90 (CRD/VRD « dimanche et jours fériés » ; CRS/VRS « samedi, lundi veille de jour férié et vendredi lendemain de jour férié ») ; JO p. 180 et p. 188, notes (2) « La majoration MDD s'applique à partir du samedi midi pour la visite à domicile justifiée » et (3) pour F ; NGAP p. 24 (art. 14 : dimanche et jours fériés) ; TAR p. 21 (CRS, VRS) et p. 24, note (4) (F « à partir du samedi midi uniquement pour les consultations réalisées par le médecin généraliste de garde au cabinet ») |
 | 5 | `heure` | À quelle heure ? | `jour` : de 8 h à 19 h ; `19-20` : de 19 h à 20 h ; `20-21` : de 20 h à 21 h ; `21-24` : de 21 h à minuit ; `0-6` : de minuit à 6 h ; `6-8` : de 6 h à 8 h | `jour` | toujours | nuit (CRN, CRM, VRN, VRM, MN, MM, MDN, MDI, MHP), SHE | nuit = 20 h à 8 h (NGAP p. 24, art. 14) ; tranches 20h-0h/6h-8h et 0h-6h (NGAP p. 90, art. 22-3 ; JO p. 179) ; SHE « entre 19h et 21h » (NGAP p. 26, art. 14.1.3 ; NGAP p. 90, art. 22-2). 19-20 et 20-21 sont séparés parce que 20 h ouvre la nuit et que 21 h ferme SHE |
-| 6 | `garde` | Tu interviens à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins (tu es de garde, ou tu remplaces le médecin de garde indisponible) ? | oui / non | non | `lieu` ≠ téléconsultation, et période de garde possible : `heure` de nuit (`20-21`, `21-24`, `0-6`, `6-8`) ou `jour` ∈ {`samedi-aprem`, `pont`, `dimanche-ferie`} | CRN, CRM, CRD, VRN, VRM, VRD, VRS ; exclut MD, MDN, MDI, MDD, MN, MM, F, MHP, SNP, SHE, MVR | NGAP p. 90-91, art. 22-3 (« intervient à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins » ; « à titre exceptionnel, par le médecin non inscrit au tableau de garde, qui intervient sur appel du médecin régulateur en remplacement du médecin de permanence indisponible ») ; JO p. 79, art. 50-1 |
+| 6 | `garde` | Tu interviens à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins (tu es de garde, ou tu remplaces le médecin de garde indisponible) ? | oui / non | non | `lieu` ≠ téléconsultation, et période de garde possible : `heure` de nuit (`20-21`, `21-24`, `0-6`, `6-8`) ou `jour` ∈ {`samedi-aprem`, `pont`, `dimanche-ferie`} | CRN, CRM, CRD, CRS, VRN, VRM, VRD, VRS ; exclut MD, MDN, MDI, MDD, MN, MM, F, MHP, SNP, SHE, MVR | NGAP p. 90-91, art. 22-3 (« intervient à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins » ; « à titre exceptionnel, par le médecin non inscrit au tableau de garde, qui intervient sur appel du médecin régulateur en remplacement du médecin de permanence indisponible ») ; JO p. 79, art. 50-1 |
 | 7 | `adresse` | Le patient t'est adressé par… | `non` : personne ; `sas` : le SAS (service d'accès aux soins), pour une prise en charge sous 48 heures ; `15` : le 15 (régulation médicale de l'aide médicale urgente) | `non` | `garde` = non, `jour` = `ouvre`, `heure` ∈ {`jour`, `19-20`, `20-21`} | SNP, SHE, MVR, MRT, MCU | NGAP p. 26 (art. 14.1.3 : SNP, SHE) ; NGAP p. 27 (art. 14.1.5 : MVR ; art. 14.1.6 : MCU « sollicité par… le médecin régulateur du Centre 15 ») ; NGAP p. 89-90 (art. 22-2 : MRT) ; JO p. 76-78 (art. 49-2 et 49-4) |
 | 8 | `sas24h` | Visite faite dans les 24 heures qui suivent l'appel du SAS ? | oui / non | non | `lieu` = domicile et `adresse` = `sas` | MVR | NGAP p. 27, art. 14.1.5 ; JO p. 188 (MVR) |
 | 9 | `urgence` | Urgence au sens de la NGAP ? Texte affiché : « une affection ou la suspicion d'une affection mettant en jeu la vie du patient ou l'intégrité de son organisme et nécessitant la mobilisation rapide de ressources humaines et matérielles » | oui / non | non | `garde` = non, `adresse` = `non`, `lieu` ≠ téléconsultation, et `heure` de nuit ou `jour` = `dimanche-ferie` | MN, MM, F | NGAP p. 24, art. 14 (définition, relevé jo-decision-uncam-2024-10-29-art-7-ii) ; JO p. 80, art. 50-2 ; TLM p. 1 (pas en téléconsultation) |
@@ -150,20 +163,25 @@ de plus à chaque patient du remplaçant.
 | 24 | `frottisDepistage` | Frottis de dépistage du cancer du col, selon les recommandations de la HAS ? | oui / non | non | acte `frottis` | LAP p. 20, art. III-3 A 5 |
 | 25 | `articulaireGeste` | Quel geste ? | `a-preciser` : à préciser ; `ponction` : ponction ou cytoponction ; `evacuation` : évacuation de collection ; `injection` : injection ou infiltration | `a-preciser` | acte `articulaire` | LAP p. 21, art. III-3 A 9 |
 | 26 | `articulaireSiege` | Où ? | `a-preciser` ; `membre-superieur` : articulation ou bourse du membre supérieur ; `membre-inferieur` : articulation ou bourse du membre inférieur ; `rachis` : articulation vertébrale postérieure (infiltration) | `a-preciser` | acte `articulaire` | idem |
-| 27 | `diuGeste` | Quel geste ? | `a-preciser` ; `pose` : pose ; `changement` : changement ; `ablation-prehension` : ablation par un matériel intra-utérin de préhension | `a-preciser` | acte `diu` | LAP p. 21, art. III-3 A 10 |
-| 28 | `spiroBpco` | Dépistage de la BPCO : plus de 40 ans, plus de 20 paquets par an, questionnaire de la HAS positif, et tu as suivi la formation à la spirométrie ? | oui / non | non | acte `spirometrie` | LAP p. 21-22, art. III-3 A 11 |
-| 29 | `examenEnfant` | Quel examen obligatoire ? | `a-preciser` ; `coe-8j` : dans les huit jours suivant la naissance ; `coe-8-10m` : du jour des 8 mois à la veille du jour des 10 mois ; `coe-23-25m` : du jour des 23 mois à la veille du jour des 25 mois ; `autre` : un autre examen obligatoire | `a-preciser` | acte `examen-enfant` | NGAP p. 32, art. 14.9 (« dans les huit jours suivant sa naissance, du jour des 8 mois jusqu'à la veille du jour des 10 mois inclus, du jour des 23 mois jusqu'à la veille du jour des 25 mois incluse ») ; MG p. 2 (« au cours du 9e mois ou du 10e mois et au cours du 24e mois ou du 25e mois »). MG p. 1 écrit autre chose (« de 0 à 8 jours, 8 à 9 mois et 23 à 24 mois ») : écart du mémo, la NGAP (rang 2) l'emporte |
-| 30 | `hospitMotif` | Le patient et son séjour à l'hôpital | `a-preciser` ; `insuffisance-cardiaque` : insuffisant cardiaque polypathologique et polymédicamenté, hospitalisé en unité de court séjour pour un épisode de décompensation de sa pathologie (consultation en présence des aidants habituels) ; `severe` : patient polypathologique, présentant une altération de l'autonomie nécessitant un suivi médical rapproché spécifique et la coordination avec au moins un intervenant paramédical, après un séjour en court séjour ou en psychiatrie avec intervention chirurgicale, ou pendant lequel a été diagnostiquée une pathologie chronique grave ou la décompensation d'une pathologie chronique grave préexistante ; `autre` : autre patient ou autre séjour | `a-preciser` | acte `apres-hospit` | MIC : NGAP p. 52, art. 15.5 a ; MSH : NGAP p. 52-53, art. 15.5 b ; GL1 : NGAP p. 41, art. 15.2 a |
-| 31 | `hospitDelai` | Sortie de l'hôpital il y a… | `a-preciser` ; `30j` : 30 jours au plus ; `45j` : de 31 à 45 jours ; `2mois` : de 46 jours à la fin du 2e mois ; `plus` : plus longtemps | `a-preciser` | acte `apres-hospit` | MSH « dans les 30 jours » (NGAP p. 52), GL1 « dans les 45 jours » (NGAP p. 41), MIC « avant la fin du 2ème mois » (NGAP p. 52) |
-| 32 | `dossier` | Quel dossier ? | `a-preciser` ; `mdph` : premier certificat médical complet pour la MDPH ; `apa` : dossier d'allocation personnalisée d'autonomie (APA) ; `changement-mt` : passage du dossier entre l'ancien et le nouveau médecin traitant (handicap sévère) | `a-preciser` | acte `dossier` | NGAP p. 68-69, art. 15.9 (MPH, contextes 1 à 3) ; NGAP p. 42, art. 15.2 c (GL3) ; JO p. 126, art. 78-1 ; MG p. 4 et p. 6 |
-| 33 | `vlContexte` | Pour quelle raison ? | `a-preciser` ; `neurodegeneratif` : maladie neurodégénérative en ALD ; `80-ald` : 80 ans et plus, en ALD ; `premiere-visite` : première visite d'un patient qui ne peut se déplacer et va te déclarer médecin traitant (ALD, ou plus de 80 ans) | `a-preciser` | acte `visite-longue` | NGAP p. 43-44, art. 15.2.3 a, c, d ; VLV p. 1-2 |
-| 34 | `imtAld` | Le patient est en ALD exonérante ? | oui / non | non | acte `imt` | NGAP p. 83, art. 18.2 ; MG p. 3 |
-| 35 | `annonceMotif` | Après une consultation d'annonce de… | `a-preciser` ; `mis` : un cancer, une pathologie neurologique grave (avec potentiel évolutif ou à caractère chronique), une pathologie neurodégénérative, ou un trouble du neuro-développement ; `piv` : une infection par le VIH | `a-preciser` | acte `annonce` | NGAP p. 74-75, art. 15.9 b |
-| 36 | `secteur` (réservé) | Ton secteur (remplaçant : celui du médecin remplacé) | `s1` : secteur 1, ou secteur 2 avec OPTAM ou OPTAM-ACO ; `s2` : secteur 2 sans OPTAM, au tarif opposable | `s2` | seulement là où il change une ligne : acte CCAM dont les deux grilles diffèrent, MOP, MSH, MIC, MIS, PIV (dernier groupe, pour n'apparaître que sous l'appui qui le rend utile) | grilles A24 p. 1 ; MOP « réservée aux médecins exerçant en secteur à honoraires opposables et à ceux ayant adhéré aux dispositifs de pratique tarifaire maîtrisée » (NGAP p. 48) ; MSH, MIC (NGAP p. 51) ; MIS, PIV (code MTX, NGAP p. 72 ; « *non facturable pour les S2 non OPTAM », MG p. 5) ; remplaçant (JO p. 9, art. 10-4) |
-| 37 | `c2s` | Patient bénéficiaire de la complémentaire santé solidaire ? | oui / non | non | `secteur` = `s2` et acte `apres-hospit` | « le médecin traitant en secteur à honoraires différents n'ayant pas adhéré… peut coter la MIC ou la MSH pour les bénéficiaires du droit à complémentaire santé solidaire » (NGAP p. 51, art. 15.5) |
+| 27 | `diuGeste` | Quel geste ? | `a-preciser` ; `pose` : pose ; `changement` : changement ; `ablation-prehension` : ablation par un matériel intra-utérin de préhension ; `ablation-simple` : ablation sans matériel de préhension | `a-preciser` | acte `diu` | LAP p. 21, art. III-3 A 10 ; V85 l. 18823-18839 (subdivision « Pose et ablation de dispositif intra-utérin [D.I.U.] [stérilet] » : JKLD001, JKGD004 « Ablation d'un dispositif intra-utérin, par voie vaginale », JKGD001, JKKD001) |
+| 28 | `implantGeste` | Quel geste ? | `a-preciser` ; `pose` : pose ; `ablation-changement` : retrait ou changement | `a-preciser` | acte `implant` | « Pose d'implant pharmacologique souscutané » (QZLA004, V85 l. 28168 ; ligne suivante : « Pose d'implant contraceptif souscutané ») ; « Ablation ou changement d'implant pharmacologique souscutané » (QZGA002, V85 l. 28170 ; l. 28171 : « Ablation d'implant contraceptif souscutané ») |
+| 29 | `plaie` | Quelle plaie ? | `a-preciser` ; `superficielle-face` : superficielle (peau et tissu sous-cutané), de la face ; `superficielle-main` : superficielle, de la main ; `superficielle-ailleurs` : superficielle, ailleurs ; `profonde-face` : profonde (peau et tissus mous, avec ou sans suture de muscle et de fascia), de la face ; `profonde-main` : profonde, de la main ; `profonde-ailleurs` : profonde, ailleurs ; `autre` : avec lésion d'un tendon, d'un vaisseau, d'un nerf ou d'un viscère, plaie pulpo-unguéale, délabrement de la face, ou plaies de natures ou de sièges différents | `a-preciser` | acte `suture` | V85 l. 27462 (« 16.03.03 Parage et/ou suture de plaie de la peau et des tissus mous », « Avec ou sans : extraction de corps étranger récent »), l. 27467 (« Parage et/ou suture de plaie superficielle de la peau et du tissu cellulaire souscutané »), l. 27482-27484 (« Parage et/ou suture de plaie profonde de la peau et des tissus mous » ; « Avec ou sans : suture de muscle et de fascia » ; « À l'exclusion de : - réparation de plaie de la peau et des tissus mous avec lésion tendineuse, vasculaire, nerveuse ou viscérale ; coder la réparation de la lésion principale. - parage et/ou suture de plaie pulpo-unguéale (cf 16.04.02) ») ; libellés « de la face », « en dehors de la face », « de la main », « en dehors de la face et de la main » (l. 27469-27506) ; la main à part pour la plaie superficielle : modificateur R, « un acte sur des plaies ou brûlures de la face ou des mains » (LAP p. 18), admis par les codes « en dehors de la face » seulement (V85 l. 27470, 27472, 27474 ; N5) |
+| 30 | `plaieLongueur` | Longueur de la plaie (grand axe) ? `aide` : « Plusieurs plaies de même nature au même endroit : additionne leurs longueurs. » | `a-preciser` ; `moins-3` : moins de 3 cm ; `3-10` : de 3 à 10 cm ; `plus-10` : plus de 10 cm | `a-preciser` | `plaie` ∈ {`superficielle-face`, `superficielle-ailleurs`, `profonde-face`, `profonde-ailleurs`} (la plaie profonde de la main n'a qu'un code, QCJA001, l. 27506) | « de moins de 3 cm de grand axe », « de 3 cm à 10 cm de grand axe », « de plus de 10 cm de grand axe » (V85 l. 27469-27498) ; « En cas de parage et/ou de suture de plaies multiples, additionner les longueurs des plaies traitées, par localisation et par type de plaies. » (V85 l. 27464) |
+| 31 | `soinsUrgence` | Soins faits en urgence au cabinet, après avoir examiné le patient en urgence ? | oui / non | non | acte `suture` | modificateur M : « Majoration pour soins d'urgence faits au cabinet du médecin généraliste, du pédiatre ou de la sage-femme, après examen en urgence d'un patient » (LAP p. 17 ; 26,88 €, LAP p. 183 et V85 l. 30783), en regard de chaque code de suture (V85, ligne sous le code ; N5). Oui : non couvert (I42) |
+| 32 | `spiroBpco` | Dépistage de la BPCO : plus de 40 ans, plus de 20 paquets par an, questionnaire de la HAS positif, et tu as suivi la formation à la spirométrie ? | oui / non | non | acte `spirometrie` | LAP p. 21-22, art. III-3 A 11 |
+| 33 | `examenEnfant` | Quel examen obligatoire ? | `a-preciser` ; `coe-8j` : dans les huit jours suivant la naissance ; `coe-8-10m` : du jour des 8 mois à la veille du jour des 10 mois ; `coe-23-25m` : du jour des 23 mois à la veille du jour des 25 mois ; `autre` : un autre examen obligatoire | `a-preciser` | acte `examen-enfant` | NGAP p. 32, art. 14.9 (« dans les huit jours suivant sa naissance, du jour des 8 mois jusqu'à la veille du jour des 10 mois inclus, du jour des 23 mois jusqu'à la veille du jour des 25 mois incluse ») ; MG p. 2 (« au cours du 9e mois ou du 10e mois et au cours du 24e mois ou du 25e mois »). MG p. 1 écrit autre chose (« de 0 à 8 jours, 8 à 9 mois et 23 à 24 mois ») : écart du mémo, la NGAP (rang 2) l'emporte |
+| 34 | `hospitMotif` | Le patient et son séjour à l'hôpital | `a-preciser` ; `insuffisance-cardiaque` : insuffisant cardiaque polypathologique et polymédicamenté, hospitalisé en unité de court séjour pour un épisode de décompensation de sa pathologie (consultation en présence des aidants habituels) ; `severe` : patient polypathologique, présentant une altération de l'autonomie nécessitant un suivi médical rapproché spécifique et la coordination avec au moins un intervenant paramédical, après un séjour en court séjour ou en psychiatrie avec intervention chirurgicale, ou pendant lequel a été diagnostiquée une pathologie chronique grave ou la décompensation d'une pathologie chronique grave préexistante ; `autre` : autre patient ou autre séjour | `a-preciser` | acte `apres-hospit` | MIC : NGAP p. 52, art. 15.5 a ; MSH : NGAP p. 52-53, art. 15.5 b ; GL1 : NGAP p. 41, art. 15.2 a |
+| 35 | `hospitDelai` | Sortie de l'hôpital il y a… | `a-preciser` ; `30j` : 30 jours au plus ; `45j` : de 31 à 45 jours ; `2mois` : de 46 jours à la fin du 2e mois ; `plus` : plus longtemps | `a-preciser` | acte `apres-hospit` | MSH « dans les 30 jours » (NGAP p. 52), GL1 « dans les 45 jours » (NGAP p. 41), MIC « avant la fin du 2ème mois » (NGAP p. 52) |
+| 36 | `dossier` | Quel dossier ? | `a-preciser` ; `mdph` : premier certificat médical complet pour la MDPH ; `apa` : dossier d'allocation personnalisée d'autonomie (APA) ; `changement-mt` : passage du dossier entre l'ancien et le nouveau médecin traitant (handicap sévère) | `a-preciser` | acte `dossier` | NGAP p. 68-69, art. 15.9 (MPH, contextes 1 à 3) ; NGAP p. 42, art. 15.2 c (GL3) ; JO p. 126, art. 78-1 ; MG p. 4 et p. 6 |
+| 37 | `vlContexte` | Pour quelle raison ? | `a-preciser` ; `neurodegeneratif` : maladie neurodégénérative en ALD ; `80-ald` : 80 ans et plus, en ALD ; `premiere-visite` : première visite d'un patient qui ne peut se déplacer et va te déclarer médecin traitant (ALD, ou plus de 80 ans) | `a-preciser` | acte `visite-longue` | NGAP p. 43-44, art. 15.2.3 a, c, d ; VLV p. 1-2 |
+| 38 | `imtAld` | Le patient est en ALD exonérante ? | oui / non | non | acte `imt` | NGAP p. 83, art. 18.2 ; MG p. 3 |
+| 39 | `annonceMotif` | Après une consultation d'annonce de… | `a-preciser` ; `mis` : un cancer, une pathologie neurologique grave (avec potentiel évolutif ou à caractère chronique), une pathologie neurodégénérative, ou un trouble du neuro-développement ; `piv` : une infection par le VIH | `a-preciser` | acte `annonce` | NGAP p. 74-75, art. 15.9 b |
+| 40 | `secteur` (réservé) | Ton secteur (remplaçant : celui du médecin remplacé) | `s1` : secteur 1, ou secteur 2 avec OPTAM ou OPTAM-ACO ; `s2` : secteur 2 sans OPTAM, au tarif opposable | `s2` | seulement là où il change une ligne : acte CCAM dont les deux grilles diffèrent, MOP, MSH, MIC, MIS, PIV (dernier groupe, pour n'apparaître que sous l'appui qui le rend utile) | grilles A24 p. 1 et V85 l. 2 (colonnes J et K) ; MOP « réservée aux médecins exerçant en secteur à honoraires opposables et à ceux ayant adhéré aux dispositifs de pratique tarifaire maîtrisée » (NGAP p. 48) ; MSH, MIC (NGAP p. 51) ; MIS, PIV (code MTX, NGAP p. 72 ; « *non facturable pour les S2 non OPTAM », MG p. 5) ; remplaçant (JO p. 9, art. 10-4) |
+| 41 | `c2s` | Patient bénéficiaire de la complémentaire santé solidaire ? | oui / non | non | `secteur` = `s2` et acte `apres-hospit` | « le médecin traitant en secteur à honoraires différents n'ayant pas adhéré… peut coter la MIC ou la MSH pour les bénéficiaires du droit à complémentaire santé solidaire » (NGAP p. 51, art. 15.5) |
 
 - `secteur` par défaut à `s2` : c'est la seule valeur qui n'ajoute jamais d'argent (grille la plus
-  basse de l'A24, ni MOP, ni MSH, MIC, MIS, PIV). L'assembleur n'admet que `s1` et `s2` pour cet
+  basse de l'A24 et de la V85 pour chacun des 29 codes tarifés du lot, ni MOP, ni MSH, MIC, MIS,
+  PIV). L'assembleur n'admet que `s1` et `s2` pour cet
   identifiant réservé, donc pas d'option « à préciser ». Le plan 2 pose la question la première fois
   qu'une ligne en dépend (jamais pré-remplie en silence), garde la réponse dans le navigateur, et la
   ligne d'un acte dont les deux grilles diffèrent dit la grille retenue. Son `aide` : « Remplaçant :
@@ -172,9 +190,11 @@ de plus à chaque patient du remplaçant.
   question « dépassement » au lot 1 : avec `s2` par défaut, elle s'afficherait à chaque cas (point
   M4, § 8).
 - `a-preciser` : option par défaut des questions qui choisiraient un code ou une majoration à la
-  place du médecin (`rangDomicile`, `choixMajoration`, `relation`, `tcParcours` et les sous-questions
-  des actes) ; tant qu'elle reste, le code n'est pas sur la ligne et un « À vérifier » demande la
-  réponse (règle `verification`, point M5, § 8).
+  place du médecin (`rangDomicile`, `choixMajoration`, `relation`, `tcParcours` et les
+  sous-questions des actes, dont `implantGeste`, `plaie` et `plaieLongueur`) ; `rangDomicile` le
+  garde (décision du contrôleur, ronde 1 : `premier` ajouterait VG + MD au patient suivant) ; tant
+  qu'elle reste, le code n'est pas sur la ligne et un « À vérifier » demande la réponse (règle
+  `verification`, point M5, § 8).
 
 ### La liste des actes (`actes`)
 
@@ -183,7 +203,9 @@ de plus à chaque patient du remplaçant.
 | `ecg` | Électrocardiogramme | DEQP003 | cabinet, domicile |
 | `frottis` | Frottis (prélèvement cervicovaginal) | JKHD001 | cabinet |
 | `articulaire` | Ponction, évacuation ou infiltration d'une articulation | MZHB002, NZHB002, MZJB001, NZJB001, MZLB001, NZLB001, LHLB001 | cabinet, domicile |
-| `diu` | Stérilet (dispositif intra-utérin) | JKLD001, JKKD001, JKGD001 | cabinet |
+| `diu` | Stérilet (dispositif intra-utérin) | JKLD001, JKKD001, JKGD001 ; JKGD004 en « Ne pas ajouter » seulement (aucun tarif) | cabinet |
+| `implant` | Implant contraceptif (pose, retrait ou changement) | QZLA004, QZGA002 | cabinet |
+| `suture` | Suture d'une plaie (parage et/ou suture) | QZJA002, QZJA017, QZJA015, QAJA013, QAJA005, QAJA002, QZJA016, QZJA012, QZJA001, QAJA004, QAJA006, QAJA012, QCJA001 | cabinet |
 | `biopsie` | Biopsie de peau | QZHA001 | cabinet |
 | `spirometrie` | Spirométrie | GLQP012 | cabinet |
 | `examen-enfant` | Examen obligatoire de l'enfant | COE, COD, COB | cabinet |
@@ -199,11 +221,12 @@ de plus à chaque patient du remplaçant.
 | `teleexpertise-donnee` | Téléexpertise donnée à un professionnel de santé, sans le patient | TE2 | — |
 | `teleexpertise-demandee` | Demande de téléexpertise à un médecin ou à une sage-femme | RQD | cabinet |
 
-Pastilles proposées (les huit premières, dans cet ordre) : ECG, frottis, infiltration ou ponction,
-stérilet, examen de l'enfant, après une hospitalisation, dossier MDPH ou APA, visite longue (à domicile
-seulement). L'ordre suit la demande mesurée de la conception (§ 1) : aucun document fourni ne donne
-de fréquence ; **à confirmer par le propriétaire** (sa pratique). Les autres actes viennent par la
-recherche.
+Pastilles proposées (les huit premières, dans cet ordre) : ECG, frottis, suture, infiltration ou
+ponction, stérilet, examen de l'enfant, après une hospitalisation, dossier MDPH ou APA ; à domicile,
+visite longue à la place de la suture (cabinet seulement). L'ordre suit la demande mesurée de la
+conception (§ 1 : la suture, environ 420, y passe devant l'implant, environ 300, qui vient par la
+recherche) : aucun document fourni ne donne de fréquence ; **à confirmer par le propriétaire** (sa
+pratique). Les autres actes viennent par la recherche.
 
 ## 3. Les codes du lot 1
 
@@ -211,6 +234,12 @@ Montants en métropole, tels qu'écrits. « depuis » : date d'effet dans la bas
 1er janvier 2026, consigne-fiches.md) ; la colonne « écrit depuis » dit la date du texte.
 
 ### NGAP
+
+Recoupement (ronde 1 bis) : les 49 montants de ce tableau sont écrits, à l'identique, dans la colonne
+« Métropole » de la page des tarifs d'ameli (TAR p. 2-11, « Actes/consultations » ; p. 13-23,
+« Majorations/indemnités », sous le titre « Tarifs en euros au 1er janvier 2026 », p. 13), relus un à
+un. CRS n'est écrit que là. Ci-dessous, TAR n'est cité que là où il apporte quelque chose (CRS, RQD,
+un libellé, une note).
 
 | Code | Libellé (source du libellé) | Montant | Écrit depuis | Source du montant | Ce qu'on saisit, et règles propres |
 |---|---|---|---|---|---|
@@ -228,26 +257,26 @@ Montants en métropole, tels qu'écrits. « depuis » : date d'effet dans la bas
 | MU | « Majoration d'urgence du médecin généraliste : MU » (JO p. 180 ; NGAP p. 25) | 22,60 € | 2024 | JO p. 180 | ouvre les IK (NGAP p. 19) ; pas avec art. 14 (NGAP p. 25) ni MD (NGAP p. 29, 3) : P6 ; n'empêche pas l'ECG (NGAP p. 25) |
 | MN | « Majoration de nuit de 20H00 à 00H00 et de 06H00 à 08H00 : MN pour les médecins généralistes et les pédiatres » (JO p. 179) | 35,00 € | 2024 | JO p. 179 | urgence au sens de la NGAP, appel entre 19 h et 7 h (NGAP p. 24) ; pas en téléconsultation |
 | MM | « Majoration de nuit de 00h00 à 06H00 : MM pour les médecins généralistes et les pédiatres » (JO p. 179) | 40,00 € | 2024 | JO p. 179 | idem |
-| F | « Majoration de dimanche et jour férié : F » (JO p. 179) | 19,06 € | 2024 | JO p. 179 | urgence au sens de la NGAP ; samedi après midi : P9 |
-| MHP | « Majoration dimanche et nuit hors urgence : MHP » (JO p. 184) | 5,00 € | 22/12/2024 | JO p. 184 ; JO p. 80 (« majoration de 5 euros (MHP) ») | consultations et visites non régulées aux horaires de la permanence des soins, au tarif opposable ; pas avec CRx/VRx, F, MN, MM, MDD, MDN (NGAP p. 91) ; pas avec SNP (NGAP p. 26), MRT (NGAP p. 90) |
+| F | « Majoration de dimanche et jour férié : F » (JO p. 179) | 19,06 € | 2024 | JO p. 179 ; TAR p. 22-23 | urgence au sens de la NGAP ; samedi après midi : P9 (TAR p. 24, note (4), répète la note (3) du JO p. 180) |
+| MHP | « Majoration dimanche et nuit hors urgence : MHP » (JO p. 184) | 5,00 € | 22/12/2024 | JO p. 184 ; JO p. 80 (« majoration de 5 euros (MHP) ») | consultations et visites non régulées aux horaires de la permanence des soins, au tarif opposable ; pas avec CRx/VRx, F, MN, MM, MDD, MDN (NGAP p. 91 ; TAR p. 14 : « non cumulable avec les majorations de PDSA pour les actes régulés ou avec les majorations F, MN, MM pour les actes non régulés ») ; pas avec SNP (NGAP p. 26), MRT (NGAP p. 90) |
 | CRN | « majoration spécifique de nuit 20h-0h/6h-8h en cas de consultation au cabinet (CRN) » (NGAP p. 90) | 42,50 € | 2024 | JO p. 179 | garde régulée ; dispense d'avance des frais (JO p. 79) |
 | CRM | « … de milieu de nuit 0h-6h en cas de consultation au cabinet (CRM) » (NGAP p. 90) | 51,50 € | 2024 | JO p. 179 | idem |
 | CRD | « … de dimanche et jours fériés en cas de consultation au cabinet (CRD) » (NGAP p. 90) | 26,50 € | 2024 | JO p. 179 | idem |
-| CRS | « … de samedi, lundi veille de jour férié et vendredi lendemain de jour férié en cas de consultation au cabinet (CRS) » (NGAP p. 90 ; relevé jo-decision-uncam-2025-03-19-art-2) | **introuvable** | — | aucun document fourni n'écrit son montant | hors lot 1 (§ 7) |
+| CRS | « … de samedi, lundi veille de jour férié et vendredi lendemain de jour férié en cas de consultation au cabinet (CRS) » (NGAP p. 90 ; relevé jo-decision-uncam-2025-03-19-art-2) ; « CRS : majoration spécifique de permanence des soins de samedi, lundi veille de jour férié et vendredi lendemain de jour férié en cas de consultation dans le cadre de la régulation » (TAR p. 21) | 26,50 € | au 1er janvier 2026 (TAR p. 13, « Tarifs en euros au 1er janvier 2026 ») | TAR p. 21 (seul document fourni qui l'écrit : le JO de 2024 précède la décision du 19 mars 2025 qui crée CRS) | garde régulée ; dispense d'avance des frais (JO p. 79) ; levé N1 |
 | VRN | « … de nuit 20h-0h/6h-8h … en visite (VRN) » (NGAP p. 90) | 52,50 € | 1er janvier 2026 | JO p. 188 (46,00 € avant, JO p. 179) | garde régulée ; IK permises (NGAP p. 91) ; dispense d'avance des frais |
 | VRM | « … de milieu de nuit 0h-6h … en visite (VRM) » | 66,00 € | 1er janvier 2026 | JO p. 188 (59,50 € avant) | idem |
 | VRD | « … de dimanche et jours fériés … en visite (VRD) » | 36,50 € | 1er janvier 2026 | JO p. 188 (30,00 € avant) | idem |
-| VRS | « … de samedi, lundi veille de jour férié et vendredi lendemain de jour férié … en visite (VRS) » | 36,50 € | 1er janvier 2026 | JO p. 188 (30,00 € avant) | idem |
+| VRS | « … de samedi, lundi veille de jour férié et vendredi lendemain de jour férié … en visite (VRS) » | 36,50 € | 1er janvier 2026 | JO p. 188 (30,00 € avant) ; TAR p. 21 | idem |
 | SNP | « SNP – Majoration pour soins non programmés » (NGAP p. 229) | 15,00 € | 2024 | JO p. 180 | médecin « non médecin traitant », adressé par le SAS sous 48 h ; vingt par semaine au plus ; pas avec MCG, MU, majorations de garde, consultations complexes, patientèle médecin traitant, MHP (NGAP p. 26) |
-| MUT | « Majoration d'urgence du médecin traitant pour adressage vers le médecin correspondant dans les 4 jours ouvrés : MUT » (JO p. 187) ; « la majoration MUT » (NGAP p. 27) | 5,00 € | 1er janvier 2026 | JO p. 187 ; JO p. 78 | « La consultation du médecin traitant adressant le patient à un autre spécialiste pour une intervention dans les 4 jours ouvrés » ; tarif opposable ; pas avec les majorations de la garde régulée (NGAP p. 27-28) |
-| MCU | « Majoration du médecin correspondant hors psychiatre sollicité par le médecin traitant dans les 4 jours ouvrés : MCU » (JO p. 187) ; « la majoration MCU » (NGAP p. 27) | 15,00 € | 1er janvier 2026 | JO p. 187 ; JO p. 78 | consultation « dans les 4 jours ouvrés par le médecin correspondant sollicité par le médecin traitant, le médecin urgentiste exerçant au sein d'un service d'urgence autorisé ou le médecin régulateur du Centre 15 » ; tarif opposable ; pas avec les majorations de la garde régulée (NGAP p. 27-28) ; avec MCG : P25 |
+| MUT | « Majoration d'urgence du médecin traitant pour adressage vers le médecin correspondant dans les 4 jours ouvrés : MUT » (JO p. 187) ; « la majoration MUT » (NGAP p. 27) | 5,00 € | 1er janvier 2026 | JO p. 187 ; JO p. 78 ; TAR p. 15 (« MUT : majoration d'urgence du médecin traitant pour adressage vers le médecin correspondant dans les 4 jours ouvrés ») | « La consultation du médecin traitant adressant le patient à un autre spécialiste pour une intervention dans les 4 jours ouvrés » ; tarif opposable ; pas avec les majorations de la garde régulée (NGAP p. 27-28) |
+| MCU | « Majoration du médecin correspondant hors psychiatre sollicité par le médecin traitant dans les 4 jours ouvrés : MCU » (JO p. 187) ; « la majoration MCU » (NGAP p. 27) | 15,00 € | 1er janvier 2026 | JO p. 187 ; JO p. 78 ; TAR p. 15 (« MCU : majoration du médecin correspondant hors psychiatre sollicité par le médecin traitant dans les 4 jours ouvrés ») | consultation « dans les 4 jours ouvrés par le médecin correspondant sollicité par le médecin traitant, le médecin urgentiste exerçant au sein d'un service d'urgence autorisé ou le médecin régulateur du Centre 15 » ; tarif opposable ; pas avec les majorations de la garde régulée (NGAP p. 27-28) ; avec MCG : P25 |
 | SHE | « la majoration SHE » (NGAP p. 26) | 5,00 € | 22/12/2024 | JO p. 184 | en sus de SNP ou de MRT, entre 19 h et 21 h (NGAP p. 26 et p. 90) |
 | MVR | « la majoration “MVR” » (NGAP p. 27, art. 14.1.5) | 10,00 € | 1er janvier 2026 | JO p. 188 ; JO p. 77 (« MVR de 10 euros à compter du 1er janvier 2026 ») | visite sous 24 h après l'appel du SAS, au tarif opposable ; cumulable avec SNP et SHE (NGAP p. 27) |
 | MRT | « la majoration MRT (majoration médecin traitant régulation) » (NGAP p. 90) | 15,00 € | 2024 | JO p. 173 ; JO p. 77 | médecin traitant, demande du 15, sous 48 h, horaires habituels ; tarif opposable ; pas avec SNP, garde, art. 14, MHP (NGAP p. 90) ; SHE entre 19 h et 21 h |
-| MIS | « Majoration pour consultation initiale d'information du patient et de mise en place d'une stratégie thérapeutique pour les patients atteints de cancer ou de pathologie neurologique grave ou neurodégénérative ou d'un trouble du neuro-développement : MIS » (JO p. 177) | 30,00 € | 2024 | JO p. 177 ; MG p. 5 (« 30 € ») | après une consultation d'annonce ; une seule fois par patient ; saisie : code prestation **MTX** ; S1 seulement (NGAP p. 72 ; MG p. 5) ; pas avec une consultation complexe ou très complexe, ni une autre majoration complexe ou très complexe (NGAP p. 72) ; avec MEG : « G + MEG + MIS = 65 € » (MG p. 5) |
-| PIV | « Majoration pour consultation initiale d'information et organisation de la prise en charge en cas d'infection par le VIH : PIV » (JO p. 177) | 30,00 € | 2024 | JO p. 177 ; MG p. 5 (« 30€ ») | une seule fois par patient, « lors de l'initiation de la prise en charge » (NGAP p. 75) ; saisie : MTX ; mêmes conditions que MIS |
+| MIS | « Majoration pour consultation initiale d'information du patient et de mise en place d'une stratégie thérapeutique pour les patients atteints de cancer ou de pathologie neurologique grave ou neurodégénérative ou d'un trouble du neuro-développement : MIS » (JO p. 177) | 30,00 € | 2024 | JO p. 177 ; MG p. 5 (« 30 € ») ; TAR p. 18-19 | après une consultation d'annonce ; une seule fois par patient ; saisie : code prestation **MTX** ; S1 seulement (NGAP p. 72 ; MG p. 5) ; pas avec une consultation complexe ou très complexe, ni une autre majoration complexe ou très complexe (NGAP p. 72) ; avec MEG : « G + MEG + MIS = 65 € » (MG p. 5) |
+| PIV | « Majoration pour consultation initiale d'information et organisation de la prise en charge en cas d'infection par le VIH : PIV » (JO p. 177) | 30,00 € | 2024 | JO p. 177 ; MG p. 5 (« 30€ ») ; TAR p. 19 | une seule fois par patient, « lors de l'initiation de la prise en charge » (NGAP p. 75) ; saisie : MTX ; mêmes conditions que MIS |
 | TE2 | « Acte de téléexpertise d'un médecin ou d'une sage-femme sollicité par un autre professionnel de santé : TE2 » (JO p. 187) | 23,00 € | 1er janvier 2026 | JO p. 187 (20,00 € avant, JO p. 172) | hors de la présence du patient ; « facturable à tarif opposable, sans cumul possible avec aucun acte ou majoration de la NGAP, majoration conventionnelle ou acte de la CCAM » ; quatre par an, par médecin requis, pour un même patient ; réponse dans un délai de 7 jours (NGAP p. 36-37) |
-| RQD | « RQD : acte de demande d'une téléexpertise par un professionnel de santé auprès d'un médecin ou d'une sage-femme » (JO p. 172) | écrit « 10 » (N14) | 2024 | JO p. 172 | « 4 actes par an et à tarif opposable, par médecin requérant pour un même patient » ; « peut être facturée au patient en complément de l'acte durant lequel le consentement du patient a été recueilli » (NGAP p. 39-40) : P26 |
+| RQD | « RQD : acte de demande d'une téléexpertise par un professionnel de santé auprès d'un médecin ou d'une sage-femme » (JO p. 172) | 10,00 € (écrit « 10 ») | 2024 | JO p. 170 (titre du tableau : « Article 1 Tarifs en vigueur en euros ») et p. 172 (« 10 ») ; TAR p. 7 (« 10 », dans un tableau sans titre d'unité) : le relevé cite le titre et la ligne du JO (décision du contrôleur ; levé N14) | « 4 actes par an et à tarif opposable, par médecin requérant pour un même patient » ; « peut être facturée au patient en complément de l'acte durant lequel le consentement du patient a été recueilli » (NGAP p. 39-40) : P26 |
 | COE | « COE – Consultation obligatoire de l'enfant » (NGAP p. 229) | 60,00 € | 1er juillet 2025 | JO p. 186 ; MG p. 2 (« 60€ ») et p. 7 | trois examens à certificat ; tarif opposable ; pas avec MEG (NGAP p. 32-33) |
 | COD | « Examens obligatoires de l'enfant de 0 à moins de 6 ans pour le médecin généraliste… » (NGAP p. 226) | 35,00 € | 22/12/2024 | JO p. 182 ; MG p. 1 (« COD (35€) ») | pas avec MEG |
 | COB | « Examens obligatoires de l'enfant de 6 ans et plus pour le médecin généraliste… » (NGAP p. 227) | 30,00 € | 22/12/2024 | JO p. 182 ; MG p. 1 (« COB (30€) ») | borne haute : P20 |
@@ -261,31 +290,78 @@ Montants en métropole, tels qu'écrits. « depuis » : date d'effet dans la bas
 | MSH | « majoration de sortie d'hospitalisation » (MSH) (NGAP p. 52) | 23,00 € | 2024 | JO p. 174 | médecin traitant ; sous 30 jours ; séjour avec intervention chirurgicale ou pathologie chronique grave ; S1, ou S2 pour un bénéficiaire de la C2S ; tarif opposable ; pas avec MDN, MDD (NGAP p. 51-53) |
 | MIC | majoration « MIC » (NGAP p. 52, art. 15.5 a) | 23,00 € | 2024 | JO p. 174 | médecin traitant ; insuffisance cardiaque décompensée ; avant la fin du 2e mois ; mêmes conditions de secteur |
 | CCP | « CCP – Consultation de contraception et de prévention » (NGAP p. 228) | 47,50 € | 2024 | JO p. 173 ; MG p. 2 (« 47,50 € ») | moins de 26 ans ; une fois par patient ; tarif opposable ; pas avec la majoration de coordination (NGAP p. 31-32) ; droit à l'anonymat |
-| IK | indemnité kilométrique, « en plaine avec le code IK » (NGAP p. 19) | 0,61 € par km | 2024 (inchangé au 1er janvier 2026) | JO p. 180 et p. 188 | voir « Les IK » ci-dessous |
-| IKM | « en montagne avec le code IKM » (NGAP p. 19) | 1,00 € par km | 1er janvier 2026 | JO p. 188 (0,91 € avant, JO p. 180) | idem |
+| IK | indemnité kilométrique, « en plaine avec le code IK » (NGAP p. 19) | 0,61 € par km | 2024 (inchangé au 1er janvier 2026) | JO p. 180 et p. 188 ; TAR p. 23 | voir « Les IK » ci-dessous |
+| IKM | « en montagne avec le code IKM » (NGAP p. 19) | 1,00 € par km | 1er janvier 2026 | JO p. 188 (0,91 € avant, JO p. 180) ; TAR p. 23 | idem |
 
 ### CCAM
 
-Tarif du lot 1 : colonne « au 01/07/25 » de l'A24 (dernière des trois ; point P16). Activité 1,
-phase 0 pour chacun (A24, colonnes « Activité » et « Phase » ; LAP p. 7, art. I-3). Aucun
-modificateur au lot 1 (point N5).
+Tarif du lot 1 : colonne « au 01/07/25 » de l'A24 (dernière des trois ; point P16), depuis le
+1er janvier 2026. La CCAM version 85 (V85, rang 2) écrit les mêmes montants pour les 29 codes tarifés
+du lot, relus code par code, et donne leurs libellés ; elle s'applique le 15 décembre 2026 : elle
+confirme la valeur à cette date et ne date rien avant (README, « La CCAM en Excel »). Aucun code du
+lot n'a de tarif écrit dans la V85 seule ; si la tâche 5 en rencontre un, il vaut `depuis:
+2026-12-15`, `statut: 'prevue'` jusqu'à cette date, jamais avant sans un document daté qui le porte.
+Activité 1, phase 0 pour chacun (A24 et V85, colonnes « Activité » et « Phase » ; LAP p. 7,
+art. I-3). Aucun modificateur au lot 1 (N5) : la V85 en donne la liste sous chaque code (ligne entre
+crochets, sans titre de colonne ; lecture à confirmer), le moteur ne les porte pas, et les cas
+qu'ils décident sortent « non couverts » (I41, I42, I52).
 
 | Code | Libellé (source) | S1 | S2 | Source du montant | Cumul avec la consultation (LAP art. III-3 A) |
 |---|---|---|---|---|---|
-| DEQP003 | « Électrocardiographie sur au moins 12 dérivations » (JO p. 242, annexe 7) | 14,77 € | 13,81 € | A24 p. 44 ; JO p. 507 | 100 % avec « la consultation (visite) de référence ou coordonnée » ; avec plusieurs actes, pas de cumul avec la consultation (LAP p. 20, point 3) |
-| JKHD001 | « l'acte de prélèvement cervicovaginal (JKHD001) » (LAP p. 20) | 13,00 € | 9,96 € | A24 p. 160 ; JO p. 623 | 100 % « dans le cadre du dépistage du cancer du col utérin selon les recommandations de la HAS en vigueur » (LAP p. 20, point 5) |
-| QZHA001 | « Biopsie dermoépidermique, par abord direct » (LAP p. 20) | 21,43 € | 20,49 € | A24 p. 246 ; JO p. 709 | **50 %** de l'acte avec la consultation (LAP p. 20, point 6 ; relevé …-art-5-iii) ; arrondi : P15 |
-| MZHB002 | « Ponction ou cytoponction d'une articulation du membre supérieur, par voie transcutanée sans guidage » (LAP p. 21) | 30,10 € | 21,49 € | A24 p. 211 ; JO p. 674 | 100 % pour le généraliste, « consultation de référence ou coordonnée à tarif opposable » (LAP p. 21, point 9) |
-| NZHB002 | « Ponction ou cytoponction d'une articulation du membre inférieur, par voie transcutanée sans guidage » | 30,10 € | 23,51 € | A24 p. 232 ; JO p. 695 | idem |
-| MZJB001 | « Évacuation de collection articulaire du membre supérieur, par voie transcutanée sans guidage » | 83,60 € | 83,60 € | A24 p. 211 ; JO p. 674 | idem |
-| NZJB001 | « Évacuation de collection articulaire du membre inférieur, par voie transcutanée sans guidage » | 63,00 € | 48,64 € | A24 p. 232 ; JO p. 695 | idem |
-| MZLB001 | « Injection thérapeutique d'agent pharmacologique dans une articulation ou une bourse séreuse du membre supérieur, par voie transcutanée sans guidage » | 27,30 € | 27,30 € | A24 p. 211 ; JO p. 674 | idem |
-| NZLB001 | « Injection thérapeutique d'agent pharmacologique dans une articulation ou une bourse séreuse du membre inférieur, par voie transcutanée sans guidage » | 32,20 € | 32,20 € | A24 p. 232 ; JO p. 695 | idem |
-| LHLB001 | « Infiltration thérapeutique d'articulation vertébrale postérieure, par voie transcutanée sans guidage » | 35,70 € | 35,70 € | A24 p. 188 ; JO p. 651 | idem |
-| JKLD001 | « Pose d'un dispositif intra-utérin » (LAP p. 21) | 38,40 € | 38,40 € | A24 p. 160 ; JO p. 623 | 100 % pour le généraliste, consultation à tarif opposable (LAP p. 21, point 10) |
-| JKKD001 | « Changement d'un dispositif intra-utérin » | 38,40 € | 38,40 € | idem | idem |
-| JKGD001 | « Ablation d'un dispositif intra-utérin par un matériel intra-utérin de préhension, par voie vaginale » | 62,70 € | 62,70 € | idem | idem |
-| GLQP012 | « mesure de la capacité vitale lente et de l'expiration forcée, avec enregistrement [Spirométrie standard] (GLQP012) » (LAP p. 21-22) | 41,87 € | 38,80 € | A24 p. 93 ; JO p. 556 | 100 % seulement dans le dépistage de la BPCO (plus de 40 ans, plus de 20 paquets par an, questionnaire HAS, formation ; un cumul par an et par patient) (LAP p. 22, point 11) |
+| DEQP003 | « Électrocardiographie sur au moins 12 dérivations » (JO p. 242, annexe 7 ; V85 l. 3983) | 14,77 € | 13,81 € | A24 p. 44 ; JO p. 507 ; V85 l. 3983 | 100 % avec « la consultation (visite) de référence ou coordonnée » ; avec plusieurs actes, pas de cumul avec la consultation (LAP p. 20, point 3) |
+| JKHD001 | « Prélèvement cervicovaginal » (V85 l. 16491) ; « l'acte de prélèvement cervicovaginal (JKHD001) » (LAP p. 20) | 13,00 € | 9,96 € | A24 p. 160 ; JO p. 623 ; V85 l. 16491 | 100 % « dans le cadre du dépistage du cancer du col utérin selon les recommandations de la HAS en vigueur » (LAP p. 20, point 5) |
+| QZHA001 | « Biopsie dermoépidermique, par abord direct » (LAP p. 20 ; V85 l. 27189) | 21,43 € | 20,49 € | A24 p. 246 ; JO p. 709 ; V85 l. 27189 | **50 %** de l'acte avec la consultation (LAP p. 20, point 6 ; relevé …-art-5-iii) ; arrondi : P15 |
+| MZHB002 | « Ponction ou cytoponction d'une articulation du membre supérieur, par voie transcutanée sans guidage » (LAP p. 21 ; V85 l. 22667) | 30,10 € | 21,49 € | A24 p. 211 ; JO p. 674 ; V85 l. 22667 | 100 % pour le généraliste, « consultation de référence ou coordonnée à tarif opposable » (LAP p. 21, point 9) |
+| NZHB002 | « Ponction ou cytoponction d'une articulation du membre inférieur, par voie transcutanée sans guidage » (LAP p. 21 ; V85 l. 24612) | 30,10 € | 23,51 € | A24 p. 232 ; JO p. 695 ; V85 l. 24612 | idem |
+| MZJB001 | « Évacuation de collection articulaire du membre supérieur, par voie transcutanée sans guidage » (V85 l. 23921) | 83,60 € | 83,60 € | A24 p. 211 ; JO p. 674 ; V85 l. 23921 | idem |
+| NZJB001 | « Évacuation de collection articulaire du membre inférieur, par voie transcutanée sans guidage » (V85 l. 26242) | 63,00 € | 48,64 € | A24 p. 232 ; JO p. 695 ; V85 l. 26242 | idem |
+| MZLB001 | « Injection thérapeutique d'agent pharmacologique dans une articulation ou une bourse séreuse du membre supérieur, par voie transcutanée sans guidage » (V85 l. 23923) | 27,30 € | 27,30 € | A24 p. 211 ; JO p. 674 ; V85 l. 23923 | idem |
+| NZLB001 | « Injection thérapeutique d'agent pharmacologique dans une articulation ou une bourse séreuse du membre inférieur, par voie transcutanée sans guidage » (V85 l. 26245) | 32,20 € | 32,20 € | A24 p. 232 ; JO p. 695 ; V85 l. 26245 | idem |
+| LHLB001 | « Infiltration thérapeutique d'articulation vertébrale postérieure, par voie transcutanée sans guidage » (V85 l. 21493) | 35,70 € | 35,70 € | A24 p. 188 ; JO p. 651 ; V85 l. 21493 | idem |
+| JKLD001 | « Pose d'un dispositif intra-utérin » (LAP p. 21 ; V85 l. 18825) | 38,40 € | 38,40 € | A24 p. 160 ; JO p. 623 ; V85 l. 18825 | 100 % pour le généraliste, consultation à tarif opposable (LAP p. 21, point 10) |
+| JKKD001 | « Changement d'un dispositif intra-utérin » (V85 l. 18839) | 38,40 € | 38,40 € | A24 p. 160 ; JO p. 623 ; V85 l. 18839 | idem |
+| JKGD001 | « Ablation d'un dispositif intra-utérin par un matériel intra-utérin de préhension, par voie vaginale » (V85 l. 18828) | 62,70 € | 62,70 € | A24 p. 160 ; JO p. 623 ; V85 l. 18828 | idem |
+| GLQP012 | « Mesure de la capacité vitale lente et de l'expiration forcée, avec enregistrement [Spirométrie standard] » (V85 l. 9900) ; « mesure de la capacité vitale lente… (GLQP012) » (LAP p. 21-22) | 41,87 € | 38,80 € | A24 p. 93 ; JO p. 556 ; V85 l. 9900 | 100 % seulement dans le dépistage de la BPCO (plus de 40 ans, plus de 20 paquets par an, questionnaire HAS, formation ; un cumul par an et par patient) (LAP p. 22, point 11) |
+| QZJA002 | « Parage et/ou suture de plaie superficielle de la peau de moins de 3 cm de grand axe, en dehors de la face » (V85 l. 27469) | 26,60 € | 24,21 € | A24 p. 246 ; V85 l. 27469 | aucune dérogation : seul l'acte le plus élevé (NGAP p. 15 ; LAP p. 20) ; G l'emporte (I28) |
+| QZJA017 | « Parage et/ou suture de plaie superficielle de la peau de 3 cm à 10 cm de grand axe, en dehors de la face » (V85 l. 27471) | 53,95 € | 40,07 € | A24 p. 246 ; V85 l. 27471 | idem ; l'acte l'emporte (I29) |
+| QZJA015 | « Parage et/ou suture de plaie superficielle de la peau de plus de 10 cm de grand axe, en dehors de la face » (V85 l. 27473) | 64,29 € | 46,07 € | A24 p. 246 ; V85 l. 27473 | idem (I30) |
+| QAJA013 | « Parage et/ou suture de plaie superficielle de la peau de la face de moins de 3 cm de grand axe » (V85 l. 27475) | 31,35 € | 31,35 € | A24 p. 237 ; V85 l. 27475 | idem ; contre G seul, l'acte l'emporte ; contre G et une majoration : P27 (I31) |
+| QAJA005 | « Parage et/ou suture de plaie superficielle de la peau de la face de 3 cm à 10 cm de grand axe » (V85 l. 27477) | 77,60 € | 58,18 € | A24 p. 237 ; V85 l. 27477 | idem (I32) |
+| QAJA002 | « Parage et/ou suture de plaie superficielle de la peau de la face de plus de 10 cm de grand axe » (V85 l. 27479) | 86,46 € | 63,31 € | A24 p. 237 ; V85 l. 27479 | idem (I33) |
+| QZJA016 | « Parage et/ou suture de plaie profonde de la peau et des tissus mous de moins de 3 cm de grand axe, en dehors de la face et de la main » (V85 l. 27486) | 50,99 € | 47,13 € | A24 p. 246 ; V85 l. 27486 | idem (I34) |
+| QZJA012 | « Parage et/ou suture de plaie profonde de la peau et des tissus mous de 3 cm à 10 cm de grand axe, en dehors de la face et de la main » (V85 l. 27488) | 64,29 € | 54,84 € | A24 p. 246 ; V85 l. 27488 | idem (I35) |
+| QZJA001 | « Parage et/ou suture de plaie profonde de la peau et des tissus mous de plus de 10 cm de grand axe, en dehors de la face et de la main » (V85 l. 27490) | 88,68 € | 68,99 € | A24 p. 246 ; V85 l. 27490 | idem (I36) |
+| QAJA004 | « Parage et/ou suture de plaie profonde de la peau et des tissus mous de la face de moins de 3 cm de grand axe » (V85 l. 27493) | 62,70 € | 62,70 € | A24 p. 237 ; V85 l. 27493 | idem (I37) |
+| QAJA006 | « Parage et/ou suture de plaie profonde de la peau et des tissus mous de la face de 3 cm à 10 cm de grand axe » (V85 l. 27495) | 99,03 € | 83,77 € | A24 p. 237 ; V85 l. 27495 | idem (I38) |
+| QAJA012 | « Parage et/ou suture de plaie profonde de la peau et des tissus mous de la face de plus de 10 cm de grand axe » (V85 l. 27498) | 125,63 € | 99,20 € | A24 p. 237 ; V85 l. 27498 | idem (I39) |
+| QCJA001 | « Parage et/ou suture de plaie profonde de la peau et des tissus mous de la main » (V85 l. 27506) | 62,70 € | 62,70 € | A24 p. 239 ; V85 l. 27506 | idem (I40) |
+| QZLA004 | « Pose d'implant pharmacologique souscutané » (V85 l. 28168 ; l. 28169 : « Pose d'implant contraceptif souscutané ») | 18,77 € | 14,92 € | A24 p. 247 ; V85 l. 28168 | aucune dérogation ; G l'emporte (I45) |
+| QZGA002 | « Ablation ou changement d'implant pharmacologique souscutané » (V85 l. 28170 ; l. 28171 : « Ablation d'implant contraceptif souscutané ») | 41,80 € | 41,80 € | A24 p. 245 ; V85 l. 28170 | aucune dérogation ; l'acte l'emporte sur G (I46), CCP sur l'acte (I47) |
+| JKGD004 | « Ablation d'un dispositif intra-utérin, par voie vaginale » (V85 l. 18827 ; JO p. 304, annexe 13) | aucun | aucun | V85 l. 18827 : cellules de tarif vides (d'autres actes portent « Non pris en charge ») ; absent de l'A24 | jamais sur une ligne : « Ne pas ajouter JKGD004 » (I49) |
+
+Modificateurs que la V85 met en regard (ligne entre crochets sous le code, l. du code + 1) :
+DEQP003, JKGD001, NZJB001 et QZGA002 : [F, P, S, U] ; MZJB001 : [F, J, K, T, P, S, U, O] ; QZJA002,
+QZJA017, QZJA015 : [F, M, P, R, S, U] ; QAJA013, QAJA005, QAJA002, QZJA016, QZJA012, QAJA004 :
+[F, M, P, S, U] ; QZJA001 et QAJA006 : [A, F, M, P, S, U, 7, 3] ; QAJA012 : [A, F, J, K, M, P, S, T, U,
+O, 7, 3] ; QCJA001 : [A, F, J, K, M, P, S, T, U, 7, 3] ; les autres codes du lot (JKHD001, QZHA001,
+MZHB002, NZHB002, MZLB001, NZLB001, LHLB001, JKLD001, JKKD001, JKGD004, GLQP012, QZLA004) : aucune
+liste. F, P, S et U sont les modificateurs d'urgence de nuit, du dimanche et des jours fériés (LAP
+p. 16-17), M celui des « soins d'urgence faits au cabinet » (LAP p. 17), R celui des plaies « de la
+face ou des mains » (+50 %, LAP p. 18 et p. 184). J vise les actes « réalisés en équipe sur un
+plateau technique lourd », K et T les accouchements et les chirurgiens, O les chirurgiens et
+spécialistes qu'il nomme, A, 7 et 3 l'anesthésie générale ou locorégionale et l'anesthésiste (LAP
+p. 16-19) : aucun ne vise le généraliste qui suture au cabinet. Dans le contexte que le lot 1 couvre
+pour les sutures et l'implant (jour ouvré, 8 h-20 h, au cabinet), restent M (`soinsUrgence`) et R
+(plaie superficielle de la main) : ces deux cas sont « non couverts » (I41, I42).
+
+Ce que la V85 écrit pour les sutures, au-dessus des codes (subdivision 16.03.03, l. 27462-27464) :
+« Parage et/ou suture de plaie de la peau et des tissus mous » ; « Avec ou sans : extraction de corps
+étranger récent » ; « En cas de parage et/ou de suture de plaies multiples, additionner les longueurs
+des plaies traitées, par localisation et par type de plaies. » Pour les plaies profondes
+(l. 27482-27484) : « Avec ou sans : suture de muscle et de fascia » ; « À l'exclusion de : -
+réparation de plaie de la peau et des tissus mous avec lésion tendineuse, vasculaire, nerveuse ou
+viscérale ; coder la réparation de la lésion principale. - parage et/ou suture de plaie
+pulpo-unguéale (cf 16.04.02) ».
 
 Hors de ces exceptions, la consultation et l'acte ne se cumulent pas : « Seul l'acte dont les
 honoraires sont les plus élevés est noté sur la feuille de maladie » (NGAP p. 15, art. 11 A ; LAP
@@ -329,7 +405,8 @@ morceau a sa source.
    `trajetMontagne` (toute la Corse est en montagne depuis le 1er janvier 2026, JO p. 128,
    art. 80-3). Le texte dit « en montagne » et « dans les territoires définis par la Loi Montagne »
    (NGAP p. 19 et p. 21, 4°) sans dire quel point du trajet compte (le cabinet, le domicile du
-   patient, la route) : la question porte sur « le déplacement », et l'« À vérifier » le dit. Cette
+   patient, la route) : la question porte sur « le déplacement », comme le texte (décision du
+   contrôleur, ronde 1), et l'« À vérifier » le dit. Cette
    question est distincte de `montagne` (MDM : « si l'un ou l'autre des domiciles du patient ou du
    cabinet du médecin se situe en zone montagne », JO p. 128).
 3. **La quantité.** « L'indemnité due au professionnel de santé est calculée pour chaque déplacement
@@ -422,7 +499,7 @@ IK : ligne quand elles sont dues (§ 3, « Les IK ») ; montants ci-dessous sans
 | B17 | `mt`, acte `soins-palliatifs` | **VSP = 60,00 €** (+ MD si justifiée) | ⊘ VG | NGAP p. 43-44 (b) ; VLV p. 1 ; JO p. 176 |
 | B18 | `mt`, acte `apres-hospit`, `hospitMotif` = `severe`, `hospitDelai` = `30j`, S1 | **VG + MSH = 53,00 €** (+ MD si justifiée, 63,00 €) | ⊘ MDN, MDD la nuit et le dimanche ; ? une seule de GL1, MIC, MSH par séjour | NGAP p. 51-53 ; JO p. 174 |
 | B19 | idem, `hospitMotif` = `insuffisance-cardiaque`, délai `30j`, `45j` ou `2mois` | VG + MIC = 53,00 € (+ MD) | idem | NGAP p. 52 |
-| B20 | Visite le samedi après midi, de jour, `premier`, `justifiee` = oui, `garde` = non | **VG + MDD = 59,10 €** ; + IK si dues | ? P1 (montant du 1er janvier 2026) | JO p. 188, note (2) ; JO p. 188 (MDD) |
+| B20 | Visite le samedi après midi, de jour, `premier`, `justifiee` = oui, `garde` = non | **VG + MDD = 59,10 €** ; + IK si dues | — (montant du 1er janvier 2026 : P1, tranché) | JO p. 188, note (2) ; JO p. 188 (MDD) ; TAR p. 22 |
 | B21 | Visite un jour de pont, de jour, `premier`, `justifiee` = oui, `garde` = non | **VG + MD = 40,00 €** ; + IK si dues | ⊘ MHP (« n'est pas cumulable avec… les actes aux horaires PDSA non régulés visées aux articles 14 et 14.2 de la NGAP ») | NGAP p. 28 ; JO p. 80 |
 | B22 | VL ou VSP + acte `ecg` | VL ou VSP (+ MD si justifiée) | ⊘ DEQP003 (VL et VSP ne sont pas la consultation de référence : seul l'acte le plus élevé, I22) | LAP p. 20 ; NGAP p. 15 ; JO p. 122 |
 | B23 | VL ou VSP + acte `articulaire` ; tout acte CCAM pour un patient suivant ; VL ou VSP pour un patient suivant de la même famille (`famille` : « considérés comme des consultations », NGAP p. 77) | **non couvert** | — | NGAP p. 15, p. 77 ; LAP p. 20 |
@@ -470,17 +547,17 @@ dans la même plage horaire (NGAP p. 91) ; IK : ligne si dues (§ 3).
 | E1 | Cabinet, `heure` ∈ {`20-21`, `21-24`, `6-8`}, `jour` = `ouvre` | **G + CRN = 72,50 €** | NGAP p. 90 ; JO p. 179 |
 | E2 | Cabinet, `0-6`, `jour` = `ouvre` | **G + CRM = 81,50 €** | idem |
 | E3 | Cabinet, dimanche ou férié, `jour` ou `19-20` | **G + CRD = 56,50 €** | idem |
-| E4 | Cabinet, samedi après midi ou pont, `jour` ou `19-20` | **non couvert** : CRS sans montant dans les documents (N1) | NGAP p. 90 ; relevé jo-decision-uncam-2025-03-19-art-2 |
-| E5 | Visite, `premier`, `20-21`, `21-24`, `6-8`, `jour` = `ouvre` | **VG + VRN = 82,50 €** (? P1) | NGAP p. 90 ; JO p. 188 |
-| E6 | Visite, `premier`, `0-6`, `jour` = `ouvre` | **VG + VRM = 96,00 €** (? P1) | idem |
-| E7 | Visite, `premier`, dimanche ou férié, de jour | **VG + VRD = 66,50 €** (? P1) | idem |
-| E8 | Visite, `premier`, samedi après midi ou pont, de jour | **VG + VRS = 66,50 €** (? P1) | idem |
-| E9 | Samedi après midi, ou jour de pont, de nuit (`20-21`, `21-24` le samedi ; toute tranche de nuit un jour de pont), au cabinet ou en visite | **non couvert** : P4 (CRN, CRM, VRN, VRM contre CRS, VRS) | NGAP p. 90 |
+| E4 | Cabinet, samedi après midi ou pont, `jour` ou `19-20` | **G + CRS = 56,50 €** | NGAP p. 90 ; relevé jo-decision-uncam-2025-03-19-art-2 ; TAR p. 21 |
+| E5 | Visite, `premier`, `20-21`, `21-24`, `6-8`, `jour` = `ouvre` | **VG + VRN = 82,50 €** | NGAP p. 90 ; JO p. 188 ; TAR p. 20-21 |
+| E6 | Visite, `premier`, `0-6`, `jour` = `ouvre` | **VG + VRM = 96,00 €** | idem |
+| E7 | Visite, `premier`, dimanche ou férié, de jour | **VG + VRD = 66,50 €** | idem |
+| E8 | Visite, `premier`, samedi après midi ou pont, de jour | **VG + VRS = 66,50 €** | idem |
+| E9 | Samedi après midi, ou jour de pont, de nuit (`20-21`, `21-24` le samedi ; toute tranche de nuit un jour de pont), au cabinet ou en visite | **non couvert** : P4 (CRN, CRM, VRN, VRM contre CRS, VRS ; TAR p. 20-21 donne leurs montants, sans ordre ni note qui départage) | NGAP p. 90 ; TAR p. 20-21 |
 | E10 | Dimanche ou férié, de nuit | **non couvert** : P4 | NGAP p. 90 |
 | E11 | Visite, `rangDomicile` ≠ `premier` (patient suivant du même déplacement) | `famille` : G ; `etablissement`, `etablissement-au-dela` : VG ; `famille-au-dela` : aucune ligne ; jamais d'IK ; ⊘ la majoration de garde (« la majoration ne peut être facturée qu'une seule fois ») | NGAP p. 90, p. 77, p. 23 |
 | E12 | Visite, `rangDomicile` = `a-preciser` | VG = 30,00 € ; ? Précise le rang (la majoration de garde et les IK l'attendent) | NGAP p. 90 |
 | E13 | E1 à E8 avec un enfant de moins de 6 ans, ou 81 ans et plus `sans-mt` (S1) | + MEG ou + MOP, 5,00 € | NGAP p. 31 et p. 48 (aucun texte ne les écarte) |
-| E14 | E1 à E8 + acte `ecg` | + DEQP003 (14,77 € S1 / 13,81 € S2), sans majoration de garde sur l'acte | LAP p. 20 (point 3, et « les majorations prévues à la NGAP ne peuvent pas être appliquées à des actes techniques ») ; ? modificateurs de l'acte : N5 |
+| E14 | E1 à E8 + acte `ecg` | + DEQP003 (14,77 € S1 / 13,81 € S2), sans majoration de garde sur l'acte | LAP p. 20 (point 3, et « les majorations prévues à la NGAP ne peuvent pas être appliquées à des actes techniques ») ; ? DEQP003 admet F, P, S, U (V85 l. 3984), modificateurs d'urgence de nuit et du dimanche : non portés au lot 1 (N5) |
 
 ### F. Horaires de la permanence des soins, sans régulation (`garde` = non)
 
@@ -497,18 +574,18 @@ IK : ligne si dues (§ 3).
 | F4 | Cabinet, `0-6`, hors dimanche et férié, urgence, appel entre 19 h et 7 h | **G + MM = 70,00 €** | ⊘ MHP | idem |
 | F5 | Cabinet, dimanche ou férié, de jour, `urgence` = oui | **G + F = 49,06 €** | ⊘ MHP | idem |
 | F6 | Cabinet, nuit, `urgence` = oui, `appel19h7h` = non | G + MHP = 35,00 € | ⊘ MN, MM (« ces actes ne donnent lieu à majoration que si l'appel au praticien a été fait entre 19 heures et 7 heures ») | NGAP p. 24, p. 91 |
-| F7 | Visite justifiée, `20-21`, `21-24`, `6-8`, `jour` ∈ {`ouvre`, `pont`}, `appel19h7h` = oui, `urgence` = non | **VG + MDN = 75,00 €** ; + IK si dues | ⊘ MHP ; ? P1 | NGAP p. 29, p. 91 ; JO p. 188 ; JO p. 80 |
-| F8 | Visite justifiée, `0-6`, `jour` ∈ {`ouvre`, `pont`}, appel entre 19 h et 7 h, sans urgence | **VG + MDI = 80,00 €** ; + IK si dues | ⊘ MHP ; ? P1 | idem |
-| F9 | Visite justifiée, dimanche ou férié, de jour, sans urgence | **VG + MDD = 59,10 €** ; + IK si dues | ⊘ MHP ; ? P1 | NGAP p. 29 ; JO p. 188 ; JO p. 80 |
+| F7 | Visite justifiée, `20-21`, `21-24`, `6-8`, `jour` ∈ {`ouvre`, `pont`}, `appel19h7h` = oui, `urgence` = non | **VG + MDN = 75,00 €** ; + IK si dues | ⊘ MHP | NGAP p. 29, p. 91 ; JO p. 188 ; JO p. 80 |
+| F8 | Visite justifiée, `0-6`, `jour` ∈ {`ouvre`, `pont`}, appel entre 19 h et 7 h, sans urgence | **VG + MDI = 80,00 €** ; + IK si dues | ⊘ MHP | idem |
+| F9 | Visite justifiée, dimanche ou férié, de jour, sans urgence | **VG + MDD = 59,10 €** ; + IK si dues | ⊘ MHP | NGAP p. 29 ; JO p. 188 ; JO p. 80 |
 | F10 | Visite non justifiée, nuit ou dimanche, sans urgence | **VG + MHP = 35,00 €** ; pas d'IK | — | NGAP p. 91, p. 19 |
 | F11 | Visite justifiée et urgente : nuit (`ouvre` ou `pont`, appel entre 19 h et 7 h) ou dimanche et férié de jour | selon `choixMajoration` : `urgence` → **VG + MN = 65,00 €**, **VG + MM = 70,00 €** ou **VG + F = 49,06 €**, sans IK ; `deplacement` → **VG + MDN = 75,00 €**, **VG + MDI = 80,00 €** ou **VG + MDD = 59,10 €**, + IK si dues ; `a-preciser` → VG = 30,00 €, sans IK | ⊘ MHP ; ? P5 | NGAP p. 24, p. 29 (3), p. 19 ; JO p. 80 |
 | F12 | Visite justifiée, nuit, `appel19h7h` = non | VG + MHP = 35,00 € ; pas d'IK | ? MD : P24 (s'il est dû, il exclut MHP : JO p. 80) | NGAP p. 29, p. 91 ; JO p. 80 |
-| F13 | Samedi après midi ou pont, de jour, sans régulation, au cabinet ou en visite non justifiée | G ou VG = 30,00 € | ? MHP et F : P9 ; visite justifiée : B20, B21 | JO p. 180, notes (2) et (3) |
+| F13 | Samedi après midi ou pont, de jour, sans régulation, au cabinet ou en visite non justifiée | G ou VG = 30,00 € | ? MHP et F : P9 ; visite justifiée : B20, B21 | JO p. 180, notes (2) et (3) ; TAR p. 24, note (4) (même phrase que la note (3) du JO) |
 | F14 | Samedi après midi, de nuit (`20-21`, `21-24`), visite justifiée | **non couvert** : P4 (MDN contre MDD) | — | NGAP p. 29 ; JO p. 188, note (2) |
 | F15 | Dimanche ou férié, de nuit, avec urgence ou visite justifiée | **non couvert** : P4 (sans urgence ni visite justifiée : G ou VG + MHP, F1 et F10, MHP valant pour « dimanche et nuit ») | — | NGAP p. 24, p. 29 ; JO p. 184 |
 | F16 | Visite justifiée en montagne, nuit ou dimanche | **non couvert** : P8 | — | NGAP p. 29 |
 | F17 | F1 à F12 avec un enfant de moins de 6 ans, ou 81 ans et plus `sans-mt` (S1) | + MEG ou + MOP, 5,00 € | — | NGAP p. 31, p. 48 |
-| F18 | F1 à F12 + acte `ecg` | + DEQP003, sans majoration sur l'acte | ? N5 | LAP p. 20 |
+| F18 | F1 à F12 + acte `ecg` | + DEQP003, sans majoration sur l'acte | ? DEQP003 admet F, P, S, U (V85 l. 3984) : non portés au lot 1 (N5) | LAP p. 20 |
 
 ### G. Examens obligatoires de l'enfant (acte `examen-enfant`)
 
@@ -564,7 +641,7 @@ Avec la consultation de référence (G, ou VG + MD pour l'ECG) :
 | I14 | `diu`, `changement` | **G + JKKD001 = 68,40 €** | — | idem |
 | I15 | `diu`, `ablation-prehension` | **G + JKGD001 = 92,70 €** | — | idem |
 | I16 | `spirometrie`, `spiroBpco` = oui | **G + GLQP012 = 71,87 € (S1) / 68,80 € (S2)** | ? un cumul par an et par patient | LAP p. 21-22 (point 11) ; A24 p. 93 |
-| I17 | `spirometrie`, `spiroBpco` = non | **GLQP012 = 41,87 € (S1) / 38,80 € (S2)**, seul | ⊘ G (seul l'acte le plus élevé), et avec lui MEG, MOP (pas de majoration NGAP sur un acte CCAM) | NGAP p. 15 ; LAP p. 20 |
+| I17 | `spirometrie`, `spiroBpco` = non | **GLQP012 = 41,87 € (S1) / 38,80 € (S2)**, seul | ⊘ G (seul l'acte le plus élevé), et avec lui MEG, MOP (pas de majoration NGAP sur un acte CCAM) ; quand les majorations portées par G dépassent l'écart (11,87 € en S1, 8,80 € en S2 : SNP, MCU, MRT, MN, MM, F, les majorations de garde ; en S2, deux majorations de 5,00 €) : **non couvert** (P27) | NGAP p. 15 ; LAP p. 20 |
 | I18 | Tout acte de I1 à I16 avec MEG ou MOP ouverts | la majoration reste sur G | — | NGAP p. 15 (majorations NGAP, pas sur la CCAM) |
 
 **I19. L'ECG et un autre acte de la CCAM** (avec ou sans consultation) : « en cas d'actes multiples
@@ -621,8 +698,79 @@ l'emporte à domicile : B23 (non couvert).
 | I23 | Une consultation non de référence + frottis ou biopsie (« avec ceux de la consultation », LAP p. 20, points 5 et 6) | **non couvert** : P14 | — | LAP p. 20 |
 | I24 | G avec une majoration complexe ou très complexe (MSH, MIC, MIS, PIV) + un acte de la CCAM | **non couvert** : P14 | — | LAP p. 20 ; NGAP p. 51, p. 72 |
 | I25 | acte `teleexpertise-donnee` | **TE2 = 23,00 €**, seul | ⊘ G et toute majoration (« sans cumul possible avec aucun acte ou majoration de la NGAP, majoration conventionnelle ou acte de la CCAM ») ; ? hors de la présence du patient ; ? quatre par an, par médecin requis, pour un même patient ; ? réponse dans un délai de 7 jours ; ? compte-rendu au requérant et au médecin traitant | NGAP p. 36-37 ; JO p. 187 |
-| I26 | acte `teleexpertise-demandee`, au cours d'une consultation (consentement recueilli) | **G + RQD = 40,00 €** (montant de RQD sous réserve de N14) | ? P26 ; ? quatre par an et à tarif opposable, par médecin requérant, pour un même patient ; ? demande rapportée au dossier et au DMP | NGAP p. 39-40 ; JO p. 172 |
+| I26 | acte `teleexpertise-demandee`, au cours d'une consultation (consentement recueilli) | **G + RQD = 40,00 €** | ? P26 ; ? quatre par an et à tarif opposable, par médecin requérant, pour un même patient ; ? demande rapportée au dossier et au DMP | NGAP p. 39-40 ; JO p. 170 et p. 172 ; TAR p. 7 |
 | I27 | `frottis`, `diu`, `biopsie`, `spirometrie` à domicile ; tout acte technique en téléconsultation | **non couvert** | — | — |
+
+**Sutures, implant contraceptif et ablation simple de DIU** (ronde 1 bis ; codes et libellés : § 3,
+CCAM). Aucun de ces actes n'est dans les dérogations de cumul (LAP p. 20-22, points 1 à 13) : avec la
+consultation, « Seul l'acte dont les honoraires sont les plus élevés est noté sur la feuille de
+maladie » (NGAP p. 15, art. 11 A ; LAP p. 20, art. III-3 A), et quand l'acte l'emporte, la consultation
+sort avec ses majorations (« les majorations prévues à la NGAP ne peuvent pas être appliquées à des
+actes techniques figurant à la CCAM », mêmes pages). Un acte seul ne porte pas de code association
+(LAP p. 25 : les codes association disent le taux d'un acte dans une association).
+
+**Contexte couvert** pour les sutures et l'implant (I28 à I48 et I50) : cabinet ; `jour` = `ouvre`,
+`heure` ∈ {`jour`, `19-20`} ; `garde` = non ; `adresse` = `non` ; `sollicite4j` ≠ oui ; consultation
+G (CCP aussi pour l'implant, I47) ; aucun autre acte coché que `ecg` (I50) et `adressage-4j` (MUT).
+G y porte au plus 10,00 € de majorations (MEG ou MOP, et MCG ou MUT ; ni SNP, SHE, MRT, MCU, MHP, ni
+majoration de nuit, du dimanche ou de garde) : la comparaison avec l'acte donne la même ligne que l'on
+compte G seul ou G avec ses majorations (P27), sauf pour QAJA013 (I31). Hors de ce contexte :
+« non couvert » (I52, I53).
+
+| n° | Situation | Cotation attendue | ⊘ et ? | Sources |
+|---|---|---|---|---|
+| I28 | `suture`, `plaie` = `superficielle-ailleurs`, `moins-3`, `soinsUrgence` = non | **G = 30,00 €** (avec ses majorations) | ⊘ QZJA002 (26,60 € / 24,21 € : seul l'acte le plus élevé) | NGAP p. 15 ; LAP p. 20 ; V85 l. 27469 ; A24 p. 246 |
+| I29 | `superficielle-ailleurs`, `3-10` | **QZJA017 = 53,95 € (S1) / 40,07 € (S2)**, seul | ⊘ G, et avec lui MEG, MOP, MCG, MUT (pas de majoration NGAP sur un acte CCAM) | NGAP p. 15 ; LAP p. 20 ; V85 l. 27471 ; A24 p. 246 |
+| I30 | `superficielle-ailleurs`, `plus-10` | **QZJA015 = 64,29 € / 46,07 €**, seul | idem | V85 l. 27473 ; A24 p. 246 |
+| I31 | `superficielle-face`, `moins-3`, G sans majoration | **QAJA013 = 31,35 €**, seul | ⊘ G ; avec MEG, MOP, MCG ou MUT ouverts (G + 5,00 € = 35,00 € contre 31,35 €) : **non couvert** (P27) | V85 l. 27475 ; A24 p. 237 |
+| I32 | `superficielle-face`, `3-10` | **QAJA005 = 77,60 € / 58,18 €**, seul | ⊘ G et ses majorations | V85 l. 27477 ; A24 p. 237 |
+| I33 | `superficielle-face`, `plus-10` | **QAJA002 = 86,46 € / 63,31 €**, seul | idem | V85 l. 27479 ; A24 p. 237 |
+| I34 | `profonde-ailleurs`, `moins-3` | **QZJA016 = 50,99 € / 47,13 €**, seul | idem | V85 l. 27486 ; A24 p. 246 |
+| I35 | `profonde-ailleurs`, `3-10` | **QZJA012 = 64,29 € / 54,84 €**, seul | idem | V85 l. 27488 ; A24 p. 246 |
+| I36 | `profonde-ailleurs`, `plus-10` | **QZJA001 = 88,68 € / 68,99 €**, seul | idem | V85 l. 27490 ; A24 p. 246 |
+| I37 | `profonde-face`, `moins-3` | **QAJA004 = 62,70 €**, seul | idem | V85 l. 27493 ; A24 p. 237 |
+| I38 | `profonde-face`, `3-10` | **QAJA006 = 99,03 € / 83,77 €**, seul | idem | V85 l. 27495 ; A24 p. 237 |
+| I39 | `profonde-face`, `plus-10` | **QAJA012 = 125,63 € / 99,20 €**, seul | idem | V85 l. 27498 ; A24 p. 237 |
+| I40 | `profonde-main` (toute longueur ; `plaieLongueur` ne s'affiche pas) | **QCJA001 = 62,70 €**, seul | idem | V85 l. 27506 ; A24 p. 239 |
+| I41 | `superficielle-main` | **non couvert** : modificateur R (+50 %, « un acte sur des plaies ou brûlures de la face ou des mains », LAP p. 18 et p. 184), admis par QZJA002, QZJA017, QZJA015 (V85 l. 27470, 27472, 27474) ; N5 | — | LAP p. 18 ; V85 |
+| I42 | `suture`, `soinsUrgence` = oui | **non couvert** : modificateur M (26,88 €, LAP p. 17 et p. 183 ; V85 l. 30783), admis par les treize codes de suture (§ 3) ; N5 | — | LAP p. 17 ; V85 |
+| I43 | `plaie` = `autre` (lésion d'un tendon, d'un vaisseau, d'un nerf ou d'un viscère ; plaie pulpo-unguéale ; délabrement de la face ; plaies de natures ou de sièges différents) | **non couvert** (un autre code, ou plusieurs codes associés : P13) | — | V85 l. 27464, l. 27484 ; LAP p. 22 |
+| I44 | `plaie` ou `plaieLongueur` = `a-preciser` | **G = 30,00 €** (avec ses majorations) | ? Précise la plaie (nature, siège, longueur) : le code en dépend | M5 |
+| I45 | `implant`, `implantGeste` = `pose` | **G = 30,00 €** (avec ses majorations) | ⊘ QZLA004 (18,77 € / 14,92 € : seul l'acte le plus élevé) | NGAP p. 15 ; LAP p. 20 ; V85 l. 28168 ; A24 p. 247 |
+| I46 | `implant`, `ablation-changement` | **QZGA002 = 41,80 €**, seul | ⊘ G, et avec lui MEG, MOP, MCG, MUT (G porte au plus 40,00 € ici) | NGAP p. 15 ; LAP p. 20 ; V85 l. 28170 ; A24 p. 245 |
+| I47 | `implant` (pose, retrait ou changement) avec l'acte `ccp` (moins de 26 ans) | **CCP = 47,50 €** | ⊘ QZLA004 ou QZGA002 (seul l'acte le plus élevé : 47,50 € contre 18,77 € ou 41,80 €) | NGAP p. 15, p. 31-32 ; V85 |
+| I48 | `implant`, `implantGeste` = `a-preciser` | **G = 30,00 €** (avec ses majorations) | ? Précise le geste | M5 |
+| I49 | `diu`, `diuGeste` = `ablation-simple` | la consultation du contexte, avec ses majorations (au cabinet, jour ouvré : **G = 30,00 €**) | ⊘ **JKGD004** (aucun tarif : cellules de tarif vides, V85 l. 18827 ; absent de l'A24) ; avec l'ECG : I1 (? un acte qui ne se facture pas compte-t-il parmi les « actes multiples » du point 3 ? la carte ne le compte pas) | V85 l. 18827 ; A24 |
+
+**I50. La suture ou l'implant avec l'ECG** (contexte couvert, sans I41 ni I42) : la règle de I19,
+« sans cumul possible avec les honoraires de la consultation » (LAP p. 20, point 3) ; l'acte le plus
+cher à 100 % (code 1), l'ECG à 50 % (code 2 ; 7,39 € / 6,91 € : arrondi P15). Chaque acte de la
+table coûte plus que l'ECG dans les deux grilles. Comme pour le frottis (I19), le total peut être
+plus bas que G + DEQP003 (44,77 €, I1) : c'est la règle écrite.
+
+| Avec l'ECG | Acte à 100 % (code 1) | S1 | S2 |
+|---|---|---|---|
+| plaie superficielle hors face et main, moins de 3 cm | QZJA002 | 33,99 € | 31,12 € |
+| plaie superficielle hors face et main, 3 à 10 cm | QZJA017 | 61,34 € | 46,98 € |
+| plaie superficielle hors face et main, plus de 10 cm | QZJA015 | 71,68 € | 52,98 € |
+| plaie superficielle de la face, moins de 3 cm | QAJA013 | 38,74 € | 38,26 € |
+| plaie superficielle de la face, 3 à 10 cm | QAJA005 | 84,99 € | 65,09 € |
+| plaie superficielle de la face, plus de 10 cm | QAJA002 | 93,85 € | 70,22 € |
+| plaie profonde hors face et main, moins de 3 cm | QZJA016 | 58,38 € | 54,04 € |
+| plaie profonde hors face et main, 3 à 10 cm | QZJA012 | 71,68 € | 61,75 € |
+| plaie profonde hors face et main, plus de 10 cm | QZJA001 | 96,07 € | 75,90 € |
+| plaie profonde de la face, moins de 3 cm | QAJA004 | 70,09 € | 69,61 € |
+| plaie profonde de la face, 3 à 10 cm | QAJA006 | 106,42 € | 90,68 € |
+| plaie profonde de la face, plus de 10 cm | QAJA012 | 133,02 € | 106,11 € |
+| plaie profonde de la main | QCJA001 | 70,09 € | 69,61 € |
+| pose d'implant | QZLA004 | 26,16 € | 21,83 € |
+| retrait ou changement d'implant | QZGA002 | 49,19 € | 48,71 € |
+
+| n° | Situation | Cotation attendue | ⊘ et ? | Sources |
+|---|---|---|---|---|
+| I51 | Suture ou implant avec un autre acte de la CCAM que l'ECG (DIU, frottis, deux sutures de codes différents…) | **non couvert** : P13 | — | LAP p. 20, p. 22, p. 25 |
+| I52 | Suture ou implant hors du contexte couvert : à domicile (« par exception, le modificateur s'applique pour la suture de plaie réalisée en urgence par un médecin généraliste ou un pédiatre, au domicile du patient », LAP p. 17), en téléconsultation, de nuit, le samedi après midi, un jour de pont, le dimanche ou un jour férié, en garde régulée, adressé par le SAS ou le 15, MCU | **non couvert** : modificateurs (F, P, S, U, M : N5), ou majorations de G au-delà de l'écart (P27) | — | LAP p. 16-17 ; NGAP p. 15 |
+| I53 | Suture ou implant avec une autre consultation que G (COE, COD, COB, GL1-3, IMT, MPH ; CCP pour la suture), ou avec un autre acte coché que `ecg` et `adressage-4j` | **non couvert** (seul l'acte le plus élevé vaut aussi ici, I22 ; les paires ne sont pas écrites au lot 1) | — | NGAP p. 15 ; LAP p. 20 |
 
 ### J. Hors champ et non couvert
 
@@ -631,7 +779,7 @@ l'emporte à domicile : B23 (non couvert).
 | J1 | `territoire` = `drom` | **hors champ** (« les DROM : lot suivant ») ; aucune autre question | JO p. 170 ; EXD p. 1 |
 | J2 | `dateActe` avant le 1er janvier 2026 | **non couvert** (aucune règle avant cette date) | décision du contrôleur ; consigne-fiches.md |
 | J3 | Secteur 2 sans OPTAM avec dépassement | dit par l'aide de `secteur` et la ligne d'honnêteté ; pas de question (M4) | S2 p. 1 |
-| J4 | Suture, implant, ablation simple de DIU, colposcopie, certificat de décès, et les autres actes du § 7 | absents de la liste des actes (sutures et ablation simple de DIU : arrêt A bis) | § 7 |
+| J4 | Colposcopie, certificat de décès, et les autres actes du § 7 | absents de la liste des actes | § 7 |
 
 ## 5. Les douze situations « trois appuis au plus »
 
@@ -652,7 +800,7 @@ change rien à la consultation seule (0 appui) ; il ajoute un appui là où la r
 | 7 | Pose de stérilet | 2 (stérilet, pose) | G + JKLD001 = 68,40 € | I13 |
 | 8 | Adressé par le SAS, patient d'un autre médecin traitant | 2 (SAS, relation) | G + SNP = 45,00 € | D1 |
 | 9 | Garde régulée au cabinet, 21 h-minuit, jour ouvré | 2 (heure, garde) | G + CRN = 72,50 € | E1 |
-| 10 | Garde régulée au cabinet, un dimanche | 2 (jour, garde) | G + CRD = 56,50 € | E3 |
+| 10 | Petite plaie superficielle (moins de 3 cm, hors de la face et de la main), suturée au cabinet | 3 (suture, plaie, longueur) | G = 30,00 € ; Ne pas ajouter QZJA002 (26,60 € / 24,21 € : seul l'acte le plus élevé) | I28 |
 | 11 | 81 ans et plus sans médecin traitant, secteur 1 | 3 (âge, relation, secteur) | G + MOP = 35,00 € | A4 |
 | 12 | Examen obligatoire entre le 8e et le 10e mois | 3 (âge, examen, lequel) | COE = 60,00 € | G1 |
 
@@ -660,15 +808,22 @@ Ce qui a bougé depuis la première version : la téléconsultation (n° 3) dema
 appuis), parce que la prise en charge en dépend (JO p. 134) ; la visite justifiée (n° 5) demande le
 rang du patient (2 → 3) ; la visite de garde du dimanche demande désormais lieu, jour, garde et rang
 (4 appuis) : elle sort de la liste, remplacée par la garde au cabinet du dimanche (n° 10) ; la MOP
-(n° 11) passe à 81 ans et plus (P11).
+(n° 11) passe à 81 ans et plus (P11). Ronde 1 bis : la suture revient (n° 10, I28), comme le voulait
+la conception (§ 7 : « G + ECG, suture, nuit régulée… ») ; la garde régulée au cabinet du dimanche
+passe parmi les « aussi » (deux gardes régulées sur douze, et la suture pèse plus dans la demande de
+la conception, § 1 : environ 420 contre environ 280 pour la garde régulée).
 
-Aussi à trois appuis : infiltration du genou (G + NZLB001 = 62,20 € : acte, geste, siège ; le
-secteur ne s'affiche pas, les deux grilles valent 32,20 €) ; frottis de dépistage en secteur 1 (G +
-JKHD001 = 43,00 € : acte, dépistage, secteur) ; nuit urgente au cabinet (G + MN = 65,00 € : heure,
-urgence, appel) ; certificat MDPH (MPH = 60,00 € : acte, dossier) ; consultation d'annonce, secteur
-1 (G + MIS = 60,00 € : acte, motif, secteur). La conception citait la suture : elle attend la « CCAM
-à imprimer » (arrêt A bis, N2). La visite longue d'un patient de 80 ans en ALD demande six appuis
-(lieu, rang, âge, relation, acte, contexte), sept avec la MD : hors de la liste.
+Aussi à trois appuis : garde régulée au cabinet le dimanche (G + CRD = 56,50 € : jour, garde) ou le
+samedi après midi (G + CRS = 56,50 € : jour, garde) ; plaie profonde de la main (QCJA001 = 62,70 € :
+suture, plaie) ; plaie profonde de la face de moins de 3 cm (QAJA004 = 62,70 € : suture, plaie,
+longueur ; le secteur ne s'affiche pas) ; retrait ou changement d'implant (QZGA002 = 41,80 € :
+implant, geste) ; ablation simple de stérilet (G = 30,00 €, Ne pas ajouter JKGD004 : stérilet,
+geste) ; infiltration du genou (G + NZLB001 = 62,20 € : acte, geste, siège ; le secteur ne s'affiche
+pas, les deux grilles valent 32,20 €) ; frottis de dépistage en secteur 1 (G + JKHD001 = 43,00 € :
+acte, dépistage, secteur) ; nuit urgente au cabinet (G + MN = 65,00 € : heure, urgence, appel) ;
+certificat MDPH (MPH = 60,00 € : acte, dossier) ; consultation d'annonce, secteur 1 (G + MIS =
+60,00 € : acte, motif, secteur). La visite longue d'un patient de 80 ans en ALD demande six appuis (lieu,
+rang, âge, relation, acte, contexte), sept avec la MD : hors de la liste.
 
 ## 6. Points contestés, textes muets, points tranchés
 
@@ -678,8 +833,9 @@ Quatre sortes de points, marqués comme tels :
 - **texte muet** : le texte ne dit rien de la question ;
 - **à confirmer** : le texte répond, et la carte le suit, mais un document manquant ou le relecteur
   doit le confirmer (une lecture en deux temps, une date d'effet) ;
-- **tranché** : contesté dans la première version, tranché depuis par les documents (relecture de la
-  facturation, décisions du contrôleur) ; la citation qui tranche est donnée.
+- **tranché** : contesté ou à confirmer dans une version précédente, tranché depuis par les
+  documents (relecture de la facturation, décisions du contrôleur, documents de l'arrêt A bis) ; la
+  citation qui tranche est donnée.
 
 Pour les deux premières sortes, le comportement proposé au moteur, tant que le relecteur ou le
 propriétaire n'a pas décidé, n'ajoute jamais d'argent : la majoration en cause reste hors de la
@@ -688,7 +844,7 @@ sortent en `alternatives` quand le moteur le sait (deux codes de base), ou le m�
 question explicite (`choixMajoration`, sans réponse : aucune des deux), ou le cas sort « non
 couvert ».
 
-- **P1 (à confirmer). La hausse de 2026 des visites aux horaires de la permanence des soins.** L'application
+- **P1 (tranché, ronde 1 bis). La hausse de 2026 des visites aux horaires de la permanence des soins.** L'application
   (dépôt `roshangbd/hippodocfinary`, test `src/__tests__/pdsa/majorations-officielles.test.ts`,
   d'après la conception, § 1 ; non relu ici) la place sur les visites régulées, une présentation de
   l'URPS Île-de-France sur les visites non régulées.
@@ -704,12 +860,13 @@ couvert ».
   - Sur la question posée (régulées ou non régulées ?), le texte de rang 1 nomme les deux familles :
     l'application et la présentation de l'URPS en décrivent chacune une seule. La carte ne choisit
     pas entre elles : elle reprend le tableau du JO.
-  - Reste une question de date, non tranchée : lecture A, les montants valent depuis le 1er janvier
-    2026 (JO, rang 1, date écrite) ; lecture B, l'entrée en vigueur est « subordonnée à la
-    modification préalable de la liste des actes et prestations » (JO p. 81) et aucun document
-    d'ameli fourni ne montre ces montants appliqués en 2026. Elle se ferme par un document (le
-    tableau des tarifs d'ameli, N11), pas par une lecture. Les lignes concernées (B20, E5 à E8, F7 à
-    F9, F11) portent « ? P1 » d'ici là.
+  - Restait une question de date : lecture A, les montants valent depuis le 1er janvier 2026 (JO,
+    rang 1, date écrite) ; lecture B, l'entrée en vigueur est « subordonnée à la modification
+    préalable de la liste des actes et prestations » (JO p. 81) et aucun document d'ameli fourni ne
+    montrait ces montants appliqués en 2026.
+  - **Tranché par le tableau d'ameli** : sous le titre « Tarifs en euros au 1er janvier 2026 » (TAR
+    p. 13), il écrit VRN 52,50, VRM 66,00, VRD 36,50, VRS 36,50 (TAR p. 20-21), MDN 45,00, MDI 50,00,
+    MDD 29,10 (TAR p. 22) : lecture A. Les lignes B20, E5 à E8, F7 à F9 et F11 perdent leur « ? P1 ».
 - **P2 (contesté). MOP pour le remplaçant, et pour le patient d'un autre médecin traitant.**
   NGAP p. 48 : « Elle bénéficie aux médecins pour les patients dont ils ne sont pas le médecin
   traitant et pour les médecins généralistes en l'absence du médecin traitant. »
@@ -752,8 +909,10 @@ couvert ».
     dimanche et les jours fériés (« Majoration de dimanche et jour férié : F », JO p. 179), sauf la
     note 3 du samedi midi (P9) ; la nuit, MN ou MM.
   Aucune lecture n'est écrite. Au lot 1 : « non couvert » (E9, E10, F14, F15). Fréquent en garde :
-  à trancher en priorité ; la page des tarifs d'ameli (demandée au propriétaire, arrêt A bis) peut
-  le trancher.
+  à trancher en priorité. Les documents de l'arrêt A bis ne le tranchent pas : la page des tarifs
+  d'ameli donne les montants de chaque majoration (TAR p. 20-23) sans ordre ni note qui départage
+  (sa note (4) ne parle que de F, p. 24), et la CCAM ne traite pas des majorations de la NGAP. Il
+  faut une décision du propriétaire ou un texte de plus.
 - **P5 (tranché : question explicite). Visite urgente et justifiée, la nuit ou le dimanche.** Les
   deux familles s'appliquent : art. 14 (MN, MM, F) pour l'urgence, art. 14.2 (MDN, MDI, MDD) pour la
   visite justifiée, et elles ne se cumulent pas (« La majoration de déplacement ne se cumule pas avec
@@ -773,8 +932,9 @@ couvert ».
 - **P9 (texte muet). Samedi après midi et ponts, sans régulation.** F : « s'applique à partir du samedi midi
   uniquement pour les consultations réalisées par le médecin généraliste de garde au cabinet » (JO
   p. 180, note 3, sous les « Tarifs en vigueur » de l'article 1) : le médecin « de garde » relève
-  aussi des majorations régulées de la même convention (CRS, sans montant fourni, N1), et la note ne
-  dit pas laquelle prévaut. MHP vaut « aux
+  aussi des majorations régulées de la même convention (CRS, 26,50 €, TAR p. 21), et la note ne
+  dit pas laquelle prévaut. La page des tarifs d'ameli répète la note mot pour mot (TAR p. 24, note
+  (4)) : rien de plus. MHP vaut « aux
   horaires de PDSA » (NGAP p. 91), et ces horaires, le samedi après midi et les ponts, dépendent de
   l'article R. 6315-1 du code de la santé publique et du cahier des charges régional (JO p. 78,
   art. 50-1), non fournis (N7). Au lot 1 : ni F ni MHP sur la ligne, « À vérifier ». MDD le samedi
@@ -816,7 +976,8 @@ couvert ».
   ECG (frottis, articulations, DIU, spirométrie, biopsie), rien : lectures A, la consultation et les
   deux actes (le second à 50 %) ; B, pas de consultation, les deux actes à 100 % et 50 % ; C, la
   consultation et un seul acte. Avec la NGAP : « deux actes au plus peuvent être tarifés », 100 % et
-  50 % (LAP p. 25, modifié le 21/01/26). Au lot 1 : « non couvert » (I20).
+  50 % (LAP p. 25, modifié le 21/01/26). Au lot 1 : « non couvert » (I20). Même silence pour une
+  suture ou un implant avec un autre acte de la CCAM que l'ECG (I51).
 - **P14 (tranché pour les points 3, 9, 10, 11 ; contesté pour les points 5 et 6). Une consultation
   qui n'est pas de référence, avec un acte de la CCAM.** Les dérogations de l'ECG, des articulations,
   du DIU et de la spirométrie parlent de « la consultation (visite) de référence ou coordonnée » (LAP
@@ -842,16 +1003,20 @@ couvert ».
   01/07/25 ». Seul un report au-delà du 1er janvier 2026 la changerait ; aucun document fourni ne
   l'indique, et les mesures de la NGAP de la même date sont appliquées en janvier 2026 (COE 60 € au
   JO p. 186, repris par le mémo de janvier 2026, MG p. 2). La carte prend la colonne « au 01/07/25 »
-  depuis le 1er janvier 2026 ; la circulaire le confirmera.
-- **P17 (à confirmer). Les montants que seul le JO écrit.** Aucun mémo de 2026 ne reprend : CRN,
+  depuis le 1er janvier 2026 ; la circulaire le confirmera. La CCAM version 85 (rang 2, applicable
+  le 15 décembre 2026) écrit les mêmes montants pour les 29 codes tarifés du lot : la carte et la
+  V85 s'accordent au 15 décembre 2026 ; du 1er janvier au 14 décembre 2026, la date reste à
+  confirmer (N12).
+- **P17 (tranché, ronde 1 bis). Les montants que seul le JO écrit.** Aucun mémo de 2026 ne reprend : CRN,
   CRM, CRD, MU, MN, MM, F, MOP, MCG, MRT, SNP, MSH, MIC (article 1 de l'annexe 1, « Tarifs en
   vigueur », JO p. 170-180, non repris dans les « Nouveaux tarifs » de l'article 2, JO p. 181-188) ;
   SHE et MHP (article 2, JO p. 184) ; VRN, VRM, VRD, VRS, MDN, MDI, MDD, MDM, IKM, MVR (1er janvier
   2026, JO p. 188 ; P1). Lecture suivie : un montant de l'article 1 vaut tant qu'un tableau de
   l'article 2 ne le remplace pas (l'article 2 dit « Les tableaux ci-après annulent et remplacent les
   dispositions préexistantes concernées », JO p. 181). Repris par un mémo de 2026 : G, MEG, COD, COB,
-  COE, CCP, IMT, MPH, GL1-3, VL, VSP (MG), TCG (TLM) ; MD par VLV (décembre 2024). Le tableau des
-  tarifs d'ameli confirmerait le reste (N11).
+  COE, CCP, IMT, MPH, GL1-3, VL, VSP (MG), TCG (TLM) ; MD par VLV (décembre 2024). **Tranché** : le
+  tableau d'ameli (TAR, « Tarifs en euros au 1er janvier 2026 ») écrit tous ces montants à
+  l'identique en métropole (§ 3), et CRS (26,50 €) en plus : la lecture suivie est confirmée.
 - **P18 (à confirmer). L'indemnité forfaitaire de déplacement et la visite.** NGAP p. 18 : elle « ne s'applique
   pas… à la visite au domicile du malade effectuée par le médecin généraliste et désignée par la
   lettre clé V » (V, pas VG) ; JO p. 180 : « ID… pour des actes effectués à domicile autre que la
@@ -897,39 +1062,58 @@ couvert ».
   dispositions Générales de la NGAP, cette demande peut être facturée au patient en complément de
   l'acte durant lequel le consentement du patient a été recueilli » (NGAP p. 40). La dérogation vise
   l'art. 11 B (actes en K, AMI…) ; l'art. 11 A (consultations) n'est pas nommé, mais la phrase dit
-  « en complément de l'acte » : la carte suit la phrase (G + RQD, I26). Et le montant de RQD n'est
-  écrit que « 10 », sans décimales ni « € », dans le tableau « Tarifs en vigueur en euros » (JO
-  p. 170-172) : l'assembleur ne le lit pas comme montant (consigne-fiches.md) : N14.
+  « en complément de l'acte » : la carte suit la phrase (G + RQD, I26). Le montant de RQD, « 10 »
+  dans le tableau « Article 1 Tarifs en vigueur en euros » (JO p. 170-172), se lit avec ce titre,
+  cité dans le même relevé que la ligne (décision du contrôleur ; N14 levé) ; TAR p. 7 écrit aussi
+  « 10 ».
+- **P27 (texte muet). Les « honoraires » d'une consultation qui porte des majorations, face à un
+  acte de la CCAM.** « Seul l'acte dont les honoraires sont les plus élevés est noté sur la feuille
+  de maladie » (NGAP p. 15, art. 11 A ; LAP p. 20, art. III-3 A). Lecture A : la consultation avec
+  ses majorations (G + MEG = 35,00 €) ; lecture B : la consultation seule (G = 30,00 €). Rien ne le
+  dit. Les deux lectures ne diffèrent que si le tarif de l'acte tombe entre les deux. Au lot 1 :
+  QAJA013 (31,35 €) avec MEG, MOP, MCG ou MUT (I31) ; la spirométrie hors dépistage (I17) quand les
+  majorations de G dépassent 11,87 € en S1 ou 8,80 € en S2 ; les sutures et l'implant dans les
+  contextes où G porte plus de 10,00 € de majorations (SAS, 15, MCU, nuit, dimanche, garde),
+  laissés hors du lot 1 (I52). Ailleurs, les deux lectures donnent la même ligne : écarts vérifiés
+  pour I28 à I47 contre G + 10,00 €, le plus que G porte dans le contexte couvert (QZJA017 en S2,
+  40,07 €, et QZGA002, 41,80 €, sont les plus proches). Au lot 1 : « non couvert » là où elles
+  diffèrent. Les consultations de I22 (qui ne sont pas de référence) n'ouvrent presque aucune
+  majoration au lot 1 (MEG et MCG exclues par leurs textes, ou hors de leur public : § 3) ; une
+  majoration sur l'une d'elles poserait le même doute, à regarder paire par paire en tâche 5.
+  L'assembleur ne voit pas ce point : il compare des tarifs de codes (M6).
 
 ## 7. Hors du lot 1
 
 ### Introuvable dans les documents fournis (et le document qui le fonderait)
 
 L'« arrêt A bis » est la seconde demande au propriétaire (contrôleur) : la page des tarifs d'ameli
-et la « CCAM à imprimer ».
+et la « CCAM à imprimer ». Les deux sont arrivées le 7 décembre 2026 (TAR, V85) : six manques sont
+levés (N1 à N4, N11, N14), N5 en partie ; la colonne « Effet » le dit. Les numéros ne changent pas.
 
 | n° | Ce qui manque | Effet | Document à fournir |
 |---|---|---|---|
-| N1 | Montant de CRS (consultation régulée du samedi, des lundis veilles et vendredis lendemains de fériés) | E4 non couvert | page des tarifs d'ameli (`ameli-tarifs-mg`, arrêt A bis) ou circulaire CIR-32/2024 |
-| N2 | Libellés des codes de suture (QZJA002, QZJA017, QZJA015, QAJA013, QAJA005, QAJA002, QZJA016, QZJA012, QZJA001, QAJA004, QAJA006, QAJA012, QCJA001) : l'A24 n'a que code et tarif, rien ne relie taille et siège à un code | sutures hors lot 1 ; rien n'est écrit pour elles d'ici là | « CCAM à imprimer » (arrêt A bis) |
-| N3 | Libellés de QZLA004 et QZGA002 (implant contraceptif) | implant hors lot 1 | idem |
-| N4 | Tarif de JKGD004 (ablation simple de DIU ; libellé au JO p. 304, annexe 13, liste OPTAM) : absent de l'A24 | ablation simple hors lot 1 ; rien n'est écrit d'ici là | idem |
-| N5 | Modificateurs permis par acte (« Les modificateurs autorisés sont mentionnés explicitement en regard de chacun des actes concernés », LAP p. 12) : M (26,88 €), P (35 €), S (40 €), F (19,06 €) existent (LAP p. 16-17, p. 183), pas la liste des actes qui les admettent | aucun modificateur au lot 1 | idem |
+| N1 | Montant de CRS (consultation régulée du samedi, des lundis veilles et vendredis lendemains de fériés) | **levé** : 26,50 € au 1er janvier 2026 (TAR p. 13 et p. 21) ; E4 couvert | — |
+| N2 | Libellés des codes de suture (QZJA002, QZJA017, QZJA015, QAJA013, QAJA005, QAJA002, QZJA016, QZJA012, QZJA001, QAJA004, QAJA006, QAJA012, QCJA001) : l'A24 n'a que code et tarif, rien ne relie taille et siège à un code | **levé** : V85 l. 27462-27507 ; sutures au lot 1 (I28 à I44, I50) | — |
+| N3 | Libellés de QZLA004 et QZGA002 (implant contraceptif) | **levé** : V85 l. 28168-28171 ; implant au lot 1 (I45 à I48, I50) | — |
+| N4 | Tarif de JKGD004 (ablation simple de DIU ; libellé au JO p. 304, annexe 13, liste OPTAM) : absent de l'A24 | **levé** : aucun tarif (V85 l. 18827, cellules de tarif vides) ; « Ne pas ajouter JKGD004 » (I49) | — |
+| N5 | Modificateurs permis par acte (« Les modificateurs autorisés sont mentionnés explicitement en regard de chacun des actes concernés », LAP p. 12) : M (26,88 €), P (35 €), S (40 €), F (19,06 €) existent (LAP p. 16-17, p. 183), pas la liste des actes qui les admettent | **en partie** : la V85 met sous chaque code une liste entre crochets, sans titre de colonne (« [F, M, P, R, S, U] » sous QZJA002, l. 27470 ; liste du lot : § 3), que la carte lit comme ses modificateurs (lecture à confirmer) ; le moteur ne les porte pas : aucun modificateur au lot 1, et les cas qu'ils décident sont « non couverts » (I41, I42, I52 ; « ? » en E14, F18) | la légende de cette colonne (livre I de la CCAM, ou fiche d'un acte sur ameli) ; puis une décision : porter M (suture en urgence) en ligne ? (§ 7, candidats) |
 | N6 | Indicateur de parcours et codes de saisie du logiciel (SESAM-Vitale), dont la façon de saisir la quantité des IK | « ce qu'on saisit » se limite au code, à l'activité, la phase, le code association, CCE, MTX, la dispense d'avance | cahier des charges SESAM-Vitale (rang 4, recoupement) |
 | N7 | Horaires de la permanence des soins (samedi après midi, ponts) | P9 | article R. 6315-1 du code de la santé publique (Légifrance) ; cahier des charges de l'ARS (rang 3) |
 | N8 | Recommandations de la HAS (dépistage du col ; questionnaire BPCO) | « À vérifier » en I2, I16 | HAS (texte en ligne) |
 | N9 | Calendrier des examens obligatoires de l'enfant (R. 2132-1 et R. 2132-2 du CSP) | « À vérifier » en G2 à G4 | Légifrance |
 | N10 | Liste des jours fériés | aucun (le médecin répond) | — |
-| N11 | Tableau des tarifs d'ameli pour 2026 (confirmerait P1, P17, et peut trancher P4) | P1, P4, P17 | page des tarifs d'ameli (arrêt A bis) |
+| N11 | Tableau des tarifs d'ameli pour 2026 (confirmerait P1, P17, et peut trancher P4) | **levé** : TAR ; P1 et P17 tranchés ; P4 ne l'est pas | — |
 | N12 | Dates d'entrée en vigueur après le comité d'alerte de 2025 | P16 | circulaire CIR-14/2025 |
-| N13 | Certificat de décès (code et montant) : aucun document fourni | hors lot 1 | page des tarifs d'ameli (arrêt A bis) |
-| N14 | Montant de RQD écrit « 10 », sans décimales ni « € » (JO p. 172, tableau « Tarifs en vigueur en euros », JO p. 170) : l'assembleur ne lit un montant rond qu'avec ses décimales ou « € » (consigne-fiches.md) | I26 sous réserve | page des tarifs d'ameli (arrêt A bis), ou décision du contrôleur sur la lecture d'une colonne « en euros » |
+| N13 | Certificat de décès (code et montant) : aucun des douze documents fournis ; la page des tarifs d'ameli ne le porte pas non plus (aucun « décès » dans ses 25 pages) | hors lot 1 | le texte qui le tarife (aucun document fourni ne le nomme) |
+| N14 | Montant de RQD écrit « 10 », sans décimales ni « € » (JO p. 172, tableau « Tarifs en vigueur en euros », JO p. 170) : l'assembleur ne lit un montant rond qu'avec ses décimales ou « € » (consigne-fiches.md) | **levé** : décision du contrôleur (le relevé cite le titre du tableau, « Article 1 Tarifs en vigueur en euros », JO p. 170, et la ligne de RQD, JO p. 172) ; TAR p. 7 écrit aussi « 10 », dans un tableau sans titre d'unité ; I26 couvert | — |
+| N15 | La liste d'ameli des « actes CCAM concernés » par les dérogations de cumul de 2026 (TAR p. 12 : « Consulter la liste des actes CCAM concernés par cette possibilité de cumul », un lien) | aucun : la LAP du 16/11/2026 (rang 2, art. III-3 A, p. 20-22) fait foi, et ne cite ni suture ni implant ; TAR p. 12 rappelle que ces cumuls ne valent que « pour une consultation de référence ou coordonnée facturée à tarif opposable » (comme la LAP) | la liste liée, pour recoupement |
 
 ### Couvert par un texte, mais pas par le moteur ou pas tranché
 
-Les cas marqués « non couvert » en § 4 : B23, C3, C9, D10 (MRT), E4, E9, E10, F (patients suivants
-aux horaires de la permanence des soins), F14, F15, F16, G6, H13, H15, I12, I20, I21, I23, I24, I27,
-et A12 avec MCG (P25). Les deux cotations de G4, H2, H3, H9 sont deux bases (COB ou G, GL1 ou G, GL3
+Les cas marqués « non couvert » en § 4 : B23, C3, C9, D10 (MRT), E9, E10, F (patients suivants
+aux horaires de la permanence des soins), F14, F15, F16, G6, H13, H15, I12, I17 en partie (P27),
+I20, I21, I23, I24, I27, I31 avec une majoration (P27), I41, I42, I43, I51, I52, I53, et A12 avec
+MCG (P25). Les deux cotations de G4, H2, H3, H9 sont deux bases (COB ou G, GL1 ou G, GL3
 ou MPH), que le moteur rend en `alternatives` ; celles de B6 et F11 passent par la question
 `choixMajoration`.
 
@@ -938,25 +1122,44 @@ ou MPH), que le moteur rend en `alternatives` ; celles de B6 et F11 passent par 
 La conception (§ 5) ne les cite pas ; tous ont un texte et un montant dans les documents :
 
 - colposcopie JLQE002 avec la consultation, généraliste, depuis le 1er janvier 2026 (LAP p. 22 ; relevé
-  jo-decision-uncam-2025-11-07-art-2-i ; A24 p. 163 : 51,98 € / 38,21 €) ;
-- biopsie QZHA005 (« Biopsie des tissus souscutanés susfasciaux, par abord direct », LAP p. 20 ; A24
-  p. 246 : 26,60 € / 21,07 €), à 50 % avec la consultation ;
+  jo-decision-uncam-2025-11-07-art-2-i ; A24 p. 163 : 51,98 € / 38,21 € ; mêmes montants et libellé
+  « Colposcopie », V85 l. 16361, avec « Facturation : le compte-rendu intègre une reproduction de
+  l'aspect du col avec cartographie… », l. 16362) ;
+- biopsie QZHA005 (« Biopsie des tissus souscutanés susfasciaux, par abord direct », LAP p. 20 ; V85
+  l. 27192 ; A24 p. 246 : 26,60 € / 21,07 €), à 50 % avec la consultation ;
 - consultations complexes et très complexes du généraliste : CSO, CSE, ASE (47,50 € ; code
   prestation CCX selon la NGAP, p. 54-56, mais « code CCE » pour la CSE dans MG p. 3 : écart à
   relever), CTE (60 €, CCE) (MG p. 2-3) ;
-- YYYY010, traitement de premier recours avec présence prolongée (JO p. 80 ; A24 p. 249 : 48,00 €).
+- YYYY010, traitement de premier recours avec présence prolongée (JO p. 80 ; A24 p. 249 : 48,00 € ;
+  V85 l. 30153, avec « Facturation : - est facturé dans les situations où l'intervention du médecin
+  est suivie d'un passage aux urgences et/ou d'une hospitalisation. - ne peut pas être facturé avec
+  des actes techniques des chapitres 1 à 17 à l'exception de : Électrocardiographie sur au moins 12
+  dérivations (DEQP003) », l. 30154) ;
+- le modificateur M sur une suture faite en urgence au cabinet (26,88 €, LAP p. 17 et p. 183 ; V85
+  l. 30783), et R sur une plaie superficielle de la main (+50 %, LAP p. 18 et p. 184) : le moteur
+  devrait ajouter un montant à l'acte, et « seul l'acte le plus élevé » comparerait alors G à l'acte
+  modifié (P27, M6) ; à décider avant de les porter.
 
-Entrés au lot 1 à la relecture : MUT, MCU, TE2, RQD, MIS, PIV (§ 3). La CCP est entrée au lot 1 alors
+Entrés au lot 1 à la relecture : MUT, MCU, TE2, RQD, MIS, PIV (§ 3). À la ronde 1 bis (arrêt A bis) :
+CRS, les treize codes de suture, l'implant (QZLA004, QZGA002) et l'ablation simple de DIU (JKGD004,
+en « Ne pas ajouter » seulement). La CCP est entrée au lot 1 alors
 que la conception ne la citait pas : c'est la seule règle du lot qui lit la borne de 26 ans demandée
 par le contrôleur (à valider).
 
 ## 8. Pour les fiches (tâche 5) et les cas (tâche 6)
 
-Les points M1 à M8 concernent le moteur et l'assistant.
+Les points M1 à M9 concernent le moteur et l'assistant.
 
 - **Relevés à faire** (aucun n'existe encore pour les documents d'ameli et la convention en PDF) :
-  chaque citation des § 2 à 6. Les documents sont encore `a-fournir` au registre : il faut d'abord
-  les y passer `present` (version, empreinte du LISEZMOI).
+  chaque citation des § 2 à 6. TAR (`ameli-tarifs-mg`, version 2026-12-03) et la V85
+  (`ameli-ccam-complete`, version « version 85 applicable 15/12/2026 ») sont `present` au registre
+  depuis la ronde 1 bis ; les dix documents de la première demande ne le sont pas encore (six ont
+  une entrée `a-fournir`, l'A24, EXM, EXD et VLV n'en ont pas) : il faut d'abord les y passer
+  `present` ou les y ajouter (version, empreinte du LISEZMOI). Un relevé de la V85 suit le README (« La CCAM en
+  Excel ») : la ligne de la feuille, les intitulés de colonnes avec « (en euro) », les montants à la
+  virgule (« 26,60 »). Un relevé de TAR pour un montant cite le titre de son tableau s'il en a un
+  (« Tarifs en euros au 1er janvier 2026 », p. 13, pour les majorations) ; le tableau des actes
+  (p. 1-12) n'en a pas : RQD se relève au JO (p. 170 et p. 172).
 - **La couche de texte du JO a perdu ses espaces** (« Majorationdumédecin… », « 20hͲ0h ») : l'extrait
   se recopie sur la page affichée, mot pour mot, et la recherche du libellé et du montant par
   l'assembleur se vérifie sur cet extrait-là. Les numéros de page du JO sont ceux du fichier.
@@ -972,18 +1175,31 @@ Les points M1 à M8 concernent le moteur et l'assistant.
 - **M5** : une question laissée à `a-preciser` (`relation`, `rangDomicile`, `tcParcours`,
   `choixMajoration`, sous-questions des actes) doit produire un « À vérifier » qui la demande (règle
   `verification`) ; sinon le code disparaît sans un mot.
-- **M6** : « seul l'acte le plus élevé » (I3, I17, B22, I22) s'écrit en exclusions fixes, parce que
-  les tarifs du jour le permettent ; trois d'entre elles dépendent du secteur (NZJB001 contre les
-  consultations à 60,00 € ; MZHB002 et NZHB002 contre COB) et se conditionnent sur `secteur`. Un
-  changement de tarif qui inverserait un ordre doit faire échouer l'assembleur ou un cas.
+- **M6** : « seul l'acte le plus élevé » (I3, I17, B22, I22, I28 à I40, I45 à I47) s'écrit en
+  exclusions fixes marquées `plusEleve: true` (décision du contrôleur ; tâche 4b) : pour chaque
+  période de tarif où la règle vaut et chaque secteur que sa condition n'écarte pas, l'assembleur
+  vérifie que le tarif du code gardé n'est pas plus bas que celui du code retiré, et refuse la base
+  sinon ; un changement de tarif qui inverserait l'ordre arrête donc la construction. Trois de ces
+  exclusions dépendent du secteur (NZJB001 contre les consultations à 60,00 € ; MZHB002 et NZHB002
+  contre COB) et se conditionnent sur `secteur` ; aucune des nouvelles (sutures, implant, CCP contre
+  l'implant) n'en dépend : le même code l'emporte dans les deux grilles (vérifié). Le contrôle
+  compare des tarifs de codes : il ne voit ni les majorations que porte la consultation (P27 : d'où
+  le contexte couvert des sutures et de l'implant, § 4), ni un modificateur (N5).
 - **M7** : `manque` rend `tarif:CODE` quand un tarif manque ; avec le défaut `s2`, aucun code du lot
   n'en manque (chaque code CCAM a ses deux grilles).
 - **M8** : « Patient suivant » (plan 2) remet aussi à leur défaut `rangDomicile`, `justifiee`, `mu`
   et `choixMajoration`, qui parlent du patient (§ 2).
+- **M9** : JKGD004 n'a aucun tarif : il ne paraît que dans « Ne pas ajouter » (I49), jamais sur une
+  ligne. Si l'assembleur exige un tarif de tout `Code` de la base, la tâche 5 dira comment une règle
+  `ne-pas-ajouter` nomme un code sans tarif (son libellé et sa source, V85 l. 18827, restent dus).
 - **Cas négatifs à prévoir** (au moins 40 %) : chaque « ⊘ » du § 4, chaque « non couvert », J1, J2,
-  et les deux côtés du 1er janvier 2026 (MDM, MVR, MUT, MCU, GL, IKM, TE2 et les montants de VRx,
-  MDN, MDI, MDD : 2025-12-31 non couvert, 2026-01-01 couvert) ; pour les IK, une distance au seuil
-  (2 km en plaine : pas de ligne ; 3 km : 2 km facturés) et la même agglomération.
+  et les deux côtés du 1er janvier 2026 (MDM, MVR, MUT, MCU, GL, IKM, TE2, CRS et les montants de
+  VRx, MDN, MDI, MDD : 2025-12-31 non couvert, 2026-01-01 couvert) ; pour les IK, une distance au
+  seuil (2 km en plaine : pas de ligne ; 3 km : 2 km facturés) et la même agglomération ; CRS (garde
+  régulée au cabinet le samedi après midi : G + CRS ; sans garde : F13) ; chaque suture de part et
+  d'autre de ses bornes (moins de 3 cm, de 3 à 10 cm, plus de 10 cm ; face, main, ailleurs), QZJA002
+  et QZLA004 en « Ne pas ajouter », QAJA013 avec et sans MEG, I41, I42, I52 ; JKGD004 jamais sur une
+  ligne.
 - **Les textes de 2026 lus en version du 16/11/2026.** Un acte daté entre le 1er janvier et le
   16 novembre 2026 suit le texte alors en vigueur. Les articles lus portent des modifications de
   2026 : NGAP art. 5 (décision du 21/01/26, NGAP p. 8), art. 11 (08/09/26, NGAP p. 15), art. 13
@@ -991,3 +1207,6 @@ Les points M1 à M8 concernent le moteur et l'assistant.
   particulier » de l'art. III-3 (21/01/26, LAP p. 25). Le README les range parmi les décisions
   « lues et écartées » (autres professions) ; à vérifier article par article avant de dater les
   règles qui en viennent (IK, actes multiples), et avant tout cas daté d'avant ces décisions.
+- **La V85 s'applique le 15 décembre 2026.** Aucun de ses montants ne date une valeur d'avant cette
+  date : les tarifs CCAM du lot se datent par l'A24 (§ 3, P16), et la V85 en est le recoupement de
+  rang 2 et la source des libellés. Un cas daté du 15 décembre 2026 ou après lit les mêmes tarifs.

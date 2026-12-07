@@ -102,8 +102,9 @@ node -e "const d=require('./outils/cotations/sources/index.json'); const ids=new
   `.superpowers/sdd/2026-12-07-cotations-base/task-1-report.md`).
 - **La CCAM** est demandée en un seul fichier (`ameli-ccam-complete` : la « CCAM à imprimer » en
   Excel de la page du codage des actes, ou, à défaut, le fichier de la version actuelle de la CCAM
-  en ligne). Une fiche d'acte ne se demandera que pour un code dont ce fichier n'a pas le tarif ou
-  les règles. Les 30 codes du lot 1 sont listés plus bas ; ils sont nommés d'après le Journal
+  en ligne). Fournie le 7 décembre 2026 : version 85, applicable le 15 décembre 2026 (lecture :
+  « La CCAM en Excel », plus bas). Une fiche d'acte ne se demandera que pour un code dont ce fichier
+  n'a pas le tarif ou les règles. Les 30 codes du lot 1 sont listés plus bas ; ils sont nommés d'après le Journal
   officiel quand il les cite (décision du 29 octobre 2024, articles 1 et 5 : 12 codes) et, sinon,
   d'après la liste analytique de la CCAM descriptive 2026 de l'ATIH (`atih-ccam-descriptive-2026`,
   rang 4) : cette liste ne sert qu'à nommer les codes, jamais à fonder un tarif ou une règle ; le
@@ -112,6 +113,51 @@ node -e "const d=require('./outils/cotations/sources/index.json'); const ids=new
   navigateur.
 - **Les cahiers des charges des ARS** sont lisibles d'ici (`ars.sante.fr` répond) : il suffit que le
   propriétaire nomme sa région.
+
+## La CCAM en Excel (`ameli-ccam-complete`)
+
+`sources/documents/ameli-ccam-v85-2026-12-15.xls` (Excel 97) : une seule feuille, « CCAM », de A1 à
+Q30836. E1 porte le titre « CNAM - CCAM version 85 applicable 15/12/2026 », la ligne 2 les intitulés
+de colonnes.
+
+- **Le lire** : le convertir en CSV avec LibreOffice, puis le lire avec un lecteur de CSV (Python
+  `csv`), jamais ligne de texte par ligne de texte (des cellules contiennent des retours à la ligne) :
+
+  ```bash
+  soffice --headless --convert-to 'csv:Text - txt - csv (StarCalc):44,34,76,1' --outdir <dossier> ameli-ccam-v85-2026-12-15.xls
+  ```
+
+  (séparateur virgule, guillemets doubles, UTF-8 ; LibreOffice 24.2). Le rang d'un enregistrement du
+  CSV, compté depuis 1, est le numéro de ligne de la feuille (vérifié : QZJA002 en E27469, 27 469e
+  enregistrement). La carte cite « V85 l. N » : ligne N de la feuille.
+- **Les colonnes** (intitulés de la ligne 2) : E « Code » ; F vide ; G « Texte » ; H « Activité » ;
+  I « Phase » ; J « Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) » ; K « Tarif Hors secteur 1
+  / hors adhérent OPTAM/OPTAM-ACO (en euro) » ; L « Rembt. ss Cdtions » ; M « Accord Préalable » ;
+  N « Exo. TM » ; O « Regroupement ». Un acte tient sur une ligne (code en E) ; les lignes qui le
+  suivent sans code portent ses notes (« Avec ou sans : … », « À l'exclusion de : … »,
+  « Facturation : … », un autre libellé). Une ligne dont E porte un numéro (« 16.03.03 ») ouvre une
+  subdivision : son titre est en G, et ses notes valent pour les actes qu'elle contient (exemple :
+  l'addition des longueurs de plaies, l. 27464). Une ligne « anesthésie » (activité 4) suit certains
+  actes : elle n'est pas du médecin généraliste.
+- **Les montants** : J et K sont des nombres au format « 0.00 » ; un tableur en français les affiche
+  « 26,60 ». Un relevé les recopie ainsi (virgule, deux décimales), jamais « 26.6 », la valeur brute
+  d'un CSV. Une cellule de tarif vide veut dire qu'aucun tarif n'est écrit (JKGD004, l. 18827) ;
+  d'autres actes portent « Non pris en charge ».
+- **Les lignes sans intitulé** : sous un acte, en E, une liste entre crochets (« [F, M, P, R, S, U] »)
+  et, en G, des codes entre parenthèses (« (ZZLP025) »). La liste entre crochets donne, selon toute
+  vraisemblance, les modificateurs que l'acte admet (« Les modificateurs autorisés sont mentionnés
+  explicitement en regard de chacun des actes concernés », livre I de la CCAM, p. 12) ; la colonne n'a
+  pas de titre : lecture à confirmer (carte, N5). Les codes entre parenthèses ne sont pas lus au
+  lot 1.
+- **Un relevé de ce fichier** : `localisation` = « feuille CCAM, ligne N, colonnes Code | Texte |
+  Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 /
+  hors adhérent OPTAM/OPTAM-ACO (en euro) » ; `extrait` = les cellules de la ligne dans cet ordre,
+  séparées par « | » (`consigne-releve.md`, règle 4) ; `adresse` = celle du registre (la page du
+  codage des actes d'ameli) ; `version` = « version 85 applicable 15/12/2026 ».
+- **Les dates** : la version 85 s'applique le 15 décembre 2026. Ses tarifs ne se datent pas d'avant :
+  un tarif du lot 1 se date par l'annexe 24 (`ameli-ccam-annexe-24-tarifs.pdf`), qui donne les mêmes
+  montants (carte, § 3) ; un montant que seule la version 85 écrirait vaudrait `depuis: 2026-12-15`,
+  `statut: 'prevue'` jusqu'à cette date.
 
 ## Les textes du Journal officiel lus le 7 décembre 2026
 
