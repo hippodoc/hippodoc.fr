@@ -31,8 +31,8 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-2-coe",
       "ameli-ngap-p-32-art-14-9-coe",
+      "ameli-memo-facturation-mg-p-2-coe",
       "ameli-ngap-p-32-art-14-9-certificat",
       "ameli-ngap-p-33-art-14-9-meg"
     ],
@@ -147,8 +147,8 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-cod",
       "ameli-ngap-p-226-annexe-2-cod",
+      "ameli-memo-facturation-mg-p-1-cod",
       "ameli-ngap-p-33-art-14-9-meg"
     ],
     "valideParMedecin": null
@@ -184,8 +184,8 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-cob",
-      "ameli-ngap-p-227-annexe-2-cob"
+      "ameli-ngap-p-227-annexe-2-cob",
+      "ameli-memo-facturation-mg-p-1-cob"
     ],
     "valideParMedecin": null
   },
@@ -214,9 +214,9 @@
     },
     "sources": [
       "ameli-memo-facturation-mg-p-1-cob",
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ngap-p-227-annexe-2-cob"
     ],
     "valideParMedecin": null
@@ -252,9 +252,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ngap-p-32-art-14-9-coe"
     ],
     "valideParMedecin": null
@@ -406,9 +406,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ngap-p-227-annexe-2-cob"
     ],
     "valideParMedecin": null
@@ -446,9 +446,9 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg",
       "ameli-tarifs-mg-p-14-meg",
       "ameli-memo-facturation-mg-p-1-meg",

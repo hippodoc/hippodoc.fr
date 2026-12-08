@@ -31,12 +31,12 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-annexe-24-p-44-deqp003",
-      "ameli-ccam-complete-l-3983",
-      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3"
+      "ameli-ccam-complete-l-3983"
     ],
     "valideParMedecin": null
   },
@@ -72,9 +72,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-annexe-24-p-44-deqp003",
       "ameli-ccam-complete-l-3983",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3"
@@ -113,9 +113,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-annexe-24-p-44-deqp003",
       "ameli-ccam-complete-l-3983",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3"
@@ -155,12 +155,12 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-annexe-24-p-160-jkhd001",
-      "ameli-ccam-complete-l-16491",
-      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5"
+      "ameli-ccam-complete-l-16491"
     ],
     "valideParMedecin": null
   },
@@ -195,12 +195,14 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
-      "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-ngap-p-15-art-11-a",
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5"
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
+      "ameli-ccam-annexe-24-p-160-jkhd001",
+      "ameli-ccam-complete-l-16491"
     ],
     "valideParMedecin": null
   },
@@ -236,9 +238,9 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-annexe-24-p-246-qzha001",
       "ameli-ccam-complete-l-27189",
       "ameli-ccam-livres-1-3-p-20-21-art-iii-3-a-6"
@@ -277,9 +279,9 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-annexe-24-p-246-qzha001",
       "ameli-ccam-complete-l-27189",
       "ameli-ccam-livres-1-3-p-20-21-art-iii-3-a-6"
@@ -320,9 +322,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-annexe-24-p-211-mzhb002",
       "ameli-ccam-complete-l-22667",
       "jo-decision-uncam-2024-10-29-art-5-iv-9"
@@ -363,9 +365,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-annexe-24-p-232-nzhb002",
       "ameli-ccam-complete-l-24612",
       "jo-decision-uncam-2024-10-29-art-5-iv-9"
@@ -406,9 +408,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-annexe-24-p-211-mzjb001",
       "ameli-ccam-complete-l-23921",
       "jo-decision-uncam-2024-10-29-art-5-iv-9"
@@ -449,9 +451,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-annexe-24-p-232-nzjb001",
       "ameli-ccam-complete-l-26242",
       "jo-decision-uncam-2024-10-29-art-5-iv-9"
@@ -491,9 +493,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-annexe-24-p-211-mzlb001",
       "ameli-ccam-complete-l-23923",
       "jo-decision-uncam-2024-10-29-art-5-iv-9"
@@ -533,12 +535,12 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "jo-decision-uncam-2024-10-29-art-5-iv-9",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-annexe-24-p-232-nzlb001",
-      "ameli-ccam-complete-l-26245",
-      "jo-decision-uncam-2024-10-29-art-5-iv-9"
+      "ameli-ccam-complete-l-26245"
     ],
     "valideParMedecin": null
   },
@@ -575,9 +577,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-annexe-24-p-188-lhlb001",
       "ameli-ccam-complete-l-21493",
       "jo-decision-uncam-2024-10-29-art-5-iv-9"
@@ -641,9 +643,9 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-decision-uncam-2024-10-29-art-5-iv-9"
     ],
     "valideParMedecin": null
@@ -680,12 +682,12 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "jo-decision-uncam-2024-10-29-art-5-iv-10",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-annexe-24-p-160-jkld001",
-      "ameli-ccam-complete-l-18825",
-      "jo-decision-uncam-2024-10-29-art-5-iv-10"
+      "ameli-ccam-complete-l-18825"
     ],
     "valideParMedecin": null
   },
@@ -721,9 +723,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-annexe-24-p-160-jkkd001",
       "ameli-ccam-complete-l-18839",
       "jo-decision-uncam-2024-10-29-art-5-iv-10"
@@ -762,9 +764,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-annexe-24-p-160-jkgd001",
       "ameli-ccam-complete-l-18828",
       "jo-decision-uncam-2024-10-29-art-5-iv-10"
@@ -804,9 +806,9 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-annexe-24-p-93-glqp012",
       "ameli-ccam-complete-l-9900",
       "jo-decision-uncam-2024-10-29-art-5-iv-11"
@@ -889,9 +891,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg",
       "ameli-tarifs-mg-p-14-meg",
       "ameli-memo-facturation-mg-p-1-meg",
@@ -1119,11 +1121,11 @@
   },
   {
     "id": "i25-te2",
-    "titre": "Téléexpertise donnée à un confrère, sans le patient (date seule changée : 1er janvier 2026)",
+    "titre": "Téléexpertise donnée à un confrère, sans le patient (lundi 5 janvier 2026 ; pendant de j2-te2-2025)",
     "courant": false,
     "negatif": false,
     "reponses": {
-      "dateActe": "2026-01-01",
+      "dateActe": "2026-01-05",
       "lieu": "sans-patient",
       "actes": [
         "teleexpertise-donnee"
@@ -1179,9 +1181,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ngap-p-36-art-14-9-4-hors-presence",
       "ameli-ngap-p-37-art-14-9-4-non-cumul"
     ],
@@ -1218,12 +1220,12 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-40-art-14-9-6-derogation",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-172-annexe-1-art-1-rqd",
-      "ameli-tarifs-mg-p-7-rqd",
-      "ameli-ngap-p-40-art-14-9-6-derogation"
+      "ameli-tarifs-mg-p-7-rqd"
     ],
     "valideParMedecin": null
   },
@@ -1302,9 +1304,7 @@
       "ameli-memo-visites-longues-vsp-p-2-note",
       "jo-convention-2024-06-04-p-172-annexe-1-art-1-rqd",
       "ameli-tarifs-mg-p-7-rqd",
-      "ameli-ngap-p-40-art-14-9-6-derogation",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-40-art-14-9-6-derogation"
     ],
     "valideParMedecin": null
   },
@@ -1401,12 +1401,13 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
-      "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-ngap-p-15-art-11-a",
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-      "ameli-ccam-complete-l-27469"
+      "ameli-ccam-complete-l-27469",
+      "ameli-ccam-annexe-24-p-246-qzja002",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g"
     ],
     "valideParMedecin": null
   },
@@ -1443,11 +1444,14 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-ccam-annexe-24-p-246-qzja017",
-      "ameli-ccam-complete-l-27471",
       "ameli-ngap-p-15-art-11-a",
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-      "ameli-ccam-complete-l-27464"
+      "ameli-ccam-annexe-24-p-246-qzja017",
+      "ameli-ccam-complete-l-27471",
+      "ameli-ccam-complete-l-27464",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g"
     ],
     "valideParMedecin": null
   },
@@ -2300,9 +2304,9 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-complete-l-27464"
     ],
     "valideParMedecin": null
@@ -2336,9 +2340,9 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-complete-l-27464"
     ],
     "valideParMedecin": null
@@ -2449,9 +2453,7 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ccam-livres-1-3-p-17-art-iii-2-m"
     ],
     "valideParMedecin": null
   },
@@ -2490,9 +2492,9 @@
   },
   {
     "id": "p27-suture-garde",
-    "titre": "Plaie superficielle de la jambe de 5 cm en garde régulée à 22 h, secteur 1 : l’acte seul",
+    "titre": "Plaie superficielle de la jambe de 5 cm en garde régulée à 22 h, secteur 1 : l’acte (53,95 €) ou G + CRN (72,50 €), non couvert",
     "courant": false,
-    "negatif": false,
+    "negatif": true,
     "reponses": {
       "dateActe": "2026-03-03",
       "lieu": "cabinet",
@@ -2508,14 +2510,54 @@
       "secteur": "s1"
     },
     "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-annexe-24-p-246-qzja017",
+      "ameli-ccam-complete-l-27471",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-crn",
+      "ameli-tarifs-mg-p-20-crn",
+      "ameli-ngap-p-90-art-22-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "p27-suture-garde-ordre-inchange",
+    "titre": "Plaie profonde du visage de 12 cm en garde régulée à 22 h, secteur 1 : l’acte vaut plus que G + CRN, l’acte seul",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "21-24",
+      "garde": true,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "profonde-face",
+      "plaieLongueur": "plus-10",
+      "soinsUrgence": false,
+      "secteur": "s1"
+    },
+    "attendu": {
       "statut": "ok",
       "lignes": [
         {
-          "code": "QZJA017",
-          "montant": 53.95
+          "code": "QAJA012",
+          "montant": 125.63
         }
       ],
-      "total": 53.95,
+      "total": 125.63,
       "nePasAjouter": [
         "G",
         "CRN",
@@ -2525,10 +2567,94 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-ccam-annexe-24-p-246-qzja017",
-      "ameli-ccam-complete-l-27471",
       "ameli-ngap-p-15-art-11-a",
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-annexe-24-p-237-qaja012",
+      "ameli-ccam-complete-l-27498",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-crn",
+      "ameli-tarifs-mg-p-20-crn",
+      "ameli-ngap-p-90-art-22-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "p27-suture-face-mut",
+    "titre": "Petite plaie superficielle du front de ton patient, que tu adresses aussi à un spécialiste sous 4 jours : l’acte (31,35 €) ou G + MUT (35,00 €), non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "actes": [
+        "suture",
+        "adressage-4j"
+      ],
+      "plaie": "superficielle-face",
+      "plaieLongueur": "moins-3",
+      "soinsUrgence": false
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-annexe-24-p-237-qaja013",
+      "ameli-ccam-complete-l-27475",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-mut",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-78-art-49-4-mut",
+      "ameli-tarifs-mg-p-15-mut"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "p27-implant-dimanche-garde",
+    "titre": "Retrait d’un implant contraceptif en garde régulée un dimanche à 11 h : l’acte (41,80 €) ou G + CRD (56,50 €), non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "cabinet",
+      "jour": "dimanche-ferie",
+      "heure": "jour",
+      "garde": true,
+      "actes": [
+        "implant"
+      ],
+      "implantGeste": "ablation-changement",
+      "soinsUrgence": false
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-annexe-24-p-245-qzga002",
+      "ameli-ccam-complete-l-28170",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-crd",
+      "ameli-tarifs-mg-p-21-crd",
       "ameli-ngap-p-90-art-22-3"
     ],
     "valideParMedecin": null
@@ -2564,12 +2690,14 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
-      "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-ngap-p-15-art-11-a",
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-      "ameli-ccam-complete-l-28169"
+      "ameli-ccam-complete-l-28169",
+      "ameli-ccam-annexe-24-p-247-qzla004",
+      "ameli-ccam-complete-l-28168",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g"
     ],
     "valideParMedecin": null
   },
@@ -2603,11 +2731,14 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-ccam-annexe-24-p-245-qzga002",
-      "ameli-ccam-complete-l-28170",
       "ameli-ngap-p-15-art-11-a",
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-      "ameli-ccam-complete-l-28171"
+      "ameli-ccam-annexe-24-p-245-qzga002",
+      "ameli-ccam-complete-l-28170",
+      "ameli-ccam-complete-l-28171",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g"
     ],
     "valideParMedecin": null
   },
@@ -2679,9 +2810,9 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ccam-complete-l-28169"
     ],
     "valideParMedecin": null
@@ -2761,10 +2892,10 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ccam-complete-l-18827",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
-      "ameli-ccam-complete-l-18827"
+      "ameli-tarifs-mg-p-2-g"
     ],
     "valideParMedecin": null
   },

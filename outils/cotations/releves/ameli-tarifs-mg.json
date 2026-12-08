@@ -120,6 +120,15 @@
       "releveLe": "2026-12-07"
     },
     {
+      "id": "ameli-tarifs-mg-p-6-tcg",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 6, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=6",
+      "extrait": "TCG : acte de téléconsultation du médecin généraliste (1) | 25,00 | 29,60 | 29,60 | 29,60",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-08"
+    },
+    {
       "id": "ameli-tarifs-mg-p-7-rqd",
       "document": "ameli-tarifs-mg",
       "localisation": "Page 7, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (tableau sans titre d’unité)",

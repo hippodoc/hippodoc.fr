@@ -66,11 +66,19 @@ Aucun autre champ : l'assembleur refuse un champ inconnu, dans le cas comme dans
   un cas négatif n'exerce une règle que s'il répond lui-même à chaque question qu'elle lit. Le jour
   de la semaine de la date et la réponse `jour` concordent (2026-03-02, un lundi ; 2026-03-07, un
   samedi ; 2026-03-08, un dimanche ; 2026-05-14, jeudi de l'Ascension ; 2026-05-15, vendredi de pont),
-  sauf pour les paires de dates, qui le disent (« date seule changée »).
+  sans exception : un jour férié se répond `dimanche-ferie`, le lundi qui le précède ou le vendredi qui
+  le suit `pont` (le 2 janvier 2026, lendemain du 1er janvier, est un pont ; le premier jour ouvré de 2026
+  est le lundi 5 janvier) (relecture de la tâche 6, point 6).
 - **`attendu`** : ce que la carte et les textes donnent, et rien d'autre (plus bas).
 - **`sources`** : les relevés (`releves/`) où se lisent les montants de la ligne (ceux du tarif de
   chaque code) et la règle qui décide du cas (la condition, l'exclusion, le point contesté). Jamais la
   carte, qui n'est pas un relevé. Un relevé de rang 4 n'est jamais seul (l'assembleur le refuse).
+  **Le premier relevé de la liste est celui qui décide du cas** : la feuille de validation le montre en
+  clair, les autres repliés. Un relevé ne se cite que si le résultat en parle (l'indemnité forfaitaire
+  de déplacement seulement quand « Ne pas ajouter » porte ID) et dit ce que le cas montre : G par la NGAP
+  et la convention, jamais par la ligne « Consultation du médecin traitant » du mémo pour un patient qui
+  n'est pas le sien ; l'acte écarté par « seul l'acte le plus élevé » avec son tarif (relecture de la
+  tâche 6, point 11).
 - **`valideParMedecin`** : `null` ; `{ "le": "AAAA-MM-JJ" }` quand le propriétaire a validé le cas sur
   la feuille (arrêt B du plan). Un désaccord avec un texte se tranche sur le texte, avec lui.
 
@@ -103,8 +111,11 @@ retirer de la ligne (A5 à A9, D5 avec P7, F11 avec les IK) ; ne pas ajouter de 
   face, main, ailleurs) ; le modificateur M de part et d'autre de son contexte (19 h-20 h et 20 h-21 h,
   samedi matin et samedi après-midi).
 - **Les deux côtés du 1er janvier 2026** : pour MDM et IKM, MVR, GL1, VRM, MDI, MDD, MUT, MCU, TE2,
-  CRS, un cas daté du 1er janvier 2026 dans sa famille et son pendant daté du 31 décembre 2025 dans
-  `j-hors-champ.json`, réponse pour réponse (le titre nomme le pendant ; seule la date change).
+  CRS, un cas daté de 2026 dans sa famille et son pendant daté de la fin de 2025 dans `j-hors-champ.json`,
+  réponse pour réponse (le titre nomme le pendant ; seule la date change) : le lundi 5 janvier 2026 et le
+  mercredi 31 décembre 2025 pour un jour ouvré, le 1er janvier 2026 et le 25 décembre 2025 pour un jour
+  férié, le vendredi 2 janvier 2026 et le vendredi 26 décembre 2025 pour un pont (relecture de la tâche 6,
+  point 6). Toutes les règles et tous les tarifs du lot partent du 1er janvier 2026, sans fin.
 
 ## Rejouer et trancher
 

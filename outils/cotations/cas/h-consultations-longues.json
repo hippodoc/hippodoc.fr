@@ -29,14 +29,13 @@
       "nePasAjouter": [
         "G"
       ],
-      "aVerifier": 4
+      "aVerifier": 3
     },
     "sources": [
+      "jo-decision-uncam-2024-10-29-art-7-viii-a",
       "ameli-memo-facturation-mg-p-6-gl1",
       "jo-decision-uncam-2024-10-29-art-6-ii-d",
-      "jo-decision-uncam-2024-10-29-art-7-viii-a",
-      "jo-convention-2024-06-04-p-9-art-10-4",
-      "ameli-ngap-p-48-art-15-2-5"
+      "jo-convention-2024-06-04-p-9-art-10-4"
     ],
     "valideParMedecin": null
   },
@@ -70,22 +69,20 @@
       "nePasAjouter": [
         "GL1"
       ],
-      "aVerifier": 2
+      "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
-      "jo-convention-2024-06-04-p-122-art-74-30",
       "jo-decision-uncam-2024-10-29-art-7-viii-a",
-      "ameli-ngap-p-48-art-15-2-5",
-      "jo-convention-2024-06-04-p-9-art-10-4"
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g"
     ],
     "valideParMedecin": null
   },
   {
     "id": "h2-gl1-ou-msh",
-    "titre": "Ton patient de 85 ans, sorti il y a 20 jours après une chirurgie, secteur 1 : GL1 ou G + MSH",
-    "courant": false,
+    "titre": "Ton patient de 85 ans, polypathologique, à l’autonomie altérée, suivi avec une infirmière, sorti il y a 20 jours d’un séjour avec chirurgie : GL1 ou G + MSH",
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -109,16 +106,16 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-6-gl1",
-      "jo-decision-uncam-2024-10-29-art-6-ii-d",
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
-      "jo-convention-2024-06-04-p-122-art-74-30",
-      "jo-convention-2024-06-04-p-174-annexe-1-art-1-msh",
-      "ameli-tarifs-mg-p-16-msh",
       "jo-decision-uncam-2024-10-29-art-7-viii-a",
       "ameli-ngap-p-52-53-art-15-5-b",
-      "ameli-ngap-p-51-art-15-5-un-sejour"
+      "ameli-ngap-p-51-art-15-5-un-sejour",
+      "ameli-memo-facturation-mg-p-6-gl1",
+      "jo-decision-uncam-2024-10-29-art-6-ii-d",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-174-annexe-1-art-1-msh",
+      "ameli-tarifs-mg-p-16-msh"
     ],
     "valideParMedecin": null
   },
@@ -157,17 +154,16 @@
       "nePasAjouter": [
         "GL1"
       ],
-      "aVerifier": 4
+      "aVerifier": 3
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-174-annexe-1-art-1-msh",
       "ameli-tarifs-mg-p-16-msh",
       "ameli-ngap-p-52-53-art-15-5-b",
       "jo-decision-uncam-2024-10-29-art-7-viii-a",
-      "ameli-ngap-p-48-art-15-2-5",
       "jo-convention-2024-06-04-p-9-art-10-4"
     ],
     "valideParMedecin": null
@@ -201,9 +197,9 @@
     "sources": [
       "ameli-memo-facturation-mg-p-6-gl1",
       "jo-decision-uncam-2024-10-29-art-6-ii-d",
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-174-annexe-1-art-1-mic",
       "ameli-tarifs-mg-p-15-16-mic",
       "jo-decision-uncam-2024-10-29-art-7-viii-a",
@@ -214,7 +210,7 @@
   },
   {
     "id": "h4-msh",
-    "titre": "Ton patient de 70 ans, sorti il y a 20 jours après une chirurgie, secteur 1",
+    "titre": "Ton patient de 70 ans, polypathologique, à l’autonomie altérée et suivi avec une infirmière, vu 20 jours après un séjour avec chirurgie (et complications), secteur 1",
     "courant": true,
     "negatif": false,
     "reponses": {
@@ -250,12 +246,12 @@
       "aVerifier": 2
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-52-53-art-15-5-b",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-174-annexe-1-art-1-msh",
       "ameli-tarifs-mg-p-16-msh",
-      "ameli-ngap-p-52-53-art-15-5-b",
       "ameli-ngap-p-51-art-15-5-un-sejour",
       "jo-convention-2024-06-04-p-9-art-10-4"
     ],
@@ -299,9 +295,9 @@
       "aVerifier": 2
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-174-annexe-1-art-1-mic",
       "ameli-tarifs-mg-p-15-16-mic",
       "ameli-ngap-p-52-art-15-5-a",
@@ -346,9 +342,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ngap-p-51-art-15-5-c2s"
     ],
     "valideParMedecin": null
@@ -392,9 +388,9 @@
       "aVerifier": 2
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-174-annexe-1-art-1-msh",
       "ameli-tarifs-mg-p-16-msh",
       "ameli-ngap-p-51-art-15-5-c2s",
@@ -433,14 +429,15 @@
       "nePasAjouter": [
         "GL1",
         "MSH",
-        "MIC"
+        "MIC",
+        "MOP"
       ],
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-decision-uncam-2024-10-29-art-7-viii-a",
       "ameli-ngap-p-52-53-art-15-5-b",
       "ameli-ngap-p-52-art-15-5-a",
@@ -484,9 +481,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ngap-p-52-53-art-15-5-b",
       "ameli-ngap-p-52-art-15-5-a",
       "jo-decision-uncam-2024-10-29-art-7-viii-a"
@@ -521,14 +518,13 @@
       "nePasAjouter": [
         "G"
       ],
-      "aVerifier": 5
+      "aVerifier": 4
     },
     "sources": [
+      "jo-decision-uncam-2024-10-29-art-7-viii-b",
       "ameli-memo-facturation-mg-p-6-gl2",
       "jo-decision-uncam-2024-10-29-art-6-ii-d",
-      "jo-decision-uncam-2024-10-29-art-7-viii-b",
-      "jo-convention-2024-06-04-p-9-art-10-4",
-      "ameli-ngap-p-48-art-15-2-5"
+      "jo-convention-2024-06-04-p-9-art-10-4"
     ],
     "valideParMedecin": null
   },
@@ -560,15 +556,13 @@
       "nePasAjouter": [
         "GL2"
       ],
-      "aVerifier": 2
+      "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
-      "jo-convention-2024-06-04-p-122-art-74-30",
       "jo-decision-uncam-2024-10-29-art-7-viii-b",
-      "ameli-ngap-p-48-art-15-2-5",
-      "jo-convention-2024-06-04-p-9-art-10-4"
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g"
     ],
     "valideParMedecin": null
   },
@@ -604,9 +598,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-decision-uncam-2024-10-29-art-7-viii-b",
       "ameli-ngap-p-48-art-15-2-5"
     ],
@@ -643,9 +637,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-decision-uncam-2024-10-29-art-7-viii-b"
     ],
     "valideParMedecin": null
@@ -714,14 +708,12 @@
         "G",
         "GL3"
       ],
-      "aVerifier": 3
+      "aVerifier": 2
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-4-mph-mdph",
       "jo-convention-2024-06-04-p-126-art-78-1-mph-apa",
-      "jo-decision-uncam-2024-10-29-art-7-viii-c",
-      "ameli-ngap-p-48-art-15-2-5",
-      "jo-convention-2024-06-04-p-9-art-10-4"
+      "ameli-memo-facturation-mg-p-4-mph-mdph",
+      "jo-decision-uncam-2024-10-29-art-7-viii-c"
     ],
     "valideParMedecin": null
   },
@@ -797,9 +789,9 @@
       "aVerifier": 2
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-4-mph-mdph",
-      "ameli-ngap-p-67-68-art-15-9-a-mph",
       "ameli-ngap-p-68-art-15-9-a-mph-1",
+      "ameli-ngap-p-67-68-art-15-9-a-mph",
+      "ameli-memo-facturation-mg-p-4-mph-mdph",
       "ameli-ngap-p-67-art-15-9-a-meg-coordination"
     ],
     "valideParMedecin": null
@@ -916,11 +908,11 @@
   },
   {
     "id": "h14-gl1-ecg",
-    "titre": "Ton patient de 85 ans vu après une hospitalisation, avec un ECG, secteur 1 : la GL1 l’emporte (date seule changée : 1er janvier 2026)",
+    "titre": "Ton patient de 85 ans vu après une hospitalisation, avec un ECG, secteur 1 : la GL1 l’emporte (lundi 5 janvier 2026 ; pendant de j2-gl1-2025)",
     "courant": false,
     "negatif": true,
     "reponses": {
-      "dateActe": "2026-01-01",
+      "dateActe": "2026-01-05",
       "lieu": "cabinet",
       "jour": "ouvre",
       "heure": "jour",
@@ -947,7 +939,7 @@
         "G",
         "DEQP003"
       ],
-      "aVerifier": 4
+      "aVerifier": 3
     },
     "sources": [
       "ameli-memo-facturation-mg-p-6-gl1",
@@ -955,8 +947,7 @@
       "ameli-ngap-p-15-art-11-a",
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
-      "jo-convention-2024-06-04-p-122-art-74-reference",
-      "ameli-ngap-p-48-art-15-2-5"
+      "jo-convention-2024-06-04-p-122-art-74-reference"
     ],
     "valideParMedecin": null
   },

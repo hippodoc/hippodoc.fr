@@ -31,15 +31,14 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-90-art-22-3",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-crn",
       "ameli-tarifs-mg-p-20-crn",
-      "ameli-ngap-p-90-art-22-3",
-      "jo-convention-2024-06-04-p-79-art-50-1-dispense",
-      "ameli-ngap-p-91-art-22-4",
-      "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      "ameli-ngap-p-90-91-art-22-3-non-cumul",
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
     ],
     "valideParMedecin": null
   },
@@ -75,13 +74,14 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-crn",
       "ameli-tarifs-mg-p-20-crn",
       "ameli-ngap-p-90-art-22-3",
-      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense",
+      "ameli-ngap-p-90-91-art-22-3-non-cumul"
     ],
     "valideParMedecin": null
   },
@@ -110,9 +110,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ngap-p-90-art-22-3",
       "ameli-ngap-p-24-art-14-nuit"
     ],
@@ -150,13 +150,14 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-crm",
       "ameli-tarifs-mg-p-21-crm",
       "ameli-ngap-p-90-art-22-3",
-      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense",
+      "ameli-ngap-p-90-91-art-22-3-non-cumul"
     ],
     "valideParMedecin": null
   },
@@ -192,12 +193,13 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-90-art-22-3",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-crd",
       "ameli-tarifs-mg-p-21-crd",
-      "ameli-ngap-p-90-art-22-3",
+      "ameli-ngap-p-90-91-art-22-3-non-cumul",
       "jo-convention-2024-06-04-p-79-art-50-1-dispense"
     ],
     "valideParMedecin": null
@@ -234,13 +236,14 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-crd",
       "ameli-tarifs-mg-p-21-crd",
       "ameli-ngap-p-90-art-22-3",
-      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense",
+      "ameli-ngap-p-90-91-art-22-3-non-cumul"
     ],
     "valideParMedecin": null
   },
@@ -276,24 +279,25 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-90-art-22-3",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-tarifs-mg-p-21-crs",
       "jo-decision-uncam-2025-03-19-art-3",
       "jo-decision-uncam-2025-03-19-art-2",
-      "ameli-ngap-p-90-art-22-3",
+      "ameli-ngap-p-90-91-art-22-3-non-cumul",
       "jo-convention-2024-06-04-p-180-annexe-1-art-1-note-3"
     ],
     "valideParMedecin": null
   },
   {
     "id": "e4-garde-cabinet-pont",
-    "titre": "Garde régulée au cabinet, un vendredi de pont à 10 h (date seule changée : 1er janvier 2026)",
+    "titre": "Garde régulée au cabinet, le vendredi 2 janvier 2026, lendemain d’un jour férié, à 10 h (pendant de j2-crs-2025)",
     "courant": false,
     "negatif": false,
     "reponses": {
-      "dateActe": "2026-01-01",
+      "dateActe": "2026-01-02",
       "lieu": "cabinet",
       "garde": true,
       "jour": "pont",
@@ -318,19 +322,20 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-tarifs-mg-p-21-crs",
       "jo-decision-uncam-2025-03-19-art-3",
       "jo-decision-uncam-2025-03-19-art-2",
-      "ameli-ngap-p-90-art-22-3"
+      "ameli-ngap-p-90-art-22-3",
+      "ameli-ngap-p-90-91-art-22-3-non-cumul"
     ],
     "valideParMedecin": null
   },
   {
     "id": "e5-garde-visite-21-24-ik",
-    "titre": "Visite en garde régulée un mardi à 22 h, à 8 km",
+    "titre": "Visite justifiée en garde régulée un mardi à 22 h, à 8 km",
     "courant": true,
     "negatif": false,
     "reponses": {
@@ -340,6 +345,7 @@
       "garde": true,
       "jour": "ouvre",
       "heure": "21-24",
+      "justifiee": true,
       "memeAgglomeration": false,
       "zoneMontagne": "aucun",
       "distanceAller": 8
@@ -369,6 +375,8 @@
       "aVerifier": 2
     },
     "sources": [
+      "ameli-ngap-p-90-91-art-22-3-non-cumul",
+      "ameli-ngap-p-90-art-22-3",
       "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
       "ameli-tarifs-mg-p-2-vg",
       "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrn",
@@ -378,7 +386,6 @@
       "jo-convention-2024-06-04-p-188-annexe-1-art-2-ik-plaine",
       "jo-convention-2024-06-04-p-180-annexe-1-art-1-ik-plaine",
       "ameli-tarifs-mg-p-23-ik",
-      "ameli-ngap-p-90-art-22-3",
       "ameli-ngap-p-19-art-13-c",
       "ameli-ngap-p-19-art-13-c-mu-md",
       "ameli-ngap-p-19-art-13-c-1",
@@ -387,12 +394,66 @@
     "valideParMedecin": null
   },
   {
+    "id": "e5-garde-visite-non-justifiee-ik",
+    "titre": "Visite non justifiée en garde régulée un mardi à 22 h, à 8 km : IK à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": true,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "justifiee": false,
+      "memeAgglomeration": false,
+      "zoneMontagne": "aucun",
+      "distanceAller": 8
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "VRN",
+          "montant": 52.5
+        }
+      ],
+      "total": 82.5,
+      "nePasAjouter": [
+        "MHP",
+        "MDN",
+        "MN",
+        "IK"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ngap-p-90-91-art-22-3-non-cumul",
+      "ameli-ngap-p-19-art-13-c",
+      "ameli-ngap-p-19-art-13-c-mu-md",
+      "ameli-ngap-p-19-art-13-c-1",
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrn",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-81-art-50-3",
+      "ameli-tarifs-mg-p-20-21-vrn",
+      "ameli-ngap-p-90-art-22-3",
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+    ],
+    "valideParMedecin": null
+  },
+  {
     "id": "e6-garde-visite-0-6",
-    "titre": "Visite en garde régulée un mercredi à 3 h, même agglomération (date seule changée : 1er janvier 2026)",
+    "titre": "Visite en garde régulée le lundi 5 janvier 2026 à 3 h, même agglomération (pendant de j2-vrm-2025)",
     "courant": false,
     "negatif": false,
     "reponses": {
-      "dateActe": "2026-01-01",
+      "dateActe": "2026-01-05",
       "lieu": "domicile",
       "rangDomicile": "premier",
       "garde": true,
@@ -428,7 +489,8 @@
       "jo-convention-2024-06-04-p-81-art-50-3",
       "ameli-tarifs-mg-p-21-vrm",
       "ameli-ngap-p-90-art-22-3",
-      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense",
+      "ameli-ngap-p-90-91-art-22-3-non-cumul"
     ],
     "valideParMedecin": null
   },
@@ -474,7 +536,8 @@
       "jo-convention-2024-06-04-p-81-art-50-3",
       "ameli-tarifs-mg-p-21-vrd",
       "ameli-ngap-p-90-art-22-3",
-      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense",
+      "ameli-ngap-p-90-91-art-22-3-non-cumul"
     ],
     "valideParMedecin": null
   },
@@ -520,7 +583,8 @@
       "ameli-tarifs-mg-p-21-vrs",
       "jo-decision-uncam-2025-03-19-art-2",
       "ameli-ngap-p-90-art-22-3",
-      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense",
+      "ameli-ngap-p-90-91-art-22-3-non-cumul"
     ],
     "valideParMedecin": null
   },
@@ -566,7 +630,8 @@
       "ameli-tarifs-mg-p-21-vrs",
       "jo-decision-uncam-2025-03-19-art-2",
       "ameli-ngap-p-90-art-22-3",
-      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense",
+      "ameli-ngap-p-90-91-art-22-3-non-cumul"
     ],
     "valideParMedecin": null
   },
@@ -652,12 +717,13 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-crn",
       "ameli-tarifs-mg-p-20-crn",
-      "ameli-ngap-p-90-art-22-3"
+      "ameli-ngap-p-90-art-22-3",
+      "ameli-ngap-p-90-91-art-22-3-non-cumul"
     ],
     "valideParMedecin": null
   },
@@ -742,11 +808,12 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ngap-p-90-art-22-3-une-fois",
-      "ameli-ngap-p-77-art-16"
+      "ameli-ngap-p-77-art-16",
+      "ameli-ngap-p-90-91-art-22-3-non-cumul"
     ],
     "valideParMedecin": null
   },
@@ -783,7 +850,8 @@
       "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
       "ameli-tarifs-mg-p-2-vg",
       "ameli-ngap-p-90-art-22-3-une-fois",
-      "ameli-ngap-p-23-art-13-1"
+      "ameli-ngap-p-23-art-13-1",
+      "ameli-ngap-p-90-91-art-22-3-non-cumul"
     ],
     "valideParMedecin": null
   },
@@ -819,7 +887,8 @@
       "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
       "ameli-tarifs-mg-p-2-vg",
       "ameli-ngap-p-90-art-22-3",
-      "ameli-ngap-p-77-art-16"
+      "ameli-ngap-p-77-art-16",
+      "ameli-ngap-p-90-91-art-22-3-non-cumul"
     ],
     "valideParMedecin": null
   },
@@ -860,15 +929,16 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-crn",
       "ameli-tarifs-mg-p-20-crn",
       "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg",
       "ameli-tarifs-mg-p-14-meg",
       "ameli-memo-facturation-mg-p-1-meg",
-      "ameli-ngap-p-90-art-22-3"
+      "ameli-ngap-p-90-art-22-3",
+      "ameli-ngap-p-90-91-art-22-3-non-cumul"
     ],
     "valideParMedecin": null
   },
@@ -912,16 +982,17 @@
       "aVerifier": 2
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-crn",
       "ameli-tarifs-mg-p-20-crn",
       "ameli-ccam-annexe-24-p-44-deqp003",
       "ameli-ccam-complete-l-3983",
       "ameli-ngap-p-90-art-22-3",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
-      "ameli-ccam-livres-1-3-p-16-art-iii-2-urgence"
+      "ameli-ccam-livres-1-3-p-16-art-iii-2-urgence",
+      "ameli-ngap-p-90-91-art-22-3-non-cumul"
     ],
     "valideParMedecin": null
   },

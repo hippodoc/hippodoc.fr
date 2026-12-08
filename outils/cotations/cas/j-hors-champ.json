@@ -2,7 +2,7 @@
   {
     "id": "j1-drom",
     "titre": "Consultation en Guadeloupe : DROM, hors du champ de l’outil",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -45,9 +45,9 @@
     },
     "sources": [
       "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
-      "jo-convention-2024-06-04-p-122-art-74-30"
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g"
     ],
     "valideParMedecin": null
   },
@@ -213,11 +213,11 @@
   },
   {
     "id": "j2-mdd-2025",
-    "titre": "Visite justifiée un jour férié à 11 h, datée du 31 décembre 2025 (pendant de f9-visite-justifiee-ferie)",
+    "titre": "Visite justifiée le jour de Noël 2025 à 11 h (pendant de f9-visite-justifiee-ferie, le 1er janvier 2026)",
     "courant": false,
     "negatif": true,
     "reponses": {
-      "dateActe": "2025-12-31",
+      "dateActe": "2025-12-25",
       "lieu": "domicile",
       "rangDomicile": "premier",
       "garde": false,
@@ -269,11 +269,11 @@
   },
   {
     "id": "j2-crs-2025",
-    "titre": "Garde régulée au cabinet un vendredi de pont à 10 h, datée du 31 décembre 2025 (pendant de e4-garde-cabinet-pont)",
+    "titre": "Garde régulée au cabinet le vendredi 26 décembre 2025, lendemain de Noël, à 10 h (pendant de e4-garde-cabinet-pont)",
     "courant": false,
     "negatif": true,
     "reponses": {
-      "dateActe": "2025-12-31",
+      "dateActe": "2025-12-26",
       "lieu": "cabinet",
       "garde": true,
       "jour": "pont",
@@ -466,12 +466,39 @@
       "lignes": [],
       "total": 0,
       "nePasAjouter": [],
-      "aVerifier": 2
+      "aVerifier": 1
     },
     "sources": [
       "ameli-ngap-p-36-art-14-9-4-hors-presence",
       "ameli-ngap-p-37-art-14-9-4-non-cumul",
-      "ameli-ngap-p-40-art-14-9-6-derogation",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "j-sans-patient-te2-rqd-ecg",
+    "titre": "Sans le patient, téléexpertise donnée et demandée et un ECG cochés : un seul message",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "sans-patient",
+      "actes": [
+        "ecg",
+        "teleexpertise-donnee",
+        "teleexpertise-demandee"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-36-art-14-9-4-hors-presence",
+      "ameli-ngap-p-37-art-14-9-4-non-cumul",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3"
     ],
     "valideParMedecin": null

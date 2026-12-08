@@ -264,6 +264,15 @@
       "releveLe": "2026-12-07"
     },
     {
+      "id": "ameli-ngap-p-34-art-14-9-3-a-tcg",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 14.9.3, A, alinéa « Pour le médecin exerçant en secteur à tarif opposable… » et le premier tiret de sa liste, p. 34",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=34",
+      "extrait": "Pour le médecin exerçant en secteur à tarif opposable ou ayant adhéré à l’option pratique tarifaire maîtrisée ou en secteur à honoraires différents lorsque le tarif opposable est respecté : - Le généraliste ou spécialiste de médecine générale facture le code TCG",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-08"
+    },
+    {
       "id": "ameli-ngap-p-35-art-14-9-3-a-tc",
       "document": "ameli-ngap",
       "localisation": "Première partie, article 14.9.3, A, p. 35",

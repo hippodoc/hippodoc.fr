@@ -29,13 +29,13 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
-      "jo-convention-2024-06-04-p-122-art-74-30",
-      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
-      "ameli-tarifs-mg-p-14-mhp",
+      "ameli-ngap-p-91-art-22-4",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
-      "ameli-ngap-p-91-art-22-4"
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "ameli-tarifs-mg-p-14-mhp"
     ],
     "valideParMedecin": null
   },
@@ -70,9 +70,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
       "ameli-tarifs-mg-p-14-mhp",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
@@ -106,12 +106,12 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
-      "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-ngap-p-91-art-22-4",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
-      "ameli-ngap-p-24-art-14-nuit"
+      "jo-convention-2024-06-04-p-78-art-50-1-pdsa",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g"
     ],
     "valideParMedecin": null
   },
@@ -145,9 +145,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
       "ameli-tarifs-mg-p-14-mhp",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
@@ -180,9 +180,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ngap-p-91-art-22-4",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
       "ameli-ngap-p-24-art-14-nuit"
@@ -219,9 +219,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
       "ameli-tarifs-mg-p-14-mhp",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
@@ -259,13 +259,13 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
-      "jo-convention-2024-06-04-p-122-art-74-30",
-      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
-      "ameli-tarifs-mg-p-14-mhp",
+      "ameli-ngap-p-91-art-22-4",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
-      "ameli-ngap-p-91-art-22-4"
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "ameli-tarifs-mg-p-14-mhp"
     ],
     "valideParMedecin": null
   },
@@ -302,13 +302,13 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
-      "jo-convention-2024-06-04-p-122-art-74-30",
-      "jo-convention-2024-06-04-p-179-annexe-1-art-1-mn",
-      "ameli-tarifs-mg-p-22-mn",
       "ameli-ngap-p-24-art-14-nuit",
       "ameli-ngap-p-24-art-14-urgence",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-mn",
+      "ameli-tarifs-mg-p-22-mn",
       "jo-convention-2024-06-04-p-80-art-50-2-urgence"
     ],
     "valideParMedecin": null
@@ -346,9 +346,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-mm",
       "ameli-tarifs-mg-p-22-mm",
       "ameli-ngap-p-24-art-14-nuit",
@@ -388,9 +388,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-f",
       "ameli-tarifs-mg-p-22-23-f",
       "ameli-ngap-p-24-art-14-urgence",
@@ -431,9 +431,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
       "ameli-tarifs-mg-p-14-mhp",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
@@ -484,6 +484,7 @@
       "aVerifier": 2
     },
     "sources": [
+      "ameli-ngap-p-29-art-14-2-1",
       "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
       "ameli-tarifs-mg-p-2-vg",
       "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdn",
@@ -493,24 +494,21 @@
       "jo-convention-2024-06-04-p-188-annexe-1-art-2-ik-plaine",
       "jo-convention-2024-06-04-p-180-annexe-1-art-1-ik-plaine",
       "ameli-tarifs-mg-p-23-ik",
-      "ameli-ngap-p-29-art-14-2-1",
       "ameli-ngap-p-19-art-13-c",
       "ameli-ngap-p-19-art-13-c-mu-md",
       "ameli-ngap-p-19-art-13-c-1",
       "ameli-ngap-p-91-art-22-4",
-      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp"
     ],
     "valideParMedecin": null
   },
   {
     "id": "f8-visite-justifiee-0-6",
-    "titre": "Visite justifiée un mercredi à 3 h, sans urgence, même agglomération (date seule changée : 1er janvier 2026)",
+    "titre": "Visite justifiée le lundi 5 janvier 2026 à 3 h, sans urgence, même agglomération (pendant de j2-mdi-2025)",
     "courant": false,
     "negatif": false,
     "reponses": {
-      "dateActe": "2026-01-01",
+      "dateActe": "2026-01-05",
       "lieu": "domicile",
       "rangDomicile": "premier",
       "garde": false,
@@ -547,9 +545,7 @@
       "ameli-tarifs-mg-p-22-mdi",
       "ameli-ngap-p-29-art-14-2-1",
       "ameli-ngap-p-91-art-22-4",
-      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp"
     ],
     "valideParMedecin": null
   },
@@ -595,9 +591,7 @@
       "ameli-tarifs-mg-p-22-mdd",
       "ameli-ngap-p-29-art-14-2-1",
       "ameli-ngap-p-91-art-22-4",
-      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp"
     ],
     "valideParMedecin": null
   },
@@ -633,14 +627,12 @@
       "aVerifier": 0
     },
     "sources": [
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
       "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
       "ameli-tarifs-mg-p-2-vg",
       "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
-      "ameli-tarifs-mg-p-14-mhp",
-      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
-      "ameli-ngap-p-91-art-22-4",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-tarifs-mg-p-14-mhp"
     ],
     "valideParMedecin": null
   },
@@ -678,7 +670,8 @@
       ],
       "total": 65,
       "nePasAjouter": [
-        "MHP"
+        "MHP",
+        "IK"
       ],
       "aVerifier": 1
     },
@@ -690,9 +683,7 @@
       "ameli-ngap-p-29-art-14-2-3",
       "ameli-ngap-p-19-art-13-c",
       "ameli-ngap-p-19-art-13-c-mu-md",
-      "ameli-ngap-p-19-art-13-c-1",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-19-art-13-c-1"
     ],
     "valideParMedecin": null
   },
@@ -751,9 +742,7 @@
       "ameli-ngap-p-29-art-14-2-3",
       "ameli-ngap-p-19-art-13-c",
       "ameli-ngap-p-19-art-13-c-mu-md",
-      "ameli-ngap-p-19-art-13-c-1",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-19-art-13-c-1"
     ],
     "valideParMedecin": null
   },
@@ -791,16 +780,14 @@
     "sources": [
       "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
       "ameli-tarifs-mg-p-2-vg",
-      "ameli-ngap-p-29-art-14-2-3",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-29-art-14-2-3"
     ],
     "valideParMedecin": null
   },
   {
     "id": "f12-visite-justifiee-appel-avant-19h",
     "titre": "Visite justifiée à 22 h, demande reçue à 18 h : la visite seule, deux lectures",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-03",
@@ -829,14 +816,12 @@
       "aVerifier": 1
     },
     "sources": [
-      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
-      "ameli-tarifs-mg-p-2-vg",
       "ameli-ngap-p-29-art-14-2-1",
       "ameli-ngap-p-24-art-14-nuit",
       "ameli-ngap-p-91-art-22-4",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg"
     ],
     "valideParMedecin": null
   },
@@ -865,9 +850,9 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-180-annexe-1-art-1-note-3",
       "ameli-ngap-p-91-art-22-4",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
@@ -900,9 +885,9 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ngap-p-91-art-22-4",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
       "jo-convention-2024-06-04-p-78-art-50-1-cahier"
@@ -940,9 +925,7 @@
       "ameli-tarifs-mg-p-2-vg",
       "ameli-ngap-p-91-art-22-4",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
-      "jo-convention-2024-06-04-p-78-art-50-1-cahier",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "jo-convention-2024-06-04-p-78-art-50-1-cahier"
     ],
     "valideParMedecin": null
   },
@@ -1030,9 +1013,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
       "ameli-tarifs-mg-p-14-mhp",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
@@ -1105,9 +1088,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg",
       "ameli-tarifs-mg-p-14-meg",
       "ameli-memo-facturation-mg-p-1-meg",
@@ -1157,9 +1140,7 @@
       "ameli-tarifs-mg-p-2-vg",
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-mn",
       "ameli-tarifs-mg-p-22-mn",
-      "ameli-ngap-p-24-art-14-a-1",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-24-art-14-a-1"
     ],
     "valideParMedecin": null
   },
@@ -1229,9 +1210,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
       "ameli-tarifs-mg-p-14-mhp",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
@@ -1324,9 +1305,9 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
       "ameli-tarifs-mg-p-14-mhp",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
@@ -1370,9 +1351,9 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-mn",
       "ameli-tarifs-mg-p-22-mn",
       "jo-convention-2024-06-04-p-180-annexe-1-art-1-note-3",

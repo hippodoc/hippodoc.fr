@@ -27,9 +27,7 @@
       "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
       "ameli-tarifs-mg-p-2-vg",
       "ameli-ngap-p-77-art-16",
-      "ameli-ngap-p-23-art-13-1",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-23-art-13-1"
     ],
     "valideParMedecin": null
   },
@@ -61,11 +59,11 @@
       "aVerifier": 1
     },
     "sources": [
-      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
-      "ameli-tarifs-mg-p-2-vg",
+      "ameli-ngap-p-28-art-14-2",
       "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
       "ameli-tarifs-mg-p-23-id",
-      "ameli-ngap-p-28-art-14-2"
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg"
     ],
     "valideParMedecin": null
   },
@@ -100,15 +98,13 @@
       "aVerifier": 1
     },
     "sources": [
+      "ameli-ngap-p-28-art-14-2",
       "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
       "ameli-tarifs-mg-p-2-vg",
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
       "ameli-tarifs-mg-p-21-22-md",
       "ameli-memo-visites-longues-vsp-p-2-note",
-      "ameli-ngap-p-28-art-14-2",
-      "ameli-ngap-p-28-art-14-2-motif",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-28-art-14-2-motif"
     ],
     "valideParMedecin": null
   },
@@ -149,6 +145,9 @@
       "aVerifier": 2
     },
     "sources": [
+      "ameli-ngap-p-19-art-13-c",
+      "ameli-ngap-p-19-art-13-c-mu-md",
+      "ameli-ngap-p-19-art-13-c-1",
       "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
       "ameli-tarifs-mg-p-2-vg",
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
@@ -158,12 +157,7 @@
       "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
       "jo-convention-2024-06-04-p-180-annexe-1-art-1-ik-plaine",
       "ameli-tarifs-mg-p-23-ik",
-      "ameli-ngap-p-19-art-13-c",
-      "ameli-ngap-p-19-art-13-c-mu-md",
-      "ameli-ngap-p-19-art-13-c-1",
-      "ameli-ngap-p-28-art-14-2",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-28-art-14-2"
     ],
     "valideParMedecin": null
   },
@@ -208,9 +202,7 @@
       "ameli-ngap-p-19-art-13-c",
       "ameli-ngap-p-19-art-13-c-mu-md",
       "ameli-ngap-p-19-art-13-c-1",
-      "ameli-ngap-p-28-art-14-2",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-28-art-14-2"
     ],
     "valideParMedecin": null
   },
@@ -263,19 +255,17 @@
       "ameli-ngap-p-19-art-13-c",
       "ameli-ngap-p-19-art-13-c-mu-md",
       "ameli-ngap-p-19-art-13-c-1",
-      "ameli-ngap-p-28-art-14-2",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-28-art-14-2"
     ],
     "valideParMedecin": null
   },
   {
     "id": "b4-mdm-ikm-les-deux",
-    "titre": "Visite justifiée à 7 km, cabinet et domicile en zone de montagne (date seule changée : 1er janvier 2026)",
+    "titre": "Visite justifiée à 7 km, cabinet et domicile en zone de montagne (lundi 5 janvier 2026 ; pendant de j2-mdm-ikm-2025)",
     "courant": false,
     "negatif": false,
     "reponses": {
-      "dateActe": "2026-01-01",
+      "dateActe": "2026-01-05",
       "lieu": "domicile",
       "jour": "ouvre",
       "heure": "jour",
@@ -322,9 +312,7 @@
       "ameli-ngap-p-21-art-13-c-4",
       "ameli-ngap-p-19-art-13-c",
       "ameli-ngap-p-19-art-13-c-mu-md",
-      "ameli-ngap-p-19-art-13-c-1",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-19-art-13-c-1"
     ],
     "valideParMedecin": null
   },
@@ -382,9 +370,7 @@
       "ameli-ngap-p-21-art-13-c-4",
       "ameli-ngap-p-19-art-13-c",
       "ameli-ngap-p-19-art-13-c-mu-md",
-      "ameli-ngap-p-19-art-13-c-1",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-19-art-13-c-1"
     ],
     "valideParMedecin": null
   },
@@ -434,9 +420,7 @@
       "ameli-ngap-p-21-art-13-c-4",
       "ameli-ngap-p-19-art-13-c",
       "ameli-ngap-p-19-art-13-c-mu-md",
-      "ameli-ngap-p-19-art-13-c-1",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-19-art-13-c-1"
     ],
     "valideParMedecin": null
   },
@@ -493,9 +477,7 @@
       "ameli-ngap-p-21-art-13-c-4",
       "ameli-ngap-p-19-art-13-c",
       "ameli-ngap-p-19-art-13-c-mu-md",
-      "ameli-ngap-p-19-art-13-c-1",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-19-art-13-c-1"
     ],
     "valideParMedecin": null
   },
@@ -548,9 +530,7 @@
       "ameli-ngap-p-25-art-14-1",
       "ameli-ngap-p-19-art-13-c",
       "ameli-ngap-p-19-art-13-c-mu-md",
-      "ameli-ngap-p-19-art-13-c-1",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-19-art-13-c-1"
     ],
     "valideParMedecin": null
   },
@@ -605,9 +585,7 @@
       "ameli-ngap-p-29-art-14-2-3",
       "ameli-ngap-p-19-art-13-c",
       "ameli-ngap-p-19-art-13-c-mu-md",
-      "ameli-ngap-p-19-art-13-c-1",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-19-art-13-c-1"
     ],
     "valideParMedecin": null
   },
@@ -663,9 +641,7 @@
       "ameli-ngap-p-29-art-14-2-3",
       "ameli-ngap-p-19-art-13-c",
       "ameli-ngap-p-19-art-13-c-mu-md",
-      "ameli-ngap-p-19-art-13-c-1",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-19-art-13-c-1"
     ],
     "valideParMedecin": null
   },
@@ -702,9 +678,7 @@
     "sources": [
       "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
       "ameli-tarifs-mg-p-2-vg",
-      "ameli-ngap-p-29-art-14-2-3",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-29-art-14-2-3"
     ],
     "valideParMedecin": null
   },
@@ -736,10 +710,10 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-77-art-16",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
-      "ameli-ngap-p-77-art-16"
+      "ameli-tarifs-mg-p-2-g"
     ],
     "valideParMedecin": null
   },
@@ -805,9 +779,7 @@
       "ameli-tarifs-mg-p-21-22-md",
       "ameli-memo-visites-longues-vsp-p-2-note",
       "ameli-ngap-p-29-art-14-2-4",
-      "ameli-ngap-p-23-art-13-1",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-23-art-13-1"
     ],
     "valideParMedecin": null
   },
@@ -889,9 +861,7 @@
       "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg",
       "ameli-tarifs-mg-p-14-meg",
       "ameli-memo-facturation-mg-p-1-meg",
-      "ameli-ngap-p-31-art-14-7",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-31-art-14-7"
     ],
     "valideParMedecin": null
   },
@@ -987,9 +957,7 @@
       "ameli-ccam-annexe-24-p-44-deqp003",
       "ameli-ccam-complete-l-3983",
       "ameli-ngap-p-29-art-14-2-2",
-      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3"
     ],
     "valideParMedecin": null
   },
@@ -1031,6 +999,7 @@
       "aVerifier": 3
     },
     "sources": [
+      "ameli-ngap-p-43-art-15-2-3-a",
       "ameli-memo-facturation-mg-p-7-vl-vsp",
       "ameli-tarifs-mg-p-8-vl",
       "jo-convention-2024-06-04-p-176-annexe-1-art-1-vl",
@@ -1038,7 +1007,6 @@
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
       "ameli-tarifs-mg-p-21-22-md",
       "ameli-memo-visites-longues-vsp-p-2-note",
-      "ameli-ngap-p-43-art-15-2-3-a",
       "jo-convention-2024-06-04-p-9-art-10-4",
       "ameli-ngap-p-44-art-15-2-3-coordination"
     ],
@@ -1077,7 +1045,7 @@
         "ID",
         "MCG"
       ],
-      "aVerifier": 4
+      "aVerifier": 3
     },
     "sources": [
       "ameli-memo-facturation-mg-p-7-vl-vsp",
@@ -1088,7 +1056,6 @@
       "jo-convention-2024-06-04-p-9-art-10-4",
       "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
       "ameli-tarifs-mg-p-23-id",
-      "ameli-ngap-p-48-art-15-2-5",
       "ameli-ngap-p-44-art-15-2-3-coordination"
     ],
     "valideParMedecin": null
@@ -1313,9 +1280,7 @@
       "ameli-tarifs-mg-p-21-22-md",
       "ameli-memo-visites-longues-vsp-p-2-note",
       "ameli-ngap-p-43-art-15-2-3-b",
-      "jo-convention-2024-06-04-p-9-art-10-4",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "jo-convention-2024-06-04-p-9-art-10-4"
     ],
     "valideParMedecin": null
   },
@@ -1362,7 +1327,7 @@
   },
   {
     "id": "b18-msh-domicile",
-    "titre": "Visite justifiée de ton patient de 70 ans sorti il y a 20 jours d’une hospitalisation pour une chirurgie, secteur 1",
+    "titre": "Visite justifiée de ton patient de 70 ans, polypathologique, à l’autonomie altérée et suivi avec une infirmière, sorti il y a 20 jours d’un séjour avec chirurgie (et complications), secteur 1",
     "courant": false,
     "negatif": false,
     "reponses": {
@@ -1413,9 +1378,7 @@
       "ameli-tarifs-mg-p-16-msh",
       "ameli-ngap-p-52-53-art-15-5-b",
       "ameli-ngap-p-51-art-15-5-un-sejour",
-      "jo-convention-2024-06-04-p-9-art-10-4",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "jo-convention-2024-06-04-p-9-art-10-4"
     ],
     "valideParMedecin": null
   },
@@ -1472,9 +1435,7 @@
       "ameli-tarifs-mg-p-15-16-mic",
       "ameli-ngap-p-52-art-15-5-a",
       "ameli-ngap-p-51-art-15-5-un-sejour",
-      "jo-convention-2024-06-04-p-9-art-10-4",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "jo-convention-2024-06-04-p-9-art-10-4"
     ],
     "valideParMedecin": null
   },
@@ -1509,15 +1470,13 @@
       "aVerifier": 1
     },
     "sources": [
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2",
       "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
       "ameli-tarifs-mg-p-2-vg",
       "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdd",
       "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
       "jo-convention-2024-06-04-p-81-art-50-3",
-      "ameli-tarifs-mg-p-22-mdd",
-      "jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-tarifs-mg-p-22-mdd"
     ],
     "valideParMedecin": null
   },
@@ -1560,9 +1519,7 @@
       "ameli-tarifs-mg-p-21-22-md",
       "ameli-memo-visites-longues-vsp-p-2-note",
       "ameli-ngap-p-91-art-22-4",
-      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp"
     ],
     "valideParMedecin": null
   },
@@ -1735,9 +1692,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ngap-p-229-annexe-2-vl"
     ],
     "valideParMedecin": null
@@ -1772,9 +1729,9 @@
       "aVerifier": 0
     },
     "sources": [
-      "ameli-memo-facturation-mg-p-1-g",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g",
       "ameli-ngap-p-229-annexe-2-vsp",
       "ameli-ngap-p-43-art-15-2-3-b"
     ],
@@ -1823,9 +1780,55 @@
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
       "ameli-tarifs-mg-p-21-22-md",
       "ameli-memo-visites-longues-vsp-p-2-note",
-      "ameli-ngap-p-74-art-15-9-b-mis",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "ameli-ngap-p-74-art-15-9-b-mis"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b26-mis-domicile-s2",
+    "titre": "Visite justifiée qui suit l’annonce d’un cancer, secteur 2 sans OPTAM : pas de MIS (secteur)",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "relation": "mt",
+      "actes": [
+        "annonce"
+      ],
+      "annonceMotif": "mis",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [
+        "MIS"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ngap-p-72-art-15-9-b-secteur",
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "ameli-ngap-p-74-art-15-9-b-mis"
     ],
     "valideParMedecin": null
   },
@@ -1870,9 +1873,7 @@
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
       "ameli-tarifs-mg-p-21-22-md",
       "ameli-memo-visites-longues-vsp-p-2-note",
-      "jo-convention-2024-06-04-p-78-art-49-4-mut",
-      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id"
+      "jo-convention-2024-06-04-p-78-art-49-4-mut"
     ],
     "valideParMedecin": null
   },

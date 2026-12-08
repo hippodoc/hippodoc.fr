@@ -25,16 +25,18 @@
       "aVerifier": 1
     },
     "sources": [
+      "ameli-ngap-p-34-art-14-9-3-a-tcg",
       "ameli-memo-telemedecine-p-1-tcg",
-      "ameli-ngap-p-35-art-14-9-3-a-tc",
+      "ameli-tarifs-mg-p-6-tcg",
       "jo-convention-2024-06-04-p-134-art-87-3",
+      "jo-convention-2024-06-04-p-134-art-87-3-2",
       "ameli-ngap-p-34-art-14-9-3-a-territorialite"
     ],
     "valideParMedecin": null
   },
   {
     "id": "c2-tc-oriente",
-    "titre": "Téléconsultation d’un patient orienté par son médecin traitant",
+    "titre": "Téléconsultation d’un patient orienté par son médecin traitant (sans plan de soins ni retour écrit : pas de MCG)",
     "courant": true,
     "negatif": false,
     "reponses": {
@@ -58,9 +60,11 @@
       "aVerifier": 2
     },
     "sources": [
-      "ameli-memo-telemedecine-p-1-tcg",
-      "ameli-ngap-p-35-art-14-9-3-a-tc",
       "jo-convention-2024-06-04-p-134-art-87-3",
+      "ameli-ngap-p-34-art-14-9-3-a-tcg",
+      "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
+      "jo-convention-2024-06-04-p-134-art-87-3-2",
       "ameli-ngap-p-34-art-14-9-3-a-territorialite",
       "jo-convention-2024-06-04-p-135-136-art-87-7"
     ],
@@ -93,6 +97,7 @@
     },
     "sources": [
       "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
       "jo-convention-2024-06-04-p-134-135-art-87-4",
       "ameli-ngap-p-34-art-14-9-3-a-territorialite",
       "jo-convention-2024-06-04-p-135-136-art-87-7"
@@ -182,11 +187,14 @@
       "aVerifier": 1
     },
     "sources": [
+      "ameli-memo-telemedecine-p-1-meg",
+      "ameli-ngap-p-34-art-14-9-3-a-tcg",
       "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
       "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg",
       "ameli-tarifs-mg-p-14-meg",
       "ameli-memo-facturation-mg-p-1-meg",
-      "ameli-memo-telemedecine-p-1-meg",
+      "jo-convention-2024-06-04-p-134-art-87-3-2",
       "ameli-ngap-p-34-art-14-9-3-a-territorialite"
     ],
     "valideParMedecin": null
@@ -224,6 +232,7 @@
     },
     "sources": [
       "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
       "jo-convention-2024-06-04-p-172-annexe-1-art-1-mop",
       "ameli-tarifs-mg-p-14-15-mop",
       "ameli-tarifs-mg-p-24-note-6",
@@ -265,6 +274,7 @@
     },
     "sources": [
       "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
       "jo-convention-2024-06-04-p-173-annexe-1-art-1-mcg",
       "ameli-tarifs-mg-p-15-mcg",
       "ameli-ngap-p-35-art-14-9-3-a-majorations",
@@ -306,6 +316,7 @@
     },
     "sources": [
       "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
       "jo-convention-2024-06-04-p-180-annexe-1-art-1-snp",
       "ameli-tarifs-mg-p-23-snp",
       "ameli-ngap-p-35-art-14-9-3-a-majorations",
@@ -348,6 +359,7 @@
     },
     "sources": [
       "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
       "ameli-memo-telemedecine-p-1-consultations-complexes",
       "ameli-ngap-p-34-art-14-9-3-a-territorialite"
     ],
@@ -385,6 +397,7 @@
     },
     "sources": [
       "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
       "ameli-memo-telemedecine-p-1-consultations-complexes",
       "ameli-ngap-p-34-art-14-9-3-a-territorialite"
     ],
@@ -413,7 +426,7 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-ngap-p-35-art-14-9-3-a-tc",
+      "ameli-ngap-p-34-art-14-9-3-a-tcg",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3"
     ],
     "valideParMedecin": null
@@ -449,6 +462,7 @@
     },
     "sources": [
       "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
       "ameli-ngap-p-36-art-14-9-4-hors-presence",
       "ameli-ngap-p-37-art-14-9-4-non-cumul",
       "ameli-ngap-p-34-art-14-9-3-a-territorialite"
@@ -488,6 +502,7 @@
     },
     "sources": [
       "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
       "jo-convention-2024-06-04-p-172-annexe-1-art-1-rqd",
       "ameli-tarifs-mg-p-7-rqd",
       "ameli-ngap-p-40-art-14-9-6-derogation",
@@ -521,14 +536,13 @@
       ],
       "total": 25,
       "nePasAjouter": [],
-      "aVerifier": 3
+      "aVerifier": 2
     },
     "sources": [
       "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
       "jo-decision-uncam-2024-10-29-art-7-viii-b",
-      "ameli-ngap-p-34-art-14-9-3-a-territorialite",
-      "ameli-ngap-p-48-art-15-2-5",
-      "jo-convention-2024-06-04-p-9-art-10-4"
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite"
     ],
     "valideParMedecin": null
   },
@@ -564,12 +578,14 @@
       "aVerifier": 1
     },
     "sources": [
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-ngap-p-35-art-14-9-3-a-majorations",
+      "ameli-ngap-p-34-art-14-9-3-a-tcg",
       "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
       "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
       "ameli-tarifs-mg-p-14-mhp",
-      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
-      "ameli-ngap-p-91-art-22-4",
-      "ameli-ngap-p-35-art-14-9-3-a-majorations",
       "ameli-memo-telemedecine-p-1-urgence",
       "ameli-ngap-p-34-art-14-9-3-a-territorialite"
     ],
@@ -607,6 +623,7 @@
     },
     "sources": [
       "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
       "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
       "ameli-tarifs-mg-p-14-mhp",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
@@ -646,6 +663,7 @@
     },
     "sources": [
       "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
       "ameli-ngap-p-91-art-22-4",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
       "ameli-ngap-p-90-art-22-3",
@@ -679,6 +697,7 @@
     },
     "sources": [
       "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
       "ameli-ngap-p-91-art-22-4",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
       "jo-convention-2024-06-04-p-78-art-50-1-cahier",
@@ -688,11 +707,11 @@
   },
   {
     "id": "c11-tc-mut",
-    "titre": "Téléconsultation de ton patient, que tu adresses à un spécialiste sous 4 jours (date seule changée : 1er janvier 2026)",
+    "titre": "Téléconsultation de ton patient, que tu adresses à un spécialiste sous 4 jours (lundi 5 janvier 2026 ; pendant de j2-mut-2025)",
     "courant": false,
     "negatif": false,
     "reponses": {
-      "dateActe": "2026-01-01",
+      "dateActe": "2026-01-05",
       "lieu": "teleconsultation",
       "jour": "ouvre",
       "heure": "jour",
@@ -719,11 +738,13 @@
     },
     "sources": [
       "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
       "jo-convention-2024-06-04-p-187-annexe-1-art-2-mut",
       "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
       "jo-convention-2024-06-04-p-78-art-49-4-mut",
       "ameli-tarifs-mg-p-15-mut",
       "ameli-ngap-p-35-art-14-9-3-a-majorations",
+      "jo-convention-2024-06-04-p-78-art-49-4-correspondant",
       "ameli-ngap-p-34-art-14-9-3-a-territorialite",
       "jo-convention-2024-06-04-p-9-art-10-4"
     ],
@@ -761,6 +782,7 @@
     },
     "sources": [
       "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
       "jo-convention-2024-06-04-p-187-annexe-1-art-2-mcu",
       "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
       "jo-convention-2024-06-04-p-78-art-49-4-mcu",
@@ -803,6 +825,7 @@
     },
     "sources": [
       "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
       "ameli-ngap-p-229-annexe-2-vl",
       "ameli-ngap-p-34-art-14-9-3-a-territorialite"
     ],
