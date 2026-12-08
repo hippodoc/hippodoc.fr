@@ -104088,6 +104088,10 @@ export const BASE: Base = {
           {
             "q": "actes",
             "contient": "annonce"
+          },
+          {
+            "q": "annonceMotif",
+            "egal": "mis"
           }
         ]
       },
@@ -105873,6 +105877,10 @@ export const BASE: Base = {
           {
             "q": "actes",
             "contient": "annonce"
+          },
+          {
+            "q": "annonceMotif",
+            "egal": "piv"
           }
         ]
       },
