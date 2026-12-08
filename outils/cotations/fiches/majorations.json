@@ -625,6 +625,794 @@
       ]
     },
     {
+      "id": "ajout-mop-une-lecture",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "code": "MOP",
+      "raison": "Une seule lecture : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5",
+        "ameli-tarifs-mg-p-24-note-6"
+      ]
+    },
+    {
+      "id": "ajout-mop-domicile-une-lecture",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "a-preciser",
+                  "premier",
+                  "famille",
+                  "etablissement",
+                  "etablissement-au-dela"
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "code": "MOP",
+      "raison": "Une seule lecture : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5",
+        "ameli-tarifs-mg-p-24-note-6"
+      ]
+    },
+    {
+      "id": "ajout-mop-teleconsultation-une-lecture",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "code": "MOP",
+      "raison": "Une seule lecture : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5",
+        "ameli-tarifs-mg-p-24-note-6"
+      ]
+    },
+    {
+      "id": "exclusion-g-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "exclusion-vg-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "VG",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "exclusion-tcg-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "TCG",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "exclusion-imt-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "IMT",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "exclusion-mph-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MPH",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "exclusion-vl-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "VL",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "exclusion-vsp-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "VSP",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "exclusion-gl1-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "GL1",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "exclusion-gl2-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "GL2",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "exclusion-gl3-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "GL3",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-mop-secteur-2",
       "type": "ne-pas-ajouter",
       "si": {
@@ -796,6 +1584,63 @@
           {
             "q": "relation",
             "egal": "mt"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "GL1"
+                },
+                {
+                  "ligne": "GL2"
+                },
+                {
+                  "ligne": "GL3"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                },
+                {
+                  "ligne": "MSH"
+                },
+                {
+                  "ligne": "MIC"
+                },
+                {
+                  "ligne": "MRT"
+                },
+                {
+                  "ligne": "MUT"
+                },
+                {
+                  "q": "actes",
+                  "contient": "apres-hospit"
+                },
+                {
+                  "q": "actes",
+                  "contient": "deprescription"
+                },
+                {
+                  "q": "actes",
+                  "contient": "dossier"
+                },
+                {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                },
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "actes",
+                  "contient": "adressage-4j"
+                }
+              ]
+            }
           }
         ]
       },
@@ -2265,13 +3110,14 @@
       "si": {
         "ligne": "MUT"
       },
-      "raison": "MUT : adressage à un autre spécialiste pour une intervention dans les 4 jours ouvrés, au tarif opposable.",
+      "raison": "MUT : adressage à un autre spécialiste pour une intervention dans les 4 jours ouvrés, au tarif opposable. La convention le précise : « La prise en charge par le médecin correspondant sollicité par le médecin traitant doit intervenir dans les 4 jours ouvrés suivants l’adressage » (article 49-4).",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
         "ameli-ngap-p-27-28-art-14-1-6",
-        "jo-convention-2024-06-04-p-78-art-49-4-mut"
+        "jo-convention-2024-06-04-p-78-art-49-4-mut",
+        "jo-convention-2024-06-04-p-78-art-49-4-correspondant"
       ]
     },
     {
@@ -3960,7 +4806,10 @@
         "tous": [
           {
             "q": "lieu",
-            "egal": "cabinet"
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
           },
           {
             "q": "actes",
@@ -3978,6 +4827,7 @@
       },
       "code": "MIS",
       "raison": "Code MTX : secteur 1 ou OPTAM seulement",
+      "priorite": 1,
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -4119,7 +4969,10 @@
         "tous": [
           {
             "q": "lieu",
-            "egal": "cabinet"
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
           },
           {
             "q": "actes",
@@ -4137,6 +4990,7 @@
       },
       "code": "PIV",
       "raison": "Code MTX : secteur 1 ou OPTAM seulement",
+      "priorite": 1,
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -5321,6 +6175,84 @@
           {
             "q": "actes",
             "contient": "teleexpertise-demandee"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "ecg"
+                },
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "diu"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "examen-enfant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "apres-hospit"
+                },
+                {
+                  "q": "actes",
+                  "contient": "deprescription"
+                },
+                {
+                  "q": "actes",
+                  "contient": "dossier"
+                },
+                {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                },
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "actes",
+                  "contient": "imt"
+                },
+                {
+                  "q": "actes",
+                  "contient": "ccp"
+                },
+                {
+                  "q": "actes",
+                  "contient": "annonce"
+                },
+                {
+                  "q": "actes",
+                  "contient": "adressage-4j"
+                }
+              ]
+            }
           }
         ]
       },
@@ -5436,16 +6368,8 @@
             "egal": "sans-patient"
           },
           {
-            "non": {
-              "q": "actes",
-              "contient": "teleexpertise-donnee"
-            }
-          },
-          {
-            "non": {
-              "q": "actes",
-              "contient": "teleexpertise-demandee"
-            }
+            "q": "actes",
+            "egal": []
           }
         ]
       },

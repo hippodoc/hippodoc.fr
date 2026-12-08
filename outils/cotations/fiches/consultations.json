@@ -1931,10 +1931,12 @@
       "si": {
         "ligne": "TCG"
       },
-      "raison": "Es-tu sur le même territoire que le patient ? Sinon, la convention l'exige sauf : patient orienté par le SAS après l'échec d'un rendez-vous en présentiel sur le territoire ; ou, toutes ensemble, patient d'une zone d'intervention prioritaire, sans organisation territoriale de télémédecine, et sans médecin traitant désigné.",
+      "raison": "Alternance et territoire, deux principes cumulatifs de la prise en charge (convention, article 87-3) : le suivi de ce patient alterne-t-il consultations au cabinet et téléconsultations ? Es-tu sur le même territoire que lui ? Sinon, la convention l'exige sauf : patient orienté par le SAS après l'échec d'un rendez-vous en présentiel sur le territoire ; ou, toutes ensemble, patient d'une zone d'intervention prioritaire, sans organisation territoriale de télémédecine, et sans médecin traitant désigné.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3",
+        "jo-convention-2024-06-04-p-134-art-87-3-2",
         "ameli-ngap-p-34-art-14-9-3-a-territorialite",
         "jo-convention-2024-06-04-p-135-art-87-6"
       ]

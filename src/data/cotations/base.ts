@@ -71,7 +71,7 @@ export const BASE: Base = {
     },
     {
       "id": "rangDomicile",
-      "libelle": "Ce patient est…",
+      "libelle": "Lors de ce déplacement, ce patient est…",
       "type": "choix",
       "options": [
         {
@@ -4473,6 +4473,10 @@ export const BASE: Base = {
             "egal": true
           },
           {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
             "q": "memeAgglomeration",
             "egal": false
           },
@@ -6500,6 +6504,10 @@ export const BASE: Base = {
           },
           {
             "q": "garde",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
             "egal": true
           },
           {
@@ -13444,6 +13452,75 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-mop-domicile-une-lecture",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "a-preciser",
+                  "premier",
+                  "famille",
+                  "etablissement",
+                  "etablissement-au-dela"
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "code": "MOP",
+      "raison": "Une seule lecture : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5",
+        "ameli-tarifs-mg-p-24-note-6"
+      ]
+    },
+    {
       "id": "ajout-mop-teleconsultation",
       "type": "ajout",
       "si": {
@@ -13487,6 +13564,135 @@ export const BASE: Base = {
       },
       "code": "MOP",
       "raison": "Plus de 80 ans, sans médecin traitant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5",
+        "ameli-tarifs-mg-p-24-note-6"
+      ]
+    },
+    {
+      "id": "ajout-mop-teleconsultation-une-lecture",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "code": "MOP",
+      "raison": "Une seule lecture : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5",
+        "ameli-tarifs-mg-p-24-note-6"
+      ]
+    },
+    {
+      "id": "ajout-mop-une-lecture",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "code": "MOP",
+      "raison": "Une seule lecture : voir « À vérifier »",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -22197,6 +22403,65 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-g-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
       "id": "exclusion-g-qzja002",
       "type": "exclusion",
       "si": {
@@ -22493,6 +22758,65 @@ export const BASE: Base = {
       "sources": [
         "jo-decision-uncam-2024-10-29-art-7-viii-a",
         "ameli-memo-facturation-mg-p-6-gl1"
+      ]
+    },
+    {
+      "id": "exclusion-gl1-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "GL1",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
       ]
     },
     {
@@ -22919,6 +23243,65 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-gl2-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "GL2",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
       "id": "exclusion-gl2-mzhb002",
       "type": "exclusion",
       "si": {
@@ -23130,6 +23513,65 @@ export const BASE: Base = {
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-gl3-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "GL3",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
       ]
     },
     {
@@ -25149,6 +25591,65 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-72-art-15-9-b-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-imt-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "IMT",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
       ]
     },
     {
@@ -41262,6 +41763,65 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-72-art-15-9-b-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-mph-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MPH",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
       ]
     },
     {
@@ -87749,6 +88309,124 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-tcg-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "TCG",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "exclusion-vg-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "VG",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
       "id": "exclusion-vg-mzhb002-domicile-s2",
       "type": "exclusion",
       "si": {
@@ -88006,6 +88684,65 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
         "ameli-ngap-p-67-art-15-9-a-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-vl-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "VL",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
       ]
     },
     {
@@ -88384,6 +89121,65 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
         "ameli-ngap-p-67-art-15-9-a-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-vsp-mop-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "relation",
+                    "dans": [
+                      "sans-mt",
+                      "autre-mt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "81-plus"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "autre-mt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "VSP",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5"
       ]
     },
     {
@@ -94714,6 +95510,2553 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "hors-champ-p27-crd-implant",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "implant"
+          },
+          {
+            "q": "implantGeste",
+            "egal": "ablation-changement"
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ccp"
+            }
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRD : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRD compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRD. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-crd-spirometrie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "q": "spiroBpco",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRD : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRD compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRD. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-crd-suture",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "suture"
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "3-10"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "plus-10"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-face"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "moins-3"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "profonde-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "moins-3"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "profonde-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "3-10"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRD : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRD compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRD. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-crm-implant",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "implant"
+          },
+          {
+            "q": "implantGeste",
+            "egal": "ablation-changement"
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ccp"
+            }
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRM : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRM compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRM. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-crm-spirometrie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "q": "spiroBpco",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRM : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRM compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRM. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-crm-suture",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "suture"
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "3-10"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "plus-10"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-face"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "moins-3"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-face"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "3-10"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-face"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "plus-10"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "profonde-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "moins-3"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "profonde-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "3-10"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "profonde-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "plus-10"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "profonde-face"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "moins-3"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "profonde-main"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRM : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRM compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRM. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-crn-implant",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "implant"
+          },
+          {
+            "q": "implantGeste",
+            "egal": "ablation-changement"
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ccp"
+            }
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRN : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRN compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRN. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-crn-spirometrie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "q": "spiroBpco",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRN : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRN compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRN. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-crn-suture",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "suture"
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "3-10"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "plus-10"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-face"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "moins-3"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-face"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "3-10"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-face"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "plus-10"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "profonde-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "moins-3"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "profonde-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "3-10"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "profonde-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "plus-10"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "profonde-face"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "moins-3"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "profonde-main"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRN : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRN compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRN. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-crs-implant",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "samedi-aprem",
+                      "pont"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "implant"
+          },
+          {
+            "q": "implantGeste",
+            "egal": "ablation-changement"
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ccp"
+            }
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRS : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRS compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRS. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-crs-spirometrie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "samedi-aprem",
+                      "pont"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "q": "spiroBpco",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRS : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRS compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRS. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-crs-suture",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "samedi-aprem",
+                      "pont"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "suture"
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "3-10"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "plus-10"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-face"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "moins-3"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "profonde-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "moins-3"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "profonde-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "3-10"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRS : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRS compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRS. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mcu-implant",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "implant"
+          },
+          {
+            "q": "implantGeste",
+            "egal": "ablation-changement"
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ccp"
+            }
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MCU : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MCU compte dans les honoraires de G, son article ne disant pas « en sus » : G et MCU. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mcu-spirometrie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "q": "spiroBpco",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MCU : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MCU compte dans les honoraires de G, son article ne disant pas « en sus » : G et MCU. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mcu-suture",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "suture"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-ailleurs"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "3-10"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-face"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "moins-3"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MCU : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MCU compte dans les honoraires de G, son article ne disant pas « en sus » : G et MCU. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-soir-spirometrie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "q": "spiroBpco",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "adressage-4j"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "secteur",
+                            "egal": "s2"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MHP : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MHP compte dans les honoraires de G, son article ne disant pas « en sus » : G et MHP. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-soir-suture",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "suture"
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-face"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "moins-3"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MHP : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MHP compte dans les honoraires de G, son article ne disant pas « en sus » : G et MHP. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-soir-urgence-appel-avant-19h-spirometrie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "q": "spiroBpco",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "adressage-4j"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "secteur",
+                            "egal": "s2"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MHP : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MHP compte dans les honoraires de G, son article ne disant pas « en sus » : G et MHP. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-soir-urgence-appel-avant-19h-suture",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "suture"
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-face"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "moins-3"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MHP : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MHP compte dans les honoraires de G, son article ne disant pas « en sus » : G et MHP. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-spirometrie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "20-21",
+                          "21-24",
+                          "6-8"
+                        ]
+                      },
+                      {
+                        "non": {
+                          "tous": [
+                            {
+                              "q": "jour",
+                              "dans": [
+                                "ouvre",
+                                "samedi-matin"
+                              ]
+                            },
+                            {
+                              "q": "heure",
+                              "egal": "20-21"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "non": {
+                          "q": "jour",
+                          "egal": "dimanche-ferie"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "heure",
+                        "egal": "0-6"
+                      },
+                      {
+                        "non": {
+                          "q": "jour",
+                          "egal": "dimanche-ferie"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "jour",
+                        "egal": "dimanche-ferie"
+                      },
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "jour",
+                          "19-20"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "jour",
+                        "egal": "dimanche-ferie"
+                      },
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "20-21",
+                          "21-24",
+                          "0-6",
+                          "6-8"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              }
+            ]
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "q": "spiroBpco",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "adressage-4j"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "secteur",
+                            "egal": "s2"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MHP : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MHP compte dans les honoraires de G, son article ne disant pas « en sus » : G et MHP. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-suture",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "20-21",
+                          "21-24",
+                          "6-8"
+                        ]
+                      },
+                      {
+                        "non": {
+                          "tous": [
+                            {
+                              "q": "jour",
+                              "dans": [
+                                "ouvre",
+                                "samedi-matin"
+                              ]
+                            },
+                            {
+                              "q": "heure",
+                              "egal": "20-21"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "non": {
+                          "q": "jour",
+                          "egal": "dimanche-ferie"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "heure",
+                        "egal": "0-6"
+                      },
+                      {
+                        "non": {
+                          "q": "jour",
+                          "egal": "dimanche-ferie"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "jour",
+                        "egal": "dimanche-ferie"
+                      },
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "jour",
+                          "19-20"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "jour",
+                        "egal": "dimanche-ferie"
+                      },
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "20-21",
+                          "21-24",
+                          "0-6",
+                          "6-8"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              }
+            ]
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "suture"
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-face"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "moins-3"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MHP : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MHP compte dans les honoraires de G, son article ne disant pas « en sus » : G et MHP. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-urgence-appel-avant-19h-spirometrie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "20-21",
+                          "21-24",
+                          "6-8"
+                        ]
+                      },
+                      {
+                        "non": {
+                          "tous": [
+                            {
+                              "q": "jour",
+                              "dans": [
+                                "ouvre",
+                                "samedi-matin"
+                              ]
+                            },
+                            {
+                              "q": "heure",
+                              "egal": "20-21"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "non": {
+                          "q": "jour",
+                          "egal": "dimanche-ferie"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "heure",
+                        "egal": "0-6"
+                      },
+                      {
+                        "non": {
+                          "q": "jour",
+                          "egal": "dimanche-ferie"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "jour",
+                        "egal": "dimanche-ferie"
+                      },
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "jour",
+                          "19-20"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "jour",
+                        "egal": "dimanche-ferie"
+                      },
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "20-21",
+                          "21-24",
+                          "0-6",
+                          "6-8"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              }
+            ]
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "non": {
+              "q": "jour",
+              "egal": "dimanche-ferie"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "q": "spiroBpco",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "adressage-4j"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "secteur",
+                            "egal": "s2"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MHP : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MHP compte dans les honoraires de G, son article ne disant pas « en sus » : G et MHP. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-urgence-appel-avant-19h-suture",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "20-21",
+                          "21-24",
+                          "6-8"
+                        ]
+                      },
+                      {
+                        "non": {
+                          "tous": [
+                            {
+                              "q": "jour",
+                              "dans": [
+                                "ouvre",
+                                "samedi-matin"
+                              ]
+                            },
+                            {
+                              "q": "heure",
+                              "egal": "20-21"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "non": {
+                          "q": "jour",
+                          "egal": "dimanche-ferie"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "heure",
+                        "egal": "0-6"
+                      },
+                      {
+                        "non": {
+                          "q": "jour",
+                          "egal": "dimanche-ferie"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "jour",
+                        "egal": "dimanche-ferie"
+                      },
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "jour",
+                          "19-20"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "jour",
+                        "egal": "dimanche-ferie"
+                      },
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "20-21",
+                          "21-24",
+                          "0-6",
+                          "6-8"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              }
+            ]
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "non": {
+              "q": "jour",
+              "egal": "dimanche-ferie"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "suture"
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-face"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "moins-3"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MHP : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MHP compte dans les honoraires de G, son article ne disant pas « en sus » : G et MHP. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mut-samedi-suture",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "dans": [
+                        "jour",
+                        "19-20"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "q": "garde",
+                "egal": false
+              }
+            ]
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "samedi-aprem",
+              "pont"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "suture"
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-face"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "moins-3"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MUT : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MUT compte dans les honoraires de G, son article ne disant pas « en sus » : G et MUT. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mut-suture",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "suture"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "plaie",
+                    "egal": "superficielle-face"
+                  },
+                  {
+                    "q": "plaieLongueur",
+                    "egal": "moins-3"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MUT : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MUT compte dans les honoraires de G, son article ne disant pas « en sus » : G et MUT. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
       "id": "hors-champ-patient-suivant-urgence",
       "type": "hors-champ",
       "si": {
@@ -95071,16 +98414,8 @@ export const BASE: Base = {
             "egal": "sans-patient"
           },
           {
-            "non": {
-              "q": "actes",
-              "contient": "teleexpertise-donnee"
-            }
-          },
-          {
-            "non": {
-              "q": "actes",
-              "contient": "teleexpertise-demandee"
-            }
+            "q": "actes",
+            "egal": []
           }
         ]
       },
@@ -95711,6 +99046,84 @@ export const BASE: Base = {
           {
             "q": "actes",
             "contient": "teleexpertise-demandee"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "ecg"
+                },
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "diu"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "examen-enfant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "apres-hospit"
+                },
+                {
+                  "q": "actes",
+                  "contient": "deprescription"
+                },
+                {
+                  "q": "actes",
+                  "contient": "dossier"
+                },
+                {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                },
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "actes",
+                  "contient": "imt"
+                },
+                {
+                  "q": "actes",
+                  "contient": "ccp"
+                },
+                {
+                  "q": "actes",
+                  "contient": "annonce"
+                },
+                {
+                  "q": "actes",
+                  "contient": "adressage-4j"
+                }
+              ]
+            }
           }
         ]
       },
@@ -99849,6 +103262,552 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-ik-garde-non-justifiee",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "samedi-aprem",
+                      "pont"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-91-art-22-3-non-cumul",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ik-urgence-choisie-dimanche",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "urgence"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-29-art-14-2-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ik-urgence-choisie-nuit",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "urgence"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-29-art-14-2-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ik-urgence-choisie-nuit-milieu",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "urgence"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-29-art-14-2-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ik-urgence-choisie-nuit-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "urgence"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-29-art-14-2-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-garde-non-justifiee",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "samedi-aprem",
+                      "pont"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "dans": [
+              "un-seul",
+              "les-deux"
+            ]
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-91-art-22-3-non-cumul",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-21-art-13-c-4"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-ikm-un-seul-choix",
       "type": "ne-pas-ajouter",
       "si": {
@@ -100271,6 +104230,10 @@ export const BASE: Base = {
           },
           {
             "q": "garde",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
             "egal": true
           },
           {
@@ -101773,6 +105736,329 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-ikm-urgence-choisie-dimanche",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "urgence"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "dans": [
+              "un-seul",
+              "les-deux"
+            ]
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-21-art-13-c-4"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-urgence-choisie-nuit",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "urgence"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "dans": [
+              "un-seul",
+              "les-deux"
+            ]
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-21-art-13-c-4"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-urgence-choisie-nuit-milieu",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "urgence"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "dans": [
+              "un-seul",
+              "les-deux"
+            ]
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-21-art-13-c-4"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-urgence-choisie-nuit-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "urgence"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "dans": [
+              "un-seul",
+              "les-deux"
+            ]
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-21-art-13-c-4"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-imt",
       "type": "ne-pas-ajouter",
       "si": {
@@ -102687,6 +106973,111 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-md-sas",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "sas24h",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-27-art-14-1-5",
+        "ameli-ngap-p-28-art-14-2"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-md-sas-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "sas24h",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-27-art-14-1-5",
+        "ameli-ngap-p-28-art-14-2"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-mdd-garde",
       "type": "ne-pas-ajouter",
       "si": {
@@ -103398,11 +107789,12 @@ export const BASE: Base = {
         ]
       },
       "code": "MHP",
-      "raison": "Pas avec MRT et SHE",
+      "raison": "Avant 20 h : hors des horaires de PDSA",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-90-art-22-2-non-cumul"
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-78-art-50-1-pdsa"
       ]
     },
     {
@@ -103535,11 +107927,12 @@ export const BASE: Base = {
         ]
       },
       "code": "MHP",
-      "raison": "Pas avec SNP et SHE",
+      "raison": "Avant 20 h : hors des horaires de PDSA",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-26-art-14-1-3-non-cumul"
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-78-art-50-1-pdsa"
       ]
     },
     {
@@ -103580,11 +107973,12 @@ export const BASE: Base = {
         ]
       },
       "code": "MHP",
-      "raison": "Pas avec SNP et SHE",
+      "raison": "Avant 20 h : hors des horaires de PDSA",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-26-art-14-1-3-non-cumul"
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-78-art-50-1-pdsa"
       ]
     },
     {
@@ -103714,10 +108108,7 @@ export const BASE: Base = {
           },
           {
             "q": "heure",
-            "dans": [
-              "19-20",
-              "20-21"
-            ]
+            "egal": "20-21"
           },
           {
             "q": "adresse",
@@ -103738,6 +108129,55 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-26-art-14-1-3-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-sas-teleconsultation-19h",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "tcParcours",
+            "dans": [
+              "oriente",
+              "exception"
+            ]
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "egal": "19-20"
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Avant 20 h : hors des horaires de PDSA",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-78-art-50-1-pdsa"
       ]
     },
     {
@@ -104142,7 +108582,10 @@ export const BASE: Base = {
         "tous": [
           {
             "q": "lieu",
-            "egal": "cabinet"
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
           },
           {
             "q": "actes",
@@ -104160,6 +108603,7 @@ export const BASE: Base = {
       },
       "code": "MIS",
       "raison": "Code MTX : secteur 1 ou OPTAM seulement",
+      "priorite": 1,
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -105931,7 +110375,10 @@ export const BASE: Base = {
         "tous": [
           {
             "q": "lieu",
-            "egal": "cabinet"
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
           },
           {
             "q": "actes",
@@ -105949,6 +110396,7 @@ export const BASE: Base = {
       },
       "code": "PIV",
       "raison": "Code MTX : secteur 1 ou OPTAM seulement",
+      "priorite": 1,
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -108505,6 +112953,141 @@ export const BASE: Base = {
         "ameli-ngap-p-20-art-13-c-3",
         "ameli-ngap-p-20-art-13-c-3-derogation",
         "jo-convention-2024-06-04-p-9-art-10-4"
+      ]
+    },
+    {
+      "id": "verification-ik-garde-non-justifiee",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "samedi-aprem",
+                      "pont"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "zoneMontagne",
+                    "dans": [
+                      "aucun",
+                      "un-seul"
+                    ]
+                  },
+                  {
+                    "q": "distanceAller",
+                    "plusDe": 2
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "zoneMontagne",
+                    "dans": [
+                      "un-seul",
+                      "les-deux"
+                    ]
+                  },
+                  {
+                    "q": "distanceAller",
+                    "plusDe": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Garde régulée, visite non justifiée : deux lectures pour les IK. Lecture A : les majorations de garde ne se cumulent avec aucune autre majoration, « à l’exception des indemnités kilométriques (IK) de l’article 13 (C) » (NGAP, article 22-3) : IK dues, hors de l’agglomération. Lecture B : l’article 13 C ne rembourse les IK du généraliste qu’« à la condition que la visite ouvre droit » à la MU ou à la majoration de déplacement, ce que fait seulement une visite justifiée : pas d’IK. L’outil ne les ajoute pas ; visite justifiée, il les ajoute.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-91-art-22-3-non-cumul",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c"
       ]
     },
     {
@@ -111705,6 +116288,63 @@ export const BASE: Base = {
           {
             "q": "relation",
             "egal": "mt"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "GL1"
+                },
+                {
+                  "ligne": "GL2"
+                },
+                {
+                  "ligne": "GL3"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                },
+                {
+                  "ligne": "MSH"
+                },
+                {
+                  "ligne": "MIC"
+                },
+                {
+                  "ligne": "MRT"
+                },
+                {
+                  "ligne": "MUT"
+                },
+                {
+                  "q": "actes",
+                  "contient": "apres-hospit"
+                },
+                {
+                  "q": "actes",
+                  "contient": "deprescription"
+                },
+                {
+                  "q": "actes",
+                  "contient": "dossier"
+                },
+                {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                },
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "actes",
+                  "contient": "adressage-4j"
+                }
+              ]
+            }
           }
         ]
       },
@@ -112526,13 +117166,14 @@ export const BASE: Base = {
       "si": {
         "ligne": "MUT"
       },
-      "raison": "MUT : adressage à un autre spécialiste pour une intervention dans les 4 jours ouvrés, au tarif opposable.",
+      "raison": "MUT : adressage à un autre spécialiste pour une intervention dans les 4 jours ouvrés, au tarif opposable. La convention le précise : « La prise en charge par le médecin correspondant sollicité par le médecin traitant doit intervenir dans les 4 jours ouvrés suivants l’adressage » (article 49-4).",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
         "ameli-ngap-p-27-28-art-14-1-6",
-        "jo-convention-2024-06-04-p-78-art-49-4-mut"
+        "jo-convention-2024-06-04-p-78-art-49-4-mut",
+        "jo-convention-2024-06-04-p-78-art-49-4-correspondant"
       ]
     },
     {
@@ -116209,10 +120850,12 @@ export const BASE: Base = {
       "si": {
         "ligne": "TCG"
       },
-      "raison": "Es-tu sur le même territoire que le patient ? Sinon, la convention l'exige sauf : patient orienté par le SAS après l'échec d'un rendez-vous en présentiel sur le territoire ; ou, toutes ensemble, patient d'une zone d'intervention prioritaire, sans organisation territoriale de télémédecine, et sans médecin traitant désigné.",
+      "raison": "Alternance et territoire, deux principes cumulatifs de la prise en charge (convention, article 87-3) : le suivi de ce patient alterne-t-il consultations au cabinet et téléconsultations ? Es-tu sur le même territoire que lui ? Sinon, la convention l'exige sauf : patient orienté par le SAS après l'échec d'un rendez-vous en présentiel sur le territoire ; ou, toutes ensemble, patient d'une zone d'intervention prioritaire, sans organisation territoriale de télémédecine, et sans médecin traitant désigné.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3",
+        "jo-convention-2024-06-04-p-134-art-87-3-2",
         "ameli-ngap-p-34-art-14-9-3-a-territorialite",
         "jo-convention-2024-06-04-p-135-art-87-6"
       ]
@@ -119003,6 +123646,14 @@ export const BASE: Base = {
       "extrait": "Le respect cumulatif des principes prévus au présent article conditionne la prise en charge de la téléconsultation par l’Assurance maladie. 1. Le respect du parcours de soins coordonné Les téléconsultations s’organisent dans le respect du parcours de soins coordonné, tel que défini dans la présente convention. Ainsi, pour que la téléconsultation ouvre droit à la facturation à l’Assurance maladie, les patients en bénéficiant doivent être orientés initialement par leur médecin traitant dans les cas où ce n’est pas ce dernier qui la réalise.",
       "version": "2024-06-04"
     },
+    "jo-convention-2024-06-04-p-134-art-87-3-2": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 87-3 (principes conditionnant la prise en charge de la téléconsultation), 2 (« Le respect de l’alternance des soins en présentiel et en téléconsultation ») et son alinéa, page 134 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=134",
+      "extrait": "2. Le respect de l’alternance des soins en présentiel et en téléconsultation Pour assurer la qualité des soins en téléconsultation, le suivi régulier du patient s’effectue à la fois par des consultations en présentiel et en téléconsultation au regard des besoins du patient et de l’appréciation du médecin et ce, afin que ce dernier puisse disposer des informations nécessaires à la réalisation d’un suivi médical de qualité.",
+      "version": "2024-06-04"
+    },
     "jo-convention-2024-06-04-p-135-136-art-87-7": {
       "document": "jo-convention-2024-06-04",
       "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
@@ -119465,6 +124116,14 @@ export const BASE: Base = {
       "localisation": "Convention, article 49-4 (l’accès aux soins non programmés en dehors de la régulation du SAS), « Les consultations réalisées en urgence par le médecin traitant en réponse à une demande du centre de régulation des appels dans le cadre de l’aide médicale urgente », deuxième et troisième alinéas, page 77 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
       "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=77",
       "extrait": "Cette majoration peut être facturée uniquement en cas de respect des tarifs opposables et n’est pas cumulable avec les autres majorations qui peuvent exister dans le cadre de la permanence des soins. Lorsque le médecin accepte de prendre en charge le patient entre 19h et 21h sur demande de la régulation médicale, il peut facturer en sus de la cotation MRT, une nouvelle majoration « SHE » de 5 euros.",
+      "version": "2024-06-04"
+    },
+    "jo-convention-2024-06-04-p-78-art-49-4-correspondant": {
+      "document": "jo-convention-2024-06-04",
+      "titreDocument": "Convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie, conclue le 4 juin 2024, avec ses annexes (annexe de l'arrêté du 20 juin 2024, publiée en image : extrait authentifié du JORF n° 0145 du 21 juin 2024, en PDF)",
+      "localisation": "Convention, article 49-4 (l’accès aux soins non programmés en dehors de la régulation du SAS), alinéa « La prise en charge par le médecin correspondant… », sous la puce « Les consultations réalisées par un médecin correspondant pour un patient adressé par son médecin traitant », page 78 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page ; l’alinéa commence par « À » sur la page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=78",
+      "extrait": "À La prise en charge par le médecin correspondant sollicité par le médecin traitant doit intervenir dans les 4 jours ouvrés suivants l’adressage par le médecin traitant",
       "version": "2024-06-04"
     },
     "jo-convention-2024-06-04-p-78-art-49-4-mcu": {

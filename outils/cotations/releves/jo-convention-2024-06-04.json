@@ -93,6 +93,15 @@
       "releveLe": "2026-12-07"
     },
     {
+      "id": "jo-convention-2024-06-04-p-134-art-87-3-2",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 87-3 (principes conditionnant la prise en charge de la téléconsultation), 2 (« Le respect de l’alternance des soins en présentiel et en téléconsultation ») et son alinéa, page 134 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=134",
+      "extrait": "2. Le respect de l’alternance des soins en présentiel et en téléconsultation Pour assurer la qualité des soins en téléconsultation, le suivi régulier du patient s’effectue à la fois par des consultations en présentiel et en téléconsultation au regard des besoins du patient et de l’appréciation du médecin et ce, afin que ce dernier puisse disposer des informations nécessaires à la réalisation d’un suivi médical de qualité.",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-08"
+    },
+    {
       "id": "jo-convention-2024-06-04-p-134-135-art-87-4",
       "document": "jo-convention-2024-06-04",
       "localisation": "Convention, article 87-4 (les exceptions au parcours de soins), page 134 et 135 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page)",
@@ -352,6 +361,15 @@
       "extrait": "À compter du 1er janvier 2026, la consultation du médecin traitant adressant le patient à un autre spécialiste pour une intervention dans les 4 jours ouvrés est valorisée par la majoration spécifique, dénommée MUT (Majoration d’Urgence du médecin Traitant).",
       "version": "2024-06-04",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "jo-convention-2024-06-04-p-78-art-49-4-correspondant",
+      "document": "jo-convention-2024-06-04",
+      "localisation": "Convention, article 49-4 (l’accès aux soins non programmés en dehors de la régulation du SAS), alinéa « La prise en charge par le médecin correspondant… », sous la puce « Les consultations réalisées par un médecin correspondant pour un patient adressé par son médecin traitant », page 78 du fichier (le Journal officiel imprime « Texte 22 sur 110 », sans numéro de page ; l’alinéa commence par « À » sur la page)",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919#page=78",
+      "extrait": "À La prise en charge par le médecin correspondant sollicité par le médecin traitant doit intervenir dans les 4 jours ouvrés suivants l’adressage par le médecin traitant",
+      "version": "2024-06-04",
+      "releveLe": "2026-12-08"
     },
     {
       "id": "jo-convention-2024-06-04-p-78-art-49-4-mcu",

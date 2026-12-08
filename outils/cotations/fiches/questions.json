@@ -60,7 +60,7 @@
     },
     {
       "id": "rangDomicile",
-      "libelle": "Ce patient est…",
+      "libelle": "Lors de ce déplacement, ce patient est…",
       "type": "choix",
       "options": [
         {
