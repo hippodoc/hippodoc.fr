@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * Cotations (MIGRATION.md § 9.io) : l'assembleur. Il lit le registre des documents
- * (`sources/index.json`), les relevés mot pour mot (`releves/*.json`), les fiches (`fiches/*.json`)
- * et les cas d'école (`cas/*.json`), refuse tout ce qui ne se rattache pas à un document officiel
+ * (`sources/index.json`), les relevés mot pour mot (`releves/*.json`), les fiches (`fiches/*.json`),
+ * les cas d'école (`cas/*.json`) et les cas de chemin (`cas-chemin/*.json`, écrits par `cas-chemin.mjs`),
+ * refuse tout ce qui ne se rattache pas à un document officiel
  * lu, puis écrit `src/data/cotations/base.ts`, que lit le moteur (`src/lib/cotations/moteur.ts`).
  * Même principe que la licence (`outils/licence-conseils/assembler.mjs`) : rien de ce que l'outil
  * affiche ne doit venir d'ailleurs que d'un document officiel lu.
@@ -57,7 +58,9 @@
  * Tâche 7 : deux cotations possibles s'écrivent dans `attendu.alternatives` (au moins deux, au statut
  * « non-couvert », sans ligne en propre, codes connus) ; une règle qui lit la ligne est exercée par les
  * lignes de chacune (vraie sur l'une, fausse sur toutes) ; `casJoue` et `exercice` disent ce qu'un cas
- * exerce, pour l'assembleur comme pour le générateur des cas de chemin.
+ * exerce, pour l'assembleur comme pour le générateur des cas de chemin ; un cas de chemin (`cas-chemin/`)
+ * dit la règle et le sens pour lesquels il a été écrit, son attendu est la sortie du moteur
+ * (`attenduDe` : « moteur ») : il est refusé s'il ne les exerce plus.
  *
  * L'ordre du travail (une fonction par étape) : registre, relevés, fiches (questions, codes,
  * règles), contrôles entre les règles (ajouts à quantités différentes, cycles, « seul l'acte le plus
@@ -98,6 +101,7 @@ const CLES = {
   regle: ['id', 'type', 'si', 'code', 'quantite', 'garde', 'retire', 'plusEleve', 'taux', 'codeAssociation', 'raison', 'priorite', 'depuis', 'jusquAu', 'statut', 'sources'],
   quantite: ['q', 'moins', 'allerRetour'],
   cas: ['id', 'titre', 'courant', 'negatif', 'reponses', 'attendu', 'sources', 'valideParMedecin'],
+  casChemin: ['id', 'regle', 'sens', 'attenduDe', 'reponses', 'attendu'],
   attendu: ['statut', 'lignes', 'total', 'nePasAjouter', 'aVerifier', 'alternatives'],
   alternative: ['lignes', 'total', 'nePasAjouter', 'aVerifier'],
   ligneAttendue: ['code', 'montant'],
@@ -1126,14 +1130,37 @@ function construireBase(ctx, { questions, codes }, reglesValides) {
 /**
  * Les cas : leur forme ; leurs réponses, à des questions déclarées et que ces questions acceptent
  * (la date de l'acte se lit même sans question) ; les codes attendus, écrits dans une fiche ; leurs
- * sources (rang 4 jamais seul).
+ * sources (rang 4 jamais seul). Puis les cas de chemin (`cas-chemin/`, tâche 7) : mêmes réponses et
+ * même attendu (la sortie du moteur : `attenduDe` vaut « moteur »), la règle qu'ils exercent et dans
+ * quel sens, sans titre ni source ; un identifiant unique parmi tous les cas.
  */
-function lireCas(ctx, { declarees, valides }, codesDeclares) {
-  const noms = fichiersJson(join(ctx.dossier, 'cas'));
-  const cas = [];
+function lireCas(ctx, questions, codesDeclares) {
   const nouveau = ctx.vus('cas');
+  const ecole = lireDossierDeCas(ctx, 'cas', questions, codesDeclares, nouveau, (c, ou) => {
+    let bon = ctx.inconnus(c, CLES.cas, ou);
+    bon = ctx.texte(c, 'titre', ou) && bon;
+    for (const k of ['courant', 'negatif']) bon = ctx.champ(c, k, ou, (v) => typeof v === 'boolean', 'oui ou non (true, false)') && bon;
+    bon = ctx.champ(c, 'valideParMedecin', ou, (v) => v === null || (estObjet(v) && Object.keys(v).join() === 'le' && estDate(v.le)), 'null ou { le: AAAA-MM-JJ }') && bon;
+    if (sourcesDe(ctx, c, ou, { requises: true, rang4: true }) === null) bon = false;
+    return bon;
+  });
+  const chemin = lireDossierDeCas(ctx, 'cas-chemin', questions, codesDeclares, nouveau, (c, ou) => {
+    let bon = ctx.inconnus(c, CLES.casChemin, ou);
+    bon = ctx.texte(c, 'regle', ou) && bon;
+    bon = ctx.champ(c, 'sens', ou, (v) => v === 'positif' || v === 'negatif', `${g('positif')} ou ${g('negatif')}`) && bon;
+    bon = ctx.champ(c, 'attenduDe', ou, (v) => v === 'moteur', `${g('moteur')} (l'attendu d'un cas de chemin est la sortie du moteur)`) && bon;
+    return bon;
+  });
+  return { noms: ecole.noms, cas: ecole.cas, chemin: chemin.cas };
+}
+
+/** Les cas d'un dossier (`cas/` ou `cas-chemin/`) : `propres` contrôle les champs qui leur sont propres. */
+function lireDossierDeCas(ctx, dossier, { declarees, valides }, codesDeclares, nouveau, propres) {
+  const quoi = dossier === 'cas' ? 'cas' : 'cas de chemin';
+  const noms = fichiersJson(join(ctx.dossier, dossier));
+  const cas = [];
   for (const nom of noms) {
-    const fichier = `cas/${nom}`;
+    const fichier = `${dossier}/${nom}`;
     const { ok, valeur } = ctx.lire(fichier);
     if (!ok) continue;
     if (!Array.isArray(valeur)) {
@@ -1141,15 +1168,12 @@ function lireCas(ctx, { declarees, valides }, codesDeclares) {
       continue;
     }
     valeur.forEach((c, i) => {
-      const ou = ctx.lieu('cas', c, 'id', i + 1, fichier);
+      const ou = ctx.lieu(quoi, c, 'id', i + 1, fichier);
       if (!estObjet(c)) return ctx.refus(ou, 'doit être un objet');
-      let bon = ctx.inconnus(c, CLES.cas, ou);
+      let bon = propres(c, ou);
       bon = ctx.champ(c, 'id', ou, (v) => typeof v === 'string' && ID_TIRETS.test(v), 'un identifiant en minuscules, chiffres et tirets') && bon;
-      bon = ctx.texte(c, 'titre', ou) && bon;
-      for (const k of ['courant', 'negatif']) bon = ctx.champ(c, k, ou, (v) => typeof v === 'boolean', 'oui ou non (true, false)') && bon;
-      bon = ctx.champ(c, 'valideParMedecin', ou, (v) => v === null || (estObjet(v) && Object.keys(v).join() === 'le' && estDate(v.le)), 'null ou { le: AAAA-MM-JJ }') && bon;
       if (ctx.champ(c, 'reponses', ou, estObjet, 'un objet de réponses')) {
-        const ouReponses = ctx.lieu('cas', c, 'id', i + 1, fichier, ', reponses');
+        const ouReponses = ctx.lieu(quoi, c, 'id', i + 1, fichier, ', reponses');
         if (!Object.hasOwn(c.reponses, 'dateActe')) bon = ctx.refus(ouReponses, "dateActe manque (sans date de l'acte, un cas n'exerce aucune règle)");
         for (const [k, v] of Object.entries(c.reponses)) {
           const question = valides.get(k);
@@ -1159,13 +1183,27 @@ function lireCas(ctx, { declarees, valides }, codesDeclares) {
           else if (question && !reponsePossible(question, v)) bon = ctx.refus(ouReponses, `valeur impossible pour la question ${g(k)} : ${JSON.stringify(v)}`);
         }
       } else bon = false;
-      bon = attenduBon(ctx, c, ctx.lieu('cas', c, 'id', i + 1, fichier, ', attendu'), ou, codesDeclares) && bon;
-      if (sourcesDe(ctx, c, ou, { requises: true, rang4: true }) === null) bon = false;
+      bon = attenduBon(ctx, c, ctx.lieu(quoi, c, 'id', i + 1, fichier, ', attendu'), ou, codesDeclares) && bon;
       if (estTexte(c.id) && !nouveau(c.id, fichier)) bon = false;
       if (bon) cas.push({ ...c, fichier });
     });
   }
   return { noms, cas };
+}
+
+/**
+ * Chaque cas de chemin exerce encore la règle pour laquelle le générateur l'a écrit, dans son sens :
+ * sinon (règle retirée ou changée), il se régénère (`node outils/cotations/cas-chemin.mjs`).
+ */
+function verifierCasDeChemin(ctx, base, chemin) {
+  const regles = new Map(base.regles.map((r) => [r.id, r]));
+  const relancer = '(relancer node outils/cotations/cas-chemin.mjs)';
+  for (const c of chemin) {
+    const ou = `cas de chemin ${g(c.id)} (${c.fichier})`;
+    const r = regles.get(c.regle);
+    if (!r) ctx.refus(ou, `règle inconnue ${g(c.regle)} ${relancer}`);
+    else if (exercice(r, casJoue(base, c)) !== c.sens) ctx.refus(ou, `n'exerce pas sa règle ${g(c.regle)} en ${c.sens} ${relancer}`);
+  }
 }
 
 function attenduBon(ctx, c, ouAttendu, ou, codesDeclares) {
@@ -1269,6 +1307,11 @@ export function casJoue(base, c) {
  * selon la définition de `verifierCouverture`. La réponse écrite doit être celle que le moteur lit :
  * ni cachée (question inutile), ni écartée.
  */
+const LUES = new WeakMap();
+const luesDe = (r) => {
+  if (!LUES.has(r)) LUES.set(r, questionsLues(r.si));
+  return LUES.get(r);
+};
 export function exercice(r, { c, effectives, lignes }) {
   if (r.statut !== 'en-vigueur' || !enVigueur(r, effectives.dateActe)) return null;
   const surLaLigne = SUR_LA_LIGNE.includes(r.type);
@@ -1276,7 +1319,7 @@ export function exercice(r, { c, effectives, lignes }) {
   const vraieIci = surLaLigne ? lignes.some((l) => vraie(r.si, effectives, l)) : vraie(r.si, effectives);
   if (vraieIci && (!quantite || quantiteDe(r, effectives) > 0)) return 'positif';
   const repond = (q) => Object.hasOwn(c.reponses, q) && egales(c.reponses[q], effectives[q]);
-  if (questionsLues(r.si).every(repond) && (!vraieIci || repond(quantite.q))) return 'negatif';
+  if (luesDe(r).every(repond) && (!vraieIci || repond(quantite.q))) return 'negatif';
   return null;
 }
 
@@ -1294,7 +1337,7 @@ export function assembler({ dossier, sortie = null, sansCas = false }) {
   lireRegistre(ctx);
   lireReleves(ctx);
   const fiches = lireFiches(ctx);
-  const resume = { fiches: fiches.noms.length, questions: fiches.questions.length, codes: fiches.codes.length, regles: fiches.regles.length, cas: 0 };
+  const resume = { fiches: fiches.noms.length, questions: fiches.questions.length, codes: fiches.codes.length, regles: fiches.regles.length, cas: 0, casChemin: 0 };
   if (fiches.noms.length === 0) ctx.signaler('aucune fiche dans fiches/ : rien à assembler');
   else {
     const manque = [
@@ -1314,11 +1357,15 @@ export function assembler({ dossier, sortie = null, sansCas = false }) {
   const base = construireBase(ctx, fiches, reglesValides);
 
   if (!sansCas) {
-    const { noms, cas } = lireCas(ctx, questions, codesDeclares);
+    const { noms, cas, chemin } = lireCas(ctx, questions, codesDeclares);
     resume.cas = cas.length;
+    resume.casChemin = chemin.length;
     if (noms.length === 0) ctx.signaler("aucun cas dans cas/ : rien n'exerce les règles (lancer avec --sans-cas tant que les cas ne sont pas écrits)");
     // Une base mal formée ne se rejoue pas : la couverture ne se lit que si tout le reste est accepté.
-    else if (ctx.erreurs.length === 0) verifierCouverture(ctx, base, cas, new Map(reglesValides.map((x) => [x.valeur.id, x.fichier])));
+    else if (ctx.erreurs.length === 0) {
+      verifierCasDeChemin(ctx, base, chemin);
+      verifierCouverture(ctx, base, [...cas, ...chemin], new Map(reglesValides.map((x) => [x.valeur.id, x.fichier])));
+    }
   }
 
   if (ctx.erreurs.length > 0) return { erreurs: ctx.erreurs, resume };
@@ -1361,12 +1408,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const { erreurs, base, resume } = assembler({ dossier: ici, sortie: sec ? null : cible, sansCas });
   console.log(
     `cotations : ${resume.fiches} fiche(s) : ${resume.questions} question(s), ${resume.codes} code(s), ${resume.regles} règle(s)` +
-      (sansCas ? ' ; cas non contrôlés (--sans-cas)' : ` ; ${resume.cas} cas`),
+      (sansCas ? ' ; cas non contrôlés (--sans-cas)' : ` ; ${resume.cas} cas d'école, ${resume.casChemin} cas de chemin`),
   );
   if (erreurs.length > 0) {
     console.error(`✗ ${erreurs.length} refus :\n- ${erreurs.join('\n- ')}`);
     process.exit(1);
   }
-  console.log(`✓ base valide (vérifiée le ${base.verifieLe})${sansCas ? '' : ', chaque règle exercée par les cas'}`);
+  console.log(`✓ base valide (vérifiée le ${base.verifieLe})${sansCas ? '' : ', chaque règle exercée par les cas (d\'école et de chemin)'}`);
   if (!sec) console.log('✓ écrit : src/data/cotations/base.ts');
 }

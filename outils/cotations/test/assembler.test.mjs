@@ -23,6 +23,8 @@
  * - `bon-alternatives/` (tâche 7) : `bon/` plus une seconde règle de base, qui donne deux cotations
  *   possibles, le cas qui les écrit dans `attendu.alternatives`, et une vérification que seules les
  *   lignes d'une alternative rendent vraie ; accepté.
+ * - `bon-chemin/` (tâche 7) : `bon/` sans un cas d'école, et le cas de chemin que le générateur
+ *   (`cas-chemin.mjs`) écrit à sa place ; accepté (`cas-chemin.test.mjs` le régénère et le compare).
  */
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -59,6 +61,7 @@ const F = 'fiches/zz-mauvais.json';
 const ART = (n) => `exemple-texte-officiel-art-${n}`;
 const AT = 'fiches/actes-techniques.json';
 const CZ = 'cas/zz-mauvais.json';
+const CC = 'cas-chemin/zz-mauvais.json';
 const REGLE_2 = "un montant se relève là où il est écrit, jamais calculé d'un coefficient (consigne-releve.md, règle 2)";
 /** Le refus d'un caractère de contrôle (U+0000 à U+001F) dans un extrait : son code et sa place (à partir de 1). */
 const CONTROLE = (code, signe) =>
@@ -152,6 +155,11 @@ const REFUS = {
   'mauvais-cas-alternative-une-seule': [{ sansCas: false }, `cotations : cas « cas-une-alternative », attendu (${CZ}) : alternatives : au moins deux cotations (une seule, c'est le résultat lui-même)`],
   'mauvais-cas-alternatives-statut-ok': [{ sansCas: false }, `cotations : cas « cas-alternatives-statut-ok », attendu (${CZ}) : alternatives : le statut est « non-couvert » (deux cotations possibles, aucune ligne en propre)`],
   'mauvais-cas-alternative-mal-ecrite': [{ sansCas: false }, `cotations : cas « cas-alternative-mal-ecrite », attendu (${CZ}) : alternatives doit être une liste de { lignes, total, nePasAjouter, aVerifier } (lignes et total exigés)`],
+  // Tâche 7 : les cas de chemin (`cas-chemin/`), instantanés du moteur pour les règles que les cas d'école n'exercent pas.
+  'mauvais-cas-chemin-regle-inconnue': [{ sansCas: false }, `cotations : cas de chemin « p-verification-inconnue » (${CC}) : règle inconnue « verification-inconnue » (relancer node outils/cotations/cas-chemin.mjs)`],
+  'mauvais-cas-chemin-n-exerce-pas': [{ sansCas: false }, `cotations : cas de chemin « p-verification-age-2026-07-01 » (${CC}) : n'exerce pas sa règle « verification-age-2026-07-01 » en positif (relancer node outils/cotations/cas-chemin.mjs)`],
+  'mauvais-cas-chemin-attendu-ecrit': [{ sansCas: false }, `cotations : cas de chemin « p-verification-age-2026-07-01 » (${CC}) : attenduDe doit être « moteur » (l'attendu d'un cas de chemin est la sortie du moteur)`],
+  'mauvais-cas-chemin-double': [{ sansCas: false }, 'cotations : cas en double « outre-mer » (cas/cas.json, cas-chemin/zz-mauvais.json)'],
 };
 
 test('chaque fixture mauvais-* a son refus attendu, et réciproquement', () => {
@@ -719,4 +727,17 @@ test("l'association d'un code sans tarif est refusée, comme la base, l'exclusio
   assert.deepEqual(assembler({ dossier: e, sortie: null, sansCas: true }).erreurs, [
     'cotations : règle « association-zzzz903 » (fiches/zz-sans-tarif.json) : code sans tarif « ZZZZ903 » (code) : il ne se cite que dans une règle « ne-pas-ajouter »',
   ]);
+});
+
+test("bon-chemin : un cas de chemin exerce la règle qu'aucun cas d'école n'exerce plus ; sans lui, elle est refusée", () => {
+  const d = dossier('bon-chemin');
+  const { erreurs, resume } = assembler({ dossier: d, sortie: null, sansCas: false });
+  assert.deepEqual(erreurs, []);
+  assert.deepEqual([resume.cas, resume.casChemin], [5, 1]);
+  rmSync(join(d, 'cas-chemin'), { recursive: true });
+  assert.deepEqual(assembler({ dossier: d, sortie: null, sansCas: false }).erreurs, [
+    'cotations : règle « verification-age-2026-07-01 » (fiches/majorations.json) : aucun cas ne la rend vraie (cas positif)',
+  ]);
+  // Avec --sans-cas, les cas de chemin ne sont pas lus non plus.
+  assert.deepEqual(assembler({ dossier: dossier('mauvais-cas-chemin-regle-inconnue'), sortie: null, sansCas: true }).erreurs, []);
 });

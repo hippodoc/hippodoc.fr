@@ -13,7 +13,7 @@ moteur (plus bas, « Rejouer et trancher »).
 
 Les cas de chemin (tâche 7) sont autre chose : cherchés par programme pour les règles que les cas
 d'école n'exercent pas, leur attendu est la sortie du moteur, et ils le disent. Ils ne vont ni dans la
-feuille de validation ni dans le compte des négatifs.
+feuille de validation ni dans le compte des négatifs (plus bas, « Les cas de chemin »).
 
 ## Les fichiers
 
@@ -149,6 +149,38 @@ se lit sur la carte et le relevé :
 
 Jamais on n'adopte la réponse du moteur parce qu'elle est celle du moteur. Chaque écart et sa
 résolution vont dans le rapport de la tâche.
+
+## Les cas de chemin
+
+`cas-chemin/<fiche>.json` : écrits par `node outils/cotations/cas-chemin.mjs`, jamais à la main. Pour
+chaque règle en vigueur que les cas d'école n'exercent pas (au sens de l'assembleur), le générateur
+cherche le cas positif ou négatif qui manque, en partant de la condition de la règle (ses termes, la
+valeur par défaut quand elle convient), puis, pour un négatif, d'un cas où elle est vraie dont une réponse
+qu'elle lit change. Déterministe : relancé sans changement, il réécrit les mêmes fichiers.
+
+```json
+{ "id": "p-ajout-m-qaja005", "regle": "ajout-m-qaja005", "sens": "positif", "attenduDe": "moteur",
+  "reponses": { "dateActe": "2026-03-02", "actes": ["suture"], "plaie": "superficielle-face", "plaieLongueur": "3-10", "soinsUrgence": true },
+  "attendu": { "statut": "ok", "lignes": [{ "code": "QAJA005", "montant": 58.18 }, { "code": "M", "montant": 26.88 }], "total": 85.06,
+               "nePasAjouter": ["G"], "aVerifier": 1 } }
+```
+
+- **`id`** : `p-` (positif) ou `n-` (négatif), puis l'identifiant de la règle pour laquelle il a été écrit
+  (`regle`, `sens`) ; il en exerce souvent d'autres.
+- **`attenduDe`** : `moteur`, toujours : l'attendu est un instantané (statut, lignes, total, « Ne pas
+  ajouter », nombre d'« À vérifier », alternatives complètes). Il fige le comportement : `npm run
+  test:cotations` rejoue les cas de chemin comme les cas d'école. Un écart après un changement de fiche
+  se relit (le changement voulu le produit-il ?), puis le générateur se relance ; le diff de
+  `cas-chemin/` montre ce qui a changé.
+- Pas de titre, de sources ni de validation : un cas de chemin ne dit pas ce qui est juste, seulement que
+  la règle se lit, et comment le moteur répond. Il ne remplace jamais un cas d'école, n'est jamais
+  « courant », et ne compte pas dans les 40 % de négatifs.
+- L'assembleur le contrôle comme un cas (réponses, attendu, codes, identifiant unique parmi tous les
+  cas), refuse un cas de chemin dont la règle n'existe plus ou qu'il n'exerce plus dans son sens
+  (relancer le générateur), et le compte dans la couverture.
+- Une règle qu'aucun jeu de réponses ne rend vraie (morte), ou qu'aucun ne rend fausse en répondant à ce
+  qu'elle lit : le générateur la signale (sortie 1) ; elle se corrige dans sa fiche, page à l'appui, ou se
+  retire. Jamais un cas qui la cache.
 
 ## Les mots interdits
 

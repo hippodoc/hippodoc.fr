@@ -1,0 +1,2217 @@
+[
+  {
+    "id": "n-ajout-ik-plaine-mdn-choix-soir",
+    "regle": "ajout-ik-plaine-mdn-choix-soir",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "non",
+      "urgence": true,
+      "justifiee": true,
+      "zoneMontagne": "aucun",
+      "appel19h7h": true,
+      "choixMajoration": "deplacement",
+      "memeAgglomeration": false,
+      "distanceAller": 0
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDN",
+          "montant": 45
+        }
+      ],
+      "total": 75,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "n-ajout-mdn-choix-soir",
+    "regle": "ajout-mdn-choix-soir",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "non",
+      "urgence": true,
+      "justifiee": true,
+      "appel19h7h": true,
+      "choixMajoration": "a-preciser",
+      "memeAgglomeration": false,
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "n-ajout-mhp-teleconsultation",
+    "regle": "ajout-mhp-teleconsultation",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "21-24",
+      "tcRegulee": true,
+      "relation": "mt",
+      "tcParcours": "a-preciser"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-ajout-mhp-teleconsultation-soir",
+    "regle": "ajout-mhp-teleconsultation-soir",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "adresse": "non",
+      "tcRegulee": true,
+      "relation": "autre-mt",
+      "adresseParMt": true,
+      "tcParcours": "oriente"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "MCG",
+          "montant": 5
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "n-ne-pas-ajouter-md-sas-sans-mvr-soir",
+    "regle": "ne-pas-ajouter-md-sas-sans-mvr-soir",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "sas",
+      "sas24h": false,
+      "justifiee": true,
+      "relation": "a-preciser"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "n-ne-pas-ajouter-mhp-teleconsultation-soir-regulee",
+    "regle": "ne-pas-ajouter-mhp-teleconsultation-soir-regulee",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "adresse": "non",
+      "tcRegulee": false,
+      "relation": "autre-mt",
+      "adresseParMt": true,
+      "tcParcours": "oriente"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "MCG",
+          "montant": 5
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [
+        "MN"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-verification-precise-relation-adresse-15-soir",
+    "regle": "verification-precise-relation-adresse-15-soir",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "15",
+      "age": "26-79",
+      "relation": "a-preciser",
+      "actes": [
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-f-domicile",
+    "regle": "ajout-f-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "dimanche-ferie",
+      "urgence": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "F",
+          "montant": 19.06
+        }
+      ],
+      "total": 49.06,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-ajout-f-domicile-choix",
+    "regle": "ajout-f-domicile-choix",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "dimanche-ferie",
+      "urgence": true,
+      "justifiee": true,
+      "choixMajoration": "urgence"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "F",
+          "montant": 19.06
+        }
+      ],
+      "total": 49.06,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-ik-plaine-mdd",
+    "regle": "ajout-ik-plaine-mdd",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "dimanche-ferie",
+      "justifiee": true,
+      "memeAgglomeration": false,
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDD",
+          "montant": 29.1
+        },
+        {
+          "code": "IK",
+          "montant": 1.22
+        }
+      ],
+      "total": 60.32,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-ik-plaine-mdd-choix",
+    "regle": "ajout-ik-plaine-mdd-choix",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "dimanche-ferie",
+      "urgence": true,
+      "justifiee": true,
+      "choixMajoration": "deplacement",
+      "memeAgglomeration": false,
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDD",
+          "montant": 29.1
+        },
+        {
+          "code": "IK",
+          "montant": 1.22
+        }
+      ],
+      "total": 60.32,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-ik-plaine-mdd-samedi",
+    "regle": "ajout-ik-plaine-mdd-samedi",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-aprem",
+      "justifiee": true,
+      "memeAgglomeration": false,
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDD",
+          "montant": 29.1
+        },
+        {
+          "code": "IK",
+          "montant": 1.22
+        }
+      ],
+      "total": 60.32,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-ik-plaine-mdi",
+    "regle": "ajout-ik-plaine-mdi",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "0-6",
+      "justifiee": true,
+      "appel19h7h": true,
+      "memeAgglomeration": false,
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDI",
+          "montant": 50
+        },
+        {
+          "code": "IK",
+          "montant": 1.22
+        }
+      ],
+      "total": 81.22,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-ik-plaine-mdi-choix",
+    "regle": "ajout-ik-plaine-mdi-choix",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "0-6",
+      "urgence": true,
+      "justifiee": true,
+      "appel19h7h": true,
+      "choixMajoration": "deplacement",
+      "memeAgglomeration": false,
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDI",
+          "montant": 50
+        },
+        {
+          "code": "IK",
+          "montant": 1.22
+        }
+      ],
+      "total": 81.22,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-ik-plaine-mdn-choix-soir",
+    "regle": "ajout-ik-plaine-mdn-choix-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "urgence": true,
+      "justifiee": true,
+      "appel19h7h": true,
+      "choixMajoration": "deplacement",
+      "memeAgglomeration": false,
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDN",
+          "montant": 45
+        },
+        {
+          "code": "IK",
+          "montant": 1.22
+        }
+      ],
+      "total": 76.22,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-ik-plaine-mdn-soir",
+    "regle": "ajout-ik-plaine-mdn-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "justifiee": true,
+      "appel19h7h": true,
+      "memeAgglomeration": false,
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDN",
+          "montant": 45
+        },
+        {
+          "code": "IK",
+          "montant": 1.22
+        }
+      ],
+      "total": 76.22,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-ikm-montagne-garde",
+    "regle": "ajout-ikm-montagne-garde",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "garde": true,
+      "justifiee": true,
+      "zoneMontagne": "les-deux",
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "VRN",
+          "montant": 52.5
+        },
+        {
+          "code": "IKM",
+          "montant": 2
+        }
+      ],
+      "total": 84.5,
+      "nePasAjouter": [
+        "MDN",
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-mdd-etablissement",
+    "regle": "ajout-mdd-etablissement",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "domicile",
+      "rangDomicile": "etablissement",
+      "jour": "dimanche-ferie",
+      "justifiee": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDD",
+          "montant": 29.1
+        }
+      ],
+      "total": 59.1,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-mdd-samedi-etablissement",
+    "regle": "ajout-mdd-samedi-etablissement",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "etablissement",
+      "jour": "samedi-aprem",
+      "justifiee": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDD",
+          "montant": 29.1
+        }
+      ],
+      "total": 59.1,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-mdi-etablissement",
+    "regle": "ajout-mdi-etablissement",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "etablissement",
+      "heure": "0-6",
+      "justifiee": true,
+      "appel19h7h": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDI",
+          "montant": 50
+        }
+      ],
+      "total": 80,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-mdn-etablissement-soir",
+    "regle": "ajout-mdn-etablissement-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "etablissement",
+      "heure": "20-21",
+      "justifiee": true,
+      "appel19h7h": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDN",
+          "montant": 45
+        }
+      ],
+      "total": 75,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-mm-domicile",
+    "regle": "ajout-mm-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "0-6",
+      "urgence": true,
+      "appel19h7h": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MM",
+          "montant": 40
+        }
+      ],
+      "total": 70,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-ajout-mm-domicile-choix",
+    "regle": "ajout-mm-domicile-choix",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "0-6",
+      "urgence": true,
+      "justifiee": true,
+      "appel19h7h": true,
+      "choixMajoration": "urgence"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MM",
+          "montant": 40
+        }
+      ],
+      "total": 70,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-mn-domicile-choix-soir",
+    "regle": "ajout-mn-domicile-choix-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "urgence": true,
+      "justifiee": true,
+      "appel19h7h": true,
+      "choixMajoration": "urgence"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MN",
+          "montant": 35
+        }
+      ],
+      "total": 65,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-mn-domicile-soir",
+    "regle": "ajout-mn-domicile-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "urgence": true,
+      "appel19h7h": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MN",
+          "montant": 35
+        }
+      ],
+      "total": 65,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-ajout-mn-soir",
+    "regle": "ajout-mn-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "urgence": true,
+      "appel19h7h": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MN",
+          "montant": 35
+        }
+      ],
+      "total": 65,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-ajout-mvr-soir",
+    "regle": "ajout-mvr-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "adresse": "sas",
+      "sas24h": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MVR",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-she-domicile",
+    "regle": "ajout-she-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "19-20",
+      "adresse": "sas",
+      "relation": "autre-mt"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "SHE",
+          "montant": 5
+        },
+        {
+          "code": "SNP",
+          "montant": 15
+        }
+      ],
+      "total": 50,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-she-domicile-une-lecture",
+    "regle": "ajout-she-domicile-une-lecture",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "19-20",
+      "adresse": "sas",
+      "relation": "associe"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "SHE",
+        "SNP"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-she-mrt",
+    "regle": "ajout-she-mrt",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "19-20",
+      "adresse": "15",
+      "relation": "mt"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MRT",
+          "montant": 15
+        },
+        {
+          "code": "SHE",
+          "montant": 5
+        }
+      ],
+      "total": 50,
+      "nePasAjouter": [
+        "MHP",
+        "SNP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-she-teleconsultation",
+    "regle": "ajout-she-teleconsultation",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "heure": "19-20",
+      "adresse": "sas",
+      "relation": "autre-mt",
+      "tcParcours": "oriente"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "SHE",
+          "montant": 5
+        },
+        {
+          "code": "SNP",
+          "montant": 15
+        }
+      ],
+      "total": 45,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-hors-champ-patient-suivant-urgence",
+    "regle": "hors-champ-patient-suivant-urgence",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "famille",
+      "jour": "samedi-aprem",
+      "heure": "20-21",
+      "urgence": true
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-patient-suivant-urgence-soir",
+    "regle": "hors-champ-patient-suivant-urgence-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "famille",
+      "heure": "20-21",
+      "urgence": true
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-sas-patient-suivant-soir",
+    "regle": "hors-champ-sas-patient-suivant-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "famille",
+      "heure": "20-21",
+      "adresse": "sas"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-visite-dimanche-nuit",
+    "regle": "hors-champ-visite-dimanche-nuit",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "dimanche-ferie",
+      "heure": "20-21",
+      "urgence": true
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-visite-montagne-soir",
+    "regle": "hors-champ-visite-montagne-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "justifiee": true,
+      "zoneMontagne": "un-seul"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-ik-urgence-choisie-dimanche",
+    "regle": "ne-pas-ajouter-ik-urgence-choisie-dimanche",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "dimanche-ferie",
+      "urgence": true,
+      "justifiee": true,
+      "choixMajoration": "urgence",
+      "memeAgglomeration": false,
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "F",
+          "montant": 19.06
+        }
+      ],
+      "total": 49.06,
+      "nePasAjouter": [
+        "MHP",
+        "IK"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-ik-urgence-choisie-nuit-milieu",
+    "regle": "ne-pas-ajouter-ik-urgence-choisie-nuit-milieu",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "0-6",
+      "urgence": true,
+      "justifiee": true,
+      "appel19h7h": true,
+      "choixMajoration": "urgence",
+      "memeAgglomeration": false,
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MM",
+          "montant": 40
+        }
+      ],
+      "total": 70,
+      "nePasAjouter": [
+        "MHP",
+        "IK"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-ik-urgence-choisie-nuit-soir",
+    "regle": "ne-pas-ajouter-ik-urgence-choisie-nuit-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "urgence": true,
+      "justifiee": true,
+      "appel19h7h": true,
+      "choixMajoration": "urgence",
+      "memeAgglomeration": false,
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MN",
+          "montant": 35
+        }
+      ],
+      "total": 65,
+      "nePasAjouter": [
+        "MHP",
+        "IK"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-ikm-garde-non-justifiee",
+    "regle": "ne-pas-ajouter-ikm-garde-non-justifiee",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "garde": true,
+      "zoneMontagne": "un-seul",
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "VRN",
+          "montant": 52.5
+        }
+      ],
+      "total": 82.5,
+      "nePasAjouter": [
+        "IKM",
+        "MDN",
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-ikm-un-seul-garde",
+    "regle": "ne-pas-ajouter-ikm-un-seul-garde",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "garde": true,
+      "justifiee": true,
+      "zoneMontagne": "un-seul",
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "VRN",
+          "montant": 52.5
+        }
+      ],
+      "total": 82.5,
+      "nePasAjouter": [
+        "IKM",
+        "MDN",
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-md-appel-nuit-milieu",
+    "regle": "ne-pas-ajouter-md-appel-nuit-milieu",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "0-6",
+      "justifiee": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MD",
+        "MHP"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-md-sas-soir",
+    "regle": "ne-pas-ajouter-md-sas-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "adresse": "sas",
+      "sas24h": true,
+      "justifiee": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MVR",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [
+        "MD"
+      ],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-mhp-sas-teleconsultation",
+    "regle": "ne-pas-ajouter-mhp-sas-teleconsultation",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "heure": "20-21",
+      "adresse": "sas",
+      "relation": "autre-mt",
+      "tcParcours": "oriente"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "SHE",
+          "montant": 5
+        },
+        {
+          "code": "SNP",
+          "montant": 15
+        }
+      ],
+      "total": 45,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-mm-appel",
+    "regle": "ne-pas-ajouter-mm-appel",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "0-6",
+      "urgence": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [
+        "MM"
+      ],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-mm-appel-domicile",
+    "regle": "ne-pas-ajouter-mm-appel-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "0-6",
+      "urgence": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [
+        "MM"
+      ],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-mm-teleconsultation",
+    "regle": "ne-pas-ajouter-mm-teleconsultation",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "heure": "0-6"
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-mn-appel-domicile",
+    "regle": "ne-pas-ajouter-mn-appel-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-aprem",
+      "heure": "20-21",
+      "urgence": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [
+        "MN"
+      ],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-mn-appel-domicile-soir",
+    "regle": "ne-pas-ajouter-mn-appel-domicile-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "urgence": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [
+        "MN"
+      ],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-mrt-relation-domicile",
+    "regle": "ne-pas-ajouter-mrt-relation-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "adresse": "15",
+      "relation": "autre-mt"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MRT"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-mrt-relation-domicile-soir",
+    "regle": "ne-pas-ajouter-mrt-relation-domicile-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "heure": "20-21",
+      "adresse": "15",
+      "relation": "autre-mt"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MRT"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-mrt-relation-soir",
+    "regle": "ne-pas-ajouter-mrt-relation-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "adresse": "15",
+      "relation": "autre-mt"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MRT"
+      ],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-mrt-relation-teleconsultation",
+    "regle": "ne-pas-ajouter-mrt-relation-teleconsultation",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "adresse": "15",
+      "relation": "autre-mt"
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-snp-mt-soir",
+    "regle": "ne-pas-ajouter-snp-mt-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "adresse": "sas",
+      "relation": "mt"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "SNP"
+      ],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-snp-mt-teleconsultation",
+    "regle": "ne-pas-ajouter-snp-mt-teleconsultation",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "adresse": "sas",
+      "relation": "mt"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [
+        "SNP"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-vrd-patient-suivant",
+    "regle": "ne-pas-ajouter-vrd-patient-suivant",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "domicile",
+      "rangDomicile": "famille",
+      "jour": "dimanche-ferie",
+      "garde": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "F",
+        "MD",
+        "MHP",
+        "VG",
+        "VRD"
+      ],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-vrm-patient-suivant",
+    "regle": "ne-pas-ajouter-vrm-patient-suivant",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "famille",
+      "heure": "0-6",
+      "garde": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MD",
+        "MHP",
+        "MM",
+        "VG",
+        "VRM"
+      ],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-vrs-patient-suivant",
+    "regle": "ne-pas-ajouter-vrs-patient-suivant",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "famille",
+      "jour": "samedi-aprem",
+      "garde": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MD",
+        "MHP",
+        "VG",
+        "VRS"
+      ],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-verification-mrt-associe",
+    "regle": "verification-mrt-associe",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "adresse": "15",
+      "relation": "associe"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-verification-mrt-associe-soir",
+    "regle": "verification-mrt-associe-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "adresse": "15",
+      "relation": "associe"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-verification-mrt-hors-cabinet-soir",
+    "regle": "verification-mrt-hors-cabinet-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "heure": "20-21",
+      "adresse": "15",
+      "relation": "mt"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-verification-mrt-hors-cabinet-teleconsultation",
+    "regle": "verification-mrt-hors-cabinet-teleconsultation",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "adresse": "15",
+      "relation": "mt"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-verification-msh-mic-pdsa",
+    "regle": "verification-msh-mic-pdsa",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "justifiee": true,
+      "relation": "mt",
+      "actes": [
+        "apres-hospit"
+      ],
+      "hospitMotif": "severe",
+      "hospitDelai": "30j",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MSH",
+          "montant": 23
+        }
+      ],
+      "total": 53,
+      "nePasAjouter": [
+        "GL1",
+        "MD",
+        "MHP"
+      ],
+      "aVerifier": 4
+    }
+  },
+  {
+    "id": "p-verification-p9-visite-suivant",
+    "regle": "verification-p9-visite-suivant",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "famille",
+      "jour": "samedi-aprem"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MD",
+        "VG"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-verification-precise-relation-adresse-15",
+    "regle": "verification-precise-relation-adresse-15",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "adresse": "15"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-verification-precise-relation-adresse-15-soir",
+    "regle": "verification-precise-relation-adresse-15-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "adresse": "15"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-verification-precise-relation-adresse-teleconsultation-15",
+    "regle": "verification-precise-relation-adresse-teleconsultation-15",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "adresse": "15"
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-verification-precise-relation-adresse-teleconsultation-sas",
+    "regle": "verification-precise-relation-adresse-teleconsultation-sas",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "adresse": "sas"
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-verification-snp-associe-domicile-soir",
+    "regle": "verification-snp-associe-domicile-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "adresse": "sas",
+      "relation": "associe",
+      "actes": [
+        "teleexpertise-demandee"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "RQD",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [
+        "SHE",
+        "SNP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-verification-snp-associe-teleconsultation",
+    "regle": "verification-snp-associe-teleconsultation",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "adresse": "sas",
+      "relation": "associe",
+      "tcParcours": "oriente",
+      "actes": [
+        "teleexpertise-demandee"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "RQD",
+          "montant": 10
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [
+        "SNP"
+      ],
+      "aVerifier": 4
+    }
+  },
+  {
+    "id": "p-verification-snp-choisit-domicile",
+    "regle": "verification-snp-choisit-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "adresse": "sas",
+      "relation": "choisit",
+      "actes": [
+        "teleexpertise-demandee"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "RQD",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [
+        "SNP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-verification-snp-choisit-soir",
+    "regle": "verification-snp-choisit-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "adresse": "sas",
+      "age": "0-5",
+      "relation": "choisit",
+      "actes": [
+        "ccp"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "CCP",
+          "montant": 47.5
+        }
+      ],
+      "total": 47.5,
+      "nePasAjouter": [
+        "G",
+        "MEG",
+        "MCG",
+        "SHE",
+        "SNP"
+      ],
+      "aVerifier": 3
+    }
+  }
+]

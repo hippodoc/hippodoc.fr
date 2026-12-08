@@ -1,0 +1,478 @@
+[
+  {
+    "id": "p-ajout-lhlb001-domicile",
+    "regle": "ajout-lhlb001-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "injection",
+      "articulaireSiege": "rachis"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "LHLB001",
+          "montant": 35.7
+        }
+      ],
+      "total": 35.7,
+      "nePasAjouter": [
+        "ID",
+        "VG"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-m-qaja002",
+    "regle": "ajout-m-qaja002",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-face",
+      "plaieLongueur": "plus-10",
+      "soinsUrgence": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QAJA002",
+          "montant": 63.31
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 90.19,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-m-qaja004",
+    "regle": "ajout-m-qaja004",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "profonde-face",
+      "plaieLongueur": "moins-3",
+      "soinsUrgence": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QAJA004",
+          "montant": 62.7
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 89.58,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-m-qaja005",
+    "regle": "ajout-m-qaja005",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-face",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QAJA005",
+          "montant": 58.18
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 85.06,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-m-qaja006",
+    "regle": "ajout-m-qaja006",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "profonde-face",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QAJA006",
+          "montant": 83.77
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 110.65,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-m-qaja013",
+    "regle": "ajout-m-qaja013",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-face",
+      "plaieLongueur": "moins-3",
+      "soinsUrgence": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QAJA013",
+          "montant": 31.35
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 58.23,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-m-qzja012",
+    "regle": "ajout-m-qzja012",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "profonde-ailleurs",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZJA012",
+          "montant": 54.84
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 81.72,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-m-qzja015",
+    "regle": "ajout-m-qzja015",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "plus-10",
+      "soinsUrgence": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZJA015",
+          "montant": 46.07
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 72.95,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-m-qzja016",
+    "regle": "ajout-m-qzja016",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "profonde-ailleurs",
+      "plaieLongueur": "moins-3",
+      "soinsUrgence": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZJA016",
+          "montant": 47.13
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 74.01,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-mzhb002-domicile",
+    "regle": "ajout-mzhb002-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MZHB002",
+        "ID"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-nzhb002-domicile",
+    "regle": "ajout-nzhb002-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-inferieur"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "NZHB002",
+        "ID"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-nzjb001-domicile",
+    "regle": "ajout-nzjb001-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "evacuation",
+      "articulaireSiege": "membre-inferieur"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "NZJB001",
+          "montant": 48.64
+        }
+      ],
+      "total": 48.64,
+      "nePasAjouter": [
+        "ID",
+        "VG"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-hors-champ-acte-technique-patient-suivant",
+    "regle": "hors-champ-acte-technique-patient-suivant",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "famille",
+      "actes": [
+        "ecg"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-articulaire-rachis-domicile",
+    "regle": "hors-champ-articulaire-rachis-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "rachis"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-implant-urgence",
+    "regle": "hors-champ-implant-urgence",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "actes": [
+        "implant"
+      ],
+      "implantGeste": "ablation-changement",
+      "soinsUrgence": true
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-suture-urgence-hors-contexte-main",
+    "regle": "hors-champ-suture-urgence-hors-contexte-main",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "jour": "samedi-aprem",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "profonde-main",
+      "soinsUrgence": true
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  }
+]

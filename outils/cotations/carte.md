@@ -804,7 +804,9 @@ coché que `ecg` (I50) et `adressage-4j` (MUT) ; `soinsUrgence` = non (pour l'im
 paraît que pour un retrait ou un changement, la nuit, le dimanche ou un jour férié : seul QZGA002 y
 admet des modificateurs d'urgence). L'acte est comparé à G seul : 30,00 € (P27). Avec CRN, CRM, CRD, CRS,
 MHP, MUT ou MCU (P27 par analogie), quand l'acte vaut moins que G et cette majoration, l'ordre change
-selon la lecture : **non couvert** (relecture de la tâche 6, point 3 ; P27).
+selon la lecture : **non couvert** (relecture de la tâche 6, point 3 ; P27). La MHP n'y compte (ni pour le
+non couvert, ni pour le « ? » par analogie) que sans urgence : un acte urgent la nuit, le dimanche ou un
+jour férié porterait MN, MM ou F, qui excluent la MHP (tâche 7).
 
 **Contexte de M** (ligne M, modificateur de la CCAM, I29 à I40) : `soinsUrgence` = oui ; au cabinet
 (la suture « au domicile du patient », que M couvre aussi « par exception », reste hors du lot 1 :

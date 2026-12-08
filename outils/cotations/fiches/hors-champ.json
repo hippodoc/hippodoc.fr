@@ -1764,6 +1764,10 @@
             ]
           },
           {
+            "q": "urgence",
+            "egal": false
+          },
+          {
             "non": {
               "ligne": "G"
             }
@@ -1926,6 +1930,10 @@
                 "egal": false
               }
             ]
+          },
+          {
+            "q": "urgence",
+            "egal": false
           },
           {
             "non": {
@@ -2476,7 +2484,69 @@
                     "egal": "moins-3"
                   }
                 ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRN : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRN compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRN. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-crn-suture-main",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
               },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "suture"
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": false
+          },
+          {
+            "un": [
               {
                 "tous": [
                   {
@@ -2784,7 +2854,65 @@
                     "egal": "moins-3"
                   }
                 ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRM : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRM compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRM. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-crm-suture-main",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
               },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "suture"
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": false
+          },
+          {
+            "un": [
               {
                 "tous": [
                   {

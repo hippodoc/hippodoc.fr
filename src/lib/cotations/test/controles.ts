@@ -187,10 +187,11 @@ function lignesDesFamilles(base: Base, e: Eff, res: Resultat, faute: (sorte: str
   if (has('MOP') && !(e.age === '81-plus' && e.relation === 'sans-mt' && e.secteur === 's1')) faute(`MOP hors de 81 ans et plus, sans médecin traitant, secteur 1 : ${ligne}`);
   if ((has('IK') || has('IKM')) && n(CR) > 0 && e.justifiee !== true) faute(`IK en garde sans visite justifiée : ${ligne}`);
   // P27 par analogie : jamais l'acte seul quand G et sa majoration le dépasseraient.
+  // (La MHP ne compte pas quand G porterait une majoration qui l'exclut, MN, MM ou F d'un acte urgent : tâche 7.)
   const MAJ_ANALOGIE: Record<string, number> = { CRN: 42.5, CRM: 51.5, CRD: 26.5, CRS: 26.5, MHP: 5, MUT: 5, MCU: 15 };
-  const surG = res.nePasAjouter
-    .filter((x) => x.raison.startsWith('Majoration de la NGAP : pas sur un acte CCAM') && x.code in MAJ_ANALOGIE)
-    .reduce((s, x) => s + MAJ_ANALOGIE[x.code], 0);
+  const surLaCcam = res.nePasAjouter.filter((x) => x.raison.startsWith('Majoration de la NGAP : pas sur un acte CCAM')).map((x) => x.code);
+  const sansMhp = surLaCcam.some((x) => [...URGN, 'MDN', 'MDI', 'MDD', 'MD', ...CR, 'SNP', 'SHE', 'MRT'].includes(x));
+  const surG = surLaCcam.filter((x) => x in MAJ_ANALOGIE && !(x === 'MHP' && sansMhp)).reduce((s, x) => s + MAJ_ANALOGIE[x], 0);
   const seul = res.lignes.filter((l) => [...GAGNE_G, 'GLQP012'].includes(l.code));
   if (surG > 0 && seul.length === 1 && !has('G') && !has('DEQP003') && 30 + surG > seul[0].montant) faute(`P27 : l’acte seul alors que G et sa majoration le dépassent : ${ligne}`);
   if (has('SNP') && e.adresse !== 'sas') faute('SNP sans le SAS');

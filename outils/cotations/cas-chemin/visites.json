@@ -1,0 +1,1320 @@
+[
+  {
+    "id": "n-ajout-ik-plaine-choix",
+    "regle": "ajout-ik-plaine-choix",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "non",
+      "justifiee": true,
+      "mu": true,
+      "zoneMontagne": "aucun",
+      "relation": "a-preciser",
+      "actes": [],
+      "choixMajoration": "urgence",
+      "memeAgglomeration": false,
+      "distanceAller": 0
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MU",
+          "montant": 22.6
+        }
+      ],
+      "total": 52.6,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "n-ajout-ik-plaine-choix-vl-non-due",
+    "regle": "ajout-ik-plaine-choix-vl-non-due",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "non",
+      "justifiee": true,
+      "mu": true,
+      "zoneMontagne": "aucun",
+      "age": "26-79",
+      "relation": "a-preciser",
+      "actes": [
+        "visite-longue"
+      ],
+      "vlContexte": "a-preciser",
+      "choixMajoration": "urgence",
+      "memeAgglomeration": false,
+      "distanceAller": 0
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MU",
+          "montant": 22.6
+        }
+      ],
+      "total": 52.6,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-ajout-ik-plaine-md-sas-mt",
+    "regle": "ajout-ik-plaine-md-sas-mt",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "sas",
+      "sas24h": false,
+      "justifiee": true,
+      "zoneMontagne": "aucun",
+      "relation": "mt",
+      "memeAgglomeration": false,
+      "distanceAller": 0
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [
+        "SNP"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "n-ajout-mu-choix-vl-non-due",
+    "regle": "ajout-mu-choix-vl-non-due",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "non",
+      "justifiee": true,
+      "mu": true,
+      "age": "26-79",
+      "relation": "a-preciser",
+      "actes": [
+        "visite-longue"
+      ],
+      "vlContexte": "a-preciser",
+      "choixMajoration": "a-preciser",
+      "memeAgglomeration": false,
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-ajout-ik-plaine-choix-vl-non-due",
+    "regle": "ajout-ik-plaine-choix-vl-non-due",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "actes": [
+        "visite-longue"
+      ],
+      "choixMajoration": "urgence",
+      "memeAgglomeration": false,
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MU",
+          "montant": 22.6
+        },
+        {
+          "code": "IK",
+          "montant": 1.22
+        }
+      ],
+      "total": 53.82,
+      "nePasAjouter": [],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-ajout-ik-plaine-mu-vl-non-due",
+    "regle": "ajout-ik-plaine-mu-vl-non-due",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "mu": true,
+      "actes": [
+        "visite-longue"
+      ],
+      "memeAgglomeration": false,
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MU",
+          "montant": 22.6
+        },
+        {
+          "code": "IK",
+          "montant": 1.22
+        }
+      ],
+      "total": 53.82,
+      "nePasAjouter": [],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-ajout-ik-plaine-pont",
+    "regle": "ajout-ik-plaine-pont",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-05-15",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "pont",
+      "justifiee": true,
+      "memeAgglomeration": false,
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        },
+        {
+          "code": "IK",
+          "montant": 1.22
+        }
+      ],
+      "total": 41.22,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-ik-plaine-vl",
+    "regle": "ajout-ik-plaine-vl",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "relation": "mt",
+      "actes": [
+        "visite-longue"
+      ],
+      "vlContexte": "neurodegeneratif",
+      "memeAgglomeration": false,
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VL",
+          "montant": 60
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        },
+        {
+          "code": "IK",
+          "montant": 1.22
+        }
+      ],
+      "total": 71.22,
+      "nePasAjouter": [
+        "VG",
+        "MCG"
+      ],
+      "aVerifier": 5
+    }
+  },
+  {
+    "id": "p-ajout-ik-plaine-vsp",
+    "regle": "ajout-ik-plaine-vsp",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "relation": "mt",
+      "actes": [
+        "soins-palliatifs"
+      ],
+      "memeAgglomeration": false,
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VSP",
+          "montant": 60
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        },
+        {
+          "code": "IK",
+          "montant": 1.22
+        }
+      ],
+      "total": 71.22,
+      "nePasAjouter": [
+        "VG"
+      ],
+      "aVerifier": 4
+    }
+  },
+  {
+    "id": "p-ajout-ikm-montagne-choix",
+    "regle": "ajout-ikm-montagne-choix",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "zoneMontagne": "les-deux",
+      "choixMajoration": "urgence",
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MU",
+          "montant": 22.6
+        },
+        {
+          "code": "IKM",
+          "montant": 2
+        }
+      ],
+      "total": 54.6,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-ikm-montagne-choix-vl-non-due",
+    "regle": "ajout-ikm-montagne-choix-vl-non-due",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "zoneMontagne": "les-deux",
+      "actes": [
+        "visite-longue"
+      ],
+      "choixMajoration": "urgence",
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MU",
+          "montant": 22.6
+        },
+        {
+          "code": "IKM",
+          "montant": 2
+        }
+      ],
+      "total": 54.6,
+      "nePasAjouter": [],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-ajout-ikm-montagne-md-sas-mt",
+    "regle": "ajout-ikm-montagne-md-sas-mt",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "adresse": "sas",
+      "justifiee": true,
+      "zoneMontagne": "les-deux",
+      "relation": "mt",
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDM",
+          "montant": 15
+        },
+        {
+          "code": "IKM",
+          "montant": 2
+        }
+      ],
+      "total": 47,
+      "nePasAjouter": [
+        "MD",
+        "SNP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-ikm-montagne-mu",
+    "regle": "ajout-ikm-montagne-mu",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "mu": true,
+      "zoneMontagne": "les-deux",
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MU",
+          "montant": 22.6
+        },
+        {
+          "code": "IKM",
+          "montant": 2
+        }
+      ],
+      "total": 54.6,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-ikm-montagne-mu-vl-non-due",
+    "regle": "ajout-ikm-montagne-mu-vl-non-due",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "mu": true,
+      "zoneMontagne": "les-deux",
+      "actes": [
+        "visite-longue"
+      ],
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MU",
+          "montant": 22.6
+        },
+        {
+          "code": "IKM",
+          "montant": 2
+        }
+      ],
+      "total": 54.6,
+      "nePasAjouter": [],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-ajout-ikm-montagne-pont",
+    "regle": "ajout-ikm-montagne-pont",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-05-15",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "pont",
+      "justifiee": true,
+      "zoneMontagne": "les-deux",
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDM",
+          "montant": 15
+        },
+        {
+          "code": "IKM",
+          "montant": 2
+        }
+      ],
+      "total": 47,
+      "nePasAjouter": [
+        "MD",
+        "MHP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-ikm-montagne-vl",
+    "regle": "ajout-ikm-montagne-vl",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "zoneMontagne": "les-deux",
+      "relation": "mt",
+      "actes": [
+        "visite-longue"
+      ],
+      "vlContexte": "neurodegeneratif",
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VL",
+          "montant": 60
+        },
+        {
+          "code": "MDM",
+          "montant": 15
+        },
+        {
+          "code": "IKM",
+          "montant": 2
+        }
+      ],
+      "total": 77,
+      "nePasAjouter": [
+        "MD",
+        "VG",
+        "MCG"
+      ],
+      "aVerifier": 5
+    }
+  },
+  {
+    "id": "p-ajout-ikm-montagne-vsp",
+    "regle": "ajout-ikm-montagne-vsp",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "zoneMontagne": "les-deux",
+      "relation": "mt",
+      "actes": [
+        "soins-palliatifs"
+      ],
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VSP",
+          "montant": 60
+        },
+        {
+          "code": "MDM",
+          "montant": 15
+        },
+        {
+          "code": "IKM",
+          "montant": 2
+        }
+      ],
+      "total": 77,
+      "nePasAjouter": [
+        "MD",
+        "VG"
+      ],
+      "aVerifier": 4
+    }
+  },
+  {
+    "id": "p-ajout-md-premier-choix-vl-non-due",
+    "regle": "ajout-md-premier-choix-vl-non-due",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "actes": [
+        "visite-longue"
+      ],
+      "choixMajoration": "deplacement"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-ajout-mdm-etablissement",
+    "regle": "ajout-mdm-etablissement",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "etablissement",
+      "justifiee": true,
+      "zoneMontagne": "un-seul"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDM",
+          "montant": 15
+        }
+      ],
+      "total": 45,
+      "nePasAjouter": [
+        "MD"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-mdm-premier-choix",
+    "regle": "ajout-mdm-premier-choix",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "zoneMontagne": "un-seul",
+      "choixMajoration": "deplacement"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDM",
+          "montant": 15
+        }
+      ],
+      "total": 45,
+      "nePasAjouter": [
+        "MD"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-mdm-premier-choix-vl-non-due",
+    "regle": "ajout-mdm-premier-choix-vl-non-due",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "zoneMontagne": "un-seul",
+      "actes": [
+        "visite-longue"
+      ],
+      "choixMajoration": "deplacement"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDM",
+          "montant": 15
+        }
+      ],
+      "total": 45,
+      "nePasAjouter": [
+        "MD"
+      ],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-hors-champ-visite-longue-patient-suivant-famille",
+    "regle": "hors-champ-visite-longue-patient-suivant-famille",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "famille",
+      "actes": [
+        "visite-longue"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-vl-et-vsp",
+    "regle": "hors-champ-vl-et-vsp",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "relation": "mt",
+      "actes": [
+        "visite-longue",
+        "soins-palliatifs"
+      ],
+      "vlContexte": "neurodegeneratif"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-id-visite-pont",
+    "regle": "ne-pas-ajouter-id-visite-pont",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-05-15",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "pont"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "ID"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-ikm-un-seul-choix",
+    "regle": "ne-pas-ajouter-ikm-un-seul-choix",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "zoneMontagne": "un-seul",
+      "choixMajoration": "urgence",
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MU",
+          "montant": 22.6
+        }
+      ],
+      "total": 52.6,
+      "nePasAjouter": [
+        "IKM"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-ikm-un-seul-choix-vl-non-due",
+    "regle": "ne-pas-ajouter-ikm-un-seul-choix-vl-non-due",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "zoneMontagne": "un-seul",
+      "actes": [
+        "visite-longue"
+      ],
+      "choixMajoration": "urgence",
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MU",
+          "montant": 22.6
+        }
+      ],
+      "total": 52.6,
+      "nePasAjouter": [
+        "IKM"
+      ],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-ikm-un-seul-md-sas-mt",
+    "regle": "ne-pas-ajouter-ikm-un-seul-md-sas-mt",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "adresse": "sas",
+      "justifiee": true,
+      "zoneMontagne": "un-seul",
+      "relation": "mt",
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDM",
+          "montant": 15
+        }
+      ],
+      "total": 45,
+      "nePasAjouter": [
+        "MD",
+        "IKM",
+        "SNP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-ikm-un-seul-mu",
+    "regle": "ne-pas-ajouter-ikm-un-seul-mu",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "mu": true,
+      "zoneMontagne": "un-seul",
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MU",
+          "montant": 22.6
+        }
+      ],
+      "total": 52.6,
+      "nePasAjouter": [
+        "IKM"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-ikm-un-seul-mu-vl-non-due",
+    "regle": "ne-pas-ajouter-ikm-un-seul-mu-vl-non-due",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "mu": true,
+      "zoneMontagne": "un-seul",
+      "actes": [
+        "visite-longue"
+      ],
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MU",
+          "montant": 22.6
+        }
+      ],
+      "total": 52.6,
+      "nePasAjouter": [
+        "IKM"
+      ],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-ikm-un-seul-pont",
+    "regle": "ne-pas-ajouter-ikm-un-seul-pont",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-05-15",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "pont",
+      "justifiee": true,
+      "zoneMontagne": "un-seul",
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDM",
+          "montant": 15
+        }
+      ],
+      "total": 45,
+      "nePasAjouter": [
+        "MD",
+        "IKM",
+        "MHP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-ikm-un-seul-vl",
+    "regle": "ne-pas-ajouter-ikm-un-seul-vl",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "zoneMontagne": "un-seul",
+      "relation": "mt",
+      "actes": [
+        "visite-longue"
+      ],
+      "vlContexte": "neurodegeneratif",
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VL",
+          "montant": 60
+        },
+        {
+          "code": "MDM",
+          "montant": 15
+        }
+      ],
+      "total": 75,
+      "nePasAjouter": [
+        "MD",
+        "VG",
+        "IKM",
+        "MCG"
+      ],
+      "aVerifier": 5
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-ikm-un-seul-vsp",
+    "regle": "ne-pas-ajouter-ikm-un-seul-vsp",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "zoneMontagne": "un-seul",
+      "relation": "mt",
+      "actes": [
+        "soins-palliatifs"
+      ],
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VSP",
+          "montant": 60
+        },
+        {
+          "code": "MDM",
+          "montant": 15
+        }
+      ],
+      "total": 75,
+      "nePasAjouter": [
+        "MD",
+        "VG",
+        "IKM"
+      ],
+      "aVerifier": 4
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-vl-premiere-visite-moins-de-80-ans",
+    "regle": "ne-pas-ajouter-vl-premiere-visite-moins-de-80-ans",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "actes": [
+        "visite-longue"
+      ],
+      "vlContexte": "premiere-visite-80"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "VL"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-verification-ik-zone-montagne-vsp-vl-non-due",
+    "regle": "verification-ik-zone-montagne-vsp-vl-non-due",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "zoneMontagne": "un-seul",
+      "relation": "mt",
+      "actes": [
+        "visite-longue",
+        "soins-palliatifs"
+      ],
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VSP",
+          "montant": 60
+        },
+        {
+          "code": "MDM",
+          "montant": 15
+        }
+      ],
+      "total": 75,
+      "nePasAjouter": [
+        "MD",
+        "VG",
+        "IKM"
+      ],
+      "aVerifier": 5
+    }
+  },
+  {
+    "id": "p-verification-vl-contexte-relation",
+    "regle": "verification-vl-contexte-relation",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "relation": "choisit",
+      "actes": [
+        "visite-longue"
+      ],
+      "vlContexte": "neurodegeneratif"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-verification-vl-vsp-associe",
+    "regle": "verification-vl-vsp-associe",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "relation": "associe",
+      "actes": [
+        "visite-longue"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-verification-vsp-choisit",
+    "regle": "verification-vsp-choisit",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "relation": "choisit",
+      "actes": [
+        "soins-palliatifs"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  }
+]

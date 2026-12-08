@@ -1,0 +1,1568 @@
+[
+  {
+    "id": "n-hors-champ-drom",
+    "regle": "hors-champ-drom",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "territoire": "metropole",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-crd-implant",
+    "regle": "hors-champ-p27-crd-implant",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "cabinet",
+      "jour": "dimanche-ferie",
+      "heure": "jour",
+      "garde": true,
+      "actes": [
+        "implant"
+      ],
+      "implantGeste": "a-preciser",
+      "soinsUrgence": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "CRD",
+          "montant": 26.5
+        }
+      ],
+      "total": 56.5,
+      "nePasAjouter": [
+        "F",
+        "MHP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-crd-spirometrie",
+    "regle": "hors-champ-p27-crd-spirometrie",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "cabinet",
+      "jour": "dimanche-ferie",
+      "heure": "jour",
+      "garde": true,
+      "actes": [
+        "spirometrie"
+      ],
+      "spiroBpco": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "CRD",
+          "montant": 26.5
+        },
+        {
+          "code": "GLQP012",
+          "montant": 38.8
+        }
+      ],
+      "total": 95.3,
+      "nePasAjouter": [
+        "F",
+        "MHP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mcu-implant",
+    "regle": "hors-champ-p27-mcu-implant",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "non",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "implant"
+      ],
+      "implantGeste": "a-preciser"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MCU",
+          "montant": 15
+        }
+      ],
+      "total": 45,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mcu-spirometrie",
+    "regle": "hors-champ-p27-mcu-spirometrie",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "non",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "spirometrie"
+      ],
+      "spiroBpco": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MCU",
+          "montant": 15
+        },
+        {
+          "code": "GLQP012",
+          "montant": 38.8
+        }
+      ],
+      "total": 83.8,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mcu-suture",
+    "regle": "hors-champ-p27-mcu-suture",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "non",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZJA017",
+          "montant": 53.95
+        }
+      ],
+      "total": 53.95,
+      "nePasAjouter": [
+        "G",
+        "MCU"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mhp-soir-spirometrie",
+    "regle": "hors-champ-p27-mhp-soir-spirometrie",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "non",
+      "urgence": false,
+      "relation": "mt",
+      "actes": [
+        "spirometrie",
+        "adressage-4j"
+      ],
+      "spiroBpco": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "GLQP012",
+          "montant": 41.87
+        }
+      ],
+      "total": 41.87,
+      "nePasAjouter": [
+        "G",
+        "MHP",
+        "MUT"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mhp-soir-suture",
+    "regle": "hors-champ-p27-mhp-soir-suture",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "non",
+      "urgence": false,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-face",
+      "plaieLongueur": "a-preciser",
+      "soinsUrgence": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mhp-soir-urgence-appel-avant-19h-spirometrie",
+    "regle": "hors-champ-p27-mhp-soir-urgence-appel-avant-19h-spirometrie",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "non",
+      "urgence": true,
+      "appel19h7h": false,
+      "relation": "mt",
+      "actes": [
+        "spirometrie",
+        "adressage-4j"
+      ],
+      "spiroBpco": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "GLQP012",
+          "montant": 41.87
+        }
+      ],
+      "total": 41.87,
+      "nePasAjouter": [
+        "G",
+        "MHP",
+        "MUT",
+        "MN"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mhp-soir-urgence-appel-avant-19h-suture",
+    "regle": "hors-champ-p27-mhp-soir-urgence-appel-avant-19h-suture",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "non",
+      "urgence": true,
+      "appel19h7h": false,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-face",
+      "plaieLongueur": "a-preciser",
+      "soinsUrgence": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [
+        "MN"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mut-samedi-suture",
+    "regle": "hors-champ-p27-mut-samedi-suture",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "cabinet",
+      "jour": "samedi-aprem",
+      "heure": "jour",
+      "garde": false,
+      "relation": "mt",
+      "actes": [
+        "suture",
+        "adressage-4j"
+      ],
+      "plaie": "superficielle-face",
+      "plaieLongueur": "a-preciser",
+      "soinsUrgence": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MUT",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 4
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-crd-spirometrie",
+    "regle": "hors-champ-p27-crd-spirometrie",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "jour": "dimanche-ferie",
+      "garde": true,
+      "actes": [
+        "spirometrie"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-crd-suture",
+    "regle": "hors-champ-p27-crd-suture",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "jour": "dimanche-ferie",
+      "garde": true,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-crm-implant",
+    "regle": "hors-champ-p27-crm-implant",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "0-6",
+      "garde": true,
+      "actes": [
+        "implant"
+      ],
+      "implantGeste": "ablation-changement"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-crm-spirometrie",
+    "regle": "hors-champ-p27-crm-spirometrie",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "0-6",
+      "garde": true,
+      "actes": [
+        "spirometrie"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-crm-suture",
+    "regle": "hors-champ-p27-crm-suture",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "0-6",
+      "garde": true,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-crm-suture-main",
+    "regle": "hors-champ-p27-crm-suture-main",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "0-6",
+      "garde": true,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "profonde-main"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-crn-implant",
+    "regle": "hors-champ-p27-crn-implant",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "garde": true,
+      "actes": [
+        "implant"
+      ],
+      "implantGeste": "ablation-changement"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-crn-spirometrie",
+    "regle": "hors-champ-p27-crn-spirometrie",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "garde": true,
+      "actes": [
+        "spirometrie"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-crn-suture-main",
+    "regle": "hors-champ-p27-crn-suture-main",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "garde": true,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "profonde-main"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-crs-implant",
+    "regle": "hors-champ-p27-crs-implant",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "jour": "samedi-aprem",
+      "garde": true,
+      "actes": [
+        "implant"
+      ],
+      "implantGeste": "ablation-changement"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-crs-spirometrie",
+    "regle": "hors-champ-p27-crs-spirometrie",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "jour": "samedi-aprem",
+      "garde": true,
+      "actes": [
+        "spirometrie"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-crs-suture",
+    "regle": "hors-champ-p27-crs-suture",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "jour": "samedi-aprem",
+      "garde": true,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mcu-implant",
+    "regle": "hors-champ-p27-mcu-implant",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "implant"
+      ],
+      "implantGeste": "ablation-changement"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mcu-spirometrie",
+    "regle": "hors-champ-p27-mcu-spirometrie",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "spirometrie"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mcu-suture",
+    "regle": "hors-champ-p27-mcu-suture",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-soir-spirometrie",
+    "regle": "hors-champ-p27-mhp-soir-spirometrie",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "relation": "mt",
+      "actes": [
+        "spirometrie",
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-soir-suture",
+    "regle": "hors-champ-p27-mhp-soir-suture",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-face",
+      "plaieLongueur": "moins-3"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-soir-urgence-appel-avant-19h-spirometrie",
+    "regle": "hors-champ-p27-mhp-soir-urgence-appel-avant-19h-spirometrie",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "urgence": true,
+      "relation": "mt",
+      "actes": [
+        "spirometrie",
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-soir-urgence-appel-avant-19h-suture",
+    "regle": "hors-champ-p27-mhp-soir-urgence-appel-avant-19h-suture",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "urgence": true,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-face",
+      "plaieLongueur": "moins-3"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-spirometrie",
+    "regle": "hors-champ-p27-mhp-spirometrie",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "jour": "samedi-aprem",
+      "heure": "20-21",
+      "relation": "mt",
+      "actes": [
+        "spirometrie",
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-suture",
+    "regle": "hors-champ-p27-mhp-suture",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "jour": "samedi-aprem",
+      "heure": "20-21",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-face",
+      "plaieLongueur": "moins-3"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-urgence-appel-avant-19h-spirometrie",
+    "regle": "hors-champ-p27-mhp-urgence-appel-avant-19h-spirometrie",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "jour": "samedi-aprem",
+      "heure": "20-21",
+      "urgence": true,
+      "relation": "mt",
+      "actes": [
+        "spirometrie",
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-urgence-appel-avant-19h-suture",
+    "regle": "hors-champ-p27-mhp-urgence-appel-avant-19h-suture",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "jour": "samedi-aprem",
+      "heure": "20-21",
+      "urgence": true,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-face",
+      "plaieLongueur": "moins-3"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mut-samedi-suture",
+    "regle": "hors-champ-p27-mut-samedi-suture",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "jour": "samedi-aprem",
+      "relation": "mt",
+      "actes": [
+        "suture",
+        "adressage-4j"
+      ],
+      "plaie": "superficielle-face",
+      "plaieLongueur": "moins-3"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-ccp-famille-au-dela",
+    "regle": "ne-pas-ajouter-ccp-famille-au-dela",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "famille-au-dela",
+      "actes": [
+        "ccp"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "CCP",
+        "G"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-ccp-teleconsultation-hors-parcours",
+    "regle": "ne-pas-ajouter-ccp-teleconsultation-hors-parcours",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "tcParcours": "non",
+      "actes": [
+        "ccp"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "CCP",
+        "TCG"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-gl1-famille-au-dela",
+    "regle": "ne-pas-ajouter-gl1-famille-au-dela",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "famille-au-dela",
+      "actes": [
+        "apres-hospit"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "GL1",
+        "MIC",
+        "MSH",
+        "G"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-gl1-teleconsultation-hors-parcours",
+    "regle": "ne-pas-ajouter-gl1-teleconsultation-hors-parcours",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "tcParcours": "non",
+      "actes": [
+        "apres-hospit"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "GL1",
+        "MIC",
+        "MSH",
+        "TCG"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-gl2-famille-au-dela",
+    "regle": "ne-pas-ajouter-gl2-famille-au-dela",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "famille-au-dela",
+      "actes": [
+        "deprescription"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "GL2",
+        "G"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-gl2-teleconsultation-hors-parcours",
+    "regle": "ne-pas-ajouter-gl2-teleconsultation-hors-parcours",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "tcParcours": "non",
+      "actes": [
+        "deprescription"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "GL2",
+        "TCG"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-gl3-famille-au-dela",
+    "regle": "ne-pas-ajouter-gl3-famille-au-dela",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "famille-au-dela",
+      "actes": [
+        "dossier"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "GL3",
+        "MPH",
+        "G"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-gl3-teleconsultation-hors-parcours",
+    "regle": "ne-pas-ajouter-gl3-teleconsultation-hors-parcours",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "tcParcours": "non",
+      "actes": [
+        "dossier"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "GL3",
+        "MPH",
+        "TCG"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-imt-famille-au-dela",
+    "regle": "ne-pas-ajouter-imt-famille-au-dela",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "famille-au-dela",
+      "actes": [
+        "imt"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "IMT",
+        "G"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-imt-teleconsultation-hors-parcours",
+    "regle": "ne-pas-ajouter-imt-teleconsultation-hors-parcours",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "tcParcours": "non",
+      "actes": [
+        "imt"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "IMT",
+        "TCG"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-mis-famille-au-dela",
+    "regle": "ne-pas-ajouter-mis-famille-au-dela",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "famille-au-dela",
+      "actes": [
+        "annonce"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "MIS",
+        "PIV",
+        "G"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-mis-teleconsultation-hors-parcours",
+    "regle": "ne-pas-ajouter-mis-teleconsultation-hors-parcours",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "tcParcours": "non",
+      "actes": [
+        "annonce"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "MIS",
+        "PIV",
+        "TCG"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-mut-famille-au-dela",
+    "regle": "ne-pas-ajouter-mut-famille-au-dela",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "famille-au-dela",
+      "actes": [
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "MUT",
+        "G"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-mut-teleconsultation-hors-parcours",
+    "regle": "ne-pas-ajouter-mut-teleconsultation-hors-parcours",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "tcParcours": "non",
+      "actes": [
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "MUT",
+        "TCG"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-vl-famille-au-dela",
+    "regle": "ne-pas-ajouter-vl-famille-au-dela",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "famille-au-dela",
+      "actes": [
+        "visite-longue"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-vl-teleconsultation-hors-parcours",
+    "regle": "ne-pas-ajouter-vl-teleconsultation-hors-parcours",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "tcParcours": "non",
+      "actes": [
+        "visite-longue"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "VL",
+        "TCG"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-vsp-famille-au-dela",
+    "regle": "ne-pas-ajouter-vsp-famille-au-dela",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "famille-au-dela",
+      "actes": [
+        "soins-palliatifs"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-vsp-teleconsultation-hors-parcours",
+    "regle": "ne-pas-ajouter-vsp-teleconsultation-hors-parcours",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "tcParcours": "non",
+      "actes": [
+        "soins-palliatifs"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "VSP",
+        "TCG"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-verification-jkgd001-urgence-nuit",
+    "regle": "verification-jkgd001-urgence-nuit",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "actes": [
+        "diu"
+      ],
+      "diuGeste": "ablation-prehension"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        },
+        {
+          "code": "JKGD001",
+          "montant": 62.7
+        }
+      ],
+      "total": 97.7,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-verification-p27-crd",
+    "regle": "verification-p27-crd",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "jour": "dimanche-ferie",
+      "garde": true,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-face",
+      "plaieLongueur": "plus-10"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QAJA002",
+          "montant": 63.31
+        }
+      ],
+      "total": 63.31,
+      "nePasAjouter": [
+        "CRD",
+        "G",
+        "F",
+        "MHP"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-verification-p27-crm",
+    "regle": "verification-p27-crm",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "0-6",
+      "garde": true,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "profonde-face",
+      "plaieLongueur": "3-10"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QAJA006",
+          "montant": 83.77
+        }
+      ],
+      "total": 83.77,
+      "nePasAjouter": [
+        "CRM",
+        "G",
+        "MHP",
+        "MM"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-verification-p27-crs",
+    "regle": "verification-p27-crs",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "jour": "samedi-aprem",
+      "garde": true,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-face",
+      "plaieLongueur": "plus-10"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QAJA002",
+          "montant": 63.31
+        }
+      ],
+      "total": 63.31,
+      "nePasAjouter": [
+        "CRS",
+        "G",
+        "F",
+        "MHP"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-verification-p27-mhp",
+    "regle": "verification-p27-mhp",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "jour": "samedi-aprem",
+      "heure": "20-21",
+      "actes": [
+        "spirometrie"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "GLQP012",
+          "montant": 38.8
+        }
+      ],
+      "total": 38.8,
+      "nePasAjouter": [
+        "G",
+        "MHP"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-verification-p27-mut",
+    "regle": "verification-p27-mut",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "mt",
+      "actes": [
+        "spirometrie",
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "GLQP012",
+          "montant": 38.8
+        }
+      ],
+      "total": 38.8,
+      "nePasAjouter": [
+        "G",
+        "MUT"
+      ],
+      "aVerifier": 1
+    }
+  }
+]

@@ -302,6 +302,10 @@ Sans `--sans-cas`, chaque règle **en vigueur** est exercée par (définition d�
   effectives la rendent fausse. Une condition qui ne lit rien (`toujours`) ne peut être fausse : elle
   ne demande pas de cas négatif.
 
+Les cas de chemin (`cas-chemin/*.json`, tâche 7 ; `consigne-cas.md`, « Les cas de chemin ») comptent
+comme les cas d'école : le générateur (`node outils/cotations/cas-chemin.mjs`) les écrit pour les
+règles que les cas d'école n'exercent pas.
+
 Pour une association ou une vérification, les lignes lues sont celles de `attendu.lignes` ; quand le
 cas attend deux cotations (`attendu.alternatives`, tâche 7), celles de chacune : la règle est vraie si
 elle l'est sur l'une, fausse si elle l'est sur toutes. Une règle prévue n'est pas contrôlée.
@@ -345,8 +349,10 @@ relevés que la base cite (décidé le 7 décembre 2026).
 ```bash
 node outils/cotations/assembler.mjs --sans-cas --sec   # contrôle, sans les cas ; n'écrit rien
 node outils/cotations/assembler.mjs --sans-cas         # tâche 5 : écrit la base avant les cas
-node outils/cotations/assembler.mjs                    # dès la tâche 7 : cas compris
-npm run test:cotations                                 # le moteur, et l'assembleur sur ses dossiers d'essai
+node outils/cotations/assembler.mjs                    # dès la tâche 7 : cas d'école et cas de chemin compris
+node outils/cotations/cas-chemin.mjs                   # tâche 7 : réécrit cas-chemin/ (après un changement de fiche)
+npm run test:cotations                                 # moteur, assembleur, générateur, cas rejoués, contrôles (échantillon)
+npm run test:cotations:lourd                           # les mêmes contrôles en grand (22 minutes sur 4 processeurs)
 ```
 
 Sortie : **0**, tout est accepté (la base est écrite, sauf avec `--sec`) ; **1**, un refus au moins
@@ -412,6 +418,7 @@ produit ce refus et lui seul (`test/assembler.test.mjs`).
 | Aucune fiche | `aucune fiche dans fiches/ : rien à assembler` (sans endroit) | `mauvais-sans-fiche` |
 | Base incomplète | `base incomplète : aucune question, aucun code, aucune règle dans les fiches (…)` (sans endroit) | `mauvais-fiche-vide` |
 | Aucun cas | `aucun cas dans cas/ : rien n'exerce les règles (…)` (sans endroit) | `mauvais-sans-cas-du-tout` |
+| Cas de chemin périmé ou écrit à la main | `règle inconnue « … » (relancer node outils/cotations/cas-chemin.mjs)` ; `n'exerce pas sa règle « … » en positif (relancer …)` ; `attenduDe doit être « moteur » (l'attendu d'un cas de chemin est la sortie du moteur)` (endroit : `cas de chemin « … » (cas-chemin/…)`) ; un identifiant déjà pris par un cas d'école : `cas en double « … » (cas/…, cas-chemin/…)` | `mauvais-cas-chemin-regle-inconnue`, `mauvais-cas-chemin-n-exerce-pas`, `mauvais-cas-chemin-attendu-ecrit`, `mauvais-cas-chemin-double` (et `bon-chemin`, accepté) |
 
 Les mêmes gabarits servent au registre, aux relevés et aux cas (« manque », « doit être… »,
 « champ inconnu ») ; leurs variantes (registre absent, options d'une question, identifiants réservés,

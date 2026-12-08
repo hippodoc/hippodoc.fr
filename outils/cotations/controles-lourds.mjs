@@ -4,7 +4,7 @@
  * contrôles que `npm run test:cotations` (`src/lib/cotations/test/controles.ts`), sur bien plus de jeux : 120 000 écrans
  * contre « Apparaît quand » avec les invariants des familles, du plan et les lectures (graines et répartition de la
  * famille 5), le silence à 300 jeux par acte et par lieu, l'ordre sur 8 000 paires, M12 sur 20 000 jeux (geste à domicile,
- * 80 ans), P27 sur ses 308 combinaisons, les 190 paires d'actes dans chaque lieu (20 jeux par paire et par lieu). Une quarantaine de minutes de calcul, partagées entre les processeurs (une tranche
+ * 80 ans), P27 sur ses 308 combinaisons, les 190 paires d'actes dans chaque lieu (20 jeux par paire et par lieu). Environ 80 minutes de calcul, 22 minutes sur 4 processeurs (une tranche
  * par processus) ; déterministe (graines fixes). À lancer quand les fiches changent, avant de pousser.
  *
  *   node outils/cotations/controles-lourds.mjs     # tout ; sortie 1 à la première faute trouvée, listée

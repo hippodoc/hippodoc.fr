@@ -27,7 +27,11 @@ documents (sources/)  →  relevés mot pour mot (releves/)  →  fiches (fiches
    `src/data/cotations/base.ts` et refuse, entre autres, une valeur sans relevé, un montant absent de
    l'extrait de son relevé, un relevé sans document du registre, un code en double, des exclusions
    en cycle, une règle qu'aucun cas positif et aucun cas négatif n'exerce (liste entière :
-   `consigne-fiches.md`).
+   `consigne-fiches.md`). Les cas : les cas d'école (`cas/`, écrits d'après la carte : `consigne-cas.md`)
+   et les cas de chemin (`cas-chemin/`, tâche 7, écrits par `node outils/cotations/cas-chemin.mjs` pour
+   les règles que les cas d'école n'exercent pas, attendu = sortie du moteur). `npm run test:cotations`
+   les rejoue et passe les contrôles permanents sur un échantillon ; `npm run test:cotations:lourd`, en
+   grand.
 5. **Le contrôle mensuel** (tâche 8, `node outils/cotations/controle-sources.mjs`) interroge le
    Journal officiel pour toute décision de l'UNCAM, tout avenant ou arrêté nouveau.
 
