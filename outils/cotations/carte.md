@@ -854,6 +854,49 @@ I49, non tranchée ; les montants ci-dessous appliquent le point 3.
 | I52 | Suture ou implant à domicile ; suture avec `soinsUrgence` = oui hors du contexte de M (nuit, samedi après midi, jour de pont, dimanche ou jour férié, ou avec l'ECG) ; retrait ou changement d'implant en urgence la nuit, le dimanche ou un jour férié | **non couvert**. À domicile : M s'y applique « par exception » à la suture faite en urgence par un généraliste (LAP p. 17), mais un acte autre que la visite y ouvre l'indemnité forfaitaire de déplacement ou les IK selon d'autres règles (NGAP p. 18-19 ; ID 3,50 €, JO p. 180 ; P18), que le lot 1 n'écrit pas. En urgence la nuit, le dimanche ou un jour férié : modificateurs F, P, S, U (LAP p. 16-17), hors du lot 1 (N5), et la place de M parmi eux n'est pas dite | — | LAP p. 16-17 ; NGAP p. 18-19 |
 | I53 | Suture ou implant avec une autre consultation que G (COE, COD, COB, GL1-3, IMT, MPH ; CCP pour la suture), ou avec un autre acte coché que `ecg` et `adressage-4j` | **non couvert** (seul l'acte le plus élevé vaut aussi ici, I22 ; les paires ne sont pas écrites au lot 1) | — | NGAP p. 15 ; LAP p. 20 |
 
+### I bis. Précisions écrites en famille 5 (tâche 5)
+
+Ce que la carte ne disait pas, et que les fiches (`actes-techniques.json`, `associations.json`) écrivent ;
+rien n'y ajoute d'argent hors d'un texte, et chaque « non couvert » est une règle hors champ qui dit
+pourquoi.
+
+- **À domicile**, l'ECG (B13) et les gestes articulaires (la liste des actes : « cabinet, domicile »)
+  vont avec la visite de référence VG, premier patient seulement, avec ou sans MD (le point 3 dit « la
+  consultation ou la visite » ; MD n'est pas une condition) ; à toute heure, comme au cabinet (E14,
+  F18). Rang `a-preciser` : VG, et « ? Précise le rang » qui nomme l'acte. ECG et geste articulaire
+  ensemble à domicile : **non couvert** (le point 3 retire la visite, et un acte autre que la visite
+  ouvre l'ID ou les IK selon d'autres règles, comme en I52).
+- **Visite longue ou de soins palliatifs** : avec l'ECG, VL ou VSP, ⊘ DEQP003 (B22) ; avec un geste
+  articulaire, **non couvert** pour tous les codes (B23). I22 laissait entendre que la VL l'emporte
+  sur les gestes moins chers qu'elle ; B23, plus précis, est suivi.
+- **L'ECG et un second acte** (I19, I50) : sans la consultation ni ses majorations. Second acte à
+  préciser (geste, articulation, plaie, longueur, implant, stérilet) : **non couvert** tant qu'il
+  n'est pas précisé, avec le message « précise l'acte » (G et l'ECG feraient plus que la règle écrite,
+  par exemple pour une injection du membre supérieur). Avec un autre acte coché que `adressage-4j`
+  (consultation particulière, téléexpertise…), ou une troisième ligne : **non couvert**. L'ablation
+  simple de stérilet n'est pas comptée (I49) ; avec un autre acte technique que l'ECG, elle compte
+  (I20, non couvert).
+- **I22 dans les deux sens.** L'acte qui l'emporte sur COE, COD, COB, GL1, GL2, IMT, MPH ou CCP retire
+  aussi G (que la consultation retirait) et les majorations de la NGAP. Dossier APA d'un patient de
+  80 ans et plus dont on est le médecin traitant (GL3 ou MPH, H9) : l'acte moins cher va en « Ne pas
+  ajouter » (« GL3 ou MPH l'emporte »), l'acte plus cher reste seul. COB de 16 à 25 ans (COB ou G,
+  G4) avec un acte des points 3, 9, 10 ou 11 : **non couvert** (COB n'est pas de référence, G l'est ;
+  les deux cotations ne sont pas écrites).
+- **I23 et I24** valent aussi pour les cas à deux cotations (COB de 16 à 25 ans, GL1 ou G + MSH/MIC,
+  GL3 ou MPH), et I24 à domicile (VG + MSH ou MIC, ECG ou geste articulaire).
+- **Demande de téléexpertise (RQD) et acte technique** : **non couvert** (RQD se facture « en
+  complément de l'acte durant lequel le consentement du patient a été recueilli », NGAP p. 40 ; rien
+  ne dit comment avec un acte de la CCAM).
+- **Implant, CCP et ECG ensemble** : **non couvert** (I47 et I50 ne se combinent pas par un texte).
+- **Le « ? » des modificateurs d'urgence F, P, S, U** (E14, F18) ne se pose que sur l'ECG, la nuit, le
+  dimanche ou un jour férié, comme la carte ; JKGD001, MZJB001 et NZJB001, qui les admettent aussi
+  (V85), n'en ont pas.
+- **Le modificateur M** : ligne « M » de la CCAM, nature `majoration` (l'assembleur accepte un code
+  d'un seul caractère pour un modificateur ; consigne-fiches.md), rangée après les actes, donc après
+  la ligne de l'acte ; rien dans la `saisie` de l'acte (le code de l'acte est le même avec ou sans M).
+- **JKGD004** : un code sans tarif (`"tarifs": []`), que l'assembleur n'admet qu'en « Ne pas ajouter »
+  (M9).
+
 ### J. Hors champ et non couvert
 
 | n° | Situation | Résultat | Source |
@@ -1227,7 +1270,7 @@ levés (N1 à N4, N11, N14), N5 en partie ; la colonne « Effet » le dit. Les n
 Les cas marqués « non couvert » en § 4 : B23, C3, C9 (acte technique), D10 (MRT), D bis (patient suivant adressé
 par le SAS), E9, E10, E15, F (patients suivants
 en urgence aux horaires de la permanence des soins), F14, F15, F16, F20, G6, H13, H15, I12, I20, I21, I23, I24,
-I27, I41, I42 (P27, modificateurs), I43, I51, I52, I53, et A12 avec MCG (P25). Les deux cotations de G4, H2, H3, H9 sont deux bases (COB ou G, GL1 ou G, GL3
+I27, I41, I42 (P27, modificateurs), I43, I51, I52, I53, ceux de I bis (tâche 5, famille 5), et A12 avec MCG (P25). Les deux cotations de G4, H2, H3, H9 sont deux bases (COB ou G, GL1 ou G, GL3
 ou MPH), que le moteur rend en `alternatives` ; celles de B6 et F11 passent par la question
 `choixMajoration`.
 
