@@ -343,8 +343,8 @@ autres modificateurs restent hors du lot 1, et les cas qu'ils décident sortent 
 | DEQP003 | « Électrocardiographie sur au moins 12 dérivations » (JO p. 242, annexe 7 ; V85 l. 3983) | 14,77 € | 13,81 € | A24 p. 44 ; JO p. 507 ; V85 l. 3983 | 100 % avec « la consultation (visite) de référence ou coordonnée » ; avec plusieurs actes, pas de cumul avec la consultation (LAP p. 20, point 3) |
 | JKHD001 | « Prélèvement cervicovaginal » (V85 l. 16491) ; « l'acte de prélèvement cervicovaginal (JKHD001) » (LAP p. 20) | 13,00 € | 9,96 € | A24 p. 160 ; JO p. 623 ; V85 l. 16491 | 100 % « dans le cadre du dépistage du cancer du col utérin selon les recommandations de la HAS en vigueur » (LAP p. 20, point 5) |
 | QZHA001 | « Biopsie dermoépidermique, par abord direct » (LAP p. 20 ; V85 l. 27189) | 21,43 € | 20,49 € | A24 p. 246 ; JO p. 709 ; V85 l. 27189 | **50 %** de l'acte avec la consultation (LAP p. 20, point 6 ; relevé …-art-5-iii) ; arrondi : P15 |
-| MZHB002 | « Ponction ou cytoponction d'une articulation du membre supérieur, par voie transcutanée sans guidage » (LAP p. 21 ; V85 l. 22667) | 30,10 € | 21,49 € | A24 p. 211 ; JO p. 674 ; V85 l. 22667 | 100 % pour le généraliste, « consultation de référence ou coordonnée à tarif opposable » (LAP p. 21, point 9) |
-| NZHB002 | « Ponction ou cytoponction d'une articulation du membre inférieur, par voie transcutanée sans guidage » (LAP p. 21 ; V85 l. 24612) | 30,10 € | 23,51 € | A24 p. 232 ; JO p. 695 ; V85 l. 24612 | idem |
+| MZHB002 | « Ponction ou cytoponction d'une articulation du membre supérieur, par voie transcutanée sans guidage » (V85 l. 22667 ; la LAP p. 21 imprime « parvoie transcutanée ») | 30,10 € | 21,49 € | A24 p. 211 ; JO p. 674 ; V85 l. 22667 | 100 % pour le généraliste, « consultation de référence ou coordonnée à tarif opposable » (LAP p. 21, point 9) |
+| NZHB002 | « Ponction ou cytoponction d'une articulation du membre inférieur, par voie transcutanée sans guidage » (V85 l. 24612 ; la LAP p. 21 imprime « parvoie transcutanée ») | 30,10 € | 23,51 € | A24 p. 232 ; JO p. 695 ; V85 l. 24612 | idem |
 | MZJB001 | « Évacuation de collection articulaire du membre supérieur, par voie transcutanée sans guidage » (V85 l. 23921) | 83,60 € | 83,60 € | A24 p. 211 ; JO p. 674 ; V85 l. 23921 | idem |
 | NZJB001 | « Évacuation de collection articulaire du membre inférieur, par voie transcutanée sans guidage » (V85 l. 26242) | 63,00 € | 48,64 € | A24 p. 232 ; JO p. 695 ; V85 l. 26242 | idem |
 | MZLB001 | « Injection thérapeutique d'agent pharmacologique dans une articulation ou une bourse séreuse du membre supérieur, par voie transcutanée sans guidage » (V85 l. 23923) | 27,30 € | 27,30 € | A24 p. 211 ; JO p. 674 ; V85 l. 23923 | idem |
@@ -354,7 +354,7 @@ autres modificateurs restent hors du lot 1, et les cas qu'ils décident sortent 
 | JKKD001 | « Changement d'un dispositif intra-utérin » (V85 l. 18839) | 38,40 € | 38,40 € | A24 p. 160 ; JO p. 623 ; V85 l. 18839 | idem |
 | JKGD001 | « Ablation d'un dispositif intra-utérin par un matériel intra-utérin de préhension, par voie vaginale » (V85 l. 18828) | 62,70 € | 62,70 € | A24 p. 160 ; JO p. 623 ; V85 l. 18828 | idem |
 | GLQP012 | « Mesure de la capacité vitale lente et de l'expiration forcée, avec enregistrement [Spirométrie standard] » (V85 l. 9900) ; « mesure de la capacité vitale lente… (GLQP012) » (LAP p. 21-22) | 41,87 € | 38,80 € | A24 p. 93 ; JO p. 556 ; V85 l. 9900 | 100 % seulement dans le dépistage de la BPCO (plus de 40 ans, plus de 20 paquets par an, questionnaire HAS, formation ; un cumul par an et par patient) (LAP p. 22, point 11) |
-| QZJA002 | « Parage et/ou suture de plaie superficielle de la peau de moins de 3 cm de grand axe, en dehors de la face » (V85 l. 27469) | 26,60 € | 24,21 € | A24 p. 246 ; V85 l. 27469 | aucune dérogation : seul l'acte le plus élevé (NGAP p. 15 ; LAP p. 20) ; G l'emporte (I28) ; avec M : P27, non couvert (I42) |
+| QZJA002 | « Parage et/ou suture de plaie superficielle de la peau de moins de 3 cm de grand axe, en dehors de la face » (V85 l. 27469) | 26,60 € | 24,21 € | A24 p. 246 ; V85 l. 27469 | aucune dérogation de cumul (LAP p. 20) : seul l'acte le plus élevé (NGAP p. 15 ; LAP p. 173) ; G l'emporte (I28) ; avec M : P27, non couvert (I42) |
 | QZJA017 | « Parage et/ou suture de plaie superficielle de la peau de 3 cm à 10 cm de grand axe, en dehors de la face » (V85 l. 27471) | 53,95 € | 40,07 € | A24 p. 246 ; V85 l. 27471 | idem ; l'acte l'emporte (I29) |
 | QZJA015 | « Parage et/ou suture de plaie superficielle de la peau de plus de 10 cm de grand axe, en dehors de la face » (V85 l. 27473) | 64,29 € | 46,07 € | A24 p. 246 ; V85 l. 27473 | idem (I30) |
 | QAJA013 | « Parage et/ou suture de plaie superficielle de la peau de la face de moins de 3 cm de grand axe » (V85 l. 27475) | 31,35 € | 31,35 € | A24 p. 237 ; V85 l. 27475 | idem ; l'acte l'emporte sur G seul, même avec des majorations sur G (P27, tranché pour les majorations ; I31) |
@@ -397,10 +397,12 @@ réparation de plaie de la peau et des tissus mous avec lésion tendineuse, vasc
 viscérale ; coder la réparation de la lésion principale. - parage et/ou suture de plaie
 pulpo-unguéale (cf 16.04.02) ».
 
-Hors de ces exceptions, la consultation et l'acte ne se cumulent pas : « Seul l'acte dont les
-honoraires sont les plus élevés est noté sur la feuille de maladie » (NGAP p. 15, art. 11 A ; LAP
-p. 20, art. III-3 A). Une majoration de la NGAP ne s'applique jamais à un acte de la CCAM, ni un
-modificateur de la CCAM à un acte de la NGAP (mêmes pages). Avec un acte de la NGAP, « aucun code
+Hors de ces exceptions, la consultation et l'acte ne se cumulent pas (« les honoraires de celle-ci ne
+se cumulent pas avec ceux des actes techniques », LAP p. 20, art. III-3 A) : « Seul l'acte dont les
+honoraires sont les plus élevés est noté sur la feuille de maladie » (NGAP p. 15, art. 11 A ; repris
+LAP p. 173 ; la LAP p. 20 ne porte pas cette phrase : relecture de la famille 5 de la tâche 5). Une
+majoration de la NGAP ne s'applique jamais à un acte de la CCAM, ni un modificateur de la CCAM à un
+acte de la NGAP (mêmes pages). Avec un acte de la NGAP, « aucun code
 association ne doit être noté » (LAP p. 25).
 
 Deux suites de ces règles (§ 4, I19 et I22). L'ECG avec un autre acte de la CCAM : « sans cumul
@@ -538,8 +540,9 @@ IK : ligne quand elles sont dues (§ 3, « Les IK ») ; montants ci-dessous sans
 | B19 | idem, `hospitMotif` = `insuffisance-cardiaque`, délai `30j`, `45j` ou `2mois` | VG + MIC = 53,00 € (+ MD) | idem | NGAP p. 52 |
 | B20 | Visite le samedi après midi, de jour, `premier`, `justifiee` = oui, `garde` = non | **VG + MDD = 59,10 €** ; + IK si dues | — (montant du 1er janvier 2026 : P1, tranché) | JO p. 188, note (2), seule : la ligne MDD de TAR (p. 22) n'a pas de note du samedi, et sa note (4) parle de F ; montant : JO p. 188 |
 | B21 | Visite un jour de pont, de jour, `premier`, `justifiee` = oui, `garde` = non | **VG + MD = 40,00 €** ; + IK si dues | ⊘ MHP (« n'est pas cumulable avec… les actes aux horaires PDSA non régulés visées aux articles 14 et 14.2 de la NGAP ») | NGAP p. 28 ; JO p. 80 |
-| B22 | VL ou VSP + acte `ecg` | VL ou VSP (+ MD si justifiée) | ⊘ DEQP003 (VL et VSP ne sont pas la consultation de référence : seul l'acte le plus élevé, I22) | LAP p. 20 ; NGAP p. 15 ; JO p. 122 |
-| B23 | VL ou VSP + acte `articulaire` ; tout acte CCAM pour un patient suivant ; VL ou VSP pour un patient suivant de la même famille (`famille` : « considérés comme des consultations », NGAP p. 77) | **non couvert** | — | NGAP p. 15, p. 77 ; LAP p. 20 |
+| B22 | VL ou VSP + acte `ecg` | VL ou VSP (+ MD si justifiée) | ⊘ DEQP003 (VL et VSP ne sont pas la consultation de référence : seul l'acte le plus élevé, I22) | LAP p. 20 ; NGAP p. 15 ; LAP p. 173 ; JO p. 122 |
+| B23 | VL ou VSP dues + acte `articulaire` qui vaut plus qu'elles (MZJB001 ; NZJB001 en S1) ; tout acte CCAM pour un patient suivant ; VL ou VSP pour un patient suivant de la même famille (`famille` : « considérés comme des consultations », NGAP p. 77) | **non couvert** | — | NGAP p. 15, p. 77 ; LAP p. 173 ; LAP p. 20 |
+| B27 | VL ou VSP dues + acte `articulaire` qui vaut moins qu'elles (60,00 €) : MZHB002, NZHB002, MZLB001, NZLB001, LHLB001, NZJB001 en S2 | **VL ou VSP = 60,00 €** (+ MD si justifiée) | ⊘ l'acte (VL et VSP ne sont pas la visite de référence : seul l'acte le plus élevé, I22) (relecture de la famille 5 de la tâche 5 : B23 suit I22) | LAP p. 21 ; NGAP p. 15 ; LAP p. 173 ; JO p. 122 ; A24 |
 | B24 | Acte `visite-longue` coché au cabinet ou en téléconsultation | G (ou TCG) | ⊘ VL (« Visite réalisée au domicile du patient ») (relecture de la famille 3 de la tâche 5 ; numéro donné en famille 4, section 0, C11 et C12 étant pris) | NGAP p. 229 (« VL – Visite très complexe réalisée au domicile du patient ») ; NGAP p. 43 |
 | B25 | Acte `soins-palliatifs` coché au cabinet ou en téléconsultation | G (ou TCG) | ⊘ VSP (« Visite réalisée au domicile du patient ») (idem) | NGAP p. 43 (b) ; NGAP p. 229 |
 | B26 | Acte `annonce` ou `adressage-4j` à domicile | VG (+ MD, IK si dues) | MIS, PIV, MUT : « Non ajoutée : voir À vérifier » ; ? deux lectures : ces majorations sont celles d'une « consultation » (MIS « consultation initiale », NGAP p. 74-75 ; MUT « La consultation du médecin traitant adressant le patient », NGAP p. 27), mais la NGAP appelle aussi « consultation » l'acte fait chez le patient (« Consultation réalisée au domicile du patient », NGAP p. 43, art. 15.2.3) (tâche 5, famille 4, section 0) | NGAP p. 27, p. 43, p. 74-75 |
@@ -657,7 +660,7 @@ IK : ligne si dues (§ 3), au premier patient seulement.
 | G4 | `autre`, `16-25` | **deux cotations possibles** (même montant) : COB = 30,00 € ou G = 30,00 € | ? P20 (« 6 à 18 ans ») | NGAP p. 32 ; MG p. 1 |
 | G5 | Un `coe-…` avec un âge de 6 ans ou plus | G (pas de COE) | ⊘ COE (fenêtres de l'examen) | NGAP p. 32 |
 | G6 | À domicile ou en téléconsultation | **non couvert** (texte muet sur le lieu : le texte dit « consultations ») | — | NGAP p. 32 |
-| G7 | COE, COD ou COB + un acte des points 3, 9, 10, 11 | seul l'acte le plus élevé (I22) | — | LAP p. 20-22 ; NGAP p. 15 |
+| G7 | COE, COD ou COB + un acte des points 3, 9, 10, 11 | seul l'acte le plus élevé (I22) | — | LAP p. 20-22 ; NGAP p. 15 ; LAP p. 173 |
 | G8 | `autre`, 26 ans et plus | G = 30,00 € | ⊘ COB (« Examens obligatoires de l’enfant de 6 ans et plus ») (relecture de la famille 3 de la tâche 5) | NGAP p. 227 ; JO p. 182 |
 
 ### H. Consultations longues et très complexes
@@ -678,7 +681,7 @@ IK : ligne si dues (§ 3), au premier patient seulement.
 | H11 | `dossier` = `mdph` | **MPH = 60,00 €** (CCE) | ⊘ G, MEG (moins de 6 ans), MCG ; ? premier dépôt, certificat complet (pas le certificat simplifié, ni les seuls volets ORL ou ophtalmologique) ; ? une fois par patient | NGAP p. 68-69 ; MG p. 4 |
 | H12 | `dossier` = `changement-mt` | **MPH = 60,00 €** (CCE) | ⊘ G, MEG (moins de 6 ans), MCG ; ? handicap sévère (aidant nécessaire) ; ? « L'ancien et le nouveau médecin traitant facturent chacun la MPH » | NGAP p. 69 ; MG p. 4 |
 | H13 | GL1-3, MPH, IMT, CCP à domicile (quand le code serait dû au cabinet) | **non couvert** (texte muet sur le lieu ; à domicile, la VL existe) | IMT : le message renvoie à la visite longue, raison « première visite, patient en ALD » (B15 ; NGAP p. 44, art. 15.2.3 d ; tâche 5, famille 4, section 0) | NGAP p. 41-44 ; CCP : NGAP p. 31 (« La consultation de santé sexuelle… ») ; IMT : NGAP p. 83 (relecture de la famille 3 de la tâche 5 : règles posées) |
-| H14 | GL1-3, MPH, IMT + un acte des points 3, 9, 10, 11 (ECG, articulation, DIU, spirométrie) | seul l'acte le plus élevé (I22) | — | LAP p. 20-22 ; NGAP p. 15 ; JO p. 122 |
+| H14 | GL1-3, MPH, IMT + un acte des points 3, 9, 10, 11 (ECG, articulation, DIU, spirométrie) | seul l'acte le plus élevé (I22) | — | LAP p. 20-22 ; NGAP p. 15 ; LAP p. 173 ; JO p. 122 |
 | H15 | GL1-3, MPH, IMT + frottis ou biopsie | **non couvert** : P14 | — | LAP p. 20 |
 
 H4 à H7 : ⊘ GL1 avant 80 ans, quel que soit le séjour (NGAP p. 41 ; JO p. 126), comme le font les
@@ -692,7 +695,7 @@ Avec la consultation de référence (G, ou VG + MD pour l'ECG) :
 |---|---|---|---|---|
 | I1 | `ecg` | **G + DEQP003 = 44,77 € (S1) / 43,81 € (S2)** | — | LAP p. 20 (point 3) ; A24 p. 44 |
 | I2 | `frottis`, `frottisDepistage` = oui | **G + JKHD001 = 43,00 € (S1) / 39,96 € (S2)** | ? recommandations de la HAS (N8) | LAP p. 20 (point 5) ; A24 p. 160 |
-| I3 | `frottis`, `frottisDepistage` = non | **G = 30,00 €** | ⊘ JKHD001 (seul l'acte le plus élevé : 30,00 € contre 13,00 € ou 9,96 €) | NGAP p. 15 ; LAP p. 20 |
+| I3 | `frottis`, `frottisDepistage` = non | **G = 30,00 €** | ⊘ JKHD001 (seul l'acte le plus élevé : 30,00 € contre 13,00 € ou 9,96 €) | NGAP p. 15 ; LAP p. 173 ; LAP p. 20 |
 | I4 | `biopsie` | **G + QZHA001 à 50 % = 30,00 € + 10,72 € (S1) / 10,25 € (S2)** | ? arrondi : P15 ; aucun code association (LAP p. 25) | LAP p. 20 (point 6) ; A24 p. 246 |
 | I5 | `articulaire`, `ponction`, `membre-superieur` | **G + MZHB002 = 60,10 € (S1) / 51,49 € (S2)** | — | LAP p. 21 (point 9) ; A24 p. 211 |
 | I6 | `ponction`, `membre-inferieur` | **G + NZHB002 = 60,10 € / 53,51 €** | — | LAP p. 21 ; A24 p. 232 |
@@ -706,7 +709,7 @@ Avec la consultation de référence (G, ou VG + MD pour l'ECG) :
 | I14 | `diu`, `changement` | **G + JKKD001 = 68,40 €** | — | idem |
 | I15 | `diu`, `ablation-prehension` | **G + JKGD001 = 92,70 €** | — | idem |
 | I16 | `spirometrie`, `spiroBpco` = oui | **G + GLQP012 = 71,87 € (S1) / 68,80 € (S2)** | ? un cumul par an et par patient | LAP p. 21-22 (point 11) ; A24 p. 93 |
-| I17 | `spirometrie`, `spiroBpco` = non | **GLQP012 = 41,87 € (S1) / 38,80 € (S2)**, seul | ⊘ G (seul l'acte le plus élevé, contre G seul : P27), et avec lui ses majorations, quelles qu'elles soient (pas de majoration NGAP sur un acte CCAM) | NGAP p. 15 ; LAP p. 20 |
+| I17 | `spirometrie`, `spiroBpco` = non | **GLQP012 = 41,87 € (S1) / 38,80 € (S2)**, seul | ⊘ G (seul l'acte le plus élevé, contre G seul : P27), et avec lui ses majorations, quelles qu'elles soient (pas de majoration NGAP sur un acte CCAM) | NGAP p. 15 ; LAP p. 173 ; LAP p. 20 |
 | I18 | Tout acte de I1 à I16 avec MEG ou MOP ouverts | la majoration reste sur G | — | NGAP p. 15 (majorations NGAP, pas sur la CCAM) |
 
 **I19. L'ECG et un autre acte de la CCAM** (avec ou sans consultation) : « en cas d'actes multiples
@@ -747,7 +750,7 @@ ou 11** (ECG, articulation, DIU, spirométrie). Ces dérogations exigent « la c
 référence ou coordonnée » (LAP p. 20-22) ; la consultation de référence est G (VG pour la visite)
 (JO p. 122, art. 74). CCP, COE, COD, COB, GL1-3, IMT, MPH, VL et VSP n'en sont pas : pas de cumul,
 « Seul l'acte dont les honoraires sont les plus élevés est noté sur la feuille de maladie » (NGAP
-p. 15, art. 11 A ; LAP p. 20, art. III-3 A). Qui l'emporte (tarifs du § 3 ; aucune égalité) :
+p. 15, art. 11 A ; LAP p. 173). Qui l'emporte (tarifs du § 3 ; aucune égalité) :
 
 | Consultation (tarif) | L'acte l'emporte | La consultation l'emporte |
 |---|---|---|
@@ -772,7 +775,7 @@ l'emporte à domicile : B23 (non couvert).
 **Sutures, implant contraceptif et ablation simple de DIU** (ronde 1 bis, revue en ronde 2 ; codes et
 libellés : § 3, CCAM). Aucun de ces actes n'est dans les dérogations de cumul (LAP p. 20-22, points 1
 à 13) : avec la consultation, « Seul l'acte dont les honoraires sont les plus élevés est noté sur la
-feuille de maladie » (NGAP p. 15, art. 11 A ; LAP p. 20, art. III-3 A), la consultation comptée seule,
+feuille de maladie » (NGAP p. 15, art. 11 A ; LAP p. 173), la consultation comptée seule,
 sans ses majorations (P27, tranché pour les majorations de la NGAP), et quand l'acte l'emporte, la
 consultation sort avec ses majorations (« les majorations prévues à la NGAP ne peuvent pas être
 appliquées à des actes techniques figurant à la CCAM », mêmes pages). Un acte seul ne porte pas de
@@ -798,8 +801,8 @@ journée : elle ne peut pas être celle de M.
 
 | n° | Situation | Cotation attendue | ⊘ et ? | Sources |
 |---|---|---|---|---|
-| I28 | `suture`, `plaie` = `superficielle-ailleurs`, `moins-3`, `soinsUrgence` = non | **G = 30,00 €** (avec ses majorations) | ⊘ QZJA002 (26,60 € / 24,21 € : seul l'acte le plus élevé) ; soins d'urgence : I42 | NGAP p. 15 ; LAP p. 20 ; V85 l. 27469 ; A24 p. 246 |
-| I29 | `superficielle-ailleurs`, `3-10` | **QZJA017 = 53,95 € (S1) / 40,07 € (S2)**, seul ; contexte de M : **QZJA017 + M = 80,83 € / 66,95 €** | ⊘ G, et avec lui MEG, MOP, MCG, MUT et les majorations de nuit, du dimanche, de garde ou du SAS (pas de majoration NGAP sur un acte CCAM) | NGAP p. 15 ; LAP p. 20, p. 17, p. 183 ; V85 l. 27471, l. 30783 ; A24 p. 246 |
+| I28 | `suture`, `plaie` = `superficielle-ailleurs`, `moins-3`, `soinsUrgence` = non | **G = 30,00 €** (avec ses majorations) | ⊘ QZJA002 (26,60 € / 24,21 € : seul l'acte le plus élevé) ; soins d'urgence : I42 | NGAP p. 15 ; LAP p. 173 ; LAP p. 20 ; V85 l. 27469 ; A24 p. 246 |
+| I29 | `superficielle-ailleurs`, `3-10` | **QZJA017 = 53,95 € (S1) / 40,07 € (S2)**, seul ; contexte de M : **QZJA017 + M = 80,83 € / 66,95 €** | ⊘ G, et avec lui MEG, MOP, MCG, MUT et les majorations de nuit, du dimanche, de garde ou du SAS (pas de majoration NGAP sur un acte CCAM) | NGAP p. 15 ; LAP p. 173, p. 20, p. 17, p. 183 ; V85 l. 27471, l. 30783 ; A24 p. 246 |
 | I30 | `superficielle-ailleurs`, `plus-10` | **QZJA015 = 64,29 € / 46,07 €**, seul ; avec M : **91,17 € / 72,95 €** | idem | V85 l. 27473 ; A24 p. 246 |
 | I31 | `superficielle-face`, `moins-3` | **QAJA013 = 31,35 €**, seul, même quand G porte MEG, MOP, MCG ou MUT (G seul : 30,00 €, P27) ; avec M : **58,23 €** | idem | V85 l. 27475 ; A24 p. 237 |
 | I32 | `superficielle-face`, `3-10` | **QAJA005 = 77,60 € / 58,18 €**, seul ; avec M : **104,48 € / 85,06 €** | idem | V85 l. 27477 ; A24 p. 237 |
@@ -815,8 +818,8 @@ journée : elle ne peut pas être celle de M.
 | I42 | `superficielle-ailleurs`, `moins-3`, contexte de M (`soinsUrgence` = oui) | **non couvert**, comme P4 : deux lectures et une seule valide (P27, modificateurs) | ? lecture A, les honoraires de l'acte comprennent M : QZJA002 + M = 53,48 € (S1) / 51,09 € (S2), contre G = 30,00 € : l'acte et M, sans G ; ? lecture B, QZJA002 seul (26,60 € / 24,21 €) contre G : **G = 30,00 €**, QZJA002 n'est pas noté, M non plus | LAP p. 12, p. 17, p. 20, p. 22 ; NGAP p. 15 ; V85 l. 27469, l. 30783 |
 | I43 | `plaie` = `autre` (lésion d'un tendon, d'un vaisseau, d'un nerf ou d'un viscère ; plaie pulpo-unguéale ; délabrement de la face ; plaies de natures ou de sièges différents) | **non couvert** (un autre code, ou plusieurs codes associés : P13) | — | V85 l. 27464, l. 27484 ; LAP p. 22 |
 | I44 | `plaie` ou `plaieLongueur` = `a-preciser` | **G = 30,00 €** (avec ses majorations) | ? Précise la plaie (nature, siège, longueur) : le code en dépend | M5 |
-| I45 | `implant`, `implantGeste` = `pose` | **G = 30,00 €** (avec ses majorations) | ⊘ QZLA004 (18,77 € / 14,92 € : seul l'acte le plus élevé) | NGAP p. 15 ; LAP p. 20 ; V85 l. 28168 ; A24 p. 247 |
-| I46 | `implant`, `ablation-changement` (la nuit, le dimanche ou un jour férié : `soinsUrgence` = non) | **QZGA002 = 41,80 €**, seul | ⊘ G, et avec lui ses majorations (G seul : 30,00 €, P27) | NGAP p. 15 ; LAP p. 20 ; V85 l. 28170 ; A24 p. 245 |
+| I45 | `implant`, `implantGeste` = `pose` | **G = 30,00 €** (avec ses majorations) | ⊘ QZLA004 (18,77 € / 14,92 € : seul l'acte le plus élevé) | NGAP p. 15 ; LAP p. 173 ; LAP p. 20 ; V85 l. 28168 ; A24 p. 247 |
+| I46 | `implant`, `ablation-changement` (la nuit, le dimanche ou un jour férié : `soinsUrgence` = non) | **QZGA002 = 41,80 €**, seul | ⊘ G, et avec lui ses majorations (G seul : 30,00 €, P27) | NGAP p. 15 ; LAP p. 173 ; LAP p. 20 ; V85 l. 28170 ; A24 p. 245 |
 | I47 | `implant` (pose, retrait ou changement) avec l'acte `ccp` (moins de 26 ans) | **CCP = 47,50 €** | ⊘ QZLA004 ou QZGA002 (seul l'acte le plus élevé : 47,50 € contre 18,77 € ou 41,80 €) | NGAP p. 15, p. 31-32 ; V85 |
 | I48 | `implant`, `implantGeste` = `a-preciser` | **G = 30,00 €** (avec ses majorations) | ? Précise le geste | M5 |
 | I49 | `diu`, `diuGeste` = `ablation-simple` | la consultation du contexte, avec ses majorations (au cabinet, jour ouvré : **G = 30,00 €**) | ⊘ **JKGD004** (aucun tarif : cellules de tarif vides, V85 l. 18827 ; absent de l'A24) ; avec l'ECG : I1, et ? un acte qui n'est pas noté compte-t-il parmi les « actes multiples » du point 3 (I19) ? la carte ne compte pas JKGD004 ici, et applique le point 3 en I50 : même question, non tranchée | V85 l. 18827 ; A24 ; LAP p. 20 |
@@ -852,7 +855,7 @@ I49, non tranchée ; les montants ci-dessous appliquent le point 3.
 |---|---|---|---|---|
 | I51 | Suture ou implant avec un autre acte de la CCAM que l'ECG (DIU, frottis, deux sutures de codes différents…) | **non couvert** : P13 | — | LAP p. 20, p. 22, p. 25 |
 | I52 | Suture ou implant à domicile ; suture avec `soinsUrgence` = oui hors du contexte de M (nuit, samedi après midi, jour de pont, dimanche ou jour férié, ou avec l'ECG) ; retrait ou changement d'implant en urgence la nuit, le dimanche ou un jour férié | **non couvert**. À domicile : M s'y applique « par exception » à la suture faite en urgence par un généraliste (LAP p. 17), mais un acte autre que la visite y ouvre l'indemnité forfaitaire de déplacement ou les IK selon d'autres règles (NGAP p. 18-19 ; ID 3,50 €, JO p. 180 ; P18), que le lot 1 n'écrit pas. En urgence la nuit, le dimanche ou un jour férié : modificateurs F, P, S, U (LAP p. 16-17), hors du lot 1 (N5), et la place de M parmi eux n'est pas dite | — | LAP p. 16-17 ; NGAP p. 18-19 |
-| I53 | Suture ou implant avec une autre consultation que G (COE, COD, COB, GL1-3, IMT, MPH ; CCP pour la suture), ou avec un autre acte coché que `ecg` et `adressage-4j` | **non couvert** (seul l'acte le plus élevé vaut aussi ici, I22 ; les paires ne sont pas écrites au lot 1) | — | NGAP p. 15 ; LAP p. 20 |
+| I53 | Suture ou implant avec une autre consultation que G (COE, COD, COB, GL1-3, IMT, MPH ; CCP pour la suture), ou avec un autre acte coché que `ecg` et `adressage-4j` | **non couvert** (seul l'acte le plus élevé vaut aussi ici, I22 ; les paires ne sont pas écrites au lot 1) | — | NGAP p. 15 ; LAP p. 173 ; LAP p. 20 |
 
 ### I bis. Précisions écrites en famille 5 (tâche 5)
 
@@ -860,16 +863,33 @@ Ce que la carte ne disait pas, et que les fiches (`actes-techniques.json`, `asso
 rien n'y ajoute d'argent hors d'un texte, et chaque « non couvert » est une règle hors champ qui dit
 pourquoi.
 
-- **À domicile**, l'ECG (B13) et les gestes articulaires (la liste des actes : « cabinet, domicile »)
-  vont avec la visite de référence VG, premier patient seulement, avec ou sans MD (le point 3 dit « la
-  consultation ou la visite » ; MD n'est pas une condition) ; à toute heure, comme au cabinet (E14,
-  F18). Rang `a-preciser` : VG, et « ? Précise le rang » qui nomme l'acte. ECG et geste articulaire
-  ensemble à domicile : **non couvert** (le point 3 retire la visite, et un acte autre que la visite
-  ouvre l'ID ou les IK selon d'autres règles, comme en I52).
+- **À domicile, l'ECG** (B13) va avec la visite de référence VG, premier patient seulement, avec ou
+  sans MD (le point 3 dit « de la consultation ou de la visite » ; NGAP 14.2, 2 : la MD « peut se
+  cumuler » avec l'ECG ; MD n'est pas une condition) ; à toute heure, comme au cabinet (E14, F18).
+  Rang `a-preciser` : VG, et « ? Précise le rang » qui nomme l'acte. ECG et geste articulaire ensemble
+  à domicile : **non couvert** (le point 3 retire la visite, et un acte autre que la visite ouvre l'ID
+  ou les IK selon d'autres règles, comme en I52).
+- **À domicile, les gestes articulaires avec la visite : deux lectures** (relecture de la famille 5,
+  principe du § 8). Lecture A : les points 9 à 11 ouvrent le cumul avec « la consultation de référence
+  ou coordonnée » (LAP p. 21-22), quand le point 3, même liste, même décision, dit « de la
+  consultation ou de la visite : la consultation (visite) de référence » ; sans cumul avec la visite,
+  « Seul l'acte dont les honoraires sont les plus élevés est noté » (NGAP p. 15), VG comparée seule
+  (P27). Lecture B : la consultation de référence comprend la visite (« G (VG pour la visite) », JO
+  p. 122, art. 74) : VG, ses majorations et l'acte à 100 %. **La ligne porte ce que les deux
+  facturent** : VG et ses majorations (et les IK) quand VG vaut au moins l'acte (MZLB001 ; MZHB002 et
+  NZHB002 en S2), l'acte seul quand il vaut plus que VG (MZJB001, NZJB001, NZLB001, LHLB001 ; MZHB002
+  et NZHB002 en S1) ; le reste en « Ne pas ajouter », raison « Non ajoutée : voir « À vérifier » », et
+  un « ? » qui donne les deux lectures. Exemple : VG + MD + NZLB001 (72,20 € dans la lecture B) donne
+  NZLB001 = 32,20 €, ⊘ VG, MD ; à 22 h, VG + MDN + NZLB001 donne NZLB001, ⊘ VG, MDN (et MHP, que MDN
+  excluait : due dans aucune lecture, le « ? » le dit).
 - **Visite longue ou de soins palliatifs** : avec l'ECG, VL ou VSP, ⊘ DEQP003 (B22) ; avec un geste
-  articulaire, **non couvert** pour tous les codes (B23). I22 laissait entendre que la VL l'emporte
-  sur les gestes moins chers qu'elle ; B23, plus précis, est suivi.
-- **L'ECG et un second acte** (I19, I50) : sans la consultation ni ses majorations. Second acte à
+  articulaire, B23 suit I22 (relecture de la famille 5) : la VL ou la VSP (+ MD) quand elle vaut plus
+  que l'acte, ⊘ l'acte (B27) ; **non couvert** quand l'acte vaut plus qu'elle (MZJB001 ; NZJB001 en S1,
+  B23).
+- **L'ECG et un second acte** (I19, I50) : sans la consultation ni ses majorations ; chaque ligne porte un
+  « ? » (relecture de la famille 5) : la restriction est écrite dans l'exception de l'ECG (point 3),
+  alors que les points 5, 6, 9, 10 et 11 ouvrent leur propre cumul avec la consultation ; la ligne ne
+  change pas. Second acte à
   préciser (geste, articulation, plaie, longueur, implant, stérilet) : **non couvert** tant qu'il
   n'est pas précisé, avec le message « précise l'acte » (G et l'ECG feraient plus que la règle écrite,
   par exemple pour une injection du membre supérieur). Avec un autre acte coché que `adressage-4j`
@@ -1206,7 +1226,7 @@ couvert ».
 - **P27 (tranché pour les majorations de la NGAP, ronde 2 ; contesté pour les modificateurs de la
   CCAM). Les « honoraires » que compare « seul l'acte le plus élevé ».** « Seul l'acte dont les
   honoraires sont les plus élevés est noté sur la feuille de maladie » (NGAP p. 15, art. 11 A ; LAP
-  p. 20, art. III-3 A).
+  p. 173).
   - **Majorations de la NGAP : tranché, on compare la consultation seule** (décision du
     contrôleur). La NGAP met ses majorations à côté des honoraires : les actes de nuit, du dimanche
     et des jours fériés « donnent lieu, en plus des honoraires normaux et, le cas échéant, de
@@ -1307,7 +1327,14 @@ par le contrôleur (à valider).
 
 ## 8. Pour les fiches (tâche 5) et les cas (tâche 6)
 
-Les points M1 à M11 concernent le moteur, l'assistant et les fiches.
+Les points M1 à M12 concernent le moteur, l'assistant et les fiches.
+
+- **M12 : deux lectures qui donnent des lignes différentes** (principe du contrôleur, relecture de la
+  famille 5 de la tâche 5) : la ligne porte ce que toutes les lectures facturent ; ce qu'une seule
+  facture va dans « Ne pas ajouter », raison « Non ajoutée : voir « À vérifier » », avec une règle
+  `verification` qui donne les lectures. Si ce commun est vide ou ne se calcule pas proprement : non
+  couvert (hors champ), avec les lectures. Exemples : les gestes articulaires avec la visite (I bis) ;
+  QZJA002 et M (I42 : le commun est vide, non couvert).
 
 - **Relevés à faire** (aucun n'existe encore pour les documents d'ameli et la convention en PDF) :
   chaque citation des § 2 à 6. TAR (`ameli-tarifs-mg`, version 2026-12-03) et la V85

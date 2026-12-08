@@ -130,6 +130,15 @@ défaut), `depuis`, `jusquAu`, `statut`, `sources` (au moins une). Puis, selon l
   relevés de rang 1 à 3 : 0,5 se lit « 50 % » (« 50% », « 50 pour cent »), 1 se lit « 100 % ». C'est
   lui qui fait le montant de la ligne.
 - Les codes cités (`code`, `garde`, `retire`, condition `ligne`) sont écrits dans une fiche.
+- **Deux lectures qui donnent des lignes différentes** (principe du contrôleur, relecture de la famille 5
+  de la tâche 5 ; carte, M12) : la ligne porte ce que **toutes** les lectures facturent ; ce qu'une seule
+  facture va dans « Ne pas ajouter » (une exclusion ou un `ne-pas-ajouter`, raison « Non ajoutée : voir
+  « À vérifier » »), et une règle `verification` donne les lectures, chacune avec son relevé. Si ce
+  commun est vide, ou ne se calcule pas proprement, le cas sort non couvert (`hors-champ`), avec les
+  lectures. Jamais la lecture la mieux payée, jamais l'une des deux choisie en silence. Exemple : un geste
+  articulaire avec la visite (lecture A, la visite n'est pas la consultation de référence des points 9
+  à 11, et seul l'acte le plus élevé est noté ; lecture B, cumul) : la visite seule si elle vaut au moins
+  l'acte, l'acte seul sinon.
 - Un `ne-pas-ajouter` peut viser un code qu'une règle `base` met sur la ligne (décidé en ronde 1 de la
   famille 1 : la téléconsultation hors parcours, C3 de la carte) : il dit que le code ne se facture
   pas dans cette situation, et il l'emporte. S'il ne reste aucune ligne, le moteur rend « non

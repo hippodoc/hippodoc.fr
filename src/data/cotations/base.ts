@@ -14985,6 +14985,7 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-complete-l-27479",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27464",
         "ameli-ccam-complete-l-27467"
@@ -15024,6 +15025,7 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-complete-l-27493",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27464",
         "ameli-ccam-complete-l-27482"
@@ -15063,6 +15065,7 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-complete-l-27477",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27464",
         "ameli-ccam-complete-l-27467"
@@ -15102,6 +15105,7 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-complete-l-27495",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27464",
         "ameli-ccam-complete-l-27482"
@@ -15141,6 +15145,7 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-complete-l-27498",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27464",
         "ameli-ccam-complete-l-27482"
@@ -15180,6 +15185,7 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-complete-l-27475",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27464",
         "ameli-ccam-complete-l-27467"
@@ -15215,6 +15221,7 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-complete-l-27506",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27464",
         "ameli-ccam-complete-l-27482"
@@ -15250,6 +15257,7 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-complete-l-28170",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-28171"
       ]
@@ -15313,6 +15321,7 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-complete-l-27490",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27464",
         "ameli-ccam-complete-l-27482"
@@ -15352,6 +15361,7 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-complete-l-27469",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27464",
         "ameli-ccam-complete-l-27467"
@@ -15391,6 +15401,7 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-complete-l-27488",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27464",
         "ameli-ccam-complete-l-27482"
@@ -15430,6 +15441,7 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-complete-l-27473",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27464",
         "ameli-ccam-complete-l-27467"
@@ -15469,6 +15481,7 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-complete-l-27486",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27464",
         "ameli-ccam-complete-l-27482"
@@ -15508,6 +15521,7 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-complete-l-27471",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27464",
         "ameli-ccam-complete-l-27467"
@@ -15543,6 +15557,7 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-complete-l-28168",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-28169"
       ]
@@ -17924,6 +17939,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-ii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-44-deqp003"
       ]
     },
@@ -17968,6 +17984,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-93-glqp012"
       ]
     },
@@ -18005,6 +18022,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkkd001"
       ]
     },
@@ -18042,6 +18060,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkld001"
       ]
     },
@@ -18083,6 +18102,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
     },
@@ -18187,6 +18207,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzhb002"
       ]
     },
@@ -18228,6 +18249,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzlb001"
       ]
     },
@@ -18269,6 +18291,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzhb002"
       ]
     },
@@ -18310,6 +18333,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzlb001"
       ]
     },
@@ -18363,6 +18387,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ngap-p-31-art-14-8",
         "ameli-ccam-annexe-24-p-245-qzga002"
@@ -18403,6 +18428,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ngap-p-31-art-14-8",
         "ameli-ccam-annexe-24-p-247-qzla004"
@@ -18434,6 +18460,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-ii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-44-deqp003"
       ]
     },
@@ -18494,6 +18521,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzhb002"
       ]
     },
@@ -18535,6 +18563,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzlb001"
       ]
     },
@@ -18580,6 +18609,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzhb002"
       ]
     },
@@ -18609,6 +18639,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-ii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-44-deqp003"
       ]
     },
@@ -18680,6 +18711,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzhb002"
       ]
     },
@@ -18721,6 +18753,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzlb001"
       ]
     },
@@ -18762,6 +18795,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzhb002"
       ]
     },
@@ -18803,6 +18837,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzlb001"
       ]
     },
@@ -18850,6 +18885,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-ii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-44-deqp003"
       ]
     },
@@ -18894,6 +18930,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-93-glqp012"
       ]
     },
@@ -18931,6 +18968,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkkd001"
       ]
     },
@@ -18968,6 +19006,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkld001"
       ]
     },
@@ -19009,6 +19048,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
     },
@@ -19065,6 +19105,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzhb002"
       ]
     },
@@ -19106,6 +19147,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzlb001"
       ]
     },
@@ -19147,6 +19189,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzhb002"
       ]
     },
@@ -19192,6 +19235,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -19233,6 +19277,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzlb001"
       ]
     },
@@ -20424,6 +20469,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-16491",
         "ameli-ccam-annexe-24-p-160-jkhd001"
@@ -20470,6 +20516,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27469",
         "ameli-ccam-annexe-24-p-246-qzja002"
@@ -20512,6 +20559,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-28168",
         "ameli-ccam-annexe-24-p-247-qzla004"
@@ -20543,6 +20591,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-ii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-44-deqp003"
       ]
     },
@@ -20587,6 +20636,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-93-glqp012"
       ]
     },
@@ -20624,6 +20674,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkkd001"
       ]
     },
@@ -20661,6 +20712,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkld001"
       ]
     },
@@ -20702,6 +20754,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
     },
@@ -20775,6 +20828,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzhb002"
       ]
     },
@@ -20816,6 +20870,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzlb001"
       ]
     },
@@ -20857,6 +20912,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzhb002"
       ]
     },
@@ -20902,6 +20958,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -20943,6 +21000,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzlb001"
       ]
     },
@@ -20972,6 +21030,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-ii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-44-deqp003"
       ]
     },
@@ -21016,6 +21075,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-93-glqp012"
       ]
     },
@@ -21053,6 +21113,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkkd001"
       ]
     },
@@ -21090,6 +21151,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkld001"
       ]
     },
@@ -21131,6 +21193,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
     },
@@ -21172,6 +21235,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzhb002"
       ]
     },
@@ -21213,6 +21277,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzlb001"
       ]
     },
@@ -21254,6 +21319,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzhb002"
       ]
     },
@@ -21299,6 +21365,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -21340,6 +21407,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzlb001"
       ]
     },
@@ -21369,6 +21437,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-93-glqp012"
       ]
     },
@@ -21398,6 +21467,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-93-glqp012"
       ]
     },
@@ -21918,6 +21988,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-9900",
         "ameli-ccam-annexe-24-p-93-glqp012"
@@ -21996,6 +22067,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-93-glqp012"
       ]
     },
@@ -23161,6 +23233,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-ii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-44-deqp003"
       ]
     },
@@ -23205,6 +23278,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-93-glqp012"
       ]
     },
@@ -23242,6 +23316,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkkd001"
       ]
     },
@@ -23279,6 +23354,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkld001"
       ]
     },
@@ -23320,6 +23396,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
     },
@@ -23391,6 +23468,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzhb002"
       ]
     },
@@ -23432,6 +23510,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzlb001"
       ]
     },
@@ -23473,6 +23552,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzhb002"
       ]
     },
@@ -23518,6 +23598,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -23559,6 +23640,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzlb001"
       ]
     },
@@ -23611,6 +23693,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkgd001"
       ]
     },
@@ -23648,6 +23731,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkgd001"
       ]
     },
@@ -23685,6 +23769,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkgd001"
       ]
     },
@@ -23722,6 +23807,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkgd001"
       ]
     },
@@ -25942,6 +26028,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkgd001"
       ]
     },
@@ -26089,6 +26176,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkgd001"
       ]
     },
@@ -26175,6 +26263,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkgd001"
       ]
     },
@@ -26231,6 +26320,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkgd001"
       ]
     },
@@ -26268,6 +26358,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkgd001"
       ]
     },
@@ -26305,6 +26396,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkgd001"
       ]
     },
@@ -26342,6 +26434,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkgd001"
       ]
     },
@@ -26379,6 +26472,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkgd001"
       ]
     },
@@ -29370,6 +29464,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkgd001"
       ]
     },
@@ -31095,6 +31190,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkkd001"
       ]
     },
@@ -31132,6 +31228,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkkd001"
       ]
     },
@@ -31597,6 +31694,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkkd001"
       ]
     },
@@ -32481,6 +32579,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkld001"
       ]
     },
@@ -32518,6 +32617,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkld001"
       ]
     },
@@ -32983,6 +33083,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkld001"
       ]
     },
@@ -33871,6 +33972,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
     },
@@ -33912,6 +34014,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
     },
@@ -34240,6 +34343,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-lhlb001-f-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "F",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
       "id": "exclusion-lhlb001-f-enfant",
       "type": "exclusion",
       "si": {
@@ -34401,6 +34550,145 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-ik-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "IK",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-ikm-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mcg-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MCG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
     },
@@ -34486,6 +34774,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-lhlb001-mcu-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MCU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
       "id": "exclusion-lhlb001-mcu-enfant",
       "type": "exclusion",
       "si": {
@@ -34564,6 +34898,282 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-md-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mdd-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MDD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mdi-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MDI",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mdm-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MDM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mdn-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MDN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-meg-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MEG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
     },
     {
@@ -34648,6 +35258,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-lhlb001-mhp-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
       "id": "exclusion-lhlb001-mhp-enfant",
       "type": "exclusion",
       "si": {
@@ -34726,6 +35382,52 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mm-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
     },
     {
@@ -34810,6 +35512,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-lhlb001-mn-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
       "id": "exclusion-lhlb001-mn-enfant",
       "type": "exclusion",
       "si": {
@@ -34888,6 +35636,52 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mop-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
     },
     {
@@ -35053,6 +35847,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-lhlb001-mu-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
       "id": "exclusion-lhlb001-mut-enfant",
       "type": "exclusion",
       "si": {
@@ -35131,6 +35971,98 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mvr-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MVR",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-she-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
     },
     {
@@ -35215,6 +36147,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-lhlb001-snp-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
       "id": "exclusion-lhlb001-snp-enfant",
       "type": "exclusion",
       "si": {
@@ -35293,6 +36271,237 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-vg-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "VG",
+      "plusEleve": true,
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-vrd-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "VRD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-vrm-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "VRM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-vrn-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "VRN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-vrs-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "VRS",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
     },
     {
@@ -35657,6 +36866,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-ii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-44-deqp003"
       ]
     },
@@ -35701,6 +36911,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-93-glqp012"
       ]
     },
@@ -35738,6 +36949,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkkd001"
       ]
     },
@@ -35775,6 +36987,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkld001"
       ]
     },
@@ -35816,6 +37029,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
     },
@@ -35919,6 +37133,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzhb002"
       ]
     },
@@ -35960,6 +37175,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzlb001"
       ]
     },
@@ -36001,6 +37217,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzhb002"
       ]
     },
@@ -36046,6 +37263,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -36087,6 +37305,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzlb001"
       ]
     },
@@ -36299,6 +37518,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzhb002"
       ]
     },
@@ -36563,6 +37783,56 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mzhb002-f-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "F",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
       "id": "exclusion-mzhb002-f-enfant",
       "type": "exclusion",
       "si": {
@@ -36692,6 +37962,157 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-ik-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "IK",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-ikm-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mcg-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MCG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzhb002"
       ]
     },
@@ -36761,6 +38182,56 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mzhb002-mcu-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MCU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
       "id": "exclusion-mzhb002-mcu-enfant",
       "type": "exclusion",
       "si": {
@@ -36823,6 +38294,306 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-md-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mdd-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MDD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mdi-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MDI",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mdm-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MDM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mdn-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MDN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-meg-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MEG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
       ]
     },
     {
@@ -36891,6 +38662,56 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mzhb002-mhp-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
       "id": "exclusion-mzhb002-mhp-enfant",
       "type": "exclusion",
       "si": {
@@ -36953,6 +38774,56 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mm-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
       ]
     },
     {
@@ -37021,6 +38892,56 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mzhb002-mn-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
       "id": "exclusion-mzhb002-mn-enfant",
       "type": "exclusion",
       "si": {
@@ -37083,6 +39004,56 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mop-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
       ]
     },
     {
@@ -37216,6 +39187,56 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mzhb002-mu-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
       "id": "exclusion-mzhb002-mut-enfant",
       "type": "exclusion",
       "si": {
@@ -37278,6 +39299,106 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mvr-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MVR",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-she-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
       ]
     },
     {
@@ -37346,6 +39467,56 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mzhb002-snp-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
       "id": "exclusion-mzhb002-snp-enfant",
       "type": "exclusion",
       "si": {
@@ -37411,6 +39582,257 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mzhb002-vg-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "VG",
+      "plusEleve": true,
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-vrd-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "VRD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-vrm-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "VRM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-vrn-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "VRN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-vrs-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "VRS",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
       "id": "exclusion-mzjb001-ccp",
       "type": "exclusion",
       "si": {
@@ -37448,6 +39870,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzjb001"
       ]
     },
@@ -37489,6 +39912,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzjb001"
       ]
     },
@@ -37530,6 +39954,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzjb001"
       ]
     },
@@ -37571,6 +39996,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzjb001"
       ]
     },
@@ -39327,6 +41753,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mzjb001-f-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "F",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
       "id": "exclusion-mzjb001-f-dossier",
       "type": "exclusion",
       "si": {
@@ -39875,6 +42347,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzjb001"
       ]
     },
@@ -40026,6 +42499,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzjb001"
       ]
     },
@@ -40116,6 +42590,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzjb001"
       ]
     },
@@ -40176,6 +42651,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzjb001"
       ]
     },
@@ -40217,6 +42693,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzjb001"
       ]
     },
@@ -40258,6 +42735,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzjb001"
       ]
     },
@@ -40299,6 +42777,99 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-ik-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "IK",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-ikm-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzjb001"
       ]
     },
@@ -40340,6 +42911,53 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mcg-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MCG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzjb001"
       ]
     },
@@ -40782,6 +43400,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mzjb001-mcu-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MCU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
       "id": "exclusion-mzjb001-mcu-dossier",
       "type": "exclusion",
       "si": {
@@ -41217,6 +43881,282 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-md-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mdd-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MDD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mdi-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MDI",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mdm-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MDM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mdn-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MDN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-meg-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MEG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
       ]
     },
     {
@@ -41658,6 +44598,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mzjb001-mhp-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
       "id": "exclusion-mzjb001-mhp-dossier",
       "type": "exclusion",
       "si": {
@@ -42093,6 +45079,52 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mm-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
       ]
     },
     {
@@ -42534,6 +45566,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mzjb001-mn-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
       "id": "exclusion-mzjb001-mn-dossier",
       "type": "exclusion",
       "si": {
@@ -42969,6 +46047,52 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mop-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
       ]
     },
     {
@@ -43447,6 +46571,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-211-mzjb001"
       ]
     },
@@ -43889,6 +47014,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mzjb001-mu-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
       "id": "exclusion-mzjb001-mut-dossier",
       "type": "exclusion",
       "si": {
@@ -44324,6 +47495,98 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mvr-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MVR",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-she-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
       ]
     },
     {
@@ -44765,6 +48028,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mzjb001-snp-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
       "id": "exclusion-mzjb001-snp-dossier",
       "type": "exclusion",
       "si": {
@@ -45203,6 +48512,237 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mzjb001-vg-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "VG",
+      "plusEleve": true,
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-vrd-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "VRD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-vrm-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "VRM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-vrn-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "VRN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-vrs-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "VRS",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001"
+      ]
+    },
+    {
       "id": "exclusion-nzhb002-cob-s1",
       "type": "exclusion",
       "si": {
@@ -45244,6 +48784,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzhb002"
       ]
     },
@@ -45508,6 +49049,56 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzhb002-f-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "F",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
       "id": "exclusion-nzhb002-f-enfant",
       "type": "exclusion",
       "si": {
@@ -45637,6 +49228,157 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-ik-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "IK",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-ikm-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mcg-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MCG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzhb002"
       ]
     },
@@ -45706,6 +49448,56 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzhb002-mcu-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MCU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
       "id": "exclusion-nzhb002-mcu-enfant",
       "type": "exclusion",
       "si": {
@@ -45768,6 +49560,306 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-md-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mdd-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MDD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mdi-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MDI",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mdm-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MDM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mdn-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MDN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-meg-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MEG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
       ]
     },
     {
@@ -45836,6 +49928,56 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzhb002-mhp-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
       "id": "exclusion-nzhb002-mhp-enfant",
       "type": "exclusion",
       "si": {
@@ -45898,6 +50040,56 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mm-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
       ]
     },
     {
@@ -45966,6 +50158,56 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzhb002-mn-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
       "id": "exclusion-nzhb002-mn-enfant",
       "type": "exclusion",
       "si": {
@@ -46028,6 +50270,56 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mop-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
       ]
     },
     {
@@ -46161,6 +50453,56 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzhb002-mu-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
       "id": "exclusion-nzhb002-mut-enfant",
       "type": "exclusion",
       "si": {
@@ -46223,6 +50565,106 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mvr-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MVR",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-she-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
       ]
     },
     {
@@ -46291,6 +50733,56 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzhb002-snp-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
       "id": "exclusion-nzhb002-snp-enfant",
       "type": "exclusion",
       "si": {
@@ -46356,6 +50848,257 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzhb002-vg-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "VG",
+      "plusEleve": true,
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-vrd-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "VRD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-vrm-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "VRM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-vrn-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "VRN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-vrs-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "VRS",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
       "id": "exclusion-nzjb001-ccp",
       "type": "exclusion",
       "si": {
@@ -46393,6 +51136,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -46434,6 +51178,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -46475,6 +51220,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -46520,6 +51266,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -48468,6 +53215,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzjb001-f-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "F",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
       "id": "exclusion-nzjb001-f-dossier",
       "type": "exclusion",
       "si": {
@@ -49072,6 +53865,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -49239,6 +54033,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -49337,6 +54132,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -49405,6 +54201,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -49450,6 +54247,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -49495,6 +54293,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -49540,6 +54339,99 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-ik-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "IK",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-ikm-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -49585,6 +54477,53 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mcg-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MCG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -50075,6 +55014,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzjb001-mcu-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MCU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
       "id": "exclusion-nzjb001-mcu-dossier",
       "type": "exclusion",
       "si": {
@@ -50558,6 +55543,282 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-md-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mdd-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MDD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mdi-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MDI",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mdm-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MDM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mdn-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MDN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-meg-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MEG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
     {
@@ -51047,6 +56308,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzjb001-mhp-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
       "id": "exclusion-nzjb001-mhp-dossier",
       "type": "exclusion",
       "si": {
@@ -51530,6 +56837,52 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mm-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
     {
@@ -52019,6 +57372,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzjb001-mn-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
       "id": "exclusion-nzjb001-mn-dossier",
       "type": "exclusion",
       "si": {
@@ -52502,6 +57901,52 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mop-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
     {
@@ -53032,6 +58477,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
@@ -53522,6 +58968,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzjb001-mu-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
       "id": "exclusion-nzjb001-mut-dossier",
       "type": "exclusion",
       "si": {
@@ -54005,6 +59497,98 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mvr-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MVR",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-she-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
     },
     {
@@ -54494,6 +60078,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzjb001-snp-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
       "id": "exclusion-nzjb001-snp-dossier",
       "type": "exclusion",
       "si": {
@@ -54980,6 +60610,237 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzjb001-vg-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "VG",
+      "plusEleve": true,
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-vrd-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "VRD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-vrm-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "VRM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-vrn-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "VRN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-vrs-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "VRS",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
       "id": "exclusion-nzlb001-cob",
       "type": "exclusion",
       "si": {
@@ -55017,6 +60878,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzlb001"
       ]
     },
@@ -55249,6 +61111,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzlb001-f-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "F",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
       "id": "exclusion-nzlb001-f-enfant",
       "type": "exclusion",
       "si": {
@@ -55362,6 +61270,145 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-ik-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "IK",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-ikm-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mcg-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MCG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzlb001"
       ]
     },
@@ -55423,6 +61470,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzlb001-mcu-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MCU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
       "id": "exclusion-nzlb001-mcu-enfant",
       "type": "exclusion",
       "si": {
@@ -55477,6 +61570,282 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-md-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mdd-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MDD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mdi-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MDI",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mdm-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MDM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mdn-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MDN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-meg-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MEG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
       ]
     },
     {
@@ -55537,6 +61906,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzlb001-mhp-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
       "id": "exclusion-nzlb001-mhp-enfant",
       "type": "exclusion",
       "si": {
@@ -55591,6 +62006,52 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mm-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
       ]
     },
     {
@@ -55651,6 +62112,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzlb001-mn-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
       "id": "exclusion-nzlb001-mn-enfant",
       "type": "exclusion",
       "si": {
@@ -55705,6 +62212,52 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mop-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
       ]
     },
     {
@@ -55822,6 +62375,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzlb001-mu-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
       "id": "exclusion-nzlb001-mut-enfant",
       "type": "exclusion",
       "si": {
@@ -55876,6 +62475,98 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mvr-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MVR",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-she-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
       ]
     },
     {
@@ -55936,6 +62627,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzlb001-snp-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
       "id": "exclusion-nzlb001-snp-enfant",
       "type": "exclusion",
       "si": {
@@ -55990,6 +62727,237 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-vg-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "VG",
+      "plusEleve": true,
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-vrd-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "VRD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-vrm-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "VRM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-vrn-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "VRN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-vrs-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "VRS",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
       ]
     },
     {
@@ -56242,6 +63210,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27479",
         "ameli-ccam-annexe-24-p-237-qaja002"
@@ -56874,6 +63843,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27493",
         "ameli-ccam-annexe-24-p-237-qaja004"
@@ -57506,6 +64476,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27477",
         "ameli-ccam-annexe-24-p-237-qaja005"
@@ -58138,6 +65109,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27495",
         "ameli-ccam-annexe-24-p-237-qaja006"
@@ -58770,6 +65742,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27498",
         "ameli-ccam-annexe-24-p-237-qaja012"
@@ -59402,6 +66375,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27475",
         "ameli-ccam-annexe-24-p-237-qaja013"
@@ -60010,6 +66984,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27506",
         "ameli-ccam-annexe-24-p-239-qcja001"
@@ -60574,6 +67549,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-28170",
         "ameli-ccam-annexe-24-p-245-qzga002"
@@ -61162,6 +68138,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27490",
         "ameli-ccam-annexe-24-p-246-qzja001"
@@ -61794,6 +68771,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27488",
         "ameli-ccam-annexe-24-p-246-qzja012"
@@ -62426,6 +69404,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27473",
         "ameli-ccam-annexe-24-p-246-qzja015"
@@ -63058,6 +70037,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27486",
         "ameli-ccam-annexe-24-p-246-qzja016"
@@ -63690,6 +70670,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-27471",
         "ameli-ccam-annexe-24-p-246-qzja017"
@@ -64103,6 +71084,155 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-vg-mzhb002-domicile-s2",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "garde": "VG",
+      "retire": "MZHB002",
+      "plusEleve": true,
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-vg-mzlb001-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "VG",
+      "retire": "MZLB001",
+      "plusEleve": true,
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-vg-nzhb002-domicile-s2",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "garde": "VG",
+      "retire": "NZHB002",
+      "plusEleve": true,
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
       "id": "exclusion-vl-deqp003",
       "type": "exclusion",
       "si": {
@@ -64132,7 +71262,54 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-ii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-44-deqp003"
+      ]
+    },
+    {
+      "id": "exclusion-vl-lhlb001",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          }
+        ]
+      },
+      "garde": "VL",
+      "retire": "LHLB001",
+      "plusEleve": true,
+      "raison": "Pas une visite de référence : seul l’acte le plus élevé",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
     },
     {
@@ -64183,6 +71360,240 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-vl-mzhb002",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          }
+        ]
+      },
+      "garde": "VL",
+      "retire": "MZHB002",
+      "plusEleve": true,
+      "raison": "Pas une visite de référence : seul l’acte le plus élevé",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-vl-mzlb001",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          }
+        ]
+      },
+      "garde": "VL",
+      "retire": "MZLB001",
+      "plusEleve": true,
+      "raison": "Pas une visite de référence : seul l’acte le plus élevé",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-vl-nzhb002",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          }
+        ]
+      },
+      "garde": "VL",
+      "retire": "NZHB002",
+      "plusEleve": true,
+      "raison": "Pas une visite de référence : seul l’acte le plus élevé",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-vl-nzjb001-s2",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "garde": "VL",
+      "retire": "NZJB001",
+      "plusEleve": true,
+      "raison": "Pas une visite de référence : seul l’acte le plus élevé",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-vl-nzlb001",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          }
+        ]
+      },
+      "garde": "VL",
+      "retire": "NZLB001",
+      "plusEleve": true,
+      "raison": "Pas une visite de référence : seul l’acte le plus élevé",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
       "id": "exclusion-vl-vg",
       "type": "exclusion",
       "si": {
@@ -64228,7 +71639,54 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-ii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-44-deqp003"
+      ]
+    },
+    {
+      "id": "exclusion-vsp-lhlb001",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "rachis"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "soins-palliatifs"
+          }
+        ]
+      },
+      "garde": "VSP",
+      "retire": "LHLB001",
+      "plusEleve": true,
+      "raison": "Pas une visite de référence : seul l’acte le plus élevé",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
     },
     {
@@ -64277,6 +71735,240 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-54-art-15-8-a-a-non-cumul",
         "ameli-ngap-p-67-art-15-9-a-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-vsp-mzhb002",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "soins-palliatifs"
+          }
+        ]
+      },
+      "garde": "VSP",
+      "retire": "MZHB002",
+      "plusEleve": true,
+      "raison": "Pas une visite de référence : seul l’acte le plus élevé",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-vsp-mzlb001",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "soins-palliatifs"
+          }
+        ]
+      },
+      "garde": "VSP",
+      "retire": "MZLB001",
+      "plusEleve": true,
+      "raison": "Pas une visite de référence : seul l’acte le plus élevé",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-vsp-nzhb002",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "ponction"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "soins-palliatifs"
+          }
+        ]
+      },
+      "garde": "VSP",
+      "retire": "NZHB002",
+      "plusEleve": true,
+      "raison": "Pas une visite de référence : seul l’acte le plus élevé",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-vsp-nzjb001-s2",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "evacuation"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "soins-palliatifs"
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "garde": "VSP",
+      "retire": "NZJB001",
+      "plusEleve": true,
+      "raison": "Pas une visite de référence : seul l’acte le plus élevé",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001"
+      ]
+    },
+    {
+      "id": "exclusion-vsp-nzlb001",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "articulaireGeste",
+                "egal": "injection"
+              },
+              {
+                "q": "articulaireSiege",
+                "egal": "membre-inferieur"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "soins-palliatifs"
+          }
+        ]
+      },
+      "garde": "VSP",
+      "retire": "NZLB001",
+      "plusEleve": true,
+      "raison": "Pas une visite de référence : seul l’acte le plus élevé",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
       ]
     },
     {
@@ -65085,8 +72777,48 @@ export const BASE: Base = {
             "egal": "premier"
           },
           {
-            "q": "actes",
-            "contient": "articulaire"
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "tous": [
+                      {
+                        "q": "actes",
+                        "contient": "articulaire"
+                      },
+                      {
+                        "q": "articulaireGeste",
+                        "egal": "evacuation"
+                      },
+                      {
+                        "q": "articulaireSiege",
+                        "egal": "membre-inferieur"
+                      }
+                    ]
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              }
+            ]
           },
           {
             "un": [
@@ -65225,13 +72957,16 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Geste articulaire avec une visite longue ou de soins palliatifs : ce n’est pas la visite de référence, et l’outil n’écrit pas la comparaison. Cas non couvert.",
+      "raison": "Geste articulaire qui vaut plus que la visite longue ou de soins palliatifs (MZJB001 ; NZJB001 en secteur 1) : ce n’est pas la visite de référence, et seul l’acte le plus élevé est noté (NGAP, article 11 A) : l’acte seul, à domicile, dont l’indemnité de déplacement suit d’autres règles (NGAP, article 13). Cas non couvert.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "jo-decision-uncam-2024-10-29-art-5-iv-9",
         "jo-convention-2024-06-04-p-122-art-74-reference",
-        "ameli-ngap-p-229-annexe-2-vl"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ngap-p-229-annexe-2-vl",
+        "ameli-ngap-p-18-art-13-a-visite"
       ]
     },
     {
@@ -67717,6 +75452,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
       ]
     },
@@ -67750,6 +75486,7 @@ export const BASE: Base = {
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
         "jo-decision-uncam-2024-10-29-art-5-ii",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ngap-p-31-art-14-8"
       ]
     },
@@ -69781,6 +77518,7 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
       ]
     },
@@ -71141,6 +78879,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-ii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "jo-decision-uncam-2024-10-29-art-7-viii-c",
         "ameli-ccam-annexe-24-p-44-deqp003"
       ]
@@ -71516,6 +79255,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "jo-decision-uncam-2024-10-29-art-7-viii-c",
         "ameli-ccam-annexe-24-p-93-glqp012"
       ]
@@ -71772,6 +79512,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "jo-decision-uncam-2024-10-29-art-7-viii-c",
         "ameli-ccam-annexe-24-p-160-jkkd001"
       ]
@@ -71835,6 +79576,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "jo-decision-uncam-2024-10-29-art-7-viii-c",
         "ameli-ccam-annexe-24-p-160-jkld001"
       ]
@@ -71902,6 +79644,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "jo-decision-uncam-2024-10-29-art-7-viii-c",
         "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
@@ -74478,6 +82221,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "jo-decision-uncam-2024-10-29-art-7-viii-c",
         "ameli-ccam-annexe-24-p-211-mzhb002"
       ]
@@ -74545,6 +82289,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "jo-decision-uncam-2024-10-29-art-7-viii-c",
         "ameli-ccam-annexe-24-p-211-mzlb001"
       ]
@@ -74612,6 +82357,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "jo-decision-uncam-2024-10-29-art-7-viii-c",
         "ameli-ccam-annexe-24-p-232-nzhb002"
       ]
@@ -74683,6 +82429,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "jo-decision-uncam-2024-10-29-art-7-viii-c",
         "ameli-ccam-annexe-24-p-232-nzjb001"
       ]
@@ -74750,6 +82497,7 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-vii",
         "jo-convention-2024-06-04-p-122-art-74-reference",
         "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "jo-decision-uncam-2024-10-29-art-7-viii-c",
         "ameli-ccam-annexe-24-p-232-nzlb001"
       ]
@@ -75809,6 +83557,169 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-articulaire-visite",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "actes",
+            "contient": "articulaire"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "tous": [
+                      {
+                        "q": "actes",
+                        "contient": "articulaire"
+                      },
+                      {
+                        "un": [
+                          {
+                            "tous": [
+                              {
+                                "q": "articulaireGeste",
+                                "egal": "ponction"
+                              },
+                              {
+                                "q": "articulaireSiege",
+                                "egal": "membre-superieur"
+                              }
+                            ]
+                          },
+                          {
+                            "tous": [
+                              {
+                                "q": "articulaireGeste",
+                                "egal": "ponction"
+                              },
+                              {
+                                "q": "articulaireSiege",
+                                "egal": "membre-inferieur"
+                              }
+                            ]
+                          },
+                          {
+                            "tous": [
+                              {
+                                "q": "articulaireGeste",
+                                "egal": "evacuation"
+                              },
+                              {
+                                "q": "articulaireSiege",
+                                "egal": "membre-superieur"
+                              }
+                            ]
+                          },
+                          {
+                            "tous": [
+                              {
+                                "q": "articulaireGeste",
+                                "egal": "evacuation"
+                              },
+                              {
+                                "q": "articulaireSiege",
+                                "egal": "membre-inferieur"
+                              }
+                            ]
+                          },
+                          {
+                            "tous": [
+                              {
+                                "q": "articulaireGeste",
+                                "egal": "injection"
+                              },
+                              {
+                                "q": "articulaireSiege",
+                                "egal": "membre-superieur"
+                              }
+                            ]
+                          },
+                          {
+                            "tous": [
+                              {
+                                "q": "articulaireGeste",
+                                "egal": "injection"
+                              },
+                              {
+                                "q": "articulaireSiege",
+                                "egal": "membre-inferieur"
+                              }
+                            ]
+                          },
+                          {
+                            "tous": [
+                              {
+                                "q": "articulaireGeste",
+                                "egal": "injection"
+                              },
+                              {
+                                "q": "articulaireSiege",
+                                "egal": "rachis"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "ligne": "VG"
+                  }
+                ]
+              },
+              {
+                "un": [
+                  {
+                    "ligne": "MZHB002"
+                  },
+                  {
+                    "ligne": "NZHB002"
+                  },
+                  {
+                    "ligne": "MZJB001"
+                  },
+                  {
+                    "ligne": "NZJB001"
+                  },
+                  {
+                    "ligne": "MZLB001"
+                  },
+                  {
+                    "ligne": "NZLB001"
+                  },
+                  {
+                    "ligne": "LHLB001"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire avec la visite : deux lectures. A : le cumul des gestes articulaires vaut avec « la consultation de référence ou coordonnée » (CCAM, livre III, article III-3, A, 9), quand celui de l’ECG dit « de la consultation ou de la visite » (point 3) : sans cumul avec la visite, « Seul l’acte dont les honoraires sont les plus élevés est noté » (NGAP, article 11 A), la visite comptée seule. B : la consultation de référence comprend la visite (« G (VG pour la visite) », convention, article 74) : la visite, ses majorations et l’acte. La ligne porte ce que les deux lectures facturent : la visite si elle vaut au moins l’acte, sinon l’acte seul (lecture A : un acte autre que la visite ouvre l’indemnité de déplacement ou les IK selon d’autres règles, que l’outil n’écrit pas) ; le reste est en « Ne pas ajouter ». Une majoration que la visite excluait déjà (MHP avec MDN, MDI, MDD, MN, MM ou F ; MD avec MDM) n’est due dans aucune lecture.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
       "id": "verification-ccp-anonymat",
       "type": "verification",
       "si": {
@@ -75944,7 +83855,8 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
         "jo-decision-uncam-2024-10-29-art-5-ii",
-        "ameli-ngap-p-15-art-11-a"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a"
       ]
     },
     {
@@ -76016,7 +83928,8 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
         "jo-decision-uncam-2024-10-29-art-5-ii",
-        "ameli-ngap-p-15-art-11-a"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a"
       ]
     },
     {
@@ -76052,7 +83965,128 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
         "jo-decision-uncam-2024-10-29-art-5-ii",
-        "ameli-ngap-p-15-art-11-a"
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a"
+      ]
+    },
+    {
+      "id": "verification-ecg-second-acte",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "ligne": "DEQP003"
+          },
+          {
+            "un": [
+              {
+                "ligne": "JKHD001"
+              },
+              {
+                "ligne": "QZHA001"
+              },
+              {
+                "ligne": "MZHB002"
+              },
+              {
+                "ligne": "NZHB002"
+              },
+              {
+                "ligne": "MZJB001"
+              },
+              {
+                "ligne": "NZJB001"
+              },
+              {
+                "ligne": "MZLB001"
+              },
+              {
+                "ligne": "NZLB001"
+              },
+              {
+                "ligne": "LHLB001"
+              },
+              {
+                "ligne": "JKLD001"
+              },
+              {
+                "ligne": "JKKD001"
+              },
+              {
+                "ligne": "JKGD001"
+              },
+              {
+                "ligne": "GLQP012"
+              },
+              {
+                "ligne": "QZJA002"
+              },
+              {
+                "ligne": "QZJA017"
+              },
+              {
+                "ligne": "QZJA015"
+              },
+              {
+                "ligne": "QAJA013"
+              },
+              {
+                "ligne": "QAJA005"
+              },
+              {
+                "ligne": "QAJA002"
+              },
+              {
+                "ligne": "QZJA016"
+              },
+              {
+                "ligne": "QZJA012"
+              },
+              {
+                "ligne": "QZJA001"
+              },
+              {
+                "ligne": "QAJA004"
+              },
+              {
+                "ligne": "QAJA006"
+              },
+              {
+                "ligne": "QAJA012"
+              },
+              {
+                "ligne": "QCJA001"
+              },
+              {
+                "ligne": "QZLA004"
+              },
+              {
+                "ligne": "QZGA002"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "ECG et un second acte : la ligne suit le point 3, « en cas d’actes multiples dans le même temps, les règles de cumul… s’appliquent sans cumul possible avec les honoraires de la consultation » : les deux actes, à 100 % et 50 %, sans la consultation. Autre lecture : cette restriction est écrite dans l’exception de l’ECG, alors que le frottis de dépistage, la biopsie, les gestes articulaires, le stérilet et la spirométrie de dépistage ont chacun leur cumul avec la consultation (points 5, 6, 9, 10, 11), qui resterait avec eux. Le texte se lit des deux façons ; l’outil suit le point 3.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5",
+        "jo-decision-uncam-2024-10-29-art-5-iii",
+        "ameli-ccam-livres-1-3-p-20-21-art-iii-3-a-6",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-iv-10",
+        "jo-decision-uncam-2024-10-29-art-5-iv-11"
       ]
     },
     {
