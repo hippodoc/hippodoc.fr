@@ -319,12 +319,13 @@ valideParMedecin: { le: Iso } | null }`.
 
 ### Task 7 : Les cas rejoués et les invariants
 
-Livrable : la vraie base passe ses 150 cas et les invariants ; l'assembleur passe sans `--sans-cas`.
+Livrable : la vraie base passe ses cas d'école (environ 200) et ses cas de chemin, et les invariants ; l'assembleur passe sans `--sans-cas`.
 
 **Files :** Create `src/lib/cotations/test/cas.test.ts` ; Modify `moteur.ts` ou les fiches si un cas
 échoue (jamais le cas pour le faire passer : un cas faux se corrige sur son texte).
 
 - [ ] **Step 1 : tests** : chaque cas de `outils/cotations/cas/` rejoué contre `BASE` (statut, lignes, total, `nePasAjouter`, nombre d'`aVerifier`) ; invariants sur toutes les combinaisons des questions (bornées par leurs options, actes par paires) : jamais un code `retire` avec son `garde`, jamais une ligne issue d'une règle fausse, total = somme des lignes, aucune valeur hors de ses dates, aucune valeur `prevue`.
+- [ ] **Step 1 bis (ajouté le 8 décembre 2026) : cas de chemin et contrôles permanents** : pour chaque règle que les cas d'école n'exercent pas, un cas positif et un cas négatif cherchés par programme (attendu = sortie du moteur, marqués comme tels, hors feuille de validation et hors compte des 40 %) ; une règle qu'aucun jeu de réponses ne rend vraie est une règle morte : refusée. Entrent aussi dans le dépôt, comme tests : le contrôle des écrans (réponses tirées au hasard contre « Apparaît quand » de la carte), le contrôle du silence (aucun acte coché ne disparaît sans un mot, actes × lieux), le contrôle d'ordre (une réponse ne fait bouger aucune question au-dessus d'elle), la règle M12 (aucune ligne ne porte de l'argent qu'une seule lecture facture), une alternative vidée écartée (`rienNeReste`), un code sans tarif jamais sur une ligne (association comprise).
 - [ ] **Step 2 : lancer** — `npm run test:cotations` ; corriger fiches ou moteur jusqu'au vert.
 - [ ] **Step 3 : assembler sans `--sans-cas`** — Run : `node outils/cotations/assembler.mjs` ; Expected : aucune règle non exercée.
 - [ ] **Step 4 : commit** `Cotations : cas rejoués et invariants`.
