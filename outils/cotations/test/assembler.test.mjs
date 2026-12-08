@@ -711,3 +711,12 @@ test("bon-alternatives : deux cotations possibles s'écrivent dans « attendu.al
     'cotations : règle « verification-v1-au-cabinet » (fiches/zz-alternatives.json) : aucun cas ne la rend vraie (cas positif)',
   ]);
 });
+
+test("l'association d'un code sans tarif est refusée, comme la base, l'exclusion et la condition « ligne »", () => {
+  const e = dossier('bon-sans-tarif');
+  modifier(e, 'fiches/zz-sans-tarif.json', (f) => f.regles.push({ id: 'association-zzzz903', type: 'association', si: { ligne: 'ZZZZ901' }, code: 'ZZZZ903', taux: 0.5,
+    raison: 'Essai', depuis: '2026-01-01', statut: 'en-vigueur', sources: ['exemple-nomenclature-p-4-zzzz903', 'exemple-texte-officiel-art-5'] }));
+  assert.deepEqual(assembler({ dossier: e, sortie: null, sansCas: true }).erreurs, [
+    'cotations : règle « association-zzzz903 » (fiches/zz-sans-tarif.json) : code sans tarif « ZZZZ903 » (code) : il ne se cite que dans une règle « ne-pas-ajouter »',
+  ]);
+});
