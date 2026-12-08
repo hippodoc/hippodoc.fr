@@ -4596,6 +4596,86 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-ik-plaine-md-sas-mt",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Plaine : aller et retour, 2 km déduits chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
       "id": "ajout-ik-plaine-mdd",
       "type": "ajout",
       "si": {
@@ -6590,6 +6670,85 @@ export const BASE: Base = {
           {
             "q": "mu",
             "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "les-deux"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 1,
+        "allerRetour": true
+      },
+      "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ajout-ikm-montagne-md-sas-mt",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
           },
           {
             "q": "memeAgglomeration",
@@ -10146,6 +10305,64 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-md-premier-sas-mt",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Le patient ne peut pas venir au cabinet",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-29-art-14-2-4",
+        "ameli-memo-visites-longues-vsp-p-2-note",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "ameli-ngap-p-27-art-14-1-5"
+      ]
+    },
+    {
       "id": "ajout-md-premier-vl",
       "type": "ajout",
       "si": {
@@ -11264,6 +11481,73 @@ export const BASE: Base = {
         "jo-convention-2024-06-04-p-128-art-80-3",
         "ameli-ngap-p-29-art-14-2-3",
         "ameli-ngap-p-29-art-14-2-4"
+      ]
+    },
+    {
+      "id": "ajout-mdm-premier-sas-mt",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "dans": [
+              "un-seul",
+              "les-deux"
+            ]
+          }
+        ]
+      },
+      "code": "MDM",
+      "raison": "Visite justifiée, cabinet ou domicile en montagne",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii",
+        "jo-convention-2024-06-04-p-128-art-80-1-mdm",
+        "jo-convention-2024-06-04-p-128-art-80-3",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-29-art-14-2-4",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "ameli-ngap-p-27-art-14-1-5"
       ]
     },
     {
@@ -16159,6 +16443,106 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-she-domicile-soir-une-lecture",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SHE",
+      "raison": "Entre 19 h et 21 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "jo-convention-2024-06-04-p-77-art-49-2-she"
+      ]
+    },
+    {
+      "id": "ajout-she-domicile-une-lecture",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "egal": "19-20"
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SHE",
+      "raison": "Entre 19 h et 21 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "jo-convention-2024-06-04-p-77-art-49-2-she"
+      ]
+    },
+    {
       "id": "ajout-she-mrt",
       "type": "ajout",
       "si": {
@@ -16295,6 +16679,56 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-she-soir-une-lecture",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SHE",
+      "raison": "Entre 19 h et 21 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "jo-convention-2024-06-04-p-77-art-49-2-she"
+      ]
+    },
+    {
       "id": "ajout-she-teleconsultation",
       "type": "ajout",
       "si": {
@@ -16345,6 +16779,101 @@ export const BASE: Base = {
         "ameli-ngap-p-26-art-14-1-3",
         "jo-convention-2024-06-04-p-77-art-49-2-she",
         "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "ajout-she-teleconsultation-une-lecture",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "tcParcours",
+            "dans": [
+              "oriente",
+              "exception"
+            ]
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "19-20",
+              "20-21"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SHE",
+      "raison": "Entre 19 h et 21 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "jo-convention-2024-06-04-p-77-art-49-2-she",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "ajout-she-une-lecture",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "egal": "19-20"
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SHE",
+      "raison": "Entre 19 h et 21 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "jo-convention-2024-06-04-p-77-art-49-2-she"
       ]
     },
     {
@@ -16496,6 +17025,109 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-snp-domicile-soir-une-lecture",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Adressé par le SAS, vu sous 48 heures",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-229-annexe-2-snp"
+      ]
+    },
+    {
+      "id": "ajout-snp-domicile-une-lecture",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Adressé par le SAS, vu sous 48 heures",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-229-annexe-2-snp"
+      ]
+    },
+    {
       "id": "ajout-snp-soir",
       "type": "ajout",
       "si": {
@@ -16532,6 +17164,56 @@ export const BASE: Base = {
             "dans": [
               "autre-mt",
               "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Adressé par le SAS, vu sous 48 heures",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-229-annexe-2-snp"
+      ]
+    },
+    {
+      "id": "ajout-snp-soir-une-lecture",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
             ]
           }
         ]
@@ -16599,6 +17281,107 @@ export const BASE: Base = {
         "ameli-ngap-p-35-art-14-9-3-a-majorations",
         "jo-convention-2024-06-04-p-135-art-87-5",
         "jo-convention-2024-06-04-p-135-art-87-6"
+      ]
+    },
+    {
+      "id": "ajout-snp-teleconsultation-une-lecture",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "tcParcours",
+            "dans": [
+              "oriente",
+              "exception"
+            ]
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20",
+              "20-21"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Adressé par le SAS, vu sous 48 heures",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-229-annexe-2-snp",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations",
+        "jo-convention-2024-06-04-p-135-art-87-5",
+        "jo-convention-2024-06-04-p-135-art-87-6"
+      ]
+    },
+    {
+      "id": "ajout-snp-une-lecture",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Adressé par le SAS, vu sous 48 heures",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-229-annexe-2-snp"
       ]
     },
     {
@@ -18787,6 +19570,76 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-ccp-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "CCP",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-ccp-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "CCP",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
       "id": "exclusion-cob-deqp003",
       "type": "exclusion",
       "si": {
@@ -18963,6 +19816,76 @@ export const BASE: Base = {
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-cob-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "COB",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-cob-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "COB",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
       ]
     },
     {
@@ -19191,6 +20114,76 @@ export const BASE: Base = {
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-cod-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "COD",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-cod-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "COD",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
       ]
     },
     {
@@ -19631,6 +20624,76 @@ export const BASE: Base = {
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-coe-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "COE",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-coe-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "COE",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
       ]
     },
     {
@@ -22578,6 +23641,76 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-g-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-g-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
       "id": "exclusion-gl1-deqp003",
       "type": "exclusion",
       "si": {
@@ -23082,6 +24215,76 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-gl1-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "GL1",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-gl1-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "GL1",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
       "id": "exclusion-gl2-deqp003",
       "type": "exclusion",
       "si": {
@@ -23554,6 +24757,76 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-gl2-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "GL2",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-gl2-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "GL2",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
       "id": "exclusion-gl3-mop-une-lecture",
       "type": "exclusion",
       "si": {
@@ -23616,6 +24889,76 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "exclusion-gl3-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "GL3",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-gl3-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "GL3",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
       ]
     },
     {
@@ -25929,6 +27272,76 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-72-art-15-9-b-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-imt-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "IMT",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-imt-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "IMT",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
       ]
     },
     {
@@ -37669,6 +39082,108 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-lhlb001-md-aucune-mdm-premier-domicile-sas-mt",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "egal": "sas"
+              },
+              {
+                "q": "sas24h",
+                "egal": false
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
       "id": "exclusion-lhlb001-md-aucune-mdm-premier-vl-domicile",
       "type": "exclusion",
       "si": {
@@ -42126,6 +43641,76 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mph-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "MPH",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-mph-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "MPH",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
       "id": "exclusion-msh-ik-pdsa",
       "type": "exclusion",
       "si": {
@@ -43571,6 +45156,112 @@ export const BASE: Base = {
               {
                 "q": "mu",
                 "egal": false
+              },
+              {
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-md-aucune-mdm-premier-domicile-s1-sas-mt",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "egal": "sas"
+              },
+              {
+                "q": "sas24h",
+                "egal": false
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
               },
               {
                 "q": "zoneMontagne",
@@ -51725,6 +53416,108 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mzjb001-md-aucune-mdm-premier-domicile-sas-mt",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "egal": "sas"
+              },
+              {
+                "q": "sas24h",
+                "egal": false
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
       "id": "exclusion-mzjb001-md-aucune-mdm-premier-vl-domicile",
       "type": "exclusion",
       "si": {
@@ -59845,6 +61638,112 @@ export const BASE: Base = {
               {
                 "q": "mu",
                 "egal": false
+              },
+              {
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-md-aucune-mdm-premier-domicile-s1-sas-mt",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "egal": "sas"
+              },
+              {
+                "q": "sas24h",
+                "egal": false
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
               },
               {
                 "q": "zoneMontagne",
@@ -68395,6 +70294,108 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzjb001-md-aucune-mdm-premier-domicile-sas-mt",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "egal": "sas"
+              },
+              {
+                "q": "sas24h",
+                "egal": false
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
       "id": "exclusion-nzjb001-md-aucune-mdm-premier-vl-domicile",
       "type": "exclusion",
       "si": {
@@ -76855,6 +78856,108 @@ export const BASE: Base = {
               {
                 "q": "mu",
                 "egal": false
+              },
+              {
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-md-aucune-mdm-premier-domicile-sas-mt",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "egal": "sas"
+              },
+              {
+                "q": "sas24h",
+                "egal": false
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
               },
               {
                 "q": "zoneMontagne",
@@ -88365,6 +90468,76 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-rqd-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "RQD",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-rqd-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "RQD",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
       "id": "exclusion-tcg-mop-une-lecture",
       "type": "exclusion",
       "si": {
@@ -88427,6 +90600,146 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "exclusion-tcg-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "TCG",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-tcg-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "TCG",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-te2-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "TE2",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-te2-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "TE2",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
       ]
     },
     {
@@ -88641,6 +90954,76 @@ export const BASE: Base = {
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzhb002"
+      ]
+    },
+    {
+      "id": "exclusion-vg-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "VG",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-vg-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "VG",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
       ]
     },
     {
@@ -89067,6 +91450,76 @@ export const BASE: Base = {
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-vl-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "VL",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-vl-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "VL",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
       ]
     },
     {
@@ -89510,6 +91963,76 @@ export const BASE: Base = {
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "exclusion-vsp-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "VSP",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-vsp-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "VSP",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
       ]
     },
     {
@@ -104422,6 +106945,80 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-ikm-un-seul-md-sas-mt",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-ikm-un-seul-mdd",
       "type": "ne-pas-ajouter",
       "si": {
@@ -107144,7 +109741,6 @@ export const BASE: Base = {
           {
             "q": "relation",
             "dans": [
-              "mt",
               "autre-mt",
               "sans-mt",
               "associe",
@@ -110805,367 +113401,6 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "ne-pas-ajouter-she-domicile-soir-une-lecture",
-      "type": "ne-pas-ajouter",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "tous": [
-              {
-                "q": "jour",
-                "dans": [
-                  "ouvre",
-                  "samedi-matin"
-                ]
-              },
-              {
-                "q": "heure",
-                "egal": "20-21"
-              }
-            ]
-          },
-          {
-            "q": "garde",
-            "egal": false
-          },
-          {
-            "q": "adresse",
-            "egal": "sas"
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
-      },
-      "code": "SHE",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
-      ]
-    },
-    {
-      "id": "ne-pas-ajouter-she-domicile-une-lecture",
-      "type": "ne-pas-ajouter",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "q": "jour",
-            "dans": [
-              "ouvre",
-              "samedi-matin"
-            ]
-          },
-          {
-            "q": "heure",
-            "egal": "19-20"
-          },
-          {
-            "q": "adresse",
-            "egal": "sas"
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
-      },
-      "code": "SHE",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
-      ]
-    },
-    {
-      "id": "ne-pas-ajouter-she-soir-une-lecture",
-      "type": "ne-pas-ajouter",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "tous": [
-              {
-                "q": "jour",
-                "dans": [
-                  "ouvre",
-                  "samedi-matin"
-                ]
-              },
-              {
-                "q": "heure",
-                "egal": "20-21"
-              }
-            ]
-          },
-          {
-            "q": "garde",
-            "egal": false
-          },
-          {
-            "q": "adresse",
-            "egal": "sas"
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
-      },
-      "code": "SHE",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
-      ]
-    },
-    {
-      "id": "ne-pas-ajouter-she-teleconsultation-une-lecture",
-      "type": "ne-pas-ajouter",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "teleconsultation"
-          },
-          {
-            "q": "tcParcours",
-            "dans": [
-              "oriente",
-              "exception"
-            ]
-          },
-          {
-            "q": "jour",
-            "dans": [
-              "ouvre",
-              "samedi-matin"
-            ]
-          },
-          {
-            "q": "heure",
-            "dans": [
-              "19-20",
-              "20-21"
-            ]
-          },
-          {
-            "q": "adresse",
-            "egal": "sas"
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
-      },
-      "code": "SHE",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
-      ]
-    },
-    {
-      "id": "ne-pas-ajouter-she-une-lecture",
-      "type": "ne-pas-ajouter",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "jour",
-            "dans": [
-              "ouvre",
-              "samedi-matin"
-            ]
-          },
-          {
-            "q": "heure",
-            "egal": "19-20"
-          },
-          {
-            "q": "adresse",
-            "egal": "sas"
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
-      },
-      "code": "SHE",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
-      ]
-    },
-    {
-      "id": "ne-pas-ajouter-snp-domicile-soir-une-lecture",
-      "type": "ne-pas-ajouter",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "tous": [
-              {
-                "q": "jour",
-                "dans": [
-                  "ouvre",
-                  "samedi-matin"
-                ]
-              },
-              {
-                "q": "heure",
-                "egal": "20-21"
-              }
-            ]
-          },
-          {
-            "q": "garde",
-            "egal": false
-          },
-          {
-            "q": "adresse",
-            "egal": "sas"
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
-      },
-      "code": "SNP",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
-      ]
-    },
-    {
-      "id": "ne-pas-ajouter-snp-domicile-une-lecture",
-      "type": "ne-pas-ajouter",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "q": "jour",
-            "dans": [
-              "ouvre",
-              "samedi-matin"
-            ]
-          },
-          {
-            "q": "heure",
-            "dans": [
-              "jour",
-              "19-20"
-            ]
-          },
-          {
-            "q": "adresse",
-            "egal": "sas"
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
-      },
-      "code": "SNP",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
-      ]
-    },
-    {
       "id": "ne-pas-ajouter-snp-mrt",
       "type": "ne-pas-ajouter",
       "si": {
@@ -111479,160 +113714,6 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
         "jo-convention-2024-06-04-p-9-art-10-4"
-      ]
-    },
-    {
-      "id": "ne-pas-ajouter-snp-soir-une-lecture",
-      "type": "ne-pas-ajouter",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "tous": [
-              {
-                "q": "jour",
-                "dans": [
-                  "ouvre",
-                  "samedi-matin"
-                ]
-              },
-              {
-                "q": "heure",
-                "egal": "20-21"
-              }
-            ]
-          },
-          {
-            "q": "garde",
-            "egal": false
-          },
-          {
-            "q": "adresse",
-            "egal": "sas"
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
-      },
-      "code": "SNP",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
-      ]
-    },
-    {
-      "id": "ne-pas-ajouter-snp-teleconsultation-une-lecture",
-      "type": "ne-pas-ajouter",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "teleconsultation"
-          },
-          {
-            "q": "tcParcours",
-            "dans": [
-              "oriente",
-              "exception"
-            ]
-          },
-          {
-            "q": "jour",
-            "dans": [
-              "ouvre",
-              "samedi-matin"
-            ]
-          },
-          {
-            "q": "heure",
-            "dans": [
-              "jour",
-              "19-20",
-              "20-21"
-            ]
-          },
-          {
-            "q": "adresse",
-            "egal": "sas"
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
-      },
-      "code": "SNP",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
-      ]
-    },
-    {
-      "id": "ne-pas-ajouter-snp-une-lecture",
-      "type": "ne-pas-ajouter",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "jour",
-            "dans": [
-              "ouvre",
-              "samedi-matin"
-            ]
-          },
-          {
-            "q": "heure",
-            "dans": [
-              "jour",
-              "19-20"
-            ]
-          },
-          {
-            "q": "adresse",
-            "egal": "sas"
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
-      },
-      "code": "SNP",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
       ]
     },
     {
@@ -114635,6 +116716,73 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-ik-zone-montagne-md-sas-mt",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
       "id": "verification-ik-zone-montagne-mdd",
       "type": "verification",
       "si": {
@@ -116593,62 +118741,6 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "verification-md-sas-patient-mt",
-      "type": "verification",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "q": "jour",
-            "dans": [
-              "ouvre",
-              "samedi-matin"
-            ]
-          },
-          {
-            "q": "heure",
-            "dans": [
-              "jour",
-              "19-20"
-            ]
-          },
-          {
-            "q": "adresse",
-            "egal": "sas"
-          },
-          {
-            "q": "justifiee",
-            "egal": true
-          },
-          {
-            "q": "sas24h",
-            "egal": false
-          },
-          {
-            "q": "relation",
-            "egal": "mt"
-          }
-        ]
-      },
-      "raison": "Visite justifiée, adressée par le SAS, faite plus de 24 heures après l’appel, pour ton patient (ou celui du médecin que tu remplaces) : ni SNP, exclue pour « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), ni MVR, qui demande les 24 heures (article 14.1.5). Sans elles, l’article 14.2, 3 n’écarte pas la MD (article 14.2). L’outil ne la calcule pas sur ce chemin, ni les IK qu’elle ouvrirait : vérifie-les.",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-28-art-14-2",
-        "ameli-ngap-p-29-art-14-2-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "ameli-ngap-p-27-art-14-1-5",
-        "ameli-ngap-p-19-art-13-c-mu-md"
-      ]
-    },
-    {
       "id": "verification-md-sas-patient-mt-soir",
       "type": "verification",
       "si": {
@@ -117117,6 +119209,10 @@ export const BASE: Base = {
           {
             "q": "relation",
             "egal": "associe"
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
           }
         ]
       },
@@ -117189,6 +119285,10 @@ export const BASE: Base = {
           {
             "q": "relation",
             "egal": "autre-mt"
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
           }
         ]
       },
@@ -117260,6 +119360,10 @@ export const BASE: Base = {
           {
             "q": "relation",
             "egal": "choisit"
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
           }
         ]
       },
@@ -117389,6 +119493,10 @@ export const BASE: Base = {
                 }
               ]
             }
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
           }
         ]
       },
@@ -117523,6 +119631,10 @@ export const BASE: Base = {
                 }
               ]
             }
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
           }
         ]
       },
@@ -121556,6 +123668,58 @@ export const BASE: Base = {
           {
             "q": "relation",
             "egal": "associe"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              }
+            ]
           }
         ]
       },
@@ -121602,6 +123766,79 @@ export const BASE: Base = {
           {
             "q": "relation",
             "egal": "associe"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              },
+              {
+                "ligne": "MZHB002"
+              },
+              {
+                "ligne": "NZHB002"
+              },
+              {
+                "ligne": "MZJB001"
+              },
+              {
+                "ligne": "NZJB001"
+              },
+              {
+                "ligne": "MZLB001"
+              },
+              {
+                "ligne": "NZLB001"
+              },
+              {
+                "ligne": "LHLB001"
+              }
+            ]
           }
         ]
       },
@@ -121653,6 +123890,79 @@ export const BASE: Base = {
           {
             "q": "relation",
             "egal": "associe"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              },
+              {
+                "ligne": "MZHB002"
+              },
+              {
+                "ligne": "NZHB002"
+              },
+              {
+                "ligne": "MZJB001"
+              },
+              {
+                "ligne": "NZJB001"
+              },
+              {
+                "ligne": "MZLB001"
+              },
+              {
+                "ligne": "NZLB001"
+              },
+              {
+                "ligne": "LHLB001"
+              }
+            ]
           }
         ]
       },
@@ -121700,6 +124010,58 @@ export const BASE: Base = {
           {
             "q": "relation",
             "egal": "associe"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              }
+            ]
           }
         ]
       },
@@ -121743,6 +124105,58 @@ export const BASE: Base = {
           {
             "q": "relation",
             "egal": "associe"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              }
+            ]
           }
         ]
       },
@@ -121785,6 +124199,58 @@ export const BASE: Base = {
           {
             "q": "relation",
             "egal": "choisit"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              }
+            ]
           }
         ]
       },
@@ -121831,6 +124297,79 @@ export const BASE: Base = {
           {
             "q": "relation",
             "egal": "choisit"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              },
+              {
+                "ligne": "MZHB002"
+              },
+              {
+                "ligne": "NZHB002"
+              },
+              {
+                "ligne": "MZJB001"
+              },
+              {
+                "ligne": "NZJB001"
+              },
+              {
+                "ligne": "MZLB001"
+              },
+              {
+                "ligne": "NZLB001"
+              },
+              {
+                "ligne": "LHLB001"
+              }
+            ]
           }
         ]
       },
@@ -121882,6 +124421,79 @@ export const BASE: Base = {
           {
             "q": "relation",
             "egal": "choisit"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              },
+              {
+                "ligne": "MZHB002"
+              },
+              {
+                "ligne": "NZHB002"
+              },
+              {
+                "ligne": "MZJB001"
+              },
+              {
+                "ligne": "NZJB001"
+              },
+              {
+                "ligne": "MZLB001"
+              },
+              {
+                "ligne": "NZLB001"
+              },
+              {
+                "ligne": "LHLB001"
+              }
+            ]
           }
         ]
       },
@@ -121929,6 +124541,58 @@ export const BASE: Base = {
           {
             "q": "relation",
             "egal": "choisit"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              }
+            ]
           }
         ]
       },
@@ -121972,6 +124636,58 @@ export const BASE: Base = {
           {
             "q": "relation",
             "egal": "choisit"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              }
+            ]
           }
         ]
       },

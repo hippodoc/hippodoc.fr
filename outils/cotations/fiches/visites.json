@@ -432,6 +432,64 @@
       ]
     },
     {
+      "id": "ajout-md-premier-sas-mt",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Le patient ne peut pas venir au cabinet",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-29-art-14-2-4",
+        "ameli-memo-visites-longues-vsp-p-2-note",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "ameli-ngap-p-27-art-14-1-5"
+      ]
+    },
+    {
       "id": "ajout-mdm-premier",
       "type": "ajout",
       "si": {
@@ -493,6 +551,73 @@
         "jo-convention-2024-06-04-p-128-art-80-3",
         "ameli-ngap-p-29-art-14-2-3",
         "ameli-ngap-p-29-art-14-2-4"
+      ]
+    },
+    {
+      "id": "ajout-mdm-premier-sas-mt",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "dans": [
+              "un-seul",
+              "les-deux"
+            ]
+          }
+        ]
+      },
+      "code": "MDM",
+      "raison": "Visite justifiée, cabinet ou domicile en montagne",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii",
+        "jo-convention-2024-06-04-p-128-art-80-1-mdm",
+        "jo-convention-2024-06-04-p-128-art-80-3",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-29-art-14-2-4",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "ameli-ngap-p-27-art-14-1-5"
       ]
     },
     {
@@ -2841,6 +2966,86 @@
       ]
     },
     {
+      "id": "ajout-ik-plaine-md-sas-mt",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Plaine : aller et retour, 2 km déduits chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
       "id": "ajout-ikm-montagne-md",
       "type": "ajout",
       "si": {
@@ -2919,6 +3124,85 @@
       ]
     },
     {
+      "id": "ajout-ikm-montagne-md-sas-mt",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "les-deux"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 1,
+        "allerRetour": true
+      },
+      "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-ikm-un-seul-md",
       "type": "ne-pas-ajouter",
       "si": {
@@ -2959,6 +3243,80 @@
           {
             "q": "mu",
             "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-md-sas-mt",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
           },
           {
             "q": "memeAgglomeration",
@@ -7839,6 +8197,73 @@
           {
             "q": "mu",
             "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-md-sas-mt",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
           },
           {
             "q": "memeAgglomeration",

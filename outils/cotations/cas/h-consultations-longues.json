@@ -747,14 +747,13 @@
         "G",
         "MCG"
       ],
-      "aVerifier": 2
+      "aVerifier": 1
     },
     "sources": [
       "ameli-memo-facturation-mg-p-4-mph-mdph",
       "jo-convention-2024-06-04-p-126-art-78-1-mph-apa",
       "ameli-ngap-p-69-art-15-9-a-mph-2",
-      "ameli-ngap-p-67-art-15-9-a-meg-coordination",
-      "ameli-ngap-p-48-art-15-2-5"
+      "ameli-ngap-p-67-art-15-9-a-meg-coordination"
     ],
     "valideParMedecin": null
   },

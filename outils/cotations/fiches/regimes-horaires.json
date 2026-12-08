@@ -11561,8 +11561,8 @@
       ]
     },
     {
-      "id": "ne-pas-ajouter-snp-une-lecture",
-      "type": "ne-pas-ajouter",
+      "id": "ajout-snp-une-lecture",
+      "type": "ajout",
       "si": {
         "tous": [
           {
@@ -11597,19 +11597,17 @@
         ]
       },
       "code": "SNP",
-      "raison": "Non ajoutée : voir « À vérifier »",
+      "raison": "Adressé par le SAS, vu sous 48 heures",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "ameli-ngap-p-229-annexe-2-snp"
       ]
     },
     {
-      "id": "ne-pas-ajouter-snp-soir-une-lecture",
-      "type": "ne-pas-ajouter",
+      "id": "ajout-snp-soir-une-lecture",
+      "type": "ajout",
       "si": {
         "tous": [
           {
@@ -11649,19 +11647,17 @@
         ]
       },
       "code": "SNP",
-      "raison": "Non ajoutée : voir « À vérifier »",
+      "raison": "Adressé par le SAS, vu sous 48 heures",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "ameli-ngap-p-229-annexe-2-snp"
       ]
     },
     {
-      "id": "ne-pas-ajouter-snp-domicile-une-lecture",
-      "type": "ne-pas-ajouter",
+      "id": "ajout-snp-domicile-une-lecture",
+      "type": "ajout",
       "si": {
         "tous": [
           {
@@ -11700,19 +11696,17 @@
         ]
       },
       "code": "SNP",
-      "raison": "Non ajoutée : voir « À vérifier »",
+      "raison": "Adressé par le SAS, vu sous 48 heures",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "ameli-ngap-p-229-annexe-2-snp"
       ]
     },
     {
-      "id": "ne-pas-ajouter-snp-domicile-soir-une-lecture",
-      "type": "ne-pas-ajouter",
+      "id": "ajout-snp-domicile-soir-une-lecture",
+      "type": "ajout",
       "si": {
         "tous": [
           {
@@ -11756,19 +11750,17 @@
         ]
       },
       "code": "SNP",
-      "raison": "Non ajoutée : voir « À vérifier »",
+      "raison": "Adressé par le SAS, vu sous 48 heures",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "ameli-ngap-p-229-annexe-2-snp"
       ]
     },
     {
-      "id": "ne-pas-ajouter-snp-teleconsultation-une-lecture",
-      "type": "ne-pas-ajouter",
+      "id": "ajout-snp-teleconsultation-une-lecture",
+      "type": "ajout",
       "si": {
         "tous": [
           {
@@ -11811,7 +11803,43 @@
         ]
       },
       "code": "SNP",
+      "raison": "Adressé par le SAS, vu sous 48 heures",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-229-annexe-2-snp",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations",
+        "jo-convention-2024-06-04-p-135-art-87-5",
+        "jo-convention-2024-06-04-p-135-art-87-6"
+      ]
+    },
+    {
+      "id": "exclusion-vsp-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "VSP",
+      "retire": "SNP",
       "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -11822,8 +11850,533 @@
       ]
     },
     {
-      "id": "ne-pas-ajouter-she-une-lecture",
-      "type": "ne-pas-ajouter",
+      "id": "exclusion-vl-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "VL",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-vg-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "VG",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-te2-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "TE2",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-tcg-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "TCG",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-rqd-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "RQD",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-mph-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "MPH",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-imt-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "IMT",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-gl3-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "GL3",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-gl2-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "GL2",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-gl1-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "GL1",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-g-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-coe-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "COE",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-cod-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "COD",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-cob-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "COB",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-ccp-snp-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "CCP",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "ajout-she-une-lecture",
+      "type": "ajout",
       "si": {
         "tous": [
           {
@@ -11855,19 +12408,17 @@
         ]
       },
       "code": "SHE",
-      "raison": "Non ajoutée : voir « À vérifier »",
+      "raison": "Entre 19 h et 21 h",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "jo-convention-2024-06-04-p-77-art-49-2-she"
       ]
     },
     {
-      "id": "ne-pas-ajouter-she-domicile-une-lecture",
-      "type": "ne-pas-ajouter",
+      "id": "ajout-she-domicile-une-lecture",
+      "type": "ajout",
       "si": {
         "tous": [
           {
@@ -11903,19 +12454,17 @@
         ]
       },
       "code": "SHE",
-      "raison": "Non ajoutée : voir « À vérifier »",
+      "raison": "Entre 19 h et 21 h",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "jo-convention-2024-06-04-p-77-art-49-2-she"
       ]
     },
     {
-      "id": "ne-pas-ajouter-she-soir-une-lecture",
-      "type": "ne-pas-ajouter",
+      "id": "ajout-she-soir-une-lecture",
+      "type": "ajout",
       "si": {
         "tous": [
           {
@@ -11955,19 +12504,17 @@
         ]
       },
       "code": "SHE",
-      "raison": "Non ajoutée : voir « À vérifier »",
+      "raison": "Entre 19 h et 21 h",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "jo-convention-2024-06-04-p-77-art-49-2-she"
       ]
     },
     {
-      "id": "ne-pas-ajouter-she-domicile-soir-une-lecture",
-      "type": "ne-pas-ajouter",
+      "id": "ajout-she-domicile-soir-une-lecture",
+      "type": "ajout",
       "si": {
         "tous": [
           {
@@ -12011,19 +12558,17 @@
         ]
       },
       "code": "SHE",
-      "raison": "Non ajoutée : voir « À vérifier »",
+      "raison": "Entre 19 h et 21 h",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-26-art-14-1-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "jo-convention-2024-06-04-p-77-art-49-2-she"
       ]
     },
     {
-      "id": "ne-pas-ajouter-she-teleconsultation-une-lecture",
-      "type": "ne-pas-ajouter",
+      "id": "ajout-she-teleconsultation-une-lecture",
+      "type": "ajout",
       "si": {
         "tous": [
           {
@@ -12065,7 +12610,566 @@
         ]
       },
       "code": "SHE",
+      "raison": "Entre 19 h et 21 h",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "jo-convention-2024-06-04-p-77-art-49-2-she",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "exclusion-vsp-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "VSP",
+      "retire": "SHE",
       "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-vl-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "VL",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-vg-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "VG",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-te2-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "TE2",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-tcg-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "TCG",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-rqd-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "RQD",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-mph-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "MPH",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-imt-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "IMT",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-gl3-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "GL3",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-gl2-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "GL2",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-gl1-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "GL1",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-g-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-coe-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "COE",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-cod-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "COD",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-cob-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "COB",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-ccp-she-une-lecture",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "garde": "CCP",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": -1,
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -12850,6 +13954,58 @@
           {
             "q": "relation",
             "egal": "associe"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              }
+            ]
           }
         ]
       },
@@ -12892,6 +14048,58 @@
           {
             "q": "relation",
             "egal": "choisit"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              }
+            ]
           }
         ]
       },
@@ -12986,6 +14194,58 @@
           {
             "q": "relation",
             "egal": "associe"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              }
+            ]
           }
         ]
       },
@@ -13033,6 +14293,58 @@
           {
             "q": "relation",
             "egal": "choisit"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              }
+            ]
           }
         ]
       },
@@ -13125,6 +14437,79 @@
           {
             "q": "relation",
             "egal": "associe"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              },
+              {
+                "ligne": "MZHB002"
+              },
+              {
+                "ligne": "NZHB002"
+              },
+              {
+                "ligne": "MZJB001"
+              },
+              {
+                "ligne": "NZJB001"
+              },
+              {
+                "ligne": "MZLB001"
+              },
+              {
+                "ligne": "NZLB001"
+              },
+              {
+                "ligne": "LHLB001"
+              }
+            ]
           }
         ]
       },
@@ -13171,6 +14556,79 @@
           {
             "q": "relation",
             "egal": "choisit"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              },
+              {
+                "ligne": "MZHB002"
+              },
+              {
+                "ligne": "NZHB002"
+              },
+              {
+                "ligne": "MZJB001"
+              },
+              {
+                "ligne": "NZJB001"
+              },
+              {
+                "ligne": "MZLB001"
+              },
+              {
+                "ligne": "NZLB001"
+              },
+              {
+                "ligne": "LHLB001"
+              }
+            ]
           }
         ]
       },
@@ -13273,6 +14731,79 @@
           {
             "q": "relation",
             "egal": "associe"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              },
+              {
+                "ligne": "MZHB002"
+              },
+              {
+                "ligne": "NZHB002"
+              },
+              {
+                "ligne": "MZJB001"
+              },
+              {
+                "ligne": "NZJB001"
+              },
+              {
+                "ligne": "MZLB001"
+              },
+              {
+                "ligne": "NZLB001"
+              },
+              {
+                "ligne": "LHLB001"
+              }
+            ]
           }
         ]
       },
@@ -13324,6 +14855,79 @@
           {
             "q": "relation",
             "egal": "choisit"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              },
+              {
+                "ligne": "MZHB002"
+              },
+              {
+                "ligne": "NZHB002"
+              },
+              {
+                "ligne": "MZJB001"
+              },
+              {
+                "ligne": "NZJB001"
+              },
+              {
+                "ligne": "MZLB001"
+              },
+              {
+                "ligne": "NZLB001"
+              },
+              {
+                "ligne": "LHLB001"
+              }
+            ]
           }
         ]
       },
@@ -13410,6 +15014,58 @@
           {
             "q": "relation",
             "egal": "associe"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              }
+            ]
           }
         ]
       },
@@ -13453,6 +15109,58 @@
           {
             "q": "relation",
             "egal": "choisit"
+          },
+          {
+            "un": [
+              {
+                "ligne": "CCP"
+              },
+              {
+                "ligne": "COB"
+              },
+              {
+                "ligne": "COD"
+              },
+              {
+                "ligne": "COE"
+              },
+              {
+                "ligne": "G"
+              },
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "IMT"
+              },
+              {
+                "ligne": "MPH"
+              },
+              {
+                "ligne": "RQD"
+              },
+              {
+                "ligne": "TCG"
+              },
+              {
+                "ligne": "TE2"
+              },
+              {
+                "ligne": "VG"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              }
+            ]
           }
         ]
       },
@@ -13680,7 +15388,6 @@
           {
             "q": "relation",
             "dans": [
-              "mt",
               "autre-mt",
               "sans-mt",
               "associe",
@@ -13697,62 +15404,6 @@
         "ameli-ngap-p-28-art-14-2",
         "ameli-ngap-p-29-art-14-2-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul"
-      ]
-    },
-    {
-      "id": "verification-md-sas-patient-mt",
-      "type": "verification",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "q": "jour",
-            "dans": [
-              "ouvre",
-              "samedi-matin"
-            ]
-          },
-          {
-            "q": "heure",
-            "dans": [
-              "jour",
-              "19-20"
-            ]
-          },
-          {
-            "q": "adresse",
-            "egal": "sas"
-          },
-          {
-            "q": "justifiee",
-            "egal": true
-          },
-          {
-            "q": "sas24h",
-            "egal": false
-          },
-          {
-            "q": "relation",
-            "egal": "mt"
-          }
-        ]
-      },
-      "raison": "Visite justifiée, adressée par le SAS, faite plus de 24 heures après l’appel, pour ton patient (ou celui du médecin que tu remplaces) : ni SNP, exclue pour « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), ni MVR, qui demande les 24 heures (article 14.1.5). Sans elles, l’article 14.2, 3 n’écarte pas la MD (article 14.2). L’outil ne la calcule pas sur ce chemin, ni les IK qu’elle ouvrirait : vérifie-les.",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-28-art-14-2",
-        "ameli-ngap-p-29-art-14-2-3",
-        "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "ameli-ngap-p-27-art-14-1-5",
-        "ameli-ngap-p-19-art-13-c-mu-md"
       ]
     },
     {

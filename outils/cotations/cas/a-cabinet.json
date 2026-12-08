@@ -253,6 +253,40 @@
     "valideParMedecin": null
   },
   {
+    "id": "a7-81-ans-associe-s2",
+    "titre": "Patient de 85 ans d’un associé du cabinet, secteur 2 sans OPTAM : pas de MOP",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "81-plus",
+      "relation": "associe",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ngap-p-48-art-15-2-5",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
     "id": "a7-81-ans-choisit-mop-a-verifier",
     "titre": "Patient de 85 ans qui te choisit comme médecin traitant aujourd’hui, secteur 1",
     "courant": false,
@@ -318,6 +352,40 @@
     "sources": [
       "ameli-ngap-p-48-art-15-2-5",
       "jo-convention-2024-06-04-p-9-art-10-4",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a8-81-ans-mt-remplacant-s2",
+    "titre": "Patient de 85 ans du médecin que tu remplaces, secteur 2 sans OPTAM : pas de MOP",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "81-plus",
+      "relation": "mt",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ngap-p-48-art-15-2-5",
       "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-tarifs-mg-p-2-g"

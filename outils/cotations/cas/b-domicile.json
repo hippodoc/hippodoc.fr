@@ -1138,16 +1138,14 @@
       "nePasAjouter": [
         "ID"
       ],
-      "aVerifier": 3
+      "aVerifier": 2
     },
     "sources": [
       "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
       "ameli-tarifs-mg-p-2-vg",
       "ameli-ngap-p-44-art-15-2-3-d",
       "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
-      "ameli-tarifs-mg-p-23-id",
-      "ameli-ngap-p-48-art-15-2-5",
-      "jo-convention-2024-06-04-p-18-art-18-2"
+      "ameli-tarifs-mg-p-23-id"
     ],
     "valideParMedecin": null
   },
