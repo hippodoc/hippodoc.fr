@@ -138,7 +138,13 @@ défaut), `depuis`, `jusquAu`, `statut`, `sources` (au moins une). Puis, selon l
   lectures. Jamais la lecture la mieux payée, jamais l'une des deux choisie en silence. Exemple : un geste
   articulaire avec la visite (lecture A, la visite n'est pas la consultation de référence des points 9
   à 11, et seul l'acte le plus élevé est noté ; lecture B, cumul) : la visite seule si elle vaut au moins
-  l'acte, l'acte seul sinon.
+  l'acte, l'acte seul sinon (avec les IK quand la visite les ouvre : les deux lectures les facturent).
+  Un code qu'**aucune** lecture ne facture ne dit pas « Non ajoutée : voir « À vérifier » » (ce serait
+  laisser croire qu'une lecture le facture) : il a sa raison, « Due dans aucune lecture : la MDN
+  l'exclut » (tâche 5, famille 6). Quand le code qui l'excluait sort lui-même de la ligne, le moteur ne le
+  voit plus ; l'exclusion qui porte cette raison se pose donc sur les mêmes questions que la règle qui
+  ajoute ce code (une par règle, pour qu'aucune question ne s'affiche hors de son chemin), avec
+  `"priorite": 1` pour l'emporter sur l'exclusion « Non ajoutée ».
 - Un `ne-pas-ajouter` peut viser un code qu'une règle `base` met sur la ligne (décidé en ronde 1 de la
   famille 1 : la téléconsultation hors parcours, C3 de la carte) : il dit que le code ne se facture
   pas dans cette situation, et il l'emporte. S'il ne reste aucune ligne, le moteur rend « non

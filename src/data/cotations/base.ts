@@ -9,7 +9,7 @@
 import type { Base } from '../../lib/cotations/types.ts';
 
 export const BASE: Base = {
-  "verifieLe": "2026-12-07",
+  "verifieLe": "2026-12-08",
   "questions": [
     {
       "id": "dateActe",
@@ -34555,98 +34555,6 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "exclusion-lhlb001-ik-domicile",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "tous": [
-              {
-                "q": "actes",
-                "contient": "articulaire"
-              },
-              {
-                "q": "articulaireGeste",
-                "egal": "injection"
-              },
-              {
-                "q": "articulaireSiege",
-                "egal": "rachis"
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "LHLB001",
-      "retire": "IK",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "jo-decision-uncam-2024-10-29-art-5-iv-9",
-        "jo-decision-uncam-2024-10-29-art-5-vii",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
-        "jo-convention-2024-06-04-p-122-art-74-reference",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-        "ameli-ccam-annexe-24-p-188-lhlb001"
-      ]
-    },
-    {
-      "id": "exclusion-lhlb001-ikm-domicile",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "tous": [
-              {
-                "q": "actes",
-                "contient": "articulaire"
-              },
-              {
-                "q": "articulaireGeste",
-                "egal": "injection"
-              },
-              {
-                "q": "articulaireSiege",
-                "egal": "rachis"
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "LHLB001",
-      "retire": "IKM",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "jo-decision-uncam-2024-10-29-art-5-iv-9",
-        "jo-decision-uncam-2024-10-29-art-5-vii",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
-        "jo-convention-2024-06-04-p-122-art-74-reference",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-        "ameli-ccam-annexe-24-p-188-lhlb001"
-      ]
-    },
-    {
       "id": "exclusion-lhlb001-mcg-domicile",
       "type": "exclusion",
       "si": {
@@ -34898,6 +34806,815 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-md-aucune-mdm-pont-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "premier",
+                  "etablissement"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "pont"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-md-aucune-mdm-premier-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              },
+              {
+                "tous": [
+                  {
+                    "non": {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    }
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-md-aucune-mdm-premier-choix-vl-non-due-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "non": {
+                      "un": [
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "neurodegeneratif"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "80-ald"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            },
+                            {
+                              "q": "age",
+                              "dans": [
+                                "80",
+                                "81-plus"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "choisit"
+                            },
+                            {
+                              "un": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-ald"
+                                },
+                                {
+                                  "tous": [
+                                    {
+                                      "q": "vlContexte",
+                                      "egal": "premiere-visite-80"
+                                    },
+                                    {
+                                      "q": "age",
+                                      "egal": "81-plus"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-md-aucune-mdm-premier-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": false
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-md-aucune-mdm-premier-vl-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "vlContexte",
+                        "egal": "neurodegeneratif"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "vlContexte",
+                        "egal": "80-ald"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      },
+                      {
+                        "q": "age",
+                        "dans": [
+                          "80",
+                          "81-plus"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "choisit"
+                      },
+                      {
+                        "un": [
+                          {
+                            "q": "vlContexte",
+                            "egal": "premiere-visite-ald"
+                          },
+                          {
+                            "tous": [
+                              {
+                                "q": "vlContexte",
+                                "egal": "premiere-visite-80"
+                              },
+                              {
+                                "q": "age",
+                                "egal": "81-plus"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "soins-palliatifs"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
       ]
     },
     {
@@ -35255,6 +35972,1738 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mhp-aucune-f-domicile-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la majoration F l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mhp-aucune-f-domicile-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la majoration F l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mhp-aucune-mdd-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mhp-aucune-mdd-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mhp-aucune-mdd-samedi-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mhp-aucune-mdi-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDI l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mhp-aucune-mdi-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDI l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mhp-aucune-mdn-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mhp-aucune-mdn-choix-soir-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mhp-aucune-mdn-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mhp-aucune-mdn-soir-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mhp-aucune-mm-domicile-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MM l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mhp-aucune-mm-domicile-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MM l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mhp-aucune-mn-domicile-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mhp-aucune-mn-domicile-choix-soir-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mhp-aucune-mn-domicile-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-lhlb001-mhp-aucune-mn-domicile-soir-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "LHLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
       ]
     },
     {
@@ -37967,106 +40416,6 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "exclusion-mzhb002-ik-domicile-s1",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "tous": [
-              {
-                "q": "actes",
-                "contient": "articulaire"
-              },
-              {
-                "q": "articulaireGeste",
-                "egal": "ponction"
-              },
-              {
-                "q": "articulaireSiege",
-                "egal": "membre-superieur"
-              }
-            ]
-          },
-          {
-            "q": "secteur",
-            "egal": "s1"
-          }
-        ]
-      },
-      "garde": "MZHB002",
-      "retire": "IK",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "jo-decision-uncam-2024-10-29-art-5-iv-9",
-        "jo-decision-uncam-2024-10-29-art-5-vii",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
-        "jo-convention-2024-06-04-p-122-art-74-reference",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-        "ameli-ccam-annexe-24-p-211-mzhb002"
-      ]
-    },
-    {
-      "id": "exclusion-mzhb002-ikm-domicile-s1",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "tous": [
-              {
-                "q": "actes",
-                "contient": "articulaire"
-              },
-              {
-                "q": "articulaireGeste",
-                "egal": "ponction"
-              },
-              {
-                "q": "articulaireSiege",
-                "egal": "membre-superieur"
-              }
-            ]
-          },
-          {
-            "q": "secteur",
-            "egal": "s1"
-          }
-        ]
-      },
-      "garde": "MZHB002",
-      "retire": "IKM",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "jo-decision-uncam-2024-10-29-art-5-iv-9",
-        "jo-decision-uncam-2024-10-29-art-5-vii",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
-        "jo-convention-2024-06-04-p-122-art-74-reference",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-        "ameli-ccam-annexe-24-p-211-mzhb002"
-      ]
-    },
-    {
       "id": "exclusion-mzhb002-mcg-domicile-s1",
       "type": "exclusion",
       "si": {
@@ -38294,6 +40643,835 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-md-aucune-mdm-pont-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "premier",
+                  "etablissement"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "pont"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-md-aucune-mdm-premier-choix-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              },
+              {
+                "tous": [
+                  {
+                    "non": {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    }
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-md-aucune-mdm-premier-choix-vl-non-due-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "non": {
+                      "un": [
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "neurodegeneratif"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "80-ald"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            },
+                            {
+                              "q": "age",
+                              "dans": [
+                                "80",
+                                "81-plus"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "choisit"
+                            },
+                            {
+                              "un": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-ald"
+                                },
+                                {
+                                  "tous": [
+                                    {
+                                      "q": "vlContexte",
+                                      "egal": "premiere-visite-80"
+                                    },
+                                    {
+                                      "q": "age",
+                                      "egal": "81-plus"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-md-aucune-mdm-premier-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": false
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-md-aucune-mdm-premier-vl-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "vlContexte",
+                        "egal": "neurodegeneratif"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "vlContexte",
+                        "egal": "80-ald"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      },
+                      {
+                        "q": "age",
+                        "dans": [
+                          "80",
+                          "81-plus"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "choisit"
+                      },
+                      {
+                        "un": [
+                          {
+                            "q": "vlContexte",
+                            "egal": "premiere-visite-ald"
+                          },
+                          {
+                            "tous": [
+                              {
+                                "q": "vlContexte",
+                                "egal": "premiere-visite-80"
+                              },
+                              {
+                                "q": "age",
+                                "egal": "81-plus"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "soins-palliatifs"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
       ]
     },
     {
@@ -38659,6 +41837,1806 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mhp-aucune-f-domicile-choix-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la majoration F l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mhp-aucune-f-domicile-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la majoration F l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mhp-aucune-mdd-choix-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mhp-aucune-mdd-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mhp-aucune-mdd-samedi-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mhp-aucune-mdi-choix-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDI l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mhp-aucune-mdi-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDI l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mhp-aucune-mdn-choix-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mhp-aucune-mdn-choix-soir-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mhp-aucune-mdn-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mhp-aucune-mdn-soir-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mhp-aucune-mm-domicile-choix-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MM l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mhp-aucune-mm-domicile-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MM l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mhp-aucune-mn-domicile-choix-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mhp-aucune-mn-domicile-choix-soir-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mhp-aucune-mn-domicile-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzhb002-mhp-aucune-mn-domicile-soir-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
       ]
     },
     {
@@ -42782,98 +47760,6 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "exclusion-mzjb001-ik-domicile",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "tous": [
-              {
-                "q": "actes",
-                "contient": "articulaire"
-              },
-              {
-                "q": "articulaireGeste",
-                "egal": "evacuation"
-              },
-              {
-                "q": "articulaireSiege",
-                "egal": "membre-superieur"
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "MZJB001",
-      "retire": "IK",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "jo-decision-uncam-2024-10-29-art-5-iv-9",
-        "jo-decision-uncam-2024-10-29-art-5-vii",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
-        "jo-convention-2024-06-04-p-122-art-74-reference",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-        "ameli-ccam-annexe-24-p-211-mzjb001"
-      ]
-    },
-    {
-      "id": "exclusion-mzjb001-ikm-domicile",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "tous": [
-              {
-                "q": "actes",
-                "contient": "articulaire"
-              },
-              {
-                "q": "articulaireGeste",
-                "egal": "evacuation"
-              },
-              {
-                "q": "articulaireSiege",
-                "egal": "membre-superieur"
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "MZJB001",
-      "retire": "IKM",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "jo-decision-uncam-2024-10-29-art-5-iv-9",
-        "jo-decision-uncam-2024-10-29-art-5-vii",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
-        "jo-convention-2024-06-04-p-122-art-74-reference",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-        "ameli-ccam-annexe-24-p-211-mzjb001"
-      ]
-    },
-    {
       "id": "exclusion-mzjb001-imt",
       "type": "exclusion",
       "si": {
@@ -43884,6 +48770,815 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-mzjb001-md-aucune-mdm-pont-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "premier",
+                  "etablissement"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "pont"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-md-aucune-mdm-premier-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              },
+              {
+                "tous": [
+                  {
+                    "non": {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    }
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-md-aucune-mdm-premier-choix-vl-non-due-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "non": {
+                      "un": [
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "neurodegeneratif"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "80-ald"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            },
+                            {
+                              "q": "age",
+                              "dans": [
+                                "80",
+                                "81-plus"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "choisit"
+                            },
+                            {
+                              "un": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-ald"
+                                },
+                                {
+                                  "tous": [
+                                    {
+                                      "q": "vlContexte",
+                                      "egal": "premiere-visite-80"
+                                    },
+                                    {
+                                      "q": "age",
+                                      "egal": "81-plus"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-md-aucune-mdm-premier-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": false
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-md-aucune-mdm-premier-vl-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "vlContexte",
+                        "egal": "neurodegeneratif"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "vlContexte",
+                        "egal": "80-ald"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      },
+                      {
+                        "q": "age",
+                        "dans": [
+                          "80",
+                          "81-plus"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "choisit"
+                      },
+                      {
+                        "un": [
+                          {
+                            "q": "vlContexte",
+                            "egal": "premiere-visite-ald"
+                          },
+                          {
+                            "tous": [
+                              {
+                                "q": "vlContexte",
+                                "egal": "premiere-visite-80"
+                              },
+                              {
+                                "q": "age",
+                                "egal": "81-plus"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "soins-palliatifs"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
       "id": "exclusion-mzjb001-md-domicile",
       "type": "exclusion",
       "si": {
@@ -44595,6 +50290,1738 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mhp-aucune-f-domicile-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la majoration F l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mhp-aucune-f-domicile-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la majoration F l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mhp-aucune-mdd-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mhp-aucune-mdd-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mhp-aucune-mdd-samedi-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mhp-aucune-mdi-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDI l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mhp-aucune-mdi-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDI l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mhp-aucune-mdn-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mhp-aucune-mdn-choix-soir-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mhp-aucune-mdn-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mhp-aucune-mdn-soir-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mhp-aucune-mm-domicile-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MM l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mhp-aucune-mm-domicile-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MM l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mhp-aucune-mn-domicile-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mhp-aucune-mn-domicile-choix-soir-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mhp-aucune-mn-domicile-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-mzjb001-mhp-aucune-mn-domicile-soir-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
       ]
     },
     {
@@ -49233,106 +56660,6 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "exclusion-nzhb002-ik-domicile-s1",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "tous": [
-              {
-                "q": "actes",
-                "contient": "articulaire"
-              },
-              {
-                "q": "articulaireGeste",
-                "egal": "ponction"
-              },
-              {
-                "q": "articulaireSiege",
-                "egal": "membre-inferieur"
-              }
-            ]
-          },
-          {
-            "q": "secteur",
-            "egal": "s1"
-          }
-        ]
-      },
-      "garde": "NZHB002",
-      "retire": "IK",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "jo-decision-uncam-2024-10-29-art-5-iv-9",
-        "jo-decision-uncam-2024-10-29-art-5-vii",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
-        "jo-convention-2024-06-04-p-122-art-74-reference",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-        "ameli-ccam-annexe-24-p-232-nzhb002"
-      ]
-    },
-    {
-      "id": "exclusion-nzhb002-ikm-domicile-s1",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "tous": [
-              {
-                "q": "actes",
-                "contient": "articulaire"
-              },
-              {
-                "q": "articulaireGeste",
-                "egal": "ponction"
-              },
-              {
-                "q": "articulaireSiege",
-                "egal": "membre-inferieur"
-              }
-            ]
-          },
-          {
-            "q": "secteur",
-            "egal": "s1"
-          }
-        ]
-      },
-      "garde": "NZHB002",
-      "retire": "IKM",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "jo-decision-uncam-2024-10-29-art-5-iv-9",
-        "jo-decision-uncam-2024-10-29-art-5-vii",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
-        "jo-convention-2024-06-04-p-122-art-74-reference",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-        "ameli-ccam-annexe-24-p-232-nzhb002"
-      ]
-    },
-    {
       "id": "exclusion-nzhb002-mcg-domicile-s1",
       "type": "exclusion",
       "si": {
@@ -49560,6 +56887,835 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-md-aucune-mdm-pont-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "premier",
+                  "etablissement"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "pont"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-md-aucune-mdm-premier-choix-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              },
+              {
+                "tous": [
+                  {
+                    "non": {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    }
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-md-aucune-mdm-premier-choix-vl-non-due-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "non": {
+                      "un": [
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "neurodegeneratif"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "80-ald"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            },
+                            {
+                              "q": "age",
+                              "dans": [
+                                "80",
+                                "81-plus"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "choisit"
+                            },
+                            {
+                              "un": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-ald"
+                                },
+                                {
+                                  "tous": [
+                                    {
+                                      "q": "vlContexte",
+                                      "egal": "premiere-visite-80"
+                                    },
+                                    {
+                                      "q": "age",
+                                      "egal": "81-plus"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-md-aucune-mdm-premier-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": false
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-md-aucune-mdm-premier-vl-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "vlContexte",
+                        "egal": "neurodegeneratif"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "vlContexte",
+                        "egal": "80-ald"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      },
+                      {
+                        "q": "age",
+                        "dans": [
+                          "80",
+                          "81-plus"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "choisit"
+                      },
+                      {
+                        "un": [
+                          {
+                            "q": "vlContexte",
+                            "egal": "premiere-visite-ald"
+                          },
+                          {
+                            "tous": [
+                              {
+                                "q": "vlContexte",
+                                "egal": "premiere-visite-80"
+                              },
+                              {
+                                "q": "age",
+                                "egal": "81-plus"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "soins-palliatifs"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
       ]
     },
     {
@@ -49925,6 +58081,1806 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mhp-aucune-f-domicile-choix-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la majoration F l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mhp-aucune-f-domicile-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la majoration F l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mhp-aucune-mdd-choix-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mhp-aucune-mdd-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mhp-aucune-mdd-samedi-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mhp-aucune-mdi-choix-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDI l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mhp-aucune-mdi-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDI l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mhp-aucune-mdn-choix-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mhp-aucune-mdn-choix-soir-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mhp-aucune-mdn-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mhp-aucune-mdn-soir-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mhp-aucune-mm-domicile-choix-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MM l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mhp-aucune-mm-domicile-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MM l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mhp-aucune-mn-domicile-choix-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mhp-aucune-mn-domicile-choix-soir-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mhp-aucune-mn-domicile-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzhb002-mhp-aucune-mn-domicile-soir-domicile-s1",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZHB002",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
       ]
     },
     {
@@ -54344,98 +64300,6 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "exclusion-nzjb001-ik-domicile",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "tous": [
-              {
-                "q": "actes",
-                "contient": "articulaire"
-              },
-              {
-                "q": "articulaireGeste",
-                "egal": "evacuation"
-              },
-              {
-                "q": "articulaireSiege",
-                "egal": "membre-inferieur"
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "NZJB001",
-      "retire": "IK",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "jo-decision-uncam-2024-10-29-art-5-iv-9",
-        "jo-decision-uncam-2024-10-29-art-5-vii",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
-        "jo-convention-2024-06-04-p-122-art-74-reference",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-        "ameli-ccam-annexe-24-p-232-nzjb001"
-      ]
-    },
-    {
-      "id": "exclusion-nzjb001-ikm-domicile",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "tous": [
-              {
-                "q": "actes",
-                "contient": "articulaire"
-              },
-              {
-                "q": "articulaireGeste",
-                "egal": "evacuation"
-              },
-              {
-                "q": "articulaireSiege",
-                "egal": "membre-inferieur"
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "NZJB001",
-      "retire": "IKM",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "jo-decision-uncam-2024-10-29-art-5-iv-9",
-        "jo-decision-uncam-2024-10-29-art-5-vii",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
-        "jo-convention-2024-06-04-p-122-art-74-reference",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-        "ameli-ccam-annexe-24-p-232-nzjb001"
-      ]
-    },
-    {
       "id": "exclusion-nzjb001-imt-s1",
       "type": "exclusion",
       "si": {
@@ -55546,6 +65410,815 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-nzjb001-md-aucune-mdm-pont-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "premier",
+                  "etablissement"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "pont"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-md-aucune-mdm-premier-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              },
+              {
+                "tous": [
+                  {
+                    "non": {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    }
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-md-aucune-mdm-premier-choix-vl-non-due-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "non": {
+                      "un": [
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "neurodegeneratif"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "80-ald"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            },
+                            {
+                              "q": "age",
+                              "dans": [
+                                "80",
+                                "81-plus"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "choisit"
+                            },
+                            {
+                              "un": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-ald"
+                                },
+                                {
+                                  "tous": [
+                                    {
+                                      "q": "vlContexte",
+                                      "egal": "premiere-visite-80"
+                                    },
+                                    {
+                                      "q": "age",
+                                      "egal": "81-plus"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-md-aucune-mdm-premier-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": false
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-md-aucune-mdm-premier-vl-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "vlContexte",
+                        "egal": "neurodegeneratif"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "vlContexte",
+                        "egal": "80-ald"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      },
+                      {
+                        "q": "age",
+                        "dans": [
+                          "80",
+                          "81-plus"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "choisit"
+                      },
+                      {
+                        "un": [
+                          {
+                            "q": "vlContexte",
+                            "egal": "premiere-visite-ald"
+                          },
+                          {
+                            "tous": [
+                              {
+                                "q": "vlContexte",
+                                "egal": "premiere-visite-80"
+                              },
+                              {
+                                "q": "age",
+                                "egal": "81-plus"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "soins-palliatifs"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
       "id": "exclusion-nzjb001-md-domicile",
       "type": "exclusion",
       "si": {
@@ -56305,6 +66978,1738 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mhp-aucune-f-domicile-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la majoration F l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mhp-aucune-f-domicile-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la majoration F l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mhp-aucune-mdd-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mhp-aucune-mdd-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mhp-aucune-mdd-samedi-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mhp-aucune-mdi-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDI l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mhp-aucune-mdi-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDI l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mhp-aucune-mdn-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mhp-aucune-mdn-choix-soir-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mhp-aucune-mdn-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mhp-aucune-mdn-soir-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mhp-aucune-mm-domicile-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MM l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mhp-aucune-mm-domicile-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MM l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mhp-aucune-mn-domicile-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mhp-aucune-mn-domicile-choix-soir-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mhp-aucune-mn-domicile-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzjb001-mhp-aucune-mn-domicile-soir-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZJB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
       ]
     },
     {
@@ -61275,98 +73680,6 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "exclusion-nzlb001-ik-domicile",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "tous": [
-              {
-                "q": "actes",
-                "contient": "articulaire"
-              },
-              {
-                "q": "articulaireGeste",
-                "egal": "injection"
-              },
-              {
-                "q": "articulaireSiege",
-                "egal": "membre-inferieur"
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "NZLB001",
-      "retire": "IK",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "jo-decision-uncam-2024-10-29-art-5-iv-9",
-        "jo-decision-uncam-2024-10-29-art-5-vii",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
-        "jo-convention-2024-06-04-p-122-art-74-reference",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-        "ameli-ccam-annexe-24-p-232-nzlb001"
-      ]
-    },
-    {
-      "id": "exclusion-nzlb001-ikm-domicile",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "tous": [
-              {
-                "q": "actes",
-                "contient": "articulaire"
-              },
-              {
-                "q": "articulaireGeste",
-                "egal": "injection"
-              },
-              {
-                "q": "articulaireSiege",
-                "egal": "membre-inferieur"
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "NZLB001",
-      "retire": "IKM",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "jo-decision-uncam-2024-10-29-art-5-iv-9",
-        "jo-decision-uncam-2024-10-29-art-5-vii",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
-        "jo-convention-2024-06-04-p-122-art-74-reference",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-        "ameli-ccam-annexe-24-p-232-nzlb001"
-      ]
-    },
-    {
       "id": "exclusion-nzlb001-mcg-domicile",
       "type": "exclusion",
       "si": {
@@ -61570,6 +73883,815 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-md-aucune-mdm-pont-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "premier",
+                  "etablissement"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "pont"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-md-aucune-mdm-premier-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              },
+              {
+                "tous": [
+                  {
+                    "non": {
+                      "q": "actes",
+                      "contient": "visite-longue"
+                    }
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-md-aucune-mdm-premier-choix-vl-non-due-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "non": {
+                      "un": [
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "neurodegeneratif"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "vlContexte",
+                              "egal": "80-ald"
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "mt"
+                            },
+                            {
+                              "q": "age",
+                              "dans": [
+                                "80",
+                                "81-plus"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "lieu",
+                              "egal": "domicile"
+                            },
+                            {
+                              "q": "actes",
+                              "contient": "visite-longue"
+                            },
+                            {
+                              "q": "rangDomicile",
+                              "dans": [
+                                "premier",
+                                "etablissement",
+                                "etablissement-au-dela"
+                              ]
+                            },
+                            {
+                              "q": "relation",
+                              "egal": "choisit"
+                            },
+                            {
+                              "un": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-ald"
+                                },
+                                {
+                                  "tous": [
+                                    {
+                                      "q": "vlContexte",
+                                      "egal": "premiere-visite-80"
+                                    },
+                                    {
+                                      "q": "age",
+                                      "egal": "81-plus"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-md-aucune-mdm-premier-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": false
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-md-aucune-mdm-premier-vl-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "vlContexte",
+                        "egal": "neurodegeneratif"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "vlContexte",
+                        "egal": "80-ald"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      },
+                      {
+                        "q": "age",
+                        "dans": [
+                          "80",
+                          "81-plus"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "choisit"
+                      },
+                      {
+                        "un": [
+                          {
+                            "q": "vlContexte",
+                            "egal": "premiere-visite-ald"
+                          },
+                          {
+                            "tous": [
+                              {
+                                "q": "vlContexte",
+                                "egal": "premiere-visite-80"
+                              },
+                              {
+                                "q": "age",
+                                "egal": "81-plus"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "soins-palliatifs"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "montagne",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MD",
+      "raison": "Due dans aucune lecture : la MDM la remplace",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii"
       ]
     },
     {
@@ -61903,6 +75025,1738 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mhp-aucune-f-domicile-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la majoration F l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mhp-aucune-f-domicile-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la majoration F l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mhp-aucune-mdd-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mhp-aucune-mdd-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mhp-aucune-mdd-samedi-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "samedi-aprem"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDD l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mhp-aucune-mdi-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDI l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mhp-aucune-mdi-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDI l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mhp-aucune-mdn-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mhp-aucune-mdn-choix-soir-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "deplacement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mhp-aucune-mdn-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mhp-aucune-mdn-soir-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": false
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MDN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mhp-aucune-mm-domicile-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MM l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mhp-aucune-mm-domicile-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MM l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mhp-aucune-mn-domicile-choix-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mhp-aucune-mn-domicile-choix-soir-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              },
+              {
+                "q": "choixMajoration",
+                "egal": "urgence"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mhp-aucune-mn-domicile-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "exclusion-nzlb001-mhp-aucune-mn-domicile-soir-domicile",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "justifiee",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NZLB001",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
       ]
     },
     {
@@ -79261,6 +94115,2172 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-id-lhlb001-domicile",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-lhlb001-domicile-vl-non-due",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "non": {
+                  "un": [
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "neurodegeneratif"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "80-ald"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        },
+                        {
+                          "q": "age",
+                          "dans": [
+                            "80",
+                            "81-plus"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "choisit"
+                        },
+                        {
+                          "un": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-ald"
+                            },
+                            {
+                              "tous": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-80"
+                                },
+                                {
+                                  "q": "age",
+                                  "egal": "81-plus"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-lhlb001-domicile-vsp-non-due",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-188-lhlb001",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-mzhb002-domicile-s1",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-mzhb002-domicile-s1-vl-non-due",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "non": {
+                  "un": [
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "neurodegeneratif"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "80-ald"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        },
+                        {
+                          "q": "age",
+                          "dans": [
+                            "80",
+                            "81-plus"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "choisit"
+                        },
+                        {
+                          "un": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-ald"
+                            },
+                            {
+                              "tous": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-80"
+                                },
+                                {
+                                  "q": "age",
+                                  "egal": "81-plus"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-mzhb002-domicile-s1-vsp-non-due",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-mzjb001-domicile",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-mzjb001-domicile-vl-non-due",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "non": {
+                  "un": [
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "neurodegeneratif"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "80-ald"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        },
+                        {
+                          "q": "age",
+                          "dans": [
+                            "80",
+                            "81-plus"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "choisit"
+                        },
+                        {
+                          "un": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-ald"
+                            },
+                            {
+                              "tous": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-80"
+                                },
+                                {
+                                  "q": "age",
+                                  "egal": "81-plus"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-mzjb001-domicile-vsp-non-due",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-nzhb002-domicile-s1",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-nzhb002-domicile-s1-vl-non-due",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "non": {
+                  "un": [
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "neurodegeneratif"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "80-ald"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        },
+                        {
+                          "q": "age",
+                          "dans": [
+                            "80",
+                            "81-plus"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "choisit"
+                        },
+                        {
+                          "un": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-ald"
+                            },
+                            {
+                              "tous": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-80"
+                                },
+                                {
+                                  "q": "age",
+                                  "egal": "81-plus"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-nzhb002-domicile-s1-vsp-non-due",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s1"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-nzjb001-domicile",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-nzjb001-domicile-vl-non-due",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "non": {
+                  "un": [
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "neurodegeneratif"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "80-ald"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        },
+                        {
+                          "q": "age",
+                          "dans": [
+                            "80",
+                            "81-plus"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "choisit"
+                        },
+                        {
+                          "un": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-ald"
+                            },
+                            {
+                              "tous": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-80"
+                                },
+                                {
+                                  "q": "age",
+                                  "egal": "81-plus"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-nzjb001-domicile-vsp-non-due",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-nzlb001-domicile",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-nzlb001-domicile-vl-non-due",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "non": {
+                  "un": [
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "neurodegeneratif"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "80-ald"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        },
+                        {
+                          "q": "age",
+                          "dans": [
+                            "80",
+                            "81-plus"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "choisit"
+                        },
+                        {
+                          "un": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-ald"
+                            },
+                            {
+                              "tous": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-80"
+                                },
+                                {
+                                  "q": "age",
+                                  "egal": "81-plus"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "soins-palliatifs"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-id-nzlb001-domicile-vsp-non-due",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ID",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-vii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-id-visite",
       "type": "ne-pas-ajouter",
       "si": {
@@ -83707,7 +100727,7 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Geste articulaire avec la visite : deux lectures. A : le cumul des gestes articulaires vaut avec « la consultation de référence ou coordonnée » (CCAM, livre III, article III-3, A, 9), quand celui de l’ECG dit « de la consultation ou de la visite » (point 3) : sans cumul avec la visite, « Seul l’acte dont les honoraires sont les plus élevés est noté » (NGAP, article 11 A), la visite comptée seule. B : la consultation de référence comprend la visite (« G (VG pour la visite) », convention, article 74) : la visite, ses majorations et l’acte. La ligne porte ce que les deux lectures facturent : la visite si elle vaut au moins l’acte, sinon l’acte seul (lecture A : un acte autre que la visite ouvre l’indemnité de déplacement ou les IK selon d’autres règles, que l’outil n’écrit pas) ; le reste est en « Ne pas ajouter ». Une majoration que la visite excluait déjà (MHP avec MDN, MDI, MDD, MN, MM ou F ; MD avec MDM) n’est due dans aucune lecture.",
+      "raison": "Geste articulaire avec la visite : deux lectures. A : le cumul des gestes articulaires vaut avec « la consultation de référence ou coordonnée » (CCAM, livre III, article III-3, A, 9), quand celui de l’ECG dit « de la consultation ou de la visite » (point 3) : sans cumul avec la visite, « Seul l’acte dont les honoraires sont les plus élevés est noté » (NGAP, article 11 A), la visite comptée seule ; l’acte seul ouvre l’indemnité forfaitaire de déplacement (ID) et, hors de l’agglomération, les IK : pour un acte de la CCAM, « l’indemnité horokilométrique se cumule avec les indemnités forfaitaires » (NGAP, article 13 C). B : la consultation de référence comprend la visite (« G (VG pour la visite) », convention, article 74) : la visite, ses majorations, ses IK et l’acte. La ligne porte ce que les deux lectures facturent : la visite si elle vaut au moins l’acte ; sinon l’acte seul, avec les IK quand la visite les ouvre aussi ; le reste est en « Ne pas ajouter ». MHP à côté de MDN, MDI, MDD, MN, MM ou F, et MD à côté de MDM, ne sont dues dans aucune lecture.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -83716,7 +100736,9 @@ export const BASE: Base = {
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-        "jo-convention-2024-06-04-p-122-art-74-reference"
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-19-art-13-c-cumul-ccam",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
       ]
     },
     {
@@ -90445,6 +107467,14 @@ export const BASE: Base = {
       "localisation": "Première partie, article 13, C, 1°, premier alinéa, p. 19",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=19",
       "extrait": "1° L'indemnité due au professionnel de santé est calculée pour chaque déplacement à partir de son domicile professionnel et en fonction de la distance parcourue sous déduction d'un nombre de kilomètres fixé à 2 sur le trajet tant aller que retour. Cet abattement est réduit à 1 km en montagne et en haute montagne dont les zones sont définies par la Loi n°85-30 du 9 janvier 1985 relative au développement et à la protection de la montagne.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-19-art-13-c-cumul-ccam": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 13, C, troisième alinéa, p. 19",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=19",
+      "extrait": "L'indemnité horokilométrique s'ajoute à la valeur de l'acte ; s'il s'agit d'une visite, cette indemnité s'ajoute au prix de la visite et non à celui de la consultation. Pour les actes en K, Z, SP, SF, SFI, AMI, AIS*, DI, AMX, BSA, BSB, BSC, TLL, TLD, TLS, PAI, AMP, POD, AMO, AMY de la NGAP et ceux pratiqués par les masseurs-kinésithérapeutes ou les actes équivalents inscrits à la CCAM, l'indemnité horokilométrique se cumule avec les indemnités forfaitaires prévues aux paragraphes A et D.",
       "version": "2026-11-16"
     },
     "ameli-ngap-p-19-art-13-c-mu-md": {

@@ -427,7 +427,9 @@ morceau a sa source.
      place de MDN, MDI ou MDD (question `choixMajoration`) : deux lectures (la visite justifiée
      « ouvre droit » à la MD même quand l'urgence est facturée, et l'art. 14 ajoute sa majoration
      « en plus … le cas échéant, de l'indemnité de déplacement » ; ou pas de MD facturée, pas d'IK) :
-     IK hors de la ligne, « ? » (relecture de la famille 4 de la tâche 5) ;
+     IK hors de la ligne, « ? » (relecture de la famille 4 de la tâche 5). Un geste articulaire qui
+     l'emporte sur la visite (I bis) garde les IK que la visite ouvre : les deux lectures les facturent
+     (tâche 5, famille 6, section 0) ;
    - hors de la même agglomération et au-delà d'un seuil : « Lorsque la résidence du malade et le
      domicile professionnel du professionnel de santé ne sont pas situés dans la même agglomération, et
      lorsque la distance qui les sépare est supérieure à 2 km en plaine ou 1 km en montagne » (NGAP
@@ -875,13 +877,21 @@ pourquoi.
   consultation ou de la visite : la consultation (visite) de référence » ; sans cumul avec la visite,
   « Seul l'acte dont les honoraires sont les plus élevés est noté » (NGAP p. 15), VG comparée seule
   (P27). Lecture B : la consultation de référence comprend la visite (« G (VG pour la visite) », JO
-  p. 122, art. 74) : VG, ses majorations et l'acte à 100 %. **La ligne porte ce que les deux
+  p. 122, art. 74) : VG, ses majorations, ses IK et l'acte à 100 %. **La ligne porte ce que les deux
   facturent** : VG et ses majorations (et les IK) quand VG vaut au moins l'acte (MZLB001 ; MZHB002 et
   NZHB002 en S2), l'acte seul quand il vaut plus que VG (MZJB001, NZJB001, NZLB001, LHLB001 ; MZHB002
-  et NZHB002 en S1) ; le reste en « Ne pas ajouter », raison « Non ajoutée : voir « À vérifier » », et
-  un « ? » qui donne les deux lectures. Exemple : VG + MD + NZLB001 (72,20 € dans la lecture B) donne
-  NZLB001 = 32,20 €, ⊘ VG, MD ; à 22 h, VG + MDN + NZLB001 donne NZLB001, ⊘ VG, MDN (et MHP, que MDN
-  excluait : due dans aucune lecture, le « ? » le dit).
+  et NZHB002 en S1), avec les IK quand la visite les ouvre (MD et ses formes, MU, garde régulée) : la
+  lecture A les facture aussi, l'acte de la CCAM fait à domicile ouvrant l'indemnité forfaitaire de
+  déplacement (ID) et les IK, qui se cumulent (« Pour les actes en K, Z, … ou les actes équivalents
+  inscrits à la CCAM, l'indemnité horokilométrique se cumule avec les indemnités forfaitaires prévues
+  aux paragraphes A et D », NGAP p. 19, art. 13 C) ; le reste en « Ne pas ajouter », raison « Non
+  ajoutée : voir « À vérifier » » (l'ID compris, de la seule lecture A), et un « ? » qui donne les deux
+  lectures. Une majoration que la visite excluait déjà n'est due dans aucune lecture et le dit : MHP à
+  côté de MDN, MDI, MDD, MN, MM ou F (« Due dans aucune lecture : la MDN l'exclut »…), MD à côté de MDM
+  (« … : la MDM la remplace ») (tâche 5, famille 6, section 0). Exemple : VG + MD + NZLB001, 8 km en
+  plaine (72,20 € et les IK dans la lecture B) donne NZLB001 + IK = 32,20 € + 7,32 € = 39,52 €, ⊘ ID,
+  MD, VG ; à 22 h, VG + MDN + NZLB001 donne NZLB001 (+ IK), ⊘ ID, MDN, VG (« Non ajoutée ») et MHP
+  (« Due dans aucune lecture : la MDN l'exclut »).
 - **Visite longue ou de soins palliatifs** : avec l'ECG, VL ou VSP, ⊘ DEQP003 (B22) ; avec un geste
   articulaire, B23 suit I22 (relecture de la famille 5) : la VL ou la VSP (+ MD) quand elle vaut plus
   que l'acte, ⊘ l'acte (B27) ; **non couvert** quand l'acte vaut plus qu'elle (MZJB001 ; NZJB001 en S1,

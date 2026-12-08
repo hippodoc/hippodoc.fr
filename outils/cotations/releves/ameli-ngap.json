@@ -1,6 +1,6 @@
 {
   "document": "ameli-ngap",
-  "releveLe": "2026-12-07",
+  "releveLe": "2026-12-08",
   "releves": [
     {
       "id": "ameli-ngap-p-226-annexe-2-g",
@@ -982,6 +982,15 @@
       "extrait": "2-La facturation de la MD peut se cumuler avec la cotation de l'électrocardiogramme, telle que prévue à la CCAM.",
       "version": "2026-11-16",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-19-art-13-c-cumul-ccam",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 13, C, troisième alinéa, p. 19",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=19",
+      "extrait": "L'indemnité horokilométrique s'ajoute à la valeur de l'acte ; s'il s'agit d'une visite, cette indemnité s'ajoute au prix de la visite et non à celui de la consultation. Pour les actes en K, Z, SP, SF, SFI, AMI, AIS*, DI, AMX, BSA, BSB, BSC, TLL, TLD, TLS, PAI, AMP, POD, AMO, AMY de la NGAP et ceux pratiqués par les masseurs-kinésithérapeutes ou les actes équivalents inscrits à la CCAM, l'indemnité horokilométrique se cumule avec les indemnités forfaitaires prévues aux paragraphes A et D.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-08"
     }
   ]
 }
