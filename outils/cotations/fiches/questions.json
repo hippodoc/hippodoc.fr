@@ -203,6 +203,17 @@
       ]
     },
     {
+      "id": "tcRegulee",
+      "libelle": "À la demande du régulateur (15, SAS ou régulation de la garde) ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
       "id": "sas24h",
       "libelle": "Visite faite dans les 24 heures qui suivent l'appel du SAS ?",
       "type": "oui-non",
@@ -933,13 +944,28 @@
     },
     {
       "id": "trajetMontagne",
-      "libelle": "Le déplacement se fait-il en montagne (territoires de la loi Montagne ; toute la Corse depuis le 1er janvier 2026) ?",
-      "type": "oui-non",
-      "defaut": false,
+      "libelle": "Ton cabinet et le domicile du patient sont-ils en zone de montagne (territoires de la loi Montagne ; toute la Corse depuis le 1er janvier 2026) ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "aucun",
+          "libelle": "ni l’un ni l’autre"
+        },
+        {
+          "valeur": "un-seul",
+          "libelle": "un seul des deux"
+        },
+        {
+          "valeur": "les-deux",
+          "libelle": "tous les deux"
+        }
+      ],
+      "defaut": "aucun",
       "sources": [
         "ameli-ngap-p-19-art-13-c",
         "ameli-ngap-p-19-art-13-c-1",
-        "jo-convention-2024-06-04-p-128-art-80-3"
+        "jo-convention-2024-06-04-p-128-art-80-3",
+        "ameli-ngap-p-21-art-13-c-4"
       ]
     },
     {

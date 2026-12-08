@@ -1060,114 +1060,6 @@
       ]
     },
     {
-      "id": "verification-tarif-ccam-2026-01-01",
-      "type": "verification",
-      "si": {
-        "un": [
-          {
-            "ligne": "DEQP003"
-          },
-          {
-            "ligne": "GLQP012"
-          },
-          {
-            "ligne": "JKGD001"
-          },
-          {
-            "ligne": "JKHD001"
-          },
-          {
-            "ligne": "JKKD001"
-          },
-          {
-            "ligne": "JKLD001"
-          },
-          {
-            "ligne": "LHLB001"
-          },
-          {
-            "ligne": "M"
-          },
-          {
-            "ligne": "MZHB002"
-          },
-          {
-            "ligne": "MZJB001"
-          },
-          {
-            "ligne": "MZLB001"
-          },
-          {
-            "ligne": "NZHB002"
-          },
-          {
-            "ligne": "NZJB001"
-          },
-          {
-            "ligne": "NZLB001"
-          },
-          {
-            "ligne": "QAJA002"
-          },
-          {
-            "ligne": "QAJA004"
-          },
-          {
-            "ligne": "QAJA005"
-          },
-          {
-            "ligne": "QAJA006"
-          },
-          {
-            "ligne": "QAJA012"
-          },
-          {
-            "ligne": "QAJA013"
-          },
-          {
-            "ligne": "QCJA001"
-          },
-          {
-            "ligne": "QZGA002"
-          },
-          {
-            "ligne": "QZHA001"
-          },
-          {
-            "ligne": "QZJA001"
-          },
-          {
-            "ligne": "QZJA002"
-          },
-          {
-            "ligne": "QZJA012"
-          },
-          {
-            "ligne": "QZJA015"
-          },
-          {
-            "ligne": "QZJA016"
-          },
-          {
-            "ligne": "QZJA017"
-          },
-          {
-            "ligne": "QZLA004"
-          }
-        ]
-      },
-      "raison": "Tarif de la CCAM : l’outil prend, depuis le 1er janvier 2026, la colonne « au 01/07/25 » de l’annexe 24 de la convention, dont aucun document fourni n’écrit la date d’effet (sa seule note de date vise la colonne « au 01/01/25 ») ; la CCAM version 85, applicable le 15 décembre 2026, écrit les mêmes montants. Date à confirmer d’ici là.",
-      "depuis": "2026-01-01",
-      "jusquAu": "2026-12-15",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ccam-annexe-24-p-260-note-2",
-        "ameli-ccam-annexe-24-p-44-deqp003",
-        "ameli-ccam-complete-l-3983",
-        "ameli-ccam-livres-1-3-p-183-annexe-1-m"
-      ]
-    },
-    {
       "id": "verification-id-visite",
       "type": "verification",
       "si": {
@@ -1267,41 +1159,138 @@
       "si": {
         "tous": [
           {
-            "q": "lieu",
-            "egal": "teleconsultation"
-          },
-          {
-            "un": [
+            "tous": [
               {
-                "q": "heure",
-                "dans": [
-                  "20-21",
-                  "21-24",
-                  "0-6",
-                  "6-8"
-                ]
+                "q": "lieu",
+                "egal": "teleconsultation"
               },
               {
-                "q": "jour",
-                "dans": [
-                  "samedi-aprem",
-                  "pont",
-                  "dimanche-ferie"
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
                 ]
               }
             ]
           },
           {
-            "ligne": "TCG"
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "0-6",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              }
+            ]
+          },
+          {
+            "q": "tcRegulee",
+            "egal": true
           }
         ]
       },
-      "raison": "Téléconsultation à la demande du régulateur (garde) : les majorations de la garde régulée ne visent que la consultation au cabinet et la visite (NGAP, article 22-3), et la MHP les consultations et visites « non régulées » (article 22-4) ; le texte ne dit rien de la téléconsultation régulée. L’outil compte une téléconsultation non régulée.",
+      "raison": "Téléconsultation à la demande du régulateur : les majorations de la garde régulée (CRN, CRM, CRD) ne nomment que la « consultation au cabinet » et la visite (NGAP, article 22-3) ; le texte ne dit rien de la téléconsultation régulée. L’outil ne les ajoute pas : la TCG seule.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-90-art-22-3",
-        "ameli-ngap-p-91-art-22-4",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "verification-teleconsultation-regulee-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "tcRegulee",
+            "egal": true
+          }
+        ]
+      },
+      "raison": "Téléconsultation à la demande du régulateur : les majorations de la garde régulée (CRN, CRM, CRD) ne nomment que la « consultation au cabinet » et la visite (NGAP, article 22-3) ; le texte ne dit rien de la téléconsultation régulée. L’outil ne les ajoute pas : la TCG seule.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3",
         "ameli-ngap-p-35-art-14-9-3-a-majorations"
       ]
     },

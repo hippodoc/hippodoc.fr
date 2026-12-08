@@ -10,7 +10,8 @@ contrôleur sur P27 et le modificateur M). Elle fixe le périmètre exact du lot
 l'assistant, chaque situation couverte avec sa cotation attendue et le texte qui la fonde, les douze
 situations à trois appuis au plus, les points contestés, et ce qui reste dehors.
 
-En chiffres (ronde 2) : 42 questions (`jour` a une option de plus, `samedi-matin`), 20 actes à
+En chiffres (ronde 2) : 42 questions (`jour` a une option de plus, `samedi-matin`), 43 depuis la relecture de la
+famille 6 de la tâche 5 (`tcRegulee`), 20 actes à
 cocher, 49 codes NGAP, tous avec un montant écrit, 30 codes d'actes CCAM (29 avec leurs deux
 tarifs ; JKGD004 n'en a aucun et ne sert qu'à « Ne pas ajouter ») et un modificateur de la CCAM, M, 177
 situations numérotées (A1 à J4), plus les 27 associations de l'ECG (I19 et I50) et la table I22,
@@ -122,6 +123,7 @@ réponse qui manque (point M5, § 8).
 | 5 | `heure` | À quelle heure ? | `jour` : de 8 h à 19 h ; `19-20` : de 19 h à 20 h ; `20-21` : de 20 h à 21 h ; `21-24` : de 21 h à minuit ; `0-6` : de minuit à 6 h ; `6-8` : de 6 h à 8 h | `jour` | toujours | nuit (CRN, CRM, VRN, VRM, MN, MM, MDN, MDI, MHP), SHE | nuit = 20 h à 8 h (NGAP p. 24, art. 14) ; tranches 20h-0h/6h-8h et 0h-6h (NGAP p. 90, art. 22-3 ; JO p. 179) ; SHE « entre 19h et 21h » (NGAP p. 26, art. 14.1.3 ; NGAP p. 90, art. 22-2). 19-20 et 20-21 sont séparés parce que 20 h ouvre la nuit et que 21 h ferme SHE |
 | 6 | `garde` | Tu interviens à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins (tu es de garde, ou tu remplaces le médecin de garde indisponible) ? | oui / non | non | `lieu` ≠ téléconsultation, et période de garde possible : `heure` de nuit (`20-21`, `21-24`, `0-6`, `6-8`) ou `jour` ∈ {`samedi-aprem`, `pont`, `dimanche-ferie`} | CRN, CRM, CRD, CRS, VRN, VRM, VRD, VRS ; exclut MD, MDN, MDI, MDD, MN, MM, F, MHP, SNP, SHE, MVR | NGAP p. 90-91, art. 22-3 (« intervient à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins » ; « à titre exceptionnel, par le médecin non inscrit au tableau de garde, qui intervient sur appel du médecin régulateur en remplacement du médecin de permanence indisponible ») ; JO p. 79, art. 50-1 |
 | 7 | `adresse` | Le patient t'est adressé par… | `non` : personne ; `sas` : le SAS (service d'accès aux soins), pour une prise en charge sous 48 heures ; `15` : le 15 (régulation médicale de l'aide médicale urgente) | `non` | `garde` = non, `jour` ∈ {`ouvre`, `samedi-matin`}, `heure` ∈ {`jour`, `19-20`, `20-21`} | SNP, SHE, MVR, MRT, MCU | NGAP p. 26 (art. 14.1.3 : SNP, SHE) ; NGAP p. 27 (art. 14.1.5 : MVR ; art. 14.1.6 : MCU « sollicité par… le médecin régulateur du Centre 15 ») ; NGAP p. 89-90 (art. 22-2 : MRT) ; JO p. 76-78 (art. 49-2 et 49-4) |
+| 7 bis | `tcRegulee` | À la demande du régulateur (15, SAS ou régulation de la garde) ? | oui / non | non | `lieu` = téléconsultation, aux horaires de la PDSA : `heure` de nuit (de 20 h à 21 h un jour ouvré ou un samedi matin, avec `adresse` = `non`), ou `jour` = `dimanche-ferie` (placée après `adresse`, avant `relation` et `tcParcours`, que la règle de la MHP lit aussi) | MHP en téléconsultation : « oui », TCG seule, ⊘ MHP | « Les consultations et visites non régulées, réalisées aux horaires de PDSA, bénéficient d'une majoration MHP » (NGAP p. 91, art. 22-4 ; JO p. 80, art. 50-2) ; décision du contrôleur (relecture de la famille 6 de la tâche 5) : défaut « non », comme `garde` au cabinet |
 | 8 | `sas24h` | Visite faite dans les 24 heures qui suivent l'appel du SAS ? | oui / non | non | `lieu` = domicile et `adresse` = `sas` | MVR | NGAP p. 27, art. 14.1.5 ; JO p. 188 (MVR) |
 | 9 | `urgence` | Urgence au sens de la NGAP ? Texte affiché : « une affection ou la suspicion d'une affection mettant en jeu la vie du patient ou l'intégrité de son organisme et nécessitant la mobilisation rapide de ressources humaines et matérielles » | oui / non | non | `garde` = non, `adresse` = `non`, `lieu` ≠ téléconsultation, et `heure` de nuit ou `jour` = `dimanche-ferie` | MN, MM, F | NGAP p. 24, art. 14 (définition, relevé jo-decision-uncam-2024-10-29-art-7-ii) ; JO p. 80, art. 50-2 ; TLM p. 1 (pas en téléconsultation) |
 | 10 | `justifiee` | La situation du patient ne permet pas de le recevoir au cabinet ? | oui / non | non | `lieu` = domicile, `garde` = non, `rangDomicile` ∈ {`premier`, `etablissement`} | MD, MDN, MDI, MDD, MDM ; ouvre les IK | NGAP p. 28, art. 14.2 (« dès lors que la situation de la personne ne permet pas d'envisager une consultation au cabinet ») ; VLV p. 2 (MD avec VL et VSP) ; NGAP p. 19, art. 13 C (IK) |
@@ -199,7 +201,7 @@ que les actes soient connus.
 |---|---|---|---|---|---|---|---|
 | 36 | `choixMajoration` | Deux majorations sont possibles et ne se cumulent pas : laquelle factures-tu ? | `a-preciser` : à préciser (aucune des deux) ; `urgence` : la majoration d'urgence (MU ; la nuit, MN ou MM ; le dimanche ou un jour férié, F) ; `deplacement` : la majoration de déplacement (MD ; la nuit, MDN ou MDI ; le dimanche ou un jour férié, MDD) | `a-preciser` | `justifiee` = oui et, soit `mu` = oui, soit `urgence` = oui (avec `appel19h7h` = oui la nuit), sans visite longue ni VSP dues (avec elles, MD vaut sans conflit et MU va en « À vérifier » : relecture de la famille 2 de la tâche 5) | MU, MN, MM, F contre MD, MDN, MDI, MDD ; les IK | « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 » (NGAP p. 29, 3) ; IK si la visite « ouvre droit » à MU ou MD (NGAP p. 19) : avec MN, MM ou F pour une visite justifiée, deux lectures, IK hors de la ligne et « ? » ; l'`aide` le dit sans trancher (relecture de la famille 4 de la tâche 5). Décision du contrôleur (question explicite, approuvée par le relecteur) |
 | 37 | `memeAgglomeration` | Ton cabinet et la résidence du patient sont-ils dans la même agglomération, ou à moins de 2 km (1 km en montagne) ? | oui / non | oui | une règle d'IK n'est pas encore fausse : `rangDomicile` = `premier`, et MD (ou ses formes), MU, ou une majoration de garde régulée possible | IK, IKM | NGAP p. 19, art. 13 C (« Lorsque la résidence du malade et le domicile professionnel du professionnel de santé ne sont pas situés dans la même agglomération, et lorsque la distance qui les sépare est supérieure à 2 km en plaine ou 1 km en montagne ») ; NGAP p. 18, art. 13 A |
-| 38 | `trajetMontagne` | Le déplacement se fait-il en montagne (territoires de la loi Montagne ; toute la Corse depuis le 1er janvier 2026) ? | oui / non | non | `memeAgglomeration` = non | IK ou IKM, abattement de 2 ou de 1 km | NGAP p. 19 (« en plaine avec le code IK et en montagne avec le code IKM » ; abattement « réduit à 1 km en montagne et en haute montagne dont les zones sont définies par la Loi n°85-30 du 9 janvier 1985 ») ; NGAP p. 21, 4° ; JO p. 128 (art. 80-1 et 80-3) |
+| 38 | `trajetMontagne` | Ton cabinet et le domicile du patient sont-ils en zone de montagne (territoires de la loi Montagne ; toute la Corse depuis le 1er janvier 2026) ? | `aucun` : ni l'un ni l'autre ; `un-seul` : un seul des deux ; `les-deux` : tous les deux | `aucun` | `memeAgglomeration` = non | `les-deux` : IKM, abattement de 1 km ; `aucun` : IK, abattement de 2 km ; `un-seul` : IK, abattement de 2 km, et IKM en « Non ajoutée : voir « À vérifier » » (deux lectures, M12 ; relecture de la famille 6 de la tâche 5) | NGAP p. 19 (« en plaine avec le code IK et en montagne avec le code IKM » ; abattement « réduit à 1 km en montagne et en haute montagne dont les zones sont définies par la Loi n°85-30 du 9 janvier 1985 ») ; NGAP p. 21, 4° (« pour le professionnel de santé dans les territoires définis par la Loi Montagne ») ; JO p. 128 (art. 80-1 et 80-3) |
 | 39 | `distanceAller` | Distance de ton cabinet au domicile du patient, à l'aller (km) | nombre entier, de 0 à 300 (question `nombre`, tâche 4b) | 0 | `memeAgglomeration` = non | quantité des IK | NGAP p. 19 (« calculée pour chaque déplacement à partir de son domicile professionnel et en fonction de la distance parcourue ») ; bornes de saisie : plan, tâche 4b |
 
 ### Le secteur
@@ -444,10 +446,13 @@ morceau a sa source.
    IKM : 1,00 € par km depuis le 1er janvier 2026 (JO p. 188 ; JO p. 128, art. 80-1 : « revalorisés à
    1 € en métropole le 1er janvier 2026 ») ; 0,91 € avant (JO p. 180). Plaine ou montagne : question
    `trajetMontagne` (toute la Corse est en montagne depuis le 1er janvier 2026, JO p. 128,
-   art. 80-3). Le texte dit « en montagne » et « dans les territoires définis par la Loi Montagne »
-   (NGAP p. 19 et p. 21, 4°) sans dire quel point du trajet compte (le cabinet, le domicile du
-   patient, la route) : la question porte sur « le déplacement », comme le texte (décision du
-   contrôleur, ronde 1), et l'« À vérifier » le dit. Cette
+   art. 80-3). L'IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne »
+   (NGAP p. 21, 4°) : là où il exerce, ou là où va le déplacement. Cabinet et domicile du patient
+   tous deux en zone (`les-deux`) : l'IKM dans toutes les lectures. Un seul des deux (`un-seul`) :
+   deux lectures ; M12 : les IK de plaine (2 km déduits) sur la ligne, que les deux lectures
+   remboursent au moins, et l'IKM en « Non ajoutée : voir « À vérifier » » ; aucun : IK (décision
+   du contrôleur, relecture de la famille 6 ; avant, la question portait sur « le déplacement » et
+   la ligne suivait la réponse). Cette
    question est distincte de `montagne` (MDM : « si l'un ou l'autre des domiciles du patient ou du
    cabinet du médecin se situe en zone montagne », JO p. 128).
 3. **La quantité.** « L'indemnité due au professionnel de santé est calculée pour chaque déplacement
@@ -565,7 +570,7 @@ IK : ligne quand elles sont dues (§ 3, « Les IK ») ; montants ci-dessous sans
 | C7 | C2, `autre-mt`, `adresseParMt` = oui | **TCG + MCG = 30,00 €** | — | NGAP p. 35 (« Ces actes ouvrent droit aux autres majorations applicables à une consultation de référence ou coordonnée ») ; NGAP p. 7 |
 | C8 | C2, `adresse` = `sas`, `relation` ∈ {`autre-mt`, `sans-mt`} | **TCG + SNP = 40,00 €** (+ SHE de 19 h à 21 h : 45,00 €) | — | NGAP p. 35 ; NGAP p. 26 ; JO p. 135 (art. 87-5 et 87-6 : téléconsultation par le SAS) |
 | C9 | Acte `dossier`, `imt`, `ccp`, `annonce`, `apres-hospit`, `deprescription` ou un acte technique en téléconsultation | **TCG = 25,00 €** si le parcours est respecté ; ⊘ CCP, IMT, MPH (TLM p. 1 ; IMT : JO p. 18, art. 18-2) ; GL1 à GL3 : TCG et « ? » (aucun texte) ; ⊘ MIS, PIV (« consultation initiale, très complexe », NGAP p. 74-75) ; `adressage-4j` avec `mt` : **TCG + MUT = 30,00 €** ; `teleexpertise-demandee` : **TCG + RQD = 35,00 €** ; `teleexpertise-donnee` : ⊘ TE2 (relecture de la famille 3 de la tâche 5) ; MSH, MIC : TCG et « ? » (deux lectures : la TCG « ouvre droit aux autres majorations applicables à une consultation de référence », NGAP p. 35 ; MSH et MIC accompagnent une « consultation longue et complexe », NGAP p. 51-52 ; tâche 5, famille 3) ; acte technique en téléconsultation : non couvert | ⊘ : « Les consultations complexes, très complexes et l'avis ponctuel de consultant, par leur nature, ne rentrent pas dans le champ de la téléconsultation » (TLM p. 1) ; IMT : la déclaration de choix du médecin traitant « ne peut pas être réalisée en téléconsultation » (JO p. 18) ; GL : texte muet (relecture de la famille 1 de la tâche 5) | TLM p. 1 ; JO p. 18 |
-| C10 | Téléconsultation aux horaires de la permanence des soins | la nuit, le dimanche et les jours fériés, **TCG + MHP = 30,00 €** (+ MEG, MOP comme C5, C6) : la TCG « ouvre droit aux autres majorations applicables à une consultation de référence », seules MCS, F, MM, MN exclues (NGAP p. 35 A ; TLM p. 1) ; JO p. 80 (« pas facturables dans le cadre d'une téléconsultation ») ne vise que les majorations d'urgence des art. 14 et 14.2 (relecture de la famille 4 de la tâche 5) ; samedi après midi et pont, de jour : TCG, ? MHP (P9) | ⊘ F, MM, MN (celle du moment : MN de 20 h à 0 h et de 6 h à 8 h, sauf adressé par le SAS ou le 15 de 20 h à 21 h ; MM de 0 h à 6 h ; F le dimanche et les jours fériés (tâche 5, famille 4)) ; la garde régulée ne connaît que le cabinet et la visite (NGAP p. 90) | NGAP p. 35 ; JO p. 80 ; TLM p. 1 |
+| C10 | Téléconsultation aux horaires de la permanence des soins | la nuit, le dimanche et les jours fériés, **TCG + MHP = 30,00 €** (+ MEG, MOP comme C5, C6) : la TCG « ouvre droit aux autres majorations applicables à une consultation de référence », seules MCS, F, MM, MN exclues (NGAP p. 35 A ; TLM p. 1) ; JO p. 80 (« pas facturables dans le cadre d'une téléconsultation ») ne vise que les majorations d'urgence des art. 14 et 14.2 (relecture de la famille 4 de la tâche 5) ; samedi après midi et pont, de jour : TCG, ? MHP (P9) ; à la demande du régulateur (`tcRegulee` = oui) : **TCG = 25,00 €**, ⊘ MHP (« non régulées », NGAP p. 91), et le « ? » de la garde régulée (P19 ; relecture de la famille 6) | ⊘ F, MM, MN (celle du moment : MN de 20 h à 0 h et de 6 h à 8 h, sauf adressé par le SAS ou le 15 de 20 h à 21 h ; MM de 0 h à 6 h ; F le dimanche et les jours fériés (tâche 5, famille 4)) ; la garde régulée ne connaît que le cabinet et la visite (NGAP p. 90) | NGAP p. 35 ; JO p. 80 ; TLM p. 1 |
 | C11 | C1 ou C2, `mt`, acte `adressage-4j` | **TCG + MUT = 30,00 €** | ? « pour une intervention dans les 4 jours ouvrés » ; tarif opposable | NGAP p. 35 (« Ces actes ouvrent droit aux autres majorations applicables à une consultation de référence ou coordonnée ») ; NGAP p. 27 ; JO p. 187 (relecture de la famille 3 de la tâche 5) |
 | C12 | C2, `autre-mt` ou `sans-mt`, `sollicite4j` = oui, jour ouvré de 8 h à 20 h | **TCG + MCU = 40,00 €** ; avec `adresseParMt` = oui aussi : non couvert (P25) | ? tarif opposable | NGAP p. 35 ; NGAP p. 27-28 ; JO p. 187 (relecture de la famille 3 de la tâche 5) |
 
@@ -634,7 +639,7 @@ IK : ligne si dues (§ 3), au premier patient seulement.
 |---|---|---|---|---|
 | F1 | Cabinet, nuit (`20-21`, `21-24`, `0-6`, `6-8`), tout jour, `urgence` = non | **G + MHP = 35,00 €** | — | NGAP p. 91 ; JO p. 184 ; JO p. 80 |
 | F2 | Cabinet, dimanche ou férié, de jour, `urgence` = non | **G + MHP = 35,00 €** | — | idem |
-| F3 | Cabinet, `20-21`, `21-24`, `6-8`, hors dimanche et férié, `urgence` = oui, `appel19h7h` = oui | **G + MN = 65,00 €** | ⊘ MHP ; le samedi, F : P9 | NGAP p. 24 ; JO p. 179 ; JO p. 80 |
+| F3 | Cabinet, `20-21`, `21-24`, `6-8`, hors dimanche et férié, `urgence` = oui, `appel19h7h` = oui | **G + MN = 65,00 €** | ⊘ MHP ; le samedi soir, hors garde : MN, F ne valant que pour le médecin « de garde au cabinet » (JO p. 180, note 3) ; un « ? » dit qu'un médecin de garde répond « oui » à `garde` (alors P4, non couvert) (relecture de la famille 6) | NGAP p. 24 ; JO p. 179 ; JO p. 80 |
 | F4 | Cabinet, `0-6`, hors dimanche et férié, urgence, appel entre 19 h et 7 h | **G + MM = 70,00 €** | ⊘ MHP | idem |
 | F5 | Cabinet, dimanche ou férié, de jour, `urgence` = oui | **G + F = 49,06 €** | ⊘ MHP | idem |
 | F6 | Cabinet, nuit, `urgence` = oui, `appel19h7h` = non | G + MHP = 35,00 € | ⊘ MN, MM (« ces actes ne donnent lieu à majoration que si l'appel au praticien a été fait entre 19 heures et 7 heures ») | NGAP p. 24, p. 91 |
@@ -724,10 +729,11 @@ paragraphe B : « L'association de deux actes au plus… L'acte dont le tarif ho
 plus élevé, est tarifé à taux plein, le second est tarifé à 50% de sa valeur » (LAP p. 22) ; codes
 association : « Le code 1 signifie que l'acte est tarifé à 100 %. Le code 2 signifie que l'acte est
 tarifé à 50 %. » (LAP p. 25). Donc ⊘ G (et MEG, MOP, qui ne vont pas sur un acte CCAM), l'acte au tarif
-le plus élevé à 100 % (code 1), l'autre à 50 % (code 2). ? Un acte qui ne serait pas noté avec la
-consultation seule (le frottis hors dépistage, I3) compte-t-il parmi les « actes multiples » ? Le texte
-ne le dit pas ; la même question vaut en I49 (JKGD004, sans tarif, non compté) et en I50 (QZJA002,
-QZLA004, comptés) ; la carte n'en change pas les montants. Montants (tarifs de l'A24, colonne « au
+le plus élevé à 100 % (code 1), l'autre à 50 % (code 2). Un acte qui ne serait pas noté avec la
+consultation seule (le frottis hors dépistage, I3 ; QZJA002, QZLA004, I50) compte : le point 3 compte les
+actes faits dans le même temps, et « non noté avec la consultation seule » est la logique de l'article
+11 A, que la phrase du point 3 écarte pour l'ECG ; leur « ? » est une information (relecture de la
+famille 6). L'ablation simple de stérilet (JKGD004, sans tarif) est contestée : I49. Montants (tarifs de l'A24, colonne « au
 01/07/25 » ; arrondi des 50 % : P15) :
 
 | Avec l'ECG | Acte à 100 % (code 1) | Acte à 50 % (code 2) | S1 | S2 |
@@ -827,7 +833,7 @@ journée : elle ne peut pas être celle de M.
 | I46 | `implant`, `ablation-changement` (la nuit, le dimanche ou un jour férié : `soinsUrgence` = non) | **QZGA002 = 41,80 €**, seul | ⊘ G, et avec lui ses majorations (G seul : 30,00 €, P27) | NGAP p. 15 ; LAP p. 173 ; LAP p. 20 ; V85 l. 28170 ; A24 p. 245 |
 | I47 | `implant` (pose, retrait ou changement) avec l'acte `ccp` (moins de 26 ans) | **CCP = 47,50 €** | ⊘ QZLA004 ou QZGA002 (seul l'acte le plus élevé : 47,50 € contre 18,77 € ou 41,80 €) | NGAP p. 15, p. 31-32 ; V85 |
 | I48 | `implant`, `implantGeste` = `a-preciser` | **G = 30,00 €** (avec ses majorations) | ? Précise le geste | M5 |
-| I49 | `diu`, `diuGeste` = `ablation-simple` | la consultation du contexte, avec ses majorations (au cabinet, jour ouvré : **G = 30,00 €**) | ⊘ **JKGD004** (aucun tarif : cellules de tarif vides, V85 l. 18827 ; absent de l'A24) ; avec l'ECG : I1, et ? un acte qui n'est pas noté compte-t-il parmi les « actes multiples » du point 3 (I19) ? la carte ne compte pas JKGD004 ici, et applique le point 3 en I50 : même question, non tranchée | V85 l. 18827 ; A24 ; LAP p. 20 |
+| I49 | `diu`, `diuGeste` = `ablation-simple` | la consultation du contexte, avec ses majorations (au cabinet, jour ouvré : **G = 30,00 €**) | ⊘ **JKGD004** (aucun tarif : cellules de tarif vides, V85 l. 18827 ; absent de l'A24) ; avec l'ECG, contesté (relecture de la famille 6) : A, une ablation est faite, les actes sont multiples (point 3, « sans cumul possible avec les honoraires de la consultation ») : l'ECG seul ; B, les règles du paragraphe B tarifent une association d'actes (« L'association de deux actes au plus… peut être tarifée », LAP p. 22) et JKGD004 n'a pas de tarif : G + ECG ; M12 : **DEQP003 = 14,77 € (S1) / 13,81 € (S2)**, seul ; G et ses majorations en « Non ajoutée : voir « À vérifier » » (MHP à côté de MN, MM ou F : « Due dans aucune lecture ») ; le « ? » des deux lectures ne sort que sur cette ligne | V85 l. 18827 ; A24 ; LAP p. 20 ; LAP p. 22 |
 
 **I50. La suture ou l'implant avec l'ECG** (contexte couvert, `soinsUrgence` = non ; sans I41 ni
 I42 ; avec soins d'urgence et ECG : I52) : la règle de I19, « sans cumul possible avec les honoraires
@@ -1184,9 +1190,10 @@ couvert ».
   confirmer (N12). Même lecture pour le modificateur M (ronde 2) : 26,88 € dans l'annexe 1 de la LAP
   (p. 183, version en vigueur du 16/11/2026), sans date de modification en marge de sa ligne (les
   dates de la page s'arrêtent au 24/01/18), et dans la V85 (l. 30783) ; aucun document fourni ne le
-  date au 1er janvier 2026 : la carte le prend depuis cette date, à confirmer. Un « ? » le dit sur
-  toute ligne de la CCAM datée du 1er janvier au 14 décembre 2026 (`verification-tarif-ccam-2026-01-01`,
-  tâche 5, famille 6).
+  date au 1er janvier 2026 : la carte le prend depuis cette date, à confirmer. Le « ? » qui le disait
+  sur toute ligne de la CCAM (tâche 5, famille 6) est retiré à la relecture (décision du contrôleur) : la
+  colonne porte sa date (« TARIF au 01/07/25 », A24 p. 1), la note (2) n'est appelée que par les colonnes
+  « au 01/01/25 » (A24 p. 1 et p. 260), et la V85 écrit les mêmes montants ; le point reste ici.
 - **P17 (tranché, ronde 1 bis). Les montants que seul le JO écrit.** Aucun mémo de 2026 ne reprend : CRN,
   CRM, CRD, MU, MN, MM, F, MOP, MCG, MRT, SNP, MSH, MIC (article 1 de l'annexe 1, « Tarifs en
   vigueur », JO p. 170-180, non repris dans les « Nouveaux tarifs » de l'article 2, JO p. 181-188) ;
@@ -1209,9 +1216,11 @@ couvert ».
   téléconsultations ou visites » (NGAP p. 48) (C6). Texte muet en revanche pour la garde régulée
   (« en cas de consultation au cabinet… ou en visite », NGAP p. 90) et pour MHP (« Les consultations
   et visites non régulées », NGAP p. 91) en téléconsultation : TCG seul, MHP en « ? » (C10 ; depuis,
-  TCG + MHP la nuit et le dimanche, famille 4). La téléconsultation faite à la demande du régulateur
-  reste muette : un « ? » le dit la nuit, le dimanche, le samedi après midi et un jour de pont
-  (`verification-teleconsultation-regulee`, tâche 5, famille 6). Et le
+  TCG + MHP la nuit et le dimanche, famille 4). La téléconsultation faite à la demande du régulateur :
+  la MHP ne vaut que pour « Les consultations et visites non régulées » (NGAP p. 91 ; JO p. 80) ; aux
+  horaires de la PDSA, la question `tcRegulee` le demande (défaut « non », comme `garde` au cabinet ;
+  décision du contrôleur, relecture de la famille 6) : « oui », TCG seule, ⊘ MHP, et un « ? » pour la
+  garde régulée, qui ne nomme que le cabinet et la visite (`verification-teleconsultation-regulee`). Et le
   « patient connu » de la conception n'existe plus pour le médecin (§ 1) : le parcours de soins, lui,
   décide de la prise en charge (`tcParcours`, JO p. 134).
 - **P20 (contesté). COB : jusqu'à quel âge ?** NGAP : « à partir de 6 ans » (p. 32), sans borne ; mémo : « 6 à

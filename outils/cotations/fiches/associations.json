@@ -755,6 +755,71 @@
       ]
     },
     {
+      "id": "exclusion-deqp003-g-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "G",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-coe-deqp003",
       "type": "exclusion",
       "si": {
@@ -44922,6 +44987,73 @@
       ]
     },
     {
+      "id": "exclusion-deqp003-meg-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MEG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-deqp003-mop",
       "type": "exclusion",
       "si": {
@@ -44986,6 +45118,73 @@
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-mop-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
       ]
     },
     {
@@ -45056,6 +45255,73 @@
       ]
     },
     {
+      "id": "exclusion-deqp003-mcg-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MCG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-deqp003-mcu",
       "type": "exclusion",
       "si": {
@@ -45120,6 +45386,73 @@
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-mcu-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MCU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
       ]
     },
     {
@@ -45190,6 +45523,73 @@
       ]
     },
     {
+      "id": "exclusion-deqp003-mut-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MUT",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-deqp003-snp",
       "type": "exclusion",
       "si": {
@@ -45254,6 +45654,73 @@
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-snp-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
       ]
     },
     {
@@ -45324,6 +45791,73 @@
       ]
     },
     {
+      "id": "exclusion-deqp003-she-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-deqp003-mrt",
       "type": "exclusion",
       "si": {
@@ -45388,6 +45922,73 @@
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-mrt-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MRT",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
       ]
     },
     {
@@ -45458,6 +46059,531 @@
       ]
     },
     {
+      "id": "exclusion-deqp003-mhp-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-mhp-jkgd004-aucune-f",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          },
+          {
+            "toujours": true
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la majoration F l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-mhp-jkgd004-aucune-mm",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          },
+          {
+            "toujours": true
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MM l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-24-art-14-a-1-bis",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-mhp-jkgd004-aucune-mn",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          },
+          {
+            "toujours": true
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-24-art-14-a-1-bis",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-mhp-jkgd004-aucune-mn-soir",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          },
+          {
+            "toujours": true
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-24-art-14-a-1-bis",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-deqp003-mn",
       "type": "exclusion",
       "si": {
@@ -45522,6 +46648,73 @@
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-mn-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
       ]
     },
     {
@@ -45592,6 +46785,73 @@
       ]
     },
     {
+      "id": "exclusion-deqp003-mm-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-deqp003-f",
       "type": "exclusion",
       "si": {
@@ -45656,6 +46916,73 @@
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-f-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "F",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
       ]
     },
     {
@@ -45726,6 +47053,73 @@
       ]
     },
     {
+      "id": "exclusion-deqp003-crn-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "CRN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-deqp003-crm",
       "type": "exclusion",
       "si": {
@@ -45790,6 +47184,73 @@
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-crm-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "CRM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
       ]
     },
     {
@@ -45860,6 +47321,73 @@
       ]
     },
     {
+      "id": "exclusion-deqp003-crd-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "CRD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-deqp003-crs",
       "type": "exclusion",
       "si": {
@@ -45924,6 +47452,73 @@
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-crs-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "CRS",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
       ]
     },
     {
@@ -71795,14 +73390,13 @@
           }
         ]
       },
-      "raison": "ECG et un acte qui ne serait pas noté avec la consultation seule (frottis hors dépistage, petite suture, pose d’implant) : le texte ne dit pas s’il compte parmi les « actes multiples » de l’ECG (CCAM, livre III, article III-3, A, 3). L’outil le compte : les deux actes, sans la consultation.",
+      "raison": "ECG et un second acte qui ne serait pas noté avec la consultation seule (frottis hors dépistage, petite suture, pose d’implant) : le point 3 compte les actes faits dans le même temps : « en cas d’actes multiples dans le même temps, les règles de cumul telles que prévues au paragraphe B ci-dessous s’appliquent sans cumul possible avec les honoraires de la consultation ou de la visite » (CCAM, livre III, article III-3, A, 3) : les deux actes, sans la consultation.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
         "jo-decision-uncam-2024-10-29-art-5-ii",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a"
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
       ]
     },
     {
@@ -71836,14 +73430,13 @@
           }
         ]
       },
-      "raison": "ECG et un acte qui ne serait pas noté avec la consultation seule (frottis hors dépistage, petite suture, pose d’implant) : le texte ne dit pas s’il compte parmi les « actes multiples » de l’ECG (CCAM, livre III, article III-3, A, 3). L’outil le compte : les deux actes, sans la consultation.",
+      "raison": "ECG et un second acte qui ne serait pas noté avec la consultation seule (frottis hors dépistage, petite suture, pose d’implant) : le point 3 compte les actes faits dans le même temps : « en cas d’actes multiples dans le même temps, les règles de cumul telles que prévues au paragraphe B ci-dessous s’appliquent sans cumul possible avec les honoraires de la consultation ou de la visite » (CCAM, livre III, article III-3, A, 3) : les deux actes, sans la consultation.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
         "jo-decision-uncam-2024-10-29-art-5-ii",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a"
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
       ]
     },
     {
@@ -71873,14 +73466,13 @@
           }
         ]
       },
-      "raison": "ECG et un acte qui ne serait pas noté avec la consultation seule (frottis hors dépistage, petite suture, pose d’implant) : le texte ne dit pas s’il compte parmi les « actes multiples » de l’ECG (CCAM, livre III, article III-3, A, 3). L’outil le compte : les deux actes, sans la consultation.",
+      "raison": "ECG et un second acte qui ne serait pas noté avec la consultation seule (frottis hors dépistage, petite suture, pose d’implant) : le point 3 compte les actes faits dans le même temps : « en cas d’actes multiples dans le même temps, les règles de cumul telles que prévues au paragraphe B ci-dessous s’appliquent sans cumul possible avec les honoraires de la consultation ou de la visite » (CCAM, livre III, article III-3, A, 3) : les deux actes, sans la consultation.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
         "jo-decision-uncam-2024-10-29-art-5-ii",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a"
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
       ]
     },
     {
@@ -71901,9 +73493,6 @@
           },
           {
             "un": [
-              {
-                "ligne": "JKHD001"
-              },
               {
                 "ligne": "QZHA001"
               },
@@ -71939,9 +73528,6 @@
               },
               {
                 "ligne": "GLQP012"
-              },
-              {
-                "ligne": "QZJA002"
               },
               {
                 "ligne": "QZJA017"
@@ -71980,12 +73566,52 @@
                 "ligne": "QCJA001"
               },
               {
-                "ligne": "QZLA004"
-              },
-              {
                 "ligne": "QZGA002"
               }
             ]
+          }
+        ]
+      },
+      "raison": "ECG et un second acte : la ligne suit le point 3, « en cas d’actes multiples dans le même temps, les règles de cumul… s’appliquent sans cumul possible avec les honoraires de la consultation » : les deux actes, à 100 % et 50 %, sans la consultation. Autre lecture : cette restriction est écrite dans l’exception de l’ECG, alors que le frottis de dépistage, la biopsie, les gestes articulaires, le stérilet et la spirométrie de dépistage ont chacun leur cumul avec la consultation (points 5, 6, 9, 10, 11), qui resterait avec eux. Le texte se lit des deux façons ; l’outil suit le point 3.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5",
+        "jo-decision-uncam-2024-10-29-art-5-iii",
+        "ameli-ccam-livres-1-3-p-20-21-art-iii-3-a-6",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-iv-10",
+        "jo-decision-uncam-2024-10-29-art-5-iv-11"
+      ]
+    },
+    {
+      "id": "verification-ecg-second-acte-frottis-depistage",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "ligne": "DEQP003"
+          },
+          {
+            "q": "actes",
+            "contient": "frottis"
+          },
+          {
+            "q": "frottisDepistage",
+            "egal": true
+          },
+          {
+            "ligne": "JKHD001"
           }
         ]
       },
@@ -72023,15 +73649,49 @@
           {
             "q": "diuGeste",
             "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          },
+          {
+            "ligne": "DEQP003"
           }
         ]
       },
-      "raison": "ECG et ablation simple de stérilet (JKGD004, sans tarif) : le texte ne dit pas si un acte qui n’est pas noté compte parmi les « actes multiples » de l’ECG (CCAM, livre III, article III-3, A, 3). L’outil ne le compte pas : la consultation et l’ECG.",
+      "raison": "ECG et ablation simple de stérilet (JKGD004, sans tarif) : deux lectures. A : une ablation est faite, les actes sont multiples : « en cas d’actes multiples dans le même temps, les règles de cumul telles que prévues au paragraphe B ci-dessous s’appliquent sans cumul possible avec les honoraires de la consultation ou de la visite » (CCAM, livre III, article III-3, A, 3) : l’ECG seul. B : les règles du paragraphe B tarifent une association d’actes (« L’association de deux actes au plus… peut être tarifée », B, 1), et JKGD004 n’a pas de tarif : la consultation et l’ECG. La ligne porte l’ECG, que les deux lectures facturent ; la consultation et ses majorations sont en « Ne pas ajouter ».",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
         "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
         "ameli-ccam-complete-l-18827"
       ]
     },

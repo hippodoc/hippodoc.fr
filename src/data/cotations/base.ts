@@ -214,6 +214,17 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "tcRegulee",
+      "libelle": "À la demande du régulateur (15, SAS ou régulation de la garde) ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
       "id": "sas24h",
       "libelle": "Visite faite dans les 24 heures qui suivent l'appel du SAS ?",
       "type": "oui-non",
@@ -944,13 +955,28 @@ export const BASE: Base = {
     },
     {
       "id": "trajetMontagne",
-      "libelle": "Le déplacement se fait-il en montagne (territoires de la loi Montagne ; toute la Corse depuis le 1er janvier 2026) ?",
-      "type": "oui-non",
-      "defaut": false,
+      "libelle": "Ton cabinet et le domicile du patient sont-ils en zone de montagne (territoires de la loi Montagne ; toute la Corse depuis le 1er janvier 2026) ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "aucun",
+          "libelle": "ni l’un ni l’autre"
+        },
+        {
+          "valeur": "un-seul",
+          "libelle": "un seul des deux"
+        },
+        {
+          "valeur": "les-deux",
+          "libelle": "tous les deux"
+        }
+      ],
+      "defaut": "aucun",
       "sources": [
         "ameli-ngap-p-19-art-13-c",
         "ameli-ngap-p-19-art-13-c-1",
-        "jo-convention-2024-06-04-p-128-art-80-3"
+        "jo-convention-2024-06-04-p-128-art-80-3",
+        "ameli-ngap-p-21-art-13-c-4"
       ]
     },
     {
@@ -4108,7 +4134,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -4338,7 +4367,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -4454,7 +4486,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -4531,7 +4566,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -4605,7 +4643,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -4683,7 +4724,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -4753,7 +4797,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -4830,7 +4877,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -4911,7 +4961,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -5009,7 +5062,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -5111,7 +5167,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -5197,7 +5256,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -5279,7 +5341,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -5391,7 +5456,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -5614,7 +5682,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -5680,7 +5751,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -5867,7 +5941,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -5967,7 +6044,10 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -6086,7 +6166,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -6318,7 +6398,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -6436,7 +6516,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -6515,7 +6595,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -6591,7 +6671,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -6671,7 +6751,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -6743,7 +6823,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -6822,7 +6902,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -6905,7 +6985,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -7005,7 +7085,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -7109,7 +7189,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -7197,7 +7277,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -7281,7 +7361,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -7395,7 +7475,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -7620,7 +7700,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -7688,7 +7768,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -7877,7 +7957,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -7979,7 +8059,7 @@ export const BASE: Base = {
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -12446,6 +12526,10 @@ export const BASE: Base = {
                 "egal": "dimanche-ferie"
               }
             ]
+          },
+          {
+            "q": "tcRegulee",
+            "egal": false
           }
         ]
       },
@@ -12506,6 +12590,10 @@ export const BASE: Base = {
           {
             "q": "adresse",
             "egal": "non"
+          },
+          {
+            "q": "tcRegulee",
+            "egal": false
           }
         ]
       },
@@ -19377,6 +19465,73 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-deqp003-crd-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "CRD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-deqp003-crm",
       "type": "exclusion",
       "si": {
@@ -19441,6 +19596,73 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-crm-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "CRM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
       ]
     },
     {
@@ -19511,6 +19733,73 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-deqp003-crn-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "CRN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-deqp003-crs",
       "type": "exclusion",
       "si": {
@@ -19575,6 +19864,73 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-crs-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "CRS",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
       ]
     },
     {
@@ -19645,6 +20001,73 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-deqp003-f-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "F",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-deqp003-g",
       "type": "exclusion",
       "si": {
@@ -19709,6 +20132,71 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
         "jo-decision-uncam-2024-10-29-art-5-ii"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-g-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "G",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
       ]
     },
     {
@@ -19779,6 +20267,73 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-deqp003-mcg-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MCG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-deqp003-mcu",
       "type": "exclusion",
       "si": {
@@ -19843,6 +20398,73 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-mcu-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MCU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
       ]
     },
     {
@@ -19913,6 +20535,73 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-deqp003-meg-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MEG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-deqp003-mhp",
       "type": "exclusion",
       "si": {
@@ -19977,6 +20666,531 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-mhp-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-mhp-jkgd004-aucune-f",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          },
+          {
+            "toujours": true
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la majoration F l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-mhp-jkgd004-aucune-mm",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          },
+          {
+            "toujours": true
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MM l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-24-art-14-a-1-bis",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-mhp-jkgd004-aucune-mn",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          },
+          {
+            "toujours": true
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "non": {
+                      "q": "jour",
+                      "egal": "dimanche-ferie"
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-24-art-14-a-1-bis",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-mhp-jkgd004-aucune-mn-soir",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          },
+          {
+            "toujours": true
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              },
+              {
+                "q": "urgence",
+                "egal": true
+              },
+              {
+                "q": "appel19h7h",
+                "egal": true
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MHP",
+      "raison": "Due dans aucune lecture : la MN l’exclut",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-24-art-14-urgence",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-urgence",
+        "ameli-ngap-p-24-art-14-a-1-bis",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
       ]
     },
     {
@@ -20047,6 +21261,73 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-deqp003-mm-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-deqp003-mn",
       "type": "exclusion",
       "si": {
@@ -20111,6 +21392,73 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-mn-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
       ]
     },
     {
@@ -20181,6 +21529,73 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-deqp003-mop-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-deqp003-mrt",
       "type": "exclusion",
       "si": {
@@ -20245,6 +21660,73 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-mrt-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MRT",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
       ]
     },
     {
@@ -20315,6 +21797,73 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-deqp003-mut-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "MUT",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-deqp003-she",
       "type": "exclusion",
       "si": {
@@ -20382,6 +21931,73 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-deqp003-she-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
+      ]
+    },
+    {
       "id": "exclusion-deqp003-snp",
       "type": "exclusion",
       "si": {
@@ -20446,6 +22062,73 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-deqp003-snp-jkgd004",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "diu"
+          },
+          {
+            "q": "diuGeste",
+            "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-complete-l-18827"
       ]
     },
     {
@@ -98060,6 +99743,1930 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-ikm-un-seul-choix",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "dans": [
+              "urgence",
+              "deplacement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-choix-vl-non-due",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "dans": [
+              "urgence",
+              "deplacement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "non": {
+                  "un": [
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "neurodegeneratif"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "80-ald"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        },
+                        {
+                          "q": "age",
+                          "dans": [
+                            "80",
+                            "81-plus"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "choisit"
+                        },
+                        {
+                          "un": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-ald"
+                            },
+                            {
+                              "tous": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-80"
+                                },
+                                {
+                                  "q": "age",
+                                  "egal": "81-plus"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-garde",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "samedi-aprem",
+                      "pont"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3",
+        "ameli-ngap-p-90-91-art-22-3-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-md",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-mdd",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-mdd-choix",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-mdd-samedi",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "samedi-aprem"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-mdi",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-mdi-choix",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-mdn",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-mdn-choix",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-mdn-choix-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-mdn-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-mu",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-mu-vl-non-due",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "non": {
+                  "un": [
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "neurodegeneratif"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "80-ald"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        },
+                        {
+                          "q": "age",
+                          "dans": [
+                            "80",
+                            "81-plus"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "choisit"
+                        },
+                        {
+                          "un": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-ald"
+                            },
+                            {
+                              "tous": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-80"
+                                },
+                                {
+                                  "q": "age",
+                                  "egal": "81-plus"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-pont",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-vl",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "neurodegeneratif"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "80-ald"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "80",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "choisit"
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "vlContexte",
+                        "egal": "premiere-visite-ald"
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "vlContexte",
+                            "egal": "premiere-visite-80"
+                          },
+                          {
+                            "q": "age",
+                            "egal": "81-plus"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-vsp",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "premier",
+                  "etablissement",
+                  "etablissement-au-dela"
+                ]
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-imt",
       "type": "ne-pas-ajouter",
       "si": {
@@ -100025,6 +103632,149 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-26-art-14-1-3-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-teleconsultation-regulee",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "0-6",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              }
+            ]
+          },
+          {
+            "q": "tcRegulee",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Téléconsultation régulée : la MHP ne vaut que pour les consultations et visites « non régulées »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-teleconsultation-soir-regulee",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "tcRegulee",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Téléconsultation régulée : la MHP ne vaut que pour les consultations et visites « non régulées »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
       ]
     },
     {
@@ -103564,14 +107314,13 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "ECG et un acte qui ne serait pas noté avec la consultation seule (frottis hors dépistage, petite suture, pose d’implant) : le texte ne dit pas s’il compte parmi les « actes multiples » de l’ECG (CCAM, livre III, article III-3, A, 3). L’outil le compte : les deux actes, sans la consultation.",
+      "raison": "ECG et un second acte qui ne serait pas noté avec la consultation seule (frottis hors dépistage, petite suture, pose d’implant) : le point 3 compte les actes faits dans le même temps : « en cas d’actes multiples dans le même temps, les règles de cumul telles que prévues au paragraphe B ci-dessous s’appliquent sans cumul possible avec les honoraires de la consultation ou de la visite » (CCAM, livre III, article III-3, A, 3) : les deux actes, sans la consultation.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
         "jo-decision-uncam-2024-10-29-art-5-ii",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a"
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
       ]
     },
     {
@@ -103594,15 +107343,49 @@ export const BASE: Base = {
           {
             "q": "diuGeste",
             "egal": "ablation-simple"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "frottis"
+                },
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                }
+              ]
+            }
+          },
+          {
+            "ligne": "DEQP003"
           }
         ]
       },
-      "raison": "ECG et ablation simple de stérilet (JKGD004, sans tarif) : le texte ne dit pas si un acte qui n’est pas noté compte parmi les « actes multiples » de l’ECG (CCAM, livre III, article III-3, A, 3). L’outil ne le compte pas : la consultation et l’ECG.",
+      "raison": "ECG et ablation simple de stérilet (JKGD004, sans tarif) : deux lectures. A : une ablation est faite, les actes sont multiples : « en cas d’actes multiples dans le même temps, les règles de cumul telles que prévues au paragraphe B ci-dessous s’appliquent sans cumul possible avec les honoraires de la consultation ou de la visite » (CCAM, livre III, article III-3, A, 3) : l’ECG seul. B : les règles du paragraphe B tarifent une association d’actes (« L’association de deux actes au plus… peut être tarifée », B, 1), et JKGD004 n’a pas de tarif : la consultation et l’ECG. La ligne porte l’ECG, que les deux lectures facturent ; la consultation et ses majorations sont en « Ne pas ajouter ».",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
         "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
         "ameli-ccam-complete-l-18827"
       ]
     },
@@ -103637,14 +107420,13 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "ECG et un acte qui ne serait pas noté avec la consultation seule (frottis hors dépistage, petite suture, pose d’implant) : le texte ne dit pas s’il compte parmi les « actes multiples » de l’ECG (CCAM, livre III, article III-3, A, 3). L’outil le compte : les deux actes, sans la consultation.",
+      "raison": "ECG et un second acte qui ne serait pas noté avec la consultation seule (frottis hors dépistage, petite suture, pose d’implant) : le point 3 compte les actes faits dans le même temps : « en cas d’actes multiples dans le même temps, les règles de cumul telles que prévues au paragraphe B ci-dessous s’appliquent sans cumul possible avec les honoraires de la consultation ou de la visite » (CCAM, livre III, article III-3, A, 3) : les deux actes, sans la consultation.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
         "jo-decision-uncam-2024-10-29-art-5-ii",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a"
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
       ]
     },
     {
@@ -103674,14 +107456,13 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "ECG et un acte qui ne serait pas noté avec la consultation seule (frottis hors dépistage, petite suture, pose d’implant) : le texte ne dit pas s’il compte parmi les « actes multiples » de l’ECG (CCAM, livre III, article III-3, A, 3). L’outil le compte : les deux actes, sans la consultation.",
+      "raison": "ECG et un second acte qui ne serait pas noté avec la consultation seule (frottis hors dépistage, petite suture, pose d’implant) : le point 3 compte les actes faits dans le même temps : « en cas d’actes multiples dans le même temps, les règles de cumul telles que prévues au paragraphe B ci-dessous s’appliquent sans cumul possible avec les honoraires de la consultation ou de la visite » (CCAM, livre III, article III-3, A, 3) : les deux actes, sans la consultation.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
         "jo-decision-uncam-2024-10-29-art-5-ii",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a"
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
       ]
     },
     {
@@ -103702,9 +107483,6 @@ export const BASE: Base = {
           },
           {
             "un": [
-              {
-                "ligne": "JKHD001"
-              },
               {
                 "ligne": "QZHA001"
               },
@@ -103740,9 +107518,6 @@ export const BASE: Base = {
               },
               {
                 "ligne": "GLQP012"
-              },
-              {
-                "ligne": "QZJA002"
               },
               {
                 "ligne": "QZJA017"
@@ -103781,12 +107556,52 @@ export const BASE: Base = {
                 "ligne": "QCJA001"
               },
               {
-                "ligne": "QZLA004"
-              },
-              {
                 "ligne": "QZGA002"
               }
             ]
+          }
+        ]
+      },
+      "raison": "ECG et un second acte : la ligne suit le point 3, « en cas d’actes multiples dans le même temps, les règles de cumul… s’appliquent sans cumul possible avec les honoraires de la consultation » : les deux actes, à 100 % et 50 %, sans la consultation. Autre lecture : cette restriction est écrite dans l’exception de l’ECG, alors que le frottis de dépistage, la biopsie, les gestes articulaires, le stérilet et la spirométrie de dépistage ont chacun leur cumul avec la consultation (points 5, 6, 9, 10, 11), qui resterait avec eux. Le texte se lit des deux façons ; l’outil suit le point 3.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5",
+        "jo-decision-uncam-2024-10-29-art-5-iii",
+        "ameli-ccam-livres-1-3-p-20-21-art-iii-3-a-6",
+        "jo-decision-uncam-2024-10-29-art-5-iv-9",
+        "jo-decision-uncam-2024-10-29-art-5-iv-10",
+        "jo-decision-uncam-2024-10-29-art-5-iv-11"
+      ]
+    },
+    {
+      "id": "verification-ecg-second-acte-frottis-depistage",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "ligne": "DEQP003"
+          },
+          {
+            "q": "actes",
+            "contient": "frottis"
+          },
+          {
+            "q": "frottisDepistage",
+            "egal": true
+          },
+          {
+            "ligne": "JKHD001"
           }
         ]
       },
@@ -103910,13 +107725,14 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Samedi soir, urgence : la majoration F « s’applique à partir du samedi midi uniquement pour les consultations réalisées par le médecin généraliste de garde au cabinet » (tableau des tarifs, note 3), et le médecin de garde relève aussi des majorations régulées : la note ne dit pas laquelle prévaut. L’outil garde la majoration de nuit (MN).",
+      "raison": "Samedi soir, urgence, hors garde : la majoration F « s’applique à partir du samedi midi uniquement pour les consultations réalisées par le médecin généraliste de garde au cabinet » (convention, annexe 1, note 3) ; hors garde, la majoration de nuit (MN). Si tu es de garde, réponds « oui » à la question de la garde.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "jo-convention-2024-06-04-p-180-annexe-1-art-1-note-3",
         "ameli-tarifs-mg-p-24-note-4",
-        "ameli-ngap-p-90-art-22-3"
+        "ameli-ngap-p-24-art-14-nuit",
+        "ameli-ngap-p-24-art-14-urgence"
       ]
     },
     {
@@ -104575,7 +108391,7 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Distance aller comptée depuis ton cabinet, retour supposé égal. Si tu remplaces : depuis le cabinet du remplacé (« Il adopte la situation du remplacé », convention, article 10-4) ou depuis ton propre domicile professionnel ; le texte se lit des deux façons, et l’outil compte la distance que tu saisis : la plus courte des deux, que les deux lectures remboursent. Si un généraliste exerce plus près du patient, la caisse ne rembourse pas plus que l’indemnité calculée pour lui, sauf pour le médecin traitant, dans la limite de 10 km en zone urbaine et de 30 km en zone rurale (NGAP, article 13 C). Ton cabinet ou le domicile du patient est en zone de montagne, et le trajet est compté en plaine : le texte ne dit pas quel point du trajet compte.",
+      "raison": "Distance aller comptée depuis ton cabinet, retour supposé égal. Si tu remplaces : depuis le cabinet du remplacé (« Il adopte la situation du remplacé », convention, article 10-4) ou depuis ton propre domicile professionnel ; le texte se lit des deux façons, et l’outil compte la distance que tu saisis : la plus courte des deux, que les deux lectures remboursent. Si un généraliste exerce plus près du patient, la caisse ne rembourse pas plus que l’indemnité calculée pour lui, sauf pour le médecin traitant, dans la limite de 10 km en zone urbaine et de 30 km en zone rurale (NGAP, article 13 C). Ton cabinet ou le domicile du patient est en zone de montagne (MDM), et les IK sont comptées en plaine : si les deux sont en zone, réponds « tous les deux » à la question de la montagne des IK.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -104844,12 +108660,1784 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "verification-ik-zone-montagne",
+      "id": "verification-ik-zone-montagne-choix",
       "type": "verification",
       "si": {
-        "ligne": "IKM"
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "dans": [
+              "urgence",
+              "deplacement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
       },
-      "raison": "Montagne : le texte ne dit pas quel point du trajet compte (cabinet, domicile du patient, route) ; l’outil suit ta réponse.",
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-choix-vl-non-due",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "dans": [
+              "urgence",
+              "deplacement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "non": {
+                  "un": [
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "neurodegeneratif"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "80-ald"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        },
+                        {
+                          "q": "age",
+                          "dans": [
+                            "80",
+                            "81-plus"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "choisit"
+                        },
+                        {
+                          "un": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-ald"
+                            },
+                            {
+                              "tous": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-80"
+                                },
+                                {
+                                  "q": "age",
+                                  "egal": "81-plus"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-garde",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "samedi-aprem",
+                      "pont"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-md",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdd",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdd-choix",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdd-samedi",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "samedi-aprem"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdi",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdi-choix",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdn",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdn-choix",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdn-choix-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdn-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mu",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mu-vl-non-due",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "non": {
+                  "un": [
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "neurodegeneratif"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "80-ald"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        },
+                        {
+                          "q": "age",
+                          "dans": [
+                            "80",
+                            "81-plus"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "choisit"
+                        },
+                        {
+                          "un": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-ald"
+                            },
+                            {
+                              "tous": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-80"
+                                },
+                                {
+                                  "q": "age",
+                                  "egal": "81-plus"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-pont",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-vl-vsp",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "vlContexte",
+                        "egal": "neurodegeneratif"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "vlContexte",
+                        "egal": "80-ald"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      },
+                      {
+                        "q": "age",
+                        "dans": [
+                          "80",
+                          "81-plus"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "choisit"
+                      },
+                      {
+                        "un": [
+                          {
+                            "q": "vlContexte",
+                            "egal": "premiere-visite-ald"
+                          },
+                          {
+                            "tous": [
+                              {
+                                "q": "vlContexte",
+                                "egal": "premiere-visite-80"
+                              },
+                              {
+                                "q": "age",
+                                "egal": "81-plus"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "memeAgglomeration",
+                "egal": false
+              },
+              {
+                "q": "trajetMontagne",
+                "egal": "un-seul"
+              },
+              {
+                "q": "distanceAller",
+                "plusDe": 1
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "soins-palliatifs"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  }
+                ]
+              },
+              {
+                "q": "memeAgglomeration",
+                "egal": false
+              },
+              {
+                "q": "trajetMontagne",
+                "egal": "un-seul"
+              },
+              {
+                "q": "distanceAller",
+                "plusDe": 1
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -110203,114 +115791,6 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "verification-tarif-ccam-2026-01-01",
-      "type": "verification",
-      "si": {
-        "un": [
-          {
-            "ligne": "DEQP003"
-          },
-          {
-            "ligne": "GLQP012"
-          },
-          {
-            "ligne": "JKGD001"
-          },
-          {
-            "ligne": "JKHD001"
-          },
-          {
-            "ligne": "JKKD001"
-          },
-          {
-            "ligne": "JKLD001"
-          },
-          {
-            "ligne": "LHLB001"
-          },
-          {
-            "ligne": "M"
-          },
-          {
-            "ligne": "MZHB002"
-          },
-          {
-            "ligne": "MZJB001"
-          },
-          {
-            "ligne": "MZLB001"
-          },
-          {
-            "ligne": "NZHB002"
-          },
-          {
-            "ligne": "NZJB001"
-          },
-          {
-            "ligne": "NZLB001"
-          },
-          {
-            "ligne": "QAJA002"
-          },
-          {
-            "ligne": "QAJA004"
-          },
-          {
-            "ligne": "QAJA005"
-          },
-          {
-            "ligne": "QAJA006"
-          },
-          {
-            "ligne": "QAJA012"
-          },
-          {
-            "ligne": "QAJA013"
-          },
-          {
-            "ligne": "QCJA001"
-          },
-          {
-            "ligne": "QZGA002"
-          },
-          {
-            "ligne": "QZHA001"
-          },
-          {
-            "ligne": "QZJA001"
-          },
-          {
-            "ligne": "QZJA002"
-          },
-          {
-            "ligne": "QZJA012"
-          },
-          {
-            "ligne": "QZJA015"
-          },
-          {
-            "ligne": "QZJA016"
-          },
-          {
-            "ligne": "QZJA017"
-          },
-          {
-            "ligne": "QZLA004"
-          }
-        ]
-      },
-      "raison": "Tarif de la CCAM : l’outil prend, depuis le 1er janvier 2026, la colonne « au 01/07/25 » de l’annexe 24 de la convention, dont aucun document fourni n’écrit la date d’effet (sa seule note de date vise la colonne « au 01/01/25 ») ; la CCAM version 85, applicable le 15 décembre 2026, écrit les mêmes montants. Date à confirmer d’ici là.",
-      "depuis": "2026-01-01",
-      "jusquAu": "2026-12-15",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ccam-annexe-24-p-260-note-2",
-        "ameli-ccam-annexe-24-p-44-deqp003",
-        "ameli-ccam-complete-l-3983",
-        "ameli-ccam-livres-1-3-p-183-annexe-1-m"
-      ]
-    },
-    {
       "id": "verification-tcg-seuil-20",
       "type": "verification",
       "si": {
@@ -110372,41 +115852,138 @@ export const BASE: Base = {
       "si": {
         "tous": [
           {
-            "q": "lieu",
-            "egal": "teleconsultation"
-          },
-          {
-            "un": [
+            "tous": [
               {
-                "q": "heure",
-                "dans": [
-                  "20-21",
-                  "21-24",
-                  "0-6",
-                  "6-8"
-                ]
+                "q": "lieu",
+                "egal": "teleconsultation"
               },
               {
-                "q": "jour",
-                "dans": [
-                  "samedi-aprem",
-                  "pont",
-                  "dimanche-ferie"
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
                 ]
               }
             ]
           },
           {
-            "ligne": "TCG"
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "0-6",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              }
+            ]
+          },
+          {
+            "q": "tcRegulee",
+            "egal": true
           }
         ]
       },
-      "raison": "Téléconsultation à la demande du régulateur (garde) : les majorations de la garde régulée ne visent que la consultation au cabinet et la visite (NGAP, article 22-3), et la MHP les consultations et visites « non régulées » (article 22-4) ; le texte ne dit rien de la téléconsultation régulée. L’outil compte une téléconsultation non régulée.",
+      "raison": "Téléconsultation à la demande du régulateur : les majorations de la garde régulée (CRN, CRM, CRD) ne nomment que la « consultation au cabinet » et la visite (NGAP, article 22-3) ; le texte ne dit rien de la téléconsultation régulée. L’outil ne les ajoute pas : la TCG seule.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-90-art-22-3",
-        "ameli-ngap-p-91-art-22-4",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "verification-teleconsultation-regulee-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "tcRegulee",
+            "egal": true
+          }
+        ]
+      },
+      "raison": "Téléconsultation à la demande du régulateur : les majorations de la garde régulée (CRN, CRM, CRD) ne nomment que la « consultation au cabinet » et la visite (NGAP, article 22-3) ; le texte ne dit rien de la téléconsultation régulée. L’outil ne les ajoute pas : la TCG seule.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3",
         "ameli-ngap-p-35-art-14-9-3-a-majorations"
       ]
     },
@@ -110888,14 +116465,6 @@ export const BASE: Base = {
       "localisation": "Article 1 « Tarifs CCAM », tableau, page 247 du fichier (aucun numéro de page imprimé), ligne QZLA004, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=247",
       "extrait": "QZLA004 | 1 | 0 | 1.03 | 17,99 | 14,47 | 18,38 | 14,69 | 18,77 | 14,92 | 1.04",
-      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
-    },
-    "ameli-ccam-annexe-24-p-260-note-2": {
-      "document": "ameli-ccam-annexe-24",
-      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
-      "localisation": "Notes sous le tableau de l'article 1 « Tarifs CCAM », note (2), page 260 du fichier (aucun numéro de page imprimé) ; l'appel (2) est porté, page 1, par les deux colonnes « TARIF au 01/01/25 », pas par les colonnes « TARIF au 01/07/25 »",
-      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=260",
-      "extrait": "(2) Les mesures tarifaires prévues entrent en vigueur le 1er janvier 2025 ou à la date d’échéance du délai de 6 mois susmentionné si elle est postérieure",
       "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
     },
     "ameli-ccam-annexe-24-p-44-deqp003": {

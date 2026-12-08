@@ -211,7 +211,7 @@ L'exemple de la carte (`carte.md`, § 3, « Les IK », lecture A de l'abattement
 
 ```json
 { "id": "ajout-ik-plaine", "type": "ajout",
-  "si": { "tous": [ { "q": "memeAgglomeration", "egal": false }, { "q": "trajetMontagne", "egal": false },
+  "si": { "tous": [ { "q": "memeAgglomeration", "egal": false }, { "q": "trajetMontagne", "dans": ["aucun", "un-seul"] },
                     { "q": "distanceAller", "plusDe": 2 }, … ] },
   "code": "IK", "quantite": { "q": "distanceAller", "moins": 2, "allerRetour": true },
   "raison": "…", "depuis": "2026-01-01", "statut": "en-vigueur", "sources": ["…"] }
@@ -220,8 +220,9 @@ L'exemple de la carte (`carte.md`, § 3, « Les IK », lecture A de l'abattement
 Les « … » de `si` : les autres conditions de la carte (le premier patient du déplacement, une visite
 qui ouvre MD ou ses formes, MU, ou une majoration de garde régulée). La source est le relevé de la
 NGAP, p. 19, qui écrit « fixé à 2 sur le trajet tant aller que retour ». En montagne : `IKM`,
-`"trajetMontagne"` à `true`, `"plusDe": 1`, `"moins": 1`, et l'extrait cité écrit « réduit à 1 km »
-**et** « tant aller que retour ». Pour 7 km à l'aller en plaine : 2 × (7 − 2) = 10, et 10 × 0,61 € =
+`"trajetMontagne"` à `"les-deux"`, `"plusDe": 1`, `"moins": 1`, et l'extrait cité écrit « réduit à 1 km »
+**et** « tant aller que retour ». Un seul des deux en zone (`"un-seul"`) : les IK de plaine sur la ligne, et l'IKM en « Ne pas ajouter », « Non ajoutée :
+voir « À vérifier » », sur le même chemin (M12 ; relecture de la famille 6). Pour 7 km à l'aller en plaine : 2 × (7 − 2) = 10, et 10 × 0,61 € =
 6,10 € ; en montagne, 2 × (7 − 1) = 12, soit 12,00 €.
 
 ### Seul l'acte le plus élevé

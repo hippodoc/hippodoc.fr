@@ -2791,7 +2791,10 @@
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -2867,7 +2870,7 @@
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -2882,6 +2885,79 @@
         "allerRetour": true
       },
       "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-md",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -2981,7 +3057,10 @@
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -3093,7 +3172,7 @@
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -3108,6 +3187,115 @@
         "allerRetour": true
       },
       "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-mu",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -3318,7 +3506,10 @@
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -3541,7 +3732,7 @@
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -3556,6 +3747,226 @@
         "allerRetour": true
       },
       "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-mu-vl-non-due",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "non": {
+                  "un": [
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "neurodegeneratif"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "80-ald"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        },
+                        {
+                          "q": "age",
+                          "dans": [
+                            "80",
+                            "81-plus"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "choisit"
+                        },
+                        {
+                          "un": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-ald"
+                            },
+                            {
+                              "tous": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-80"
+                                },
+                                {
+                                  "q": "age",
+                                  "egal": "81-plus"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -3662,7 +4073,10 @@
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -3781,7 +4195,7 @@
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -3796,6 +4210,122 @@
         "allerRetour": true
       },
       "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-choix",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "dans": [
+              "urgence",
+              "deplacement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -4013,7 +4543,10 @@
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -4243,7 +4776,7 @@
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -4258,6 +4791,233 @@
         "allerRetour": true
       },
       "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-choix-vl-non-due",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "dans": [
+              "urgence",
+              "deplacement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "non": {
+                  "un": [
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "neurodegeneratif"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "80-ald"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        },
+                        {
+                          "q": "age",
+                          "dans": [
+                            "80",
+                            "81-plus"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "choisit"
+                        },
+                        {
+                          "un": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-ald"
+                            },
+                            {
+                              "tous": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-80"
+                                },
+                                {
+                                  "q": "age",
+                                  "egal": "81-plus"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -4432,7 +5192,10 @@
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -4619,7 +5382,7 @@
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -4634,6 +5397,190 @@
         "allerRetour": true
       },
       "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-vl",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "neurodegeneratif"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "vlContexte",
+                    "egal": "80-ald"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "80",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "choisit"
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "vlContexte",
+                        "egal": "premiere-visite-ald"
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "vlContexte",
+                            "egal": "premiere-visite-80"
+                          },
+                          {
+                            "q": "age",
+                            "egal": "81-plus"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -4721,7 +5668,10 @@
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -4821,7 +5771,7 @@
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -4836,6 +5786,103 @@
         "allerRetour": true
       },
       "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-vsp",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "rangDomicile",
+                "dans": [
+                  "premier",
+                  "etablissement",
+                  "etablissement-au-dela"
+                ]
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -4889,7 +5936,10 @@
           },
           {
             "q": "trajetMontagne",
-            "egal": false
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
           },
           {
             "q": "distanceAller",
@@ -4955,7 +6005,7 @@
           },
           {
             "q": "trajetMontagne",
-            "egal": true
+            "egal": "les-deux"
           },
           {
             "q": "distanceAller",
@@ -4970,6 +6020,69 @@
         "allerRetour": true
       },
       "raison": "Montagne : aller et retour, 1 km déduit chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-un-seul-pont",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -5037,7 +6150,7 @@
           }
         ]
       },
-      "raison": "Distance aller comptée depuis ton cabinet, retour supposé égal. Si tu remplaces : depuis le cabinet du remplacé (« Il adopte la situation du remplacé », convention, article 10-4) ou depuis ton propre domicile professionnel ; le texte se lit des deux façons, et l’outil compte la distance que tu saisis : la plus courte des deux, que les deux lectures remboursent. Si un généraliste exerce plus près du patient, la caisse ne rembourse pas plus que l’indemnité calculée pour lui, sauf pour le médecin traitant, dans la limite de 10 km en zone urbaine et de 30 km en zone rurale (NGAP, article 13 C). Ton cabinet ou le domicile du patient est en zone de montagne, et le trajet est compté en plaine : le texte ne dit pas quel point du trajet compte.",
+      "raison": "Distance aller comptée depuis ton cabinet, retour supposé égal. Si tu remplaces : depuis le cabinet du remplacé (« Il adopte la situation du remplacé », convention, article 10-4) ou depuis ton propre domicile professionnel ; le texte se lit des deux façons, et l’outil compte la distance que tu saisis : la plus courte des deux, que les deux lectures remboursent. Si un généraliste exerce plus près du patient, la caisse ne rembourse pas plus que l’indemnité calculée pour lui, sauf pour le médecin traitant, dans la limite de 10 km en zone urbaine et de 30 km en zone rurale (NGAP, article 13 C). Ton cabinet ou le domicile du patient est en zone de montagne (MDM), et les IK sont comptées en plaine : si les deux sont en zone, réponds « tous les deux » à la question de la montagne des IK.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -5048,22 +6161,6 @@
         "ameli-ngap-p-19-art-13-c",
         "ameli-ngap-p-21-art-13-c-4",
         "ameli-ngap-p-29-art-14-2-5"
-      ]
-    },
-    {
-      "id": "verification-ik-zone-montagne",
-      "type": "verification",
-      "si": {
-        "ligne": "IKM"
-      },
-      "raison": "Montagne : le texte ne dit pas quel point du trajet compte (cabinet, domicile du patient, route) ; l’outil suit ta réponse.",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-19-art-13-c",
-        "ameli-ngap-p-19-art-13-c-1",
-        "ameli-ngap-p-21-art-13-c-4",
-        "jo-convention-2024-06-04-p-128-art-80-3"
       ]
     },
     {
@@ -5959,6 +7056,1794 @@
         "jo-convention-2024-06-04-p-176-annexe-1-art-1-vsp",
         "ameli-ngap-p-44-art-15-2-3-a-c-trimestre",
         "ameli-ngap-p-44-art-15-2-3-b-vsp"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-garde",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "samedi-aprem",
+                      "pont"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdn-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdn-choix-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdn",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdn-choix",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdi",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdi-choix",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdd",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdd-choix",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "egal": "deplacement"
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mdd-samedi",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "egal": "samedi-aprem"
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-md",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mu",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-mu-vl-non-due",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "non": {
+                  "un": [
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "neurodegeneratif"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "80-ald"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        },
+                        {
+                          "q": "age",
+                          "dans": [
+                            "80",
+                            "81-plus"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "choisit"
+                        },
+                        {
+                          "un": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-ald"
+                            },
+                            {
+                              "tous": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-80"
+                                },
+                                {
+                                  "q": "age",
+                                  "egal": "81-plus"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-choix",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "dans": [
+              "urgence",
+              "deplacement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "non": {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-choix-vl-non-due",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "q": "choixMajoration",
+            "dans": [
+              "urgence",
+              "deplacement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "non": {
+                  "un": [
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "neurodegeneratif"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "80-ald"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        },
+                        {
+                          "q": "age",
+                          "dans": [
+                            "80",
+                            "81-plus"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "choisit"
+                        },
+                        {
+                          "un": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-ald"
+                            },
+                            {
+                              "tous": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-80"
+                                },
+                                {
+                                  "q": "age",
+                                  "egal": "81-plus"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "lieu",
+                      "egal": "domicile"
+                    },
+                    {
+                      "q": "actes",
+                      "contient": "soins-palliatifs"
+                    },
+                    {
+                      "q": "rangDomicile",
+                      "dans": [
+                        "premier",
+                        "etablissement",
+                        "etablissement-au-dela"
+                      ]
+                    },
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-pont",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "trajetMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-vl-vsp",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "vlContexte",
+                        "egal": "neurodegeneratif"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "vlContexte",
+                        "egal": "80-ald"
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "mt"
+                      },
+                      {
+                        "q": "age",
+                        "dans": [
+                          "80",
+                          "81-plus"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "lieu",
+                        "egal": "domicile"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "visite-longue"
+                      },
+                      {
+                        "q": "rangDomicile",
+                        "dans": [
+                          "premier",
+                          "etablissement",
+                          "etablissement-au-dela"
+                        ]
+                      },
+                      {
+                        "q": "relation",
+                        "egal": "choisit"
+                      },
+                      {
+                        "un": [
+                          {
+                            "q": "vlContexte",
+                            "egal": "premiere-visite-ald"
+                          },
+                          {
+                            "tous": [
+                              {
+                                "q": "vlContexte",
+                                "egal": "premiere-visite-80"
+                              },
+                              {
+                                "q": "age",
+                                "egal": "81-plus"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "memeAgglomeration",
+                "egal": false
+              },
+              {
+                "q": "trajetMontagne",
+                "egal": "un-seul"
+              },
+              {
+                "q": "distanceAller",
+                "plusDe": 1
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "soins-palliatifs"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  }
+                ]
+              },
+              {
+                "q": "memeAgglomeration",
+                "egal": false
+              },
+              {
+                "q": "trajetMontagne",
+                "egal": "un-seul"
+              },
+              {
+                "q": "distanceAller",
+                "plusDe": 1
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
       ]
     }
   ]
