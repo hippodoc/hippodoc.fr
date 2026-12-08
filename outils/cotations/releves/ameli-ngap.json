@@ -282,6 +282,15 @@
       "releveLe": "2026-12-07"
     },
     {
+      "id": "ameli-ngap-p-43-art-15-2-3-titre",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, titre de l’article 15.2.3, p. 43",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=43",
+      "extrait": "Article 15.2.3 – Consultation très complexe réalisée au domicile du patient",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-08"
+    },
+    {
       "id": "ameli-ngap-p-43-art-15-2-3-a",
       "document": "ameli-ngap",
       "localisation": "Première partie, article 15.2.3, a, p. 43",
@@ -343,6 +352,15 @@
       "extrait": "Lorsque le médecin traitant effectue une consultation ou une visite, après une hospitalisation avec notion de sévérité (complication, comorbidités), dans un service de court séjour ou de psychiatrie, pour une intervention chirurgicale ou pour une pathologie chronique grave, il peut coter une majoration dénommée « majoration de sortie d’hospitalisation » (MSH) pour la consultation effectuée dans les 30 jours suivant l’hospitalisation et réalisée dans les conditions suivantes : Cette consultation, longue et complexe, concerne les patients polypathologiques, présentant une altération de l’autonomie nécessitant un suivi médical rapproché spécifique et la coordination avec au moins un intervenant paramédical, dans les suites d’un séjour hospitalier qui a présenté : - soit la nécessité d’un recours à une intervention chirurgicale, - soit pendant lequel a été diagnostiquée une pathologie chronique grave ou la décompensation d’une pathologie chronique grave préexistante.",
       "version": "2026-11-16",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-67-art-15-9-a-codes",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 15.9, a (consultations très complexes), premier alinéa, p. 67",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=67",
+      "extrait": "Les codes consultations CGP, EPH, CTE et MPH listés dans la convention nationale organisant les rapports entre les médecins libéraux et l’Assurance Maladie approuvée par arrêté du 20 octobre 2016 doivent être inscrits dans le dossier médical du patient.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-08"
     },
     {
       "id": "ameli-ngap-p-67-68-art-15-9-a-mph",
@@ -469,6 +487,15 @@
       "extrait": "Cette consultation dénommée [IMT] est facturable lorsque le médecin est déclaré médecin traitant d'un patient relevant d'une affection longue durée ouvrant droit à une exonération du ticket modérateur. L'IMT doit être facturée à tarif opposable et n'est facturable qu'une seule fois par patient.",
       "version": "2026-11-16",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ngap-p-80-art-18-b-c",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 18, B (avis ponctuel de consultant dans le cadre du parcours de soins), dérogations, c), p. 80",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=80",
+      "extrait": "c) Lorsqu’un médecin spécialiste correspondant a rendu un avis ponctuel de consultant et que l’état du patient nécessite, pour la même pathologie et avant la fin du délai de 4 mois, une consultation complexe ou très complexe, au sens de la convention médicale en vigueur, il peut facturer celle-ci selon les conditions définies aux articles 15.8 et 15.9 de la NGAP. Cette disposition ne s’applique pas aux consultations suivantes telles que définies dans la convention aux articles 28.3 et 28.4 : CCP, COE, IGR, EPH, CGP, MSP et CSO.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-08"
     },
     {
       "id": "ameli-ngap-p-229-annexe-2-vl",

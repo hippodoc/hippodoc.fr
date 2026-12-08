@@ -5,9 +5,9 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { coter } from '../moteur.ts';
+import { coter, questionsUtiles } from '../moteur.ts';
 import { BASE } from '../../../data/cotations/base.ts';
-import type { Base, Regle, Resultat } from '../types.ts';
+import type { Base, Regle, Reponses, Resultat } from '../types.ts';
 import { controlerEcran, controlerInvariants, controlerLectures, controlerPaires, fautes, hasard, lecturesPerimees, lire, tirer } from './controles.ts';
 
 /** Jeux tirés par profil (tous lieux, visites, actes de la CCAM) : 120 chacun, ~10 s. */
@@ -93,4 +93,72 @@ test('les lectures relues correspondent à la base, et le contrôle voit un code
   faux.lignes.push({ ...faux.lignes[0], code: 'GL1' });
   controlerLectures(BASE, r, faux, f);
   assert.deepEqual([...f.keys()], ['« ? » à deux lectures (verification-gl1-80-ans) qui nomme GL1, sur la ligne']);
+});
+
+// ——— Tâche 7, ronde 1 : quatre défauts de facturation, et les contrôles qui les tiennent ———
+
+/** Les situations de la relecture (et une par consultation visée) : la vraie base, puis la base faussée que le contrôle voit. */
+const SAS = { dateActe: '2026-03-02', lieu: 'cabinet', jour: 'ouvre', heure: 'jour', garde: false, adresse: 'sas' };
+const COMPLEXES: [string, Reponses][] = [
+  ['CCP', { ...SAS, heure: '19-20', relation: 'sans-mt', age: '16-25', actes: ['ccp'] }],
+  ['MPH', { ...SAS, relation: 'autre-mt', actes: ['dossier'], dossier: 'mdph' }],
+  ['COE', { ...SAS, relation: 'sans-mt', age: '0-5', actes: ['examen-enfant'], examenEnfant: 'coe-8-10m' }],
+  ['COE', { ...SAS, relation: 'associe', age: '0-5', actes: ['examen-enfant'], examenEnfant: 'coe-8-10m' }],
+  ['IMT', { ...SAS, relation: 'choisit', actes: ['imt'], imtAld: true }],
+  ['VL', { ...SAS, lieu: 'domicile', rangDomicile: 'premier', sas24h: true, justifiee: false, relation: 'choisit', actes: ['visite-longue'], vlContexte: 'premiere-visite-ald' }],
+];
+
+test('ni SNP ni SHE avec une consultation complexe ou très complexe, pour toutes les relations (NGAP p. 26), et le contrôle le voit', () => {
+  for (const [code, r] of COMPLEXES) {
+    const f = fautes();
+    const x = controlerEcran(BASE, r, f);
+    assert.deepEqual(lire(f), [], code);
+    assert.ok(x.lignes.some((l) => l.code === code), `${code} : ${x.lignes.map((l) => l.code).join('+')}`);
+    assert.ok(x.nePasAjouter.some((n) => n.code === 'SNP' && n.raison === 'Pas avec une consultation complexe ou très complexe'), code);
+  }
+  // Sans les exclusions de la CCP, la SNP et la SHE reviennent à côté d'elle (67,50 €).
+  const base: Base = { ...BASE, regles: BASE.regles.filter((g) => !['exclusion-ccp-snp', 'exclusion-ccp-she'].includes(g.id)) };
+  const f = fautes();
+  controlerEcran(base, COMPLEXES[0][1], f);
+  assert.ok([...f.keys()].some((k) => k.startsWith('SNP ou SHE avec une consultation complexe ou très complexe')), [...f.keys()].join('\n'));
+});
+
+test('spirométrie avant 26 ans : ni la question du dépistage de la BPCO ni le cumul avec G (LAP p. 22, point 11), et le contrôle le voit', () => {
+  const r = { dateActe: '2026-03-02', lieu: 'cabinet', jour: 'ouvre', heure: 'jour', age: '0-5', actes: ['spirometrie', 'examen-enfant'], spiroBpco: true, examenEnfant: 'a-preciser' };
+  const f = fautes();
+  const x = controlerEcran(BASE, r, f);
+  assert.deepEqual(lire(f), []);
+  assert.ok(!questionsUtiles(BASE, r).some((q) => q.id === 'spiroBpco'));
+  assert.ok(!x.lignes.some((l) => l.code === 'G'), x.lignes.map((l) => l.code).join('+'));
+  // La base d'avant : la question posée, et G + MEG + GLQP012 = 73,80 €.
+  const AGE = '{"un":[{"q":"spiroBpco","egal":false},{"q":"age","dans":["0-5","6-15","16-25"]}]}';
+  const base: Base = { ...BASE, regles: BASE.regles.map((g) => ({ ...g, si: JSON.parse(JSON.stringify(g.si).replaceAll(AGE, '{"q":"spiroBpco","egal":false}')) })) };
+  const g = fautes();
+  controlerEcran(base, r, g);
+  assert.ok(g.has('spiroBpco affichée hors de « Apparaît quand »'), [...g.keys()].join('\n'));
+  assert.ok([...g.keys()].some((k) => k.startsWith('spirométrie avec G hors du dépistage de la BPCO, ou avant 26 ans')), [...g.keys()].join('\n'));
+});
+
+test('geste articulaire à domicile entre VG seule et VG avec sa majoration : non couvert ; au-dessus, l’acte seul ; et le contrôle le voit', () => {
+  const geste = { dateActe: '2026-03-02', lieu: 'domicile', rangDomicile: 'premier', jour: 'ouvre', actes: ['articulaire'], articulaireGeste: 'injection', articulaireSiege: 'membre-inferieur' };
+  const dans = [
+    { ...geste, heure: '21-24', garde: true, justifiee: true },
+    { ...geste, heure: '21-24', garde: false, justifiee: false, urgence: false },
+  ];
+  for (const r of dans) {
+    const f = fautes();
+    const x = controlerEcran(BASE, r, f);
+    assert.deepEqual(lire(f), []);
+    assert.equal(x.statut, 'hors-champ');
+  }
+  // MZJB001 (83,60 €) au-dessus de VG + VRN (82,50 €) : l'acte seul.
+  const f = fautes();
+  const x = controlerEcran(BASE, { ...geste, heure: '21-24', garde: true, justifiee: true, articulaireGeste: 'evacuation', articulaireSiege: 'membre-superieur' }, f);
+  assert.deepEqual(lire(f), []);
+  assert.deepEqual(x.lignes.map((l) => l.code), ['MZJB001']);
+  // Sans les règles de la bande : NZLB001 seul (32,20 €), quand VG + VRN vaut 82,50 €.
+  const base: Base = { ...BASE, regles: BASE.regles.filter((g) => !(g.id.startsWith('hors-champ-p27-') && g.id.includes('-domicile'))) };
+  const g = fautes();
+  controlerEcran(base, dans[0], g);
+  assert.ok([...g.keys()].some((k) => k.startsWith('geste articulaire à domicile entre VG seule et VG avec sa majoration')), [...g.keys()].join('\n'));
 });

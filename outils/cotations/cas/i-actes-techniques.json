@@ -855,6 +855,47 @@
     "valideParMedecin": null
   },
   {
+    "id": "i17-spirometrie-enfant",
+    "titre": "Spirométrie d’un enfant de 10 ans au cabinet : l’acte seul, pas de dépistage de la BPCO",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "6-15",
+      "actes": [
+        "spirometrie"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "GLQP012",
+          "montant": 38.8
+        }
+      ],
+      "total": 38.8,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "jo-decision-uncam-2024-10-29-art-5-iv-11",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-annexe-24-p-93-glqp012",
+      "ameli-ccam-complete-l-9900",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
     "id": "i18-ecg-enfant",
     "titre": "Enfant de 4 ans, consultation et ECG, secteur 1 : la majoration reste sur la consultation",
     "courant": false,
@@ -3001,6 +3042,56 @@
     "sources": [
       "ameli-ngap-p-52-53-art-15-5-b",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "p27-suture-urgence-nuit-demande-avant-19h",
+    "titre": "Suture de 5 cm de l’avant-bras au cabinet à 22 h, en urgence, demande reçue à 18 h : l’acte seul, MHP à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "21-24",
+      "garde": false,
+      "urgence": true,
+      "appel19h7h": false,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZJA017",
+          "montant": 53.95
+        }
+      ],
+      "total": 53.95,
+      "nePasAjouter": [
+        "G",
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-24-art-14-nuit",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ngap-p-91-art-22-4",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-annexe-24-p-246-qzja017",
+      "ameli-ccam-complete-l-27471",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g"
     ],
     "valideParMedecin": null
   }

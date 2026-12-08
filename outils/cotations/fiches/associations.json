@@ -668,8 +668,20 @@
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -7416,83 +7428,6 @@
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-annexe-24-p-160-jkgd001"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-g-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "q": "spiroBpco",
-            "egal": true
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "G",
-      "raison": "Pas une consultation de référence : seul l’acte le plus élevé",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "jo-decision-uncam-2024-10-29-art-5-iv-11",
-        "jo-decision-uncam-2024-10-29-art-5-vii",
-        "jo-convention-2024-06-04-p-122-art-74-reference",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-        "ameli-ccam-annexe-24-p-93-glqp012"
       ]
     },
     {
@@ -15077,8 +15012,20 @@
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -15106,8 +15053,20 @@
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -15135,8 +15094,20 @@
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -15164,8 +15135,20 @@
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -15193,8 +15176,20 @@
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -15222,8 +15217,20 @@
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -15251,8 +15258,20 @@
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -15280,8 +15299,20 @@
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -15309,8 +15340,20 @@
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -15338,8 +15381,20 @@
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -15367,8 +15422,20 @@
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -15396,8 +15463,20 @@
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -15425,8 +15504,20 @@
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -15454,8 +15545,20 @@
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -15483,8 +15586,20 @@
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -15512,8 +15627,20 @@
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -43806,1110 +43933,6 @@
         ]
       },
       "garde": "JKGD001",
-      "retire": "CRS",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-meg-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MEG",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-mop-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MOP",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-mcg-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MCG",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-mcu-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MCU",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-mut-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MUT",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-snp-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "SNP",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-she-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "SHE",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-mrt-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MRT",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-mhp-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MHP",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-mn-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MN",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-mm-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MM",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-f-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "F",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-crn-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "CRN",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-crm-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "CRM",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-crd-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "CRD",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-crs-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
       "retire": "CRS",
       "raison": "Majoration de la NGAP : pas sur un acte CCAM",
       "depuis": "2026-01-01",

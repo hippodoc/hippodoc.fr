@@ -54,10 +54,25 @@ test('le contrôle M12 voit de l’argent qu’une seule lecture facture', () =>
   assert.ok(f.has('GL sur la ligne à 80 ans'), [...f.keys()].join('\n'));
 });
 
-test('P27 : 11 contextes de majoration × 14 actes de la CCAM × 2 secteurs, l’acte seul ou hors champ', () => {
+test('P27 : 13 contextes de majoration × 14 actes de la CCAM × 2 secteurs, l’acte seul ou hors champ, le « ? » de la MHP quand G la porterait', () => {
   const f = fautes();
-  assert.equal(controlerP27(BASE, f), 308);
+  assert.equal(controlerP27(BASE, f), 364);
   assert.deepEqual(lire(f), []);
+});
+
+test('le contrôle P27 voit le « ? » de la MHP qui manque quand G la porterait (acte urgent la nuit, demandé avant 19 h)', () => {
+  // La base d'avant (tâche 7, 7b) : le « ? » seulement sans urgence.
+  const base: Base = { ...BASE, regles: BASE.regles.filter((g) => !(g.id.startsWith('verification-p27-mhp') && g.id.endsWith('-urgence-appel-avant-19h'))) };
+  const f = fautes();
+  controlerP27(base, f);
+  assert.ok(f.has('P27 MHP appel QZJA017 s1 : « ? » de la MHP absent'), [...f.keys()].join('\n'));
+});
+
+test('le contrôle M12 voit un geste articulaire à domicile, dans la bande, sur une ligne', () => {
+  const base: Base = { ...BASE, regles: BASE.regles.filter((g) => !(g.id.startsWith('hors-champ-p27-') && g.id.includes('-domicile'))) };
+  const f = fautes();
+  controlerM12Domicile(base, N('COTATIONS_M12', 250), 33, f);
+  assert.ok([...f.keys()].some((k) => k.startsWith('geste dans la bande, sur une ligne')), [...f.keys()].join('\n'));
 });
 
 test('le contrôle P27 voit un acte seul qui vaut moins que G et sa majoration', () => {

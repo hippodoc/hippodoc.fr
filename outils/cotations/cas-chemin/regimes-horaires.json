@@ -40,6 +40,46 @@
     }
   },
   {
+    "id": "n-ajout-ik-plaine-mdn-soir-sas-mt",
+    "regle": "ajout-ik-plaine-mdn-soir-sas-mt",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "sas",
+      "sas24h": false,
+      "justifiee": true,
+      "zoneMontagne": "aucun",
+      "appel19h7h": true,
+      "relation": "mt",
+      "memeAgglomeration": false,
+      "distanceAller": 0
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDN",
+          "montant": 45
+        }
+      ],
+      "total": 75,
+      "nePasAjouter": [
+        "SNP"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "n-ajout-mdn-choix-soir",
     "regle": "ajout-mdn-choix-soir",
     "sens": "negatif",
@@ -141,36 +181,6 @@
     }
   },
   {
-    "id": "n-ne-pas-ajouter-md-sas-sans-mvr-soir",
-    "regle": "ne-pas-ajouter-md-sas-sans-mvr-soir",
-    "sens": "negatif",
-    "attenduDe": "moteur",
-    "reponses": {
-      "dateActe": "2026-03-02",
-      "lieu": "domicile",
-      "rangDomicile": "premier",
-      "jour": "ouvre",
-      "heure": "20-21",
-      "garde": false,
-      "adresse": "sas",
-      "sas24h": false,
-      "justifiee": true,
-      "relation": "a-preciser"
-    },
-    "attendu": {
-      "statut": "ok",
-      "lignes": [
-        {
-          "code": "VG",
-          "montant": 30
-        }
-      ],
-      "total": 30,
-      "nePasAjouter": [],
-      "aVerifier": 1
-    }
-  },
-  {
     "id": "n-ne-pas-ajouter-mhp-teleconsultation-soir-regulee",
     "regle": "ne-pas-ajouter-mhp-teleconsultation-soir-regulee",
     "sens": "negatif",
@@ -207,37 +217,6 @@
         "MN"
       ],
       "aVerifier": 2
-    }
-  },
-  {
-    "id": "n-verification-precise-relation-adresse-15-soir",
-    "regle": "verification-precise-relation-adresse-15-soir",
-    "sens": "negatif",
-    "attenduDe": "moteur",
-    "reponses": {
-      "dateActe": "2026-03-02",
-      "lieu": "cabinet",
-      "jour": "ouvre",
-      "heure": "20-21",
-      "garde": false,
-      "adresse": "15",
-      "age": "26-79",
-      "relation": "a-preciser",
-      "actes": [
-        "adressage-4j"
-      ]
-    },
-    "attendu": {
-      "statut": "ok",
-      "lignes": [
-        {
-          "code": "G",
-          "montant": 30
-        }
-      ],
-      "total": 30,
-      "nePasAjouter": [],
-      "aVerifier": 1
     }
   },
   {
@@ -1168,6 +1147,29 @@
     }
   },
   {
+    "id": "p-hors-champ-visite-montagne-soir-sas-mt",
+    "regle": "hors-champ-visite-montagne-soir-sas-mt",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "adresse": "sas",
+      "justifiee": true,
+      "zoneMontagne": "un-seul",
+      "relation": "mt"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "p-ne-pas-ajouter-ik-urgence-choisie-dimanche",
     "regle": "ne-pas-ajouter-ik-urgence-choisie-dimanche",
     "sens": "positif",
@@ -1353,34 +1355,6 @@
     }
   },
   {
-    "id": "p-ne-pas-ajouter-md-appel-nuit-milieu",
-    "regle": "ne-pas-ajouter-md-appel-nuit-milieu",
-    "sens": "positif",
-    "attenduDe": "moteur",
-    "reponses": {
-      "dateActe": "2026-03-02",
-      "lieu": "domicile",
-      "rangDomicile": "premier",
-      "heure": "0-6",
-      "justifiee": true
-    },
-    "attendu": {
-      "statut": "ok",
-      "lignes": [
-        {
-          "code": "VG",
-          "montant": 30
-        }
-      ],
-      "total": 30,
-      "nePasAjouter": [
-        "MD",
-        "MHP"
-      ],
-      "aVerifier": 1
-    }
-  },
-  {
     "id": "p-ne-pas-ajouter-md-sas-soir",
     "regle": "ne-pas-ajouter-md-sas-soir",
     "sens": "positif",
@@ -1479,37 +1453,6 @@
     }
   },
   {
-    "id": "p-ne-pas-ajouter-mm-appel-domicile",
-    "regle": "ne-pas-ajouter-mm-appel-domicile",
-    "sens": "positif",
-    "attenduDe": "moteur",
-    "reponses": {
-      "dateActe": "2026-03-02",
-      "lieu": "domicile",
-      "rangDomicile": "premier",
-      "heure": "0-6",
-      "urgence": true
-    },
-    "attendu": {
-      "statut": "ok",
-      "lignes": [
-        {
-          "code": "VG",
-          "montant": 30
-        },
-        {
-          "code": "MHP",
-          "montant": 5
-        }
-      ],
-      "total": 35,
-      "nePasAjouter": [
-        "MM"
-      ],
-      "aVerifier": 0
-    }
-  },
-  {
     "id": "p-ne-pas-ajouter-mm-teleconsultation",
     "regle": "ne-pas-ajouter-mm-teleconsultation",
     "sens": "positif",
@@ -1524,69 +1467,6 @@
       "lignes": [],
       "total": 0,
       "nePasAjouter": [],
-      "aVerifier": 0
-    }
-  },
-  {
-    "id": "p-ne-pas-ajouter-mn-appel-domicile",
-    "regle": "ne-pas-ajouter-mn-appel-domicile",
-    "sens": "positif",
-    "attenduDe": "moteur",
-    "reponses": {
-      "dateActe": "2026-03-07",
-      "lieu": "domicile",
-      "rangDomicile": "premier",
-      "jour": "samedi-aprem",
-      "heure": "20-21",
-      "urgence": true
-    },
-    "attendu": {
-      "statut": "ok",
-      "lignes": [
-        {
-          "code": "VG",
-          "montant": 30
-        },
-        {
-          "code": "MHP",
-          "montant": 5
-        }
-      ],
-      "total": 35,
-      "nePasAjouter": [
-        "MN"
-      ],
-      "aVerifier": 0
-    }
-  },
-  {
-    "id": "p-ne-pas-ajouter-mn-appel-domicile-soir",
-    "regle": "ne-pas-ajouter-mn-appel-domicile-soir",
-    "sens": "positif",
-    "attenduDe": "moteur",
-    "reponses": {
-      "dateActe": "2026-03-02",
-      "lieu": "domicile",
-      "rangDomicile": "premier",
-      "heure": "20-21",
-      "urgence": true
-    },
-    "attendu": {
-      "statut": "ok",
-      "lignes": [
-        {
-          "code": "VG",
-          "montant": 30
-        },
-        {
-          "code": "MHP",
-          "montant": 5
-        }
-      ],
-      "total": 35,
-      "nePasAjouter": [
-        "MN"
-      ],
       "aVerifier": 0
     }
   },
@@ -2189,29 +2069,28 @@
       "dateActe": "2026-03-02",
       "heure": "20-21",
       "adresse": "sas",
-      "age": "0-5",
+      "age": "6-15",
       "relation": "choisit",
       "actes": [
-        "ccp"
-      ]
+        "examen-enfant"
+      ],
+      "examenEnfant": "autre"
     },
     "attendu": {
       "statut": "ok",
       "lignes": [
         {
-          "code": "CCP",
-          "montant": 47.5
+          "code": "COB",
+          "montant": 30
         }
       ],
-      "total": 47.5,
+      "total": 30,
       "nePasAjouter": [
         "G",
-        "MEG",
-        "MCG",
         "SHE",
         "SNP"
       ],
-      "aVerifier": 3
+      "aVerifier": 2
     }
   }
 ]

@@ -5451,6 +5451,95 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ajout-ik-plaine-mdn-soir-sas-mt",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 2
+          }
+        ]
+      },
+      "code": "IK",
+      "quantite": {
+        "q": "distanceAller",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Plaine : aller et retour, 2 km déduits chacun",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c",
+        "ameli-ccam-livres-1-3-p-175-art-iii-4-x-art-13-c-mu-md",
+        "ameli-ccam-livres-1-3-p-176-art-iii-4-x-art-13-c-1",
+        "ameli-ngap-p-23-art-13-1",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
       "id": "ajout-ik-plaine-mu",
       "type": "ajout",
       "si": {
@@ -11405,6 +11494,73 @@ export const BASE: Base = {
         "ameli-ngap-p-29-art-14-2-1",
         "ameli-ngap-p-29-art-14-2-3",
         "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
+      "id": "ajout-mdn-soir-sas-mt",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": true
+          }
+        ]
+      },
+      "code": "MDN",
+      "raison": "Visite justifiée, la nuit",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-24-art-14-nuit",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "ameli-ngap-p-27-art-14-1-5"
       ]
     },
     {
@@ -18804,73 +18960,37 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "exclusion-ccp-she-une-lecture",
+      "id": "exclusion-ccp-she",
       "type": "exclusion",
       "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "dans": [
-              "cabinet",
-              "domicile",
-              "teleconsultation"
-            ]
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
+        "toujours": true
       },
       "garde": "CCP",
       "retire": "SHE",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "priorite": -1,
+      "raison": "Pas avec une consultation complexe ou très complexe",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "ameli-ngap-p-32-art-14-8-consultation-complexe",
+        "ameli-ngap-p-80-art-18-b-c"
       ]
     },
     {
-      "id": "exclusion-ccp-snp-une-lecture",
+      "id": "exclusion-ccp-snp",
       "type": "exclusion",
       "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "dans": [
-              "cabinet",
-              "domicile",
-              "teleconsultation"
-            ]
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
+        "toujours": true
       },
       "garde": "CCP",
       "retire": "SNP",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "priorite": -1,
+      "raison": "Pas avec une consultation complexe ou très complexe",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "ameli-ngap-p-32-art-14-8-consultation-complexe",
+        "ameli-ngap-p-80-art-18-b-c"
       ]
     },
     {
@@ -19861,73 +19981,35 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "exclusion-coe-she-une-lecture",
+      "id": "exclusion-coe-she",
       "type": "exclusion",
       "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "dans": [
-              "cabinet",
-              "domicile",
-              "teleconsultation"
-            ]
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
+        "toujours": true
       },
       "garde": "COE",
       "retire": "SHE",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "priorite": -1,
+      "raison": "Pas avec une consultation complexe ou très complexe",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "ameli-ngap-p-80-art-18-b-c"
       ]
     },
     {
-      "id": "exclusion-coe-snp-une-lecture",
+      "id": "exclusion-coe-snp",
       "type": "exclusion",
       "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "dans": [
-              "cabinet",
-              "domicile",
-              "teleconsultation"
-            ]
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
+        "toujours": true
       },
       "garde": "COE",
       "retire": "SNP",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "priorite": -1,
+      "raison": "Pas avec une consultation complexe ou très complexe",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "ameli-ngap-p-80-art-18-b-c"
       ]
     },
     {
@@ -24269,74 +24351,17 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "CRD",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-crd-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
             "un": [
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
+                "q": "spiroBpco",
+                "egal": false
               },
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
                 ]
               }
             ]
@@ -24367,74 +24392,17 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "CRM",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-crm-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
             "un": [
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
+                "q": "spiroBpco",
+                "egal": false
               },
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
                 ]
               }
             ]
@@ -24465,74 +24433,17 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "CRN",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-crn-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
             "un": [
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
+                "q": "spiroBpco",
+                "egal": false
               },
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
                 ]
               }
             ]
@@ -24563,74 +24474,17 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "CRS",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-crs-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
             "un": [
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
+                "q": "spiroBpco",
+                "egal": false
               },
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
                 ]
               }
             ]
@@ -24661,74 +24515,17 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "F",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-f-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
             "un": [
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
+                "q": "spiroBpco",
+                "egal": false
               },
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
                 ]
               }
             ]
@@ -24759,8 +24556,20 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -24779,83 +24588,6 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "exclusion-glqp012-g-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
-            "q": "spiroBpco",
-            "egal": true
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "G",
-      "raison": "Pas une consultation de référence : seul l’acte le plus élevé",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "jo-decision-uncam-2024-10-29-art-5-iv-11",
-        "jo-decision-uncam-2024-10-29-art-5-vii",
-        "jo-convention-2024-06-04-p-122-art-74-reference",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-        "ameli-ccam-annexe-24-p-93-glqp012"
-      ]
-    },
-    {
       "id": "exclusion-glqp012-mcg",
       "type": "exclusion",
       "si": {
@@ -24869,74 +24601,17 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MCG",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-mcg-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
             "un": [
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
+                "q": "spiroBpco",
+                "egal": false
               },
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
                 ]
               }
             ]
@@ -24967,74 +24642,17 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MCU",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-mcu-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
             "un": [
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
+                "q": "spiroBpco",
+                "egal": false
               },
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
                 ]
               }
             ]
@@ -25065,74 +24683,17 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MEG",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-meg-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
             "un": [
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
+                "q": "spiroBpco",
+                "egal": false
               },
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
                 ]
               }
             ]
@@ -25163,74 +24724,17 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MHP",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-mhp-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
             "un": [
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
+                "q": "spiroBpco",
+                "egal": false
               },
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
                 ]
               }
             ]
@@ -25261,74 +24765,17 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MM",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-mm-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
             "un": [
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
+                "q": "spiroBpco",
+                "egal": false
               },
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
                 ]
               }
             ]
@@ -25359,74 +24806,17 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MN",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-mn-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
             "un": [
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
+                "q": "spiroBpco",
+                "egal": false
               },
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
                 ]
               }
             ]
@@ -25457,74 +24847,17 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MOP",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-mop-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
             "un": [
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
+                "q": "spiroBpco",
+                "egal": false
               },
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
                 ]
               }
             ]
@@ -25555,74 +24888,17 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MRT",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-mrt-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
             "un": [
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
+                "q": "spiroBpco",
+                "egal": false
               },
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
                 ]
               }
             ]
@@ -25653,74 +24929,17 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "MUT",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-mut-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
             "un": [
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
+                "q": "spiroBpco",
+                "egal": false
               },
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
                 ]
               }
             ]
@@ -25751,74 +24970,17 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "SHE",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-she-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
             "un": [
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
+                "q": "spiroBpco",
+                "egal": false
               },
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
                 ]
               }
             ]
@@ -25849,74 +25011,17 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
-          }
-        ]
-      },
-      "garde": "GLQP012",
-      "retire": "SNP",
-      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
-      ]
-    },
-    {
-      "id": "exclusion-glqp012-snp-enfant",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "spirometrie"
-          },
-          {
             "un": [
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "0-5"
-                  }
-                ]
+                "q": "spiroBpco",
+                "egal": false
               },
               {
-                "tous": [
-                  {
-                    "q": "lieu",
-                    "egal": "cabinet"
-                  },
-                  {
-                    "q": "actes",
-                    "contient": "examen-enfant"
-                  },
-                  {
-                    "q": "examenEnfant",
-                    "egal": "autre"
-                  },
-                  {
-                    "q": "age",
-                    "egal": "6-15"
-                  }
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
                 ]
               }
             ]
@@ -26509,73 +25614,35 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "exclusion-imt-she-une-lecture",
+      "id": "exclusion-imt-she",
       "type": "exclusion",
       "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "dans": [
-              "cabinet",
-              "domicile",
-              "teleconsultation"
-            ]
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
+        "toujours": true
       },
       "garde": "IMT",
       "retire": "SHE",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "priorite": -1,
+      "raison": "Pas avec une consultation complexe ou très complexe",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "ameli-ngap-p-83-art-18-2-tres-complexe"
       ]
     },
     {
-      "id": "exclusion-imt-snp-une-lecture",
+      "id": "exclusion-imt-snp",
       "type": "exclusion",
       "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "dans": [
-              "cabinet",
-              "domicile",
-              "teleconsultation"
-            ]
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
+        "toujours": true
       },
       "garde": "IMT",
       "retire": "SNP",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "priorite": -1,
+      "raison": "Pas avec une consultation complexe ou très complexe",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "ameli-ngap-p-83-art-18-2-tres-complexe"
       ]
     },
     {
@@ -42875,73 +41942,37 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "exclusion-mph-she-une-lecture",
+      "id": "exclusion-mph-she",
       "type": "exclusion",
       "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "dans": [
-              "cabinet",
-              "domicile",
-              "teleconsultation"
-            ]
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
+        "toujours": true
       },
       "garde": "MPH",
       "retire": "SHE",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "priorite": -1,
+      "raison": "Pas avec une consultation complexe ou très complexe",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "ameli-ngap-p-67-art-15-9-a-codes",
+        "ameli-ngap-p-67-68-art-15-9-a-mph"
       ]
     },
     {
-      "id": "exclusion-mph-snp-une-lecture",
+      "id": "exclusion-mph-snp",
       "type": "exclusion",
       "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "dans": [
-              "cabinet",
-              "domicile",
-              "teleconsultation"
-            ]
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
+        "toujours": true
       },
       "garde": "MPH",
       "retire": "SNP",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "priorite": -1,
+      "raison": "Pas avec une consultation complexe ou très complexe",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "ameli-ngap-p-67-art-15-9-a-codes",
+        "ameli-ngap-p-67-68-art-15-9-a-mph"
       ]
     },
     {
@@ -90687,73 +89718,37 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "exclusion-vl-she-une-lecture",
+      "id": "exclusion-vl-she",
       "type": "exclusion",
       "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "dans": [
-              "cabinet",
-              "domicile",
-              "teleconsultation"
-            ]
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
+        "toujours": true
       },
       "garde": "VL",
       "retire": "SHE",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "priorite": -1,
+      "raison": "Pas avec une consultation complexe ou très complexe",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "ameli-ngap-p-43-art-15-2-3-titre",
+        "ameli-ngap-p-44-art-15-2-3-coordination"
       ]
     },
     {
-      "id": "exclusion-vl-snp-une-lecture",
+      "id": "exclusion-vl-snp",
       "type": "exclusion",
       "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "dans": [
-              "cabinet",
-              "domicile",
-              "teleconsultation"
-            ]
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
+        "toujours": true
       },
       "garde": "VL",
       "retire": "SNP",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "priorite": -1,
+      "raison": "Pas avec une consultation complexe ou très complexe",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "ameli-ngap-p-43-art-15-2-3-titre",
+        "ameli-ngap-p-44-art-15-2-3-coordination"
       ]
     },
     {
@@ -91200,73 +90195,39 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "exclusion-vsp-she-une-lecture",
+      "id": "exclusion-vsp-she",
       "type": "exclusion",
       "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "dans": [
-              "cabinet",
-              "domicile",
-              "teleconsultation"
-            ]
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
+        "toujours": true
       },
       "garde": "VSP",
       "retire": "SHE",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "priorite": -1,
+      "raison": "Pas avec une consultation complexe ou très complexe",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "ameli-ngap-p-43-art-15-2-3-titre",
+        "ameli-ngap-p-43-art-15-2-3-b",
+        "ameli-ngap-p-44-art-15-2-3-b-vsp"
       ]
     },
     {
-      "id": "exclusion-vsp-snp-une-lecture",
+      "id": "exclusion-vsp-snp",
       "type": "exclusion",
       "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "dans": [
-              "cabinet",
-              "domicile",
-              "teleconsultation"
-            ]
-          },
-          {
-            "q": "relation",
-            "dans": [
-              "associe",
-              "choisit"
-            ]
-          }
-        ]
+        "toujours": true
       },
       "garde": "VSP",
       "retire": "SNP",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "priorite": -1,
+      "raison": "Pas avec une consultation complexe ou très complexe",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "jo-convention-2024-06-04-p-18-19-art-18-3",
-        "jo-convention-2024-06-04-p-18-art-18-2"
+        "ameli-ngap-p-43-art-15-2-3-titre",
+        "ameli-ngap-p-43-art-15-2-3-b",
+        "ameli-ngap-p-44-art-15-2-3-b-vsp"
       ]
     },
     {
@@ -97456,8 +96417,20 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -97703,8 +96676,20 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -98069,8 +97054,20 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -98447,8 +97444,20 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -98733,8 +97742,20 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -98850,6 +97871,2227 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "hors-champ-p27-mhp-domicile-1",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "egal": "20-21"
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-10",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "samedi-matin"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "aucun"
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-11",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "samedi-matin"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-12",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "samedi-matin"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "aucun"
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-13",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "samedi-aprem"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "20-21",
+              "21-24"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-14",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "samedi-aprem"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "20-21",
+              "21-24"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-15",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "20-21",
+              "21-24",
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-16",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "20-21",
+              "21-24",
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "aucun"
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-17",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "20-21",
+              "21-24",
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-18",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "20-21",
+              "21-24",
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "aucun"
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-19",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "dimanche-ferie"
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-2",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "egal": "20-21"
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "aucun"
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-3",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "egal": "20-21"
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-4",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "egal": "20-21"
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "aucun"
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-5",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "21-24",
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-6",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "21-24",
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "aucun"
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-7",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "21-24",
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-8",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "21-24",
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "aucun"
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-9",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "samedi-matin"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
       "id": "hors-champ-p27-mhp-soir-spirometrie",
       "type": "hors-champ",
       "si": {
@@ -98900,8 +100142,20 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           },
           {
             "un": [
@@ -99078,8 +100332,20 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           },
           {
             "un": [
@@ -99322,8 +100588,20 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           },
           {
             "un": [
@@ -99638,8 +100916,20 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "q": "spiroBpco",
-            "egal": false
+            "un": [
+              {
+                "q": "spiroBpco",
+                "egal": false
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "16-25"
+                ]
+              }
+            ]
           },
           {
             "un": [
@@ -100011,6 +101301,949 @@ export const BASE: Base = {
         "ameli-ngap-p-15-art-11-a",
         "ameli-ngap-p-24-art-14-a-1",
         "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mvr-domicile-1",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MVR : l’ordre change selon la lecture. Si MVR est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MVR l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-art-14-1-5",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-mvr",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mvr-domicile-2",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "egal": "20-21"
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MVR : l’ordre change selon la lecture. Si MVR est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MVR l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-art-14-1-5",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-mvr",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mvr-domicile-3",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "samedi-matin"
+          },
+          {
+            "q": "heure",
+            "egal": "jour"
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MVR : l’ordre change selon la lecture. Si MVR est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MVR l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-art-14-1-5",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-mvr",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-vrd-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "dimanche-ferie"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration VRD : l’ordre change selon la lecture. Si VRD est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et VRD l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrd",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-vrm-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "egal": "0-6"
+          },
+          {
+            "q": "garde",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration VRM : l’ordre change selon la lecture. Si VRM est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et VRM l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrm",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-211-mzjb001",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-vrn-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "20-21",
+              "21-24",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration VRN : l’ordre change selon la lecture. Si VRN est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et VRN l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrn",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-vrs-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "samedi-aprem",
+              "pont"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "evacuation"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration VRS : l’ordre change selon la lecture. Si VRS est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et VRS l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrs",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzjb001",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
       ]
     },
     {
@@ -101583,6 +103816,71 @@ export const BASE: Base = {
           {
             "q": "adresse",
             "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "dans": [
+              "un-seul",
+              "les-deux"
+            ]
+          }
+        ]
+      },
+      "raison": "Visite justifiée en zone de montagne, la nuit, le dimanche, un jour férié ou le samedi après-midi : MDM (montagne) ou la majoration de nuit ou du dimanche (MDN, MDI, MDD) ? Le texte ne le dit pas (NGAP, article 14.2). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-5",
+        "ameli-ngap-p-29-art-14-2-1"
+      ]
+    },
+    {
+      "id": "hors-champ-visite-montagne-soir-sas-mt",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
           },
           {
             "q": "justifiee",
@@ -107871,6 +110169,71 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-md-appel-nuit-soir-sas-mt",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-md-etablissement-au-dela",
       "type": "ne-pas-ajouter",
       "si": {
@@ -108116,7 +110479,6 @@ export const BASE: Base = {
           {
             "q": "relation",
             "dans": [
-              "mt",
               "autre-mt",
               "sans-mt",
               "associe",
@@ -116439,13 +118801,19 @@ export const BASE: Base = {
           {
             "q": "relation",
             "egal": "mt"
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
           }
         ]
       },
-      "raison": "Visite justifiée, adressée par le SAS, faite plus de 24 heures après l’appel, pour ton patient (ou celui du médecin que tu remplaces) : ni SNP, exclue pour « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), ni MVR, qui demande les 24 heures (article 14.1.5). Sans elles, l’article 14.2, 3 n’écarte pas la MD (article 14.2). L’outil ne la calcule pas sur ce chemin, ni les IK qu’elle ouvrirait : vérifie-les.",
+      "raison": "Visite justifiée la nuit, adressée par le SAS, faite plus de 24 heures après l’appel, pour ton patient (ou celui du médecin que tu remplaces), demande reçue hors de 19 h à 7 h : deux lectures. Ni SNP, exclue pour « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), ni MVR, qui demande les 24 heures (article 14.1.5) : rien n’écarte la majoration de déplacement (article 14.2, 3). Mais celle de nuit (MDN) vaut « dans les conditions prévues au deuxième alinéa de l’article 14 », celles de l’appel entre 19 h et 7 h (article 14.2). A : la MD de jour reste due, avec les IK qu’elle ouvre. B : pas de majoration de déplacement. La ligne porte la visite, que les deux lectures facturent ; la MD est en « Ne pas ajouter ».",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit",
         "ameli-ngap-p-28-art-14-2",
         "ameli-ngap-p-29-art-14-2-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
@@ -119038,6 +121406,292 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-p27-mhp-soir-urgence-appel-avant-19h",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "non": {
+              "ligne": "G"
+            }
+          },
+          {
+            "un": [
+              {
+                "ligne": "GLQP012"
+              },
+              {
+                "ligne": "QAJA002"
+              },
+              {
+                "ligne": "QAJA004"
+              },
+              {
+                "ligne": "QAJA005"
+              },
+              {
+                "ligne": "QAJA006"
+              },
+              {
+                "ligne": "QAJA012"
+              },
+              {
+                "ligne": "QAJA013"
+              },
+              {
+                "ligne": "QCJA001"
+              },
+              {
+                "ligne": "QZGA002"
+              },
+              {
+                "ligne": "QZJA001"
+              },
+              {
+                "ligne": "QZJA012"
+              },
+              {
+                "ligne": "QZJA015"
+              },
+              {
+                "ligne": "QZJA016"
+              },
+              {
+                "ligne": "QZJA017"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM qui l’emporte sur la consultation : l’outil le compare à G seule, sans sa majoration MHP. La règle vaut pour les majorations que la NGAP met « en sus des honoraires » (nuit, dimanche, MU, MD, MEG, MCG, MOP…) ; elle s’étend par analogie à CRN, CRM, CRD, CRS, MHP, MUT et MCU, dont les articles ne portent pas ces mots : à confirmer.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
+      "id": "verification-p27-mhp-urgence-appel-avant-19h",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "20-21",
+                          "21-24",
+                          "6-8"
+                        ]
+                      },
+                      {
+                        "non": {
+                          "tous": [
+                            {
+                              "q": "jour",
+                              "dans": [
+                                "ouvre",
+                                "samedi-matin"
+                              ]
+                            },
+                            {
+                              "q": "heure",
+                              "egal": "20-21"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "non": {
+                          "q": "jour",
+                          "egal": "dimanche-ferie"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "heure",
+                        "egal": "0-6"
+                      },
+                      {
+                        "non": {
+                          "q": "jour",
+                          "egal": "dimanche-ferie"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "jour",
+                        "egal": "dimanche-ferie"
+                      },
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "jour",
+                          "19-20"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "jour",
+                        "egal": "dimanche-ferie"
+                      },
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "20-21",
+                          "21-24",
+                          "0-6",
+                          "6-8"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              }
+            ]
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "non": {
+              "q": "jour",
+              "egal": "dimanche-ferie"
+            }
+          },
+          {
+            "non": {
+              "ligne": "G"
+            }
+          },
+          {
+            "un": [
+              {
+                "ligne": "GLQP012"
+              },
+              {
+                "ligne": "QAJA002"
+              },
+              {
+                "ligne": "QAJA004"
+              },
+              {
+                "ligne": "QAJA005"
+              },
+              {
+                "ligne": "QAJA006"
+              },
+              {
+                "ligne": "QAJA012"
+              },
+              {
+                "ligne": "QAJA013"
+              },
+              {
+                "ligne": "QCJA001"
+              },
+              {
+                "ligne": "QZGA002"
+              },
+              {
+                "ligne": "QZJA001"
+              },
+              {
+                "ligne": "QZJA012"
+              },
+              {
+                "ligne": "QZJA015"
+              },
+              {
+                "ligne": "QZJA016"
+              },
+              {
+                "ligne": "QZJA017"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM qui l’emporte sur la consultation : l’outil le compare à G seule, sans sa majoration MHP. La règle vaut pour les majorations que la NGAP met « en sus des honoraires » (nuit, dimanche, MU, MD, MEG, MCG, MOP…) ; elle s’étend par analogie à CRN, CRM, CRD, CRS, MHP, MUT et MCU, dont les articles ne portent pas ces mots : à confirmer.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
       "id": "verification-p27-mut",
       "type": "verification",
       "si": {
@@ -121332,16 +123986,10 @@ export const BASE: Base = {
           {
             "un": [
               {
-                "ligne": "CCP"
-              },
-              {
                 "ligne": "COB"
               },
               {
                 "ligne": "COD"
-              },
-              {
-                "ligne": "COE"
               },
               {
                 "ligne": "G"
@@ -121356,12 +124004,6 @@ export const BASE: Base = {
                 "ligne": "GL3"
               },
               {
-                "ligne": "IMT"
-              },
-              {
-                "ligne": "MPH"
-              },
-              {
                 "ligne": "RQD"
               },
               {
@@ -121372,12 +124014,6 @@ export const BASE: Base = {
               },
               {
                 "ligne": "VG"
-              },
-              {
-                "ligne": "VL"
-              },
-              {
-                "ligne": "VSP"
               }
             ]
           }
@@ -121430,16 +124066,10 @@ export const BASE: Base = {
           {
             "un": [
               {
-                "ligne": "CCP"
-              },
-              {
                 "ligne": "COB"
               },
               {
                 "ligne": "COD"
-              },
-              {
-                "ligne": "COE"
               },
               {
                 "ligne": "G"
@@ -121454,12 +124084,6 @@ export const BASE: Base = {
                 "ligne": "GL3"
               },
               {
-                "ligne": "IMT"
-              },
-              {
-                "ligne": "MPH"
-              },
-              {
                 "ligne": "RQD"
               },
               {
@@ -121470,12 +124094,6 @@ export const BASE: Base = {
               },
               {
                 "ligne": "VG"
-              },
-              {
-                "ligne": "VL"
-              },
-              {
-                "ligne": "VSP"
               },
               {
                 "ligne": "MZHB002"
@@ -121554,16 +124172,10 @@ export const BASE: Base = {
           {
             "un": [
               {
-                "ligne": "CCP"
-              },
-              {
                 "ligne": "COB"
               },
               {
                 "ligne": "COD"
-              },
-              {
-                "ligne": "COE"
               },
               {
                 "ligne": "G"
@@ -121578,12 +124190,6 @@ export const BASE: Base = {
                 "ligne": "GL3"
               },
               {
-                "ligne": "IMT"
-              },
-              {
-                "ligne": "MPH"
-              },
-              {
                 "ligne": "RQD"
               },
               {
@@ -121594,12 +124200,6 @@ export const BASE: Base = {
               },
               {
                 "ligne": "VG"
-              },
-              {
-                "ligne": "VL"
-              },
-              {
-                "ligne": "VSP"
               },
               {
                 "ligne": "MZHB002"
@@ -121674,16 +124274,10 @@ export const BASE: Base = {
           {
             "un": [
               {
-                "ligne": "CCP"
-              },
-              {
                 "ligne": "COB"
               },
               {
                 "ligne": "COD"
-              },
-              {
-                "ligne": "COE"
               },
               {
                 "ligne": "G"
@@ -121698,12 +124292,6 @@ export const BASE: Base = {
                 "ligne": "GL3"
               },
               {
-                "ligne": "IMT"
-              },
-              {
-                "ligne": "MPH"
-              },
-              {
                 "ligne": "RQD"
               },
               {
@@ -121714,12 +124302,6 @@ export const BASE: Base = {
               },
               {
                 "ligne": "VG"
-              },
-              {
-                "ligne": "VL"
-              },
-              {
-                "ligne": "VSP"
               }
             ]
           }
@@ -121769,16 +124351,10 @@ export const BASE: Base = {
           {
             "un": [
               {
-                "ligne": "CCP"
-              },
-              {
                 "ligne": "COB"
               },
               {
                 "ligne": "COD"
-              },
-              {
-                "ligne": "COE"
               },
               {
                 "ligne": "G"
@@ -121793,12 +124369,6 @@ export const BASE: Base = {
                 "ligne": "GL3"
               },
               {
-                "ligne": "IMT"
-              },
-              {
-                "ligne": "MPH"
-              },
-              {
                 "ligne": "RQD"
               },
               {
@@ -121809,12 +124379,6 @@ export const BASE: Base = {
               },
               {
                 "ligne": "VG"
-              },
-              {
-                "ligne": "VL"
-              },
-              {
-                "ligne": "VSP"
               }
             ]
           }
@@ -121863,16 +124427,10 @@ export const BASE: Base = {
           {
             "un": [
               {
-                "ligne": "CCP"
-              },
-              {
                 "ligne": "COB"
               },
               {
                 "ligne": "COD"
-              },
-              {
-                "ligne": "COE"
               },
               {
                 "ligne": "G"
@@ -121887,12 +124445,6 @@ export const BASE: Base = {
                 "ligne": "GL3"
               },
               {
-                "ligne": "IMT"
-              },
-              {
-                "ligne": "MPH"
-              },
-              {
                 "ligne": "RQD"
               },
               {
@@ -121903,12 +124455,6 @@ export const BASE: Base = {
               },
               {
                 "ligne": "VG"
-              },
-              {
-                "ligne": "VL"
-              },
-              {
-                "ligne": "VSP"
               }
             ]
           }
@@ -121961,16 +124507,10 @@ export const BASE: Base = {
           {
             "un": [
               {
-                "ligne": "CCP"
-              },
-              {
                 "ligne": "COB"
               },
               {
                 "ligne": "COD"
-              },
-              {
-                "ligne": "COE"
               },
               {
                 "ligne": "G"
@@ -121985,12 +124525,6 @@ export const BASE: Base = {
                 "ligne": "GL3"
               },
               {
-                "ligne": "IMT"
-              },
-              {
-                "ligne": "MPH"
-              },
-              {
                 "ligne": "RQD"
               },
               {
@@ -122001,12 +124535,6 @@ export const BASE: Base = {
               },
               {
                 "ligne": "VG"
-              },
-              {
-                "ligne": "VL"
-              },
-              {
-                "ligne": "VSP"
               },
               {
                 "ligne": "MZHB002"
@@ -122085,16 +124613,10 @@ export const BASE: Base = {
           {
             "un": [
               {
-                "ligne": "CCP"
-              },
-              {
                 "ligne": "COB"
               },
               {
                 "ligne": "COD"
-              },
-              {
-                "ligne": "COE"
               },
               {
                 "ligne": "G"
@@ -122109,12 +124631,6 @@ export const BASE: Base = {
                 "ligne": "GL3"
               },
               {
-                "ligne": "IMT"
-              },
-              {
-                "ligne": "MPH"
-              },
-              {
                 "ligne": "RQD"
               },
               {
@@ -122125,12 +124641,6 @@ export const BASE: Base = {
               },
               {
                 "ligne": "VG"
-              },
-              {
-                "ligne": "VL"
-              },
-              {
-                "ligne": "VSP"
               },
               {
                 "ligne": "MZHB002"
@@ -122205,16 +124715,10 @@ export const BASE: Base = {
           {
             "un": [
               {
-                "ligne": "CCP"
-              },
-              {
                 "ligne": "COB"
               },
               {
                 "ligne": "COD"
-              },
-              {
-                "ligne": "COE"
               },
               {
                 "ligne": "G"
@@ -122229,12 +124733,6 @@ export const BASE: Base = {
                 "ligne": "GL3"
               },
               {
-                "ligne": "IMT"
-              },
-              {
-                "ligne": "MPH"
-              },
-              {
                 "ligne": "RQD"
               },
               {
@@ -122245,12 +124743,6 @@ export const BASE: Base = {
               },
               {
                 "ligne": "VG"
-              },
-              {
-                "ligne": "VL"
-              },
-              {
-                "ligne": "VSP"
               }
             ]
           }
@@ -122300,16 +124792,10 @@ export const BASE: Base = {
           {
             "un": [
               {
-                "ligne": "CCP"
-              },
-              {
                 "ligne": "COB"
               },
               {
                 "ligne": "COD"
-              },
-              {
-                "ligne": "COE"
               },
               {
                 "ligne": "G"
@@ -122324,12 +124810,6 @@ export const BASE: Base = {
                 "ligne": "GL3"
               },
               {
-                "ligne": "IMT"
-              },
-              {
-                "ligne": "MPH"
-              },
-              {
                 "ligne": "RQD"
               },
               {
@@ -122340,12 +124820,6 @@ export const BASE: Base = {
               },
               {
                 "ligne": "VG"
-              },
-              {
-                "ligne": "VL"
-              },
-              {
-                "ligne": "VSP"
               }
             ]
           }
@@ -124450,6 +126924,14 @@ export const BASE: Base = {
       "extrait": "b) Consultation réalisée au domicile du patient pour soins palliatifs par le médecin traitant Un patient en soins palliatifs au sens de l’article L.1110.10 du code de la santé publique peut nécessiter une consultation longue et complexe réalisée au domicile du patient par le médecin traitant.",
       "version": "2026-11-16"
     },
+    "ameli-ngap-p-43-art-15-2-3-titre": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, titre de l’article 15.2.3, p. 43",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=43",
+      "extrait": "Article 15.2.3 – Consultation très complexe réalisée au domicile du patient",
+      "version": "2026-11-16"
+    },
     "ameli-ngap-p-44-art-15-2-3-a-c-trimestre": {
       "document": "ameli-ngap",
       "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
@@ -124586,6 +127068,14 @@ export const BASE: Base = {
       "extrait": "- Consultation très complexe dans le cadre de l’amélioration de la prise en charge des personnes avec handicap ou en perte d’autonomie : MPH Cette consultation très complexe réalisée par un médecin doit donner lieu à l’inscription dans le dossier médical du patient du code consultation MPH. Afin de facturer la consultation très complexe le code prestation à transmettre à l’Assurance Maladie sur la feuille de soins (électronique ou papier) est CCE. Elle est facturable dans les trois contextes suivants (1), (2) et (3).",
       "version": "2026-11-16"
     },
+    "ameli-ngap-p-67-art-15-9-a-codes": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 15.9, a (consultations très complexes), premier alinéa, p. 67",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=67",
+      "extrait": "Les codes consultations CGP, EPH, CTE et MPH listés dans la convention nationale organisant les rapports entre les médecins libéraux et l’Assurance Maladie approuvée par arrêté du 20 octobre 2016 doivent être inscrits dans le dossier médical du patient.",
+      "version": "2026-11-16"
+    },
     "ameli-ngap-p-67-art-15-9-a-meg-coordination": {
       "document": "ameli-ngap",
       "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
@@ -124696,6 +127186,14 @@ export const BASE: Base = {
       "localisation": "Première partie, article 16, premier alinéa, p. 77",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=77",
       "extrait": "Lorsque le praticien visite à domicile plusieurs malades de la même famille habitant ensemble, seul le premier acte est compté pour une visite ; les suivants sont considérés comme des consultations, il ne peut être compté plus de deux consultations en sus de la première visite.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-80-art-18-b-c": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 18, B (avis ponctuel de consultant dans le cadre du parcours de soins), dérogations, c), p. 80",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=80",
+      "extrait": "c) Lorsqu’un médecin spécialiste correspondant a rendu un avis ponctuel de consultant et que l’état du patient nécessite, pour la même pathologie et avant la fin du délai de 4 mois, une consultation complexe ou très complexe, au sens de la convention médicale en vigueur, il peut facturer celle-ci selon les conditions définies aux articles 15.8 et 15.9 de la NGAP. Cette disposition ne s’applique pas aux consultations suivantes telles que définies dans la convention aux articles 28.3 et 28.4 : CCP, COE, IGR, EPH, CGP, MSP et CSO.",
       "version": "2026-11-16"
     },
     "ameli-ngap-p-83-art-18-2": {

@@ -72,6 +72,7 @@
       "jour": "dimanche-ferie",
       "heure": "jour",
       "garde": true,
+      "age": "26-79",
       "actes": [
         "spirometrie"
       ],
@@ -147,6 +148,7 @@
       "jour": "ouvre",
       "heure": "jour",
       "adresse": "non",
+      "age": "26-79",
       "relation": "autre-mt",
       "sollicite4j": true,
       "actes": [
@@ -212,6 +214,87 @@
     }
   },
   {
+    "id": "n-hors-champ-p27-mhp-domicile-10",
+    "regle": "hors-champ-p27-mhp-domicile-10",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-matin",
+      "heure": "0-6",
+      "garde": false,
+      "urgence": false,
+      "justifiee": true,
+      "zoneMontagne": "aucun",
+      "appel19h7h": false,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MZHB002",
+        "MD",
+        "MHP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mhp-domicile-2",
+    "regle": "hors-champ-p27-mhp-domicile-2",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "non",
+      "urgence": false,
+      "justifiee": true,
+      "zoneMontagne": "aucun",
+      "appel19h7h": false,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MZHB002",
+        "MD",
+        "MHP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
     "id": "n-hors-champ-p27-mhp-soir-spirometrie",
     "regle": "hors-champ-p27-mhp-soir-spirometrie",
     "sens": "negatif",
@@ -224,6 +307,7 @@
       "garde": false,
       "adresse": "non",
       "urgence": false,
+      "age": "26-79",
       "relation": "mt",
       "actes": [
         "spirometrie",
@@ -300,6 +384,7 @@
       "adresse": "non",
       "urgence": true,
       "appel19h7h": false,
+      "age": "26-79",
       "relation": "mt",
       "actes": [
         "spirometrie",
@@ -323,7 +408,7 @@
         "MUT",
         "MN"
       ],
-      "aVerifier": 1
+      "aVerifier": 2
     }
   },
   {
@@ -401,6 +486,46 @@
       "total": 35,
       "nePasAjouter": [],
       "aVerifier": 4
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mvr-domicile-2",
+    "regle": "hors-champ-p27-mvr-domicile-2",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "sas",
+      "sas24h": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MVR",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [
+        "MZHB002"
+      ],
+      "aVerifier": 3
     }
   },
   {
@@ -733,6 +858,483 @@
     }
   },
   {
+    "id": "p-hors-champ-p27-mhp-domicile-1",
+    "regle": "hors-champ-p27-mhp-domicile-1",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-10",
+    "regle": "hors-champ-p27-mhp-domicile-10",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-matin",
+      "heure": "0-6",
+      "justifiee": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-11",
+    "regle": "hors-champ-p27-mhp-domicile-11",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-matin",
+      "heure": "0-6",
+      "urgence": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-12",
+    "regle": "hors-champ-p27-mhp-domicile-12",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-matin",
+      "heure": "0-6",
+      "urgence": true,
+      "justifiee": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-13",
+    "regle": "hors-champ-p27-mhp-domicile-13",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-aprem",
+      "heure": "20-21",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-14",
+    "regle": "hors-champ-p27-mhp-domicile-14",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-aprem",
+      "heure": "20-21",
+      "urgence": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-15",
+    "regle": "hors-champ-p27-mhp-domicile-15",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-05-15",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "pont",
+      "heure": "20-21",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-16",
+    "regle": "hors-champ-p27-mhp-domicile-16",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-05-15",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "pont",
+      "heure": "20-21",
+      "justifiee": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-17",
+    "regle": "hors-champ-p27-mhp-domicile-17",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-05-15",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "pont",
+      "heure": "20-21",
+      "urgence": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-18",
+    "regle": "hors-champ-p27-mhp-domicile-18",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-05-15",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "pont",
+      "heure": "20-21",
+      "urgence": true,
+      "justifiee": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-19",
+    "regle": "hors-champ-p27-mhp-domicile-19",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "dimanche-ferie",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-2",
+    "regle": "hors-champ-p27-mhp-domicile-2",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "justifiee": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-3",
+    "regle": "hors-champ-p27-mhp-domicile-3",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "urgence": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-4",
+    "regle": "hors-champ-p27-mhp-domicile-4",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "urgence": true,
+      "justifiee": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-6",
+    "regle": "hors-champ-p27-mhp-domicile-6",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "21-24",
+      "justifiee": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-7",
+    "regle": "hors-champ-p27-mhp-domicile-7",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "21-24",
+      "urgence": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-8",
+    "regle": "hors-champ-p27-mhp-domicile-8",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "21-24",
+      "urgence": true,
+      "justifiee": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-9",
+    "regle": "hors-champ-p27-mhp-domicile-9",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-matin",
+      "heure": "0-6",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "p-hors-champ-p27-mhp-soir-spirometrie",
     "regle": "hors-champ-p27-mhp-soir-spirometrie",
     "sens": "positif",
@@ -931,6 +1533,164 @@
       ],
       "plaie": "superficielle-face",
       "plaieLongueur": "moins-3"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mvr-domicile-1",
+    "regle": "hors-champ-p27-mvr-domicile-1",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "adresse": "sas",
+      "sas24h": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mvr-domicile-2",
+    "regle": "hors-champ-p27-mvr-domicile-2",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "adresse": "sas",
+      "sas24h": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mvr-domicile-3",
+    "regle": "hors-champ-p27-mvr-domicile-3",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-matin",
+      "adresse": "sas",
+      "sas24h": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-vrd-domicile",
+    "regle": "hors-champ-p27-vrd-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "dimanche-ferie",
+      "garde": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-vrm-domicile",
+    "regle": "hors-champ-p27-vrm-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "0-6",
+      "garde": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-vrs-domicile",
+    "regle": "hors-champ-p27-vrs-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-aprem",
+      "garde": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
     },
     "attendu": {
       "statut": "hors-champ",

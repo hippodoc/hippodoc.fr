@@ -1979,6 +1979,138 @@
     "valideParMedecin": null
   },
   {
+    "id": "bbis-infiltration-genou-garde-22h",
+    "titre": "Infiltration du genou en visite de garde régulée à 22 h : l’acte vaut plus que la visite seule, moins qu’avec sa majoration de garde : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "21-24",
+      "garde": true,
+      "justifiee": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "injection",
+      "articulaireSiege": "membre-inferieur"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ngap-p-24-art-14-a-1",
+      "jo-decision-uncam-2024-10-29-art-5-iv-9",
+      "jo-convention-2024-06-04-p-122-art-74-reference",
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "ameli-ngap-p-90-art-22-3",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrn",
+      "ameli-ccam-annexe-24-p-232-nzlb001"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "bbis-infiltration-genou-22h",
+    "titre": "Infiltration du genou en visite à 22 h, hors garde, visite non justifiée : l’acte vaut plus que la visite seule, moins qu’avec sa majoration de nuit : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "21-24",
+      "garde": false,
+      "urgence": false,
+      "justifiee": false,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "injection",
+      "articulaireSiege": "membre-inferieur"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ngap-p-24-art-14-a-1",
+      "jo-decision-uncam-2024-10-29-art-5-iv-9",
+      "jo-convention-2024-06-04-p-122-art-74-reference",
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "ameli-ccam-annexe-24-p-232-nzlb001"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "bbis-infiltration-rachis-22h",
+    "titre": "Infiltration vertébrale en visite à 22 h, hors garde, visite non justifiée : l’acte vaut plus que la visite avec sa majoration de nuit, deux lectures",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "21-24",
+      "garde": false,
+      "urgence": false,
+      "justifiee": false,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "injection",
+      "articulaireSiege": "rachis"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "LHLB001",
+          "montant": 35.7
+        }
+      ],
+      "total": 35.7,
+      "nePasAjouter": [
+        "ID",
+        "MHP",
+        "VG"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ngap-p-24-art-14-a-1",
+      "jo-decision-uncam-2024-10-29-art-5-iv-9",
+      "jo-convention-2024-06-04-p-122-art-74-reference",
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "ameli-ccam-annexe-24-p-188-lhlb001",
+      "ameli-ccam-complete-l-21493",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+      "ameli-ngap-p-19-art-13-c-cumul-ccam",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
     "id": "bbis-infiltration-epaule-visite",
     "titre": "Visite justifiée avec une infiltration de l’épaule : la visite l’emporte, deux lectures",
     "courant": false,

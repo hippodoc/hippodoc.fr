@@ -80,44 +80,6 @@
     }
   },
   {
-    "id": "n-ajout-ik-plaine-md-sas-mt",
-    "regle": "ajout-ik-plaine-md-sas-mt",
-    "sens": "negatif",
-    "attenduDe": "moteur",
-    "reponses": {
-      "dateActe": "2026-03-02",
-      "lieu": "domicile",
-      "rangDomicile": "premier",
-      "jour": "ouvre",
-      "heure": "jour",
-      "adresse": "sas",
-      "sas24h": false,
-      "justifiee": true,
-      "zoneMontagne": "aucun",
-      "relation": "mt",
-      "memeAgglomeration": false,
-      "distanceAller": 0
-    },
-    "attendu": {
-      "statut": "ok",
-      "lignes": [
-        {
-          "code": "VG",
-          "montant": 30
-        },
-        {
-          "code": "MD",
-          "montant": 10
-        }
-      ],
-      "total": 40,
-      "nePasAjouter": [
-        "SNP"
-      ],
-      "aVerifier": 1
-    }
-  },
-  {
     "id": "n-ajout-mu-choix-vl-non-due",
     "regle": "ajout-mu-choix-vl-non-due",
     "sens": "negatif",

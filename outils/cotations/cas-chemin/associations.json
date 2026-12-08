@@ -120,20 +120,21 @@
     }
   },
   {
-    "id": "n-exclusion-glqp012-g-enfant",
-    "regle": "exclusion-glqp012-g-enfant",
+    "id": "n-exclusion-glqp012-crd",
+    "regle": "exclusion-glqp012-crd",
     "sens": "negatif",
     "attenduDe": "moteur",
     "reponses": {
       "dateActe": "2026-03-02",
       "lieu": "cabinet",
-      "age": "0-5",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
       "actes": [
-        "spirometrie",
-        "examen-enfant"
+        "spirometrie"
       ],
       "spiroBpco": true,
-      "examenEnfant": "a-preciser"
+      "secteur": "s1"
     },
     "attendu": {
       "statut": "ok",
@@ -143,17 +144,13 @@
           "montant": 30
         },
         {
-          "code": "MEG",
-          "montant": 5
-        },
-        {
           "code": "GLQP012",
-          "montant": 38.8
+          "montant": 41.87
         }
       ],
-      "total": 73.8,
+      "total": 71.87,
       "nePasAjouter": [],
-      "aVerifier": 2
+      "aVerifier": 1
     }
   },
   {
@@ -2127,69 +2124,6 @@
         "JKGD004"
       ],
       "aVerifier": 2
-    }
-  },
-  {
-    "id": "p-exclusion-glqp012-crd-enfant",
-    "regle": "exclusion-glqp012-crd-enfant",
-    "sens": "positif",
-    "attenduDe": "moteur",
-    "reponses": {
-      "dateActe": "2026-03-02",
-      "age": "0-5",
-      "actes": [
-        "spirometrie",
-        "examen-enfant"
-      ],
-      "examenEnfant": "autre"
-    },
-    "attendu": {
-      "statut": "ok",
-      "lignes": [
-        {
-          "code": "GLQP012",
-          "montant": 38.8
-        }
-      ],
-      "total": 38.8,
-      "nePasAjouter": [
-        "COD",
-        "G",
-        "MEG"
-      ],
-      "aVerifier": 0
-    }
-  },
-  {
-    "id": "p-exclusion-glqp012-g-enfant",
-    "regle": "exclusion-glqp012-g-enfant",
-    "sens": "positif",
-    "attenduDe": "moteur",
-    "reponses": {
-      "dateActe": "2026-03-02",
-      "age": "0-5",
-      "actes": [
-        "spirometrie",
-        "examen-enfant"
-      ],
-      "spiroBpco": true,
-      "examenEnfant": "autre"
-    },
-    "attendu": {
-      "statut": "ok",
-      "lignes": [
-        {
-          "code": "GLQP012",
-          "montant": 38.8
-        }
-      ],
-      "total": 38.8,
-      "nePasAjouter": [
-        "COD",
-        "G",
-        "MEG"
-      ],
-      "aVerifier": 0
     }
   },
   {

@@ -66,6 +66,22 @@ const URGN = ['MN', 'MM', 'F'];
 const DEPL = ['MD', 'MDM', 'MDN', 'MDI', 'MDD'];
 /** « Non ajoutée : voir « À vérifier » » : un code qu'une seule lecture facture (M12). */
 const NON_AJOUTEE = /^Non ajoutée : voir « À vérifier »/;
+/**
+ * Les consultations complexes et très complexes de la base, avec qui ni SNP ni SHE (NGAP p. 26 ; tâche 7, ronde 1) : CCP
+ * (NGAP p. 32 et p. 80), COE (p. 80), MPH (p. 67, article 15.9, a), IMT (p. 83), VL et VSP (article 15.2.3, p. 43-44).
+ */
+const COMPLEXES = ['CCP', 'COE', 'MPH', 'IMT', 'VL', 'VSP'];
+/** Les tranches d'âge sous 26 ans : pas de dépistage de la BPCO (« plus de 40 ans », LAP p. 22, point 11 ; tâche 7, ronde 1). */
+const MOINS_DE_26 = ['0-5', '6-15', '16-25'];
+/** Les majorations de la visite qu'on compte avec elle par analogie, à domicile (P27 ; tâche 7, ronde 1). */
+const MAJ_VISITE = ['VRN', 'VRM', 'VRD', 'VRS', 'MHP', 'MVR'];
+/** Le code de chaque geste articulaire (carte § 3). */
+const CODE_DU_GESTE: Record<string, string> = {
+  'ponction membre-superieur': 'MZHB002', 'ponction membre-inferieur': 'NZHB002', 'evacuation membre-superieur': 'MZJB001',
+  'evacuation membre-inferieur': 'NZJB001', 'injection membre-superieur': 'MZLB001', 'injection membre-inferieur': 'NZLB001', 'injection rachis': 'LHLB001',
+};
+/** Le début de la raison hors champ d'un geste articulaire à domicile dans la bande (fiche `hors-champ.json`). */
+const RAISON_BANDE = /^Geste articulaire à domicile, qui vaut plus que VG seule/;
 
 // ——— Les tirages ———
 
@@ -128,7 +144,7 @@ function apparaitQuand(base: Base): Record<string, (e: Eff) => boolean> {
         (nuit(e) && !(['ouvre', 'samedi-matin'].includes(e.jour as string) && e.heure === '20-21')) ||
         (['ouvre', 'samedi-matin'].includes(e.jour as string) && e.heure === '20-21' && e.adresse === 'non')),
     frottisDepistage: (e) => a(e, 'frottis'), articulaireGeste: (e) => a(e, 'articulaire'), articulaireSiege: (e) => a(e, 'articulaire'),
-    diuGeste: (e) => a(e, 'diu'), implantGeste: (e) => a(e, 'implant'), plaie: (e) => a(e, 'suture'), spiroBpco: (e) => a(e, 'spirometrie'),
+    diuGeste: (e) => a(e, 'diu'), implantGeste: (e) => a(e, 'implant'), plaie: (e) => a(e, 'suture'), spiroBpco: (e) => a(e, 'spirometrie') && !MOINS_DE_26.includes(e.age as string),
     examenEnfant: (e) => a(e, 'examen-enfant'), hospitMotif: (e) => a(e, 'apres-hospit'), hospitDelai: (e) => a(e, 'apres-hospit'),
     dossier: (e) => a(e, 'dossier'), vlContexte: (e) => a(e, 'visite-longue'), imtAld: (e) => a(e, 'imt'), annonceMotif: (e) => a(e, 'annonce'),
     choixMajoration: (e) => e.justifiee === true && (e.mu === true || (e.urgence === true && (!nuit(e) || e.appel19h7h === true))),
@@ -160,6 +176,29 @@ export function controlerEcran(base: Base, r: Reponses, f: Fautes, aq = apparait
   return x;
 }
 
+/**
+ * Un geste articulaire à domicile, premier patient (tâche 7, ronde 1) : son code et son tarif, la visite des mêmes réponses sans
+ * le geste (VG et les majorations VRN, VRM, VRD, VRS, MHP ou MVR qu'elle porte, sur sa ligne ou en « Non ajoutée » : une lecture
+ * la facture alors), et si l'acte tombe dans la bande où l'ordre change selon la lecture, plus que VG seule et moins que VG avec ces
+ * majorations (P27 par analogie). `null` hors de ce contexte, ou quand la visite sans le geste n'est pas VG.
+ */
+export function bandeDuGeste(base: Base, e: Reponses): { acte: string; montant: number; visite: number; dans: boolean } | null {
+  if (e.lieu !== 'domicile' || e.rangDomicile !== 'premier' || !a(e, 'articulaire')) return null;
+  const acte = CODE_DU_GESTE[`${e.articulaireGeste} ${e.articulaireSiege}`];
+  const tarif = (c: string) => {
+    const code = base.codes.find((k) => k.code === c);
+    return code ? tarifDe(code, e.secteur as string, e.dateActe as string)?.montant : undefined;
+  };
+  const montant = acte ? tarif(acte) : undefined;
+  if (montant === undefined) return null;
+  const b = coter(base, { ...e, actes: (e.actes as string[]).filter((v) => v !== 'articulaire') });
+  const vg = b.lignes.find((l) => l.code === 'VG');
+  if (b.statut !== 'ok' || !vg) return null;
+  const portees = [...b.lignes.map((l) => l.code), ...b.nePasAjouter.filter((x) => NON_AJOUTEE.test(x.raison)).map((x) => x.code)];
+  const visite = [...new Set(portees.filter((c) => MAJ_VISITE.includes(c)))].reduce((s, c) => s + (tarif(c) ?? 0), vg.montant);
+  return { acte, montant, visite, dans: vg.montant < montant && montant < visite };
+}
+
 /** Les invariants de ligne écrits par les familles 4 à 6 et la tâche 6 (contrôle des écrans du scratchpad). */
 function lignesDesFamilles(base: Base, e: Eff, res: Resultat, faute: (sorte: string) => void): void {
   const NATURE = new Map(base.codes.map((c) => [c.code, c.nature]));
@@ -186,14 +225,20 @@ function lignesDesFamilles(base: Base, e: Eff, res: Resultat, faute: (sorte: str
   if ((has('IK') || has('IKM')) && gesteSeul && !(e.justifiee === true || e.mu === true || e.garde === true)) faute(`IK avec le geste seul, sans visite justifiée, MU ni garde : ${ligne}`);
   if (has('MOP') && !(e.age === '81-plus' && e.relation === 'sans-mt' && e.secteur === 's1')) faute(`MOP hors de 81 ans et plus, sans médecin traitant, secteur 1 : ${ligne}`);
   if ((has('IK') || has('IKM')) && n(CR) > 0 && e.justifiee !== true) faute(`IK en garde sans visite justifiée : ${ligne}`);
-  // P27 par analogie : jamais l'acte seul quand G et sa majoration le dépasseraient.
-  // (La MHP ne compte pas quand G porterait une majoration qui l'exclut, MN, MM ou F d'un acte urgent : tâche 7.)
-  const MAJ_ANALOGIE: Record<string, number> = { CRN: 42.5, CRM: 51.5, CRD: 26.5, CRS: 26.5, MHP: 5, MUT: 5, MCU: 15 };
-  const surLaCcam = res.nePasAjouter.filter((x) => x.raison.startsWith('Majoration de la NGAP : pas sur un acte CCAM')).map((x) => x.code);
-  const sansMhp = surLaCcam.some((x) => [...URGN, 'MDN', 'MDI', 'MDD', 'MD', ...CR, 'SNP', 'SHE', 'MRT'].includes(x));
-  const surG = surLaCcam.filter((x) => x in MAJ_ANALOGIE && !(x === 'MHP' && sansMhp)).reduce((s, x) => s + MAJ_ANALOGIE[x], 0);
+  // P27 par analogie : jamais l'acte seul quand G et la majoration qu'elle porterait le dépasseraient. Cette majoration se lit sur
+  // la cotation des mêmes réponses sans les actes de la CCAM (tâche 7, ronde 1 : la MHP compte pour un acte urgent la nuit demandé
+  // avant 19 h, où ni MN ni MM ne sont dues) ; et le « ? » de la MHP sort quand G la porterait, et alors seulement.
   const seul = res.lignes.filter((l) => [...GAGNE_G, 'GLQP012'].includes(l.code));
-  if (surG > 0 && seul.length === 1 && !has('G') && !has('DEQP003') && 30 + surG > seul[0].montant) faute(`P27 : l’acte seul alors que G et sa majoration le dépassent : ${ligne}`);
+  if (e.lieu === 'cabinet' && res.statut === 'ok' && seul.length === 1 && !has('G') && !has('DEQP003')) {
+    const sansActe = coter(base, { ...e, actes: ((e.actes as string[]) ?? []).filter((v) => !ACTES_CCAM.includes(v)) });
+    const g = sansActe.lignes.find((l) => l.code === 'G');
+    if (g) {
+      const surG = sansActe.lignes.filter((l) => ['CRN', 'CRM', 'CRD', 'CRS', 'MHP', 'MUT', 'MCU'].includes(l.code)).reduce((s, l) => s + l.montant, 0);
+      if (g.montant + surG > seul[0].montant) faute(`P27 : l’acte seul alors que G et sa majoration le dépassent : ${ligne}`);
+      const mhp = sansActe.lignes.some((l) => l.code === 'MHP');
+      if (mhp !== res.aVerifier.some((v) => v.question.includes('sans sa majoration MHP'))) faute(`P27 : « ? » de la MHP ${mhp ? 'absent quand G la porterait' : 'quand G ne la porterait pas'} : ${ligne}`);
+    }
+  }
   if (has('SNP') && e.adresse !== 'sas') faute('SNP sans le SAS');
   if ((has('SNP') || (has('SHE') && e.adresse === 'sas')) && ['associe', 'choisit', 'mt'].includes(e.relation as string)) faute(`SNP ou SHE pour associe, choisit ou mt : ${ligne}`);
   // Tâche 7, section 0 : la MD (ou la MDM) pour le patient du médecin, adressé par le SAS, visite justifiée faite plus de 24 h
@@ -211,6 +256,20 @@ function lignesDesFamilles(base: Base, e: Eff, res: Resultat, faute: (sorte: str
   if (['associe', 'choisit'].includes(e.relation as string) && res.nePasAjouter.some((x) => x.code === 'SNP' && x.raison.startsWith('Majoration de la NGAP')) && res.aVerifier.some((v) => /adressé par le SAS : la SNP exclut/.test(v.question))) {
     faute('« ? » de la SNP avec la raison de l’acte de la CCAM');
   }
+  // Tâche 7, ronde 1 : ni SNP ni SHE à côté d'une consultation complexe ou très complexe (« Les majorations SNP et SHE ne se
+  // cumulent pas avec : […] les consultations complexes et très complexes du champ des soins non programmés », NGAP p. 26), pour
+  // toutes les relations : ni sur la ligne, ni « Non ajoutée », ni le « ? » de l'associé ou du patient qui choisit le médecin.
+  if (COMPLEXES.some(has)) {
+    if (has('SNP') || has('SHE')) faute(`SNP ou SHE avec une consultation complexe ou très complexe : ${ligne}`);
+    if (res.nePasAjouter.some((x) => ['SNP', 'SHE'].includes(x.code) && NON_AJOUTEE.test(x.raison))) faute(`SNP ou SHE « Non ajoutée » avec une consultation complexe ou très complexe : ${ligne}`);
+    if (res.aVerifier.some((v) => /adressé par le SAS : la SNP exclut/.test(v.question))) faute(`« ? » de la SNP avec une consultation complexe ou très complexe : ${ligne}`);
+  }
+  // Tâche 7, ronde 1 : la spirométrie ne se cumule avec G qu'au dépistage de la BPCO, « plus de 40 ans » (LAP p. 22, point 11) :
+  // jamais avant 26 ans.
+  if (has('G') && has('GLQP012') && (e.spiroBpco !== true || MOINS_DE_26.includes(e.age as string))) faute(`spirométrie avec G hors du dépistage de la BPCO, ou avant 26 ans : ${ligne}`);
+  // Tâche 7, ronde 1 : un geste articulaire à domicile qui vaut plus que VG seule et moins que VG et la majoration qu'elle porterait
+  // n'est jamais sur une ligne (l'ordre change selon la lecture : non couvert).
+  if (e.lieu === 'domicile' && GESTES_ARTICULAIRES.some(has) && bandeDuGeste(base, e)?.dans) faute(`geste articulaire à domicile entre VG seule et VG avec sa majoration : ${ligne}`);
   // Tâche 7, section 0 : les « ? » de la MOP réservée au secteur 1 ne sortent qu'en secteur 1.
   if (res.aVerifier.some((v) => /réservée au secteur 1 et à l’OPTAM/.test(v.question)) && e.secteur !== 's1') faute('« ? » de la MOP hors du secteur 1');
   if ((has('MIS') || has('PIV')) && e.secteur !== 's1') faute('MIS ou PIV hors secteur 1');
@@ -456,6 +515,11 @@ export function controlerM12Domicile(base: Base, n: number, graine: number, f: F
       else if (q.type === 'actes') r[q.id] = ['articulaire', ...optionsDe(base, q.id).filter((v) => v !== 'articulaire' && h() < 0.03)];
     }
     const x = coter(base, r);
+    // Tâche 7, ronde 1 : dans la bande (plus que VG seule, moins que VG et sa majoration), aucune ligne ; la raison de la bande
+    // seulement dans la bande.
+    const bd = bandeDuGeste(base, reponsesEffectives(base, r));
+    if (bd?.dans && x.lignes.length > 0) noter(f, `geste dans la bande, sur une ligne : ${bd.acte} (${bd.montant}) entre VG et ${bd.visite}`, r);
+    if (!bd?.dans && x.aVerifier.some((v) => RAISON_BANDE.test(v.question))) noter(f, `raison de la bande hors de la bande : ${bd ? `${bd.acte} (${bd.montant}), visite ${bd.visite}` : 'sans visite VG'}`, r);
     if (x.statut !== 'ok') continue;
     const b = coter(base, { ...r, actes: (r.actes as string[]).filter((v) => v !== 'articulaire') });
     if (b.statut !== 'ok') continue;
@@ -513,7 +577,7 @@ export function controlerM12Quatrevingts(base: Base, n: number, graine: number, 
 export const LECTURES_RELUES: Record<string, { codes: string[]; raison: string }> = {
   'verification-articulaire-visite': {
     codes: ['VG', 'MD', 'MDM', 'MDN', 'MDI', 'MDD', 'MHP', 'MN', 'MM', 'F', 'IK'],
-    raison: 'geste articulaire à domicile : la ligne porte la visite et ce qu’elle ouvre quand elle vaut au moins l’acte (les deux lectures la facturent alors), sinon l’acte seul et les IK que la visite ouvre aussi (famille 6 ; contrôle M12 à domicile)',
+    raison: 'geste articulaire à domicile : la ligne porte la visite et ce qu’elle ouvre quand VG seule vaut au moins l’acte (les deux lectures la facturent alors) ; l’acte seul et les IK que la visite ouvre aussi quand il vaut plus que VG et les majorations VRN, VRM, VRD, VRS, MHP ou MVR qu’elle porterait ; entre les deux, l’ordre change selon la lecture : non couvert, sans ligne (famille 6 ; tâche 7, ronde 1 ; contrôle M12 à domicile)',
   },
   'verification-gl1-80-ans': { codes: ['MSH', 'MIC'], raison: 'P11 : la GL1 est contestée ; G et la MSH ou la MIC, quand elles sont dues, le sont dans les deux lectures (famille 6)' },
   'verification-gl3-80-ans': { codes: ['MPH'], raison: 'P11, P12 : la GL3 est contestée ; la MPH du dossier APA est due dans les deux lectures (famille 6)' },
@@ -570,8 +634,9 @@ export function lecturesPerimees(base: Base): string[] {
 
 /**
  * P27 par analogie (relecture de la tâche 6) : pour chaque contexte de majoration, chaque acte qui l'emporte sur G seule et
- * chaque secteur, l'outil rend l'acte seul si l'acte vaut au moins G et la majoration, et « hors champ » sinon. 11 contextes ×
- * 14 actes × 2 secteurs = 308 combinaisons.
+ * chaque secteur, l'outil rend l'acte seul si l'acte vaut au moins G et la majoration, et « hors champ » sinon ; quand G porterait
+ * la MHP, l'acte seul a le « ? » de la MHP, sinon jamais (tâche 7, ronde 1). 13 contextes × 14 actes × 2 secteurs = 364
+ * combinaisons.
  */
 export function controlerP27(base: Base, f: Fautes): number {
   const tarif = (c: string, s: string) => {
@@ -599,6 +664,9 @@ export function controlerP27(base: Base, f: Fautes): number {
     ['MUT', 5, { jour: 'ouvre', heure: 'jour', relation: 'mt', plus: 'adressage-4j' }],
     ['MUT samedi', 5, { jour: 'samedi-aprem', heure: 'jour', garde: false, relation: 'mt', plus: 'adressage-4j' }],
     ['MCU', 15, { jour: 'ouvre', heure: 'jour', relation: 'sans-mt', sollicite4j: true }],
+    // Tâche 7, ronde 1 : G porterait F ou MN (« en sus des honoraires »), qui excluent la MHP : l'acte seul, sans le « ? » de la MHP.
+    ['F', 0, { jour: 'dimanche-ferie', heure: 'jour', garde: false, urgence: true }],
+    ['MN', 0, { jour: 'ouvre', heure: '21-24', garde: false, urgence: true, appel19h7h: true }],
   ];
   let n = 0;
   for (const [nom, maj, ctx] of CTX) {
@@ -613,6 +681,9 @@ export function controlerP27(base: Base, f: Fautes): number {
         const attendu = 30 + maj > tarif(code, s) ? 'hors-champ' : 'ok';
         const lignes = res.lignes.map((l) => l.code).join('+');
         if (res.statut !== attendu || (attendu === 'ok' && lignes !== code)) noter(f, `P27 ${nom} ${code} ${s} : ${res.statut} ${lignes}, attendu ${attendu}`, r);
+        // Le « ? » de la MHP (« sans sa majoration MHP ») quand G la porterait, et seulement alors (tâche 7, ronde 1).
+        const mhp = nom.startsWith('MHP');
+        if (res.statut === 'ok' && mhp !== res.aVerifier.some((v) => v.question.includes('sans sa majoration MHP'))) noter(f, `P27 ${nom} ${code} ${s} : « ? » de la MHP ${mhp ? 'absent' : 'présent'}`, r);
       }
     }
   }

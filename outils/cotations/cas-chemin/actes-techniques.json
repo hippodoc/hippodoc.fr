@@ -1,36 +1,5 @@
 [
   {
-    "id": "p-ajout-lhlb001-domicile",
-    "regle": "ajout-lhlb001-domicile",
-    "sens": "positif",
-    "attenduDe": "moteur",
-    "reponses": {
-      "dateActe": "2026-03-02",
-      "lieu": "domicile",
-      "rangDomicile": "premier",
-      "actes": [
-        "articulaire"
-      ],
-      "articulaireGeste": "injection",
-      "articulaireSiege": "rachis"
-    },
-    "attendu": {
-      "statut": "ok",
-      "lignes": [
-        {
-          "code": "LHLB001",
-          "montant": 35.7
-        }
-      ],
-      "total": 35.7,
-      "nePasAjouter": [
-        "ID",
-        "VG"
-      ],
-      "aVerifier": 2
-    }
-  },
-  {
     "id": "p-ajout-m-qaja002",
     "regle": "ajout-m-qaja002",
     "sens": "positif",
