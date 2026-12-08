@@ -5423,7 +5423,7 @@
           }
         ]
       },
-      "raison": "Visite justifiée la nuit, demande reçue hors de 19 h à 7 h : la majoration de déplacement de nuit (MDN, MDI) vaut « dans les conditions prévues au deuxième alinéa de l’article 14 », celles de l’appel entre 19 h et 7 h (NGAP, article 14.2) ; le texte ne dit pas si la MD de jour reste due. S’il l’est, elle exclut la MHP (convention, article 50-2). L’outil garde la MHP.",
+      "raison": "Visite justifiée la nuit, demande reçue hors de 19 h à 7 h : deux lectures. La majoration de déplacement de nuit (MDN, MDI) vaut « dans les conditions prévues au deuxième alinéa de l’article 14 », celles de l’appel entre 19 h et 7 h (NGAP, article 14.2). A : la MD de jour reste due (avec les IK qu’elle ouvre), et elle exclut la MHP (convention, article 50-2). B : pas de majoration de déplacement, et la MHP des visites non régulées (NGAP, article 22-4). La ligne porte la visite, que les deux lectures facturent ; la MD et la MHP sont en « Ne pas ajouter ».",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -5431,6 +5431,126 @@
         "ameli-ngap-p-24-art-14-nuit",
         "jo-convention-2024-06-04-p-80-art-50-2-mhp",
         "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-md-appel-nuit-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-appel-nuit-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit"
       ]
     },
     {
@@ -5498,7 +5618,7 @@
           }
         ]
       },
-      "raison": "Visite justifiée la nuit, demande reçue hors de 19 h à 7 h : la majoration de déplacement de nuit (MDN, MDI) vaut « dans les conditions prévues au deuxième alinéa de l’article 14 », celles de l’appel entre 19 h et 7 h (NGAP, article 14.2) ; le texte ne dit pas si la MD de jour reste due. S’il l’est, elle exclut la MHP (convention, article 50-2). L’outil garde la MHP.",
+      "raison": "Visite justifiée la nuit, demande reçue hors de 19 h à 7 h : deux lectures. La majoration de déplacement de nuit (MDN, MDI) vaut « dans les conditions prévues au deuxième alinéa de l’article 14 », celles de l’appel entre 19 h et 7 h (NGAP, article 14.2). A : la MD de jour reste due (avec les IK qu’elle ouvre), et elle exclut la MHP (convention, article 50-2). B : pas de majoration de déplacement, et la MHP des visites non régulées (NGAP, article 22-4). La ligne porte la visite, que les deux lectures facturent ; la MD et la MHP sont en « Ne pas ajouter ».",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -5506,6 +5626,158 @@
         "ameli-ngap-p-24-art-14-nuit",
         "jo-convention-2024-06-04-p-80-art-50-2-mhp",
         "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-md-appel-nuit",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-appel-nuit",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit"
       ]
     },
     {
@@ -5552,7 +5824,7 @@
           }
         ]
       },
-      "raison": "Visite justifiée la nuit, demande reçue hors de 19 h à 7 h : la majoration de déplacement de nuit (MDN, MDI) vaut « dans les conditions prévues au deuxième alinéa de l’article 14 », celles de l’appel entre 19 h et 7 h (NGAP, article 14.2) ; le texte ne dit pas si la MD de jour reste due. S’il l’est, elle exclut la MHP (convention, article 50-2). L’outil garde la MHP.",
+      "raison": "Visite justifiée la nuit, demande reçue hors de 19 h à 7 h : deux lectures. La majoration de déplacement de nuit (MDN, MDI) vaut « dans les conditions prévues au deuxième alinéa de l’article 14 », celles de l’appel entre 19 h et 7 h (NGAP, article 14.2). A : la MD de jour reste due (avec les IK qu’elle ouvre), et elle exclut la MHP (convention, article 50-2). B : pas de majoration de déplacement, et la MHP des visites non régulées (NGAP, article 22-4). La ligne porte la visite, que les deux lectures facturent ; la MD et la MHP sont en « Ne pas ajouter ».",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -5560,6 +5832,116 @@
         "ameli-ngap-p-24-art-14-nuit",
         "jo-convention-2024-06-04-p-80-art-50-2-mhp",
         "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-md-appel-nuit-milieu",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-appel-nuit-milieu",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit"
       ]
     },
     {

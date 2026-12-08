@@ -5014,7 +5014,7 @@
           }
         ]
       },
-      "raison": "Distance aller comptée depuis ton cabinet (si tu remplaces : celui du remplacé, lecture à confirmer), retour supposé égal. Si un généraliste exerce plus près du patient, la caisse ne rembourse pas plus que l’indemnité calculée pour lui, sauf pour le médecin traitant, dans la limite de 10 km en zone urbaine et de 30 km en zone rurale (NGAP, article 13 C).",
+      "raison": "Distance aller comptée depuis ton cabinet, retour supposé égal. Si tu remplaces : depuis le cabinet du remplacé (« Il adopte la situation du remplacé », convention, article 10-4) ou depuis ton propre domicile professionnel ; le texte se lit des deux façons, et l’outil compte la distance que tu saisis : la plus courte des deux, que les deux lectures remboursent. Si un généraliste exerce plus près du patient, la caisse ne rembourse pas plus que l’indemnité calculée pour lui, sauf pour le médecin traitant, dans la limite de 10 km en zone urbaine et de 30 km en zone rurale (NGAP, article 13 C).",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -5037,7 +5037,7 @@
           }
         ]
       },
-      "raison": "Distance aller comptée depuis ton cabinet (si tu remplaces : celui du remplacé, lecture à confirmer), retour supposé égal. Si un généraliste exerce plus près du patient, la caisse ne rembourse pas plus que l’indemnité calculée pour lui, sauf pour le médecin traitant, dans la limite de 10 km en zone urbaine et de 30 km en zone rurale (NGAP, article 13 C). Ton cabinet ou le domicile du patient est en zone de montagne, et le trajet est compté en plaine : le texte ne dit pas quel point du trajet compte.",
+      "raison": "Distance aller comptée depuis ton cabinet, retour supposé égal. Si tu remplaces : depuis le cabinet du remplacé (« Il adopte la situation du remplacé », convention, article 10-4) ou depuis ton propre domicile professionnel ; le texte se lit des deux façons, et l’outil compte la distance que tu saisis : la plus courte des deux, que les deux lectures remboursent. Si un généraliste exerce plus près du patient, la caisse ne rembourse pas plus que l’indemnité calculée pour lui, sauf pour le médecin traitant, dans la limite de 10 km en zone urbaine et de 30 km en zone rurale (NGAP, article 13 C). Ton cabinet ou le domicile du patient est en zone de montagne, et le trajet est compté en plaine : le texte ne dit pas quel point du trajet compte.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [

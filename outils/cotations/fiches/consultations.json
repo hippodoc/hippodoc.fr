@@ -251,8 +251,37 @@
       "id": "base-g-cabinet",
       "type": "base",
       "si": {
-        "q": "lieu",
-        "egal": "cabinet"
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "dossier"
+                },
+                {
+                  "q": "dossier",
+                  "egal": "apa"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "80",
+                    "81-plus"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
       },
       "code": "G",
       "raison": "Consultation au cabinet",
@@ -261,7 +290,9 @@
       "sources": [
         "ameli-ngap-p-226-annexe-2-g",
         "jo-decision-uncam-2024-10-29-art-6-ii-g-vg",
-        "jo-convention-2024-06-04-p-122-art-74-reference"
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-69-art-15-9-a-mph-3",
+        "jo-decision-uncam-2024-10-29-art-7-viii-c"
       ]
     },
     {
@@ -358,10 +389,7 @@
               },
               {
                 "q": "age",
-                "dans": [
-                  "80",
-                  "81-plus"
-                ]
+                "egal": "81-plus"
               }
             ]
           }
@@ -1680,46 +1708,6 @@
       "sources": [
         "jo-decision-uncam-2024-10-29-art-7-viii-b",
         "ameli-memo-facturation-mg-p-6-gl2"
-      ]
-    },
-    {
-      "id": "verification-gl-80-ans",
-      "type": "verification",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "dans": [
-              "cabinet",
-              "domicile",
-              "teleconsultation"
-            ]
-          },
-          {
-            "q": "age",
-            "egal": "80"
-          },
-          {
-            "un": [
-              {
-                "ligne": "GL1"
-              },
-              {
-                "ligne": "GL2"
-              },
-              {
-                "ligne": "GL3"
-              }
-            ]
-          }
-        ]
-      },
-      "raison": "« Plus de 80 ans » : dès 80 ans, comme le lit le mémo d'ameli (« 80 ans ou plus »), ou à partir de 81 ans ? Le texte se lit des deux façons.",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "jo-decision-uncam-2024-10-29-art-7-viii",
-        "ameli-memo-facturation-mg-p-6-gl1"
       ]
     },
     {
@@ -3382,6 +3370,565 @@
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-31-art-14-8"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-gl1-80-ans",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "egal": "80"
+          },
+          {
+            "q": "hospitDelai",
+            "dans": [
+              "30j",
+              "45j"
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "hospitMotif",
+                "egal": "autre"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "45j"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "GL1",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "jo-decision-uncam-2024-10-29-art-7-viii-a",
+        "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-gl1-80-ans-msh-mic",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "egal": "80"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "30j"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "insuffisance-cardiaque"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "secteur",
+                "egal": "s1"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "GL1",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "jo-decision-uncam-2024-10-29-art-7-viii-a",
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-ngap-p-51-art-15-5-c2s"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-gl1-80-ans-sans-msh-mic",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "egal": "80"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "30j"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "insuffisance-cardiaque"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          },
+          {
+            "q": "c2s",
+            "egal": false
+          }
+        ]
+      },
+      "code": "GL1",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "jo-decision-uncam-2024-10-29-art-7-viii-a",
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-ngap-p-51-art-15-5-c2s"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-gl2-80-ans",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "deprescription"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "egal": "80"
+          }
+        ]
+      },
+      "code": "GL2",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "jo-decision-uncam-2024-10-29-art-7-viii-b",
+        "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-gl3-80-ans",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "dossier",
+                "egal": "apa"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "GL3",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "jo-decision-uncam-2024-10-29-art-7-viii-c",
+        "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "verification-gl1-80-ans",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              },
+              {
+                "q": "hospitDelai",
+                "dans": [
+                  "30j",
+                  "45j"
+                ]
+              },
+              {
+                "un": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "autre"
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "severe"
+                      },
+                      {
+                        "q": "hospitDelai",
+                        "egal": "45j"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "severe"
+                      },
+                      {
+                        "q": "hospitDelai",
+                        "egal": "30j"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "insuffisance-cardiaque"
+                      },
+                      {
+                        "q": "hospitDelai",
+                        "dans": [
+                          "30j",
+                          "45j"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "un": [
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "secteur",
+                        "egal": "s2"
+                      },
+                      {
+                        "q": "c2s",
+                        "egal": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "severe"
+                      },
+                      {
+                        "q": "hospitDelai",
+                        "egal": "30j"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "insuffisance-cardiaque"
+                      },
+                      {
+                        "q": "hospitDelai",
+                        "dans": [
+                          "30j",
+                          "45j"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s2"
+              },
+              {
+                "q": "c2s",
+                "egal": false
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81 : la GL1 vaut pour un patient « de plus de 80 ans » : dès 80 ans, comme le lit le mémo d’ameli (« 80 ans ou plus »), ou à partir de 81 ans ? Le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte la consultation G (avec la MSH ou la MIC, quand elles sont dues), que les deux lectures facturent.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1"
+      ]
+    },
+    {
+      "id": "verification-gl2-80-ans",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "deprescription"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "egal": "80"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81 : la GL2 vaut pour un patient « de plus de 80 ans » : dès 80 ans, comme le lit le mémo d’ameli (« 80 ans ou plus »), ou à partir de 81 ans ? Le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte la consultation G, que les deux lectures facturent.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1"
+      ]
+    },
+    {
+      "id": "verification-gl3-80-ans",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "dossier",
+                "egal": "apa"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81 : la GL3 vaut pour un patient « de plus de 80 ans » : dès 80 ans, comme le lit le mémo d’ameli (« 80 ans ou plus »), ou à partir de 81 ans ? Le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte la MPH du dossier APA, que les deux lectures facturent.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1"
       ]
     }
   ]

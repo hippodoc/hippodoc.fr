@@ -73173,10 +73173,7 @@
                   },
                   {
                     "q": "age",
-                    "dans": [
-                      "80",
-                      "81-plus"
-                    ]
+                    "egal": "81-plus"
                   },
                   {
                     "un": [
@@ -74007,6 +74004,1070 @@
       "sources": [
         "ameli-ngap-p-40-art-14-9-6-derogation",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "hors-champ-gl1-80-ans-ecg",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "autre"
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "45j"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "30j"
+                          }
+                        ]
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "insuffisance-cardiaque"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "dans": [
+                              "30j",
+                              "45j"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL1 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL1, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl1-80-ans-frottis",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "autre"
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "45j"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "30j"
+                          }
+                        ]
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "insuffisance-cardiaque"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "dans": [
+                              "30j",
+                              "45j"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "frottis"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL1 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL1, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl1-80-ans-articulaire",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "autre"
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "45j"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "30j"
+                          }
+                        ]
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "insuffisance-cardiaque"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "dans": [
+                              "30j",
+                              "45j"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "articulaire"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL1 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL1, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl1-80-ans-diu",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "autre"
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "45j"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "30j"
+                          }
+                        ]
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "insuffisance-cardiaque"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "dans": [
+                              "30j",
+                              "45j"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "non": {
+                  "q": "diuGeste",
+                  "egal": "ablation-simple"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL1 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL1, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl1-80-ans-biopsie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "autre"
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "45j"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "30j"
+                          }
+                        ]
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "insuffisance-cardiaque"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "dans": [
+                              "30j",
+                              "45j"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "biopsie"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL1 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL1, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl1-80-ans-spirometrie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "autre"
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "45j"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "30j"
+                          }
+                        ]
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "insuffisance-cardiaque"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "dans": [
+                              "30j",
+                              "45j"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL1 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL1, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl2-80-ans-ecg",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL2 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL2, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl2-80-ans-frottis",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "frottis"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL2 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL2, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl2-80-ans-articulaire",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "articulaire"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL2 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL2, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl2-80-ans-diu",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "non": {
+                  "q": "diuGeste",
+                  "egal": "ablation-simple"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL2 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL2, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl2-80-ans-biopsie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "biopsie"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL2 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL2, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl2-80-ans-spirometrie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL2 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL2, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
       ]
     },
     {

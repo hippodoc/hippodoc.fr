@@ -2916,10 +2916,7 @@
           },
           {
             "q": "age",
-            "dans": [
-              "80",
-              "81-plus"
-            ]
+            "egal": "81-plus"
           },
           {
             "un": [
@@ -5450,32 +5447,6 @@
       "sources": [
         "ameli-ngap-p-36-art-14-9-4-hors-presence",
         "ameli-ngap-p-39-art-14-9-6-dossier"
-      ]
-    },
-    {
-      "id": "verification-rqd-cumul",
-      "type": "verification",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "dans": [
-              "cabinet",
-              "domicile",
-              "teleconsultation"
-            ]
-          },
-          {
-            "ligne": "RQD"
-          }
-        ]
-      },
-      "raison": "RQD avec la consultation, la visite ou la téléconsultation : la NGAP permet de facturer la demande « en complément de l’acte durant lequel le consentement du patient a été recueilli », « par dérogation à l’article 11 B » (article 14.9.6) ; l’article 11 A, celui des consultations, n’est pas nommé. L’outil suit la phrase : à confirmer.",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-40-art-14-9-6-derogation",
-        "ameli-ngap-p-15-art-11-a"
       ]
     },
     {

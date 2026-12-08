@@ -936,8 +936,10 @@ export const BASE: Base = {
       "libelle": "Ton cabinet et la résidence du patient sont-ils dans la même agglomération, ou à moins de 2 km (1 km en montagne) ?",
       "type": "oui-non",
       "defaut": true,
+      "aide": "Remplaçant : le texte compte depuis le « domicile professionnel » ; celui du médecin que tu remplaces, ou le tien : il se lit des deux façons. Réponds pour le plus proche des deux du patient.",
       "sources": [
-        "ameli-ngap-p-19-art-13-c"
+        "ameli-ngap-p-19-art-13-c",
+        "jo-convention-2024-06-04-p-9-art-10-4"
       ]
     },
     {
@@ -958,9 +960,10 @@ export const BASE: Base = {
       "min": 0,
       "max": 300,
       "defaut": 0,
-      "aide": "En kilomètres entiers, arrondis à l'unité inférieure.",
+      "aide": "En kilomètres entiers, arrondis à l'unité inférieure. Remplaçant : depuis le cabinet du médecin que tu remplaces, ou depuis ton propre domicile professionnel : le texte se lit des deux façons ; compte depuis le plus proche des deux.",
       "sources": [
-        "ameli-ngap-p-19-art-13-c-1"
+        "ameli-ngap-p-19-art-13-c-1",
+        "jo-convention-2024-06-04-p-9-art-10-4"
       ]
     },
     {
@@ -17547,8 +17550,37 @@ export const BASE: Base = {
       "id": "base-g-cabinet",
       "type": "base",
       "si": {
-        "q": "lieu",
-        "egal": "cabinet"
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "dossier"
+                },
+                {
+                  "q": "dossier",
+                  "egal": "apa"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "80",
+                    "81-plus"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
       },
       "code": "G",
       "raison": "Consultation au cabinet",
@@ -17557,7 +17589,9 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-226-annexe-2-g",
         "jo-decision-uncam-2024-10-29-art-6-ii-g-vg",
-        "jo-convention-2024-06-04-p-122-art-74-reference"
+        "jo-convention-2024-06-04-p-122-art-74-reference",
+        "ameli-ngap-p-69-art-15-9-a-mph-3",
+        "jo-decision-uncam-2024-10-29-art-7-viii-c"
       ]
     },
     {
@@ -17605,10 +17639,7 @@ export const BASE: Base = {
           },
           {
             "q": "age",
-            "dans": [
-              "80",
-              "81-plus"
-            ]
+            "egal": "81-plus"
           },
           {
             "un": [
@@ -17698,10 +17729,7 @@ export const BASE: Base = {
               },
               {
                 "q": "age",
-                "dans": [
-                  "80",
-                  "81-plus"
-                ]
+                "egal": "81-plus"
               }
             ]
           }
@@ -89222,10 +89250,7 @@ export const BASE: Base = {
                   },
                   {
                     "q": "age",
-                    "dans": [
-                      "80",
-                      "81-plus"
-                    ]
+                    "egal": "81-plus"
                   },
                   {
                     "un": [
@@ -89615,6 +89640,808 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "hors-champ-gl1-80-ans-articulaire",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "autre"
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "45j"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "30j"
+                          }
+                        ]
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "insuffisance-cardiaque"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "dans": [
+                              "30j",
+                              "45j"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "articulaire"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL1 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL1, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl1-80-ans-biopsie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "autre"
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "45j"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "30j"
+                          }
+                        ]
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "insuffisance-cardiaque"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "dans": [
+                              "30j",
+                              "45j"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "biopsie"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL1 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL1, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl1-80-ans-diu",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "autre"
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "45j"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "30j"
+                          }
+                        ]
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "insuffisance-cardiaque"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "dans": [
+                              "30j",
+                              "45j"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "non": {
+                  "q": "diuGeste",
+                  "egal": "ablation-simple"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL1 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL1, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl1-80-ans-ecg",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "autre"
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "45j"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "30j"
+                          }
+                        ]
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "insuffisance-cardiaque"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "dans": [
+                              "30j",
+                              "45j"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL1 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL1, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl1-80-ans-frottis",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "autre"
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "45j"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "30j"
+                          }
+                        ]
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "insuffisance-cardiaque"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "dans": [
+                              "30j",
+                              "45j"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "frottis"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL1 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL1, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl1-80-ans-spirometrie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "autre"
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "45j"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "cabinet"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "apres-hospit"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "egal": "80"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "severe"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "egal": "30j"
+                          }
+                        ]
+                      },
+                      {
+                        "tous": [
+                          {
+                            "q": "hospitMotif",
+                            "egal": "insuffisance-cardiaque"
+                          },
+                          {
+                            "q": "hospitDelai",
+                            "dans": [
+                              "30j",
+                              "45j"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL1 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL1, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
       "id": "hors-champ-gl1-domicile",
       "type": "hors-champ",
       "si": {
@@ -89993,6 +90820,268 @@ export const BASE: Base = {
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ccam-livres-1-3-p-114-art-iii-4-vi-art-11-a"
+      ]
+    },
+    {
+      "id": "hors-champ-gl2-80-ans-articulaire",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "articulaire"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL2 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL2, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl2-80-ans-biopsie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "biopsie"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL2 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL2, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl2-80-ans-diu",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "non": {
+                  "q": "diuGeste",
+                  "egal": "ablation-simple"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL2 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL2, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl2-80-ans-ecg",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL2 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL2, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl2-80-ans-frottis",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "frottis"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL2 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL2, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-gl2-80-ans-spirometrie",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81, consultation longue GL2 et acte technique : deux lectures de « plus de 80 ans ». A, dès 80 ans : la GL2, qui n’est pas la consultation de référence ; seul l’acte le plus élevé est noté (NGAP, article 11 A). B, à partir de 81 ans : la consultation G, consultation de référence, et l’acte avec elle (CCAM, livre III, article III-3, A). Les deux lignes n’ont pas de part commune que l’outil sache calculer. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ngap-p-15-art-11-a",
+        "jo-convention-2024-06-04-p-122-art-74-reference"
       ]
     },
     {
@@ -93906,6 +94995,227 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-gl1-80-ans",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "egal": "80"
+          },
+          {
+            "q": "hospitDelai",
+            "dans": [
+              "30j",
+              "45j"
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "hospitMotif",
+                "egal": "autre"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "45j"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "GL1",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "jo-decision-uncam-2024-10-29-art-7-viii-a",
+        "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-gl1-80-ans-msh-mic",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "egal": "80"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "30j"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "insuffisance-cardiaque"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "secteur",
+                "egal": "s1"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "secteur",
+                    "egal": "s2"
+                  },
+                  {
+                    "q": "c2s",
+                    "egal": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "GL1",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "jo-decision-uncam-2024-10-29-art-7-viii-a",
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-ngap-p-51-art-15-5-c2s"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-gl1-80-ans-sans-msh-mic",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "egal": "80"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "severe"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "egal": "30j"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "insuffisance-cardiaque"
+                  },
+                  {
+                    "q": "hospitDelai",
+                    "dans": [
+                      "30j",
+                      "45j"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          },
+          {
+            "q": "c2s",
+            "egal": false
+          }
+        ]
+      },
+      "code": "GL1",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "jo-decision-uncam-2024-10-29-art-7-viii-a",
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-ngap-p-51-art-15-5-c2s"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-gl1-hors-conditions",
       "type": "ne-pas-ajouter",
       "si": {
@@ -93987,6 +95297,40 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-gl2-80-ans",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "deprescription"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "egal": "80"
+          }
+        ]
+      },
+      "code": "GL2",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "jo-decision-uncam-2024-10-29-art-7-viii-b",
+        "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-gl2-moins-de-80-ans",
       "type": "ne-pas-ajouter",
       "si": {
@@ -94056,6 +95400,48 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "jo-decision-uncam-2024-10-29-art-7-viii-b"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-gl3-80-ans",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "dossier",
+                "egal": "apa"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "GL3",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1",
+        "jo-decision-uncam-2024-10-29-art-7-viii-c",
+        "jo-decision-uncam-2024-10-29-art-7-viii"
       ]
     },
     {
@@ -96943,6 +98329,197 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-md-appel-nuit",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-md-appel-nuit-milieu",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-md-appel-nuit-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-md-etablissement-au-dela",
       "type": "ne-pas-ajouter",
       "si": {
@@ -97172,6 +98749,197 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-90-91-art-22-3-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-appel-nuit",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "6-8"
+                ]
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "egal": "20-21"
+                    }
+                  ]
+                }
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-appel-nuit-milieu",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "heure",
+                "egal": "0-6"
+              },
+              {
+                "non": {
+                  "q": "jour",
+                  "egal": "dimanche-ferie"
+                }
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mhp-appel-nuit-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          }
+        ]
+      },
+      "code": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+        "ameli-ngap-p-29-art-14-2-1",
+        "ameli-ngap-p-24-art-14-nuit"
       ]
     },
     {
@@ -101286,46 +103054,6 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "verification-gl-80-ans",
-      "type": "verification",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "dans": [
-              "cabinet",
-              "domicile",
-              "teleconsultation"
-            ]
-          },
-          {
-            "q": "age",
-            "egal": "80"
-          },
-          {
-            "un": [
-              {
-                "ligne": "GL1"
-              },
-              {
-                "ligne": "GL2"
-              },
-              {
-                "ligne": "GL3"
-              }
-            ]
-          }
-        ]
-      },
-      "raison": "« Plus de 80 ans » : dès 80 ans, comme le lit le mémo d'ameli (« 80 ans ou plus »), ou à partir de 81 ans ? Le texte se lit des deux façons.",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "jo-decision-uncam-2024-10-29-art-7-viii",
-        "ameli-memo-facturation-mg-p-6-gl1"
-      ]
-    },
-    {
       "id": "verification-gl-teleconsultation",
       "type": "verification",
       "si": {
@@ -101400,6 +103128,198 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-gl1-80-ans",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              },
+              {
+                "q": "hospitDelai",
+                "dans": [
+                  "30j",
+                  "45j"
+                ]
+              },
+              {
+                "un": [
+                  {
+                    "q": "hospitMotif",
+                    "egal": "autre"
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "severe"
+                      },
+                      {
+                        "q": "hospitDelai",
+                        "egal": "45j"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "severe"
+                      },
+                      {
+                        "q": "hospitDelai",
+                        "egal": "30j"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "insuffisance-cardiaque"
+                      },
+                      {
+                        "q": "hospitDelai",
+                        "dans": [
+                          "30j",
+                          "45j"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "un": [
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "secteur",
+                        "egal": "s2"
+                      },
+                      {
+                        "q": "c2s",
+                        "egal": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "severe"
+                      },
+                      {
+                        "q": "hospitDelai",
+                        "egal": "30j"
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "hospitMotif",
+                        "egal": "insuffisance-cardiaque"
+                      },
+                      {
+                        "q": "hospitDelai",
+                        "dans": [
+                          "30j",
+                          "45j"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "secteur",
+                "egal": "s2"
+              },
+              {
+                "q": "c2s",
+                "egal": false
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81 : la GL1 vaut pour un patient « de plus de 80 ans » : dès 80 ans, comme le lit le mémo d’ameli (« 80 ans ou plus »), ou à partir de 81 ans ? Le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte la consultation G (avec la MSH ou la MIC, quand elles sont dues), que les deux lectures facturent.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1"
+      ]
+    },
+    {
       "id": "verification-gl1-un-par-sejour",
       "type": "verification",
       "si": {
@@ -101410,6 +103330,37 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "jo-decision-uncam-2024-10-29-art-7-viii-a"
+      ]
+    },
+    {
+      "id": "verification-gl2-80-ans",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "deprescription"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "egal": "80"
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81 : la GL2 vaut pour un patient « de plus de 80 ans » : dès 80 ans, comme le lit le mémo d’ameli (« 80 ans ou plus »), ou à partir de 81 ans ? Le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte la consultation G, que les deux lectures facturent.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1"
       ]
     },
     {
@@ -101468,6 +103419,45 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "jo-decision-uncam-2024-10-29-art-7-viii-b"
+      ]
+    },
+    {
+      "id": "verification-gl3-80-ans",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "dossier",
+                "egal": "apa"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "q": "age",
+                "egal": "80"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "80 ans, pas encore 81 : la GL3 vaut pour un patient « de plus de 80 ans » : dès 80 ans, comme le lit le mémo d’ameli (« 80 ans ou plus »), ou à partir de 81 ans ? Le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte la MPH du dossier APA, que les deux lectures facturent.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-decision-uncam-2024-10-29-art-7-viii",
+        "ameli-memo-facturation-mg-p-6-gl1"
       ]
     },
     {
@@ -101543,7 +103533,7 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Distance aller comptée depuis ton cabinet (si tu remplaces : celui du remplacé, lecture à confirmer), retour supposé égal. Si un généraliste exerce plus près du patient, la caisse ne rembourse pas plus que l’indemnité calculée pour lui, sauf pour le médecin traitant, dans la limite de 10 km en zone urbaine et de 30 km en zone rurale (NGAP, article 13 C).",
+      "raison": "Distance aller comptée depuis ton cabinet, retour supposé égal. Si tu remplaces : depuis le cabinet du remplacé (« Il adopte la situation du remplacé », convention, article 10-4) ou depuis ton propre domicile professionnel ; le texte se lit des deux façons, et l’outil compte la distance que tu saisis : la plus courte des deux, que les deux lectures remboursent. Si un généraliste exerce plus près du patient, la caisse ne rembourse pas plus que l’indemnité calculée pour lui, sauf pour le médecin traitant, dans la limite de 10 km en zone urbaine et de 30 km en zone rurale (NGAP, article 13 C).",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -101566,7 +103556,7 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Distance aller comptée depuis ton cabinet (si tu remplaces : celui du remplacé, lecture à confirmer), retour supposé égal. Si un généraliste exerce plus près du patient, la caisse ne rembourse pas plus que l’indemnité calculée pour lui, sauf pour le médecin traitant, dans la limite de 10 km en zone urbaine et de 30 km en zone rurale (NGAP, article 13 C). Ton cabinet ou le domicile du patient est en zone de montagne, et le trajet est compté en plaine : le texte ne dit pas quel point du trajet compte.",
+      "raison": "Distance aller comptée depuis ton cabinet, retour supposé égal. Si tu remplaces : depuis le cabinet du remplacé (« Il adopte la situation du remplacé », convention, article 10-4) ou depuis ton propre domicile professionnel ; le texte se lit des deux façons, et l’outil compte la distance que tu saisis : la plus courte des deux, que les deux lectures remboursent. Si un généraliste exerce plus près du patient, la caisse ne rembourse pas plus que l’indemnité calculée pour lui, sauf pour le médecin traitant, dans la limite de 10 km en zone urbaine et de 30 km en zone rurale (NGAP, article 13 C). Ton cabinet ou le domicile du patient est en zone de montagne, et le trajet est compté en plaine : le texte ne dit pas quel point du trajet compte.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -101943,7 +103933,7 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Visite justifiée la nuit, demande reçue hors de 19 h à 7 h : la majoration de déplacement de nuit (MDN, MDI) vaut « dans les conditions prévues au deuxième alinéa de l’article 14 », celles de l’appel entre 19 h et 7 h (NGAP, article 14.2) ; le texte ne dit pas si la MD de jour reste due. S’il l’est, elle exclut la MHP (convention, article 50-2). L’outil garde la MHP.",
+      "raison": "Visite justifiée la nuit, demande reçue hors de 19 h à 7 h : deux lectures. La majoration de déplacement de nuit (MDN, MDI) vaut « dans les conditions prévues au deuxième alinéa de l’article 14 », celles de l’appel entre 19 h et 7 h (NGAP, article 14.2). A : la MD de jour reste due (avec les IK qu’elle ouvre), et elle exclut la MHP (convention, article 50-2). B : pas de majoration de déplacement, et la MHP des visites non régulées (NGAP, article 22-4). La ligne porte la visite, que les deux lectures facturent ; la MD et la MHP sont en « Ne pas ajouter ».",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -101997,7 +103987,7 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Visite justifiée la nuit, demande reçue hors de 19 h à 7 h : la majoration de déplacement de nuit (MDN, MDI) vaut « dans les conditions prévues au deuxième alinéa de l’article 14 », celles de l’appel entre 19 h et 7 h (NGAP, article 14.2) ; le texte ne dit pas si la MD de jour reste due. S’il l’est, elle exclut la MHP (convention, article 50-2). L’outil garde la MHP.",
+      "raison": "Visite justifiée la nuit, demande reçue hors de 19 h à 7 h : deux lectures. La majoration de déplacement de nuit (MDN, MDI) vaut « dans les conditions prévues au deuxième alinéa de l’article 14 », celles de l’appel entre 19 h et 7 h (NGAP, article 14.2). A : la MD de jour reste due (avec les IK qu’elle ouvre), et elle exclut la MHP (convention, article 50-2). B : pas de majoration de déplacement, et la MHP des visites non régulées (NGAP, article 22-4). La ligne porte la visite, que les deux lectures facturent ; la MD et la MHP sont en « Ne pas ajouter ».",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -102056,7 +104046,7 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Visite justifiée la nuit, demande reçue hors de 19 h à 7 h : la majoration de déplacement de nuit (MDN, MDI) vaut « dans les conditions prévues au deuxième alinéa de l’article 14 », celles de l’appel entre 19 h et 7 h (NGAP, article 14.2) ; le texte ne dit pas si la MD de jour reste due. S’il l’est, elle exclut la MHP (convention, article 50-2). L’outil garde la MHP.",
+      "raison": "Visite justifiée la nuit, demande reçue hors de 19 h à 7 h : deux lectures. La majoration de déplacement de nuit (MDN, MDI) vaut « dans les conditions prévues au deuxième alinéa de l’article 14 », celles de l’appel entre 19 h et 7 h (NGAP, article 14.2). A : la MD de jour reste due (avec les IK qu’elle ouvre), et elle exclut la MHP (convention, article 50-2). B : pas de majoration de déplacement, et la MHP des visites non régulées (NGAP, article 22-4). La ligne porte la visite, que les deux lectures facturent ; la MD et la MHP sont en « Ne pas ajouter ».",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -105543,32 +107533,6 @@ export const BASE: Base = {
         "ameli-ngap-p-43-art-15-2-3-a",
         "ameli-ngap-p-44-art-15-2-3-c",
         "ameli-ngap-p-44-art-15-2-3-d"
-      ]
-    },
-    {
-      "id": "verification-rqd-cumul",
-      "type": "verification",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "dans": [
-              "cabinet",
-              "domicile",
-              "teleconsultation"
-            ]
-          },
-          {
-            "ligne": "RQD"
-          }
-        ]
-      },
-      "raison": "RQD avec la consultation, la visite ou la téléconsultation : la NGAP permet de facturer la demande « en complément de l’acte durant lequel le consentement du patient a été recueilli », « par dérogation à l’article 11 B » (article 14.9.6) ; l’article 11 A, celui des consultations, n’est pas nommé. L’outil suit la phrase : à confirmer.",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-40-art-14-9-6-derogation",
-        "ameli-ngap-p-15-art-11-a"
       ]
     },
     {

@@ -926,8 +926,10 @@
       "type": "oui-non",
       "defaut": true,
       "sources": [
-        "ameli-ngap-p-19-art-13-c"
-      ]
+        "ameli-ngap-p-19-art-13-c",
+        "jo-convention-2024-06-04-p-9-art-10-4"
+      ],
+      "aide": "Remplaçant : le texte compte depuis le « domicile professionnel » ; celui du médecin que tu remplaces, ou le tien : il se lit des deux façons. Réponds pour le plus proche des deux du patient."
     },
     {
       "id": "trajetMontagne",
@@ -947,9 +949,10 @@
       "min": 0,
       "max": 300,
       "defaut": 0,
-      "aide": "En kilomètres entiers, arrondis à l'unité inférieure.",
+      "aide": "En kilomètres entiers, arrondis à l'unité inférieure. Remplaçant : depuis le cabinet du médecin que tu remplaces, ou depuis ton propre domicile professionnel : le texte se lit des deux façons ; compte depuis le plus proche des deux.",
       "sources": [
-        "ameli-ngap-p-19-art-13-c-1"
+        "ameli-ngap-p-19-art-13-c-1",
+        "jo-convention-2024-06-04-p-9-art-10-4"
       ]
     },
     {

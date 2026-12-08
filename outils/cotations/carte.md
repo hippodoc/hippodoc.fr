@@ -306,7 +306,7 @@ un libellé, une note).
 | MIS | « Majoration pour consultation initiale d'information du patient et de mise en place d'une stratégie thérapeutique pour les patients atteints de cancer ou de pathologie neurologique grave ou neurodégénérative ou d'un trouble du neuro-développement : MIS » (JO p. 177) | 30,00 € | 2024 | JO p. 177 ; MG p. 5 (« 30 € ») ; TAR p. 18-19 | après une consultation d'annonce ; une seule fois par patient ; saisie : code prestation **MTX** ; S1 seulement (NGAP p. 72 ; MG p. 5) ; pas avec une consultation complexe ou très complexe, ni une autre majoration complexe ou très complexe (NGAP p. 72) ; avec MEG : « G + MEG + MIS = 65 € » (MG p. 5) |
 | PIV | « Majoration pour consultation initiale d'information et organisation de la prise en charge en cas d'infection par le VIH : PIV » (JO p. 177) | 30,00 € | 2024 | JO p. 177 ; MG p. 5 (« 30€ ») ; TAR p. 19 | une seule fois par patient, « lors de l'initiation de la prise en charge » (NGAP p. 75) ; saisie : MTX ; mêmes conditions que MIS |
 | TE2 | « Acte de téléexpertise d'un médecin ou d'une sage-femme sollicité par un autre professionnel de santé : TE2 » (JO p. 187) | 23,00 € | 1er janvier 2026 | JO p. 187 (20,00 € avant, JO p. 172) | hors de la présence du patient ; « facturable à tarif opposable, sans cumul possible avec aucun acte ou majoration de la NGAP, majoration conventionnelle ou acte de la CCAM » ; quatre par an, par médecin requis, pour un même patient ; réponse dans un délai de 7 jours (NGAP p. 36-37) ; seulement avec `lieu` = `sans-patient`, ailleurs ⊘ TE2 (relecture de la famille 3 de la tâche 5) |
-| RQD | « RQD : acte de demande d'une téléexpertise par un professionnel de santé auprès d'un médecin ou d'une sage-femme » (JO p. 172) | 10,00 € (écrit « 10 ») | 2024 | JO p. 170 (titre du tableau : « Article 1 Tarifs en vigueur en euros ») et p. 172 (« 10 ») ; TAR p. 7 (« 10 », dans un tableau sans titre d'unité) : le relevé cite le titre et la ligne du JO (décision du contrôleur ; levé N14) | « 4 actes par an et à tarif opposable, par médecin requérant pour un même patient » ; « peut être facturée au patient en complément de l'acte durant lequel le consentement du patient a été recueilli » (NGAP p. 39-40) : P26 ; en plus de G, VG ou TCG, ou seul avec `lieu` = `sans-patient` (relecture de la famille 3 de la tâche 5) |
+| RQD | « RQD : acte de demande d'une téléexpertise par un professionnel de santé auprès d'un médecin ou d'une sage-femme » (JO p. 172) | 10,00 € (écrit « 10 ») | 2024 | JO p. 170 (titre du tableau : « Article 1 Tarifs en vigueur en euros ») et p. 172 (« 10 ») ; TAR p. 7 (« 10 », dans un tableau sans titre d'unité) : le relevé cite le titre et la ligne du JO (décision du contrôleur ; levé N14) | « 4 actes par an et à tarif opposable, par médecin requérant pour un même patient » ; « peut être facturée au patient en complément de l'acte durant lequel le consentement du patient a été recueilli » (NGAP p. 39-40) : P26, tranché ; en plus de G, VG ou TCG, ou seul avec `lieu` = `sans-patient` (relecture de la famille 3 de la tâche 5) |
 | COE | « COE – Consultation obligatoire de l'enfant » (NGAP p. 229) | 60,00 € | 1er juillet 2025 | JO p. 186 ; MG p. 2 (« 60€ ») et p. 7 | trois examens à certificat ; tarif opposable ; pas avec MEG (NGAP p. 32-33) |
 | COD | « Examens obligatoires de l'enfant de 0 à moins de 6 ans pour le médecin généraliste… » (NGAP p. 226) | 35,00 € | 22/12/2024 | JO p. 182 ; MG p. 1 (« COD (35€) ») | pas avec MEG |
 | COB | « Examens obligatoires de l'enfant de 6 ans et plus pour le médecin généraliste… » (NGAP p. 227) | 30,00 € | 22/12/2024 | JO p. 182 ; MG p. 1 (« COB (30€) ») | borne haute : P20 |
@@ -470,8 +470,11 @@ morceau a sa source.
      en zone urbaine, et de 30 km en zone rurale » (NGAP p. 20). Le moteur ne connaît pas le médecin
      le plus proche : il calcule sur la distance saisie et le signale.
    - Un retour différent de l'aller (« la distance parcourue ») : la quantité suppose un retour égal.
-   - Le remplaçant : le « domicile professionnel » est celui où il exerce le remplacement (il
-     « adopte la situation du remplacé », JO p. 9) : lecture à confirmer.
+   - Le remplaçant : le « domicile professionnel » (NGAP p. 19, 13 C, 1°) est celui où il exerce le
+     remplacement (il « adopte la situation du remplacé », JO p. 9), ou le sien : deux lectures. La
+     plus courte des deux distances est remboursée dans l'une et l'autre (M12) : l'aide de
+     `memeAgglomeration` et de `distanceAller` demande au remplaçant de répondre pour le plus proche
+     des deux, et le « ? » de la distance le dit ; pas de question de plus (tâche 5, famille 6).
    - Ce que le logiciel attend pour la quantité (nombre de kilomètres en coefficient ?) : aucun
      document fourni ne le dit (N6).
 - L'indemnité forfaitaire de déplacement ne vaut pas pour la visite du généraliste (NGAP p. 18,
@@ -640,7 +643,7 @@ IK : ligne si dues (§ 3), au premier patient seulement.
 | F9 | Visite justifiée, dimanche ou férié, de jour, sans urgence | **VG + MDD = 59,10 €** ; + IK si dues | ⊘ MHP | NGAP p. 29 ; JO p. 188 ; JO p. 80 |
 | F10 | Visite non justifiée, nuit ou dimanche, sans urgence | **VG + MHP = 35,00 €** ; pas d'IK | — | NGAP p. 91, p. 19 |
 | F11 | Visite justifiée et urgente : nuit (`ouvre`, `samedi-matin` ou `pont`, appel entre 19 h et 7 h) ou dimanche et férié de jour | selon `choixMajoration` : `urgence` → **VG + MN = 65,00 €**, **VG + MM = 70,00 €** ou **VG + F = 49,06 €**, IK hors de la ligne et « ? » (deux lectures, voir § 3, « Les IK ») (relecture de la famille 4 de la tâche 5) ; `deplacement` → **VG + MDN = 75,00 €**, **VG + MDI = 80,00 €** ou **VG + MDD = 59,10 €**, + IK si dues ; `a-preciser` → VG = 30,00 €, sans IK | ⊘ MHP ; ? P5 | NGAP p. 24, p. 29 (3), p. 19 ; JO p. 80 |
-| F12 | Visite justifiée, nuit, `appel19h7h` = non | VG + MHP = 35,00 € ; pas d'IK | ? MD : P24 (s'il est dû, il exclut MHP : JO p. 80) ; avec `urgence` = oui : ⊘ MN, MM (comme F6) (tâche 5, famille 4) | NGAP p. 29, p. 91 ; JO p. 80 |
+| F12 | Visite justifiée, nuit, `appel19h7h` = non | **VG = 30,00 €** ; pas d'IK | ⊘ MD et MHP (« Non ajoutée : voir « À vérifier » ») et ? P24 : la MD, si elle est due (lecture A), exclut la MHP (JO p. 80) ; sinon, la MHP (lecture B) ; la ligne porte la visite, que les deux facturent (M12 ; tâche 5, famille 6 ; VG + MHP avant) ; avec `urgence` = oui : ⊘ MN, MM (comme F6) (tâche 5, famille 4) | NGAP p. 29, p. 91 ; JO p. 80 |
 | F13 | Samedi après midi ou pont, de jour, sans régulation, au cabinet ou en visite non justifiée ; les patients suivants aussi (`famille` : G ; `etablissement`, `etablissement-au-dela` : VG) (relecture de la famille 4 de la tâche 5) | G ou VG = 30,00 € | ? MHP et F : P9 (en visite, MHP seule) ; visite justifiée : B20, B21 ; le samedi, 2e ou 3e patient de l'établissement, visite justifiée : VG + MDD (comme F22 et B20 ; NGAP p. 29, 4) | JO p. 180, notes (2) et (3) ; TAR p. 24, note (4) (même phrase que la note (3) du JO) |
 | F14 | Samedi après midi, de nuit (`20-21`, `21-24`), visite justifiée | **non couvert** : P4 (MDN contre MDD) | — | NGAP p. 29 ; JO p. 188, note (2) |
 | F15 | Dimanche ou férié, de nuit, avec urgence ou visite justifiée | **non couvert** : P4 (sans urgence ni visite justifiée : G ou VG + MHP, F1 et F10, MHP valant pour « dimanche et nuit ») | — | NGAP p. 24, p. 29 ; JO p. 184 |
@@ -648,7 +651,7 @@ IK : ligne si dues (§ 3), au premier patient seulement.
 | F17 | F1 à F12 avec un enfant de moins de 6 ans, ou 81 ans et plus `sans-mt` (S1) | + MEG ou + MOP, 5,00 € | — | NGAP p. 31, p. 48 |
 | F19 | Visite non justifiée, urgente : nuit (appel entre 19 h et 7 h) ou dimanche et férié de jour (la carte n'en avait pas de ligne (tâche 5, famille 4)) | **VG + MN = 65,00 €**, **VG + MM = 70,00 €** ou **VG + F = 49,06 €** ; pas d'IK | ⊘ MHP | NGAP p. 24 (« les actes effectués la nuit ou le dimanche… donnent lieu… à une majoration » ; 14 A 1 : « Visites du dimanche… visites de nuit ») ; JO p. 179 |
 | F21 | Patient suivant (`famille`, `etablissement`, `etablissement-au-dela`), la nuit, le dimanche ou un jour férié, sans régulation, sans urgence (et, en établissement, sans visite justifiée qui ouvre F22) | **G + MHP = 35,00 €** (`famille`) ; **VG + MHP = 35,00 €** (établissement, 4e patient et plus compris) ; `famille-au-dela` : aucune ligne (B8) | ⊘ VG, MD comme B7 à B10 | NGAP p. 91 (22-4 : « Les consultations et visites non régulées ») ; NGAP p. 77, p. 23 (relecture de la famille 4 de la tâche 5) |
-| F22 | 2e ou 3e patient de l'établissement (`etablissement`), visite justifiée, sans urgence, la nuit (appel entre 19 h et 7 h, hors dimanche), le dimanche de jour, ou le samedi après midi de jour (règle nationale, comme B20 ; tâche 5, famille 5, section 0) | **VG + MDN = 75,00 €**, **VG + MDI = 80,00 €** ou **VG + MDD = 59,10 €** (le samedi après midi : **VG + MDD = 59,10 €**) ; pas d'IK | ⊘ MHP ; ? trois par déplacement ; ? motif au service médical ; appel hors de 19 h-7 h : VG + MHP, ? P24 ; samedi soir, dimanche de nuit : P4 ; montagne : P8 | NGAP p. 29 (14.2, 4 : « pour chaque patient dans la limite de trois par déplacement » ; 14.2, 1) ; JO p. 188 ; le samedi après midi, JO p. 188, note (2) (« La majoration MDD s'applique à partir du samedi midi pour la visite à domicile justifiée »), et NGAP p. 29 (14.2, 4) (relecture de la famille 4 de la tâche 5) |
+| F22 | 2e ou 3e patient de l'établissement (`etablissement`), visite justifiée, sans urgence, la nuit (appel entre 19 h et 7 h, hors dimanche), le dimanche de jour, ou le samedi après midi de jour (règle nationale, comme B20 ; tâche 5, famille 5, section 0) | **VG + MDN = 75,00 €**, **VG + MDI = 80,00 €** ou **VG + MDD = 59,10 €** (le samedi après midi : **VG + MDD = 59,10 €**) ; pas d'IK | ⊘ MHP ; ? trois par déplacement ; ? motif au service médical ; appel hors de 19 h-7 h : VG, ⊘ MD et MHP, ? P24 (comme F12) ; samedi soir, dimanche de nuit : P4 ; montagne : P8 | NGAP p. 29 (14.2, 4 : « pour chaque patient dans la limite de trois par déplacement » ; 14.2, 1) ; JO p. 188 ; le samedi après midi, JO p. 188, note (2) (« La majoration MDD s'applique à partir du samedi midi pour la visite à domicile justifiée »), et NGAP p. 29 (14.2, 4) (relecture de la famille 4 de la tâche 5) |
 | F20 | VL ou VSP dues, la nuit, le dimanche, un jour férié ou le samedi après midi (garde ou non) | **non couvert** : aucun texte ne dit quelle majoration de nuit, du dimanche ou de garde s'y ajoute (tâche 5, famille 4) | — | NGAP p. 43-44, p. 29, p. 90 |
 | F18 | F1 à F12 + acte `ecg` | + DEQP003, sans majoration sur l'acte | ? DEQP003 admet F, P, S, U (V85 l. 3984) : non portés au lot 1 (N5) | LAP p. 20 |
 
@@ -669,21 +672,21 @@ IK : ligne si dues (§ 3), au premier patient seulement.
 
 | n° | Situation | Cotation attendue | ⊘ et ? | Sources |
 |---|---|---|---|---|
-| H1 | Cabinet, `mt`, 80 ans ou 81 ans et plus, `apres-hospit`, `hospitDelai` ∈ {`30j`, `45j`}, sans MSH ni MIC possible (`hospitMotif` = `autre`, ou `severe` à `45j`) | **GL1 = 60,00 €** | ⊘ G ; ? une fois par an ; ? une seule de GL1, MIC, MSH par séjour ; à 80 ans : P11 (la carte suit le mémo, « 80 ans ou plus ») | NGAP p. 41 ; JO p. 187, p. 126 ; MG p. 6 |
-| H2 | Idem, `hospitMotif` = `severe`, `30j`, S1 | **deux cotations possibles** : GL1 = 60,00 € ou G + MSH = 53,00 € | ? « Pour une même hospitalisation une seule cotation GL1 ou MIC ou MSH » | NGAP p. 41, p. 52 ; JO p. 126 |
-| H3 | Idem, `insuffisance-cardiaque`, `30j` ou `45j`, S1 | deux cotations possibles : GL1 = 60,00 € ou G + MIC = 53,00 € | idem | NGAP p. 41, p. 52 |
+| H1 | Cabinet, `mt`, 80 ans ou 81 ans et plus, `apres-hospit`, `hospitDelai` ∈ {`30j`, `45j`}, sans MSH ni MIC possible (`hospitMotif` = `autre`, ou `severe` à `45j`) | **GL1 = 60,00 €** | ⊘ G ; ? une fois par an ; ? une seule de GL1, MIC, MSH par séjour ; à 80 ans : **G = 30,00 €**, ⊘ GL1 (« Non ajoutée : voir « À vérifier » »), ? P11 (M12 ; tâche 5, famille 6 ; avant : GL1, comme le mémo) | NGAP p. 41 ; JO p. 187, p. 126 ; MG p. 6 |
+| H2 | Idem, `hospitMotif` = `severe`, `30j`, S1 | **deux cotations possibles** : GL1 = 60,00 € ou G + MSH = 53,00 € ; à 80 ans : **G + MSH = 53,00 €**, ⊘ GL1, ? P11 (M12 ; tâche 5, famille 6) | ? « Pour une même hospitalisation une seule cotation GL1 ou MIC ou MSH » | NGAP p. 41, p. 52 ; JO p. 126 |
+| H3 | Idem, `insuffisance-cardiaque`, `30j` ou `45j`, S1 | deux cotations possibles : GL1 = 60,00 € ou G + MIC = 53,00 € ; à 80 ans : G + MIC, ⊘ GL1, ? P11 | idem | NGAP p. 41, p. 52 |
 | H4 | `mt`, moins de 80 ans, `severe`, `30j`, S1 | **G + MSH = 53,00 €** | ⊘ GL1 (80 ans) | NGAP p. 52-53 ; JO p. 174 |
 | H5 | `mt`, `insuffisance-cardiaque`, délai ≤ fin du 2e mois, S1, moins de 80 ans (ou 80 ans et plus à `2mois`) | **G + MIC = 53,00 €** | — | NGAP p. 52 |
 | H6 | H4 ou H5 en S2 | G + MSH (ou MIC) si `c2s` = oui ; sinon G | ⊘ MSH, MIC (S2 hors C2S) | NGAP p. 51 |
 | H7 | `apres-hospit` avec `relation` ∉ {`mt`, `a-preciser`}, ou `hospitDelai` = `plus` | G | ⊘ GL1, MSH, MIC (« le médecin traitant » ; délais de 30 jours, 45 jours, fin du 2e mois) ; `a-preciser` : ? Précise la relation | NGAP p. 41, p. 52 |
-| H8 | `mt`, 80 ans ou plus, `deprescription` | **GL2 = 60,00 €** | ⊘ G ; ? au moins 10 lignes de traitement ; ? bilan de médication en pharmacie ; ? une fois par an ; à 80 ans : P11 | NGAP p. 42 ; MG p. 6 ; JO p. 187, p. 126 |
+| H8 | `mt`, 80 ans ou plus, `deprescription` | **GL2 = 60,00 €** | ⊘ G ; ? au moins 10 lignes de traitement ; ? bilan de médication en pharmacie ; ? une fois par an ; à 80 ans : **G = 30,00 €**, ⊘ GL2, ? P11 (M12 ; tâche 5, famille 6) | NGAP p. 42 ; MG p. 6 ; JO p. 187, p. 126 |
 | H8 bis | `deprescription` avec `relation` ∈ {`autre-mt`, `sans-mt`, `choisit`}, ou moins de 80 ans | G = 30,00 € | ⊘ GL2 (« réservée au médecin traitant » ; « plus de 80 ans ») ; `associe` : ? P3 (deux lectures, pas de ⊘) ; à 80 ans : P11 (relecture de la famille 3 de la tâche 5) | NGAP p. 42 ; JO p. 126 ; JO p. 18-19 |
-| H9 | `dossier` = `apa`, `mt`, 80 ans ou plus | **deux cotations possibles** (même montant) : GL3 = 60,00 € ou MPH = 60,00 € (CCE) | ⊘ G ; ? une seule de GL3 ou MPH par patient ; ? P12 | NGAP p. 42, p. 69 ; JO p. 126 ; MG p. 4, p. 6 |
+| H9 | `dossier` = `apa`, `mt`, 80 ans ou plus | **deux cotations possibles** (même montant) : GL3 = 60,00 € ou MPH = 60,00 € (CCE) ; à 80 ans : **MPH = 60,00 €**, ⊘ GL3, ? P11 (la MPH est due dans les deux lectures ; M12 ; tâche 5, famille 6) | ⊘ G ; ? une seule de GL3 ou MPH par patient ; ? P12 | NGAP p. 42, p. 69 ; JO p. 126 ; MG p. 4, p. 6 |
 | H10 | `dossier` = `apa`, autre relation ou moins de 80 ans | **MPH = 60,00 €** (saisie : CCE) | ⊘ G, MEG (moins de 6 ans), MCG ; ? « Pour une même demande APA, la majoration MPH ne peut être facturée si une GL3 a été facturée » | NGAP p. 69 ; JO p. 126 ; MG p. 4 ; JO p. 187 |
 | H11 | `dossier` = `mdph` | **MPH = 60,00 €** (CCE) | ⊘ G, MEG (moins de 6 ans), MCG ; ? premier dépôt, certificat complet (pas le certificat simplifié, ni les seuls volets ORL ou ophtalmologique) ; ? une fois par patient | NGAP p. 68-69 ; MG p. 4 |
 | H12 | `dossier` = `changement-mt` | **MPH = 60,00 €** (CCE) | ⊘ G, MEG (moins de 6 ans), MCG ; ? handicap sévère (aidant nécessaire) ; ? « L'ancien et le nouveau médecin traitant facturent chacun la MPH » | NGAP p. 69 ; MG p. 4 |
 | H13 | GL1-3, MPH, IMT, CCP à domicile (quand le code serait dû au cabinet) | **non couvert** (texte muet sur le lieu ; à domicile, la VL existe) | IMT : le message renvoie à la visite longue, raison « première visite, patient en ALD » (B15 ; NGAP p. 44, art. 15.2.3 d ; tâche 5, famille 4, section 0) | NGAP p. 41-44 ; CCP : NGAP p. 31 (« La consultation de santé sexuelle… ») ; IMT : NGAP p. 83 (relecture de la famille 3 de la tâche 5 : règles posées) |
-| H14 | GL1-3, MPH, IMT + un acte des points 3, 9, 10, 11 (ECG, articulation, DIU, spirométrie) | seul l'acte le plus élevé (I22) | — | LAP p. 20-22 ; NGAP p. 15 ; LAP p. 173 ; JO p. 122 |
+| H14 | GL1-3, MPH, IMT + un acte des points 3, 9, 10, 11 (ECG, articulation, DIU, spirométrie) | seul l'acte le plus élevé (I22) ; GL1 ou GL2 à 80 ans avec un acte technique : **non couvert** (P11 : lecture A, la consultation longue et seul l'acte le plus élevé ; lecture B, G et l'acte ; pas de part commune ; tâche 5, famille 6) | — | LAP p. 20-22 ; NGAP p. 15 ; LAP p. 173 ; JO p. 122 |
 | H15 | GL1-3, MPH, IMT + frottis ou biopsie | **non couvert** : P14 | — | LAP p. 20 |
 
 H4 à H7 : ⊘ GL1 avant 80 ans, quel que soit le séjour (NGAP p. 41 ; JO p. 126), comme le font les
@@ -771,7 +774,7 @@ l'emporte à domicile : B23 (non couvert).
 | I23 | Une consultation non de référence + frottis ou biopsie (« avec ceux de la consultation », LAP p. 20, points 5 et 6) | **non couvert** : P14 | — | LAP p. 20 |
 | I24 | G avec une majoration complexe ou très complexe (MSH, MIC, MIS, PIV) + un acte de la CCAM | **non couvert** : P14 | — | LAP p. 20 ; NGAP p. 51, p. 72 |
 | I25 | acte `teleexpertise-donnee`, `lieu` = `sans-patient` | **TE2 = 23,00 €**, seul ; avec RQD : « coche l'un des deux » (hors champ) ; avec un autre acte : hors champ (acte fait en présence du patient) ; au cabinet, à domicile, en téléconsultation : ⊘ TE2 (« réalisée en dehors de la présence du patient ») | sans cumul (« sans cumul possible avec aucun acte ou majoration de la NGAP, majoration conventionnelle ou acte de la CCAM ») ; ? hors de la présence du patient ; ? quatre par an, par médecin requis, pour un même patient ; ? réponse dans un délai de 7 jours ; ? compte-rendu au requérant et au médecin traitant | NGAP p. 36-37 ; JO p. 187 |
-| I26 | acte `teleexpertise-demandee`, au cours d'une consultation, d'une visite ou d'une téléconsultation (consentement recueilli) ; ou seul, `lieu` = `sans-patient` | **G + RQD = 40,00 €**, **VG + RQD** (+ MD, IK), **TCG + RQD = 35,00 €** ; sans le patient : **RQD = 10,00 €** (relecture de la famille 3 de la tâche 5) ; consultation ou visite barrée (téléconsultation hors parcours, C3 ; 4e patient d'une famille, B8) : aucune ligne, ⊘ RQD « La demande reste facturable seule : choisis « sans le patient ». » (NGAP p. 39-40 ; tâche 5, famille 4, section 0) ; `lieu` = `sans-patient` sans acte coché : « Sans le patient : coche la téléexpertise donnée ou la demande de téléexpertise. » | ? P26 ; ? quatre par an et à tarif opposable, par médecin requérant, pour un même patient ; ? demande rapportée au dossier et au DMP | NGAP p. 39-40 ; JO p. 170 et p. 172 ; TAR p. 7 |
+| I26 | acte `teleexpertise-demandee`, au cours d'une consultation, d'une visite ou d'une téléconsultation (consentement recueilli) ; ou seul, `lieu` = `sans-patient` | **G + RQD = 40,00 €**, **VG + RQD** (+ MD, IK), **TCG + RQD = 35,00 €** ; sans le patient : **RQD = 10,00 €** (relecture de la famille 3 de la tâche 5) ; consultation ou visite barrée (téléconsultation hors parcours, C3 ; 4e patient d'une famille, B8) : aucune ligne, ⊘ RQD « La demande reste facturable seule : choisis « sans le patient ». » (NGAP p. 39-40 ; tâche 5, famille 4, section 0) ; `lieu` = `sans-patient` sans acte coché : « Sans le patient : coche la téléexpertise donnée ou la demande de téléexpertise. » | ? quatre par an et à tarif opposable, par médecin requérant, pour un même patient (P26 : tranché, tâche 5, famille 6) ; ? demande rapportée au dossier et au DMP | NGAP p. 39-40 ; JO p. 170 et p. 172 ; TAR p. 7 |
 | I27 | `frottis`, `diu`, `biopsie`, `spirometrie` à domicile ; tout acte technique en téléconsultation | **non couvert** | — | — |
 
 **Sutures, implant contraceptif et ablation simple de DIU** (ronde 1 bis, revue en ronde 2 ; codes et
@@ -1118,9 +1121,16 @@ couvert ».
   au 80e anniversaire. Lecture B : il commence à 81 ans (« plus de 80 ans » révolus). La tranche
   « 80 ans et plus » de la première version ajoutait de l'argent la 80e année : elle est coupée en
   `80` (« 80 ans, pas encore 81 ») et `81-plus` (décision du contrôleur). À 81 ans et plus : GL, MOP,
-  VL c) et d) dans les deux lectures. À 80 ans : VL c) (« 80 ans et plus », écrit) ; GL comme le
-  mémo (rang 3, qui lit A pour GL), avec « À vérifier » ; MOP et VL d) hors de la ligne, « À
-  vérifier » avec les deux lectures (A5, B15).
+  VL c) et d) dans les deux lectures. À 80 ans : VL c) (« 80 ans et plus », écrit) ; GL, MOP et VL d)
+  hors de la ligne, « À vérifier » avec les deux lectures (A5, B15, H1 à H3, H8, H9). Pour les GL, la
+  carte suivait le mémo (rang 3, qui lit A) ; depuis la tâche 5, famille 6 (M12), la ligne porte ce
+  que les deux lectures facturent : G (G + MSH ou MIC quand elles sont dues, H2 et H3 ; la MPH du
+  dossier APA, H9, que la convention ouvre sans condition d'âge, P12), et la GL en « Ne pas ajouter »,
+  raison « Non ajoutée : voir « À vérifier » » ; deux alternatives (GL ou G, comme H2) ne
+  conviendraient pas : une seule des deux lectures est juste, et le médecin choisirait entre une
+  cotation due et une qui ne l'est peut-être pas. GL1 ou GL2 à 80 ans avec un acte technique des
+  points 3, 5, 6, 9 à 11 (H14) : non couvert (lecture A, la GL et seul l'acte le plus élevé ; lecture
+  B, G, consultation de référence, et l'acte : pas de part commune).
 - **P12 (à confirmer). GL3 ou MPH pour le dossier APA, médecin traitant, 80 ans et plus.** NGAP :
   « Pour un même patient une seule cotation GL3 ou MPH » (p. 42 et p. 69), sans dire laquelle. Le
   mémo réserve la MPH APA au « Patient dont vous n'êtes pas le médecin traitant ou qui a moins de 80
@@ -1218,18 +1228,29 @@ couvert ».
   deuxième alinéa de l'article 14 » (NGAP p. 29). Hors de ces conditions : MD de jour, ou rien ? Ce
   qui est écrit : MD et MHP s'excluent (« Cette majoration [MHP] n'est pas cumulable avec… les actes
   aux horaires PDSA non régulés visées aux articles 14 et 14.2 de la NGAP », JO p. 80, art. 50-2 ; la
-  NGAP p. 91 ne nomme que MDD et MDN). Au lot 1 : VG + MHP, MD en « À vérifier » (« s'il est dû, il
-  remplace MHP ») (F12).
+  NGAP p. 91 ne nomme que MDD et MDN). Lecture A : MD de jour (et les IK qu'elle ouvre), sans MHP.
+  Lecture B : pas de majoration de déplacement, et MHP. Au lot 1 (M12 ; tâche 5, famille 6) : la
+  visite seule, que les deux lectures facturent ; MD et MHP en « Ne pas ajouter », raison « Non
+  ajoutée : voir « À vérifier » », et le « ? » qui donne les deux lectures (F12, F22 ; avant : VG +
+  MHP).
 - **P25 (texte muet). MCG et MCU ensemble.** Un patient adressé par son médecin traitant (MCG, NGAP
   p. 7) peut l'être pour une prise en charge dans les 4 jours ouvrés (MCU, NGAP p. 27-28). MCU ne se
   cumule pas « avec les autres majorations applicables dans le cadre de la permanence des soins »
   (NGAP p. 28) ; rien sur MCG. Au lot 1 : les deux réponses à oui donnent « non couvert », avec les
   deux codes en « À vérifier » (A12).
-- **P26 (à confirmer). RQD au cours d'une consultation.** « Par dérogation à l'article 11 B des
-  dispositions Générales de la NGAP, cette demande peut être facturée au patient en complément de
-  l'acte durant lequel le consentement du patient a été recueilli » (NGAP p. 40). La dérogation vise
-  l'art. 11 B (actes en K, AMI…) ; l'art. 11 A (consultations) n'est pas nommé, mais la phrase dit
-  « en complément de l'acte » : la carte suit la phrase (G + RQD, I26). Le montant de RQD, « 10 »
+- **P26 (tranché, tâche 5, famille 6). RQD au cours d'une consultation.** « Par dérogation à
+  l'article 11 B des dispositions Générales de la NGAP, cette demande peut être facturée au patient en
+  complément de l'acte durant lequel le consentement du patient a été recueilli » (NGAP p. 40). La
+  dérogation vise l'art. 11 B (actes en K, SF, AMI, AMO…) ; l'art. 11 A (consultations) n'est pas
+  nommé. Lecture écartée : sans l'art. 11 A, la consultation resterait seule. Le texte tranche : la
+  phrase est dans l'article qui crée « cette demande », « ouvert aux médecins » d'abord, avec la limite
+  du « médecin requérant » (NGAP p. 39) ; le médecin recueille le consentement au cours d'une
+  consultation, d'une visite ou d'une téléconsultation, que vise « l'acte durant lequel le
+  consentement du patient a été recueilli » ; et la NGAP écrit de même ses autres permissions de
+  cumul, sans nommer l'art. 11 A (« La facturation de la MD peut se cumuler avec la cotation de
+  l'électrocardiogramme », NGAP p. 29 ; la MU « ne fait pas obstacle à la cotation de
+  l'électrocardiogramme », NGAP p. 25), que la base applique (B13). G + RQD (I26), sans « ? » de
+  lecture (la règle `verification-rqd-cumul` est retirée). Le montant de RQD, « 10 »
   dans le tableau « Article 1 Tarifs en vigueur en euros » (JO p. 170-172), se lit avec ce titre,
   cité dans le même relevé que la ligne (décision du contrôleur ; N14 levé) ; TAR p. 7 écrit aussi
   « 10 ».
@@ -1344,7 +1365,11 @@ Les points M1 à M12 concernent le moteur, l'assistant et les fiches.
   facture va dans « Ne pas ajouter », raison « Non ajoutée : voir « À vérifier » », avec une règle
   `verification` qui donne les lectures. Si ce commun est vide ou ne se calcule pas proprement : non
   couvert (hors champ), avec les lectures. Exemples : les gestes articulaires avec la visite (I bis) ;
-  QZJA002 et M (I42 : le commun est vide, non couvert).
+  QZJA002 et M (I42 : le commun est vide, non couvert). Appliqué ensuite aux familles 1 à 4 (tâche 5,
+  famille 6) : les GL à 80 ans (P11 : G, ou G + MSH ou MIC, ou la MPH du dossier APA ; avec un acte
+  technique, non couvert), la visite justifiée de nuit demandée avant 19 h (P24 : la visite seule) et
+  la distance des IK du remplaçant (la plus courte des deux, demandée par l'aide des questions). Un
+  code qu'aucune lecture ne facture le dit : « Due dans aucune lecture : la MDN l'exclut » (I bis).
 
 - **Relevés à faire** (aucun n'existe encore pour les documents d'ameli et la convention en PDF) :
   chaque citation des § 2 à 6. TAR (`ameli-tarifs-mg`, version 2026-12-03) et la V85
