@@ -1225,12 +1225,11 @@
           }
         ]
       },
-      "raison": "Téléconsultation à la demande du régulateur : les majorations de la garde régulée (CRN, CRM, CRD) ne nomment que la « consultation au cabinet » et la visite (NGAP, article 22-3) ; le texte ne dit rien de la téléconsultation régulée. L’outil ne les ajoute pas : la TCG seule.",
+      "raison": "Téléconsultation à la demande du régulateur : les majorations de la garde régulée (CRN, CRM, CRD) ne valent qu’au cabinet et en visite (« en cas de consultation au cabinet » ou « en visite », NGAP, article 22-3) : la TCG seule.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-90-art-22-3",
-        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+        "ameli-ngap-p-90-art-22-3"
       ]
     },
     {
@@ -1286,12 +1285,11 @@
           }
         ]
       },
-      "raison": "Téléconsultation à la demande du régulateur : les majorations de la garde régulée (CRN, CRM, CRD) ne nomment que la « consultation au cabinet » et la visite (NGAP, article 22-3) ; le texte ne dit rien de la téléconsultation régulée. L’outil ne les ajoute pas : la TCG seule.",
+      "raison": "Téléconsultation à la demande du régulateur : les majorations de la garde régulée (CRN, CRM, CRD) ne valent qu’au cabinet et en visite (« en cas de consultation au cabinet » ou « en visite », NGAP, article 22-3) : la TCG seule.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-90-art-22-3",
-        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+        "ameli-ngap-p-90-art-22-3"
       ]
     },
     {

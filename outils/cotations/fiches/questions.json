@@ -253,14 +253,32 @@
       ]
     },
     {
-      "id": "montagne",
-      "libelle": "Ton cabinet ou le domicile du patient est-il en zone de montagne (loi Montagne) ?",
-      "type": "oui-non",
-      "defaut": false,
+      "id": "zoneMontagne",
+      "libelle": "Ton cabinet et le domicile du patient sont-ils en zone de montagne (loi Montagne) ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "aucun",
+          "libelle": "ni l’un ni l’autre"
+        },
+        {
+          "valeur": "un-seul",
+          "libelle": "un seul des deux"
+        },
+        {
+          "valeur": "les-deux",
+          "libelle": "les deux"
+        }
+      ],
+      "defaut": "aucun",
       "aide": "Toute la Corse en relève depuis le 1er janvier 2026.",
       "sources": [
+        "ameli-ngap-p-29-art-14-2-5",
         "jo-decision-uncam-2024-10-29-art-8-ii",
-        "jo-convention-2024-06-04-p-128-art-80-3"
+        "jo-convention-2024-06-04-p-128-art-80-3",
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4"
       ]
     },
     {
@@ -941,32 +959,6 @@
         "jo-convention-2024-06-04-p-9-art-10-4"
       ],
       "aide": "Remplaçant : le texte compte depuis le « domicile professionnel » ; celui du médecin que tu remplaces, ou le tien : il se lit des deux façons. Réponds pour le plus proche des deux du patient."
-    },
-    {
-      "id": "trajetMontagne",
-      "libelle": "Ton cabinet et le domicile du patient sont-ils en zone de montagne (territoires de la loi Montagne ; toute la Corse depuis le 1er janvier 2026) ?",
-      "type": "choix",
-      "options": [
-        {
-          "valeur": "aucun",
-          "libelle": "ni l’un ni l’autre"
-        },
-        {
-          "valeur": "un-seul",
-          "libelle": "un seul des deux"
-        },
-        {
-          "valeur": "les-deux",
-          "libelle": "tous les deux"
-        }
-      ],
-      "defaut": "aucun",
-      "sources": [
-        "ameli-ngap-p-19-art-13-c",
-        "ameli-ngap-p-19-art-13-c-1",
-        "jo-convention-2024-06-04-p-128-art-80-3",
-        "ameli-ngap-p-21-art-13-c-4"
-      ]
     },
     {
       "id": "distanceAller",

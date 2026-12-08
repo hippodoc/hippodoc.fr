@@ -264,14 +264,32 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "montagne",
-      "libelle": "Ton cabinet ou le domicile du patient est-il en zone de montagne (loi Montagne) ?",
-      "type": "oui-non",
-      "defaut": false,
+      "id": "zoneMontagne",
+      "libelle": "Ton cabinet et le domicile du patient sont-ils en zone de montagne (loi Montagne) ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "aucun",
+          "libelle": "ni l’un ni l’autre"
+        },
+        {
+          "valeur": "un-seul",
+          "libelle": "un seul des deux"
+        },
+        {
+          "valeur": "les-deux",
+          "libelle": "les deux"
+        }
+      ],
+      "defaut": "aucun",
       "aide": "Toute la Corse en relève depuis le 1er janvier 2026.",
       "sources": [
+        "ameli-ngap-p-29-art-14-2-5",
         "jo-decision-uncam-2024-10-29-art-8-ii",
-        "jo-convention-2024-06-04-p-128-art-80-3"
+        "jo-convention-2024-06-04-p-128-art-80-3",
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4"
       ]
     },
     {
@@ -951,32 +969,6 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-19-art-13-c",
         "jo-convention-2024-06-04-p-9-art-10-4"
-      ]
-    },
-    {
-      "id": "trajetMontagne",
-      "libelle": "Ton cabinet et le domicile du patient sont-ils en zone de montagne (territoires de la loi Montagne ; toute la Corse depuis le 1er janvier 2026) ?",
-      "type": "choix",
-      "options": [
-        {
-          "valeur": "aucun",
-          "libelle": "ni l’un ni l’autre"
-        },
-        {
-          "valeur": "un-seul",
-          "libelle": "un seul des deux"
-        },
-        {
-          "valeur": "les-deux",
-          "libelle": "tous les deux"
-        }
-      ],
-      "defaut": "aucun",
-      "sources": [
-        "ameli-ngap-p-19-art-13-c",
-        "ameli-ngap-p-19-art-13-c-1",
-        "jo-convention-2024-06-04-p-128-art-80-3",
-        "ameli-ngap-p-21-art-13-c-4"
       ]
     },
     {
@@ -4133,7 +4125,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -4366,7 +4358,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -4485,7 +4477,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -4565,7 +4557,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -4642,7 +4634,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -4723,7 +4715,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -4796,7 +4788,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -4876,7 +4868,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -4960,7 +4952,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -5061,7 +5053,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -5166,7 +5158,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -5255,7 +5247,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -5340,7 +5332,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -5455,7 +5447,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -5681,7 +5673,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -5750,7 +5742,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -5940,7 +5932,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -6043,7 +6035,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "dans": [
               "aucun",
               "un-seul"
@@ -6165,7 +6157,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -6397,7 +6389,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -6515,7 +6507,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -6594,7 +6586,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -6670,7 +6662,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -6750,7 +6742,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -6822,7 +6814,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -6901,7 +6893,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -6984,7 +6976,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -7084,7 +7076,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -7188,7 +7180,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -7276,7 +7268,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -7360,7 +7352,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -7474,7 +7466,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -7699,7 +7691,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -7767,7 +7759,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -7956,7 +7948,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -8058,7 +8050,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "les-deux"
           },
           {
@@ -10803,8 +10795,11 @@ export const BASE: Base = {
             "egal": true
           },
           {
-            "q": "montagne",
-            "egal": true
+            "q": "zoneMontagne",
+            "dans": [
+              "un-seul",
+              "les-deux"
+            ]
           }
         ]
       },
@@ -10857,8 +10852,11 @@ export const BASE: Base = {
             "egal": true
           },
           {
-            "q": "montagne",
-            "egal": true
+            "q": "zoneMontagne",
+            "dans": [
+              "un-seul",
+              "les-deux"
+            ]
           }
         ]
       },
@@ -10918,8 +10916,11 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "montagne",
-            "egal": true
+            "q": "zoneMontagne",
+            "dans": [
+              "un-seul",
+              "les-deux"
+            ]
           }
         ]
       },
@@ -11019,8 +11020,11 @@ export const BASE: Base = {
             ]
           },
           {
-            "q": "montagne",
-            "egal": true
+            "q": "zoneMontagne",
+            "dans": [
+              "un-seul",
+              "les-deux"
+            ]
           }
         ]
       },
@@ -11231,8 +11235,11 @@ export const BASE: Base = {
             ]
           },
           {
-            "q": "montagne",
-            "egal": true
+            "q": "zoneMontagne",
+            "dans": [
+              "un-seul",
+              "les-deux"
+            ]
           }
         ]
       },
@@ -11427,8 +11434,11 @@ export const BASE: Base = {
             ]
           },
           {
-            "q": "montagne",
-            "egal": true
+            "q": "zoneMontagne",
+            "dans": [
+              "un-seul",
+              "les-deux"
+            ]
           }
         ]
       },
@@ -36585,8 +36595,11 @@ export const BASE: Base = {
                 "egal": true
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -36723,8 +36736,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -36972,8 +36988,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -37070,8 +37089,11 @@ export const BASE: Base = {
                 "egal": false
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -37303,8 +37325,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -42426,8 +42451,11 @@ export const BASE: Base = {
                 "egal": true
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -42568,8 +42596,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -42821,8 +42852,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -42923,8 +42957,11 @@ export const BASE: Base = {
                 "egal": false
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -43160,8 +43197,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -50546,8 +50586,11 @@ export const BASE: Base = {
                 "egal": true
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -50684,8 +50727,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -50933,8 +50979,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -51031,8 +51080,11 @@ export const BASE: Base = {
                 "egal": false
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -51264,8 +51316,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -58670,8 +58725,11 @@ export const BASE: Base = {
                 "egal": true
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -58812,8 +58870,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -59065,8 +59126,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -59167,8 +59231,11 @@ export const BASE: Base = {
                 "egal": false
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -59404,8 +59471,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -67186,8 +67256,11 @@ export const BASE: Base = {
                 "egal": true
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -67324,8 +67397,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -67573,8 +67649,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -67671,8 +67750,11 @@ export const BASE: Base = {
                 "egal": false
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -67904,8 +67986,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -75662,8 +75747,11 @@ export const BASE: Base = {
                 "egal": true
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -75800,8 +75888,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -76049,8 +76140,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -76147,8 +76241,11 @@ export const BASE: Base = {
                 "egal": false
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -76380,8 +76477,11 @@ export const BASE: Base = {
                 ]
               },
               {
-                "q": "montagne",
-                "egal": true
+                "q": "zoneMontagne",
+                "dans": [
+                  "un-seul",
+                  "les-deux"
+                ]
               }
             ]
           }
@@ -96059,8 +96159,11 @@ export const BASE: Base = {
             "egal": true
           },
           {
-            "q": "montagne",
-            "egal": true
+            "q": "zoneMontagne",
+            "dans": [
+              "un-seul",
+              "les-deux"
+            ]
           }
         ]
       },
@@ -96116,8 +96219,11 @@ export const BASE: Base = {
             "egal": true
           },
           {
-            "q": "montagne",
-            "egal": true
+            "q": "zoneMontagne",
+            "dans": [
+              "un-seul",
+              "les-deux"
+            ]
           }
         ]
       },
@@ -99832,7 +99938,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -100059,7 +100165,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -100172,7 +100278,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -100246,7 +100352,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -100317,7 +100423,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -100392,7 +100498,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -100459,7 +100565,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -100533,7 +100639,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -100611,7 +100717,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -100706,7 +100812,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -100805,7 +100911,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -100888,7 +100994,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -100967,7 +101073,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -101076,7 +101182,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -101296,7 +101402,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -101359,7 +101465,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -101543,7 +101649,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -101640,7 +101746,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -107518,45 +107624,6 @@ export const BASE: Base = {
               },
               {
                 "ligne": "GLQP012"
-              },
-              {
-                "ligne": "QZJA017"
-              },
-              {
-                "ligne": "QZJA015"
-              },
-              {
-                "ligne": "QAJA013"
-              },
-              {
-                "ligne": "QAJA005"
-              },
-              {
-                "ligne": "QAJA002"
-              },
-              {
-                "ligne": "QZJA016"
-              },
-              {
-                "ligne": "QZJA012"
-              },
-              {
-                "ligne": "QZJA001"
-              },
-              {
-                "ligne": "QAJA004"
-              },
-              {
-                "ligne": "QAJA006"
-              },
-              {
-                "ligne": "QAJA012"
-              },
-              {
-                "ligne": "QCJA001"
-              },
-              {
-                "ligne": "QZGA002"
               }
             ]
           }
@@ -107617,6 +107684,76 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-5-iv-9",
         "jo-decision-uncam-2024-10-29-art-5-iv-10",
         "jo-decision-uncam-2024-10-29-art-5-iv-11"
+      ]
+    },
+    {
+      "id": "verification-ecg-second-acte-sans-cumul-propre",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "ligne": "DEQP003"
+          },
+          {
+            "un": [
+              {
+                "ligne": "QZJA017"
+              },
+              {
+                "ligne": "QZJA015"
+              },
+              {
+                "ligne": "QAJA013"
+              },
+              {
+                "ligne": "QAJA005"
+              },
+              {
+                "ligne": "QAJA002"
+              },
+              {
+                "ligne": "QZJA016"
+              },
+              {
+                "ligne": "QZJA012"
+              },
+              {
+                "ligne": "QZJA001"
+              },
+              {
+                "ligne": "QAJA004"
+              },
+              {
+                "ligne": "QAJA006"
+              },
+              {
+                "ligne": "QAJA012"
+              },
+              {
+                "ligne": "QCJA001"
+              },
+              {
+                "ligne": "QZGA002"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "ECG et une suture, ou le retrait ou le changement d’un implant : l’acte n’a pas de cumul propre avec la consultation ; « en cas d’actes multiples dans le même temps, les règles de cumul telles que prévues au paragraphe B ci-dessous s’appliquent sans cumul possible avec les honoraires de la consultation ou de la visite » (CCAM, livre III, article III-3, A, 3) : les deux actes, sans la consultation.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "jo-decision-uncam-2024-10-29-art-5-ii",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
       ]
     },
     {
@@ -108343,28 +108480,12 @@ export const BASE: Base = {
       "id": "verification-ik-distance",
       "type": "verification",
       "si": {
-        "tous": [
+        "un": [
           {
-            "un": [
-              {
-                "ligne": "IK"
-              },
-              {
-                "ligne": "IKM"
-              }
-            ]
+            "ligne": "IK"
           },
           {
-            "non": {
-              "tous": [
-                {
-                  "ligne": "MDM"
-                },
-                {
-                  "ligne": "IK"
-                }
-              ]
-            }
+            "ligne": "IKM"
           }
         ]
       },
@@ -108376,32 +108497,6 @@ export const BASE: Base = {
         "ameli-ngap-p-20-art-13-c-3",
         "ameli-ngap-p-20-art-13-c-3-derogation",
         "jo-convention-2024-06-04-p-9-art-10-4"
-      ]
-    },
-    {
-      "id": "verification-ik-distance-cabinet-montagne",
-      "type": "verification",
-      "si": {
-        "tous": [
-          {
-            "ligne": "MDM"
-          },
-          {
-            "ligne": "IK"
-          }
-        ]
-      },
-      "raison": "Distance aller comptée depuis ton cabinet, retour supposé égal. Si tu remplaces : depuis le cabinet du remplacé (« Il adopte la situation du remplacé », convention, article 10-4) ou depuis ton propre domicile professionnel ; le texte se lit des deux façons, et l’outil compte la distance que tu saisis : la plus courte des deux, que les deux lectures remboursent. Si un généraliste exerce plus près du patient, la caisse ne rembourse pas plus que l’indemnité calculée pour lui, sauf pour le médecin traitant, dans la limite de 10 km en zone urbaine et de 30 km en zone rurale (NGAP, article 13 C). Ton cabinet ou le domicile du patient est en zone de montagne (MDM), et les IK sont comptées en plaine : si les deux sont en zone, réponds « tous les deux » à la question de la montagne des IK.",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-19-art-13-c-1",
-        "ameli-ngap-p-20-art-13-c-3",
-        "ameli-ngap-p-20-art-13-c-3-derogation",
-        "jo-convention-2024-06-04-p-9-art-10-4",
-        "ameli-ngap-p-19-art-13-c",
-        "ameli-ngap-p-21-art-13-c-4",
-        "ameli-ngap-p-29-art-14-2-5"
       ]
     },
     {
@@ -108749,7 +108844,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -108969,7 +109064,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -109075,7 +109170,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -109141,7 +109236,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -109205,7 +109300,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -109273,7 +109368,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -109333,7 +109428,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -109400,7 +109495,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -109471,7 +109566,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -109559,7 +109654,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -109651,7 +109746,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -109727,7 +109822,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -109799,7 +109894,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -109901,7 +109996,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -110114,7 +110209,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -110170,7 +110265,7 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "trajetMontagne",
+            "q": "zoneMontagne",
             "egal": "un-seul"
           },
           {
@@ -110190,174 +110285,187 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "verification-ik-zone-montagne-vl-vsp",
+      "id": "verification-ik-zone-montagne-vl",
       "type": "verification",
       "si": {
-        "un": [
+        "tous": [
           {
-            "tous": [
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "mu",
+            "egal": true
+          },
+          {
+            "un": [
               {
-                "q": "lieu",
-                "egal": "domicile"
-              },
-              {
-                "q": "rangDomicile",
-                "egal": "premier"
-              },
-              {
-                "q": "jour",
-                "dans": [
-                  "ouvre",
-                  "samedi-matin"
-                ]
-              },
-              {
-                "q": "heure",
-                "dans": [
-                  "jour",
-                  "19-20"
-                ]
-              },
-              {
-                "q": "adresse",
-                "dans": [
-                  "non",
-                  "15"
-                ]
-              },
-              {
-                "q": "justifiee",
-                "egal": true
-              },
-              {
-                "q": "mu",
-                "egal": true
-              },
-              {
-                "un": [
+                "tous": [
                   {
-                    "tous": [
-                      {
-                        "q": "lieu",
-                        "egal": "domicile"
-                      },
-                      {
-                        "q": "actes",
-                        "contient": "visite-longue"
-                      },
-                      {
-                        "q": "rangDomicile",
-                        "dans": [
-                          "premier",
-                          "etablissement",
-                          "etablissement-au-dela"
-                        ]
-                      },
-                      {
-                        "q": "vlContexte",
-                        "egal": "neurodegeneratif"
-                      },
-                      {
-                        "q": "relation",
-                        "egal": "mt"
-                      }
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
                     ]
                   },
                   {
-                    "tous": [
-                      {
-                        "q": "lieu",
-                        "egal": "domicile"
-                      },
-                      {
-                        "q": "actes",
-                        "contient": "visite-longue"
-                      },
-                      {
-                        "q": "rangDomicile",
-                        "dans": [
-                          "premier",
-                          "etablissement",
-                          "etablissement-au-dela"
-                        ]
-                      },
-                      {
-                        "q": "vlContexte",
-                        "egal": "80-ald"
-                      },
-                      {
-                        "q": "relation",
-                        "egal": "mt"
-                      },
-                      {
-                        "q": "age",
-                        "dans": [
-                          "80",
-                          "81-plus"
-                        ]
-                      }
+                    "q": "vlContexte",
+                    "egal": "neurodegeneratif"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
                     ]
                   },
                   {
-                    "tous": [
+                    "q": "vlContexte",
+                    "egal": "80-ald"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "age",
+                    "dans": [
+                      "80",
+                      "81-plus"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "visite-longue"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "choisit"
+                  },
+                  {
+                    "un": [
                       {
-                        "q": "lieu",
-                        "egal": "domicile"
+                        "q": "vlContexte",
+                        "egal": "premiere-visite-ald"
                       },
                       {
-                        "q": "actes",
-                        "contient": "visite-longue"
-                      },
-                      {
-                        "q": "rangDomicile",
-                        "dans": [
-                          "premier",
-                          "etablissement",
-                          "etablissement-au-dela"
-                        ]
-                      },
-                      {
-                        "q": "relation",
-                        "egal": "choisit"
-                      },
-                      {
-                        "un": [
+                        "tous": [
                           {
                             "q": "vlContexte",
-                            "egal": "premiere-visite-ald"
+                            "egal": "premiere-visite-80"
                           },
                           {
-                            "tous": [
-                              {
-                                "q": "vlContexte",
-                                "egal": "premiere-visite-80"
-                              },
-                              {
-                                "q": "age",
-                                "egal": "81-plus"
-                              }
-                            ]
+                            "q": "age",
+                            "egal": "81-plus"
                           }
                         ]
                       }
                     ]
                   }
                 ]
-              },
-              {
-                "q": "memeAgglomeration",
-                "egal": false
-              },
-              {
-                "q": "trajetMontagne",
-                "egal": "un-seul"
-              },
-              {
-                "q": "distanceAller",
-                "plusDe": 1
               }
             ]
           },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "un-seul"
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-vsp",
+      "type": "verification",
+      "si": {
+        "tous": [
           {
             "tous": [
               {
@@ -110426,7 +110534,7 @@ export const BASE: Base = {
                 "egal": false
               },
               {
-                "q": "trajetMontagne",
+                "q": "zoneMontagne",
                 "egal": "un-seul"
               },
               {
@@ -110434,6 +110542,276 @@ export const BASE: Base = {
                 "plusDe": 1
               }
             ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Un seul des deux en zone de montagne : l’IKM vaut « pour le professionnel de santé dans les territoires définis par la Loi Montagne » (NGAP, article 13 C, 4°) : là où tu exerces, ou là où va le déplacement ; le texte se lit des deux façons. L’outil ne l’ajoute pas : la ligne porte les IK de plaine (2 km déduits à l’aller et au retour), que les deux lectures remboursent au moins.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4",
+        "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-ik-zone-montagne-vsp-vl-non-due",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "premier"
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "justifiee",
+                "egal": true
+              },
+              {
+                "q": "mu",
+                "egal": true
+              },
+              {
+                "tous": [
+                  {
+                    "q": "lieu",
+                    "egal": "domicile"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "soins-palliatifs"
+                  },
+                  {
+                    "q": "rangDomicile",
+                    "dans": [
+                      "premier",
+                      "etablissement",
+                      "etablissement-au-dela"
+                    ]
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  }
+                ]
+              },
+              {
+                "q": "memeAgglomeration",
+                "egal": false
+              },
+              {
+                "q": "zoneMontagne",
+                "egal": "un-seul"
+              },
+              {
+                "q": "distanceAller",
+                "plusDe": 1
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "lieu",
+                  "egal": "domicile"
+                },
+                {
+                  "q": "rangDomicile",
+                  "egal": "premier"
+                },
+                {
+                  "q": "jour",
+                  "dans": [
+                    "ouvre",
+                    "samedi-matin"
+                  ]
+                },
+                {
+                  "q": "heure",
+                  "dans": [
+                    "jour",
+                    "19-20"
+                  ]
+                },
+                {
+                  "q": "adresse",
+                  "dans": [
+                    "non",
+                    "15"
+                  ]
+                },
+                {
+                  "q": "justifiee",
+                  "egal": true
+                },
+                {
+                  "q": "mu",
+                  "egal": true
+                },
+                {
+                  "un": [
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "neurodegeneratif"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "vlContexte",
+                          "egal": "80-ald"
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "mt"
+                        },
+                        {
+                          "q": "age",
+                          "dans": [
+                            "80",
+                            "81-plus"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tous": [
+                        {
+                          "q": "lieu",
+                          "egal": "domicile"
+                        },
+                        {
+                          "q": "actes",
+                          "contient": "visite-longue"
+                        },
+                        {
+                          "q": "rangDomicile",
+                          "dans": [
+                            "premier",
+                            "etablissement",
+                            "etablissement-au-dela"
+                          ]
+                        },
+                        {
+                          "q": "relation",
+                          "egal": "choisit"
+                        },
+                        {
+                          "un": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-ald"
+                            },
+                            {
+                              "tous": [
+                                {
+                                  "q": "vlContexte",
+                                  "egal": "premiere-visite-80"
+                                },
+                                {
+                                  "q": "age",
+                                  "egal": "81-plus"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "q": "memeAgglomeration",
+                  "egal": false
+                },
+                {
+                  "q": "zoneMontagne",
+                  "egal": "un-seul"
+                },
+                {
+                  "q": "distanceAller",
+                  "plusDe": 1
+                }
+              ]
+            }
           }
         ]
       },
@@ -115918,12 +116296,11 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Téléconsultation à la demande du régulateur : les majorations de la garde régulée (CRN, CRM, CRD) ne nomment que la « consultation au cabinet » et la visite (NGAP, article 22-3) ; le texte ne dit rien de la téléconsultation régulée. L’outil ne les ajoute pas : la TCG seule.",
+      "raison": "Téléconsultation à la demande du régulateur : les majorations de la garde régulée (CRN, CRM, CRD) ne valent qu’au cabinet et en visite (« en cas de consultation au cabinet » ou « en visite », NGAP, article 22-3) : la TCG seule.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-90-art-22-3",
-        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+        "ameli-ngap-p-90-art-22-3"
       ]
     },
     {
@@ -115979,12 +116356,11 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Téléconsultation à la demande du régulateur : les majorations de la garde régulée (CRN, CRM, CRD) ne nomment que la « consultation au cabinet » et la visite (NGAP, article 22-3) ; le texte ne dit rien de la téléconsultation régulée. L’outil ne les ajoute pas : la TCG seule.",
+      "raison": "Téléconsultation à la demande du régulateur : les majorations de la garde régulée (CRN, CRM, CRD) ne valent qu’au cabinet et en visite (« en cas de consultation au cabinet » ou « en visite », NGAP, article 22-3) : la TCG seule.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-90-art-22-3",
-        "ameli-ngap-p-35-art-14-9-3-a-majorations"
+        "ameli-ngap-p-90-art-22-3"
       ]
     },
     {
