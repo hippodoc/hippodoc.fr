@@ -1056,7 +1056,8 @@ export const BASE: Base = {
           "depuis": "2026-01-01",
           "statut": "en-vigueur",
           "sources": [
-            "ameli-memo-facturation-mg-p-1-cob"
+            "ameli-memo-facturation-mg-p-1-cob",
+            "ameli-tarifs-mg-p-4-cob"
           ]
         }
       ],
@@ -1078,7 +1079,8 @@ export const BASE: Base = {
           "depuis": "2026-01-01",
           "statut": "en-vigueur",
           "sources": [
-            "ameli-memo-facturation-mg-p-1-cod"
+            "ameli-memo-facturation-mg-p-1-cod",
+            "ameli-tarifs-mg-p-4-cod"
           ]
         }
       ],
@@ -13486,7 +13488,9 @@ export const BASE: Base = {
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -13499,7 +13503,11 @@ export const BASE: Base = {
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -13611,7 +13619,9 @@ export const BASE: Base = {
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -13624,7 +13634,11 @@ export const BASE: Base = {
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -13666,7 +13680,9 @@ export const BASE: Base = {
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -13679,7 +13695,11 @@ export const BASE: Base = {
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -22427,7 +22447,9 @@ export const BASE: Base = {
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -22440,7 +22462,11 @@ export const BASE: Base = {
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -22785,7 +22811,9 @@ export const BASE: Base = {
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -22798,7 +22826,11 @@ export const BASE: Base = {
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -23267,7 +23299,9 @@ export const BASE: Base = {
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -23280,7 +23314,11 @@ export const BASE: Base = {
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -23540,7 +23578,9 @@ export const BASE: Base = {
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -23553,7 +23593,11 @@ export const BASE: Base = {
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -25618,7 +25662,9 @@ export const BASE: Base = {
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -25631,7 +25677,11 @@ export const BASE: Base = {
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -41790,7 +41840,9 @@ export const BASE: Base = {
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -41803,7 +41855,11 @@ export const BASE: Base = {
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -88333,7 +88389,9 @@ export const BASE: Base = {
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -88346,7 +88404,11 @@ export const BASE: Base = {
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -88392,7 +88454,9 @@ export const BASE: Base = {
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -88405,7 +88469,11 @@ export const BASE: Base = {
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -88711,7 +88779,9 @@ export const BASE: Base = {
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -88724,7 +88794,11 @@ export const BASE: Base = {
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -89148,7 +89222,9 @@ export const BASE: Base = {
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -89161,7 +89237,11 @@ export const BASE: Base = {
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -107023,6 +107103,133 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-md-sas-sans-mvr",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "mt",
+              "autre-mt",
+              "sans-mt",
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-md-sas-sans-mvr-soir",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "mt",
+              "autre-mt",
+              "sans-mt",
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "MD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-md-sas-soir",
       "type": "ne-pas-ajouter",
       "si": {
@@ -108594,6 +108801,39 @@ export const BASE: Base = {
           {
             "q": "annonceMotif",
             "egal": "mis"
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "code": "MIS",
+      "raison": "Code MTX : secteur 1 ou OPTAM seulement",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-secteur",
+        "ameli-memo-facturation-mg-p-5-note"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mis-secteur-2-domicile-a-preciser",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          },
+          {
+            "q": "annonceMotif",
+            "egal": "a-preciser"
           },
           {
             "q": "secteur",
@@ -110405,6 +110645,39 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-piv-secteur-2-domicile-a-preciser",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          },
+          {
+            "q": "annonceMotif",
+            "egal": "a-preciser"
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "code": "PIV",
+      "raison": "Code MTX : secteur 1 ou OPTAM seulement",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-secteur",
+        "ameli-memo-facturation-mg-p-5-note"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-piv-teleconsultation",
       "type": "ne-pas-ajouter",
       "si": {
@@ -110529,6 +110802,367 @@ export const BASE: Base = {
         "ameli-ngap-p-39-40-art-14-9-6-limite",
         "ameli-ngap-p-40-art-14-9-6-derogation",
         "jo-convention-2024-06-04-p-134-art-87-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-she-domicile-soir-une-lecture",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-she-domicile-une-lecture",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "egal": "19-20"
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-she-soir-une-lecture",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-she-teleconsultation-une-lecture",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "tcParcours",
+            "dans": [
+              "oriente",
+              "exception"
+            ]
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "19-20",
+              "20-21"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-she-une-lecture",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "egal": "19-20"
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-snp-domicile-soir-une-lecture",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-snp-domicile-une-lecture",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
       ]
     },
     {
@@ -110845,6 +111479,160 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
         "jo-convention-2024-06-04-p-9-art-10-4"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-snp-soir-une-lecture",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-snp-teleconsultation-une-lecture",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "tcParcours",
+            "dans": [
+              "oriente",
+              "exception"
+            ]
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20",
+              "20-21"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-snp-une-lecture",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "jo-convention-2024-06-04-p-18-art-18-2"
       ]
     },
     {
@@ -115787,15 +116575,262 @@ export const BASE: Base = {
           {
             "q": "justifiee",
             "egal": true
+          },
+          {
+            "q": "sas24h",
+            "egal": true
           }
         ]
       },
-      "raison": "Visite justifiée, adressée par le SAS : la MVR est « cumulable avec les majorations SNP, SHE et le code prestation MCY » (NGAP, article 14.1.5), et aucun texte ne dit si la MD s’y ajoute. L’outil ne l’ajoute pas, ni les IK, qu’elle ouvrirait.",
+      "raison": "Visite justifiée, adressée par le SAS, faite sous 24 heures : la MD se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la MVR, à l’article 14.1.5, est « cumulable avec les majorations SNP, SHE et le code prestation MCY », sans la MD. L’outil n’ajoute pas la MD, ni les IK qu’elle ouvrirait.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-27-art-14-1-5",
         "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-27-art-14-1-5",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "verification-md-sas-patient-mt",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "raison": "Visite justifiée, adressée par le SAS, faite plus de 24 heures après l’appel, pour ton patient (ou celui du médecin que tu remplaces) : ni SNP, exclue pour « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), ni MVR, qui demande les 24 heures (article 14.1.5). Sans elles, l’article 14.2, 3 n’écarte pas la MD (article 14.2). L’outil ne la calcule pas sur ce chemin, ni les IK qu’elle ouvrirait : vérifie-les.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "ameli-ngap-p-27-art-14-1-5",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "verification-md-sas-patient-mt-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          }
+        ]
+      },
+      "raison": "Visite justifiée, adressée par le SAS, faite plus de 24 heures après l’appel, pour ton patient (ou celui du médecin que tu remplaces) : ni SNP, exclue pour « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), ni MVR, qui demande les 24 heures (article 14.1.5). Sans elles, l’article 14.2, 3 n’écarte pas la MD (article 14.2). L’outil ne la calcule pas sur ce chemin, ni les IK qu’elle ouvrirait : vérifie-les.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "ameli-ngap-p-27-art-14-1-5",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "verification-md-sas-sans-mvr",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt",
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "raison": "Visite justifiée, adressée par le SAS, faite plus de 24 heures après l’appel : la MD se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2), et la liste de ce que la SNP ne cumule pas ne la nomme pas (article 14.1.3). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la SNP est à l’article 14.1.3. L’outil n’ajoute pas la MD, ni les IK qu’elle ouvrirait.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
+        "ameli-ngap-p-19-art-13-c-mu-md"
+      ]
+    },
+    {
+      "id": "verification-md-sas-sans-mvr-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "sas24h",
+            "egal": false
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt",
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "raison": "Visite justifiée, adressée par le SAS, faite plus de 24 heures après l’appel : la MD se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2), et la liste de ce que la SNP ne cumule pas ne la nomme pas (article 14.1.3). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la SNP est à l’article 14.1.3. L’outil n’ajoute pas la MD, ni les IK qu’elle ouvrirait.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-26-art-14-1-3-non-cumul",
         "ameli-ngap-p-19-art-13-c-mu-md"
       ]
     },
@@ -115838,15 +116873,20 @@ export const BASE: Base = {
           {
             "q": "justifiee",
             "egal": true
+          },
+          {
+            "q": "sas24h",
+            "egal": true
           }
         ]
       },
-      "raison": "Visite justifiée, adressée par le SAS : la MVR est « cumulable avec les majorations SNP, SHE et le code prestation MCY » (NGAP, article 14.1.5), et aucun texte ne dit si la MD s’y ajoute. L’outil ne l’ajoute pas, ni les IK, qu’elle ouvrirait.",
+      "raison": "Visite justifiée, adressée par le SAS, faite sous 24 heures : la MD se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la MVR, à l’article 14.1.5, est « cumulable avec les majorations SNP, SHE et le code prestation MCY », sans la MD. L’outil n’ajoute pas la MD, ni les IK qu’elle ouvrirait.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-27-art-14-1-5",
         "ameli-ngap-p-28-art-14-2",
+        "ameli-ngap-p-29-art-14-2-3",
+        "ameli-ngap-p-27-art-14-1-5",
         "ameli-ngap-p-19-art-13-c-mu-md"
       ]
     },
@@ -115913,6 +116953,10 @@ export const BASE: Base = {
           {
             "q": "actes",
             "contient": "annonce"
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
           }
         ]
       },
@@ -116330,6 +117374,140 @@ export const BASE: Base = {
                 {
                   "q": "actes",
                   "contient": "dossier"
+                },
+                {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                },
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "actes",
+                  "contient": "adressage-4j"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "raison": "Si tu remplaces son médecin traitant : la MOP « bénéficie aux médecins pour les patients dont ils ne sont pas le médecin traitant et pour les médecins généralistes en l’absence du médecin traitant » (NGAP, article 15.2.5), mais le remplaçant « adopte la situation du remplacé » (convention, article 10-4). Le texte se lit des deux façons : l’outil ne l’ajoute pas. Ton propre patient : pas de MOP. Elle est réservée au secteur 1 et à l’OPTAM.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5",
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "jo-convention-2024-06-04-p-18-19-art-18-3"
+      ]
+    },
+    {
+      "id": "verification-mop-remplacant-mdph",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "dans": [
+                  "cabinet",
+                  "domicile",
+                  "teleconsultation"
+                ]
+              },
+              {
+                "un": [
+                  {
+                    "ligne": "G"
+                  },
+                  {
+                    "ligne": "VG"
+                  },
+                  {
+                    "ligne": "TCG"
+                  },
+                  {
+                    "ligne": "IMT"
+                  },
+                  {
+                    "ligne": "MPH"
+                  },
+                  {
+                    "ligne": "VL"
+                  },
+                  {
+                    "ligne": "VSP"
+                  },
+                  {
+                    "ligne": "GL1"
+                  },
+                  {
+                    "ligne": "GL2"
+                  },
+                  {
+                    "ligne": "GL3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "age",
+            "dans": [
+              "80",
+              "81-plus"
+            ]
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "mdph"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "GL1"
+                },
+                {
+                  "ligne": "GL2"
+                },
+                {
+                  "ligne": "GL3"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                },
+                {
+                  "ligne": "MSH"
+                },
+                {
+                  "ligne": "MIC"
+                },
+                {
+                  "ligne": "MRT"
+                },
+                {
+                  "ligne": "MUT"
+                },
+                {
+                  "q": "actes",
+                  "contient": "apres-hospit"
+                },
+                {
+                  "q": "actes",
+                  "contient": "deprescription"
                 },
                 {
                   "q": "actes",
@@ -120381,10 +121559,11 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Patient d’un associé, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et l’associé n’est assimilé au médecin traitant que « dans le cadre du parcours de soins », quand celui-ci est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas.",
+      "raison": "Patient d’un associé, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et l’associé n’est assimilé au médecin traitant que « dans le cadre du parcours de soins », quand celui-ci est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas, ni la SHE qui s’y ajoute de 19 h à 21 h.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
         "jo-convention-2024-06-04-p-18-19-art-18-3"
       ]
@@ -120426,10 +121605,11 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Patient d’un associé, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et l’associé n’est assimilé au médecin traitant que « dans le cadre du parcours de soins », quand celui-ci est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas.",
+      "raison": "Patient d’un associé, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et l’associé n’est assimilé au médecin traitant que « dans le cadre du parcours de soins », quand celui-ci est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas, ni la SHE qui s’y ajoute de 19 h à 21 h.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
         "jo-convention-2024-06-04-p-18-19-art-18-3"
       ]
@@ -120476,10 +121656,11 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Patient d’un associé, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et l’associé n’est assimilé au médecin traitant que « dans le cadre du parcours de soins », quand celui-ci est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas.",
+      "raison": "Patient d’un associé, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et l’associé n’est assimilé au médecin traitant que « dans le cadre du parcours de soins », quand celui-ci est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas, ni la SHE qui s’y ajoute de 19 h à 21 h.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
         "jo-convention-2024-06-04-p-18-19-art-18-3"
       ]
@@ -120522,10 +121703,11 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Patient d’un associé, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et l’associé n’est assimilé au médecin traitant que « dans le cadre du parcours de soins », quand celui-ci est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas.",
+      "raison": "Patient d’un associé, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et l’associé n’est assimilé au médecin traitant que « dans le cadre du parcours de soins », quand celui-ci est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas, ni la SHE qui s’y ajoute de 19 h à 21 h.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
         "jo-convention-2024-06-04-p-18-19-art-18-3"
       ]
@@ -120564,10 +121746,11 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Patient d’un associé, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et l’associé n’est assimilé au médecin traitant que « dans le cadre du parcours de soins », quand celui-ci est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas.",
+      "raison": "Patient d’un associé, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et l’associé n’est assimilé au médecin traitant que « dans le cadre du parcours de soins », quand celui-ci est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas, ni la SHE qui s’y ajoute de 19 h à 21 h.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
         "jo-convention-2024-06-04-p-18-19-art-18-3"
       ]
@@ -120605,10 +121788,11 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Le patient te choisit aujourd’hui comme médecin traitant, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si la SNP t’est encore ouverte : l’outil ne l’ajoute pas.",
+      "raison": "Le patient te choisit aujourd’hui comme médecin traitant, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si la SNP t’est encore ouverte : l’outil ne l’ajoute pas, ni la SHE qui s’y ajoute de 19 h à 21 h.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
         "jo-convention-2024-06-04-p-18-art-18-2"
       ]
@@ -120650,10 +121834,11 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Le patient te choisit aujourd’hui comme médecin traitant, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si la SNP t’est encore ouverte : l’outil ne l’ajoute pas.",
+      "raison": "Le patient te choisit aujourd’hui comme médecin traitant, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si la SNP t’est encore ouverte : l’outil ne l’ajoute pas, ni la SHE qui s’y ajoute de 19 h à 21 h.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
         "jo-convention-2024-06-04-p-18-art-18-2"
       ]
@@ -120700,10 +121885,11 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Le patient te choisit aujourd’hui comme médecin traitant, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si la SNP t’est encore ouverte : l’outil ne l’ajoute pas.",
+      "raison": "Le patient te choisit aujourd’hui comme médecin traitant, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si la SNP t’est encore ouverte : l’outil ne l’ajoute pas, ni la SHE qui s’y ajoute de 19 h à 21 h.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
         "jo-convention-2024-06-04-p-18-art-18-2"
       ]
@@ -120746,10 +121932,11 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Le patient te choisit aujourd’hui comme médecin traitant, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si la SNP t’est encore ouverte : l’outil ne l’ajoute pas.",
+      "raison": "Le patient te choisit aujourd’hui comme médecin traitant, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si la SNP t’est encore ouverte : l’outil ne l’ajoute pas, ni la SHE qui s’y ajoute de 19 h à 21 h.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
         "jo-convention-2024-06-04-p-18-art-18-2"
       ]
@@ -120788,10 +121975,11 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Le patient te choisit aujourd’hui comme médecin traitant, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si la SNP t’est encore ouverte : l’outil ne l’ajoute pas.",
+      "raison": "Le patient te choisit aujourd’hui comme médecin traitant, adressé par le SAS : la SNP exclut « les patients de la patientèle médecin traitant » (NGAP, article 14.1.3), et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si la SNP t’est encore ouverte : l’outil ne l’ajoute pas, ni la SHE qui s’y ajoute de 19 h à 21 h.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
+        "ameli-ngap-p-26-art-14-1-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
         "jo-convention-2024-06-04-p-18-art-18-2"
       ]
@@ -123540,6 +124728,22 @@ export const BASE: Base = {
       "localisation": "Page 24, notes (1) et (2) des tableaux",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=24",
       "extrait": "(1) Médecin en secteur à tarif opposable ou ayant adhéré à l’option pratique tarifaire maîtrisée ou pour les médecins en secteur à honoraires différents en cas de respect du tarif opposable. (2) Médecin secteur 2 non optam en cas de non respect du tarif opposable (avec dépassement)",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-4-cob": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 4, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (la note (1) est à la page 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=4",
+      "extrait": "COB : examen obligatoire de l’enfant de 6 ans et plus pour les médecins généralistes (1) | 30,00 | 36,00 | 36,00 | 36,00",
+      "version": "2026-12-03"
+    },
+    "ameli-tarifs-mg-p-4-cod": {
+      "document": "ameli-tarifs-mg",
+      "titreDocument": "Tarifs conventionnels des médecins généralistes et spécialistes (page d'ameli datée du 03 décembre 2026, enregistrée en PDF le 7 décembre 2026)",
+      "localisation": "Page 4, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (la note (1) est à la page 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=4",
+      "extrait": "COD : examen obligatoire de l’enfant de 0 à moins de 6 ans pour les médecins généralistes (1) | 35,00 | 41,00 | 41,00 | 41,00",
       "version": "2026-12-03"
     },
     "ameli-tarifs-mg-p-6-te2": {

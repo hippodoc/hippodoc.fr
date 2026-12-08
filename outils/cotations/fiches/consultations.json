@@ -79,7 +79,8 @@
           "depuis": "2026-01-01",
           "statut": "en-vigueur",
           "sources": [
-            "ameli-memo-facturation-mg-p-1-cod"
+            "ameli-memo-facturation-mg-p-1-cod",
+            "ameli-tarifs-mg-p-4-cod"
           ]
         }
       ],
@@ -101,7 +102,8 @@
           "depuis": "2026-01-01",
           "statut": "en-vigueur",
           "sources": [
-            "ameli-memo-facturation-mg-p-1-cob"
+            "ameli-memo-facturation-mg-p-1-cob",
+            "ameli-tarifs-mg-p-4-cob"
           ]
         }
       ],

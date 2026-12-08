@@ -39,6 +39,24 @@
       "releveLe": "2026-12-07"
     },
     {
+      "id": "ameli-tarifs-mg-p-4-cod",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 4, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (la note (1) est à la page 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=4",
+      "extrait": "COD : examen obligatoire de l’enfant de 0 à moins de 6 ans pour les médecins généralistes (1) | 35,00 | 41,00 | 41,00 | 41,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-08"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-4-cob",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 4, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (la note (1) est à la page 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=4",
+      "extrait": "COB : examen obligatoire de l’enfant de 6 ans et plus pour les médecins généralistes (1) | 30,00 | 36,00 | 36,00 | 36,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-08"
+    },
+    {
       "id": "ameli-tarifs-mg-p-8-vl",
       "document": "ameli-tarifs-mg",
       "localisation": "Page 8, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",

@@ -645,7 +645,9 @@
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -658,7 +660,11 @@
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -714,7 +720,9 @@
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -727,7 +735,11 @@
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -788,7 +800,9 @@
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -801,7 +815,11 @@
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -847,7 +865,9 @@
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -860,7 +880,11 @@
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -906,7 +930,9 @@
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -919,7 +945,11 @@
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -965,7 +995,9 @@
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -978,7 +1010,11 @@
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -1024,7 +1060,9 @@
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -1037,7 +1075,11 @@
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -1083,7 +1125,9 @@
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -1096,7 +1140,11 @@
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -1142,7 +1190,9 @@
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -1155,7 +1205,11 @@
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -1201,7 +1255,9 @@
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -1214,7 +1270,11 @@
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -1260,7 +1320,9 @@
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -1273,7 +1335,11 @@
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -1319,7 +1385,9 @@
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -1332,7 +1400,11 @@
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -1378,7 +1450,9 @@
                     "q": "relation",
                     "dans": [
                       "sans-mt",
-                      "autre-mt"
+                      "autre-mt",
+                      "associe",
+                      "choisit"
                     ]
                   }
                 ]
@@ -1391,7 +1465,11 @@
                   },
                   {
                     "q": "relation",
-                    "egal": "autre-mt"
+                    "dans": [
+                      "autre-mt",
+                      "associe",
+                      "choisit"
+                    ]
                   }
                 ]
               }
@@ -1626,6 +1704,140 @@
                 {
                   "q": "actes",
                   "contient": "dossier"
+                },
+                {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                },
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "actes",
+                  "contient": "adressage-4j"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "raison": "Si tu remplaces son médecin traitant : la MOP « bénéficie aux médecins pour les patients dont ils ne sont pas le médecin traitant et pour les médecins généralistes en l’absence du médecin traitant » (NGAP, article 15.2.5), mais le remplaçant « adopte la situation du remplacé » (convention, article 10-4). Le texte se lit des deux façons : l’outil ne l’ajoute pas. Ton propre patient : pas de MOP. Elle est réservée au secteur 1 et à l’OPTAM.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-48-art-15-2-5",
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "jo-convention-2024-06-04-p-18-19-art-18-3"
+      ]
+    },
+    {
+      "id": "verification-mop-remplacant-mdph",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "dans": [
+                  "cabinet",
+                  "domicile",
+                  "teleconsultation"
+                ]
+              },
+              {
+                "un": [
+                  {
+                    "ligne": "G"
+                  },
+                  {
+                    "ligne": "VG"
+                  },
+                  {
+                    "ligne": "TCG"
+                  },
+                  {
+                    "ligne": "IMT"
+                  },
+                  {
+                    "ligne": "MPH"
+                  },
+                  {
+                    "ligne": "VL"
+                  },
+                  {
+                    "ligne": "VSP"
+                  },
+                  {
+                    "ligne": "GL1"
+                  },
+                  {
+                    "ligne": "GL2"
+                  },
+                  {
+                    "ligne": "GL3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "age",
+            "dans": [
+              "80",
+              "81-plus"
+            ]
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "actes",
+            "contient": "dossier"
+          },
+          {
+            "q": "dossier",
+            "egal": "mdph"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "GL1"
+                },
+                {
+                  "ligne": "GL2"
+                },
+                {
+                  "ligne": "GL3"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                },
+                {
+                  "ligne": "MSH"
+                },
+                {
+                  "ligne": "MIC"
+                },
+                {
+                  "ligne": "MRT"
+                },
+                {
+                  "ligne": "MUT"
+                },
+                {
+                  "q": "actes",
+                  "contient": "apres-hospit"
+                },
+                {
+                  "q": "actes",
+                  "contient": "deprescription"
                 },
                 {
                   "q": "actes",
@@ -4836,6 +5048,39 @@
       ]
     },
     {
+      "id": "ne-pas-ajouter-mis-secteur-2-domicile-a-preciser",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          },
+          {
+            "q": "annonceMotif",
+            "egal": "a-preciser"
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "code": "MIS",
+      "raison": "Code MTX : secteur 1 ou OPTAM seulement",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-secteur",
+        "ameli-memo-facturation-mg-p-5-note"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-mis-teleconsultation",
       "type": "ne-pas-ajouter",
       "si": {
@@ -4981,6 +5226,39 @@
           {
             "q": "annonceMotif",
             "egal": "piv"
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "code": "PIV",
+      "raison": "Code MTX : secteur 1 ou OPTAM seulement",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-72-art-15-9-b-secteur",
+        "ameli-memo-facturation-mg-p-5-note"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-piv-secteur-2-domicile-a-preciser",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          },
+          {
+            "q": "annonceMotif",
+            "egal": "a-preciser"
           },
           {
             "q": "secteur",
@@ -5219,6 +5497,10 @@
           {
             "q": "actes",
             "contient": "annonce"
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
           }
         ]
       },
