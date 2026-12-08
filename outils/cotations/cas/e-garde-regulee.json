@@ -1,0 +1,958 @@
+[
+  {
+    "id": "e1-garde-cabinet-21-24",
+    "titre": "Garde régulée au cabinet, un mardi à 22 h",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "cabinet",
+      "garde": true,
+      "jour": "ouvre",
+      "heure": "21-24"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "CRN",
+          "montant": 42.5
+        }
+      ],
+      "total": 72.5,
+      "nePasAjouter": [
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-crn",
+      "ameli-tarifs-mg-p-20-crn",
+      "ameli-ngap-p-90-art-22-3",
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense",
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e1-garde-cabinet-20-21",
+    "titre": "Garde régulée au cabinet, un mardi à 20 h 30",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "cabinet",
+      "garde": true,
+      "jour": "ouvre",
+      "heure": "20-21"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "CRN",
+          "montant": 42.5
+        }
+      ],
+      "total": 72.5,
+      "nePasAjouter": [
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-crn",
+      "ameli-tarifs-mg-p-20-crn",
+      "ameli-ngap-p-90-art-22-3",
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e1-garde-19-20-pas-de-garde",
+    "titre": "Appelé par le régulateur un mardi à 19 h 30 : avant 20 h, pas de majoration de garde",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "cabinet",
+      "garde": true,
+      "jour": "ouvre",
+      "heure": "19-20"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-90-art-22-3",
+      "ameli-ngap-p-24-art-14-nuit"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e2-garde-cabinet-0-6",
+    "titre": "Garde régulée au cabinet, un mercredi à 2 h du matin",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-04",
+      "lieu": "cabinet",
+      "garde": true,
+      "jour": "ouvre",
+      "heure": "0-6"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "CRM",
+          "montant": 51.5
+        }
+      ],
+      "total": 81.5,
+      "nePasAjouter": [
+        "MHP",
+        "MM"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-crm",
+      "ameli-tarifs-mg-p-21-crm",
+      "ameli-ngap-p-90-art-22-3",
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e3-garde-cabinet-dimanche",
+    "titre": "Garde régulée au cabinet, un dimanche à 11 h",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "cabinet",
+      "garde": true,
+      "jour": "dimanche-ferie",
+      "heure": "jour"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "CRD",
+          "montant": 26.5
+        }
+      ],
+      "total": 56.5,
+      "nePasAjouter": [
+        "MHP",
+        "F"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-crd",
+      "ameli-tarifs-mg-p-21-crd",
+      "ameli-ngap-p-90-art-22-3",
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e3-garde-cabinet-ferie-19-20",
+    "titre": "Garde régulée au cabinet, un jour férié à 19 h 30",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-05-14",
+      "lieu": "cabinet",
+      "garde": true,
+      "jour": "dimanche-ferie",
+      "heure": "19-20"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "CRD",
+          "montant": 26.5
+        }
+      ],
+      "total": 56.5,
+      "nePasAjouter": [
+        "MHP",
+        "F"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-crd",
+      "ameli-tarifs-mg-p-21-crd",
+      "ameli-ngap-p-90-art-22-3",
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e4-garde-cabinet-samedi",
+    "titre": "Garde régulée au cabinet, un samedi à 15 h",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "cabinet",
+      "garde": true,
+      "jour": "samedi-aprem",
+      "heure": "jour"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "CRS",
+          "montant": 26.5
+        }
+      ],
+      "total": 56.5,
+      "nePasAjouter": [
+        "MHP",
+        "F"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-21-crs",
+      "jo-decision-uncam-2025-03-19-art-3",
+      "jo-decision-uncam-2025-03-19-art-2",
+      "ameli-ngap-p-90-art-22-3",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-note-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e4-garde-cabinet-pont",
+    "titre": "Garde régulée au cabinet, un vendredi de pont à 10 h (date seule changée : 1er janvier 2026)",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-01-01",
+      "lieu": "cabinet",
+      "garde": true,
+      "jour": "pont",
+      "heure": "jour"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "CRS",
+          "montant": 26.5
+        }
+      ],
+      "total": 56.5,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-21-crs",
+      "jo-decision-uncam-2025-03-19-art-3",
+      "jo-decision-uncam-2025-03-19-art-2",
+      "ameli-ngap-p-90-art-22-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e5-garde-visite-21-24-ik",
+    "titre": "Visite en garde régulée un mardi à 22 h, à 8 km",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": true,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "memeAgglomeration": false,
+      "zoneMontagne": "aucun",
+      "distanceAller": 8
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "VRN",
+          "montant": 52.5
+        },
+        {
+          "code": "IK",
+          "montant": 7.32
+        }
+      ],
+      "total": 89.82,
+      "nePasAjouter": [
+        "MHP",
+        "MDN",
+        "MN"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrn",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-81-art-50-3",
+      "ameli-tarifs-mg-p-20-21-vrn",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-ik-plaine",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-ik-plaine",
+      "ameli-tarifs-mg-p-23-ik",
+      "ameli-ngap-p-90-art-22-3",
+      "ameli-ngap-p-19-art-13-c",
+      "ameli-ngap-p-19-art-13-c-mu-md",
+      "ameli-ngap-p-19-art-13-c-1",
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e6-garde-visite-0-6",
+    "titre": "Visite en garde régulée un mercredi à 3 h, même agglomération (date seule changée : 1er janvier 2026)",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-01-01",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": true,
+      "jour": "ouvre",
+      "heure": "0-6",
+      "memeAgglomeration": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "VRM",
+          "montant": 66
+        }
+      ],
+      "total": 96,
+      "nePasAjouter": [
+        "MHP",
+        "MDI",
+        "MM"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrm",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-81-art-50-3",
+      "ameli-tarifs-mg-p-21-vrm",
+      "ameli-ngap-p-90-art-22-3",
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e7-garde-visite-dimanche",
+    "titre": "Visite en garde régulée un dimanche à 16 h, même agglomération",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": true,
+      "jour": "dimanche-ferie",
+      "heure": "jour",
+      "memeAgglomeration": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "VRD",
+          "montant": 36.5
+        }
+      ],
+      "total": 66.5,
+      "nePasAjouter": [
+        "MHP",
+        "MDD",
+        "F"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrd",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-81-art-50-3",
+      "ameli-tarifs-mg-p-21-vrd",
+      "ameli-ngap-p-90-art-22-3",
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e8-garde-visite-samedi",
+    "titre": "Visite en garde régulée un samedi à 15 h, même agglomération",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": true,
+      "jour": "samedi-aprem",
+      "heure": "jour",
+      "memeAgglomeration": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "VRS",
+          "montant": 36.5
+        }
+      ],
+      "total": 66.5,
+      "nePasAjouter": [
+        "MHP",
+        "MDD"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrs",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-81-art-50-3",
+      "ameli-tarifs-mg-p-21-vrs",
+      "jo-decision-uncam-2025-03-19-art-2",
+      "ameli-ngap-p-90-art-22-3",
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e8-garde-visite-pont",
+    "titre": "Visite en garde régulée un vendredi de pont à 11 h, même agglomération",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-05-15",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": true,
+      "jour": "pont",
+      "heure": "jour",
+      "memeAgglomeration": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "VRS",
+          "montant": 36.5
+        }
+      ],
+      "total": 66.5,
+      "nePasAjouter": [
+        "MHP",
+        "MD"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-vrs",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-81-art-50-3",
+      "ameli-tarifs-mg-p-21-vrs",
+      "jo-decision-uncam-2025-03-19-art-2",
+      "ameli-ngap-p-90-art-22-3",
+      "jo-convention-2024-06-04-p-79-art-50-1-dispense"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e9-garde-samedi-22h",
+    "titre": "Garde régulée au cabinet un samedi à 22 h : majoration de nuit ou du samedi, non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "cabinet",
+      "garde": true,
+      "jour": "samedi-aprem",
+      "heure": "21-24"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-90-art-22-3",
+      "jo-decision-uncam-2025-03-19-art-2"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e9-garde-samedi-matin-7h",
+    "titre": "Garde régulée au cabinet un samedi à 7 h : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "cabinet",
+      "garde": true,
+      "jour": "samedi-matin",
+      "heure": "6-8"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-90-art-22-3",
+      "jo-decision-uncam-2025-03-19-art-2"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e9-garde-vendredi-7h-couvert",
+    "titre": "Garde régulée au cabinet un vendredi à 7 h (pas un samedi) : couvert",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-06",
+      "lieu": "cabinet",
+      "garde": true,
+      "jour": "ouvre",
+      "heure": "6-8"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "CRN",
+          "montant": 42.5
+        }
+      ],
+      "total": 72.5,
+      "nePasAjouter": [
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-crn",
+      "ameli-tarifs-mg-p-20-crn",
+      "ameli-ngap-p-90-art-22-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e9-garde-pont-nuit",
+    "titre": "Garde régulée au cabinet la nuit d’un vendredi de pont, à 2 h : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-05-15",
+      "lieu": "cabinet",
+      "garde": true,
+      "jour": "pont",
+      "heure": "0-6"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-90-art-22-3",
+      "jo-decision-uncam-2025-03-19-art-2"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e10-garde-dimanche-nuit",
+    "titre": "Garde régulée au cabinet un dimanche à 22 h : majoration de nuit ou du dimanche, non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "cabinet",
+      "garde": true,
+      "jour": "dimanche-ferie",
+      "heure": "21-24"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-90-art-22-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e11-garde-famille-2e",
+    "titre": "Garde régulée à 22 h, deuxième patient de la même famille : la majoration ne compte qu’une fois",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "domicile",
+      "rangDomicile": "famille",
+      "garde": true,
+      "jour": "ouvre",
+      "heure": "21-24"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "VG",
+        "MD",
+        "VRN",
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-90-art-22-3-une-fois",
+      "ameli-ngap-p-77-art-16"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e11-garde-etablissement-2e",
+    "titre": "Garde régulée à 22 h, deuxième patient du même EHPAD : la majoration ne compte qu’une fois",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "domicile",
+      "rangDomicile": "etablissement",
+      "garde": true,
+      "jour": "ouvre",
+      "heure": "21-24"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "VRN",
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "ameli-ngap-p-90-art-22-3-une-fois",
+      "ameli-ngap-p-23-art-13-1"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e12-garde-rang-a-preciser",
+    "titre": "Visite en garde régulée à 22 h, sans dire si c’est le premier patient",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "domicile",
+      "rangDomicile": "a-preciser",
+      "garde": true,
+      "jour": "ouvre",
+      "heure": "21-24"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "ameli-ngap-p-90-art-22-3",
+      "ameli-ngap-p-77-art-16"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e13-garde-enfant",
+    "titre": "Garde régulée au cabinet à 22 h, enfant de 3 ans",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "cabinet",
+      "garde": true,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "age": "0-5"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "CRN",
+          "montant": 42.5
+        },
+        {
+          "code": "MEG",
+          "montant": 5
+        }
+      ],
+      "total": 77.5,
+      "nePasAjouter": [
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-crn",
+      "ameli-tarifs-mg-p-20-crn",
+      "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg",
+      "ameli-tarifs-mg-p-14-meg",
+      "ameli-memo-facturation-mg-p-1-meg",
+      "ameli-ngap-p-90-art-22-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e14-garde-ecg",
+    "titre": "Garde régulée au cabinet à 22 h, avec un ECG, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "cabinet",
+      "garde": true,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "actes": [
+        "ecg"
+      ],
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "CRN",
+          "montant": 42.5
+        },
+        {
+          "code": "DEQP003",
+          "montant": 14.77
+        }
+      ],
+      "total": 87.27,
+      "nePasAjouter": [
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-crn",
+      "ameli-tarifs-mg-p-20-crn",
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983",
+      "ameli-ngap-p-90-art-22-3",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+      "ameli-ccam-livres-1-3-p-16-art-iii-2-urgence"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "e15-garde-examen-enfant",
+    "titre": "Garde régulée à 22 h avec un examen obligatoire de l’enfant : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "cabinet",
+      "garde": true,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "age": "0-5",
+      "actes": [
+        "examen-enfant"
+      ],
+      "examenEnfant": "coe-8-10m"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-90-art-22-3",
+      "jo-convention-2024-06-04-p-122-art-74-reference"
+    ],
+    "valideParMedecin": null
+  }
+]

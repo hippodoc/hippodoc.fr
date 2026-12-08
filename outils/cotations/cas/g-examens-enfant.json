@@ -1,0 +1,459 @@
+[
+  {
+    "id": "g1-coe-9e-mois",
+    "titre": "Examen obligatoire du 9e mois, au cabinet",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "0-5",
+      "actes": [
+        "examen-enfant"
+      ],
+      "examenEnfant": "coe-8-10m"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "COE",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G",
+        "MEG"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-2-coe",
+      "ameli-ngap-p-32-art-14-9-coe",
+      "ameli-ngap-p-32-art-14-9-certificat",
+      "ameli-ngap-p-33-art-14-9-meg"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "g1-coe-8-premiers-jours",
+    "titre": "Examen obligatoire des huit premiers jours, au cabinet",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "0-5",
+      "actes": [
+        "examen-enfant"
+      ],
+      "examenEnfant": "coe-8j"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "COE",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G",
+        "MEG"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-2-coe",
+      "ameli-ngap-p-32-art-14-9-coe",
+      "ameli-ngap-p-32-art-14-9-certificat",
+      "ameli-ngap-p-33-art-14-9-maternite"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "g1-coe-24e-mois",
+    "titre": "Examen obligatoire du 24e mois, au cabinet",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "0-5",
+      "actes": [
+        "examen-enfant"
+      ],
+      "examenEnfant": "coe-23-25m"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "COE",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G",
+        "MEG"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-2-coe",
+      "ameli-ngap-p-32-art-14-9-coe",
+      "ameli-ngap-p-32-art-14-9-certificat"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "g2-cod",
+    "titre": "Autre examen obligatoire d’un enfant de 4 ans",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "0-5",
+      "actes": [
+        "examen-enfant"
+      ],
+      "examenEnfant": "autre"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "COD",
+          "montant": 35
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [
+        "G",
+        "MEG"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-cod",
+      "ameli-ngap-p-226-annexe-2-cod",
+      "ameli-ngap-p-33-art-14-9-meg"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "g3-cob",
+    "titre": "Examen obligatoire d’un enfant de 11 ans",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "6-15",
+      "actes": [
+        "examen-enfant"
+      ],
+      "examenEnfant": "autre"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "COB",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-cob",
+      "ameli-ngap-p-227-annexe-2-cob"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "g4-cob-ou-g-16-25",
+    "titre": "Examen obligatoire d’un adolescent de 16 ans : COB ou G, deux cotations possibles",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "16-25",
+      "actes": [
+        "examen-enfant"
+      ],
+      "examenEnfant": "autre"
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-cob",
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-227-annexe-2-cob"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "g5-coe-apres-6-ans",
+    "titre": "Examen « du 9e mois » coché pour un enfant de 8 ans : pas de COE",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "6-15",
+      "actes": [
+        "examen-enfant"
+      ],
+      "examenEnfant": "coe-8-10m"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "COE"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-32-art-14-9-coe"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "g6-coe-domicile",
+    "titre": "Examen obligatoire du 9e mois à domicile : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "0-5",
+      "actes": [
+        "examen-enfant"
+      ],
+      "examenEnfant": "coe-8-10m"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-32-art-14-9-coe"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "g7-coe-ecg",
+    "titre": "Examen du 24e mois avec un ECG, secteur 1 : l’examen l’emporte",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "0-5",
+      "actes": [
+        "ecg",
+        "examen-enfant"
+      ],
+      "examenEnfant": "coe-23-25m",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "COE",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G",
+        "MEG",
+        "DEQP003"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-2-coe",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+      "jo-convention-2024-06-04-p-122-art-74-reference"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "g7-cob-infiltration-genou",
+    "titre": "Examen obligatoire d’un enfant de 12 ans et une infiltration du genou : l’acte l’emporte",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "6-15",
+      "actes": [
+        "articulaire",
+        "examen-enfant"
+      ],
+      "articulaireGeste": "injection",
+      "articulaireSiege": "membre-inferieur",
+      "examenEnfant": "autre"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "NZLB001",
+          "montant": 32.2
+        }
+      ],
+      "total": 32.2,
+      "nePasAjouter": [
+        "G",
+        "COB"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-232-nzlb001",
+      "ameli-ccam-complete-l-26245",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "jo-decision-uncam-2024-10-29-art-5-iv-9",
+      "jo-convention-2024-06-04-p-122-art-74-reference"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "g8-cob-26-ans-et-plus",
+    "titre": "Examen « obligatoire de l’enfant » coché pour un adulte de 30 ans : pas de COB",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "actes": [
+        "examen-enfant"
+      ],
+      "examenEnfant": "autre"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "COB"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-227-annexe-2-cob"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "g9-examen-a-preciser",
+    "titre": "Examen obligatoire d’un enfant de 2 ans, sans dire lequel",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "0-5",
+      "actes": [
+        "examen-enfant"
+      ],
+      "examenEnfant": "a-preciser"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MEG",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg",
+      "ameli-tarifs-mg-p-14-meg",
+      "ameli-memo-facturation-mg-p-1-meg",
+      "ameli-ngap-p-32-art-14-9-coe"
+    ],
+    "valideParMedecin": null
+  }
+]

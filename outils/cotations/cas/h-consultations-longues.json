@@ -1,0 +1,1029 @@
+[
+  {
+    "id": "h1-gl1",
+    "titre": "Ton patient de 85 ans, vu 3 semaines après une hospitalisation",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "81-plus",
+      "actes": [
+        "apres-hospit"
+      ],
+      "hospitMotif": "autre",
+      "hospitDelai": "30j"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "GL1",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 4
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-6-gl1",
+      "jo-decision-uncam-2024-10-29-art-6-ii-d",
+      "jo-decision-uncam-2024-10-29-art-7-viii-a",
+      "jo-convention-2024-06-04-p-9-art-10-4",
+      "ameli-ngap-p-48-art-15-2-5"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h1-gl1-80-ans",
+    "titre": "Ton patient de 80 ans (pas encore 81), vu après une hospitalisation : GL1 à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "80",
+      "actes": [
+        "apres-hospit"
+      ],
+      "hospitMotif": "autre",
+      "hospitDelai": "30j"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "GL1"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-decision-uncam-2024-10-29-art-7-viii-a",
+      "ameli-ngap-p-48-art-15-2-5",
+      "jo-convention-2024-06-04-p-9-art-10-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h2-gl1-ou-msh",
+    "titre": "Ton patient de 85 ans, sorti il y a 20 jours après une chirurgie, secteur 1 : GL1 ou G + MSH",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "81-plus",
+      "actes": [
+        "apres-hospit"
+      ],
+      "hospitMotif": "severe",
+      "hospitDelai": "30j",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-6-gl1",
+      "jo-decision-uncam-2024-10-29-art-6-ii-d",
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-174-annexe-1-art-1-msh",
+      "ameli-tarifs-mg-p-16-msh",
+      "jo-decision-uncam-2024-10-29-art-7-viii-a",
+      "ameli-ngap-p-52-53-art-15-5-b",
+      "ameli-ngap-p-51-art-15-5-un-sejour"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h2-80-ans-msh",
+    "titre": "Ton patient de 80 ans, sorti il y a 20 jours après une chirurgie, secteur 1 : G + MSH",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "80",
+      "actes": [
+        "apres-hospit"
+      ],
+      "hospitMotif": "severe",
+      "hospitDelai": "30j",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MSH",
+          "montant": 23
+        }
+      ],
+      "total": 53,
+      "nePasAjouter": [
+        "GL1"
+      ],
+      "aVerifier": 4
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-174-annexe-1-art-1-msh",
+      "ameli-tarifs-mg-p-16-msh",
+      "ameli-ngap-p-52-53-art-15-5-b",
+      "jo-decision-uncam-2024-10-29-art-7-viii-a",
+      "ameli-ngap-p-48-art-15-2-5",
+      "jo-convention-2024-06-04-p-9-art-10-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h3-gl1-ou-mic",
+    "titre": "Ton patient insuffisant cardiaque de 85 ans, sorti il y a 40 jours, secteur 1 : GL1 ou G + MIC",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "81-plus",
+      "actes": [
+        "apres-hospit"
+      ],
+      "hospitMotif": "insuffisance-cardiaque",
+      "hospitDelai": "45j",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-6-gl1",
+      "jo-decision-uncam-2024-10-29-art-6-ii-d",
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-174-annexe-1-art-1-mic",
+      "ameli-tarifs-mg-p-15-16-mic",
+      "jo-decision-uncam-2024-10-29-art-7-viii-a",
+      "ameli-ngap-p-52-art-15-5-a",
+      "ameli-ngap-p-51-art-15-5-un-sejour"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h4-msh",
+    "titre": "Ton patient de 70 ans, sorti il y a 20 jours après une chirurgie, secteur 1",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "26-79",
+      "actes": [
+        "apres-hospit"
+      ],
+      "hospitMotif": "severe",
+      "hospitDelai": "30j",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MSH",
+          "montant": 23
+        }
+      ],
+      "total": 53,
+      "nePasAjouter": [
+        "GL1"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-174-annexe-1-art-1-msh",
+      "ameli-tarifs-mg-p-16-msh",
+      "ameli-ngap-p-52-53-art-15-5-b",
+      "ameli-ngap-p-51-art-15-5-un-sejour",
+      "jo-convention-2024-06-04-p-9-art-10-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h5-mic",
+    "titre": "Ton patient insuffisant cardiaque de 70 ans, sorti il y a 7 semaines, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "26-79",
+      "actes": [
+        "apres-hospit"
+      ],
+      "hospitMotif": "insuffisance-cardiaque",
+      "hospitDelai": "2mois",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MIC",
+          "montant": 23
+        }
+      ],
+      "total": 53,
+      "nePasAjouter": [
+        "GL1"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-174-annexe-1-art-1-mic",
+      "ameli-tarifs-mg-p-15-16-mic",
+      "ameli-ngap-p-52-art-15-5-a",
+      "ameli-ngap-p-51-art-15-5-un-sejour",
+      "jo-convention-2024-06-04-p-9-art-10-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h6-msh-s2",
+    "titre": "Ton patient de 70 ans sorti après une chirurgie, secteur 2 sans OPTAM : pas de MSH",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "26-79",
+      "actes": [
+        "apres-hospit"
+      ],
+      "hospitMotif": "severe",
+      "hospitDelai": "30j",
+      "secteur": "s2",
+      "c2s": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "GL1",
+        "MSH"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-51-art-15-5-c2s"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h6-msh-s2-c2s",
+    "titre": "Ton patient de 70 ans sorti après une chirurgie, secteur 2, bénéficiaire de la C2S",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "26-79",
+      "actes": [
+        "apres-hospit"
+      ],
+      "hospitMotif": "severe",
+      "hospitDelai": "30j",
+      "secteur": "s2",
+      "c2s": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MSH",
+          "montant": 23
+        }
+      ],
+      "total": 53,
+      "nePasAjouter": [
+        "GL1"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-174-annexe-1-art-1-msh",
+      "ameli-tarifs-mg-p-16-msh",
+      "ameli-ngap-p-51-art-15-5-c2s",
+      "ameli-ngap-p-52-53-art-15-5-b"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h7-apres-hospit-autre-mt",
+    "titre": "Patient d’un autre médecin traitant, vu après une hospitalisation : ni GL1 ni MSH",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "autre-mt",
+      "age": "81-plus",
+      "actes": [
+        "apres-hospit"
+      ],
+      "hospitMotif": "severe",
+      "hospitDelai": "30j",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "GL1",
+        "MSH",
+        "MIC"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-decision-uncam-2024-10-29-art-7-viii-a",
+      "ameli-ngap-p-52-53-art-15-5-b",
+      "ameli-ngap-p-52-art-15-5-a",
+      "ameli-ngap-p-48-art-15-2-5"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h7-apres-hospit-trop-tard",
+    "titre": "Ton patient de 70 ans, sorti il y a plus de deux mois : plus de MSH",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "26-79",
+      "actes": [
+        "apres-hospit"
+      ],
+      "hospitMotif": "severe",
+      "hospitDelai": "plus",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "GL1",
+        "MSH",
+        "MIC"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-52-53-art-15-5-b",
+      "ameli-ngap-p-52-art-15-5-a",
+      "jo-decision-uncam-2024-10-29-art-7-viii-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h8-gl2",
+    "titre": "Déprescription de ton patient de 86 ans (au moins 10 médicaments, bilan en pharmacie)",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "81-plus",
+      "actes": [
+        "deprescription"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "GL2",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 5
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-6-gl2",
+      "jo-decision-uncam-2024-10-29-art-6-ii-d",
+      "jo-decision-uncam-2024-10-29-art-7-viii-b",
+      "jo-convention-2024-06-04-p-9-art-10-4",
+      "ameli-ngap-p-48-art-15-2-5"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h8-gl2-80-ans",
+    "titre": "Déprescription de ton patient de 80 ans (pas encore 81) : GL2 à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "80",
+      "actes": [
+        "deprescription"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "GL2"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-decision-uncam-2024-10-29-art-7-viii-b",
+      "ameli-ngap-p-48-art-15-2-5",
+      "jo-convention-2024-06-04-p-9-art-10-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h8bis-gl2-sans-mt",
+    "titre": "Déprescription d’un patient de 86 ans sans médecin traitant : pas de GL2",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "sans-mt",
+      "age": "81-plus",
+      "actes": [
+        "deprescription"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "GL2",
+        "MOP"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-decision-uncam-2024-10-29-art-7-viii-b",
+      "ameli-ngap-p-48-art-15-2-5"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h8bis-gl2-moins-80-ans",
+    "titre": "Déprescription de ton patient de 75 ans : pas de GL2",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "26-79",
+      "actes": [
+        "deprescription"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "GL2"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-decision-uncam-2024-10-29-art-7-viii-b"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h9-apa-gl3-ou-mph",
+    "titre": "Dossier APA de ton patient de 85 ans : GL3 ou MPH, deux cotations possibles",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "81-plus",
+      "actes": [
+        "dossier"
+      ],
+      "dossier": "apa"
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-6-gl3",
+      "jo-decision-uncam-2024-10-29-art-6-ii-d",
+      "ameli-memo-facturation-mg-p-4-mph-mdph",
+      "jo-decision-uncam-2024-10-29-art-7-viii-c",
+      "jo-convention-2024-06-04-p-126-art-78-1-mph-apa",
+      "ameli-memo-facturation-mg-p-4-mph-apa"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h9-apa-80-ans",
+    "titre": "Dossier APA de ton patient de 80 ans (pas encore 81) : la MPH",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "80",
+      "actes": [
+        "dossier"
+      ],
+      "dossier": "apa"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MPH",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G",
+        "GL3"
+      ],
+      "aVerifier": 3
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-4-mph-mdph",
+      "jo-convention-2024-06-04-p-126-art-78-1-mph-apa",
+      "jo-decision-uncam-2024-10-29-art-7-viii-c",
+      "ameli-ngap-p-48-art-15-2-5",
+      "jo-convention-2024-06-04-p-9-art-10-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h10-apa-autre-mt",
+    "titre": "Dossier APA d’un patient de 85 ans suivi par un autre médecin traitant : la MPH",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "autre-mt",
+      "age": "81-plus",
+      "actes": [
+        "dossier"
+      ],
+      "dossier": "apa"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MPH",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G",
+        "MCG"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-4-mph-mdph",
+      "jo-convention-2024-06-04-p-126-art-78-1-mph-apa",
+      "ameli-ngap-p-69-art-15-9-a-mph-2",
+      "ameli-ngap-p-67-art-15-9-a-meg-coordination",
+      "ameli-ngap-p-48-art-15-2-5"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h11-mph-mdph",
+    "titre": "Premier certificat médical complet pour la MDPH",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "dossier"
+      ],
+      "dossier": "mdph"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MPH",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G",
+        "MCG"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-4-mph-mdph",
+      "ameli-ngap-p-67-68-art-15-9-a-mph",
+      "ameli-ngap-p-68-art-15-9-a-mph-1",
+      "ameli-ngap-p-67-art-15-9-a-meg-coordination"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h11-mph-mdph-enfant",
+    "titre": "Premier certificat MDPH d’un enfant de 5 ans",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "0-5",
+      "actes": [
+        "dossier"
+      ],
+      "dossier": "mdph"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MPH",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G",
+        "MEG",
+        "MCG"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-4-mph-mdph",
+      "ameli-ngap-p-67-68-art-15-9-a-mph",
+      "ameli-ngap-p-67-art-15-9-a-meg-coordination",
+      "ameli-ngap-p-68-art-15-9-a-mph-1"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h12-mph-changement-mt",
+    "titre": "Passage du dossier d’un patient en situation de handicap sévère, nouveau médecin traitant",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "actes": [
+        "dossier"
+      ],
+      "dossier": "changement-mt"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MPH",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G",
+        "MCG"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-4-mph-mdph",
+      "ameli-ngap-p-69-art-15-9-a-mph-3",
+      "ameli-ngap-p-67-art-15-9-a-meg-coordination"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h13-gl1-domicile",
+    "titre": "Ton patient de 85 ans vu à domicile après une hospitalisation : GL1 non couverte à domicile",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "justifiee": true,
+      "relation": "mt",
+      "age": "81-plus",
+      "actes": [
+        "apres-hospit"
+      ],
+      "hospitMotif": "autre",
+      "hospitDelai": "30j"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-decision-uncam-2024-10-29-art-7-viii-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h14-gl1-ecg",
+    "titre": "Ton patient de 85 ans vu après une hospitalisation, avec un ECG, secteur 1 : la GL1 l’emporte (date seule changée : 1er janvier 2026)",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-01-01",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "81-plus",
+      "actes": [
+        "ecg",
+        "apres-hospit"
+      ],
+      "hospitMotif": "autre",
+      "hospitDelai": "30j",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "GL1",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G",
+        "DEQP003"
+      ],
+      "aVerifier": 4
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-6-gl1",
+      "jo-decision-uncam-2024-10-29-art-6-ii-d",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+      "jo-convention-2024-06-04-p-122-art-74-reference",
+      "ameli-ngap-p-48-art-15-2-5"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h14-gl1-80-ans-ecg",
+    "titre": "Ton patient de 80 ans vu après une hospitalisation, avec un ECG : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "80",
+      "actes": [
+        "ecg",
+        "apres-hospit"
+      ],
+      "hospitMotif": "autre",
+      "hospitDelai": "30j",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-decision-uncam-2024-10-29-art-7-viii-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "h15-gl2-frottis",
+    "titre": "Déprescription de ta patiente de 85 ans, avec un frottis : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "81-plus",
+      "actes": [
+        "frottis",
+        "deprescription"
+      ],
+      "frottisDepistage": true
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-decision-uncam-2024-10-29-art-7-viii-b",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5"
+    ],
+    "valideParMedecin": null
+  }
+]

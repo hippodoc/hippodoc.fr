@@ -1,0 +1,1077 @@
+[
+  {
+    "id": "a1-adulte",
+    "titre": "Consultation d’un adulte de 45 ans, au cabinet, un lundi à 10 h",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-122-art-74-reference"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a2-enfant-moins-6-ans",
+    "titre": "Consultation d’un enfant de 3 ans, au cabinet, en semaine",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "0-5"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MEG",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg",
+      "ameli-tarifs-mg-p-14-meg",
+      "ameli-memo-facturation-mg-p-1-meg",
+      "ameli-ngap-p-31-art-14-7"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a3-enfant-6-15-sans-meg",
+    "titre": "Consultation d’un enfant de 8 ans, au cabinet : plus de majoration enfant",
+    "courant": true,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "6-15"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-31-art-14-7"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a4-81-ans-sans-mt-s1",
+    "titre": "Patiente de 84 ans sans médecin traitant, au cabinet, secteur 1",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "81-plus",
+      "relation": "sans-mt",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MOP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-172-annexe-1-art-1-mop",
+      "ameli-tarifs-mg-p-14-15-mop",
+      "ameli-tarifs-mg-p-24-note-6",
+      "ameli-ngap-p-48-art-15-2-5"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a5-80-ans-sans-mt-mop-a-verifier",
+    "titre": "Patient de 80 ans (pas encore 81) sans médecin traitant, secteur 1 : MOP à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "80",
+      "relation": "sans-mt",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-48-art-15-2-5"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a6-81-ans-autre-mt-mop-a-verifier",
+    "titre": "Patient de 85 ans de passage, suivi par un autre médecin traitant, secteur 1",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "81-plus",
+      "relation": "autre-mt",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-48-art-15-2-5"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a7-81-ans-associe-mop-a-verifier",
+    "titre": "Patient de 85 ans d’un associé du cabinet, secteur 1",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "81-plus",
+      "relation": "associe",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-48-art-15-2-5",
+      "jo-convention-2024-06-04-p-18-19-art-18-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a8-81-ans-mt-remplacant",
+    "titre": "Patient de 85 ans dont tu es (ou ton remplacé est) le médecin traitant, secteur 1",
+    "courant": true,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "81-plus",
+      "relation": "mt",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-48-art-15-2-5",
+      "jo-convention-2024-06-04-p-9-art-10-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a9-81-ans-relation-a-preciser",
+    "titre": "Patient de 85 ans, relation au médecin traitant non précisée, secteur 1",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "81-plus",
+      "relation": "a-preciser",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-48-art-15-2-5"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a10-81-ans-sans-mt-s2",
+    "titre": "Patiente de 84 ans sans médecin traitant, secteur 2 sans OPTAM : pas de MOP",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "81-plus",
+      "relation": "sans-mt",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MOP"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-48-art-15-2-5"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a11-mcg",
+    "titre": "Patient adressé par son médecin traitant, avec un retour écrit",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "autre-mt",
+      "adresseParMt": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MCG",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-173-annexe-1-art-1-mcg",
+      "ameli-tarifs-mg-p-15-mcg",
+      "jo-decision-uncam-2024-10-29-art-7-i"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a11-mcg-enfant",
+    "titre": "Enfant de 4 ans adressé par son médecin traitant, avec un retour écrit",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "0-5",
+      "relation": "autre-mt",
+      "adresseParMt": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MEG",
+          "montant": 5
+        },
+        {
+          "code": "MCG",
+          "montant": 5
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg",
+      "ameli-tarifs-mg-p-14-meg",
+      "ameli-memo-facturation-mg-p-1-meg",
+      "jo-convention-2024-06-04-p-173-annexe-1-art-1-mcg",
+      "ameli-tarifs-mg-p-15-mcg",
+      "jo-decision-uncam-2024-10-29-art-7-i",
+      "ameli-ngap-p-31-art-14-7"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a12-mcu",
+    "titre": "Patient d’un autre médecin traitant, qui te l’a confié pour le voir dans les 4 jours ouvrés (date seule changée : 1er janvier 2026)",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-01-01",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "autre-mt",
+      "sollicite4j": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MCU",
+          "montant": 15
+        }
+      ],
+      "total": 45,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-mcu",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-78-art-49-4-mcu",
+      "ameli-tarifs-mg-p-15-mcu",
+      "ameli-ngap-p-27-28-art-14-1-6"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a12-mcu-sans-mt",
+    "titre": "Patient sans médecin traitant, que l’urgentiste te confie dans les 4 jours ouvrés",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "sans-mt",
+      "sollicite4j": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MCU",
+          "montant": 15
+        }
+      ],
+      "total": 45,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-mcu",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-78-art-49-4-mcu",
+      "ameli-tarifs-mg-p-15-mcu",
+      "ameli-ngap-p-27-28-art-14-1-6"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a12-mcu-et-mcg-non-couvert",
+    "titre": "Patient adressé par son médecin traitant avec retour écrit, et à voir dans les 4 jours ouvrés : MCG et MCU",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "autre-mt",
+      "adresseParMt": true,
+      "sollicite4j": true
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-decision-uncam-2024-10-29-art-7-i",
+      "ameli-ngap-p-27-28-art-14-1-6"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a13-mut",
+    "titre": "Ton patient (ou celui du remplacé), que tu adresses à un spécialiste pour une prise en charge dans les 4 jours ouvrés",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "actes": [
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MUT",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-mut",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-78-art-49-4-mut",
+      "ameli-tarifs-mg-p-15-mut",
+      "jo-convention-2024-06-04-p-9-art-10-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a14-mut-autre-mt",
+    "titre": "Patient de passage que tu adresses à un spécialiste sous 4 jours : la MUT est celle du médecin traitant",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "autre-mt",
+      "actes": [
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MUT"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-78-art-49-4-mut"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a15-imt",
+    "titre": "Patient en ALD qui te choisit comme médecin traitant aujourd’hui : consultation d’inscription",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "choisit",
+      "actes": [
+        "imt"
+      ],
+      "imtAld": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "IMT",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G",
+        "MCG"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-3-imt",
+      "ameli-ngap-p-83-art-18-2",
+      "ameli-ngap-p-83-art-18-2-tres-complexe"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a16-imt-sans-ald",
+    "titre": "Patient qui te choisit comme médecin traitant, sans ALD exonérante : pas d’IMT",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "choisit",
+      "actes": [
+        "imt"
+      ],
+      "imtAld": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "IMT"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-83-art-18-2"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a16-imt-autre-mt",
+    "titre": "Patient en ALD qui reste suivi par un autre médecin traitant : pas d’IMT",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "autre-mt",
+      "actes": [
+        "imt"
+      ],
+      "imtAld": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "IMT"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-83-art-18-2"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a17-ccp",
+    "titre": "Première consultation de contraception et de prévention d’une jeune femme de 19 ans",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "16-25",
+      "actes": [
+        "ccp"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "CCP",
+          "montant": 47.5
+        }
+      ],
+      "total": 47.5,
+      "nePasAjouter": [
+        "G",
+        "MCG"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-2-ccp",
+      "ameli-ngap-p-31-art-14-8",
+      "ameli-ngap-p-31-art-14-8-une-fois",
+      "ameli-ngap-p-32-art-14-8-anonymat",
+      "ameli-ngap-p-32-art-14-8-consultation-complexe"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a18-ccp-26-ans-et-plus",
+    "titre": "Consultation de contraception d’une femme de 30 ans : la CCP s’arrête avant 26 ans",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "actes": [
+        "ccp"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "CCP"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-31-art-14-8"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a19-mis-s1",
+    "titre": "Consultation qui suit l’annonce d’un cancer, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "annonce"
+      ],
+      "annonceMotif": "mis",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MIS",
+          "montant": 30
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-177-annexe-1-art-1-mis",
+      "ameli-memo-facturation-mg-p-5-mis",
+      "ameli-tarifs-mg-p-18-19-mis",
+      "ameli-memo-facturation-mg-p-5-note",
+      "ameli-ngap-p-72-art-15-9-b-secteur",
+      "ameli-ngap-p-74-art-15-9-b-mis"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a19-mis-enfant",
+    "titre": "Enfant de 5 ans, consultation qui suit l’annonce d’un trouble du neuro-développement, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "0-5",
+      "actes": [
+        "annonce"
+      ],
+      "annonceMotif": "mis",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MEG",
+          "montant": 5
+        },
+        {
+          "code": "MIS",
+          "montant": 30
+        }
+      ],
+      "total": 65,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg",
+      "ameli-tarifs-mg-p-14-meg",
+      "ameli-memo-facturation-mg-p-1-meg",
+      "jo-convention-2024-06-04-p-177-annexe-1-art-1-mis",
+      "ameli-memo-facturation-mg-p-5-mis",
+      "ameli-tarifs-mg-p-18-19-mis",
+      "ameli-memo-facturation-mg-p-5-note",
+      "ameli-ngap-p-72-art-15-9-b-secteur",
+      "ameli-ngap-p-74-art-15-9-b-mis"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a20-piv-s1",
+    "titre": "Consultation qui suit l’annonce d’une infection par le VIH, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "annonce"
+      ],
+      "annonceMotif": "piv",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "PIV",
+          "montant": 30
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-177-annexe-1-art-1-piv",
+      "ameli-memo-facturation-mg-p-5-piv",
+      "ameli-tarifs-mg-p-19-piv",
+      "ameli-memo-facturation-mg-p-5-note",
+      "ameli-ngap-p-72-art-15-9-b-secteur",
+      "ameli-ngap-p-75-art-15-9-b-piv"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a21-mis-s2",
+    "titre": "Consultation qui suit l’annonce d’un cancer, secteur 2 sans OPTAM : pas de MIS",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "annonce"
+      ],
+      "annonceMotif": "mis",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MIS"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-72-art-15-9-b-secteur"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a22-remplacant-enfant-du-remplace",
+    "titre": "Remplaçant : enfant de 2 ans, patient du médecin remplacé",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "0-5",
+      "relation": "mt"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MEG",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg",
+      "ameli-tarifs-mg-p-14-meg",
+      "ameli-memo-facturation-mg-p-1-meg",
+      "ameli-ngap-p-31-art-14-7",
+      "jo-convention-2024-06-04-p-9-art-10-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a23-mut-relation-a-preciser",
+    "titre": "Patient que tu adresses à un spécialiste sous 4 jours, sans dire qui est son médecin traitant",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "a-preciser",
+      "actes": [
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-78-art-49-4-mut"
+    ],
+    "valideParMedecin": null
+  }
+]

@@ -1,0 +1,2876 @@
+[
+  {
+    "id": "i1-ecg-s1",
+    "titre": "Consultation et ECG, secteur 1",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "ecg"
+      ],
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "DEQP003",
+          "montant": 14.77
+        }
+      ],
+      "total": 44.77,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i1-ecg-s2",
+    "titre": "Consultation et ECG, secteur 2 sans OPTAM",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "ecg"
+      ],
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "DEQP003",
+          "montant": 13.81
+        }
+      ],
+      "total": 43.81,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i1-ecg-15-decembre",
+    "titre": "Consultation et ECG le 15 décembre 2026, jour où la CCAM version 85 s’applique, secteur 1 : même tarif",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-12-15",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "ecg"
+      ],
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "DEQP003",
+          "montant": 14.77
+        }
+      ],
+      "total": 44.77,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i2-frottis-depistage-s1",
+    "titre": "Consultation et frottis de dépistage du cancer du col, secteur 1",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "frottis"
+      ],
+      "frottisDepistage": true,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "JKHD001",
+          "montant": 13
+        }
+      ],
+      "total": 43,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-annexe-24-p-160-jkhd001",
+      "ameli-ccam-complete-l-16491",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i3-frottis-hors-depistage",
+    "titre": "Consultation et frottis hors dépistage : la consultation seule",
+    "courant": true,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "frottis"
+      ],
+      "frottisDepistage": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "JKHD001"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i4-biopsie-s1",
+    "titre": "Consultation et biopsie de peau, secteur 1 : l’acte à moitié prix",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "biopsie"
+      ],
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "QZHA001",
+          "montant": 10.72
+        }
+      ],
+      "total": 40.72,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-annexe-24-p-246-qzha001",
+      "ameli-ccam-complete-l-27189",
+      "ameli-ccam-livres-1-3-p-20-21-art-iii-3-a-6"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i4-biopsie-s2",
+    "titre": "Consultation et biopsie de peau, secteur 2",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "biopsie"
+      ],
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "QZHA001",
+          "montant": 10.25
+        }
+      ],
+      "total": 40.25,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-annexe-24-p-246-qzha001",
+      "ameli-ccam-complete-l-27189",
+      "ameli-ccam-livres-1-3-p-20-21-art-iii-3-a-6"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i5-ponction-epaule-s1",
+    "titre": "Consultation et ponction de l’épaule, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MZHB002",
+          "montant": 30.1
+        }
+      ],
+      "total": 60.1,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-annexe-24-p-211-mzhb002",
+      "ameli-ccam-complete-l-22667",
+      "jo-decision-uncam-2024-10-29-art-5-iv-9"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i6-ponction-genou-s2",
+    "titre": "Consultation et ponction du genou, secteur 2",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-inferieur",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "NZHB002",
+          "montant": 23.51
+        }
+      ],
+      "total": 53.51,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-annexe-24-p-232-nzhb002",
+      "ameli-ccam-complete-l-24612",
+      "jo-decision-uncam-2024-10-29-art-5-iv-9"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i7-evacuation-epaule",
+    "titre": "Consultation et évacuation d’un épanchement de l’épaule",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "evacuation",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MZJB001",
+          "montant": 83.6
+        }
+      ],
+      "total": 113.6,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-annexe-24-p-211-mzjb001",
+      "ameli-ccam-complete-l-23921",
+      "jo-decision-uncam-2024-10-29-art-5-iv-9"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i8-evacuation-genou-s2",
+    "titre": "Consultation et évacuation d’un épanchement du genou, secteur 2",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "evacuation",
+      "articulaireSiege": "membre-inferieur",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "NZJB001",
+          "montant": 48.64
+        }
+      ],
+      "total": 78.64,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-annexe-24-p-232-nzjb001",
+      "ameli-ccam-complete-l-26242",
+      "jo-decision-uncam-2024-10-29-art-5-iv-9"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i9-infiltration-epaule",
+    "titre": "Consultation et infiltration de l’épaule",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "injection",
+      "articulaireSiege": "membre-superieur"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MZLB001",
+          "montant": 27.3
+        }
+      ],
+      "total": 57.3,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-annexe-24-p-211-mzlb001",
+      "ameli-ccam-complete-l-23923",
+      "jo-decision-uncam-2024-10-29-art-5-iv-9"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i10-infiltration-genou",
+    "titre": "Consultation et infiltration du genou",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "injection",
+      "articulaireSiege": "membre-inferieur"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "NZLB001",
+          "montant": 32.2
+        }
+      ],
+      "total": 62.2,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-annexe-24-p-232-nzlb001",
+      "ameli-ccam-complete-l-26245",
+      "jo-decision-uncam-2024-10-29-art-5-iv-9"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i11-infiltration-rachis",
+    "titre": "Consultation et infiltration d’une articulation vertébrale postérieure",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "injection",
+      "articulaireSiege": "rachis"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "LHLB001",
+          "montant": 35.7
+        }
+      ],
+      "total": 65.7,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-annexe-24-p-188-lhlb001",
+      "ameli-ccam-complete-l-21493",
+      "jo-decision-uncam-2024-10-29-art-5-iv-9"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i12-ponction-rachis",
+    "titre": "Ponction d’une articulation vertébrale : aucun code du lot, non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "rachis"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-decision-uncam-2024-10-29-art-5-iv-9",
+      "ameli-ccam-annexe-24-p-188-lhlb001",
+      "ameli-ccam-complete-l-21493"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i12-geste-a-preciser",
+    "titre": "Geste articulaire coché sans dire lequel",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "articulaire"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-decision-uncam-2024-10-29-art-5-iv-9"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i13-pose-sterilet",
+    "titre": "Consultation et pose de stérilet",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "diu"
+      ],
+      "diuGeste": "pose"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "JKLD001",
+          "montant": 38.4
+        }
+      ],
+      "total": 68.4,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-annexe-24-p-160-jkld001",
+      "ameli-ccam-complete-l-18825",
+      "jo-decision-uncam-2024-10-29-art-5-iv-10"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i14-changement-sterilet",
+    "titre": "Consultation et changement de stérilet",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "diu"
+      ],
+      "diuGeste": "changement"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "JKKD001",
+          "montant": 38.4
+        }
+      ],
+      "total": 68.4,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-annexe-24-p-160-jkkd001",
+      "ameli-ccam-complete-l-18839",
+      "jo-decision-uncam-2024-10-29-art-5-iv-10"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i15-ablation-sterilet-prehension",
+    "titre": "Consultation et ablation de stérilet avec une pince de préhension intra-utérine",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "diu"
+      ],
+      "diuGeste": "ablation-prehension"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "JKGD001",
+          "montant": 62.7
+        }
+      ],
+      "total": 92.7,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-annexe-24-p-160-jkgd001",
+      "ameli-ccam-complete-l-18828",
+      "jo-decision-uncam-2024-10-29-art-5-iv-10"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i16-spirometrie-bpco-s1",
+    "titre": "Consultation et spirométrie de dépistage de la BPCO, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "spirometrie"
+      ],
+      "spiroBpco": true,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "GLQP012",
+          "montant": 41.87
+        }
+      ],
+      "total": 71.87,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-annexe-24-p-93-glqp012",
+      "ameli-ccam-complete-l-9900",
+      "jo-decision-uncam-2024-10-29-art-5-iv-11"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i17-spirometrie-hors-bpco",
+    "titre": "Spirométrie hors dépistage de la BPCO, secteur 1 : l’acte seul",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "spirometrie"
+      ],
+      "spiroBpco": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "GLQP012",
+          "montant": 41.87
+        }
+      ],
+      "total": 41.87,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-93-glqp012",
+      "ameli-ccam-complete-l-9900",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "jo-decision-uncam-2024-10-29-art-5-iv-11"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i18-ecg-enfant",
+    "titre": "Enfant de 4 ans, consultation et ECG, secteur 1 : la majoration reste sur la consultation",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "0-5",
+      "actes": [
+        "ecg"
+      ],
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MEG",
+          "montant": 5
+        },
+        {
+          "code": "DEQP003",
+          "montant": 14.77
+        }
+      ],
+      "total": 49.77,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg",
+      "ameli-tarifs-mg-p-14-meg",
+      "ameli-memo-facturation-mg-p-1-meg",
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i19-ecg-frottis-depistage",
+    "titre": "ECG et frottis de dépistage, secteur 1 : les deux actes, sans la consultation",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "ecg",
+        "frottis"
+      ],
+      "frottisDepistage": true,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "DEQP003",
+          "montant": 14.77
+        },
+        {
+          "code": "JKHD001",
+          "montant": 6.5
+        }
+      ],
+      "total": 21.27,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983",
+      "ameli-ccam-annexe-24-p-160-jkhd001",
+      "ameli-ccam-complete-l-16491",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+      "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+      "ameli-ccam-livres-1-3-p-25-art-iii-3-codes-1-2"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i19-ecg-infiltration-genou-s2",
+    "titre": "ECG et infiltration du genou, secteur 2 : l’infiltration à taux plein, l’ECG à moitié",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "ecg",
+        "articulaire"
+      ],
+      "articulaireGeste": "injection",
+      "articulaireSiege": "membre-inferieur",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "NZLB001",
+          "montant": 32.2
+        },
+        {
+          "code": "DEQP003",
+          "montant": 6.91
+        }
+      ],
+      "total": 39.11,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-232-nzlb001",
+      "ameli-ccam-complete-l-26245",
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+      "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+      "ameli-ccam-livres-1-3-p-25-art-iii-3-codes-1-2"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i19-ecg-spirometrie",
+    "titre": "ECG et spirométrie de dépistage de la BPCO, secteur 1",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "ecg",
+        "spirometrie"
+      ],
+      "spiroBpco": true,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "GLQP012",
+          "montant": 41.87
+        },
+        {
+          "code": "DEQP003",
+          "montant": 7.39
+        }
+      ],
+      "total": 49.26,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-93-glqp012",
+      "ameli-ccam-complete-l-9900",
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+      "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+      "ameli-ccam-livres-1-3-p-25-art-iii-3-codes-1-2"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i19-ecg-pose-sterilet",
+    "titre": "ECG et pose de stérilet, secteur 1",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "ecg",
+        "diu"
+      ],
+      "diuGeste": "pose",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "JKLD001",
+          "montant": 38.4
+        },
+        {
+          "code": "DEQP003",
+          "montant": 7.39
+        }
+      ],
+      "total": 45.79,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-160-jkld001",
+      "ameli-ccam-complete-l-18825",
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+      "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+      "ameli-ccam-livres-1-3-p-25-art-iii-3-codes-1-2"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i20-sterilet-frottis",
+    "titre": "Pose de stérilet et frottis de dépistage : deux actes sans ECG, non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "frottis",
+        "diu"
+      ],
+      "frottisDepistage": true,
+      "diuGeste": "pose"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5",
+      "jo-decision-uncam-2024-10-29-art-5-iv-10",
+      "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i25-te2",
+    "titre": "Téléexpertise donnée à un confrère, sans le patient (date seule changée : 1er janvier 2026)",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-01-01",
+      "lieu": "sans-patient",
+      "actes": [
+        "teleexpertise-donnee"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TE2",
+          "montant": 23
+        }
+      ],
+      "total": 23,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-te2",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "ameli-tarifs-mg-p-6-te2",
+      "ameli-ngap-p-36-art-14-9-4-hors-presence",
+      "ameli-ngap-p-37-art-14-9-4-non-cumul"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i25-te2-au-cabinet",
+    "titre": "Téléexpertise donnée cochée pendant une consultation au cabinet : pas de TE2",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "teleexpertise-donnee"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "TE2"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-36-art-14-9-4-hors-presence",
+      "ameli-ngap-p-37-art-14-9-4-non-cumul"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i26-rqd-cabinet",
+    "titre": "Consultation et demande de téléexpertise à un confrère",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "teleexpertise-demandee"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "RQD",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-172-annexe-1-art-1-rqd",
+      "ameli-tarifs-mg-p-7-rqd",
+      "ameli-ngap-p-40-art-14-9-6-derogation"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i26-rqd-sans-patient",
+    "titre": "Demande de téléexpertise faite sans le patient",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "sans-patient",
+      "actes": [
+        "teleexpertise-demandee"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "RQD",
+          "montant": 10
+        }
+      ],
+      "total": 10,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-172-annexe-1-art-1-rqd",
+      "ameli-tarifs-mg-p-7-rqd",
+      "ameli-ngap-p-40-art-14-9-6-derogation"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i26-rqd-visite",
+    "titre": "Visite justifiée avec une demande de téléexpertise",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "justifiee": true,
+      "actes": [
+        "teleexpertise-demandee"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        },
+        {
+          "code": "RQD",
+          "montant": 10
+        }
+      ],
+      "total": 50,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "jo-convention-2024-06-04-p-172-annexe-1-art-1-rqd",
+      "ameli-tarifs-mg-p-7-rqd",
+      "ameli-ngap-p-40-art-14-9-6-derogation",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i26-rqd-tc-hors-parcours",
+    "titre": "Demande de téléexpertise pendant une téléconsultation hors parcours : rien sur la ligne",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "autre-mt",
+      "tcParcours": "non",
+      "actes": [
+        "teleexpertise-demandee"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "TCG",
+        "RQD"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-134-art-87-3",
+      "ameli-ngap-p-40-art-14-9-6-derogation"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i27-frottis-domicile",
+    "titre": "Frottis fait à domicile : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "frottis"
+      ],
+      "frottisDepistage": true
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i28-petite-suture",
+    "titre": "Petite plaie superficielle de l’avant-bras (moins de 3 cm), suturée au cabinet, sans urgence",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "moins-3",
+      "soinsUrgence": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "QZJA002"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-complete-l-27469"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i29-suture-3-10-s1",
+    "titre": "Plaie superficielle de la jambe de 5 cm, suturée au cabinet, secteur 1 : l’acte seul",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZJA017",
+          "montant": 53.95
+        }
+      ],
+      "total": 53.95,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-246-qzja017",
+      "ameli-ccam-complete-l-27471",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-complete-l-27464"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i29-suture-3-10-s2",
+    "titre": "Plaie superficielle de la jambe de 5 cm, suturée au cabinet, secteur 2",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": false,
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZJA017",
+          "montant": 40.07
+        }
+      ],
+      "total": 40.07,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-246-qzja017",
+      "ameli-ccam-complete-l-27471",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i29-suture-urgence-m",
+    "titre": "Plaie superficielle de la jambe de 5 cm, soignée en urgence au cabinet un lundi à 11 h, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": true,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZJA017",
+          "montant": 53.95
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 80.83,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-246-qzja017",
+      "ameli-ccam-complete-l-27471",
+      "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+      "ameli-ccam-complete-l-30783",
+      "ameli-ccam-livres-1-3-p-17-art-iii-2-m"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i29-suture-urgence-19-20",
+    "titre": "Même plaie soignée en urgence à 19 h 30 un jour de semaine : M s’applique encore",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "19-20",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": true,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZJA017",
+          "montant": 53.95
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 80.83,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-246-qzja017",
+      "ameli-ccam-complete-l-27471",
+      "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+      "ameli-ccam-complete-l-30783",
+      "ameli-ccam-livres-1-3-p-17-art-iii-2-m"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i29-suture-urgence-samedi-matin",
+    "titre": "Même plaie soignée en urgence un samedi à 10 h : M s’applique",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "cabinet",
+      "jour": "samedi-matin",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": true,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZJA017",
+          "montant": 53.95
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 80.83,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-246-qzja017",
+      "ameli-ccam-complete-l-27471",
+      "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+      "ameli-ccam-complete-l-30783",
+      "ameli-ccam-livres-1-3-p-17-art-iii-2-m"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i52-suture-urgence-20-21",
+    "titre": "Même plaie soignée en urgence à 20 h 30 un jour de semaine : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": true,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-livres-1-3-p-16-art-iii-2-urgence",
+      "ameli-ccam-livres-1-3-p-17-art-iii-2-m"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i52-suture-urgence-samedi-apres-midi",
+    "titre": "Même plaie soignée en urgence un samedi à 15 h : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "cabinet",
+      "jour": "samedi-aprem",
+      "heure": "jour",
+      "garde": false,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": true,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-livres-1-3-p-16-art-iii-2-urgence",
+      "ameli-ccam-livres-1-3-p-17-art-iii-2-m"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i30-suture-plus-10-s2",
+    "titre": "Plaie superficielle du dos de 12 cm, suturée au cabinet, secteur 2",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "plus-10",
+      "soinsUrgence": false,
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZJA015",
+          "montant": 46.07
+        }
+      ],
+      "total": 46.07,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-246-qzja015",
+      "ameli-ccam-complete-l-27473",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i31-suture-face-moins-3-enfant",
+    "titre": "Enfant de 4 ans, plaie superficielle du front de 2 cm : l’acte l’emporte sur la consultation et sa majoration",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "0-5",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-face",
+      "plaieLongueur": "moins-3",
+      "soinsUrgence": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QAJA013",
+          "montant": 31.35
+        }
+      ],
+      "total": 31.35,
+      "nePasAjouter": [
+        "G",
+        "MEG"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-237-qaja013",
+      "ameli-ccam-complete-l-27475",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i32-suture-face-3-10-s1",
+    "titre": "Plaie superficielle de la joue de 4 cm, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-face",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QAJA005",
+          "montant": 77.6
+        }
+      ],
+      "total": 77.6,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-237-qaja005",
+      "ameli-ccam-complete-l-27477",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i33-suture-face-plus-10-s1",
+    "titre": "Plaie superficielle du visage de 11 cm, suturée au cabinet, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-face",
+      "plaieLongueur": "plus-10",
+      "soinsUrgence": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QAJA002",
+          "montant": 86.46
+        }
+      ],
+      "total": 86.46,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-237-qaja002",
+      "ameli-ccam-complete-l-27479",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i34-suture-profonde-moins-3-s2",
+    "titre": "Plaie profonde du mollet de 2 cm, secteur 2",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "profonde-ailleurs",
+      "plaieLongueur": "moins-3",
+      "soinsUrgence": false,
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZJA016",
+          "montant": 47.13
+        }
+      ],
+      "total": 47.13,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-246-qzja016",
+      "ameli-ccam-complete-l-27486",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-complete-l-27484"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i36-suture-profonde-plus-10-urgence",
+    "titre": "Plaie profonde de la cuisse de 12 cm, soignée en urgence au cabinet un lundi, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "profonde-ailleurs",
+      "plaieLongueur": "plus-10",
+      "soinsUrgence": true,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZJA001",
+          "montant": 88.68
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 115.56,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-246-qzja001",
+      "ameli-ccam-complete-l-27490",
+      "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+      "ameli-ccam-complete-l-30783",
+      "ameli-ccam-livres-1-3-p-17-art-iii-2-m"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i35-suture-profonde-3-10-s2",
+    "titre": "Plaie profonde de l’avant-bras de 6 cm, suturée au cabinet, secteur 2",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "profonde-ailleurs",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": false,
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZJA012",
+          "montant": 54.84
+        }
+      ],
+      "total": 54.84,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-246-qzja012",
+      "ameli-ccam-complete-l-27488",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-complete-l-27484"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i37-suture-profonde-face-moins-3",
+    "titre": "Plaie profonde du sourcil de 2 cm, suturée au cabinet",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "profonde-face",
+      "plaieLongueur": "moins-3",
+      "soinsUrgence": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QAJA004",
+          "montant": 62.7
+        }
+      ],
+      "total": 62.7,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-237-qaja004",
+      "ameli-ccam-complete-l-27493",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i38-suture-profonde-face-3-10-s1",
+    "titre": "Plaie profonde du menton de 4 cm, suturée au cabinet, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "profonde-face",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QAJA006",
+          "montant": 99.03
+        }
+      ],
+      "total": 99.03,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-237-qaja006",
+      "ameli-ccam-complete-l-27495",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-complete-l-27484"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i39-suture-profonde-face-plus-10-urgence-s2",
+    "titre": "Plaie profonde du visage de 12 cm, soignée en urgence au cabinet un lundi, secteur 2",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "profonde-face",
+      "plaieLongueur": "plus-10",
+      "soinsUrgence": true,
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QAJA012",
+          "montant": 99.2
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 126.08,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-237-qaja012",
+      "ameli-ccam-complete-l-27498",
+      "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+      "ameli-ccam-complete-l-30783",
+      "ameli-ccam-livres-1-3-p-17-art-iii-2-m"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i40-suture-profonde-main",
+    "titre": "Plaie profonde de la main, suturée au cabinet",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "profonde-main",
+      "soinsUrgence": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QCJA001",
+          "montant": 62.7
+        }
+      ],
+      "total": 62.7,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-239-qcja001",
+      "ameli-ccam-complete-l-27506",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i40-suture-profonde-main-urgence",
+    "titre": "Plaie profonde de la main, soignée en urgence au cabinet un lundi",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "profonde-main",
+      "soinsUrgence": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QCJA001",
+          "montant": 62.7
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 89.58,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-239-qcja001",
+      "ameli-ccam-complete-l-27506",
+      "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+      "ameli-ccam-complete-l-30783",
+      "ameli-ccam-livres-1-3-p-17-art-iii-2-m"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i41-suture-superficielle-main",
+    "titre": "Plaie superficielle de la main : modificateur R, non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-main",
+      "soinsUrgence": false
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-livres-1-3-p-18-art-iii-2-modificateur-r"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i42-petite-suture-urgence",
+    "titre": "Petite plaie superficielle de l’avant-bras, soignée en urgence : deux lectures, non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "moins-3",
+      "soinsUrgence": true,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i43-plaie-tendon",
+    "titre": "Plaie avec lésion d’un tendon : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "autre",
+      "soinsUrgence": false
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-complete-l-27484"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i44-plaie-a-preciser",
+    "titre": "Suture cochée sans préciser la plaie",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-complete-l-27464"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i44-longueur-a-preciser",
+    "titre": "Plaie superficielle de la jambe, longueur non précisée",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "soinsUrgence": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-complete-l-27464"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i50-suture-ecg",
+    "titre": "Plaie superficielle de la jambe de 5 cm et un ECG, secteur 1 : les deux actes, sans la consultation",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "ecg",
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZJA017",
+          "montant": 53.95
+        },
+        {
+          "code": "DEQP003",
+          "montant": 7.39
+        }
+      ],
+      "total": 61.34,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-246-qzja017",
+      "ameli-ccam-complete-l-27471",
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+      "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+      "ameli-ccam-livres-1-3-p-25-art-iii-3-codes-1-2"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i51-suture-sterilet",
+    "titre": "Suture et pose de stérilet le même jour : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "diu",
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": false,
+      "diuGeste": "pose"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i52-suture-domicile",
+    "titre": "Suture faite à domicile : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "justifiee": true,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": false
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i53-suture-ccp",
+    "titre": "Suture pendant une consultation de contraception d’une jeune femme de 20 ans : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "16-25",
+      "actes": [
+        "suture",
+        "ccp"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": false
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ngap-p-31-art-14-8"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "p27-suture-garde",
+    "titre": "Plaie superficielle de la jambe de 5 cm en garde régulée à 22 h, secteur 1 : l’acte seul",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "21-24",
+      "garde": true,
+      "actes": [
+        "suture"
+      ],
+      "plaie": "superficielle-ailleurs",
+      "plaieLongueur": "3-10",
+      "soinsUrgence": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZJA017",
+          "montant": 53.95
+        }
+      ],
+      "total": 53.95,
+      "nePasAjouter": [
+        "G",
+        "CRN",
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-246-qzja017",
+      "ameli-ccam-complete-l-27471",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ngap-p-90-art-22-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i45-implant-pose",
+    "titre": "Consultation et pose d’un implant contraceptif : la consultation seule",
+    "courant": true,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "implant"
+      ],
+      "implantGeste": "pose",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "QZLA004"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-complete-l-28169"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i46-implant-retrait",
+    "titre": "Retrait ou changement d’un implant contraceptif : l’acte seul",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "implant"
+      ],
+      "implantGeste": "ablation-changement"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZGA002",
+          "montant": 41.8
+        }
+      ],
+      "total": 41.8,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-245-qzga002",
+      "ameli-ccam-complete-l-28170",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-complete-l-28171"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i47-implant-ccp",
+    "titre": "Pose d’un implant lors d’une première consultation de contraception, à 18 ans : la CCP l’emporte",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "16-25",
+      "actes": [
+        "implant",
+        "ccp"
+      ],
+      "implantGeste": "pose"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "CCP",
+          "montant": 47.5
+        }
+      ],
+      "total": 47.5,
+      "nePasAjouter": [
+        "G",
+        "MCG",
+        "QZLA004"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-2-ccp",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ngap-p-31-art-14-8"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i48-implant-a-preciser",
+    "titre": "Implant coché sans préciser le geste",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "implant"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-complete-l-28169"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i50-implant-ecg-s2",
+    "titre": "Pose d’un implant et un ECG, secteur 2 : les deux actes, sans la consultation",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "ecg",
+        "implant"
+      ],
+      "implantGeste": "pose",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QZLA004",
+          "montant": 14.92
+        },
+        {
+          "code": "DEQP003",
+          "montant": 6.91
+        }
+      ],
+      "total": 21.83,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-247-qzla004",
+      "ameli-ccam-complete-l-28168",
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+      "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i49-ablation-simple-sterilet",
+    "titre": "Ablation simple d’un stérilet (sans pince de préhension) : la consultation seule",
+    "courant": true,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "diu"
+      ],
+      "diuGeste": "ablation-simple"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "JKGD004"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ccam-complete-l-18827"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i49-ablation-simple-ecg",
+    "titre": "Ablation simple d’un stérilet et un ECG, secteur 1 : l’ECG seul, deux lectures",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "ecg",
+        "diu"
+      ],
+      "diuGeste": "ablation-simple",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "DEQP003",
+          "montant": 14.77
+        }
+      ],
+      "total": 14.77,
+      "nePasAjouter": [
+        "G",
+        "JKGD004"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983",
+      "ameli-ccam-complete-l-18827",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+      "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i23-ccp-frottis",
+    "titre": "Première consultation de contraception à 20 ans, avec un frottis de dépistage : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "16-25",
+      "actes": [
+        "frottis",
+        "ccp"
+      ],
+      "frottisDepistage": true
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5",
+      "ameli-ngap-p-31-art-14-8",
+      "jo-convention-2024-06-04-p-122-art-74-reference"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "i24-msh-ecg",
+    "titre": "Ton patient sorti après une chirurgie (MSH), avec un ECG : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "26-79",
+      "actes": [
+        "ecg",
+        "apres-hospit"
+      ],
+      "hospitMotif": "severe",
+      "hospitDelai": "30j",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-52-53-art-15-5-b",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3"
+    ],
+    "valideParMedecin": null
+  }
+]

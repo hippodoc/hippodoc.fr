@@ -1,0 +1,811 @@
+[
+  {
+    "id": "c1-tc-mt",
+    "titre": "Téléconsultation d’un adulte dont tu es (ou ton remplacé est) le médecin traitant",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "26-79"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-ngap-p-35-art-14-9-3-a-tc",
+      "jo-convention-2024-06-04-p-134-art-87-3",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c2-tc-oriente",
+    "titre": "Téléconsultation d’un patient orienté par son médecin traitant",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "autre-mt",
+      "tcParcours": "oriente"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-ngap-p-35-art-14-9-3-a-tc",
+      "jo-convention-2024-06-04-p-134-art-87-3",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite",
+      "jo-convention-2024-06-04-p-135-136-art-87-7"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c2-tc-exception",
+    "titre": "Téléconsultation d’un patient sans médecin traitant, dans une organisation territoriale",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "sans-mt",
+      "tcParcours": "exception"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "jo-convention-2024-06-04-p-134-135-art-87-4",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite",
+      "jo-convention-2024-06-04-p-135-136-art-87-7"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c3-tc-hors-parcours",
+    "titre": "Téléconsultation d’un patient d’un autre médecin, ni orienté ni dans une exception : pas de prise en charge",
+    "courant": true,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "autre-mt",
+      "tcParcours": "non"
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "TCG"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-134-art-87-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c4-tc-parcours-a-preciser",
+    "titre": "Téléconsultation d’un patient sans médecin traitant, parcours non précisé",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "sans-mt",
+      "tcParcours": "a-preciser"
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-134-art-87-3",
+      "jo-convention-2024-06-04-p-134-135-art-87-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c5-tc-enfant",
+    "titre": "Téléconsultation d’un enfant de 4 ans dont tu es le médecin traitant",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "0-5"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "MEG",
+          "montant": 5
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg",
+      "ameli-tarifs-mg-p-14-meg",
+      "ameli-memo-facturation-mg-p-1-meg",
+      "ameli-memo-telemedecine-p-1-meg",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c6-tc-mop",
+    "titre": "Téléconsultation d’une patiente de 86 ans sans médecin traitant, exception territoriale, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "sans-mt",
+      "tcParcours": "exception",
+      "age": "81-plus",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "MOP",
+          "montant": 5
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "jo-convention-2024-06-04-p-172-annexe-1-art-1-mop",
+      "ameli-tarifs-mg-p-14-15-mop",
+      "ameli-tarifs-mg-p-24-note-6",
+      "ameli-ngap-p-48-art-15-2-5",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite",
+      "jo-convention-2024-06-04-p-135-136-art-87-7"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c7-tc-mcg",
+    "titre": "Téléconsultation d’un patient adressé par son médecin traitant, avec un retour écrit",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "autre-mt",
+      "tcParcours": "oriente",
+      "adresseParMt": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "MCG",
+          "montant": 5
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "jo-convention-2024-06-04-p-173-annexe-1-art-1-mcg",
+      "ameli-tarifs-mg-p-15-mcg",
+      "ameli-ngap-p-35-art-14-9-3-a-majorations",
+      "jo-decision-uncam-2024-10-29-art-7-i",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite",
+      "jo-convention-2024-06-04-p-135-136-art-87-7"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c8-tc-sas",
+    "titre": "Téléconsultation d’un patient sans médecin traitant adressé par le SAS",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "sans-mt",
+      "tcParcours": "exception",
+      "adresse": "sas"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "SNP",
+          "montant": 15
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [],
+      "aVerifier": 3
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-snp",
+      "ameli-tarifs-mg-p-23-snp",
+      "ameli-ngap-p-35-art-14-9-3-a-majorations",
+      "ameli-ngap-p-26-art-14-1-3",
+      "jo-convention-2024-06-04-p-135-art-87-6",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite",
+      "jo-convention-2024-06-04-p-135-136-art-87-7"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c9-tc-ccp",
+    "titre": "Contraception d’une patiente de 20 ans en téléconsultation : pas de CCP",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "16-25",
+      "actes": [
+        "ccp"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [
+        "CCP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-memo-telemedecine-p-1-consultations-complexes",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c9-tc-mph",
+    "titre": "Certificat MDPH en téléconsultation : pas de MPH",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "actes": [
+        "dossier"
+      ],
+      "dossier": "mdph"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [
+        "MPH"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-memo-telemedecine-p-1-consultations-complexes",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c9-tc-ecg-non-couvert",
+    "titre": "ECG coché en téléconsultation : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "actes": [
+        "ecg"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-35-art-14-9-3-a-tc",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c9-tc-te2",
+    "titre": "Téléexpertise donnée cochée pendant une téléconsultation : pas de TE2",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "actes": [
+        "teleexpertise-donnee"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [
+        "TE2"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-ngap-p-36-art-14-9-4-hors-presence",
+      "ameli-ngap-p-37-art-14-9-4-non-cumul",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c9-tc-rqd",
+    "titre": "Téléconsultation de ton patient, avec une demande de téléexpertise",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "actes": [
+        "teleexpertise-demandee"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "RQD",
+          "montant": 10
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "jo-convention-2024-06-04-p-172-annexe-1-art-1-rqd",
+      "ameli-tarifs-mg-p-7-rqd",
+      "ameli-ngap-p-40-art-14-9-6-derogation",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c9-tc-gl2",
+    "titre": "Déprescription d’un patient de 85 ans en téléconsultation : GL2 à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "81-plus",
+      "actes": [
+        "deprescription"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [],
+      "aVerifier": 3
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "jo-decision-uncam-2024-10-29-art-7-viii-b",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite",
+      "ameli-ngap-p-48-art-15-2-5",
+      "jo-convention-2024-06-04-p-9-art-10-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c10-tc-nuit",
+    "titre": "Téléconsultation de ton patient un mardi à 22 h, hors régulation",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "21-24",
+      "relation": "mt",
+      "tcRegulee": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MN"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "ameli-tarifs-mg-p-14-mhp",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-ngap-p-91-art-22-4",
+      "ameli-ngap-p-35-art-14-9-3-a-majorations",
+      "ameli-memo-telemedecine-p-1-urgence",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c10-tc-dimanche",
+    "titre": "Téléconsultation de ton patient un dimanche à 11 h, hors régulation",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "teleconsultation",
+      "jour": "dimanche-ferie",
+      "heure": "jour",
+      "relation": "mt"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "F"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "ameli-tarifs-mg-p-14-mhp",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-ngap-p-91-art-22-4",
+      "ameli-memo-telemedecine-p-1-urgence",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c10-tc-regulee",
+    "titre": "Téléconsultation à 22 h, à la demande du régulateur : pas de MHP",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "21-24",
+      "relation": "mt",
+      "tcRegulee": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-ngap-p-90-art-22-3",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c10-tc-samedi-apres-midi",
+    "titre": "Téléconsultation de ton patient un samedi à 15 h : MHP à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "teleconsultation",
+      "jour": "samedi-aprem",
+      "heure": "jour",
+      "relation": "mt"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "jo-convention-2024-06-04-p-78-art-50-1-cahier",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c11-tc-mut",
+    "titre": "Téléconsultation de ton patient, que tu adresses à un spécialiste sous 4 jours (date seule changée : 1er janvier 2026)",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-01-01",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "actes": [
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "MUT",
+          "montant": 5
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 3
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-mut",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-78-art-49-4-mut",
+      "ameli-tarifs-mg-p-15-mut",
+      "ameli-ngap-p-35-art-14-9-3-a-majorations",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite",
+      "jo-convention-2024-06-04-p-9-art-10-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c12-tc-mcu",
+    "titre": "Téléconsultation d’un patient orienté par son médecin traitant pour le voir dans les 4 jours ouvrés",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "autre-mt",
+      "tcParcours": "oriente",
+      "sollicite4j": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "MCU",
+          "montant": 15
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [],
+      "aVerifier": 3
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-mcu",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-78-art-49-4-mcu",
+      "ameli-tarifs-mg-p-15-mcu",
+      "ameli-ngap-p-35-art-14-9-3-a-majorations",
+      "ameli-ngap-p-27-28-art-14-1-6",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite",
+      "jo-convention-2024-06-04-p-135-136-art-87-7"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c-tc-vl",
+    "titre": "Visite longue cochée en téléconsultation : pas de VL",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "actes": [
+        "visite-longue"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [
+        "VL"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-ngap-p-229-annexe-2-vl",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite"
+    ],
+    "valideParMedecin": null
+  }
+]

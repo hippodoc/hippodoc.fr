@@ -1,0 +1,1987 @@
+[
+  {
+    "id": "b1-rang-a-preciser",
+    "titre": "Visite à domicile, sans dire si c’est le premier patient du déplacement",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "a-preciser"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "ameli-ngap-p-77-art-16",
+      "ameli-ngap-p-23-art-13-1",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b2-visite-non-justifiee",
+    "titre": "Visite à domicile d’un patient qui pourrait venir au cabinet",
+    "courant": true,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "ID"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id",
+      "ameli-ngap-p-28-art-14-2"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b3-visite-justifiee",
+    "titre": "Visite à domicile justifiée (le patient ne peut pas venir au cabinet), même agglomération",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "memeAgglomeration": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "ameli-ngap-p-28-art-14-2",
+      "ameli-ngap-p-28-art-14-2-motif",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b3-visite-justifiee-ik-7-km",
+    "titre": "Visite justifiée à 7 km du cabinet, en plaine, hors agglomération",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "memeAgglomeration": false,
+      "zoneMontagne": "aucun",
+      "distanceAller": 7
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        },
+        {
+          "code": "IK",
+          "montant": 6.1
+        }
+      ],
+      "total": 46.1,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-ik-plaine",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-ik-plaine",
+      "ameli-tarifs-mg-p-23-ik",
+      "ameli-ngap-p-19-art-13-c",
+      "ameli-ngap-p-19-art-13-c-mu-md",
+      "ameli-ngap-p-19-art-13-c-1",
+      "ameli-ngap-p-28-art-14-2",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b3-ik-2-km-sans-ligne",
+    "titre": "Visite justifiée à 2 km, hors agglomération, en plaine : l’abattement de 2 km ne laisse rien",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "memeAgglomeration": false,
+      "zoneMontagne": "aucun",
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "ameli-ngap-p-19-art-13-c",
+      "ameli-ngap-p-19-art-13-c-mu-md",
+      "ameli-ngap-p-19-art-13-c-1",
+      "ameli-ngap-p-28-art-14-2",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b3-ik-3-km",
+    "titre": "Visite justifiée à 3 km, hors agglomération, en plaine : 2 km facturés",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "memeAgglomeration": false,
+      "zoneMontagne": "aucun",
+      "distanceAller": 3
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        },
+        {
+          "code": "IK",
+          "montant": 1.22
+        }
+      ],
+      "total": 41.22,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-ik-plaine",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-ik-plaine",
+      "ameli-tarifs-mg-p-23-ik",
+      "ameli-ngap-p-19-art-13-c",
+      "ameli-ngap-p-19-art-13-c-mu-md",
+      "ameli-ngap-p-19-art-13-c-1",
+      "ameli-ngap-p-28-art-14-2",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b4-mdm-ikm-les-deux",
+    "titre": "Visite justifiée à 7 km, cabinet et domicile en zone de montagne (date seule changée : 1er janvier 2026)",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-01-01",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "zoneMontagne": "les-deux",
+      "memeAgglomeration": false,
+      "distanceAller": 7
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDM",
+          "montant": 15
+        },
+        {
+          "code": "IKM",
+          "montant": 12
+        }
+      ],
+      "total": 57,
+      "nePasAjouter": [
+        "MD"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdm",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-128-art-80-1-mdm",
+      "ameli-tarifs-mg-p-22-mdm",
+      "jo-decision-uncam-2024-10-29-art-8-ii",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-ikm",
+      "jo-convention-2024-06-04-p-128-art-80-1-ikm",
+      "ameli-tarifs-mg-p-23-ikm",
+      "ameli-ngap-p-29-art-14-2-5",
+      "ameli-ngap-p-21-art-13-c-4",
+      "ameli-ngap-p-19-art-13-c",
+      "ameli-ngap-p-19-art-13-c-mu-md",
+      "ameli-ngap-p-19-art-13-c-1",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b4-mdm-un-seul-ik-plaine",
+    "titre": "Visite justifiée à 7 km, seul le domicile du patient en zone de montagne",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "zoneMontagne": "un-seul",
+      "memeAgglomeration": false,
+      "distanceAller": 7
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDM",
+          "montant": 15
+        },
+        {
+          "code": "IK",
+          "montant": 6.1
+        }
+      ],
+      "total": 51.1,
+      "nePasAjouter": [
+        "MD",
+        "IKM"
+      ],
+      "aVerifier": 3
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdm",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-128-art-80-1-mdm",
+      "ameli-tarifs-mg-p-22-mdm",
+      "jo-decision-uncam-2024-10-29-art-8-ii",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-ik-plaine",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-ik-plaine",
+      "ameli-tarifs-mg-p-23-ik",
+      "ameli-ngap-p-29-art-14-2-5",
+      "ameli-ngap-p-21-art-13-c-4",
+      "ameli-ngap-p-19-art-13-c",
+      "ameli-ngap-p-19-art-13-c-mu-md",
+      "ameli-ngap-p-19-art-13-c-1",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b4-ikm-1-km-sans-ligne",
+    "titre": "Visite justifiée à 1 km, montagne, hors agglomération : l’abattement de 1 km ne laisse rien",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "zoneMontagne": "les-deux",
+      "memeAgglomeration": false,
+      "distanceAller": 1
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDM",
+          "montant": 15
+        }
+      ],
+      "total": 45,
+      "nePasAjouter": [
+        "MD"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdm",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-128-art-80-1-mdm",
+      "ameli-tarifs-mg-p-22-mdm",
+      "jo-decision-uncam-2024-10-29-art-8-ii",
+      "ameli-ngap-p-29-art-14-2-5",
+      "ameli-ngap-p-21-art-13-c-4",
+      "ameli-ngap-p-19-art-13-c",
+      "ameli-ngap-p-19-art-13-c-mu-md",
+      "ameli-ngap-p-19-art-13-c-1",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b4-ikm-2-km",
+    "titre": "Visite justifiée à 2 km, montagne, hors agglomération : 2 km facturés",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "zoneMontagne": "les-deux",
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDM",
+          "montant": 15
+        },
+        {
+          "code": "IKM",
+          "montant": 2
+        }
+      ],
+      "total": 47,
+      "nePasAjouter": [
+        "MD"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdm",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-128-art-80-1-mdm",
+      "ameli-tarifs-mg-p-22-mdm",
+      "jo-decision-uncam-2024-10-29-art-8-ii",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-ikm",
+      "jo-convention-2024-06-04-p-128-art-80-1-ikm",
+      "ameli-tarifs-mg-p-23-ikm",
+      "ameli-ngap-p-29-art-14-2-5",
+      "ameli-ngap-p-21-art-13-c-4",
+      "ameli-ngap-p-19-art-13-c",
+      "ameli-ngap-p-19-art-13-c-mu-md",
+      "ameli-ngap-p-19-art-13-c-1",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b5-mu",
+    "titre": "Tu quittes tes consultations sur-le-champ, à la demande du 15, visite non justifiée par ailleurs, 8 km",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": false,
+      "mu": true,
+      "memeAgglomeration": false,
+      "zoneMontagne": "aucun",
+      "distanceAller": 8
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MU",
+          "montant": 22.6
+        },
+        {
+          "code": "IK",
+          "montant": 7.32
+        }
+      ],
+      "total": 59.92,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-mu",
+      "ameli-tarifs-mg-p-23-mu",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-ik-plaine",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-ik-plaine",
+      "ameli-tarifs-mg-p-23-ik",
+      "ameli-ngap-p-25-art-14-1",
+      "ameli-ngap-p-19-art-13-c",
+      "ameli-ngap-p-19-art-13-c-mu-md",
+      "ameli-ngap-p-19-art-13-c-1",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b6-mu-et-md-choix-urgence",
+    "titre": "Visite justifiée et départ sur-le-champ, tu choisis la majoration d’urgence, 8 km",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "choixMajoration": "urgence",
+      "memeAgglomeration": false,
+      "zoneMontagne": "aucun",
+      "distanceAller": 8
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MU",
+          "montant": 22.6
+        },
+        {
+          "code": "IK",
+          "montant": 7.32
+        }
+      ],
+      "total": 59.92,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-mu",
+      "ameli-tarifs-mg-p-23-mu",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-ik-plaine",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-ik-plaine",
+      "ameli-tarifs-mg-p-23-ik",
+      "ameli-ngap-p-25-art-14-1",
+      "ameli-ngap-p-29-art-14-2-3",
+      "ameli-ngap-p-19-art-13-c",
+      "ameli-ngap-p-19-art-13-c-mu-md",
+      "ameli-ngap-p-19-art-13-c-1",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b6-mu-et-md-choix-deplacement",
+    "titre": "Visite justifiée et départ sur-le-champ, tu choisis la majoration de déplacement, 8 km",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "choixMajoration": "deplacement",
+      "memeAgglomeration": false,
+      "zoneMontagne": "aucun",
+      "distanceAller": 8
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        },
+        {
+          "code": "IK",
+          "montant": 7.32
+        }
+      ],
+      "total": 47.32,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-ik-plaine",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-ik-plaine",
+      "ameli-tarifs-mg-p-23-ik",
+      "ameli-ngap-p-28-art-14-2",
+      "ameli-ngap-p-29-art-14-2-3",
+      "ameli-ngap-p-19-art-13-c",
+      "ameli-ngap-p-19-art-13-c-mu-md",
+      "ameli-ngap-p-19-art-13-c-1",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b6-mu-et-md-sans-choix",
+    "titre": "Visite justifiée et départ sur-le-champ, sans choisir la majoration : aucune des deux",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "mu": true,
+      "choixMajoration": "a-preciser",
+      "memeAgglomeration": false,
+      "zoneMontagne": "aucun",
+      "distanceAller": 8
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "ameli-ngap-p-29-art-14-2-3",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b7-famille-2e-patient",
+    "titre": "Deuxième patient de la même famille, au même domicile",
+    "courant": true,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "famille"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "VG",
+        "MD"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-77-art-16"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b8-famille-4e-patient",
+    "titre": "Quatrième patient de la même famille, au même domicile : rien à facturer",
+    "courant": true,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "famille-au-dela"
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-77-art-16"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b9-etablissement-2e-justifiee",
+    "titre": "Deuxième patient du même EHPAD, visite justifiée",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "etablissement",
+      "justifiee": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "ameli-ngap-p-29-art-14-2-4",
+      "ameli-ngap-p-23-art-13-1",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b10-etablissement-4e-justifiee",
+    "titre": "Quatrième patient du même EHPAD, visite justifiée : plus de majoration de déplacement",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "etablissement-au-dela",
+      "justifiee": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MD"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "ameli-ngap-p-29-art-14-2-4",
+      "ameli-ngap-p-23-art-13-1"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b11-visite-enfant",
+    "titre": "Visite justifiée d’un enfant de 2 ans",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "age": "0-5"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        },
+        {
+          "code": "MEG",
+          "montant": 5
+        }
+      ],
+      "total": 45,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg",
+      "ameli-tarifs-mg-p-14-meg",
+      "ameli-memo-facturation-mg-p-1-meg",
+      "ameli-ngap-p-31-art-14-7",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b12-visite-mop",
+    "titre": "Visite non justifiée d’une patiente de 88 ans sans médecin traitant, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": false,
+      "age": "81-plus",
+      "relation": "sans-mt",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MOP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [
+        "ID"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-172-annexe-1-art-1-mop",
+      "ameli-tarifs-mg-p-14-15-mop",
+      "ameli-tarifs-mg-p-24-note-6",
+      "ameli-ngap-p-48-art-15-2-5",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b13-visite-ecg",
+    "titre": "Visite justifiée avec un ECG, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "actes": [
+        "ecg"
+      ],
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        },
+        {
+          "code": "DEQP003",
+          "montant": 14.77
+        }
+      ],
+      "total": 54.77,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983",
+      "ameli-ngap-p-29-art-14-2-2",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b14-vl-neurodegeneratif",
+    "titre": "Visite longue de ton patient atteint d’une maladie neurodégénérative en ALD, visite justifiée",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "relation": "mt",
+      "actes": [
+        "visite-longue"
+      ],
+      "vlContexte": "neurodegeneratif"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VL",
+          "montant": 60
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        }
+      ],
+      "total": 70,
+      "nePasAjouter": [
+        "VG",
+        "MCG"
+      ],
+      "aVerifier": 3
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-7-vl-vsp",
+      "ameli-tarifs-mg-p-8-vl",
+      "jo-convention-2024-06-04-p-176-annexe-1-art-1-vl",
+      "ameli-memo-visites-longues-vsp-p-1-a",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "ameli-ngap-p-43-art-15-2-3-a",
+      "jo-convention-2024-06-04-p-9-art-10-4",
+      "ameli-ngap-p-44-art-15-2-3-coordination"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b14-vl-80-ald",
+    "titre": "Visite longue de ton patient de 85 ans en ALD, visite non justifiée",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": false,
+      "relation": "mt",
+      "age": "81-plus",
+      "actes": [
+        "visite-longue"
+      ],
+      "vlContexte": "80-ald"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VL",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "VG",
+        "ID",
+        "MCG"
+      ],
+      "aVerifier": 4
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-7-vl-vsp",
+      "ameli-tarifs-mg-p-8-vl",
+      "jo-convention-2024-06-04-p-176-annexe-1-art-1-vl",
+      "ameli-memo-visites-longues-vsp-p-1-a",
+      "ameli-ngap-p-44-art-15-2-3-c",
+      "jo-convention-2024-06-04-p-9-art-10-4",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id",
+      "ameli-ngap-p-48-art-15-2-5",
+      "ameli-ngap-p-44-art-15-2-3-coordination"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b15-vl-premiere-visite-ald",
+    "titre": "Première visite d’un patient en ALD qui ne peut se déplacer et va te déclarer médecin traitant",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": false,
+      "relation": "choisit",
+      "actes": [
+        "visite-longue"
+      ],
+      "vlContexte": "premiere-visite-ald"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VL",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "VG",
+        "ID",
+        "MCG"
+      ],
+      "aVerifier": 3
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-7-vl-vsp",
+      "ameli-tarifs-mg-p-8-vl",
+      "jo-convention-2024-06-04-p-176-annexe-1-art-1-vl",
+      "ameli-memo-visites-longues-vsp-p-1-a",
+      "ameli-ngap-p-44-art-15-2-3-d",
+      "jo-convention-2024-06-04-p-18-art-18-2",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id",
+      "ameli-ngap-p-44-art-15-2-3-coordination"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b15-vl-premiere-visite-80-ans",
+    "titre": "Première visite d’un patient de 80 ans (pas encore 81) sans ALD, qui va te déclarer médecin traitant",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": false,
+      "relation": "choisit",
+      "age": "80",
+      "actes": [
+        "visite-longue"
+      ],
+      "vlContexte": "premiere-visite-80"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "ID"
+      ],
+      "aVerifier": 3
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "ameli-ngap-p-44-art-15-2-3-d",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id",
+      "ameli-ngap-p-48-art-15-2-5",
+      "jo-convention-2024-06-04-p-18-art-18-2"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b16-vl-autre-mt",
+    "titre": "Visite longue demandée pour un patient suivi par un autre médecin traitant : la VL est celle du médecin traitant",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": false,
+      "relation": "autre-mt",
+      "actes": [
+        "visite-longue"
+      ],
+      "vlContexte": "neurodegeneratif"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "ID",
+        "VL"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "ameli-ngap-p-43-art-15-2-3-a",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b16-vl-80-ald-moins-80",
+    "titre": "Visite longue « 80 ans et plus en ALD » pour un patient de 70 ans : pas de VL",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": false,
+      "relation": "mt",
+      "age": "26-79",
+      "actes": [
+        "visite-longue"
+      ],
+      "vlContexte": "80-ald"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "ID",
+        "VL"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "ameli-ngap-p-44-art-15-2-3-c",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b17-vsp",
+    "titre": "Visite de soins palliatifs de ton patient, visite justifiée",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "relation": "mt",
+      "actes": [
+        "soins-palliatifs"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VSP",
+          "montant": 60
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        }
+      ],
+      "total": 70,
+      "nePasAjouter": [
+        "VG"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-7-vl-vsp",
+      "ameli-tarifs-mg-p-8-vsp",
+      "jo-convention-2024-06-04-p-176-annexe-1-art-1-vsp",
+      "ameli-memo-visites-longues-vsp-p-1-b",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "ameli-ngap-p-43-art-15-2-3-b",
+      "jo-convention-2024-06-04-p-9-art-10-4",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b17-vsp-autre-mt",
+    "titre": "Visite de soins palliatifs d’un patient suivi par un autre médecin traitant : pas de VSP",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": false,
+      "relation": "autre-mt",
+      "actes": [
+        "soins-palliatifs"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "ID",
+        "VSP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "ameli-ngap-p-43-art-15-2-3-b",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b18-msh-domicile",
+    "titre": "Visite justifiée de ton patient de 70 ans sorti il y a 20 jours d’une hospitalisation pour une chirurgie, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "relation": "mt",
+      "age": "26-79",
+      "actes": [
+        "apres-hospit"
+      ],
+      "hospitMotif": "severe",
+      "hospitDelai": "30j",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        },
+        {
+          "code": "MSH",
+          "montant": 23
+        }
+      ],
+      "total": 63,
+      "nePasAjouter": [
+        "GL1"
+      ],
+      "aVerifier": 3
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "jo-convention-2024-06-04-p-174-annexe-1-art-1-msh",
+      "ameli-tarifs-mg-p-16-msh",
+      "ameli-ngap-p-52-53-art-15-5-b",
+      "ameli-ngap-p-51-art-15-5-un-sejour",
+      "jo-convention-2024-06-04-p-9-art-10-4",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b19-mic-domicile",
+    "titre": "Visite justifiée de ton patient insuffisant cardiaque, sorti il y a 40 jours, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "relation": "mt",
+      "age": "26-79",
+      "actes": [
+        "apres-hospit"
+      ],
+      "hospitMotif": "insuffisance-cardiaque",
+      "hospitDelai": "45j",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        },
+        {
+          "code": "MIC",
+          "montant": 23
+        }
+      ],
+      "total": 63,
+      "nePasAjouter": [
+        "GL1"
+      ],
+      "aVerifier": 3
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "jo-convention-2024-06-04-p-174-annexe-1-art-1-mic",
+      "ameli-tarifs-mg-p-15-16-mic",
+      "ameli-ngap-p-52-art-15-5-a",
+      "ameli-ngap-p-51-art-15-5-un-sejour",
+      "jo-convention-2024-06-04-p-9-art-10-4",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b20-samedi-apres-midi-justifiee",
+    "titre": "Visite justifiée un samedi à 15 h, hors garde",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "jour": "samedi-aprem",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "garde": false,
+      "justifiee": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDD",
+          "montant": 29.1
+        }
+      ],
+      "total": 59.1,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdd",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-81-art-50-3",
+      "ameli-tarifs-mg-p-22-mdd",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b21-pont-justifiee",
+    "titre": "Visite justifiée un vendredi de pont, de jour, hors garde",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-05-15",
+      "lieu": "domicile",
+      "jour": "pont",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "garde": false,
+      "justifiee": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b22-vl-ecg",
+    "titre": "Visite longue de ton patient avec un ECG : la VL l’emporte, pas d’ECG",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": false,
+      "relation": "mt",
+      "actes": [
+        "ecg",
+        "visite-longue"
+      ],
+      "vlContexte": "neurodegeneratif",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VL",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "VG",
+        "ID",
+        "MCG",
+        "DEQP003"
+      ],
+      "aVerifier": 3
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-7-vl-vsp",
+      "ameli-tarifs-mg-p-8-vl",
+      "jo-convention-2024-06-04-p-176-annexe-1-art-1-vl",
+      "ameli-memo-visites-longues-vsp-p-1-a",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+      "jo-convention-2024-06-04-p-122-art-74-reference",
+      "ameli-ngap-p-44-art-15-2-3-coordination"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b23-vl-evacuation-epaule",
+    "titre": "Visite longue avec évacuation d’un épanchement de l’épaule : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": false,
+      "relation": "mt",
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "evacuation",
+      "articulaireSiege": "membre-superieur",
+      "vlContexte": "neurodegeneratif"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "jo-decision-uncam-2024-10-29-art-5-iv-9",
+      "jo-convention-2024-06-04-p-122-art-74-reference"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b27-vl-infiltration-genou",
+    "titre": "Visite longue avec une infiltration du genou : la VL l’emporte",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": false,
+      "relation": "mt",
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "injection",
+      "articulaireSiege": "membre-inferieur",
+      "vlContexte": "neurodegeneratif"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VL",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "VG",
+        "ID",
+        "MCG",
+        "NZLB001"
+      ],
+      "aVerifier": 3
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-7-vl-vsp",
+      "ameli-tarifs-mg-p-8-vl",
+      "jo-convention-2024-06-04-p-176-annexe-1-art-1-vl",
+      "ameli-memo-visites-longues-vsp-p-1-a",
+      "ameli-ccam-annexe-24-p-232-nzlb001",
+      "ameli-ccam-complete-l-26245",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "jo-decision-uncam-2024-10-29-art-5-iv-9",
+      "jo-convention-2024-06-04-p-122-art-74-reference",
+      "ameli-ngap-p-44-art-15-2-3-coordination"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b24-vl-au-cabinet",
+    "titre": "Visite longue cochée pour un patient vu au cabinet : la VL est une visite à domicile",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "actes": [
+        "visite-longue"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "VL"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-229-annexe-2-vl"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b25-vsp-au-cabinet",
+    "titre": "Soins palliatifs cochés pour un patient vu au cabinet : la VSP est une visite à domicile",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "actes": [
+        "soins-palliatifs"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "VSP"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-229-annexe-2-vsp",
+      "ameli-ngap-p-43-art-15-2-3-b"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b26-mis-domicile",
+    "titre": "Visite justifiée qui suit l’annonce d’un cancer, secteur 1 : MIS à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "relation": "mt",
+      "actes": [
+        "annonce"
+      ],
+      "annonceMotif": "mis",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [
+        "MIS"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "ameli-ngap-p-74-art-15-9-b-mis",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b26-mut-domicile",
+    "titre": "Visite justifiée de ton patient, que tu adresses à un spécialiste sous 4 jours : MUT à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "relation": "mt",
+      "actes": [
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [
+        "MUT"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "jo-convention-2024-06-04-p-78-art-49-4-mut",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "bbis-infiltration-genou-visite-8-km",
+    "titre": "Visite justifiée à 8 km avec une infiltration du genou : l’acte l’emporte, deux lectures",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "injection",
+      "articulaireSiege": "membre-inferieur",
+      "memeAgglomeration": false,
+      "zoneMontagne": "aucun",
+      "distanceAller": 8,
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "NZLB001",
+          "montant": 32.2
+        },
+        {
+          "code": "IK",
+          "montant": 7.32
+        }
+      ],
+      "total": 39.52,
+      "nePasAjouter": [
+        "ID",
+        "MD",
+        "VG"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-232-nzlb001",
+      "ameli-ccam-complete-l-26245",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-ik-plaine",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-ik-plaine",
+      "ameli-tarifs-mg-p-23-ik",
+      "ameli-ngap-p-19-art-13-c-cumul-ccam",
+      "jo-decision-uncam-2024-10-29-art-5-iv-9",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "jo-convention-2024-06-04-p-122-art-74-reference"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "bbis-infiltration-epaule-visite",
+    "titre": "Visite justifiée avec une infiltration de l’épaule : la visite l’emporte, deux lectures",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "injection",
+      "articulaireSiege": "membre-superieur"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [
+        "MZLB001"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "ameli-ccam-annexe-24-p-211-mzlb001",
+      "ameli-ccam-complete-l-23923",
+      "jo-decision-uncam-2024-10-29-art-5-iv-9",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "jo-convention-2024-06-04-p-122-art-74-reference"
+    ],
+    "valideParMedecin": null
+  }
+]

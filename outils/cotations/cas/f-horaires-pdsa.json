@@ -1,0 +1,1383 @@
+[
+  {
+    "id": "f1-cabinet-21-24",
+    "titre": "Consultation au cabinet un mardi à 21 h 30, hors garde, sans urgence",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "urgence": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "ameli-tarifs-mg-p-14-mhp",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-ngap-p-91-art-22-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f1-cabinet-20-21",
+    "titre": "Consultation au cabinet un mardi à 20 h 15, hors garde, sans urgence",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "20-21",
+      "adresse": "non",
+      "urgence": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "ameli-tarifs-mg-p-14-mhp",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-ngap-p-91-art-22-4",
+      "ameli-ngap-p-24-art-14-nuit"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f1-cabinet-19-20-sans-mhp",
+    "titre": "Consultation au cabinet un mardi à 19 h 30 : avant 20 h, pas de MHP",
+    "courant": true,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "19-20"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-ngap-p-24-art-14-nuit"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f1-cabinet-6-8",
+    "titre": "Consultation au cabinet un jeudi à 7 h, hors garde, sans urgence",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-05",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "6-8",
+      "urgence": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "ameli-tarifs-mg-p-14-mhp",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-ngap-p-91-art-22-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f1-cabinet-8h-plus-de-mhp",
+    "titre": "Consultation au cabinet un jeudi à 8 h 15 : de jour, pas de MHP",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-05",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "jour"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-ngap-p-24-art-14-nuit"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f1-cabinet-0-6",
+    "titre": "Consultation au cabinet un mercredi à 1 h du matin, hors garde, sans urgence",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-04",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "0-6",
+      "urgence": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "ameli-tarifs-mg-p-14-mhp",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-ngap-p-91-art-22-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f2-cabinet-dimanche",
+    "titre": "Consultation au cabinet un dimanche à 10 h, hors garde, sans urgence",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "dimanche-ferie",
+      "heure": "jour",
+      "urgence": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "ameli-tarifs-mg-p-14-mhp",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-ngap-p-91-art-22-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f3-cabinet-urgence-21-24",
+    "titre": "Urgence vraie au cabinet un mardi à 22 h, appel reçu à 21 h 45, hors garde",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "urgence": true,
+      "appel19h7h": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MN",
+          "montant": 35
+        }
+      ],
+      "total": 65,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-mn",
+      "ameli-tarifs-mg-p-22-mn",
+      "ameli-ngap-p-24-art-14-nuit",
+      "ameli-ngap-p-24-art-14-urgence",
+      "jo-convention-2024-06-04-p-80-art-50-2-urgence"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f4-cabinet-urgence-0-6",
+    "titre": "Urgence vraie au cabinet un mercredi à 3 h, hors garde",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-04",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "0-6",
+      "urgence": true,
+      "appel19h7h": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MM",
+          "montant": 40
+        }
+      ],
+      "total": 70,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-mm",
+      "ameli-tarifs-mg-p-22-mm",
+      "ameli-ngap-p-24-art-14-nuit",
+      "ameli-ngap-p-24-art-14-urgence"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f5-cabinet-dimanche-urgence",
+    "titre": "Urgence vraie au cabinet un dimanche à 11 h, hors garde",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "dimanche-ferie",
+      "heure": "jour",
+      "urgence": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "F",
+          "montant": 19.06
+        }
+      ],
+      "total": 49.06,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-f",
+      "ameli-tarifs-mg-p-22-23-f",
+      "ameli-ngap-p-24-art-14-urgence",
+      "ameli-ngap-p-24-art-14-a-1"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f6-cabinet-urgence-appel-avant-19h",
+    "titre": "Urgence au cabinet à 22 h, mais demande reçue à 18 h : pas de MN",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "urgence": true,
+      "appel19h7h": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [
+        "MN"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "ameli-tarifs-mg-p-14-mhp",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-ngap-p-24-art-14-nuit",
+      "ameli-ngap-p-91-art-22-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f7-visite-justifiee-21-24",
+    "titre": "Visite justifiée un mardi à 22 h, demande reçue à 21 h, sans urgence, à 8 km",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "justifiee": true,
+      "urgence": false,
+      "appel19h7h": true,
+      "memeAgglomeration": false,
+      "zoneMontagne": "aucun",
+      "distanceAller": 8
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDN",
+          "montant": 45
+        },
+        {
+          "code": "IK",
+          "montant": 7.32
+        }
+      ],
+      "total": 82.32,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdn",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-81-art-50-3",
+      "ameli-tarifs-mg-p-22-mdn",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-ik-plaine",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-ik-plaine",
+      "ameli-tarifs-mg-p-23-ik",
+      "ameli-ngap-p-29-art-14-2-1",
+      "ameli-ngap-p-19-art-13-c",
+      "ameli-ngap-p-19-art-13-c-mu-md",
+      "ameli-ngap-p-19-art-13-c-1",
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f8-visite-justifiee-0-6",
+    "titre": "Visite justifiée un mercredi à 3 h, sans urgence, même agglomération (date seule changée : 1er janvier 2026)",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-01-01",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "0-6",
+      "justifiee": true,
+      "urgence": false,
+      "appel19h7h": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDI",
+          "montant": 50
+        }
+      ],
+      "total": 80,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdi",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-81-art-50-3",
+      "ameli-tarifs-mg-p-22-mdi",
+      "ameli-ngap-p-29-art-14-2-1",
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f9-visite-justifiee-ferie",
+    "titre": "Visite justifiée le 1er janvier 2026 à 11 h, sans urgence, même agglomération",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-01-01",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": false,
+      "jour": "dimanche-ferie",
+      "heure": "jour",
+      "justifiee": true,
+      "urgence": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDD",
+          "montant": 29.1
+        }
+      ],
+      "total": 59.1,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdd",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-81-art-50-3",
+      "ameli-tarifs-mg-p-22-mdd",
+      "ameli-ngap-p-29-art-14-2-1",
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f10-visite-non-justifiee-nuit",
+    "titre": "Visite non justifiée un mardi à 22 h, sans urgence",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "justifiee": false,
+      "urgence": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "ameli-tarifs-mg-p-14-mhp",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f11-justifiee-urgente-choix-urgence",
+    "titre": "Visite justifiée et urgente à 22 h, tu choisis la majoration d’urgence, à 8 km",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "justifiee": true,
+      "urgence": true,
+      "appel19h7h": true,
+      "choixMajoration": "urgence",
+      "memeAgglomeration": false,
+      "zoneMontagne": "aucun",
+      "distanceAller": 8
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MN",
+          "montant": 35
+        }
+      ],
+      "total": 65,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-mn",
+      "ameli-tarifs-mg-p-22-mn",
+      "ameli-ngap-p-29-art-14-2-3",
+      "ameli-ngap-p-19-art-13-c",
+      "ameli-ngap-p-19-art-13-c-mu-md",
+      "ameli-ngap-p-19-art-13-c-1",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f11-justifiee-urgente-choix-deplacement",
+    "titre": "Visite justifiée et urgente à 22 h, tu choisis la majoration de déplacement, à 8 km",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "justifiee": true,
+      "urgence": true,
+      "appel19h7h": true,
+      "choixMajoration": "deplacement",
+      "memeAgglomeration": false,
+      "zoneMontagne": "aucun",
+      "distanceAller": 8
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDN",
+          "montant": 45
+        },
+        {
+          "code": "IK",
+          "montant": 7.32
+        }
+      ],
+      "total": 82.32,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdn",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-81-art-50-3",
+      "ameli-tarifs-mg-p-22-mdn",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-ik-plaine",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-ik-plaine",
+      "ameli-tarifs-mg-p-23-ik",
+      "ameli-ngap-p-29-art-14-2-3",
+      "ameli-ngap-p-19-art-13-c",
+      "ameli-ngap-p-19-art-13-c-mu-md",
+      "ameli-ngap-p-19-art-13-c-1",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f11-justifiee-urgente-sans-choix",
+    "titre": "Visite justifiée et urgente à 22 h, sans choisir la majoration : aucune des deux",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "justifiee": true,
+      "urgence": true,
+      "appel19h7h": true,
+      "choixMajoration": "a-preciser"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "ameli-ngap-p-29-art-14-2-3",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f12-visite-justifiee-appel-avant-19h",
+    "titre": "Visite justifiée à 22 h, demande reçue à 18 h : la visite seule, deux lectures",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "justifiee": true,
+      "urgence": false,
+      "appel19h7h": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MD",
+        "MHP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "ameli-ngap-p-29-art-14-2-1",
+      "ameli-ngap-p-24-art-14-nuit",
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f13-cabinet-samedi-apres-midi",
+    "titre": "Consultation au cabinet un samedi à 15 h, hors garde : MHP et F à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "samedi-aprem",
+      "heure": "jour"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-note-3",
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "jo-convention-2024-06-04-p-78-art-50-1-cahier"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f13-cabinet-pont",
+    "titre": "Consultation au cabinet un vendredi de pont à 10 h, hors garde : MHP à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-05-15",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "pont",
+      "heure": "jour"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "jo-convention-2024-06-04-p-78-art-50-1-cahier"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f13-visite-samedi-apres-midi-non-justifiee",
+    "titre": "Visite non justifiée un samedi à 15 h, hors garde : MHP à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": false,
+      "jour": "samedi-aprem",
+      "heure": "jour",
+      "justifiee": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "jo-convention-2024-06-04-p-78-art-50-1-cahier",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f14-samedi-soir-visite-justifiee",
+    "titre": "Visite justifiée un samedi à 22 h : MDN ou MDD, non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": false,
+      "jour": "samedi-aprem",
+      "heure": "21-24",
+      "justifiee": true,
+      "appel19h7h": true
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-29-art-14-2-1",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f15-dimanche-nuit-urgence",
+    "titre": "Urgence au cabinet un dimanche à 22 h : majoration de nuit ou du dimanche, non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "dimanche-ferie",
+      "heure": "21-24",
+      "urgence": true,
+      "appel19h7h": true
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-24-art-14-nuit"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f15-dimanche-nuit-sans-urgence",
+    "titre": "Consultation au cabinet un dimanche à 22 h, sans urgence",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "dimanche-ferie",
+      "heure": "21-24",
+      "urgence": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "ameli-tarifs-mg-p-14-mhp",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-ngap-p-91-art-22-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f16-montagne-nuit",
+    "titre": "Visite justifiée en zone de montagne un mardi à 22 h : MDM ou MDN, non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "justifiee": true,
+      "urgence": false,
+      "appel19h7h": true,
+      "zoneMontagne": "les-deux"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-29-art-14-2-5",
+      "ameli-ngap-p-29-art-14-2-1"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f17-cabinet-nuit-enfant",
+    "titre": "Enfant de 4 ans au cabinet un mardi à 21 h 30, hors garde, sans urgence",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "urgence": false,
+      "age": "0-5"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MEG",
+          "montant": 5
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-172-annexe-1-art-1-meg",
+      "ameli-tarifs-mg-p-14-meg",
+      "ameli-memo-facturation-mg-p-1-meg",
+      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "ameli-tarifs-mg-p-14-mhp",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-ngap-p-91-art-22-4"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f19-visite-non-justifiee-urgente",
+    "titre": "Visite non justifiée mais urgente un mardi à 22 h, appel reçu à 21 h",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "justifiee": false,
+      "urgence": true,
+      "appel19h7h": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MN",
+          "montant": 35
+        }
+      ],
+      "total": 65,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-mn",
+      "ameli-tarifs-mg-p-22-mn",
+      "ameli-ngap-p-24-art-14-a-1",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f20-vl-nuit",
+    "titre": "Visite longue de ton patient un mardi à 22 h : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "justifiee": true,
+      "relation": "mt",
+      "actes": [
+        "visite-longue"
+      ],
+      "vlContexte": "neurodegeneratif"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-43-art-15-2-3-a",
+      "ameli-ngap-p-29-art-14-2-1"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f21-famille-2e-nuit",
+    "titre": "Deuxième patient de la même famille, un mardi à 22 h, hors garde, sans urgence",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "domicile",
+      "rangDomicile": "famille",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "urgence": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [
+        "VG",
+        "MD"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "ameli-tarifs-mg-p-14-mhp",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-ngap-p-91-art-22-4",
+      "ameli-ngap-p-77-art-16"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f22-etablissement-2e-nuit-justifiee",
+    "titre": "Deuxième patient du même EHPAD, visite justifiée un mardi à 22 h, demande reçue à 21 h",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "domicile",
+      "rangDomicile": "etablissement",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "justifiee": true,
+      "urgence": false,
+      "appel19h7h": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MDN",
+          "montant": 45
+        }
+      ],
+      "total": 75,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-mdn",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-81-art-50-3",
+      "ameli-tarifs-mg-p-22-mdn",
+      "ameli-ngap-p-29-art-14-2-4",
+      "ameli-ngap-p-29-art-14-2-1"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f18-cabinet-nuit-ecg",
+    "titre": "Consultation au cabinet à 22 h, hors garde, sans urgence, avec un ECG, secteur 2",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "ouvre",
+      "heure": "21-24",
+      "urgence": false,
+      "actes": [
+        "ecg"
+      ],
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        },
+        {
+          "code": "DEQP003",
+          "montant": 13.81
+        }
+      ],
+      "total": 48.81,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+      "ameli-tarifs-mg-p-14-mhp",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+      "ameli-ccam-livres-1-3-p-16-art-iii-2-urgence"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "f3-samedi-soir-urgence",
+    "titre": "Urgence vraie au cabinet un samedi à 22 h, hors garde",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "cabinet",
+      "garde": false,
+      "jour": "samedi-aprem",
+      "heure": "21-24",
+      "urgence": true,
+      "appel19h7h": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MN",
+          "montant": 35
+        }
+      ],
+      "total": 65,
+      "nePasAjouter": [
+        "MHP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-memo-facturation-mg-p-1-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-mn",
+      "ameli-tarifs-mg-p-22-mn",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-note-3",
+      "ameli-ngap-p-24-art-14-nuit"
+    ],
+    "valideParMedecin": null
+  }
+]
