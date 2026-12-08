@@ -149,6 +149,7 @@
     "sources": [
       "ameli-ngap-p-226-annexe-2-cod",
       "ameli-memo-facturation-mg-p-1-cod",
+      "ameli-tarifs-mg-p-4-cod",
       "ameli-ngap-p-33-art-14-9-meg"
     ],
     "valideParMedecin": null
@@ -185,7 +186,8 @@
     },
     "sources": [
       "ameli-ngap-p-227-annexe-2-cob",
-      "ameli-memo-facturation-mg-p-1-cob"
+      "ameli-memo-facturation-mg-p-1-cob",
+      "ameli-tarifs-mg-p-4-cob"
     ],
     "valideParMedecin": null
   },
@@ -214,6 +216,7 @@
     },
     "sources": [
       "ameli-memo-facturation-mg-p-1-cob",
+      "ameli-tarifs-mg-p-4-cob",
       "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-tarifs-mg-p-2-g",

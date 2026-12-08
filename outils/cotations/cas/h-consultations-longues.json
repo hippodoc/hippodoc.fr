@@ -797,6 +797,48 @@
     "valideParMedecin": null
   },
   {
+    "id": "h11-mph-mdph-remplacant-85-ans",
+    "titre": "Premier certificat MDPH d’un patient de 85 ans du médecin que tu remplaces, secteur 1 : MOP à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "81-plus",
+      "secteur": "s1",
+      "actes": [
+        "dossier"
+      ],
+      "dossier": "mdph"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MPH",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G",
+        "MCG"
+      ],
+      "aVerifier": 3
+    },
+    "sources": [
+      "ameli-ngap-p-48-art-15-2-5",
+      "jo-convention-2024-06-04-p-9-art-10-4",
+      "ameli-ngap-p-68-art-15-9-a-mph-1",
+      "ameli-memo-facturation-mg-p-4-mph-mdph",
+      "ameli-ngap-p-67-art-15-9-a-meg-coordination"
+    ],
+    "valideParMedecin": null
+  },
+  {
     "id": "h11-mph-mdph-enfant",
     "titre": "Premier certificat MDPH d’un enfant de 5 ans",
     "courant": false,

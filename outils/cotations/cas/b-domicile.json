@@ -1819,7 +1819,7 @@
       "nePasAjouter": [
         "MIS"
       ],
-      "aVerifier": 2
+      "aVerifier": 1
     },
     "sources": [
       "ameli-ngap-p-72-art-15-9-b-secteur",
@@ -1829,6 +1829,52 @@
       "ameli-tarifs-mg-p-21-22-md",
       "ameli-memo-visites-longues-vsp-p-2-note",
       "ameli-ngap-p-74-art-15-9-b-mis"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b26-annonce-domicile-s2-a-preciser",
+    "titre": "Visite qui suit une consultation d’annonce, pathologie non précisée, secteur 2 sans OPTAM : ni MIS ni PIV",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": false,
+      "relation": "mt",
+      "actes": [
+        "annonce"
+      ],
+      "annonceMotif": "a-preciser",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "ID",
+        "MIS",
+        "PIV"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-72-art-15-9-b-secteur",
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "ameli-ngap-p-74-art-15-9-b-mis",
+      "ameli-ngap-p-75-art-15-9-b-piv",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-id",
+      "ameli-tarifs-mg-p-23-id"
     ],
     "valideParMedecin": null
   },

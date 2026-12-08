@@ -75,8 +75,8 @@
       "aVerifier": 1
     },
     "sources": [
-      "ameli-ngap-p-90-art-22-2-she",
       "ameli-ngap-p-26-art-14-1-3",
+      "ameli-ngap-p-90-art-22-2-she",
       "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-tarifs-mg-p-2-g",
@@ -128,6 +128,8 @@
       "aVerifier": 1
     },
     "sources": [
+      "ameli-ngap-p-26-art-14-1-3",
+      "ameli-ngap-p-26-art-14-1-3-non-cumul",
       "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-tarifs-mg-p-2-g",
@@ -135,9 +137,7 @@
       "ameli-tarifs-mg-p-23-snp",
       "jo-convention-2024-06-04-p-183-184-annexe-1-art-2-she",
       "ameli-tarifs-mg-p-14-she",
-      "jo-convention-2024-06-04-p-77-art-49-2-she",
-      "ameli-ngap-p-26-art-14-1-3",
-      "ameli-ngap-p-26-art-14-1-3-non-cumul"
+      "jo-convention-2024-06-04-p-77-art-49-2-she"
     ],
     "valideParMedecin": null
   },
@@ -241,15 +241,55 @@
         }
       ],
       "total": 30,
-      "nePasAjouter": [],
+      "nePasAjouter": [
+        "SNP"
+      ],
       "aVerifier": 1
     },
     "sources": [
+      "ameli-ngap-p-26-art-14-1-3-non-cumul",
+      "jo-convention-2024-06-04-p-18-19-art-18-3",
       "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "d4-sas-associe-19-20",
+    "titre": "Patient d’un associé, adressé par le SAS, vu à 19 h 30 : SNP et SHE à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "19-20",
+      "adresse": "sas",
+      "relation": "associe"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "SHE",
+        "SNP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
       "ameli-ngap-p-26-art-14-1-3-non-cumul",
-      "jo-convention-2024-06-04-p-18-19-art-18-3"
+      "ameli-ngap-p-26-art-14-1-3",
+      "jo-convention-2024-06-04-p-18-19-art-18-3",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g"
     ],
     "valideParMedecin": null
   },
@@ -275,15 +315,143 @@
         }
       ],
       "total": 30,
-      "nePasAjouter": [],
+      "nePasAjouter": [
+        "SNP"
+      ],
       "aVerifier": 1
     },
     "sources": [
+      "ameli-ngap-p-26-art-14-1-3-non-cumul",
+      "jo-convention-2024-06-04-p-18-art-18-2",
       "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "d4-sas-associe-20-21",
+    "titre": "Patient d’un associé, adressé par le SAS, vu à 20 h 30 hors garde : SNP et SHE à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "sas",
+      "relation": "associe"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "SHE",
+        "SNP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
       "ameli-ngap-p-26-art-14-1-3-non-cumul",
-      "jo-convention-2024-06-04-p-18-art-18-2"
+      "ameli-ngap-p-26-art-14-1-3",
+      "jo-convention-2024-06-04-p-18-19-art-18-3",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "d4-tc-sas-choisit-20-21",
+    "titre": "Téléconsultation à 20 h 30, patient adressé par le SAS qui te choisit comme médecin traitant le jour même : SNP et SHE à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "tcParcours": "oriente",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "sas",
+      "relation": "choisit"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [
+        "SHE",
+        "SNP"
+      ],
+      "aVerifier": 3
+    },
+    "sources": [
+      "ameli-ngap-p-26-art-14-1-3-non-cumul",
+      "ameli-ngap-p-26-art-14-1-3",
+      "jo-convention-2024-06-04-p-18-art-18-2",
+      "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
+      "ameli-ngap-p-34-art-14-9-3-a-tcg"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "d4-sas-visite-associe-24h",
+    "titre": "Visite non justifiée d’un patient d’un associé, sous 24 h, adressé par le SAS : MVR, SNP à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "sas",
+      "relation": "associe",
+      "sas24h": true,
+      "justifiee": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MVR",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [
+        "SNP"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ngap-p-26-art-14-1-3-non-cumul",
+      "jo-convention-2024-06-04-p-18-19-art-18-3",
+      "ameli-ngap-p-27-art-14-1-5",
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-188-annexe-1-art-2-mvr",
+      "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
+      "jo-convention-2024-06-04-p-77-art-49-2-mvr",
+      "ameli-tarifs-mg-p-14-mvr"
     ],
     "valideParMedecin": null
   },
@@ -409,6 +577,9 @@
       "aVerifier": 3
     },
     "sources": [
+      "ameli-ngap-p-29-art-14-2-3",
+      "ameli-ngap-p-27-art-14-1-5",
+      "ameli-ngap-p-28-art-14-2",
       "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
       "ameli-tarifs-mg-p-2-vg",
       "jo-convention-2024-06-04-p-180-annexe-1-art-1-snp",
@@ -416,9 +587,7 @@
       "jo-convention-2024-06-04-p-188-annexe-1-art-2-mvr",
       "jo-convention-2024-06-04-p-187-annexe-1-art-2-1er-janvier-2026",
       "jo-convention-2024-06-04-p-77-art-49-2-mvr",
-      "ameli-tarifs-mg-p-14-mvr",
-      "ameli-ngap-p-27-art-14-1-5",
-      "ameli-ngap-p-28-art-14-2"
+      "ameli-tarifs-mg-p-14-mvr"
     ],
     "valideParMedecin": null
   },
@@ -506,6 +675,234 @@
       "jo-convention-2024-06-04-p-180-annexe-1-art-1-snp",
       "ameli-tarifs-mg-p-23-snp",
       "ameli-ngap-p-27-art-14-1-5"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "d11-sas-visite-justifiee-apres-24h",
+    "titre": "Visite justifiée d’un patient sans médecin traitant, adressé par le SAS, faite plus de 24 h après l’appel : SNP, MD à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "sas",
+      "relation": "sans-mt",
+      "sas24h": false,
+      "justifiee": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "SNP",
+          "montant": 15
+        }
+      ],
+      "total": 45,
+      "nePasAjouter": [
+        "MD"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ngap-p-29-art-14-2-3",
+      "ameli-ngap-p-26-art-14-1-3",
+      "ameli-ngap-p-26-art-14-1-3-non-cumul",
+      "ameli-ngap-p-28-art-14-2",
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-snp",
+      "ameli-tarifs-mg-p-23-snp"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "d11-sas-visite-justifiee-apres-24h-soir",
+    "titre": "La même visite à 20 h 30, hors garde : SNP et SHE, MD à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "sas",
+      "relation": "sans-mt",
+      "sas24h": false,
+      "justifiee": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "SNP",
+          "montant": 15
+        },
+        {
+          "code": "SHE",
+          "montant": 5
+        }
+      ],
+      "total": 50,
+      "nePasAjouter": [
+        "MD",
+        "MHP"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ngap-p-29-art-14-2-3",
+      "ameli-ngap-p-26-art-14-1-3",
+      "ameli-ngap-p-26-art-14-1-3-non-cumul",
+      "ameli-ngap-p-28-art-14-2",
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-180-annexe-1-art-1-snp",
+      "ameli-tarifs-mg-p-23-snp",
+      "jo-convention-2024-06-04-p-183-184-annexe-1-art-2-she",
+      "ameli-tarifs-mg-p-14-she",
+      "jo-convention-2024-06-04-p-77-art-49-2-she"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "d11-sas-visite-justifiee-apres-24h-mt",
+    "titre": "Visite justifiée de ton patient, adressé par le SAS, faite plus de 24 h après l’appel : ni SNP ni MVR, MD à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "sas",
+      "relation": "mt",
+      "sas24h": false,
+      "justifiee": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MD",
+        "SNP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-29-art-14-2-3",
+      "ameli-ngap-p-26-art-14-1-3-non-cumul",
+      "ameli-ngap-p-27-art-14-1-5",
+      "ameli-ngap-p-28-art-14-2",
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "d11-sas-visite-justifiee-apres-24h-choisit-soir",
+    "titre": "Visite justifiée à 20 h 30 d’un patient adressé par le SAS qui te choisit comme médecin traitant, plus de 24 h après l’appel : SNP, SHE et MD à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "sas",
+      "relation": "choisit",
+      "sas24h": false,
+      "justifiee": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MD",
+        "SHE",
+        "SNP"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ngap-p-29-art-14-2-3",
+      "ameli-ngap-p-26-art-14-1-3-non-cumul",
+      "ameli-ngap-p-26-art-14-1-3",
+      "jo-convention-2024-06-04-p-18-art-18-2",
+      "ameli-ngap-p-28-art-14-2",
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "d11-sas-visite-justifiee-apres-24h-mt-soir",
+    "titre": "Visite justifiée de ton patient à 20 h 30, adressé par le SAS, plus de 24 h après l’appel : MD à vérifier",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "sas",
+      "relation": "mt",
+      "sas24h": false,
+      "justifiee": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MD",
+        "SNP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-29-art-14-2-3",
+      "ameli-ngap-p-26-art-14-1-3-non-cumul",
+      "ameli-ngap-p-27-art-14-1-5",
+      "ameli-ngap-p-28-art-14-2",
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg"
     ],
     "valideParMedecin": null
   },

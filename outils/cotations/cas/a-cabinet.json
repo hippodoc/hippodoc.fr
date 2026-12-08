@@ -238,15 +238,54 @@
         }
       ],
       "total": 30,
-      "nePasAjouter": [],
+      "nePasAjouter": [
+        "MOP"
+      ],
       "aVerifier": 1
     },
     "sources": [
+      "ameli-ngap-p-48-art-15-2-5",
+      "jo-convention-2024-06-04-p-18-19-art-18-3",
       "ameli-ngap-p-226-annexe-2-g",
       "jo-convention-2024-06-04-p-122-art-74-30",
-      "ameli-tarifs-mg-p-2-g",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a7-81-ans-choisit-mop-a-verifier",
+    "titre": "Patient de 85 ans qui te choisit comme médecin traitant aujourd’hui, secteur 1",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "81-plus",
+      "relation": "choisit",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MOP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
       "ameli-ngap-p-48-art-15-2-5",
-      "jo-convention-2024-06-04-p-18-19-art-18-3"
+      "jo-convention-2024-06-04-p-18-art-18-2",
+      "ameli-ngap-p-226-annexe-2-g",
+      "jo-convention-2024-06-04-p-122-art-74-30",
+      "ameli-tarifs-mg-p-2-g"
     ],
     "valideParMedecin": null
   },
