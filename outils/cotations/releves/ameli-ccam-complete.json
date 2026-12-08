@@ -1,6 +1,6 @@
 {
   "document": "ameli-ccam-complete",
-  "releveLe": "2026-12-07",
+  "releveLe": "2026-12-08",
   "releves": [
     {
       "id": "ameli-ccam-complete-l-2",
@@ -496,6 +496,33 @@
       "extrait": "[A, F, J, K, M, P, S, T, U, 7, 3] | anesthésie | 4 | 0 | 67,39 | 67,39",
       "version": "version 85 applicable 15/12/2026",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-complete-l-18829",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 18829, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 18828) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, P, S, U] | (ZZLP025)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-08"
+    },
+    {
+      "id": "ameli-ccam-complete-l-23922",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 23922, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 23921) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, J, K, T, P, S, U, O] | (ZZLP025)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-08"
+    },
+    {
+      "id": "ameli-ccam-complete-l-26243",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 26243, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 26242) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, P, S, U] | À l'exclusion de : évacuation d'une collection de l'articulation coxofémorale, par voie transcutanée (NEJB001)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-08"
     }
   ]
 }

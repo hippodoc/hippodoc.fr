@@ -88394,6 +88394,21 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "hors-champ-drom",
+      "type": "hors-champ",
+      "si": {
+        "q": "territoire",
+        "egal": "drom"
+      },
+      "raison": "Guadeloupe, Martinique, Guyane, La Réunion, Mayotte : les tarifs y sont propres (la consultation G : 36,00 €, contre 30,00 € en métropole), et l’outil ne couvre encore que la métropole (les DROM : lot suivant). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "ameli-tarifs-mg-p-2-g"
+      ]
+    },
+    {
       "id": "hors-champ-ecg-articulaire-a-preciser",
       "type": "hors-champ",
       "si": {
@@ -94671,6 +94686,38 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-ccp-famille-au-dela",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "famille-au-dela"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "ccp"
+          }
+        ]
+      },
+      "code": "CCP",
+      "raison": "4e patient de la famille : rien à facturer",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-ccp-teleconsultation",
       "type": "ne-pas-ajouter",
       "si": {
@@ -94692,6 +94739,44 @@ export const BASE: Base = {
       "sources": [
         "ameli-memo-telemedecine-p-1-consultations-complexes",
         "ameli-ngap-p-32-art-14-8-consultation-complexe"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ccp-teleconsultation-hors-parcours",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "non": {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              },
+              {
+                "q": "tcParcours",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "ccp"
+          }
+        ]
+      },
+      "code": "CCP",
+      "raison": "Hors parcours de soins : pas de prise en charge",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3"
       ]
     },
     {
@@ -95216,6 +95301,38 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-gl1-famille-au-dela",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "famille-au-dela"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          }
+        ]
+      },
+      "code": "GL1",
+      "raison": "4e patient de la famille : rien à facturer",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-gl1-hors-conditions",
       "type": "ne-pas-ajouter",
       "si": {
@@ -95297,6 +95414,44 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-gl1-teleconsultation-hors-parcours",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "non": {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              },
+              {
+                "q": "tcParcours",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          }
+        ]
+      },
+      "code": "GL1",
+      "raison": "Hors parcours de soins : pas de prise en charge",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-gl2-80-ans",
       "type": "ne-pas-ajouter",
       "si": {
@@ -95328,6 +95483,38 @@ export const BASE: Base = {
         "ameli-memo-facturation-mg-p-6-gl1",
         "jo-decision-uncam-2024-10-29-art-7-viii-b",
         "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-gl2-famille-au-dela",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "famille-au-dela"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "deprescription"
+          }
+        ]
+      },
+      "code": "GL2",
+      "raison": "4e patient de la famille : rien à facturer",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16"
       ]
     },
     {
@@ -95403,6 +95590,44 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-gl2-teleconsultation-hors-parcours",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "non": {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              },
+              {
+                "q": "tcParcours",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "deprescription"
+          }
+        ]
+      },
+      "code": "GL2",
+      "raison": "Hors parcours de soins : pas de prise en charge",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-gl3-80-ans",
       "type": "ne-pas-ajouter",
       "si": {
@@ -95442,6 +95667,76 @@ export const BASE: Base = {
         "ameli-memo-facturation-mg-p-6-gl1",
         "jo-decision-uncam-2024-10-29-art-7-viii-c",
         "jo-decision-uncam-2024-10-29-art-7-viii"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-gl3-famille-au-dela",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "famille-au-dela"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "dossier"
+          }
+        ]
+      },
+      "code": "GL3",
+      "raison": "4e patient de la famille : rien à facturer",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-gl3-teleconsultation-hors-parcours",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "non": {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              },
+              {
+                "q": "tcParcours",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "dossier"
+          }
+        ]
+      },
+      "code": "GL3",
+      "raison": "Hors parcours de soins : pas de prise en charge",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3"
       ]
     },
     {
@@ -97808,6 +98103,38 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-imt-famille-au-dela",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "famille-au-dela"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "imt"
+          }
+        ]
+      },
+      "code": "IMT",
+      "raison": "4e patient de la famille : rien à facturer",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-imt-teleconsultation",
       "type": "ne-pas-ajouter",
       "si": {
@@ -97830,6 +98157,44 @@ export const BASE: Base = {
         "ameli-memo-telemedecine-p-1-consultations-complexes",
         "ameli-ngap-p-83-art-18-2-tres-complexe",
         "jo-convention-2024-06-04-p-18-art-18-2-declaration"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-imt-teleconsultation-hors-parcours",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "non": {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              },
+              {
+                "q": "tcParcours",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "imt"
+          }
+        ]
+      },
+      "code": "IMT",
+      "raison": "Hors parcours de soins : pas de prise en charge",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3"
       ]
     },
     {
@@ -99697,6 +100062,38 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-mic-famille-au-dela",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "famille-au-dela"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          }
+        ]
+      },
+      "code": "MIC",
+      "raison": "4e patient de la famille : rien à facturer",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-mic-relation",
       "type": "ne-pas-ajouter",
       "si": {
@@ -99786,6 +100183,44 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-mic-teleconsultation-hors-parcours",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "non": {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              },
+              {
+                "q": "tcParcours",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          }
+        ]
+      },
+      "code": "MIC",
+      "raison": "Hors parcours de soins : pas de prise en charge",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-mis-domicile",
       "type": "ne-pas-ajouter",
       "si": {
@@ -99806,6 +100241,38 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-74-art-15-9-b-mis"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mis-famille-au-dela",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "famille-au-dela"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          }
+        ]
+      },
+      "code": "MIS",
+      "raison": "4e patient de la famille : rien à facturer",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16"
       ]
     },
     {
@@ -99863,6 +100330,44 @@ export const BASE: Base = {
         "ameli-memo-telemedecine-p-1-consultations-complexes",
         "ameli-ngap-p-74-art-15-9-b-mis",
         "ameli-ngap-p-72-art-15-9-b-mtx"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mis-teleconsultation-hors-parcours",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "non": {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              },
+              {
+                "q": "tcParcours",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          }
+        ]
+      },
+      "code": "MIS",
+      "raison": "Hors parcours de soins : pas de prise en charge",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3"
       ]
     },
     {
@@ -100435,6 +100940,38 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-mph-famille-au-dela",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "famille-au-dela"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "dossier"
+          }
+        ]
+      },
+      "code": "MPH",
+      "raison": "4e patient de la famille : rien à facturer",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-mph-teleconsultation",
       "type": "ne-pas-ajouter",
       "si": {
@@ -100456,6 +100993,44 @@ export const BASE: Base = {
       "sources": [
         "ameli-memo-telemedecine-p-1-consultations-complexes",
         "ameli-ngap-p-67-68-art-15-9-a-mph"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mph-teleconsultation-hors-parcours",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "non": {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              },
+              {
+                "q": "tcParcours",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "dossier"
+          }
+        ]
+      },
+      "code": "MPH",
+      "raison": "Hors parcours de soins : pas de prise en charge",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3"
       ]
     },
     {
@@ -100748,6 +101323,38 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-msh-famille-au-dela",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "famille-au-dela"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          }
+        ]
+      },
+      "code": "MSH",
+      "raison": "4e patient de la famille : rien à facturer",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-msh-relation",
       "type": "ne-pas-ajouter",
       "si": {
@@ -100833,6 +101440,44 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-msh-teleconsultation-hors-parcours",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "non": {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              },
+              {
+                "q": "tcParcours",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "apres-hospit"
+          }
+        ]
+      },
+      "code": "MSH",
+      "raison": "Hors parcours de soins : pas de prise en charge",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-mut-domicile",
       "type": "ne-pas-ajouter",
       "si": {
@@ -100855,6 +101500,38 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
         "ameli-ngap-p-27-28-art-14-1-6",
         "jo-convention-2024-06-04-p-78-art-49-4-mut"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mut-famille-au-dela",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "famille-au-dela"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "adressage-4j"
+          }
+        ]
+      },
+      "code": "MUT",
+      "raison": "4e patient de la famille : rien à facturer",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16"
       ]
     },
     {
@@ -100944,6 +101621,44 @@ export const BASE: Base = {
         "jo-decision-uncam-2024-10-29-art-7-iii-14-1-6",
         "ameli-ngap-p-27-28-art-14-1-6",
         "jo-convention-2024-06-04-p-78-art-49-4-mut"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mut-teleconsultation-hors-parcours",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "non": {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              },
+              {
+                "q": "tcParcours",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "adressage-4j"
+          }
+        ]
+      },
+      "code": "MUT",
+      "raison": "Hors parcours de soins : pas de prise en charge",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3"
       ]
     },
     {
@@ -101314,6 +102029,38 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-piv-famille-au-dela",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "famille-au-dela"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          }
+        ]
+      },
+      "code": "PIV",
+      "raison": "4e patient de la famille : rien à facturer",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-piv-secteur-2",
       "type": "ne-pas-ajouter",
       "si": {
@@ -101368,6 +102115,44 @@ export const BASE: Base = {
         "ameli-memo-telemedecine-p-1-consultations-complexes",
         "ameli-ngap-p-75-art-15-9-b-piv",
         "ameli-ngap-p-72-art-15-9-b-mtx"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-piv-teleconsultation-hors-parcours",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "non": {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              },
+              {
+                "q": "tcParcours",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "annonce"
+          }
+        ]
+      },
+      "code": "PIV",
+      "raison": "Hors parcours de soins : pas de prise en charge",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3"
       ]
     },
     {
@@ -101868,6 +102653,38 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-vl-famille-au-dela",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "famille-au-dela"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          }
+        ]
+      },
+      "code": "VL",
+      "raison": "4e patient de la famille : rien à facturer",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-vl-hors-domicile",
       "type": "ne-pas-ajouter",
       "si": {
@@ -101967,6 +102784,44 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-43-art-15-2-3-a",
         "ameli-ngap-p-44-art-15-2-3-c"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-vl-teleconsultation-hors-parcours",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "non": {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              },
+              {
+                "q": "tcParcours",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          }
+        ]
+      },
+      "code": "VL",
+      "raison": "Hors parcours de soins : pas de prise en charge",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3"
       ]
     },
     {
@@ -102167,6 +103022,38 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "ne-pas-ajouter-vsp-famille-au-dela",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "domicile"
+              },
+              {
+                "q": "rangDomicile",
+                "egal": "famille-au-dela"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "soins-palliatifs"
+          }
+        ]
+      },
+      "code": "VSP",
+      "raison": "4e patient de la famille : rien à facturer",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
       "id": "ne-pas-ajouter-vsp-hors-domicile",
       "type": "ne-pas-ajouter",
       "si": {
@@ -102222,6 +103109,44 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-43-art-15-2-3-b",
         "ameli-memo-visites-longues-vsp-p-1-b"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-vsp-teleconsultation-hors-parcours",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "non": {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              },
+              {
+                "q": "tcParcours",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "soins-palliatifs"
+          }
+        ]
+      },
+      "code": "VSP",
+      "raison": "Hors parcours de soins : pas de prise en charge",
+      "priorite": 1,
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-134-art-87-3"
       ]
     },
     {
@@ -103505,6 +104430,100 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-id-visite",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "dans": [
+              "ouvre",
+              "samedi-matin"
+            ]
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "non",
+              "15"
+            ]
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "mu",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Pas d’indemnité forfaitaire de déplacement (ID) avec la visite : la NGAP l’écarte pour « la visite au domicile du malade effectuée par le médecin généraliste et désignée par la lettre clé V » (article 13 A), et la convention ne la prévoit que « pour des actes effectués à domicile autre que la visite » du généraliste ; la visite s’écrit VG : lecture à confirmer.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-18-art-13-a-visite",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
+      "id": "verification-id-visite-pont",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          }
+        ]
+      },
+      "raison": "Pas d’indemnité forfaitaire de déplacement (ID) avec la visite : la NGAP l’écarte pour « la visite au domicile du malade effectuée par le médecin généraliste et désignée par la lettre clé V » (article 13 A), et la convention ne la prévoit que « pour des actes effectués à domicile autre que la visite » du généraliste ; la visite s’écrit VG : lecture à confirmer.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-18-art-13-a-visite",
+        "jo-convention-2024-06-04-p-180-annexe-1-art-1-id"
+      ]
+    },
+    {
       "id": "verification-ik-distance",
       "type": "verification",
       "si": {
@@ -103851,6 +104870,50 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-83-art-18-2"
+      ]
+    },
+    {
+      "id": "verification-jkgd001-urgence-nuit",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet"
+            ]
+          },
+          {
+            "ligne": "JKGD001"
+          },
+          {
+            "un": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Ablation de stérilet avec préhension faite en urgence la nuit, le dimanche ou un jour férié : l’acte admet les modificateurs d’urgence F, P, S, U (CCAM, ligne sous le code), que l’outil ne porte pas. Sans urgence, rien à ajouter.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-18829",
+        "ameli-ccam-livres-1-3-p-16-art-iii-2-p",
+        "ameli-ccam-livres-1-3-p-16-17-art-iii-2-s",
+        "ameli-ccam-livres-1-3-p-16-art-iii-2-u",
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-f"
       ]
     },
     {
@@ -105567,6 +106630,1054 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-27-art-14-1-5",
         "jo-convention-2024-06-04-p-77-art-49-2-mvr"
+      ]
+    },
+    {
+      "id": "verification-mzjb001-urgence-nuit",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "ligne": "MZJB001"
+          },
+          {
+            "un": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Évacuation de collection articulaire du membre supérieur faite en urgence la nuit, le dimanche ou un jour férié : l’acte admet les modificateurs d’urgence F, P, S, U (CCAM, ligne sous le code), que l’outil ne porte pas. Sans urgence, rien à ajouter.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-23922",
+        "ameli-ccam-livres-1-3-p-16-art-iii-2-p",
+        "ameli-ccam-livres-1-3-p-16-17-art-iii-2-s",
+        "ameli-ccam-livres-1-3-p-16-art-iii-2-u",
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-f"
+      ]
+    },
+    {
+      "id": "verification-nzjb001-urgence-nuit",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "ligne": "NZJB001"
+          },
+          {
+            "un": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Évacuation de collection articulaire du membre inférieur faite en urgence la nuit, le dimanche ou un jour férié : l’acte admet les modificateurs d’urgence F, P, S, U (CCAM, ligne sous le code), que l’outil ne porte pas. Sans urgence, rien à ajouter.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-26243",
+        "ameli-ccam-livres-1-3-p-16-art-iii-2-p",
+        "ameli-ccam-livres-1-3-p-16-17-art-iii-2-s",
+        "ameli-ccam-livres-1-3-p-16-art-iii-2-u",
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-f"
+      ]
+    },
+    {
+      "id": "verification-p27-crd",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "ligne": "G"
+            }
+          },
+          {
+            "un": [
+              {
+                "ligne": "GLQP012"
+              },
+              {
+                "ligne": "QAJA002"
+              },
+              {
+                "ligne": "QAJA004"
+              },
+              {
+                "ligne": "QAJA005"
+              },
+              {
+                "ligne": "QAJA006"
+              },
+              {
+                "ligne": "QAJA012"
+              },
+              {
+                "ligne": "QAJA013"
+              },
+              {
+                "ligne": "QCJA001"
+              },
+              {
+                "ligne": "QZGA002"
+              },
+              {
+                "ligne": "QZJA001"
+              },
+              {
+                "ligne": "QZJA012"
+              },
+              {
+                "ligne": "QZJA015"
+              },
+              {
+                "ligne": "QZJA016"
+              },
+              {
+                "ligne": "QZJA017"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM qui l’emporte sur la consultation : l’outil le compare à G seule, sans sa majoration CRD. La règle vaut pour les majorations que la NGAP met « en sus des honoraires » (nuit, dimanche, MU, MD, MEG, MCG, MOP…) ; elle s’étend par analogie à CRN, CRM, CRD, CRS, MHP, MUT et MCU, dont les articles ne portent pas ces mots : à confirmer.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "verification-p27-crm",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "ligne": "G"
+            }
+          },
+          {
+            "un": [
+              {
+                "ligne": "GLQP012"
+              },
+              {
+                "ligne": "QAJA002"
+              },
+              {
+                "ligne": "QAJA004"
+              },
+              {
+                "ligne": "QAJA005"
+              },
+              {
+                "ligne": "QAJA006"
+              },
+              {
+                "ligne": "QAJA012"
+              },
+              {
+                "ligne": "QAJA013"
+              },
+              {
+                "ligne": "QCJA001"
+              },
+              {
+                "ligne": "QZGA002"
+              },
+              {
+                "ligne": "QZJA001"
+              },
+              {
+                "ligne": "QZJA012"
+              },
+              {
+                "ligne": "QZJA015"
+              },
+              {
+                "ligne": "QZJA016"
+              },
+              {
+                "ligne": "QZJA017"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM qui l’emporte sur la consultation : l’outil le compare à G seule, sans sa majoration CRM. La règle vaut pour les majorations que la NGAP met « en sus des honoraires » (nuit, dimanche, MU, MD, MEG, MCG, MOP…) ; elle s’étend par analogie à CRN, CRM, CRD, CRS, MHP, MUT et MCU, dont les articles ne portent pas ces mots : à confirmer.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "verification-p27-crn",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "ligne": "G"
+            }
+          },
+          {
+            "un": [
+              {
+                "ligne": "GLQP012"
+              },
+              {
+                "ligne": "QAJA002"
+              },
+              {
+                "ligne": "QAJA004"
+              },
+              {
+                "ligne": "QAJA005"
+              },
+              {
+                "ligne": "QAJA006"
+              },
+              {
+                "ligne": "QAJA012"
+              },
+              {
+                "ligne": "QAJA013"
+              },
+              {
+                "ligne": "QCJA001"
+              },
+              {
+                "ligne": "QZGA002"
+              },
+              {
+                "ligne": "QZJA001"
+              },
+              {
+                "ligne": "QZJA012"
+              },
+              {
+                "ligne": "QZJA015"
+              },
+              {
+                "ligne": "QZJA016"
+              },
+              {
+                "ligne": "QZJA017"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM qui l’emporte sur la consultation : l’outil le compare à G seule, sans sa majoration CRN. La règle vaut pour les majorations que la NGAP met « en sus des honoraires » (nuit, dimanche, MU, MD, MEG, MCG, MOP…) ; elle s’étend par analogie à CRN, CRM, CRD, CRS, MHP, MUT et MCU, dont les articles ne portent pas ces mots : à confirmer.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "verification-p27-crs",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "samedi-aprem",
+                      "pont"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "ligne": "G"
+            }
+          },
+          {
+            "un": [
+              {
+                "ligne": "GLQP012"
+              },
+              {
+                "ligne": "QAJA002"
+              },
+              {
+                "ligne": "QAJA004"
+              },
+              {
+                "ligne": "QAJA005"
+              },
+              {
+                "ligne": "QAJA006"
+              },
+              {
+                "ligne": "QAJA012"
+              },
+              {
+                "ligne": "QAJA013"
+              },
+              {
+                "ligne": "QCJA001"
+              },
+              {
+                "ligne": "QZGA002"
+              },
+              {
+                "ligne": "QZJA001"
+              },
+              {
+                "ligne": "QZJA012"
+              },
+              {
+                "ligne": "QZJA015"
+              },
+              {
+                "ligne": "QZJA016"
+              },
+              {
+                "ligne": "QZJA017"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM qui l’emporte sur la consultation : l’outil le compare à G seule, sans sa majoration CRS. La règle vaut pour les majorations que la NGAP met « en sus des honoraires » (nuit, dimanche, MU, MD, MEG, MCG, MOP…) ; elle s’étend par analogie à CRN, CRM, CRD, CRS, MHP, MUT et MCU, dont les articles ne portent pas ces mots : à confirmer.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "verification-p27-mcu",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "ligne": "G"
+            }
+          },
+          {
+            "un": [
+              {
+                "ligne": "GLQP012"
+              },
+              {
+                "ligne": "QAJA002"
+              },
+              {
+                "ligne": "QAJA004"
+              },
+              {
+                "ligne": "QAJA005"
+              },
+              {
+                "ligne": "QAJA006"
+              },
+              {
+                "ligne": "QAJA012"
+              },
+              {
+                "ligne": "QAJA013"
+              },
+              {
+                "ligne": "QCJA001"
+              },
+              {
+                "ligne": "QZGA002"
+              },
+              {
+                "ligne": "QZJA001"
+              },
+              {
+                "ligne": "QZJA012"
+              },
+              {
+                "ligne": "QZJA015"
+              },
+              {
+                "ligne": "QZJA016"
+              },
+              {
+                "ligne": "QZJA017"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM qui l’emporte sur la consultation : l’outil le compare à G seule, sans sa majoration MCU. La règle vaut pour les majorations que la NGAP met « en sus des honoraires » (nuit, dimanche, MU, MD, MEG, MCG, MOP…) ; elle s’étend par analogie à CRN, CRM, CRD, CRS, MHP, MUT et MCU, dont les articles ne portent pas ces mots : à confirmer.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "verification-p27-mhp",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "20-21",
+                          "21-24",
+                          "6-8"
+                        ]
+                      },
+                      {
+                        "non": {
+                          "tous": [
+                            {
+                              "q": "jour",
+                              "dans": [
+                                "ouvre",
+                                "samedi-matin"
+                              ]
+                            },
+                            {
+                              "q": "heure",
+                              "egal": "20-21"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "non": {
+                          "q": "jour",
+                          "egal": "dimanche-ferie"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "heure",
+                        "egal": "0-6"
+                      },
+                      {
+                        "non": {
+                          "q": "jour",
+                          "egal": "dimanche-ferie"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "jour",
+                        "egal": "dimanche-ferie"
+                      },
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "jour",
+                          "19-20"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "jour",
+                        "egal": "dimanche-ferie"
+                      },
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "20-21",
+                          "21-24",
+                          "0-6",
+                          "6-8"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              }
+            ]
+          },
+          {
+            "non": {
+              "ligne": "G"
+            }
+          },
+          {
+            "un": [
+              {
+                "ligne": "GLQP012"
+              },
+              {
+                "ligne": "QAJA002"
+              },
+              {
+                "ligne": "QAJA004"
+              },
+              {
+                "ligne": "QAJA005"
+              },
+              {
+                "ligne": "QAJA006"
+              },
+              {
+                "ligne": "QAJA012"
+              },
+              {
+                "ligne": "QAJA013"
+              },
+              {
+                "ligne": "QCJA001"
+              },
+              {
+                "ligne": "QZGA002"
+              },
+              {
+                "ligne": "QZJA001"
+              },
+              {
+                "ligne": "QZJA012"
+              },
+              {
+                "ligne": "QZJA015"
+              },
+              {
+                "ligne": "QZJA016"
+              },
+              {
+                "ligne": "QZJA017"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM qui l’emporte sur la consultation : l’outil le compare à G seule, sans sa majoration MHP. La règle vaut pour les majorations que la NGAP met « en sus des honoraires » (nuit, dimanche, MU, MD, MEG, MCG, MOP…) ; elle s’étend par analogie à CRN, CRM, CRD, CRS, MHP, MUT et MCU, dont les articles ne portent pas ces mots : à confirmer.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "verification-p27-mhp-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              },
+              {
+                "q": "adresse",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "non": {
+              "ligne": "G"
+            }
+          },
+          {
+            "un": [
+              {
+                "ligne": "GLQP012"
+              },
+              {
+                "ligne": "QAJA002"
+              },
+              {
+                "ligne": "QAJA004"
+              },
+              {
+                "ligne": "QAJA005"
+              },
+              {
+                "ligne": "QAJA006"
+              },
+              {
+                "ligne": "QAJA012"
+              },
+              {
+                "ligne": "QAJA013"
+              },
+              {
+                "ligne": "QCJA001"
+              },
+              {
+                "ligne": "QZGA002"
+              },
+              {
+                "ligne": "QZJA001"
+              },
+              {
+                "ligne": "QZJA012"
+              },
+              {
+                "ligne": "QZJA015"
+              },
+              {
+                "ligne": "QZJA016"
+              },
+              {
+                "ligne": "QZJA017"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM qui l’emporte sur la consultation : l’outil le compare à G seule, sans sa majoration MHP. La règle vaut pour les majorations que la NGAP met « en sus des honoraires » (nuit, dimanche, MU, MD, MEG, MCG, MOP…) ; elle s’étend par analogie à CRN, CRM, CRD, CRS, MHP, MUT et MCU, dont les articles ne portent pas ces mots : à confirmer.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "verification-p27-mut",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "ligne": "G"
+            }
+          },
+          {
+            "un": [
+              {
+                "ligne": "GLQP012"
+              },
+              {
+                "ligne": "QAJA002"
+              },
+              {
+                "ligne": "QAJA004"
+              },
+              {
+                "ligne": "QAJA005"
+              },
+              {
+                "ligne": "QAJA006"
+              },
+              {
+                "ligne": "QAJA012"
+              },
+              {
+                "ligne": "QAJA013"
+              },
+              {
+                "ligne": "QCJA001"
+              },
+              {
+                "ligne": "QZGA002"
+              },
+              {
+                "ligne": "QZJA001"
+              },
+              {
+                "ligne": "QZJA012"
+              },
+              {
+                "ligne": "QZJA015"
+              },
+              {
+                "ligne": "QZJA016"
+              },
+              {
+                "ligne": "QZJA017"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM qui l’emporte sur la consultation : l’outil le compare à G seule, sans sa majoration MUT. La règle vaut pour les majorations que la NGAP met « en sus des honoraires » (nuit, dimanche, MU, MD, MEG, MCG, MOP…) ; elle s’étend par analogie à CRN, CRM, CRD, CRS, MHP, MUT et MCU, dont les articles ne portent pas ces mots : à confirmer.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "verification-p27-mut-hors-plage",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "relation",
+                "egal": "mt"
+              },
+              {
+                "non": {
+                  "tous": [
+                    {
+                      "q": "jour",
+                      "dans": [
+                        "ouvre",
+                        "samedi-matin"
+                      ]
+                    },
+                    {
+                      "q": "heure",
+                      "dans": [
+                        "jour",
+                        "19-20"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "q": "garde",
+                "egal": false
+              }
+            ]
+          },
+          {
+            "non": {
+              "ligne": "G"
+            }
+          },
+          {
+            "un": [
+              {
+                "ligne": "GLQP012"
+              },
+              {
+                "ligne": "QAJA002"
+              },
+              {
+                "ligne": "QAJA004"
+              },
+              {
+                "ligne": "QAJA005"
+              },
+              {
+                "ligne": "QAJA006"
+              },
+              {
+                "ligne": "QAJA012"
+              },
+              {
+                "ligne": "QAJA013"
+              },
+              {
+                "ligne": "QCJA001"
+              },
+              {
+                "ligne": "QZGA002"
+              },
+              {
+                "ligne": "QZJA001"
+              },
+              {
+                "ligne": "QZJA012"
+              },
+              {
+                "ligne": "QZJA015"
+              },
+              {
+                "ligne": "QZJA016"
+              },
+              {
+                "ligne": "QZJA017"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM qui l’emporte sur la consultation : l’outil le compare à G seule, sans sa majoration MUT. La règle vaut pour les majorations que la NGAP met « en sus des honoraires » (nuit, dimanche, MU, MD, MEG, MCG, MOP…) ; elle s’étend par analogie à CRN, CRM, CRD, CRS, MHP, MUT et MCU, dont les articles ne portent pas ces mots : à confirmer.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
       ]
     },
     {
@@ -107536,6 +109647,64 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-remplacant-codes-medecin-traitant",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "un": [
+              {
+                "ligne": "GL1"
+              },
+              {
+                "ligne": "GL2"
+              },
+              {
+                "ligne": "GL3"
+              },
+              {
+                "ligne": "VL"
+              },
+              {
+                "ligne": "VSP"
+              },
+              {
+                "ligne": "MSH"
+              },
+              {
+                "ligne": "MIC"
+              },
+              {
+                "ligne": "MRT"
+              },
+              {
+                "ligne": "MUT"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Si tu remplaces son médecin traitant : les codes du médecin traitant (GL1 à GL3, VL, VSP, MSH, MIC, MRT, MUT) te sont ouverts pour ses patients : le remplaçant « adopte la situation du remplacé », et « Son activité est assimilée à celle du médecin remplacé au regard de la facturation à l’Assurance maladie » (convention, article 10-4). Lecture à confirmer.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "jo-convention-2024-06-04-p-18-19-art-18-3"
+      ]
+    },
+    {
       "id": "verification-rqd-limite",
       "type": "verification",
       "si": {
@@ -108034,6 +110203,114 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-tarif-ccam-2026-01-01",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "ligne": "DEQP003"
+          },
+          {
+            "ligne": "GLQP012"
+          },
+          {
+            "ligne": "JKGD001"
+          },
+          {
+            "ligne": "JKHD001"
+          },
+          {
+            "ligne": "JKKD001"
+          },
+          {
+            "ligne": "JKLD001"
+          },
+          {
+            "ligne": "LHLB001"
+          },
+          {
+            "ligne": "M"
+          },
+          {
+            "ligne": "MZHB002"
+          },
+          {
+            "ligne": "MZJB001"
+          },
+          {
+            "ligne": "MZLB001"
+          },
+          {
+            "ligne": "NZHB002"
+          },
+          {
+            "ligne": "NZJB001"
+          },
+          {
+            "ligne": "NZLB001"
+          },
+          {
+            "ligne": "QAJA002"
+          },
+          {
+            "ligne": "QAJA004"
+          },
+          {
+            "ligne": "QAJA005"
+          },
+          {
+            "ligne": "QAJA006"
+          },
+          {
+            "ligne": "QAJA012"
+          },
+          {
+            "ligne": "QAJA013"
+          },
+          {
+            "ligne": "QCJA001"
+          },
+          {
+            "ligne": "QZGA002"
+          },
+          {
+            "ligne": "QZHA001"
+          },
+          {
+            "ligne": "QZJA001"
+          },
+          {
+            "ligne": "QZJA002"
+          },
+          {
+            "ligne": "QZJA012"
+          },
+          {
+            "ligne": "QZJA015"
+          },
+          {
+            "ligne": "QZJA016"
+          },
+          {
+            "ligne": "QZJA017"
+          },
+          {
+            "ligne": "QZLA004"
+          }
+        ]
+      },
+      "raison": "Tarif de la CCAM : l’outil prend, depuis le 1er janvier 2026, la colonne « au 01/07/25 » de l’annexe 24 de la convention, dont aucun document fourni n’écrit la date d’effet (sa seule note de date vise la colonne « au 01/01/25 ») ; la CCAM version 85, applicable le 15 décembre 2026, écrit les mêmes montants. Date à confirmer d’ici là.",
+      "depuis": "2026-01-01",
+      "jusquAu": "2026-12-15",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-annexe-24-p-260-note-2",
+        "ameli-ccam-annexe-24-p-44-deqp003",
+        "ameli-ccam-complete-l-3983",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m"
+      ]
+    },
+    {
       "id": "verification-tcg-seuil-20",
       "type": "verification",
       "si": {
@@ -108087,6 +110364,50 @@ export const BASE: Base = {
         "ameli-ngap-p-37-art-14-9-4-limite",
         "ameli-ngap-p-37-art-14-9-4-delai",
         "ameli-ngap-p-37-art-14-9-4-compte-rendu"
+      ]
+    },
+    {
+      "id": "verification-teleconsultation-regulee",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "un": [
+              {
+                "q": "heure",
+                "dans": [
+                  "20-21",
+                  "21-24",
+                  "0-6",
+                  "6-8"
+                ]
+              },
+              {
+                "q": "jour",
+                "dans": [
+                  "samedi-aprem",
+                  "pont",
+                  "dimanche-ferie"
+                ]
+              }
+            ]
+          },
+          {
+            "ligne": "TCG"
+          }
+        ]
+      },
+      "raison": "Téléconsultation à la demande du régulateur (garde) : les majorations de la garde régulée ne visent que la consultation au cabinet et la visite (NGAP, article 22-3), et la MHP les consultations et visites « non régulées » (article 22-4) ; le texte ne dit rien de la téléconsultation régulée. L’outil compte une téléconsultation non régulée.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-art-22-3",
+        "ameli-ngap-p-91-art-22-4",
+        "ameli-ngap-p-35-art-14-9-3-a-majorations"
       ]
     },
     {
@@ -108569,6 +110890,14 @@ export const BASE: Base = {
       "extrait": "QZLA004 | 1 | 0 | 1.03 | 17,99 | 14,47 | 18,38 | 14,69 | 18,77 | 14,92 | 1.04",
       "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
     },
+    "ameli-ccam-annexe-24-p-260-note-2": {
+      "document": "ameli-ccam-annexe-24",
+      "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
+      "localisation": "Notes sous le tableau de l'article 1 « Tarifs CCAM », note (2), page 260 du fichier (aucun numéro de page imprimé) ; l'appel (2) est porté, page 1, par les deux colonnes « TARIF au 01/01/25 », pas par les colonnes « TARIF au 01/07/25 »",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=260",
+      "extrait": "(2) Les mesures tarifaires prévues entrent en vigueur le 1er janvier 2025 ou à la date d’échéance du délai de 6 mois susmentionné si elle est postérieure",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »"
+    },
     "ameli-ccam-annexe-24-p-44-deqp003": {
       "document": "ameli-ccam-annexe-24",
       "titreDocument": "Annexe 24 – Tarifs des actes CCAM (« Convention médicale - Annexe 24 - Revalorisation des actes techniques de la CCAM »)",
@@ -108617,6 +110946,14 @@ export const BASE: Base = {
       "extrait": "JKGD001 | Ablation d'un dispositif intra-utérin par un matériel intra-utérin de préhension, par voie vaginale | 1 | 0 | 62,70 | 62,70",
       "version": "version 85 applicable 15/12/2026"
     },
+    "ameli-ccam-complete-l-18829": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 18829, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 18828) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, P, S, U] | (ZZLP025)",
+      "version": "version 85 applicable 15/12/2026"
+    },
     "ameli-ccam-complete-l-18839": {
       "document": "ameli-ccam-complete",
       "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
@@ -108657,6 +110994,14 @@ export const BASE: Base = {
       "extrait": "MZJB001 | Évacuation de collection articulaire du membre supérieur, par voie transcutanée sans guidage | 1 | 0 | 83,60 | 83,60",
       "version": "version 85 applicable 15/12/2026"
     },
+    "ameli-ccam-complete-l-23922": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 23922, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 23921) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, J, K, T, P, S, U, O] | (ZZLP025)",
+      "version": "version 85 applicable 15/12/2026"
+    },
     "ameli-ccam-complete-l-23923": {
       "document": "ameli-ccam-complete",
       "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
@@ -108679,6 +111024,14 @@ export const BASE: Base = {
       "localisation": "feuille CCAM, ligne 26242, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
       "extrait": "NZJB001 | Évacuation de collection articulaire du membre inférieur, par voie transcutanée sans guidage | 1 | 0 | 63,00 | 48,64",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-26243": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 26243, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 26242) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, P, S, U] | À l'exclusion de : évacuation d'une collection de l'articulation coxofémorale, par voie transcutanée (NEJB001)",
       "version": "version 85 applicable 15/12/2026"
     },
     "ameli-ccam-complete-l-26245": {

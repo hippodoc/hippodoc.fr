@@ -531,7 +531,7 @@ IK : ligne quand elles sont dues (§ 3, « Les IK ») ; montants ci-dessous sans
 | B5 | `mu` = oui, `justifiee` = non | **VG + MU = 52,60 €** ; + IK si dues | — | NGAP p. 25, p. 19 ; JO p. 180 |
 | B6 | `mu` = oui et `justifiee` = oui | selon `choixMajoration` : `urgence` → **VG + MU = 52,60 €** ; `deplacement` → **VG + MD = 40,00 €** ; les deux avec IK si dues ; `a-preciser` → VG = 30,00 €, sans IK | ? « Deux majorations possibles, qui ne se cumulent pas » (P6) | NGAP p. 25, p. 29 (3), p. 19 ; JO p. 179-180 |
 | B7 | `famille` (2e ou 3e patient de la même famille) | **G = 30,00 €** (+ MEG, MOP selon l'âge et la relation) | ⊘ VG, MD ; pas d'IK | NGAP p. 77, art. 16 |
-| B8 | `famille-au-dela` (4e patient ou plus) | aucune ligne | ⊘ G (« il ne peut être compté plus de deux consultations en sus de la première visite ») | NGAP p. 77 |
+| B8 | `famille-au-dela` (4e patient ou plus) | aucune ligne | ⊘ G (« il ne peut être compté plus de deux consultations en sus de la première visite ») ; avec un acte coché de la NGAP (après une hospitalisation, déprescription, dossier, IMT, CCP, annonce, adressage, visite longue, VSP), ⊘ chacun de ses codes, « 4e patient de la famille : rien à facturer » (tâche 5, famille 6 : le contrôle de silence le demande) | NGAP p. 77 |
 | B9 | `etablissement` (2e ou 3e patient), `justifiee` = oui | **VG + MD = 40,00 €** ; pas d'IK | ? « dans la limite de trois par déplacement » | NGAP p. 29, 4 ; NGAP p. 23 |
 | B10 | `etablissement-au-dela` (4e patient ou plus) | **VG = 30,00 €** ; pas d'IK | ⊘ MD (« dans la limite de trois par déplacement ») | NGAP p. 29, 4 |
 | B11 | B2 à B10 avec un enfant de moins de 6 ans | + MEG 5,00 € (sur VG ou G) | — | NGAP p. 31 (« Les consultations et les visites ») |
@@ -558,7 +558,7 @@ IK : ligne quand elles sont dues (§ 3, « Les IK ») ; montants ci-dessous sans
 |---|---|---|---|---|
 | C1 | `relation` = `mt`, adulte | **TCG = 25,00 €** | ? territorialité | NGAP p. 34-35 ; JO p. 171 ; TLM p. 1 ; JO p. 134 |
 | C2 | `relation` ≠ `mt`, `tcParcours` = `oriente` ou `exception` | **TCG = 25,00 €** | ? territorialité ; ? « un seuil maximal d'actes réalisés en téléconsultation à hauteur de 20 % du volume d'activité globale conventionnée », qui ne vaut pas pour « les téléconsultations du médecin traitant auprès de sa patientèle médecin traitant » | JO p. 134-136 |
-| C3 | `tcParcours` = `non` | **non couvert** : pas de prise en charge | ⊘ TCG (« Le respect cumulatif des principes prévus au présent article conditionne la prise en charge de la téléconsultation ») | JO p. 134 |
+| C3 | `tcParcours` = `non` | **non couvert** : pas de prise en charge | ⊘ TCG (« Le respect cumulatif des principes prévus au présent article conditionne la prise en charge de la téléconsultation ») ; avec un acte coché de la NGAP, ⊘ chacun de ses codes, « Hors parcours de soins : pas de prise en charge » (tâche 5, famille 6) | JO p. 134 |
 | C4 | `tcParcours` = `a-preciser` | aucune ligne | ? « Précise : patient orienté par son médecin traitant, exception, ou ni l'un ni l'autre ? » (la relation ne décide pas de TCG : l'orientation par le médecin traitant suffit, JO p. 134, art. 87-3, 1 ; relecture de la famille 1 de la tâche 5) | JO p. 134 |
 | C5 | C1 ou C2, moins de 6 ans | **TCG + MEG = 30,00 €** | — | TLM p. 1 (« TCG (25 €) + MEG (5 €) = 30 € ») |
 | C6 | C2, 81 ans et plus, `sans-mt`, S1 | **TCG + MOP = 30,00 €** | autres relations, 80 ans : comme A5 à A9 | NGAP p. 48 (« consultations, téléconsultations ou visites ») |
@@ -921,9 +921,10 @@ pourquoi.
   complément de l'acte durant lequel le consentement du patient a été recueilli », NGAP p. 40 ; rien
   ne dit comment avec un acte de la CCAM).
 - **Implant, CCP et ECG ensemble** : **non couvert** (I47 et I50 ne se combinent pas par un texte).
-- **Le « ? » des modificateurs d'urgence F, P, S, U** (E14, F18) ne se pose que sur l'ECG, la nuit, le
-  dimanche ou un jour férié, comme la carte ; JKGD001, MZJB001 et NZJB001, qui les admettent aussi
-  (V85), n'en ont pas.
+- **Le « ? » des modificateurs d'urgence F, P, S, U** (E14, F18) se pose sur l'ECG, la nuit, le
+  dimanche ou un jour férié, et depuis la tâche 5, famille 6, de la même façon sur JKGD001, MZJB001
+  et NZJB001, qui les admettent aussi (V85 l. 18829, 23922, 26243 ; MZJB001 et NZJB001 aussi à
+  domicile, quand l'acte reste seul).
 - **Le modificateur M** : ligne « M » de la CCAM, nature `majoration` (l'assembleur accepte un code
   d'un seul caractère pour un modificateur ; consigne-fiches.md), rangée après les actes, donc après
   la ligne de l'acte ; rien dans la `saisie` de l'acte (le code de l'acte est le même avec ou sans M).
@@ -934,9 +935,9 @@ pourquoi.
 
 | n° | Situation | Résultat | Source |
 |---|---|---|---|
-| J1 | `territoire` = `drom` | **hors champ** (« les DROM : lot suivant ») ; aucune autre question | JO p. 170 ; EXD p. 1 |
-| J2 | `dateActe` avant le 1er janvier 2026 | **non couvert** (aucune règle avant cette date) | décision du contrôleur ; consigne-fiches.md |
-| J3 | Secteur 2 sans OPTAM avec dépassement | dit par l'aide de `secteur` et la ligne d'honnêteté ; pas de question (M4) | S2 p. 1 |
+| J1 | `territoire` = `drom` | **hors champ** (« les DROM : lot suivant ») ; aucune autre question (règle `hors-champ-drom`, tâche 5, famille 6 : la question `territoire` s'affiche donc, en tête, et la réponse `drom` arrête l'écran) | JO p. 170 et p. 181 (G : 30,00 en métropole, 36,00 dans les DROM) ; TAR p. 2 ; EXD p. 1 |
+| J2 | `dateActe` avant le 1er janvier 2026 | **non couvert** (aucune règle avant cette date) : le moteur rend « non couvert » sans ligne, sans « manque » et sans message (aucune règle ne peut le dire : l'assembleur refuse `depuis` avant le 1er janvier 2026) ; le message (« acte daté d'avant le 1er janvier 2026 : hors de l'outil ») est à l'assistant, plan 2 (tâche 5, famille 6) | décision du contrôleur ; consigne-fiches.md |
+| J3 | Secteur 2 sans OPTAM avec dépassement | dit par l'aide de `secteur` (« Avec un dépassement d'honoraires, la cotation change (C, V, COV, COA, TC) et l'outil ne la couvre pas. ») et la ligne d'honnêteté (plan 2) ; pas de question (M4) | S2 p. 1 |
 | J4 | Colposcopie, certificat de décès, et les autres actes du § 7 | absents de la liste des actes | § 7 |
 
 ## 5. Les douze situations « trois appuis au plus »
@@ -1183,7 +1184,9 @@ couvert ».
   confirmer (N12). Même lecture pour le modificateur M (ronde 2) : 26,88 € dans l'annexe 1 de la LAP
   (p. 183, version en vigueur du 16/11/2026), sans date de modification en marge de sa ligne (les
   dates de la page s'arrêtent au 24/01/18), et dans la V85 (l. 30783) ; aucun document fourni ne le
-  date au 1er janvier 2026 : la carte le prend depuis cette date, à confirmer.
+  date au 1er janvier 2026 : la carte le prend depuis cette date, à confirmer. Un « ? » le dit sur
+  toute ligne de la CCAM datée du 1er janvier au 14 décembre 2026 (`verification-tarif-ccam-2026-01-01`,
+  tâche 5, famille 6).
 - **P17 (tranché, ronde 1 bis). Les montants que seul le JO écrit.** Aucun mémo de 2026 ne reprend : CRN,
   CRM, CRD, MU, MN, MM, F, MOP, MCG, MRT, SNP, MSH, MIC (article 1 de l'annexe 1, « Tarifs en
   vigueur », JO p. 170-180, non repris dans les « Nouveaux tarifs » de l'article 2, JO p. 181-188) ;
@@ -1197,14 +1200,18 @@ couvert ».
 - **P18 (à confirmer). L'indemnité forfaitaire de déplacement et la visite.** NGAP p. 18 : elle « ne s'applique
   pas… à la visite au domicile du malade effectuée par le médecin généraliste et désignée par la
   lettre clé V » (V, pas VG) ; JO p. 180 : « ID… pour des actes effectués à domicile autre que la
-  visite pour le médecin généraliste ». Lecture retenue : pas d'ID avec VG (⊘ en B1).
+  visite pour le médecin généraliste ». Lecture retenue : pas d'ID avec VG (⊘ en B1), et un « ? » qui
+  le dit (`verification-id-visite`, tâche 5, famille 6).
 - **P19 (tranché ; et texte muet pour la garde). Téléconsultation et majorations.** « Ces actes
   ouvrent droit aux autres majorations applicables à une consultation de référence ou coordonnée
   définie à la convention médicale en vigueur » (NGAP p. 35) : MEG (repris par TLM p. 1), MCG et SNP
   (C7, C8) ; MOP est écrite : « La majoration MOP est facturable en sus des consultations,
   téléconsultations ou visites » (NGAP p. 48) (C6). Texte muet en revanche pour la garde régulée
   (« en cas de consultation au cabinet… ou en visite », NGAP p. 90) et pour MHP (« Les consultations
-  et visites non régulées », NGAP p. 91) en téléconsultation : TCG seul, MHP en « ? » (C10). Et le
+  et visites non régulées », NGAP p. 91) en téléconsultation : TCG seul, MHP en « ? » (C10 ; depuis,
+  TCG + MHP la nuit et le dimanche, famille 4). La téléconsultation faite à la demande du régulateur
+  reste muette : un « ? » le dit la nuit, le dimanche, le samedi après midi et un jour de pont
+  (`verification-teleconsultation-regulee`, tâche 5, famille 6). Et le
   « patient connu » de la conception n'existe plus pour le médecin (§ 1) : le parcours de soins, lui,
   décide de la prise en charge (`tcParcours`, JO p. 134).
 - **P20 (contesté). COB : jusqu'à quel âge ?** NGAP : « à partir de 6 ans » (p. 32), sans borne ; mémo : « 6 à
@@ -1219,7 +1226,8 @@ couvert ».
   sont facturés par « le médecin traitant ». Le remplaçant « adopte la situation du remplacé » et « Son
   activité est assimilée à celle du médecin remplacé au regard de la facturation » (JO p. 9) : la
   carte les lui ouvre pour les patients du remplacé (option `mt`). Ce n'est pas un texte muet, mais
-  c'est une lecture en deux temps que le relecteur doit confirmer.
+  c'est une lecture en deux temps que le relecteur doit confirmer ; un « ? » le dit sur ces codes, avec
+  `relation` = `mt` (`verification-remplacant-codes-medecin-traitant`, tâche 5, famille 6).
 - **P23 (contesté). Le patient qui choisit le médecin ce jour-là, adressé par le SAS.** SNP exclut la
   « patientèle médecin traitant » (NGAP p. 26) ; la déclaration prend effet le jour de la signature
   (JO p. 18). Au lot 1 : G, « À vérifier ».
@@ -1273,7 +1281,9 @@ couvert ».
     majoration MHP », p. 91 ; « valorisée par la majoration MUT », « … MCU », p. 27) : la décision les
     range avec les autres, parce que ce sont des majorations de la NGAP — **par analogie, à confirmer**
     pour CRx et VRx, MHP, MUT et MCU (tâche 5, famille 4 ; les comparaisons avec les actes de la CCAM
-    sont écrites en famille 5). Effets : I17 couvert dans
+    sont écrites en famille 5 ; un « ? » le dit quand un acte qui l'emporte sur G seule est sur la ligne
+    et que G aurait porté CRN, CRM, CRD, CRS, MHP, MUT ou MCU : `verification-p27-*`, tâche 5,
+    famille 6). Effets : I17 couvert dans
     tous les cas (GLQP012 seul) ; I31 (QAJA013 l'emporte même avec MEG, MOP, MCG ou MUT) ; le contexte
     couvert des sutures et de l'implant s'étend à toute heure, à la garde, au SAS, au 15 et à MCU
     (§ 4) ; I22 n'a plus ce doute.

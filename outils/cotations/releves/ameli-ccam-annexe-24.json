@@ -1,6 +1,6 @@
 {
   "document": "ameli-ccam-annexe-24",
-  "releveLe": "2026-12-07",
+  "releveLe": "2026-12-08",
   "releves": [
     {
       "id": "ameli-ccam-annexe-24-p-44-deqp003",
@@ -262,6 +262,15 @@
       "extrait": "QZLA004 | 1 | 0 | 1.03 | 17,99 | 14,47 | 18,38 | 14,69 | 18,77 | 14,92 | 1.04",
       "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-260-note-2",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Notes sous le tableau de l'article 1 « Tarifs CCAM », note (2), page 260 du fichier (aucun numéro de page imprimé) ; l'appel (2) est porté, page 1, par les deux colonnes « TARIF au 01/01/25 », pas par les colonnes « TARIF au 01/07/25 »",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=260",
+      "extrait": "(2) Les mesures tarifaires prévues entrent en vigueur le 1er janvier 2025 ou à la date d’échéance du délai de 6 mois susmentionné si elle est postérieure",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-08"
     }
   ]
 }
