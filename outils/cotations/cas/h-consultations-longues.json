@@ -103,7 +103,31 @@
       "lignes": [],
       "total": 0,
       "nePasAjouter": [],
-      "aVerifier": 1
+      "aVerifier": 1,
+      "alternatives": [
+        {
+          "lignes": [
+            {
+              "code": "G",
+              "montant": 30
+            },
+            {
+              "code": "MSH",
+              "montant": 23
+            }
+          ],
+          "total": 53
+        },
+        {
+          "lignes": [
+            {
+              "code": "GL1",
+              "montant": 60
+            }
+          ],
+          "total": 60
+        }
+      ]
     },
     "sources": [
       "jo-decision-uncam-2024-10-29-art-7-viii-a",
@@ -192,7 +216,31 @@
       "lignes": [],
       "total": 0,
       "nePasAjouter": [],
-      "aVerifier": 1
+      "aVerifier": 1,
+      "alternatives": [
+        {
+          "lignes": [
+            {
+              "code": "G",
+              "montant": 30
+            },
+            {
+              "code": "MIC",
+              "montant": 23
+            }
+          ],
+          "total": 53
+        },
+        {
+          "lignes": [
+            {
+              "code": "GL1",
+              "montant": 60
+            }
+          ],
+          "total": 60
+        }
+      ]
     },
     "sources": [
       "ameli-memo-facturation-mg-p-6-gl1",
@@ -666,7 +714,27 @@
       "lignes": [],
       "total": 0,
       "nePasAjouter": [],
-      "aVerifier": 1
+      "aVerifier": 1,
+      "alternatives": [
+        {
+          "lignes": [
+            {
+              "code": "GL3",
+              "montant": 60
+            }
+          ],
+          "total": 60
+        },
+        {
+          "lignes": [
+            {
+              "code": "MPH",
+              "montant": 60
+            }
+          ],
+          "total": 60
+        }
+      ]
     },
     "sources": [
       "ameli-memo-facturation-mg-p-6-gl3",

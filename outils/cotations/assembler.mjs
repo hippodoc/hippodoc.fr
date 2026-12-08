@@ -54,6 +54,10 @@
  * aux seuils qui mettent de l'argent sur la ligne (feuilles positives des règles « ajout » et « base »).
  * Ronde 1 de la famille 2 : un extrait ne contient aucun caractère de contrôle C0 (U+0000 à U+001F), que
  * la couche de texte d'un PDF met parfois à la place d'une espace (`consigne-releve.md`, règle 1).
+ * Tâche 7 : deux cotations possibles s'écrivent dans `attendu.alternatives` (au moins deux, au statut
+ * « non-couvert », sans ligne en propre, codes connus) ; une règle qui lit la ligne est exercée par les
+ * lignes de chacune (vraie sur l'une, fausse sur toutes) ; `casJoue` et `exercice` disent ce qu'un cas
+ * exerce, pour l'assembleur comme pour le générateur des cas de chemin.
  *
  * L'ordre du travail (une fonction par étape) : registre, relevés, fiches (questions, codes,
  * règles), contrôles entre les règles (ajouts à quantités différentes, cycles, « seul l'acte le plus
@@ -94,7 +98,8 @@ const CLES = {
   regle: ['id', 'type', 'si', 'code', 'quantite', 'garde', 'retire', 'plusEleve', 'taux', 'codeAssociation', 'raison', 'priorite', 'depuis', 'jusquAu', 'statut', 'sources'],
   quantite: ['q', 'moins', 'allerRetour'],
   cas: ['id', 'titre', 'courant', 'negatif', 'reponses', 'attendu', 'sources', 'valideParMedecin'],
-  attendu: ['statut', 'lignes', 'total', 'nePasAjouter', 'aVerifier'],
+  attendu: ['statut', 'lignes', 'total', 'nePasAjouter', 'aVerifier', 'alternatives'],
+  alternative: ['lignes', 'total', 'nePasAjouter', 'aVerifier'],
   ligneAttendue: ['code', 'montant'],
   base: ['verifieLe', 'questions', 'codes', 'regles', 'releves'],
   releve: ['document', 'titreDocument', 'localisation', 'adresse', 'extrait', 'version'],
@@ -1169,51 +1174,72 @@ function attenduBon(ctx, c, ouAttendu, ou, codesDeclares) {
   const a = c.attendu;
   let bon = ctx.inconnus(a, CLES.attendu, ouAttendu);
   bon = ctx.champ(a, 'statut', ouAttendu, (v) => STATUTS_RESULTAT.includes(v), STATUTS_RESULTAT.map(g).join(', ')) && bon;
-  const ligneBonne = (l) => estObjet(l) && Object.keys(l).every((k) => CLES.ligneAttendue.includes(k)) && estTexte(l.code) && typeof l.montant === 'number';
-  const lignesBonnes = ctx.champ(a, 'lignes', ouAttendu, (v) => Array.isArray(v) && v.every(ligneBonne), 'une liste de { code, montant }', true);
+  const lignesBonnes = ctx.champ(a, 'lignes', ouAttendu, lignesAttendues, 'une liste de { code, montant }', true);
   bon = lignesBonnes && bon;
   bon = ctx.champ(a, 'total', ouAttendu, (v) => typeof v === 'number' && Number.isFinite(v), 'un nombre', true) && bon;
   const nePasAjouterBon = ctx.champ(a, 'nePasAjouter', ouAttendu, (v) => Array.isArray(v) && v.every(estTexte), 'une liste de codes', true);
   bon = nePasAjouterBon && bon;
   bon = ctx.champ(a, 'aVerifier', ouAttendu, (v) => Number.isInteger(v) && v >= 0, 'un nombre entier', true) && bon;
+  // Deux cotations possibles (tâche 7) : chacune ses lignes et son total, et, si on les écrit, ses « Ne pas ajouter » et son
+  // nombre d'« À vérifier ». Le moteur ne les rend qu'au statut « non-couvert », sans ligne en propre, et jamais une seule.
+  const alternativesBonnes = ctx.champ(a, 'alternatives', ouAttendu, (v) => Array.isArray(v) && v.every(alternativeBienEcrite),
+    'une liste de { lignes, total, nePasAjouter, aVerifier } (lignes et total exigés)', true);
+  bon = alternativesBonnes && bon;
+  if (alternativesBonnes && Object.hasOwn(a, 'alternatives')) {
+    if (a.alternatives.length < 2) bon = ctx.refus(ouAttendu, "alternatives : au moins deux cotations (une seule, c'est le résultat lui-même)");
+    if (a.statut !== 'non-couvert' || (a.lignes ?? []).length > 0) {
+      bon = ctx.refus(ouAttendu, `alternatives : le statut est ${g('non-couvert')} (deux cotations possibles, aucune ligne en propre)`);
+    }
+  }
   const codes = [
     ...(lignesBonnes ? (a.lignes ?? []).map((l) => [l.code, 'lignes']) : []),
     ...(nePasAjouterBon ? (a.nePasAjouter ?? []).map((code) => [code, 'nePasAjouter']) : []),
+    ...(alternativesBonnes ? (a.alternatives ?? []).flatMap((x) => [...x.lignes.map((l) => l.code), ...(x.nePasAjouter ?? [])]).map((code) => [code, 'alternatives']) : []),
   ];
   for (const [code, ouCode] of codes) if (!codesDeclares.has(code)) bon = ctx.refus(ouAttendu, `code inconnu ${g(code)} (${ouCode})`);
   return bon;
 }
+
+/** Les lignes d'un attendu : une liste de { code, montant }. */
+const lignesAttendues = (v) =>
+  Array.isArray(v) && v.every((l) => estObjet(l) && Object.keys(l).every((k) => CLES.ligneAttendue.includes(k)) && estTexte(l.code) && typeof l.montant === 'number');
+
+/** Une cotation possible parmi les alternatives : ses lignes et son total, et, facultatifs, ses « Ne pas ajouter » et ses « ? ». */
+const alternativeBienEcrite = (x) =>
+  estObjet(x) &&
+  Object.keys(x).every((k) => CLES.alternative.includes(k)) &&
+  lignesAttendues(x.lignes) &&
+  typeof x.total === 'number' &&
+  Number.isFinite(x.total) &&
+  (!Object.hasOwn(x, 'nePasAjouter') || (Array.isArray(x.nePasAjouter) && x.nePasAjouter.every(estTexte))) &&
+  (!Object.hasOwn(x, 'aVerifier') || (Number.isInteger(x.aVerifier) && x.aVerifier >= 0));
 
 /**
  * Chaque règle en vigueur est exercée par un cas positif (daté dans sa période, sa condition vraie
  * sur les réponses effectives) et un cas négatif (daté dans sa période, qui répond lui-même à chaque
  * question qu'elle lit, réponse gardée telle quelle par le moteur, et qui la rend fausse). Une
  * condition qui ne lit rien ne demande pas de cas négatif ; une règle prévue n'est pas contrôlée.
- * Pour une association ou une vérification, les lignes lues sont celles que le cas attend.
+ * Pour une association ou une vérification, les lignes lues sont celles que le cas attend ; quand il
+ * attend deux cotations (`alternatives`, tâche 7), celles de chacune : la règle est vraie si elle l'est
+ * sur l'une, fausse si elle l'est sur toutes.
  * Une règle à quantité : le cas positif fait sortir sa ligne (condition vraie, quantité positive) ; le
  * cas négatif ne la fait pas sortir, condition fausse, ou vraie avec une quantité nulle ou négative,
  * et il répond alors aussi à la question de la quantité (sans quoi c'est le défaut qui la décide). Elle
  * demande un cas négatif même si sa condition ne lit rien.
  */
 function verifierCouverture(ctx, base, cas, fichierDeRegle) {
-  const joues = cas.map((c) => {
-    const effectives = reponsesEffectives(base, c.reponses);
-    return { c, effectives, lignes: (c.attendu.lignes ?? []).map((l) => l.code) };
-  });
-  // La réponse écrite est celle que le moteur lit : ni cachée (question inutile), ni écartée.
-  const repond = (c, effectives, q) => Object.hasOwn(c.reponses, q) && egales(c.reponses[q], effectives[q]);
+  const joues = cas.map((c) => casJoue(base, c));
   for (const r of base.regles) {
     if (r.statut !== 'en-vigueur') continue;
     const lues = questionsLues(r.si);
-    const surLaLigne = SUR_LA_LIGNE.includes(r.type);
     const quantite = r.type === 'ajout' ? r.quantite : undefined;
     let positif = false;
     let negatif = !quantite && lues.length === 0 && lignesLues(r.si).length === 0;
-    for (const { c, effectives, lignes } of joues) {
-      if (!enVigueur(r, effectives.dateActe)) continue;
-      const vraieIci = vraie(r.si, effectives, surLaLigne ? lignes : undefined);
-      if (vraieIci && (!quantite || quantiteDe(r, effectives) > 0)) positif = true;
-      else if (lues.every((q) => repond(c, effectives, q)) && (!vraieIci || repond(c, effectives, quantite.q))) negatif = true;
+    for (const joue of joues) {
+      const sens = exercice(r, joue);
+      if (sens === 'positif') positif = true;
+      else if (sens === 'negatif') negatif = true;
+      if (positif && negatif) break;
     }
     const ou = `règle ${g(r.id)} (${fichierDeRegle.get(r.id)})`;
     if (!positif && !negatif) ctx.refus(ou, "aucun cas ne l'exerce (ni positif ni négatif)");
@@ -1225,6 +1251,33 @@ function verifierCouverture(ctx, base, cas, fichierDeRegle) {
       ctx.refus(ou, `aucun cas ne la laisse sans ligne (cas négatif) : ${fausse}${nulle}`);
     }
   }
+}
+
+/**
+ * Un cas tel que la couverture le lit : ses réponses effectives, et les lignes attendues (une liste de
+ * codes par cotation : celle du résultat, ou celle de chaque alternative). Le générateur des cas de
+ * chemin (`cas-chemin.mjs`) lit ses candidats de la même façon.
+ */
+export function casJoue(base, c) {
+  const effectives = reponsesEffectives(base, c.reponses);
+  const lignes = c.attendu.alternatives ? c.attendu.alternatives.map((x) => x.lignes.map((l) => l.code)) : [(c.attendu.lignes ?? []).map((l) => l.code)];
+  return { c, effectives, lignes };
+}
+
+/**
+ * Ce qu'un cas joué fait d'une règle : `'positif'`, `'negatif'` ou `null` (il ne l'exerce pas),
+ * selon la définition de `verifierCouverture`. La réponse écrite doit être celle que le moteur lit :
+ * ni cachée (question inutile), ni écartée.
+ */
+export function exercice(r, { c, effectives, lignes }) {
+  if (r.statut !== 'en-vigueur' || !enVigueur(r, effectives.dateActe)) return null;
+  const surLaLigne = SUR_LA_LIGNE.includes(r.type);
+  const quantite = r.type === 'ajout' ? r.quantite : undefined;
+  const vraieIci = surLaLigne ? lignes.some((l) => vraie(r.si, effectives, l)) : vraie(r.si, effectives);
+  if (vraieIci && (!quantite || quantiteDe(r, effectives) > 0)) return 'positif';
+  const repond = (q) => Object.hasOwn(c.reponses, q) && egales(c.reponses[q], effectives[q]);
+  if (questionsLues(r.si).every(repond) && (!vraieIci || repond(quantite.q))) return 'negatif';
+  return null;
 }
 
 // ——— L'assemblage ———

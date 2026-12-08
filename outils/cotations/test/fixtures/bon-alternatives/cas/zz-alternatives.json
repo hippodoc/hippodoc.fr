@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cabinet-enfant-remplace-deux-cotations",
+    "titre": "Enfant du médecin remplacé, au cabinet, secteur 2 : la consultation ou la visite",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "region": "metropole",
+      "lieu": "cabinet",
+      "age": "enfant",
+      "patient": "remplace",
+      "actes": [],
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1,
+      "alternatives": [
+        {
+          "lignes": [{ "code": "A1", "montant": 30 }, { "code": "M1", "montant": 5 }],
+          "total": 35,
+          "nePasAjouter": ["MT"],
+          "aVerifier": 1
+        },
+        {
+          "lignes": [{ "code": "V1", "montant": 35 }, { "code": "M1", "montant": 5 }],
+          "total": 40
+        }
+      ]
+    },
+    "sources": ["exemple-texte-officiel-art-43", "exemple-texte-officiel-art-1", "exemple-texte-officiel-art-2", "exemple-texte-officiel-art-3"],
+    "valideParMedecin": null
+  }
+]

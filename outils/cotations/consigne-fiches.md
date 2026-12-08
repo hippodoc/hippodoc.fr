@@ -302,8 +302,9 @@ Sans `--sans-cas`, chaque règle **en vigueur** est exercée par (définition d�
   effectives la rendent fausse. Une condition qui ne lit rien (`toujours`) ne peut être fausse : elle
   ne demande pas de cas négatif.
 
-Pour une association ou une vérification, les lignes lues sont celles de `attendu.lignes`. Une règle
-prévue n'est pas contrôlée.
+Pour une association ou une vérification, les lignes lues sont celles de `attendu.lignes` ; quand le
+cas attend deux cotations (`attendu.alternatives`, tâche 7), celles de chacune : la règle est vraie si
+elle l'est sur l'une, fausse si elle l'est sur toutes. Une règle prévue n'est pas contrôlée.
 
 Une **règle à quantité** : son cas positif fait sortir sa ligne (condition vraie et quantité positive :
 7 km pour un abattement de 2) ; son cas négatif ne la fait pas sortir, soit sa condition est fausse
@@ -315,7 +316,7 @@ Un cas est contrôlé comme une règle : il donne la date de l'acte (`dateActe`,
 sans elle, il n'exercerait aucune règle) ; ses réponses vont à des questions déclarées (la date de
 l'acte se lit même sans question) et chacune est une réponse que la question accepte telle quelle (option
 existante, oui ou non, date qui existe, actes connus sans doublon) ; les codes de `attendu.lignes`
-et de `attendu.nePasAjouter` sont écrits dans une fiche ; il cite au moins un relevé, ses relevés
+et de `attendu.nePasAjouter` (et ceux de chaque alternative) sont écrits dans une fiche ; il cite au moins un relevé, ses relevés
 existent, et le rang 4 ne suffit jamais seul. Une réponse à une question `nombre` est un entier de
 `min` à `max` (2,5 ou 301 sont refusés).
 
@@ -385,7 +386,8 @@ produit ce refus et lui seul (`test/assembler.test.mjs`).
 | Code prestation hors de l'extrait | `codePrestation « CCX » absent des extraits de ses relevés de rang 1 à 3 (« … »)` | `mauvais-code-prestation-hors-extrait` |
 | Trop de décimales | `montant 47,735 : plus de deux décimales` ; `taux 0,3333333 : plus de six décimales` | `mauvais-decimales-montant`, `mauvais-decimales-taux` |
 | Tarifs qui se chevauchent | `deux tarifs « tous » en vigueur se chevauchent (…)` | `mauvais-tarifs-chevauches` |
-| Code inconnu (règle ; lignes et « Ne pas ajouter » d'un cas) | `code inconnu « Q9 » (code)` ; `code inconnu « Q9 » (lignes)` | `mauvais-code-inconnu`, `mauvais-cas-code-inconnu` |
+| Code inconnu (règle ; lignes et « Ne pas ajouter » d'un cas, de ses alternatives) | `code inconnu « Q9 » (code)` ; `code inconnu « Q9 » (lignes)` ; `code inconnu « Q9 » (alternatives)` | `mauvais-code-inconnu`, `mauvais-cas-code-inconnu`, `mauvais-cas-alternative-code-inconnu` |
+| Alternatives d'un cas mal écrites | `alternatives doit être une liste de { lignes, total, nePasAjouter, aVerifier } (lignes et total exigés)` ; `alternatives : au moins deux cotations (une seule, c'est le résultat lui-même)` ; `alternatives : le statut est « non-couvert » (deux cotations possibles, aucune ligne en propre)` (endroit : `cas « … », attendu`) | `mauvais-cas-alternative-mal-ecrite`, `mauvais-cas-alternative-une-seule`, `mauvais-cas-alternatives-statut-ok` (et `bon-alternatives`, accepté) |
 | Question non déclarée | `question non déclarée « urgence »` | `mauvais-question-non-declaree` |
 | Condition mal écrite | `condition mal écrite : {…}` | `mauvais-condition` |
 | Valeur impossible (condition, réponse d'un cas) | `valeur impossible pour la question « lieu » : {…}` ; `… : "domicil"` ; `… « distance » : 301` | `mauvais-valeur-condition`, `mauvais-cas-valeur-impossible`, `mauvais-cas-nombre-hors-bornes` |

@@ -212,7 +212,27 @@
       "lignes": [],
       "total": 0,
       "nePasAjouter": [],
-      "aVerifier": 1
+      "aVerifier": 1,
+      "alternatives": [
+        {
+          "lignes": [
+            {
+              "code": "COB",
+              "montant": 30
+            }
+          ],
+          "total": 30
+        },
+        {
+          "lignes": [
+            {
+              "code": "G",
+              "montant": 30
+            }
+          ],
+          "total": 30
+        }
+      ]
     },
     "sources": [
       "ameli-memo-facturation-mg-p-1-cob",

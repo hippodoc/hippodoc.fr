@@ -20,6 +20,9 @@
  *   l'exerce ; accepté, et sa ligne suit celle de l'acte ;
  * - `bon-sans-tarif/` (tâche 5, famille 5) : `bon/` plus un code sans tarif (une liste de tarifs
  *   vide, comme JKGD004), cité par une règle « ne-pas-ajouter » seulement ; accepté.
+ * - `bon-alternatives/` (tâche 7) : `bon/` plus une seconde règle de base, qui donne deux cotations
+ *   possibles, le cas qui les écrit dans `attendu.alternatives`, et une vérification que seules les
+ *   lignes d'une alternative rendent vraie ; accepté.
  */
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -144,6 +147,11 @@ const REFUS = {
   'mauvais-modificateur-deux-caracteres': [{ sansCas: true }, `cotations : code « YZ » (${F}) : code mal écrit (CCAM : quatre majuscules et trois chiffres, ou, pour un modificateur, une majuscule ou un chiffre)`],
   // Famille 5 : un code sans tarif (JKGD004, carte M9) ne se cite que dans « Ne pas ajouter ».
   'mauvais-sans-tarif-ajoute': [{ sansCas: true }, `cotations : règle « ajout-zzzz903 » (${F}) : code sans tarif « ZZZZ903 » (code) : il ne se cite que dans une règle « ne-pas-ajouter »`],
+  // Tâche 7 : deux cotations possibles s'écrivent dans `attendu.alternatives`.
+  'mauvais-cas-alternative-code-inconnu': [{ sansCas: false }, `cotations : cas « cas-alternative-code-inconnu », attendu (${CZ}) : code inconnu « Q9 » (alternatives)`],
+  'mauvais-cas-alternative-une-seule': [{ sansCas: false }, `cotations : cas « cas-une-alternative », attendu (${CZ}) : alternatives : au moins deux cotations (une seule, c'est le résultat lui-même)`],
+  'mauvais-cas-alternatives-statut-ok': [{ sansCas: false }, `cotations : cas « cas-alternatives-statut-ok », attendu (${CZ}) : alternatives : le statut est « non-couvert » (deux cotations possibles, aucune ligne en propre)`],
+  'mauvais-cas-alternative-mal-ecrite': [{ sansCas: false }, `cotations : cas « cas-alternative-mal-ecrite », attendu (${CZ}) : alternatives doit être une liste de { lignes, total, nePasAjouter, aVerifier } (lignes et total exigés)`],
 };
 
 test('chaque fixture mauvais-* a son refus attendu, et réciproquement', () => {
@@ -678,4 +686,28 @@ test("bon-sans-tarif : un code sans tarif, cité par un « ne pas ajouter » seu
   const sansListe = dossier('bon-sans-tarif');
   modifier(sansListe, 'fiches/zz-sans-tarif.json', (f) => delete f.codes[0].tarifs);
   assert.deepEqual(assembler({ dossier: sansListe, sortie: null, sansCas: true }).erreurs, ['cotations : code « ZZZZ903 » (fiches/zz-sans-tarif.json) : tarifs manque']);
+});
+
+// ——— Tâche 7 : les alternatives d'un cas ———
+
+test("bon-alternatives : deux cotations possibles s'écrivent dans « attendu.alternatives » ; acceptées, et leurs lignes exercent les règles qui lisent la ligne", async () => {
+  const d = dossier('bon-alternatives');
+  const sortie = join(d, 'sortie', 'base.ts');
+  const { erreurs, base } = assembler({ dossier: d, sortie, sansCas: false });
+  assert.deepEqual(erreurs, []);
+  // Le moteur rend bien ces deux cotations.
+  const [c] = JSON.parse(readFileSync(join(d, 'cas', 'zz-alternatives.json'), 'utf8'));
+  const r = coter(base, c.reponses);
+  assert.equal(r.statut, 'non-couvert');
+  assert.deepEqual(r.alternatives.map((a) => a.lignes.map((l) => [l.code, l.montant])), c.attendu.alternatives.map((a) => a.lignes.map((l) => [l.code, l.montant])));
+  assert.deepEqual(r.alternatives.map((a) => a.total), [35, 40]);
+  assert.deepEqual(r.alternatives[0].nePasAjouter.map((x) => x.code), ['MT']);
+  assert.ok(r.alternatives[1].aVerifier.some((v) => v.question.startsWith('Visite V1 vue au cabinet')));
+  // Sans ce cas, la vérification qui lit V1 au cabinet n'est rendue vraie par aucun cas : seules les lignes d'une alternative la portent.
+  const sans = dossier('bon-alternatives');
+  rmSync(join(sans, 'cas', 'zz-alternatives.json'));
+  assert.deepEqual(assembler({ dossier: sans, sortie: null, sansCas: false }).erreurs, [
+    'cotations : règle « base-v1-cabinet-enfant-remplace » (fiches/zz-alternatives.json) : aucun cas ne la rend vraie (cas positif)',
+    'cotations : règle « verification-v1-au-cabinet » (fiches/zz-alternatives.json) : aucun cas ne la rend vraie (cas positif)',
+  ]);
 });

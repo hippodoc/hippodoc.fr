@@ -1,0 +1,16 @@
+[
+  {
+    "id": "cas-une-alternative",
+    "titre": "Un cas à une seule cotation, écrite en alternative",
+    "courant": false,
+    "negatif": false,
+    "reponses": { "dateActe": "2026-03-02", "lieu": "cabinet" },
+    "attendu": {
+      "statut": "non-couvert",
+      "aVerifier": 1,
+      "alternatives": [{ "lignes": [{ "code": "A1", "montant": 30 }], "total": 30 }]
+    },
+    "sources": ["exemple-texte-officiel-art-1"],
+    "valideParMedecin": null
+  }
+]

@@ -45,6 +45,20 @@ Un fichier par famille de la carte (§ 4), une liste de cas chacun :
 
 Aucun autre champ : l'assembleur refuse un champ inconnu, dans le cas comme dans `attendu`.
 
+Quand le moteur rend deux cotations possibles (G4, H2, H3, H9), `attendu` les écrit dans
+`alternatives` (tâche 7), une par cotation, sans ordre : ses lignes et son total, et, si la carte les
+donne, ses « Ne pas ajouter » et son nombre d'« À vérifier » :
+
+```json
+"attendu": { "statut": "non-couvert", "lignes": [], "total": 0, "nePasAjouter": [], "aVerifier": 1,
+             "alternatives": [ { "lignes": [{ "code": "G", "montant": 30 }, { "code": "MSH", "montant": 23 }], "total": 53 },
+                               { "lignes": [{ "code": "GL1", "montant": 60 }], "total": 60 } ] }
+```
+
+L'assembleur refuse une seule alternative (c'est le résultat lui-même), un autre statut que
+`non-couvert` ou des lignes en propre à côté, une alternative sans lignes ou sans total, et un code
+qu'aucune fiche n'écrit.
+
 - **`id`** : minuscules, chiffres et tirets ; il commence par le numéro de la ligne de la carte
   (`a2-…`, `i29-…`, `h8bis-…`, `bbis-…` pour I bis à domicile, `dbis-…`, `p27-…` pour un point du § 6,
   `j2-…` pour un acte daté d'avant 2026). Unique dans tous les fichiers ; un identifiant retiré ne se
@@ -86,10 +100,11 @@ Aucun autre champ : l'assembleur refuse un champ inconnu, dans le cas comme dans
 
 | Champ | Comment l'écrire |
 |---|---|
-| `statut` | `ok` : une cotation. `hors-champ` : ce que la carte dit « non couvert » ou « hors champ » et que les fiches écrivent en règle `hors-champ` (P4, P8, P13, P14, P25, I41 à I43, I52, I53, E15, F14 à F16, F20, G6, H13 à H15, J1, les messages du samedi et du « sans le patient ») ; `aVerifier` compte alors les raisons (une par règle vraie). `non-couvert` : tout a été retiré (B8, C3 : la ligne vide, « Ne pas ajouter » et le « ? » « Aucun code ne reste sur la ligne ») ; deux cotations possibles (G4, H2, H3, H9 : une seule question, « Laquelle décrit l'acte ? » ; le format ne porte pas les deux cotations : le titre les nomme, et le rejeu les vérifie à part) ; une question qui décide de la base laissée à préciser (C4 : elle va dans `manque`, que le format ne porte pas, et `aVerifier` vaut 0) ; un acte daté d'avant 2026 (J2 : rien, 0) |
+| `statut` | `ok` : une cotation. `hors-champ` : ce que la carte dit « non couvert » ou « hors champ » et que les fiches écrivent en règle `hors-champ` (P4, P8, P13, P14, P25, I41 à I43, I52, I53, E15, F14 à F16, F20, G6, H13 à H15, J1, les messages du samedi et du « sans le patient ») ; `aVerifier` compte alors les raisons (une par règle vraie). `non-couvert` : tout a été retiré (B8, C3 : la ligne vide, « Ne pas ajouter » et le « ? » « Aucun code ne reste sur la ligne ») ; deux cotations possibles (G4, H2, H3, H9 : une seule question, « Laquelle décrit l'acte ? » ; les deux cotations dans `alternatives`, que le titre nomme aussi) ; une question qui décide de la base laissée à préciser (C4 : elle va dans `manque`, que le format ne porte pas, et `aVerifier` vaut 0) ; un acte daté d'avant 2026 (J2 : rien, 0) |
 | `lignes` | chaque code avec son montant tel que le moteur doit le rendre : le tarif du § 3 (celui du secteur répondu, S2 par défaut), × 50 % pour le second acte d'une association (arrondi au centime, demi vers le haut, P15), × la quantité pour les IK (plaine : 2 × (distance − 2) × 0,61 € ; montagne : 2 × (distance − 1) × 1,00 € ; § 3, « Les IK »). L'ordre ne compte pas |
 | `total` | la somme des montants de la ligne (0 sans ligne) |
 | `nePasAjouter` | les codes, sans ordre : les « ⊘ » de la ligne de la carte, ceux de l'introduction de sa famille (« Toujours : ⊘ MD (et MDN, MDI, MDD), MHP, F (ou MN, MM) » en garde régulée, E), ceux des précisions (E16, I bis, D bis), et ceux de la ligne de § 3 du code mis sur la ligne (« pas avec MCG », « pas avec MEG ») ; le code que remplace la consultation particulière (G pour COE, CCP, IMT, GL, MPH ; VG pour VL, VSP) ; un code qu'une seule lecture facture, quand la carte l'écrit en « Non ajoutée : voir « À vérifier » » (M12) |
+| `alternatives` | seulement quand le moteur rend deux cotations : une par cotation, ses lignes et son total (et ses « Ne pas ajouter », son nombre d'« À vérifier », si la carte les donne) ; comparées sans ordre |
 | `aVerifier` | le nombre : les « ? » de la ligne de la carte et de sa famille, plus les « ? » généraux qu'elle donne ailleurs : précise la relation, le rang, le geste (M5) ; codes du médecin traitant pour `mt` (P22) ; MOP pour `mt`, `autre-mt`, `associe`, `choisit` à 80 ans et plus (P2, P3) ; distance des IK (§ 3, « Les IK », point 4) ; motif de la MD (B3) ; territorialité et plafond de 20 % en téléconsultation (C1, C2) ; dispense d'avance quand une majoration de garde est sur la ligne (E16) ; arrondi d'un acte à 50 % (P15). Deux lectures (M12) : la ligne porte ce que toutes facturent, et le « ? » les donne |
 
 Un « ? » n'est pas un « ⊘ » : la carte écrit en « ? » seulement les points contestés qui n'ont rien à
@@ -120,7 +135,8 @@ retirer de la ligne (A5 à A9, D5 avec P7, F11 avec les IK) ; ne pas ajouter de 
 ## Rejouer et trancher
 
 Un script rejoue chaque cas sur la base (`coter(BASE, reponses)`) et compare le statut, les lignes
-(code, montant), le total, les codes de « Ne pas ajouter » et le nombre d'« À vérifier ». Chaque écart
+(code, montant), le total, les codes de « Ne pas ajouter », le nombre d'« À vérifier » et les
+alternatives. Chaque écart
 se lit sur la carte et le relevé :
 
 - **le cas est faux** (l'attendu oublie un « ⊘ » ou un « ? » que la carte écrit, ou lit mal une ligne) :
