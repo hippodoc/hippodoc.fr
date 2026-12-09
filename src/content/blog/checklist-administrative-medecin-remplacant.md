@@ -1,7 +1,7 @@
 ---
 title: "Premier remplacement : les démarches de l’interne remplaçant"
 description: "Interne remplaçant : démarches du premier remplacement. Licence, RCP, contrat, inscription URSSAF (RSPM), CPAM, CARMF, carte CPS : qui fait quoi et quand."
-pubDate: "2025-10-06"
+pubDate: "2026-12-09"
 updatedDate: "2026-12-09"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"

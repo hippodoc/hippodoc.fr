@@ -17390,6 +17390,24 @@ ne change pas.
   la carte) ; feuille commune inchangée. Texte rendu comparé mot à mot au texte fourni : seuls manquent les
   passages retirés ci-dessus. Lighthouse mobile : 100, 100, 100, 100, CLS 0.
 
+### 9.ip Les deux articles refaits prennent la date de leur réécriture (9 décembre 2026)
+
+Remarque du propriétaire : la licence (§ 9.hy) et les démarches du premier remplacement (§ 9.io) sont des
+articles entièrement nouveaux, mais gardaient la `pubDate` de l'ancien article (6 octobre 2025) ; `/blog` les
+classait donc en bas, datés de 2025. Décision : la date de publication devient celle de la réécriture.
+
+- `obtenir-sa-licence-de-remplacement` : `pubDate` 2 décembre 2026 (`updatedDate` 3 décembre inchangée) ;
+  `checklist-administrative-medecin-remplacant` : `pubDate` 9 décembre 2026 (= `updatedDate`). Frontmatter et
+  `blog-meta.json`. Adresses inchangées.
+- SEO : `dateModified` et le `lastmod` du sitemap disaient déjà la bonne date ; seul `datePublished` change, ce
+  qui est légitime pour un texte réécrit en entier (pas un simple rafraîchissement). Le `lastmod` de `/blog` et
+  des thèmes `debuter-organiser` et `statut-contrats-revenus` suit (date la plus récente de leurs articles).
+- Effets : les deux articles passent en tête de `/blog` (sous la une, inchangée : le logement) et de leur
+  thème ; RSS, `llms.txt`, recherche et `/ig` suivent l'ordre. Le rang dans le thème change pour les articles
+  plus récents que le 6 octobre 2025 de ces deux thèmes : 22 images de partage changent d'adresse (et de pose).
+  Les aperçus déjà partagés gardent l'ancienne image quelques jours ; aucune adresse de page ne change.
+- Preuve : feuille commune inchangée, `verify-site.mjs` passe.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
