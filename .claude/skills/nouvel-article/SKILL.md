@@ -302,6 +302,17 @@ la DA du blog** (« reste dans notre DA »).
 Plusieurs articles à la fois : une seule PR, une section MIGRATION.md par article, et les mêmes
 vérifications pour chacun.
 
+## Un épisode des « Bases du rempla »
+
+La série du mercredi en six épisodes (§ 9.iq), listée dans `src/data/basesDuRempla.ts` (numéro, titre
+court, date, adresse). Chaque épisode **remplace l'ancien article à l'adresse de la liste** (jamais une
+adresse nouvelle) : suivre « Modifier un article déjà en ligne », avec une `pubDate` **égale à la date de
+l'épisode** (frontmatter et `blog-meta.json`) — c'est elle qui rend l'épisode « paru », donc lien dans le
+parcours (fin des épisodes, en tête du thème `debuter-organiser`), et le met en tête de `/blog` (§ 9.ip).
+L'ancienne affiche part si plus rien ne la cite. Les renvois du texte du genre « l'épisode 3, le
+16 décembre » restent verbatim : le parcours en fait des liens. Une date ou une adresse qui change se
+corrige dans la liste, et se consigne.
+
 ## Modifier un article déjà en ligne
 
 Même chemin, en plus court :

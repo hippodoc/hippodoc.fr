@@ -17408,6 +17408,33 @@ classait donc en bas, datés de 2025. Décision : la date de publication devient
   Les aperçus déjà partagés gardent l'ancienne image quelques jours ; aucune adresse de page ne change.
 - Preuve : feuille commune inchangée, `verify-site.mjs` passe.
 
+### 9.iq Le parcours « Les bases du rempla » (9 décembre 2026)
+
+Demande du propriétaire : la licence (épisode 1) et les démarches (épisode 2) ouvrent une série de six
+épisodes, un par mercredi (calendrier du propriétaire : 2, 9, 16, 23, 30 décembre 2026, 6 janvier 2027),
+qui remplace les premières fiches pratiques. Les séries restent invisibles en tête d'article (§ 9.fq) ; la
+série a son propre parcours.
+
+- **Liste** : `src/data/basesDuRempla.ts`. Adresses : 1 `obtenir-sa-licence-de-remplacement`, 2
+  `checklist-administrative-medecin-remplacant` (parus) ; proposées pour les suivants, à confirmer par le
+  propriétaire : 3 `signer-contrat-remplacement`, 4 `checklist-premier-jour-remplacement`, 5
+  `generer-facture-remplacement`, 6 `rspm-exemples-concrets`. Un épisode est « paru » quand l'article à son
+  adresse a une `pubDate` égale ou postérieure à la date de l'épisode (§ 9.ip) : avant, l'ancien article est
+  toujours en ligne et le parcours n'y renvoie pas.
+- **En fin d'épisode** (après le texte, avant les questions) : « Les bases du rempla », « Six épisodes pour
+  bien démarrer tes remplas, dans l'ordre. », les six épisodes (numéro, titre court, « Tu lis cet épisode »,
+  « Paru le … » en lien, « À paraître le … »). Rangée 8 de la grille, avec les planches dans `.apres-texte`.
+- **En tête du thème « Débuter et s'organiser »**, avant ses lignes : « Tu débutes ? Commence par les
+  bases », « Les bases du rempla : six épisodes pour bien démarrer tes remplas, dans l'ordre. », les six
+  épisodes (deux colonnes à partir de 700 px). Textes écrits ici, à relire par le propriétaire.
+- Titres courts des épisodes : ceux du calendrier du propriétaire, raccourcis (« Les démarches avant ton
+  1er rempla », « Ton premier jour au cabinet », « La facture et la rétro »…).
+- Mesure : `data-ph="blog_bases_episode"`, rang = numéro de l'épisode.
+- Preuve : contre `main`, les deux épisodes et la page du thème changent dans leur HTML ; tous les autres
+  articles et les pages de liste seulement par le nom de leur feuille (`blog-article.css`,
+  `blog-liste.css`) ; feuille commune inchangée ; `verify-site.mjs` passe. Procédure tenue à jour
+  (`nouvel-article`, « Un épisode des Bases du rempla ») et CLAUDE.md.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
