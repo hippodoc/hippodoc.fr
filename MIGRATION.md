@@ -17347,6 +17347,49 @@ dans un lot à part.
   (116 pages, 113 dans le sitemap) et `verify-site.mjs` passent, avec les douze avertissements de `main`.
 - **Restent sans `lastmod`** (hors de ce lot, à dater si voulu) : `/qui-sommes-nous` et les quatre pages légales.
 
+### 9.io Contenu modifié : la checklist administrative devient « Premier remplacement : les démarches de l'interne remplaçant » (9 décembre 2026)
+
+Le propriétaire a fourni l'épisode 2 de sa série « Les bases du rempla » (kit de fiche), pour remplacer
+« Checklist administrative du remplaçant ». **Même adresse** (`/blog/checklist-administrative-medecin-remplacant`,
+prévue par son texte), comme la licence en § 9.hy : l'adresse garde son indexation et ses liens entrants
+(licence, « Trouver un remplacement »). `pubDate` inchangée (6 octobre 2025), `updatedDate` au 9 décembre 2026
+(frontmatter et `blog-meta.json`). Thème (`debuter-organiser`), série et numéro de fiche (#3) inchangés ; la une
+ne change pas.
+
+- **Texte** : celui du propriétaire, au format du blog. Titre et description : les siens (60 et 154 signes ; le
+  `<title>` est le titre seul). Ligne « À jour au… · épisode 2 sur 6… » retirée (la page a sa date) ; sommaire
+  écrit à la main et ancres retirées (le gabarit le fait) ; « Tes 6 démarches, en 5 étapes » en intertitre gras
+  (comme les 5 étapes de la licence) ; les 18 questions en `faq` (rendues sous l'article et dans le `FAQPage`),
+  la fin de la dernière réponse (« : [Impôts des internes qui remplacent](…) ») retirée, la FAQ ne rendant pas
+  les liens ; liens absolus rendus relatifs ; sources sous le titre maison.
+- **Ajouts** : « L'essentiel » (six puces, phrases de l'article) ; accroche `cta` « Démarches faites ? Hippodoc
+  prend la suite de ton rempla » ; encadrés : « Attention » sur la carte du titulaire et sur la dispense CARMF,
+  « Conseil » sur la nouveauté de novembre 2026 et sur le paragraphe Hippodoc de fin ; sept paragraphes de plus
+  de 110 mots coupés à une phrase. Gras : 16,7 pour 1 000 mots.
+- **Guide PDF pas encore en ligne** (demande du propriétaire) : retirés en attendant, à remettre avec le PDF
+  (`/guides/demarches-premier-remplacement.pdf`, champ `guide`) : la partie « Le guide à garder » (« Le guide
+  de 4 pages reprend le tableau des 6 démarches, le pas-à-pas, les deux messages prêts à envoyer (à ton
+  titulaire, à ta CPAM) et les cas particuliers : télécharger le guide (PDF). ») ; « Le message du guide
+  (page 3) te donne une trace écrite. » (CPAM) ; « Le message à ta CPAM est prêt dans le guide, page 3. »
+  (astuces) ; « Envoie le message du guide aujourd'hui. » devenu « Écris-lui aujourd'hui. » (« Déjà trop
+  tard ? »).
+- **Affiche** : dessinée dans la DA (gabarit « contenu » du skill hippodoc-da, fond sable, mascotte elle
+  « checklist ») : « Premier rempla : tes 6 démarches, dans l'ordre », trois temps (« Avant le jour J »,
+  « Sous 8 jours », « Dans le mois »). 1 080 × 1 350, WebP, `checklist-administrative-medecin-remplacant-cover.webp` ;
+  l'ancienne (`checklist-administrative-cover.png`) retirée.
+- **Laissés au propriétaire** : les renvois datés aux épisodes à venir (3 : 16 décembre ; 4 : 23 décembre ;
+  5 : 30 décembre ; 6 : 6 janvier 2027) restent dans le texte, à changer en liens à leur parution ;
+  « Premier remplacement médical : la checklist du jour J » et « Trouver un remplacement médical » gardent
+  leur adresse (le texte de l'épisode reprend leur partie « démarches », pas le reste) ; « Trouver un
+  remplacement » parle encore du « portail des médecins remplaçants » de l'URSSAF (passé sur urssaf.fr en
+  novembre 2026) et met l'URSSAF « après ton premier rempla » ; l'introduction du thème « Débuter et
+  s'organiser » dit « l'URSSAF et la CARMF dans les semaines qui suivent ».
+- `PLANCHER_FAQ` : 101 pages, 618 questions.
+- Preuve : contre `main`, seules changent l'article, `/blog`, le thème `debuter-organiser`, la recherche, le
+  flux RSS, `llms.txt`, le sitemap et les six articles qui le citent en `relatedArticles` (titre et affiche de
+  la carte) ; feuille commune inchangée. Texte rendu comparé mot à mot au texte fourni : seuls manquent les
+  passages retirés ci-dessus. Lighthouse mobile : 100, 100, 100, 100, CLS 0.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
