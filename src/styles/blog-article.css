@@ -876,3 +876,26 @@
   .fiche .som, .fiche .som-pastille, .fiche .lecture-fil, .fiche .essai, .fiche .partage, .fiche .remonter, .fiche .grande, .fiche .couverture::after { display: none !important; }
   .fiche .corps .sources-pli::details-content { content-visibility: visible; }
 }
+
+/* ───────── « Les bases du rempla » (§ 9.iq) : le parcours de la série, après le texte d'un épisode ─────────
+   Rangée 8, celle des planches : `.apres-texte` les réunit quand l'article est un épisode. Une feuille blanche à
+   lignes, comme la FAQ : la pastille du numéro, le titre, l'état (« Tu lis cet épisode », « Paru le… »,
+   « À paraître le… »). Un épisode paru est un lien ; celui qu'on lit a la pastille pleine. */
+.fiche .apres-texte { grid-row: 8; }
+.fiche .bases { margin-top: 40px; }
+.fiche .bases h2 { margin: 0 0 6px; font-family: var(--display); font-size: 1.375rem; font-weight: var(--dw); line-height: 1.2; letter-spacing: -0.022em; color: var(--ink); }
+.fiche .bases-chapo { margin: 0 0 14px; font-size: 0.96875rem; line-height: 1.5; color: var(--ink-2); }
+.fiche .bases-liste { margin: 0; padding: 0; list-style: none; overflow: hidden; border-radius: var(--r-md); background: var(--paper); box-shadow: 0 0 0 1px var(--line); }
+.fiche .bases-liste li + li { border-top: 1px solid var(--line); }
+.fiche .bases-liste a, .fiche .bases-liste li > div { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; column-gap: 14px; min-height: 56px; padding: 10px 18px; box-sizing: border-box; color: var(--ink); text-decoration: none; }
+.fiche .bases-liste a:hover { background: var(--sky-soft); }
+.fiche .bases-liste a:hover .bases-t { color: var(--brand); }
+.fiche .bases-liste a:focus-visible { outline-offset: -3px; }
+.fiche .bases-n { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--sky-soft); color: var(--brand); font-size: 0.9375rem; font-weight: 700; line-height: 1; }
+.fiche .bases-txt { display: flex; flex-direction: column; min-width: 0; }
+.fiche .bases-t { font-size: 0.96875rem; font-weight: 640; line-height: 1.35; text-wrap-style: pretty; }
+.fiche .bases-etat { margin-top: 1px; font-size: 0.875rem; line-height: 1.4; color: var(--ink-3); }
+.fiche .bases-liste .ici .bases-n { background: var(--brand); color: var(--paper); }
+.fiche .bases-liste .ici { background: var(--sky-soft); }
+.fiche .bases-liste .a-venir .bases-t { color: var(--ink-2); font-weight: 560; }
+.fiche .bases-liste .a-venir .bases-n { background: var(--sand); color: var(--ink-3); box-shadow: inset 0 0 0 1px var(--line); }
