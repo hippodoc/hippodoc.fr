@@ -17990,6 +17990,55 @@ outils/cotations/assembler.mjs --sec` ; `verify-site.mjs`, garde fermée (« cot
 absente du build) et en aperçu (« cotations : publication », les contrôles du moyeu et des pages d'actes,
 « cotations : exemples »).
 
+### 9.iw Les aides de l'interne : un nouvel outil gratuit, /outils/aides-internes (13 décembre 2026)
+
+**Demande du propriétaire** (13 décembre 2026) : tirer du tableur « Aides, primes et salaires de
+l'interne » d'un syndicat d'internes un outil de `/outils`, utile aux internes et porteur de SEO.
+Conception : `docs/superpowers/specs/2026-12-13-aides-internes-design.md` (« ok go » du propriétaire).
+
+**Contenu ajouté** (nouveau texte, à relire par le propriétaire) : la page `/outils/aides-internes`
+(`src/pages/outils/aides-internes.astro`, feuille `src/styles/aides-internes.css`, données
+`src/data/aidesInternes.ts`). Le tableur n'est pas recopié : chaque règle et chaque montant ont été
+relus sur le texte officiel, cités mot pour mot dans `outils/aides-internes/sources.md`, qui liste
+aussi ce que le tableur disait de faux ou de périmé (abonnement à 50 % au lieu de 75 %, indemnité
+de transport ouverte à tout stage hors CHU au lieu du seul stage ambulatoire, avantages en nature
+inversés, APL « jusqu'à 30 ans » au lieu de 28, prime d'activité « trois premiers mois »). Le
+conseil du tableur sur le nombre de jours « déclaratif » du forfait mobilités durables est écarté.
+
+- **Questionnaire sans JS** : dix cases à cocher (`ph-no-capture`) ; les règles qui affichent chaque
+  aide sont écrites depuis les données (`reglesDuQuestionnaire`, une balise `<style>` dans `<head>`),
+  le total « au moins N € brut par mois » est la somme des parts posées par les mêmes règles
+  (`--ai-m-<id>`), lue par un compteur en `calc()`. Un `counter-increment` sur les aides affichées,
+  essayé d'abord, restait à « 0 € » dans WebKit (pas de recomptage quand `:has()` change) ; vérifié
+  dans Chromium et WebKit : 84 € sans réponse, 458 € avec ambulatoire, ZIP, 15 km et « nourri ».
+  Sans `:has()`, toutes les aides s'affichent et le total est masqué. Le total est en `aria-hidden`.
+  Lighthouse (local) : 99, 100, 100, 100.
+- **SEO** : 13 plis (`<details class="qa">`, `FAQPage` égal à l'écran, source comprise), `WebPage`
+  avec `lastReviewed`, fil d'Ariane Accueil › Outils gratuits › Aides de l'interne (règle de la
+  conception de `/outils`, § 7) ; image de partage (`PARTAGE_PAGES`, sable, « checklist ») ; ligne
+  dans `llms.txt` ; `lastmod` `AIDES_INTERNES_LAST_UPDATED_ISO`.
+- **Registre `/outils`** : entrée `aides-internes` (groupe « Revenus et carrière », qui s'affiche
+  pour la première fois), icône d'une pièce ; preuve « 8 aides · vérifiées le … » (`NB_AIDES`) ;
+  deuxième réponse de la FAQ de `/outils` complétée (« les aides de l'interne ») ;
+  `OUTILS_LAST_UPDATED_ISO` au 13 décembre 2026. Ni l'en-tête ni le pied ne changent.
+- `PLANCHER_FAQ` relevé à 103 pages et 637 questions. Fichiers exclus du `content` de Tailwind
+  (`tailwind.config.ts`) ; la feuille commune garde son nom (`_astro_assets.BW61kIOb.css`).
+- **Preuve « pages inchangées »** : construit contre `main`, seuls diffèrent `/outils`, `llms.txt`,
+  le sitemap, et s'ajoutent la page, sa feuille et son image de partage.
+
+**Ce qui reste au propriétaire**
+1. Le nom du syndicat, et s'il faut le citer (« d'après le tableur de … ») : la page ne le cite pas.
+2. Le fil d'Ariane des outils existants : c'est la première page publiée sous `/outils/` ; la
+   conception de `/outils` (§ 7) veut qu'ils passent alors à Accueil › Outils gratuits › outil. Pas
+   fait ici : maintenant, ou avec le plan 3 des cotations ?
+3. Points sans texte clair, dits comme tels sur la page : l'interne au forfait étudiant de la CAF
+   (déduit de son inscription en DES), la date de la limite de 28 ans, le cumul du forfait mobilités
+   durables avec l'indemnité de transport de 130 € (la page ne l'affirme pas).
+4. Étape 2 possible : une page par grosse aide, la grille de salaire de l'interne par année (les
+   montants de l'annexe X de l'arrêté du 8 juillet 2022 sont déjà relevés dans le rapport de session).
+5. L'entrée dans la liste « Outils gratuits » de l'en-tête ou le pied : non faite (mesure aux sept
+   largeurs exigée) ; le `<h1>` de `/outils` reste sans « Tous » (six outils désormais : à décider).
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

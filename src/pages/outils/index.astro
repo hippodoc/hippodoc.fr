@@ -61,7 +61,7 @@ const faq: { question: string; lien?: { href: string; ph: string; texte: string 
   {
     question: 'D’où viennent les chiffres\u00a0?',
     suite:
-      'Des sources officielles\u00a0: URSSAF, CARMF, impots.gouv.fr, BOFiP, Légifrance et les conseils de l’Ordre. Le simulateur, le guide des déclarations, les fiches de licence et le guide du remplaçant disent quand ils ont été vérifiés pour la dernière fois.',
+      'Des sources officielles\u00a0: URSSAF, CARMF, impots.gouv.fr, BOFiP, Légifrance et les conseils de l’Ordre. Le simulateur, le guide des déclarations, les fiches de licence, les aides de l’interne et le guide du remplaçant disent quand ils ont été vérifiés pour la dernière fois.',
   },
   {
     question: 'Qui fait ces outils\u00a0?',
@@ -125,6 +125,8 @@ const ICONES: Record<string, string> = {
   calculette: trace('<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="3.5" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/>'),
   // Une feuille de soins : un ticket à bord dentelé, ses lignes.
   cotations: trace('<path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8h6M9 12h6M9 16h3"/>'),
+  // Une pièce, le signe euro.
+  'aides-internes': trace('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.6a4.5 4.5 0 1 0 0 6.8"/><path d="M7 10.8h6M7 13.4h6"/>'),
 };
 for (const o of OUTILS_EN_LIGNE) if (!ICONES[o.id]) throw new Error(`/outils : l'outil « ${o.id} » n'a pas d'icône`);
 const chevron =

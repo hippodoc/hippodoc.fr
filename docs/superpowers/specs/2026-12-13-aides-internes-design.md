@@ -44,8 +44,9 @@ Crédit au syndicat : à décider par le propriétaire (son nom n'est pas dans l
 
 1. **Questionnaire en CSS seul** (cases à cocher, `:has()`), comme les onglets et plis du site.
    Rien à hydrater : il répond dès l'affichage (le défaut connu des îlots, § 9.er). Le total est
-   une somme de compteurs CSS (`counter-increment` sur les aides affichées) : un nombre entier
-   sans séparateur de milliers, d'où le total **par mois** (moins de 1 000 €). **Retenue.**
+   la somme, en `calc()`, des parts mensuelles que posent les mêmes règles, lue par un compteur
+   CSS : un nombre entier sans séparateur de milliers, d'où le total **par mois** (moins de
+   1 000 €). (`counter-increment` sur les aides affichées : « 0 € » dans WebKit.) **Retenue.**
 2. Îlot React (comme le simulateur) : total formaté librement, mais un îlot de plus, son temps
    d'hydratation, le bloc d'attente, Tailwind. Trop lourd pour des conditions oui/non.
 3. Page statique sans questionnaire : simple, mais perd « à quoi ai-je droit », le cœur du tableur.
