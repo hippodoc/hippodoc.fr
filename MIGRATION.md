@@ -18196,6 +18196,69 @@ aucune lecture ») est gardé. Pas de ligne dans « Ce qui a changé » : aucune
 `COTATIONS_LAST_UPDATED_ISO` est déjà au 13 décembre 2026, la date de ces changements.
 
 
+#### 9.iy, tâche 2 : le rendez-vous prévention, l'examen du futur coparent, et la couverture de la page des tarifs (13 décembre 2026)
+
+Demande du propriétaire (13 décembre 2026) : « c'est justement ce type de cotation qu'on doit pas oublier ». Le
+rendez-vous prévention (RDV, 30 €) manquait : la liste des codes du lot 1 avait été tirée de la carte, jamais
+rapprochée de la page des tarifs d'ameli. Cette tâche fait ce rapprochement et le garde.
+
+**Ajouté à la base** (contenu nouveau du moyeu : deux lignes au tableau et une entrée de « Ce qui a changé »).
+
+- **RDV** : conditions lues dans deux arrêtés du Journal officiel, rangés au registre (rang 1, `texte-en-ligne`,
+  lus dans la base ouverte de la DILA, archive globale du 8 novembre 2026 ; les archives quotidiennes jusqu'au
+  13 décembre n'ont aucun texte de plus sur ce sujet) : l'arrêté du 28 mai 2024 « relatif aux effecteurs, au contenu
+  et aux modalités de tarification des rendez-vous de prévention » (JORFTEXT000049607673) et celui du 28 juillet 2026
+  qui l'abroge et le remplace (JORFTEXT000054596416, en vigueur le 1er octobre 2026 : « le premier jour du deuxième
+  mois suivant sa parution », JORF du 2 août 2026 ; il ajoute les masseurs-kinésithérapeutes, rien ne change pour les
+  médecins). Chaque règle cite les deux. 30 € (« fixé à 30 € en métropole »), quatre tranches d'âge (question
+  `rdvTranche`, la question `age` ne les découpe pas), au cabinet ; il remplace G ; aucune majoration (« Aucune
+  majoration ne peut être facturée en sus de ces tarifs », 21 exclusions) ; une consultation (question
+  `rdvConsultation`), un frottis ou un ECG en complément « dans le cas où un besoin est identifié », un seul (« Une
+  seule consultation, acte technique ou prestation ») ; un autre acte : « n'est pas cumulable », coche l'un ou l'autre ;
+  hors tranche : G et ⊘ RDV ; tranche à préciser : G et « ? » ; une fois par tranche d'âge (« ? ») ; à domicile et en
+  téléconsultation : non couvert. Deux lectures (M12) : les majorations de la consultation ajoutée au RDV (MCG…) ;
+  la ligne porte G + RDV, elles vont en « Ne pas ajouter », « Non ajoutée : voir « À vérifier » ».
+- **EPG**, examen médical du futur coparent (NGAP p. 123) : 30 €, au cabinet, « valorisé comme une consultation de
+  référence à tarif opposable », ⊘ G et toute majoration (« ne se cumule avec aucune majoration conventionnelle ou
+  définie en NGAP »), rappel « 100 % sur le risque maternité » ; à domicile, en téléconsultation, avec un autre acte :
+  non couvert.
+- Recherche « Un autre acte » : synonymes « bilan prévention », « Mon bilan prévention », « prévention »,
+  « rendez-vous »… et « co-parent », « futur parent »… (les codes RDV et EPG se trouvent par la base) ; les huit
+  pastilles ne changent pas. Deux nouveaux préfixes de présentation : `verification-epg-assurance` (rappel),
+  `hors-champ-rdv-un-seul-` (« coche l'un ou l'autre »).
+- Cas : 18 cas d'école nouveaux dans `a-cabinet.json` (5 EPG, 13 RDV ; 12 négatifs ; 53 % de négatifs sur les 350 cas), **aucun courant** (un cas
+  courant sans validation refermerait la garde de publication). Feuille à faire valider :
+  `docs/cotations/validation-cas-complement.html` (7 cas).
+- Oracle : sur les 2 363 jeux de l'oracle d'avant (cas d'école, cas de chemin, jeux tirés), la nouvelle base rend
+  exactement la même sortie que l'ancienne (statut, lignes, total, « Ne pas ajouter », « À vérifier », deux
+  cotations, questions posées) : **aucune ligne existante ne change**. Toutes les empreintes changent parce que la
+  question des actes a deux options de plus (elle entre dans la sortie de `questionsUtiles`), et les jeux tirés
+  sont d'autres jeux (le tirage passe par les options). Sur les jeux de l'oracle d'après, 199 sorties diffèrent de
+  l'ancienne base, toutes avec `epg` ou `rdv` coché (l'ancienne base les ignorait). Un cas de chemin change de
+  réponses (`n-exclusion-glqp012-crd`, toujours négatif de sa règle : le générateur prend maintenant l'acte `rdv`).
+
+**La couverture** (`outils/cotations/couverture.md`) : un verdict pour chacun des 144 codes de la page des tarifs
+(52 dans la base, 7 à ajouter, 85 hors champ), avec la phrase et sa source. Gardée par `test/couverture.test.mjs`
+(dans `npm run test:cotations`) et par `controle-sources.mjs` (contrôle mensuel, § 3 ter) ; la liste des codes
+(`couverture-codes.json`) est tirée du PDF du registre par `couverture-codes.mjs` et porte son empreinte.
+
+**Écartés, et pourquoi** : APC et APV, CSO, CSE, ASE, CTE, IKS restent « à ajouter » (le généraliste les cote ;
+consultations complexes à construire sur le modèle de la CCP, ou conditions que l'outil ne demande pas) ; l'IVG
+médicamenteuse en ville (IC, ICS, JC, JCS, IPE, FHV, FMV, IVE) est hors champ (« dans le cadre d'une convention passée
+avec un établissement de santé », tarif non conventionnel) ; C, V, TC, COV, COA, hors du périmètre du tarif opposable ;
+les autres, réservés à une autre spécialité (la phrase est dans `couverture.md`).
+
+**Ce qui reste au propriétaire.**
+
+1. Valider les 7 cas de `docs/cotations/validation-cas-complement.html` ; une fois validés, ils deviennent
+   `courant` avec `valideParMedecin.le`, et `COURANTS_MINIMUM` peut monter de 56 à 63.
+2. Trancher les deux lectures des majorations de la consultation ajoutée au RDV (lecture A : aucune ; lecture B :
+   la consultation garde les siennes), et dire si un RDV hors des tranches d'âge se cote bien en G.
+3. Décider, l'une après l'autre, des consultations « à ajouter » : CSO, CSE, ASE, CTE ; l'avis ponctuel de
+   consultant du généraliste (APC, APV : NGAP, article 18 B, « médecins spécialistes qualifiés en médecine générale
+   par l'Ordre des médecins, agissant à titre de consultants ») ; IKS ; et s'il veut un chantier IVG en ville.
+4. Fournir une nouvelle page des tarifs d'ameli au moins une fois par trimestre (`controle-mensuel.md`, § 3 ter).
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

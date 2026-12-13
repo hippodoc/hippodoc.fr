@@ -614,7 +614,16 @@ npm run test:cotations:lourd                # les contrôles en grand (22 min) :
 node outils/cotations/assembler.mjs         # écrit src/data/cotations/base.ts, moteur.json et releves.json (--sec : contrôle seulement)
 node outils/cotations/cas-chemin.mjs        # réécrit cas-chemin/ après un changement de fiche : LIRE LE DIFF
 node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le AAAA-MM-JJ)
+node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des tarifs (pdftotext), quand une nouvelle page est au registre
 ```
+
+- **La couverture** (plan 3, tâche 2, MIGRATION.md § 9.iy) : `outils/cotations/couverture.md` donne un verdict
+  (« dans la base », « à ajouter », « hors champ ») à chaque code de la page des tarifs d'ameli, avec la phrase du
+  texte et sa source ; `test/couverture.test.mjs` échoue sur un code sans verdict ou un « dans la base » absent de la
+  base, `controle-sources.mjs` aussi (contrôle mensuel, § 3 ter). Un code ajouté à la base change sa ligne ici. Le
+  rendez-vous prévention (RDV) a ses conditions dans deux arrêtés du Journal officiel (28 mai 2024, 28 juillet 2026),
+  pas dans la NGAP ; ses cas et ceux de l'EPG attendent la validation du propriétaire
+  (`docs/cotations/validation-cas-complement.html`), ils ne sont pas `courant`.
 
 - **La chaîne** (`outils/cotations/README.md`) : registre des documents (`sources/index.json`, rang,
   version, empreinte, état `present`, `texte-en-ligne` ou `a-fournir`) → relevés mot pour mot
@@ -672,7 +681,7 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
   « après la dernière vérification » au-delà de `verifieLe` + `MARGE_DE_VERIFICATION` (35 j), « valeur
   annoncée » pour un acte daté de sa date ou après) ; `presentation.ts` (`presenter` : états `cotation`,
   `alternatives`, `a-completer`, `coche-un-seul`, `rien-de-plus`, `hors-champ`, jamais une zone vide ;
-  rappels par `PREFIXES_RAPPEL` (sept familles qui ne changent pas la ligne ; un point contesté ou une
+  rappels par `PREFIXES_RAPPEL` (huit familles qui ne changent pas la ligne ; un point contesté ou une
   condition de code reste une question, garde de test sur `LECTURES_RELUES`), `PREFIXES_COCHE_UN_SEUL` ;
   « Ne pas ajouter » coupé à `NE_PAS_AJOUTER_MAX` (3), actes d'abord, entier en `rien-de-plus` ; texte
   copié, le M aussi sur la ligne de son acte ; annonce) ; `nombres.ts` (`nombreCotation` : les montants
@@ -697,7 +706,7 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
   résultat. Les boutons en grille, jamais en rangée qui boite. Une marge sur un `p` ou un `ul` de l'îlot ne
   vaut que parce que la remise à zéro est `.co :where(…)` : ne pas la rendre plus lourde.
 - **Le moyeu** : `src/pages/outils/[cotations].astro` (ce nom pour que sa feuille sorte en
-  `_cotations_.*.css`), textes `src/data/cotations/moyeu.ts` (`TABLEAU` : 81 conditions, chacune avec ses
+  `_cotations_.*.css`), textes `src/data/cotations/moyeu.ts` (`TABLEAU` : 83 conditions, chacune avec ses
   relevés ; `refusDuMoyeu` arrête la construction si un code n'a pas sa ligne ou un relevé manque ;
   `PAGES_D_ACTES`, `RELU_PAR` = Dr. Ryan Goburdhun, le 13 décembre 2026, avec son accord écrit : son nom,
   clé de `AUTEURS` de `src/lib/site.ts`, mène à sa fiche de /qui-sommes-nous, `relecteur()` sinon arrête
