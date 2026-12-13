@@ -34,7 +34,7 @@ const g = (x) => `« ${x} »`;
 const jours = (de, a) => Math.round((Date.parse(`${a}T00:00:00Z`) - Date.parse(`${de}T00:00:00Z`)) / 86400000);
 const euros = (n) => `${n.toFixed(2).replace('.', ',')} €`;
 const lireJson = (chemin) => JSON.parse(readFileSync(chemin, 'utf8'));
-const RAPPEL_PREVUE = 'la date est passée, à confirmer au Journal officiel (puis statut « en-vigueur » dans la fiche, ou une nouvelle date)';
+const RAPPEL_PREVUE = 'la date est passée : ne rien changer seul, la confirmer par le relevé du texte qui la confirme (controle-mensuel.md, § 3 bis)';
 
 /**
  * Contrôle le dossier `dossier` (celui de l'assembleur : `sources/`, `releves/`, `fiches/`, `cas/`)

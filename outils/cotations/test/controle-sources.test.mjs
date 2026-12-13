@@ -68,12 +68,12 @@ test('document présent : fichier absent, ou empreinte différente', async () =>
   assert.match(ecarts[0], /^document « exemple-nomenclature » : l'empreinte de sources\/documents\/exemple-nomenclature\.pdf n'est plus celle du registre \(registre [0-9a-f]{12}…, fichier [0-9a-f]{12}…\) : le document a changé, le relire$/);
 });
 
-test('valeur prévue dont la date est passée : à confirmer au Journal officiel (tarif et règle)', async () => {
+test('valeur prévue dont la date est passée : signalée, sans inviter à changer la fiche seul (tarif et règle)', async () => {
   const d = sain();
   const { ecarts } = await controle(d, '2027-01-01');
   assert.deepEqual(ecarts, [
-    'tarif prévu de « A1 » (secteur tous, 32,50 €, depuis le 2027-01-01) : la date est passée, à confirmer au Journal officiel (puis statut « en-vigueur » dans la fiche, ou une nouvelle date)',
-    'règle prévue « ajout-m1-tout-patient » (depuis le 2027-01-01) : la date est passée, à confirmer au Journal officiel (puis statut « en-vigueur » dans la fiche, ou une nouvelle date)',
+    'tarif prévu de « A1 » (secteur tous, 32,50 €, depuis le 2027-01-01) : la date est passée : ne rien changer seul, la confirmer par le relevé du texte qui la confirme (controle-mensuel.md, § 3 bis)',
+    'règle prévue « ajout-m1-tout-patient » (depuis le 2027-01-01) : la date est passée : ne rien changer seul, la confirmer par le relevé du texte qui la confirme (controle-mensuel.md, § 3 bis)',
   ]);
   // La veille, rien.
   assert.deepEqual((await controle(d, '2026-12-31')).ecarts, []);

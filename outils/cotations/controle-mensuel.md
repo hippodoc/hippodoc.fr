@@ -13,8 +13,8 @@ contrôle, des entrées hors de l'ordre.
 
 ## 1. Lire le Journal officiel depuis le dernier contrôle
 
-Le point de départ : `journalOfficielJusquAu` de la dernière entrée du journal (le lendemain de cette
-date est le premier Journal à lire). Ce qu'on cherche :
+Le point de départ : `journalOfficielJusquAu` de la dernière entrée du journal, la plus haute date de
+publication déjà lue ; les textes à lire sont ceux publiés après elle. Ce qu'on cherche :
 
 - les **décisions de l'UNCAM** « relative à la liste des actes et prestations pris en charge par
   l'assurance maladie » (elles modifient la NGAP ou la CCAM) : les lire toutes, et ne garder que celles
@@ -36,7 +36,9 @@ de la session (pas dans le dépôt), un dossier vide par session :
 
 ```bash
 D=<dossier de travail>/dila && mkdir -p "$D" && cd "$D"
-# La liste des archives quotidiennes ; garder celles dont la date suit journalOfficielJusquAu.
+# La liste des archives quotidiennes ; garder celles dont la date du nom est ÉGALE OU POSTÉRIEURE à
+# journalOfficielJusquAu : le nom dit l'heure où l'archive a été faite, pas la date du Journal qu'elle porte
+# (JORF_20261207-212957 portait le Journal du 7 décembre ; une archive du soir peut porter celui du lendemain).
 curl -s https://echanges.dila.gouv.fr/OPENDATA/JORF/ | grep -o 'JORF_[0-9]\{8\}-[0-9]\{6\}\.tar\.gz' | sort -u
 # Chacune (plusieurs par jour, de 0,01 à 7 Mo) :
 curl -s -O https://echanges.dila.gouv.fr/OPENDATA/JORF/JORF_<date>-<heure>.tar.gz
@@ -63,11 +65,13 @@ for k, (date, titre) in sorted(vus.items(), key=lambda kv: kv[1][0]):
     if mots.search(titre): print(date, k, '|', titre)
 ```
 
-Les archives contiennent aussi des textes anciens remis à jour : ne lire que les dates de publication
-qui suivent `journalOfficielJusquAu`. Un texte retenu se lit en entier dans son XML (même dossier), et sa
+Les archives contiennent aussi des textes anciens remis à jour : ne lire que les textes dont la date de
+publication (`DATE_PUBLI`) suit `journalOfficielJusquAu`. Le prochain `journalOfficielJusquAu` est la plus
+haute `DATE_PUBLI` effectivement lue (pas la date du contrôle, ni celle du nom d'une archive). Un texte retenu se lit en entier dans son XML (même dossier), et sa
 page Légifrance se cite : `https://www.legifrance.gouv.fr/jorf/id/<JORFTEXT…>`. Le 13 décembre 2026, cette
-lecture (archives `JORF_20261207-212957` à `JORF_20261213-013704`) a rendu tous les textes du 7 au
-13 décembre, dont deux avis sur des décisions de l'UNCAM (participation de l'assuré à des médicaments,
+lecture (archives `JORF_20261207-212957` à `JORF_20261213-013704`, à la suite de la tâche 1, arrêtée à
+`JORF_20261206-205548`) a rendu tous les textes publiés du 7 au 13 décembre (plus haute `DATE_PUBLI` : le
+13 décembre), dont deux avis sur des décisions de l'UNCAM (participation de l'assuré à des médicaments,
 hors du champ).
 
 ### L'outil Légifrance de la session, en appoint
@@ -121,11 +125,31 @@ une valeur « prévue » a atteint sa date (à confirmer au Journal officiel), s
 a plus de 35 jours, ou si la base écrite n'est plus celle que donnent les fiches. Il liste aussi les
 documents à fournir et en ligne, le dernier contrôle, et le rappel du comité d'alerte en mai et en juin.
 Le 3 du mois, avant l'entrée du jour, la date de plus de 35 jours ne sonne que si un mois a été manqué.
+Un écart : § 3 bis.
+
+## 3 bis. Quand `controle-sources.mjs` signale un écart (code 1)
+
+Tout écart compte comme « du nouveau » (§ 5), même si le Journal officiel n'a rien publié, sauf le
+dernier cas ci-dessous. La session n'écrit rien d'autre qu'une entrée au journal qui dit l'écart, et le
+compte rendu au propriétaire :
+
+- **une valeur « prévue » dont la date est passée** : elle ne passe « en vigueur » (ou à une autre date)
+  que par le relevé du texte qui la confirme (une décision de l'UNCAM, un avenant, la NGAP ou la page des
+  tarifs d'ameli à jour), jamais parce que la date est atteinte ; le compte rendu dit laquelle et ce qu'il
+  faut lire ;
+- **un document présent absent ou d'empreinte différente** : la session ne recalcule jamais une empreinte
+  et ne remet aucun fichier ; le propriétaire dit si le document a changé (il faut alors le relire en
+  entier) ou s'il a été abîmé ;
+- **la base écrite n'est plus celle des fiches, ou l'assembleur refuse les fiches** : quelqu'un a changé
+  la base ou les fiches à la main ; le dire, ne rien réassembler ;
+- **« plus de 35 jours » seul** (un contrôle manqué) : continuer au § 4 (entrée au journal, réassembler),
+  puis relancer `controle-sources.mjs`, qui doit alors passer ; s'il signale encore quelque chose, c'est
+  l'un des cas ci-dessus.
 
 ## 4. Rien de nouveau
 
-1. Une entrée au journal : `le` = la date du jour, `journalOfficielJusquAu` = la date du dernier Journal
-   lu (pas plus tard que `le`), `resultat` = « rien de nouveau : » puis ce qui a été lu (les archives, du
+1. Une entrée au journal : `le` = la date du jour, `journalOfficielJusquAu` = la plus haute date de
+   publication (`DATE_PUBLI`) lue (pas plus tard que `le`), `resultat` = « rien de nouveau : » puis ce qui a été lu (les archives, du
    … au …), et les textes du champ vus et écartés.
 2. `node outils/cotations/assembler.mjs` (la date de vérification suit) puis
    `node outils/cotations/controle-sources.mjs` et `npm run test:cotations`.

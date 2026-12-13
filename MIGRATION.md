@@ -17493,12 +17493,17 @@ d'école (174 négatifs, 53 % ; 56 « courants ») et 530 cas de chemin ; 259 te
 une trentaine de secondes) et les contrôles en grand (`npm run test:cotations:lourd`, 22 minutes). La base
 pèse 3,7 Mo en clair, 164 Ko compressée : le plan 2 mesurera ce que coûte l'îlot qui la charge.
 
-**La validation.** Chaque famille de fiches a été relue par un spécialiste de la facturation (montants,
-pages, combinaisons), chaque point corrigé avant la suivante. Les 52 cas courants de la tâche 6 ont été
-relus par un spécialiste neuf : rien de faux, aucun indu (codes et montants de mars 2026 conformes aux
-textes). La validation des 56 cas courants par le propriétaire (la feuille `docs/cotations/validation-cas-courants.html`,
-arrêt B) est **en attente** : ses réponses ne sont pas arrivées ; un désaccord se réglera sur le texte,
-puis dans les fiches et les cas.
+**La validation.** Aucun humain n'a encore relu la base. Chaque famille de fiches a été relue par des
+sessions de relecture automatique (Claude) spécialisées en facturation (montants, pages, combinaisons),
+chaque point corrigé avant la famille suivante. Les 52 cas courants de la tâche 6 (56 aujourd'hui) ont été
+relus par une autre de ces sessions, neuve : rien de faux, aucun indu dans ces cas (codes et montants de
+mars 2026 conformes aux textes). La base, elle, en avait deux, trouvés par la relecture de la tâche 7 et
+corrigés (commit b4cd7d6) : la SNP et la SHE du SAS posées sur une consultation complexe ou très complexe
+(CCP, COE, MPH ; aussi IMT, VL, VSP), que la NGAP exclut (p. 26 et p. 80) ; et le cumul de la spirométrie
+avec la consultation avant 26 ans, que seul le dépistage de la BPCO à partir de 26 ans permet. Restent à
+venir : la relecture finale de toute la branche, et la validation des 56 cas courants par le propriétaire
+(la feuille `docs/cotations/validation-cas-courants.html`, arrêt B), **en attente** : ses réponses ne sont
+pas arrivées ; un désaccord se réglera sur le texte, puis dans les fiches et les cas.
 
 **Les décisions qui changent ce que l'outil rend** (prises par le contrôleur du plan, au nom de « on doit
 être dans l'excellence », jamais pour gagner plus) :
