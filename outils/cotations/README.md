@@ -32,8 +32,14 @@ documents (sources/)  →  relevés mot pour mot (releves/)  →  fiches (fiches
    les règles que les cas d'école n'exercent pas, attendu = sortie du moteur). `npm run test:cotations`
    les rejoue et passe les contrôles permanents sur un échantillon ; `npm run test:cotations:lourd`, en
    grand.
-5. **Le contrôle mensuel** (tâche 8, `node outils/cotations/controle-sources.mjs`) interroge le
-   Journal officiel pour toute décision de l'UNCAM, tout avenant ou arrêté nouveau.
+5. **Le contrôle mensuel** (tâche 8, le 3 de chaque mois, procédure : `controle-mensuel.md`) : une
+   session lit le Journal officiel depuis le dernier contrôle (décisions de l'UNCAM, avenants,
+   arrêtés), lance `node outils/cotations/controle-sources.mjs` (local : documents présents inchangés,
+   valeurs prévues échues, date de vérification de moins de 36 jours, base à jour des fiches) et
+   inscrit son passage au journal des contrôles, `sources/controles.json` (`{ le,
+   journalOfficielJusquAu, resultat }`). La date de vérification de la base (`verifieLe`) est la plus
+   récente des dates des relevés cités et des contrôles du journal : un contrôle sans nouvelle la
+   relève.
 
 Jamais une valeur écrite à la main, tirée de la mémoire, d'une habitude, de l'ancien guide de
 l'application (`roshangbd/hippodocfinary`, `src/data/cotations/` : liste de contrôle seulement) ou

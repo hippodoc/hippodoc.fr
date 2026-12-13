@@ -548,6 +548,56 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   la page, jamais celle d'un build ; le changement de l'en-tête ne touche le `lastmod` d'aucune
   page.
 
+## Les cotations (§ 9.ir)
+
+La base sourcée et le moteur de l'outil de cotations de médecine générale (plan 1 de trois ; conception :
+`docs/superpowers/specs/2026-12-07-cotations-design.md`, plan : `docs/superpowers/plans/2026-12-07-cotations-base.md`).
+Aucune page ne l'importe encore (le plan 2 fera l'assistant, `/outils/cotations` et les pages d'actes).
+
+```bash
+npm run test:cotations                      # moteur, assembleur, cas rejoués, contrôles (échantillon) : à chaque changement
+npm run test:cotations:lourd                # les contrôles en grand (22 min) : quand les fiches changent
+node outils/cotations/assembler.mjs         # écrit src/data/cotations/base.ts (--sec : contrôle seulement)
+node outils/cotations/cas-chemin.mjs        # réécrit cas-chemin/ après un changement de fiche : LIRE LE DIFF
+node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le AAAA-MM-JJ)
+```
+
+- **La chaîne** (`outils/cotations/README.md`) : registre des documents (`sources/index.json`, rang,
+  version, empreinte, état `present`, `texte-en-ligne` ou `a-fournir`) → relevés mot pour mot
+  (`releves/`, `consigne-releve.md`) → fiches (`fiches/`, `consigne-fiches.md`) → assembleur →
+  `src/data/cotations/base.ts` (généré, jamais retouché ; exclu du `content` de Tailwind, qui y lirait
+  `h-0`) → moteur (`src/lib/cotations/`). Situations, codes, points contestés : `outils/cotations/carte.md`.
+- **Règles de la base** : aucune valeur sans relevé d'un document du registre (un montant écrit dans
+  l'extrait, jamais calculé d'un coefficient ; un libellé aussi) ; rang 1 Journal officiel, 2 NGAP et
+  CCAM d'ameli, 3 tableaux et mémos, 4 recoupement jamais seul ; une valeur porte `depuis` (au plus tôt
+  le 1er janvier 2026) et `jusquAu`, et une valeur annoncée reste `prevue` (le moteur ne l'applique pas)
+  tant que sa date n'est pas confirmée ; deux lectures d'un texte : une règle `verification` qui les
+  donne, et la ligne ne porte que ce que toutes facturent, le reste en « Non ajoutée : voir « À
+  vérifier » » (M12), sinon « non couvert » ; les réglages par défaut n'ajoutent jamais d'argent (secteur
+  `s2`, relation et rang à domicile « à préciser ») ; jamais le mieux payé (deux cotations valides :
+  `alternatives` ou une question au médecin) ; mots interdits refusés (optimiser, maximiser,
+  rentabiliser, « manque à gagner », « pense à ajouter », « gagner plus »… : `MOTS_INTERDITS` de
+  l'assembleur).
+- **Règles du moteur** : TypeScript pur, sans dépendance, sans réseau, **sans horloge** (il cote à
+  `dateActe`) ; l'assembleur l'importe pour lire conditions et dates comme lui.
+- **Les cas** : cas d'école (`outils/cotations/cas/`, `consigne-cas.md`) écrits d'après la carte et les
+  textes, **jamais recopiés du moteur** (un écart se règle sur le texte) ; `courant` pour ceux que le
+  propriétaire valide (56, feuille `docs/cotations/validation-cas-courants.html`, validation en
+  attente) ; au moins 40 % de négatifs. Cas de chemin (`cas-chemin/`) : la sortie du moteur pour les
+  règles que les cas d'école n'exercent pas ; les régénérer, c'est relire leur diff. L'assembleur refuse
+  une règle qu'aucun cas n'exerce en positif et en négatif.
+- **`LECTURES_RELUES`** (`src/lib/cotations/test/controles.ts`) : les codes qu'un « ? » à deux lectures
+  nomme et que la ligne porte quand même, chacun avec sa raison ; toute nouvelle entrée se relit, et une
+  entrée qui ne correspond plus à la base fait échouer les tests.
+- **Le contrôle mensuel** (le 3, `outils/cotations/controle-mensuel.md`, tâche programmée) : Journal
+  officiel lu dans les archives de la DILA depuis le dernier contrôle (l'outil Légifrance de la session ne
+  rend pas les décisions de l'UNCAM), `controle-sources.mjs`, une entrée au journal
+  `outils/cotations/sources/controles.json` (`le`, `journalOfficielJusquAu`, `resultat`), pull request
+  « Cotations : contrôle du <date> ». `verifieLe` de la base = la plus récente des dates des relevés et
+  des contrôles ; `controle-sources.mjs` échoue au-delà de 35 jours. Du nouveau : rien n'est changé
+  seul, le propriétaire fournit les documents d'ameli (ameli refuse les téléchargements automatiques).
+- **Poids** : `base.ts` fait 3,7 Mo (164 Ko compressé) ; le plan 2 mesure l'îlot avant de la charger.
+
 ## Blog
 
 - **La source de vérité est CE dépôt** : `src/content/blog/*.md` (56 articles au 6 décembre 2026), schéma dans
@@ -1141,6 +1191,8 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
    comparatif, pages légales), FCP et LCP y sortent 0,15 à 0,3 s plus hauts que sur Vercel
    (HTTP/2, où l'écart disparaît). Ne pas le lire comme une régression (§ 9.en).
 3 bis. Si `src/lib/simulateur/urssaf.ts` a changé : `node scripts/controle-modele-urssaf.mjs`.
+3 ter. Si `outils/cotations/` ou `src/lib/cotations/` a changé : `npm run test:cotations`, puis
+   `node outils/cotations/assembler.mjs --sec` (et `npm run test:cotations:lourd` quand les fiches changent).
 4. Moteur de Safari (WebKitGTK 2.52 ; absent d'un conteneur neuf :
    `apt-get install -y webkit2gtk-driver`, puis `pip install selenium` ; si Selenium manque, piloter
    `/usr/bin/WebKitWebDriver` par son protocole HTTP, mêmes capacités), dès qu'une feuille change :

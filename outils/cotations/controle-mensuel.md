@@ -1,0 +1,162 @@
+# Le contrôle mensuel de la base des cotations
+
+La procédure qu'une session suit seule, **le 3 de chaque mois** (une tâche programmée la lit et rend
+compte au propriétaire). Elle dit si quelque chose a changé dans les textes depuis le dernier contrôle,
+et, s'il n'y a rien, relève la date de vérification de la base. Elle ne change jamais une valeur.
+Méthode de la base : `README.md` ; MIGRATION.md § 9.ir ; CLAUDE.md, « Les cotations ».
+
+Le journal des contrôles est `sources/controles.json` (une entrée par session, dans l'ordre :
+`{ "le": "AAAA-MM-JJ", "journalOfficielJusquAu": "AAAA-MM-JJ", "resultat": "…" }`). L'assembleur le lit :
+la date de vérification de la base (`verifieLe`) est la plus récente des dates des relevés et des
+contrôles. Il refuse une entrée mal formée, datée d'avance, un Journal officiel lu au-delà du jour du
+contrôle, des entrées hors de l'ordre.
+
+## 1. Lire le Journal officiel depuis le dernier contrôle
+
+Le point de départ : `journalOfficielJusquAu` de la dernière entrée du journal (le lendemain de cette
+date est le premier Journal à lire). Ce qu'on cherche :
+
+- les **décisions de l'UNCAM** « relative à la liste des actes et prestations pris en charge par
+  l'assurance maladie » (elles modifient la NGAP ou la CCAM) : les lire toutes, et ne garder que celles
+  qui touchent la médecine générale (les autres : infirmiers, kinésithérapeutes, biologie, CCAM de
+  spécialité… se notent « lues et écartées », comme au README) ;
+- les **avenants à la convention médicale du 4 juin 2024** et leurs **arrêtés d'approbation**
+  (« portant approbation de l'avenant n° … à la convention nationale organisant les rapports entre les
+  médecins libéraux et l'assurance maladie ») ;
+- les textes sur la **permanence des soins** (arrêté du 20 avril 2011 « relatif à la rémunération des
+  médecins participant à la permanence des soins en médecine ambulatoire » et ses modifications ; décrets
+  sur la permanence des soins ambulatoires, articles R. 6315-1 et suivants du code de la santé publique) ;
+- l'**avis du comité d'alerte** sur l'objectif national de dépenses d'assurance maladie (voir § 2).
+
+### La voie qui marche : les archives de la DILA
+
+La DILA publie chaque jour le Journal officiel en données ouvertes (la base de Légifrance). Les pages de
+Légifrance, elles, répondent aux programmes par un défi Cloudflare (HTTP 403). Dans le dossier de travail
+de la session (pas dans le dépôt), un dossier vide par session :
+
+```bash
+D=<dossier de travail>/dila && mkdir -p "$D" && cd "$D"
+# La liste des archives quotidiennes ; garder celles dont la date suit journalOfficielJusquAu.
+curl -s https://echanges.dila.gouv.fr/OPENDATA/JORF/ | grep -o 'JORF_[0-9]\{8\}-[0-9]\{6\}\.tar\.gz' | sort -u
+# Chacune (plusieurs par jour, de 0,01 à 7 Mo) :
+curl -s -O https://echanges.dila.gouv.fr/OPENDATA/JORF/JORF_<date>-<heure>.tar.gz
+for f in JORF_*.tar.gz; do mkdir -p "x/${f%.tar.gz}" && tar -xzf "$f" -C "x/${f%.tar.gz}"; done
+```
+
+Puis les titres des textes publiés, filtrés (un script écrit dans un autre dossier que les archives, lancé
+avec `python3 -I script.py "$D/x"`) :
+
+```python
+import os, re, sys
+vus = {}
+for d, _, fs in os.walk(sys.argv[1]):
+    for f in fs:
+        if not (f.startswith('JORFTEXT') and f.endswith('.xml')): continue
+        t = open(os.path.join(d, f), encoding='utf-8', errors='replace').read()
+        titre = re.search(r'<TITREFULL[^>]*>(.*?)</TITREFULL>', t, re.S)
+        publie = re.search(r'<DATE_PUBLI>(.*?)</DATE_PUBLI>', t)
+        if titre: vus[f[:-4]] = (publie.group(1) if publie else '?', ' '.join(titre.group(1).split()))
+mots = re.compile(r"médecin|sécurité sociale|santé publique|assurance maladie|caisses d'assurance maladie|"
+                  r"UNCAM|permanence des soins|actes et prestations|nomenclature|convention nationale|"
+                  r"comité d'alerte|objectif national de dépenses", re.I)
+for k, (date, titre) in sorted(vus.items(), key=lambda kv: kv[1][0]):
+    if mots.search(titre): print(date, k, '|', titre)
+```
+
+Les archives contiennent aussi des textes anciens remis à jour : ne lire que les dates de publication
+qui suivent `journalOfficielJusquAu`. Un texte retenu se lit en entier dans son XML (même dossier), et sa
+page Légifrance se cite : `https://www.legifrance.gouv.fr/jorf/id/<JORFTEXT…>`. Le 13 décembre 2026, cette
+lecture (archives `JORF_20261207-212957` à `JORF_20261213-013704`) a rendu tous les textes du 7 au
+13 décembre, dont deux avis sur des décisions de l'UNCAM (participation de l'assuré à des médicaments,
+hors du champ).
+
+### L'outil Légifrance de la session, en appoint
+
+Essayé le 13 décembre 2026, requête par requête (ce qu'il rendait ce jour-là) :
+
+| Outil | Requête | Ce qu'il rend |
+|---|---|---|
+| `rechercher_texte_legal` | « convention nationale organisant les rapports entre les médecins libéraux et l'assurance maladie conclue le 4 juin 2024 » | l'arrêté du 20 juin 2024 (au registre : la requête marche) ; un arrêté d'approbation d'avenant à cette convention sortirait ici |
+| `rechercher_texte_legal` | « approbation avenant convention médecins libéraux 4 juin 2024 » | les avenants de la convention de 2016 seulement : aucun avenant à celle de 2024 |
+| `rechercher_texte_legal` | « rémunération des médecins participant à la permanence des soins en médecine ambulatoire » | l'arrêté du 5 août 2026 (au registre) et les plus anciens : rien de plus récent |
+| `rechercher_texte_legal` | le titre exact de la décision de l'UNCAM du 7 novembre 2025, champ `TITLE` | **rien** : les décisions de l'UNCAM n'y sortent pas, même au registre |
+| `consulter_journal_officiel` | le même titre ; ou « Union nationale des caisses d'assurance maladie », type `DECISION`, du 16 novembre au 13 décembre 2026 | des numéros NOR **sans titre ni date**, et le filtre de dates ignoré (des textes de 2007 à 2023 sortent pour décembre 2026) : inutilisable seul |
+| `rechercher_code_juridique` | code « Code de la sécurité sociale », « comité d'alerte avis au plus tard le 15 juin » ; « risque sérieux de dépassement entrée en vigueur revalorisation … 1er janvier » | des extraits de L114-4-1 et L162-14-1-1 (§ 2) |
+
+Ses extraits sont coupés (« [...] ») : jamais un relevé mot pour mot (README, « L'accès aux sources »).
+Il sert à vérifier qu'un avenant ou un arrêté connu sort, pas à lire les décisions de l'UNCAM : pour
+elles, la DILA. Si les deux voies échouent, le contrôle ne peut pas être fait : le dire au propriétaire,
+n'écrire aucune entrée au journal.
+
+## 2. Ce qui se surveille (conception, § 6)
+
+- **L'avenant 1** à la convention du 4 juin 2024 (consultation de la ménopause, permanence des soins) :
+  aucun n'est publié au 13 décembre 2026.
+- **La refonte de la CCAM** (des codes changeront) et **les nouvelles versions** de la CCAM (version 85,
+  applicable le 15 décembre 2026, au registre) et de la NGAP (version du 16 novembre 2026) : une nouvelle
+  version suit une décision de l'UNCAM ; ameli la publie ensuite.
+- **Le comité d'alerte.** « Chaque année, au plus tard le 1er juin, et en tant que de besoin, le comité
+  rend un avis sur le respect de l'objectif national de dépenses d'assurance maladie pour l'exercice en
+  cours » (code de la sécurité sociale, L114-4-1, extrait rendu par l'outil Légifrance le 13 décembre
+  2026). L162-14-1-1, II commence par « Lorsque le comité d'alerte sur l'évolution des dépenses de
+  l'assurance maladie émet un avis considérant qu'il existe un risque sérieux de dépassement de l'objectif
+  national des dépenses d'assurance » (l'extrait s'arrête là) et dit plus loin : « A défaut d'un avenant
+  fixant à nouveau une date d'entrée en vigueur des revalorisations compatible avec les mesures de
+  redressement mentionnées à l'article L. 114-4-1, l'entrée en vigueur est reportée au 1er janvier de
+  l'année suivante » (extraits). C'est ce qui a reporté à janvier 2026 des mesures
+  prévues en juillet 2025. En mai et en juin, `controle-sources.mjs` le rappelle : chercher l'avis et relire les dates des valeurs « prévues ».
+  L'outil ne rend que des extraits : relire les deux articles en entier (DILA, base LEGI) avant d'écrire
+  la règle ailleurs que dans ce rappel.
+- **Les documents encore à fournir** (`a-fournir` au registre ; `controle-sources.mjs` les liste) : les
+  circulaires CIR-32/2024 et CIR-14/2025, le cahier des charges régional de la permanence des soins.
+
+## 3. Le contrôle local
+
+```bash
+node outils/cotations/controle-sources.mjs
+```
+
+Sans réseau. Il échoue (code 1) si un document présent du registre a disparu ou changé d'empreinte, si
+une valeur « prévue » a atteint sa date (à confirmer au Journal officiel), si la base a été vérifiée il y
+a plus de 35 jours, ou si la base écrite n'est plus celle que donnent les fiches. Il liste aussi les
+documents à fournir et en ligne, le dernier contrôle, et le rappel du comité d'alerte en mai et en juin.
+Le 3 du mois, avant l'entrée du jour, la date de plus de 35 jours ne sonne que si un mois a été manqué.
+
+## 4. Rien de nouveau
+
+1. Une entrée au journal : `le` = la date du jour, `journalOfficielJusquAu` = la date du dernier Journal
+   lu (pas plus tard que `le`), `resultat` = « rien de nouveau : » puis ce qui a été lu (les archives, du
+   … au …), et les textes du champ vus et écartés.
+2. `node outils/cotations/assembler.mjs` (la date de vérification suit) puis
+   `node outils/cotations/controle-sources.mjs` et `npm run test:cotations`.
+3. Commit sur une branche `claude/…` (les deux lignes de fin de session), pull request vers `main` au titre
+   « Cotations : contrôle du <date> ». Le propriétaire la fusionne.
+4. Le compte rendu au propriétaire, en deux lignes : « Contrôle des cotations du <date> : rien de nouveau
+   au Journal officiel du … au …. Pull request : <lien>. »
+
+## 5. Du nouveau
+
+Ne rien changer seul. Le compte rendu dit quoi (le texte, sa date, son lien Légifrance), depuis quand il
+s'applique, ce qu'il touche dans la base (codes, règles, cas), et quels documents d'ameli demander au
+propriétaire (ameli refuse les téléchargements automatiques : c'est lui qui les fournit ; d'habitude la
+NGAP et la « CCAM à imprimer » à jour, la page des tarifs, un mémo de facturation). Une entrée au journal
+dit ce qui a été trouvé et ce qui en a été fait (« demandé au propriétaire le … »), sur la même branche.
+
+Quand les documents arrivent :
+
+1. le registre (`sources/index.json` : version, empreinte, `present`), les relevés (`releves/`,
+   `consigne-releve.md`), les fiches (`fiches/`, `consigne-fiches.md`) ;
+2. `node outils/cotations/assembler.mjs` ;
+3. `node outils/cotations/cas-chemin.mjs`, puis **lire le diff de `cas-chemin/`** : un cas de chemin fige
+   la sortie du moteur ; le régénérer sans le lire, c'est accepter un défaut ;
+4. rejouer les cas d'école (`npm run test:cotations`) : un écart se règle sur le texte, jamais en
+   recopiant le moteur dans le cas ;
+5. `npm run test:cotations:lourd` (22 minutes) ;
+6. relire `LECTURES_RELUES` (`src/lib/cotations/test/controles.ts`) : chaque entrée vaut-elle encore ?
+7. l'entrée au journal, puis la pull request, comme au § 4.
+
+## 6. Ce que la session n'a pas le droit de faire
+
+- modifier une valeur (tarif, règle, libellé, date) sans relevé d'un document du registre ;
+- pousser sur `main` ;
+- toucher au dépôt de l'application (`roshangbd/hippodocfinary`).
