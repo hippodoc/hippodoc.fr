@@ -194,6 +194,24 @@ test('verify-site : moteur.json ou releves.json copiés tels quels dans dist/, g
   ]);
 });
 
+test('verify-site : la base échappée dans un JSON.parse("…") (forme de Vite pour un gros JSON), garde fermée : refus, un par fichier', () => {
+  const echappe = (o: unknown) => `const e=JSON.parse(${JSON.stringify(JSON.stringify(o))});export{e as default};`;
+  const d = fauxDist({ '_astro/moteur.Ab12.js': echappe(MOTEUR), '_astro/releves.Cd34.js': echappe(RELEVES) });
+  for (const [chemin, texte] of textesDeDist(d).filter(([c]) => c.startsWith('/_astro/'))) {
+    assert.ok(texte.includes('\\"'), `${chemin} : des guillemets échappés`);
+    assert.ok(MARQUEURS.some((m) => m.motif.test(texte)), `${chemin} : un marqueur le voit`);
+  }
+  const refus = refusDeTraces({ publiees: false, fichiers: textesDeDist(d), marqueurs: MARQUEURS });
+  assert.deepEqual(refus, [
+    'cotations : la base est dans /_astro/moteur.Ab12.js alors que la publication est fermée',
+    'cotations : la base est dans /_astro/releves.Cd34.js alors que la publication est fermée',
+  ]);
+  // Chaque marqueur, pas seulement l'un d'eux : la date dans le moteur échappé, un identifiant de règle, un de relevé.
+  const moteurEchappe = echappe(MOTEUR);
+  assert.ok(MARQUEURS.filter((m) => m.nom.startsWith('verifieLe') || m.nom.startsWith('règle')).every((m) => m.motif.test(moteurEchappe)));
+  assert.ok(MARQUEURS.filter((m) => m.nom.startsWith('relevé')).every((m) => m.motif.test(echappe(RELEVES))));
+});
+
 test('verify-site : le dist/ du dernier build ne porte pas la base', { skip: !existsSync('dist/index.html') && 'pas de build' }, () => {
   assert.deepEqual(refusDeTraces({ publiees: false, fichiers: textesDeDist('dist'), marqueurs: MARQUEURS }), []);
 });

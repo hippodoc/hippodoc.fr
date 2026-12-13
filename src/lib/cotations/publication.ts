@@ -97,20 +97,25 @@ export function refusDePublication({ publiees, sitemap, fichiers }: { publiees: 
 export interface Marqueur { nom: string; motif: RegExp }
 
 const echapper = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-/** Une chaîne écrite entre guillemets (JSON, ou littéral JS d'un morceau mis en paquet). */
-const entreGuillemets = (t: string) => new RegExp(`["'\`]${echapper(t)}["'\`]`);
+/**
+ * Un guillemet, échappé ou non : Vite peut écrire un gros JSON en `JSON.parse("{\\"verifieLe\\":…}")`,
+ * où chaque guillemet est précédé d'une barre oblique inverse.
+ */
+const Q = `\\\\?["'\`]`;
+/** Une chaîne écrite entre guillemets (JSON, littéral JS d'un morceau mis en paquet, ou JSON échappé). */
+const entreGuillemets = (t: string) => new RegExp(`${Q}${echapper(t)}${Q}`);
 /** Le premier, celui du milieu et le dernier. */
 const troisDe = <T>(l: T[]) => (l.length === 0 ? [] : [...new Set([l[0], l[Math.floor(l.length / 2)], l[l.length - 1]])]);
 
 /**
  * Ce qui trahit la base dans un fichier du build, qu'elle y soit copiée en JSON ou mise en module par
- * Vite (clés sans guillemets, `const verifieLe = "…"`) : la date de vérification écrite comme valeur de
+ * Vite (clés sans guillemets, `const verifieLe = "…"`, ou JSON échappé dans `JSON.parse("…")`) : la date de vérification écrite comme valeur de
  * `verifieLe`, trois identifiants de règle longs (24 signes au moins : aucun texte du site ne les
  * écrit) et trois identifiants de relevé, chacun entre guillemets.
  */
 export function marqueursDeLaBase(moteur: { regles: { id: string }[]; verifieLe: string }, releves: Record<string, unknown>): Marqueur[] {
   return [
-    { nom: `verifieLe ${moteur.verifieLe}`, motif: new RegExp(`verifieLe["'\`]?\\s*[:=]\\s*["'\`]${echapper(moteur.verifieLe)}["'\`]`) },
+    { nom: `verifieLe ${moteur.verifieLe}`, motif: new RegExp(`verifieLe(?:${Q})?\\s*[:=]\\s*${Q}${echapper(moteur.verifieLe)}${Q}`) },
     ...troisDe(moteur.regles.map((r) => r.id).filter((id) => id.length >= 24)).map((id) => ({ nom: `règle ${id}`, motif: entreGuillemets(id) })),
     ...troisDe(Object.keys(releves)).map((id) => ({ nom: `relevé ${id}`, motif: entreGuillemets(id) })),
   ];
