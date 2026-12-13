@@ -17673,6 +17673,25 @@ propriétaire.
   maillage, la recherche, RSS, `llms.txt` et le sitemap ; feuille commune inchangée ; texte comparé mot à mot ;
   Lighthouse mobile 100 partout, CLS 0.
 
+### 9.it L'image de partage de l'accueil montre l'application (13 décembre 2026)
+
+Demande du propriétaire : que l'aperçu d'un lien vers hippodoc.fr (Facebook, LinkedIn, WhatsApp,
+iMessage) montre l'application, pour faire « premium et pro ».
+
+- `public/partage/accueil-a3730662.jpg` (83 Ko) remplace `accueil-f5111c3b.jpg` (retiré ; la
+  nouvelle adresse fait relire l'image aux réseaux). Même gabarit « bannière » de la DA, mêmes
+  textes (plaque Hippodoc, « Logiciel de gestion pour médecin remplaçant », « Sors la tête de
+  l'eau ») ; le buste de la mascotte laisse sa place au Mac (tableau de bord) et à l'iPhone
+  (cotisations) du modèle des partenariats, qui sortent de l'eau devant le soleil. Rendu par
+  `rendre.cjs` du skill `hippodoc-da` (OK, plus petit texte 28 px), loupe design : rien à reprendre.
+- Écart à la DA, décidé : la bannière n'a pas de mascotte (les appareils en tiennent la place) et
+  porte une scène d'écrans ; aucun chiffre écrit dans le texte de l'image, ceux des écrans sont ceux
+  du compte fictif des maquettes.
+- Contenu modifié : le texte alternatif (`IMAGE_ACCUEIL.alt`) ajoute « , l'application sur un
+  ordinateur et sur un téléphone ».
+- Vignette carrée de WhatsApp (découpe au milieu) : « la tête … eau » et le Mac, comme avant
+  « la tête … eau » et la moitié de la mascotte.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

@@ -5,8 +5,9 @@
  * Avant : toutes les pages sauf trois partageaient une capture de l'ancienne app (illisible en
  * vignette), `/simulateur` une capture de l'ancien site, `/guide` un visuel de l'ancienne charte.
  *
- * - L'accueil a une image à part, faite avec le gabarit « bannière » de la DA (ciel, soleil, eau,
- *   le buste de la mascotte) : `public/partage/accueil-<empreinte>.jpg`. C'est aussi l'image des
+ * - L'accueil a une image à part, faite avec le gabarit « bannière » de la DA (ciel, soleil, eau ;
+ *   depuis § 9.it, le Mac et l'iPhone de l'application à la place du buste de la mascotte) :
+ *   `public/partage/accueil-<empreinte>.jpg`. C'est aussi l'image des
  *   pages qui n'en déclarent pas (404).
  * - Chaque autre page a la sienne, fabriquée à la construction par le générateur des articles
  *   (`src/lib/image-partage.mjs`, `src/pages/partage/[nom].jpg.ts`) : pastille, titre, mascotte,
@@ -46,10 +47,10 @@ export interface PartagePage {
 
 /** L'image de l'accueil (gabarit « bannière » de la DA, rendu une fois : § 9.ha). */
 export const IMAGE_ACCUEIL = {
-  url: `${SITE_URL}/partage/accueil-f5111c3b.jpg`,
+  url: `${SITE_URL}/partage/accueil-a3730662.jpg`,
   width: 1200,
   height: 630,
-  alt: "Hippodoc, logiciel de gestion pour médecin remplaçant : « Sors la tête de l'eau »",
+  alt: "Hippodoc, logiciel de gestion pour médecin remplaçant : « Sors la tête de l'eau », l'application sur un ordinateur et sur un téléphone",
 };
 
 const DECLARATIONS = 'Guide des déclarations';
