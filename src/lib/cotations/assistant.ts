@@ -92,6 +92,25 @@ export function nouvelleJournee(reponses: Reponses, ancien: Iso, nouveau: Iso): 
   return { reponses: r, remis: true };
 }
 
+/** Combien de temps une heure de nuit répondue tient, en millisecondes : six heures (plan 3, tâche 1). */
+export const DUREE_HEURE_DE_NUIT = 6 * 60 * 60 * 1000;
+
+/**
+ * Une heure de nuit répondue (toute tranche autre que « de 8 h à 19 h ») pour un acte daté d'aujourd'hui ne tient
+ * que `DUREE_HEURE_DE_NUIT` (plan 3, tâche 1) : au-delà, au retour sur l'onglet, `jour` et `heure` reviennent à
+ * leur défaut, avec le message de la nouvelle journée (`NOUVELLE_JOURNEE`), comme au lendemain. `repondueA` : quand
+ * l'heure a été répondue (ou reçue), en millisecondes ; `null`, rien ne bouge. Un acte daté d'un autre jour, à la
+ * main ou par un lien, ne bouge pas. Les réponses d'avant ne sont pas modifiées.
+ */
+export function heureDeNuitEchue(reponses: Reponses, aujourdhui: Iso, repondueA: number | null, maintenant: number): { reponses: Reponses; remis: boolean } {
+  if (repondueA === null || reponses.heure === undefined || reponses.heure === 'jour' || reponses.dateActe !== aujourdhui) return { reponses, remis: false };
+  if (maintenant - repondueA <= DUREE_HEURE_DE_NUIT) return { reponses, remis: false };
+  const r: Reponses = { ...reponses };
+  delete r.jour;
+  delete r.heure;
+  return { reponses: r, remis: true };
+}
+
 /** La date de l'acte changée : `jour` la suit tant que le médecin ne l'a pas donné lui-même. */
 export function avecDate(reponses: Reponses, date: string, jourDonne: boolean): Reponses {
   const r: Reponses = { ...reponses, dateActe: date };

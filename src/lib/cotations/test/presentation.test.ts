@@ -12,6 +12,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { coter } from '../moteur.ts';
 import {
+  codesDeLaBarre,
   conflitsDeClasse,
   NE_PAS_AJOUTER_MAX,
   nomAccessible,
@@ -437,4 +438,11 @@ test('« Ne pas ajouter » : après les actes, une majoration « due dans aucune
   };
   for (const c of CAS) voir(c.id, coter(BASE, c.reponses));
   assert.deepEqual(fautes, []);
+});
+
+test('la barre du téléphone : les codes et leur quantité (« VG + MD + IK × 10 »)', () => {
+  const r: Reponses = { dateActe: '2026-03-02', lieu: 'domicile', jour: 'ouvre', heure: 'jour', rangDomicile: 'premier', justifiee: true, memeAgglomeration: false,
+    zoneMontagne: 'aucun', distanceAller: 7 };
+  assert.equal(codesDeLaBarre(afficher(r)), 'VG + MD + IK × 10');
+  assert.equal(codesDeLaBarre(afficher({ ...JOUR, age: '0-5' })), 'G + MEG');
 });

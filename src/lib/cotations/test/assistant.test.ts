@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { coter, questionsUtiles } from '../moteur.ts';
 import {
   ACTES_FREQUENTS, chercherActes, codesDesActes, contexteMesure, groupesDeQuestions, heureEnClair, jourDeLaDate, reponsesAuMontage,
-  avecDate, lienSansDate, nouvelleJournee, NOUVELLE_JOURNEE, suggestionDeNuit, suggestionDuJour, trancheDeLHeure, valeurAffichee,
+  avecDate, DUREE_HEURE_DE_NUIT, heureDeNuitEchue, lienSansDate, nouvelleJournee, NOUVELLE_JOURNEE, suggestionDeNuit, suggestionDuJour, trancheDeLHeure, valeurAffichee,
 } from '../assistant.ts';
 import { signalDuJourDuLien } from '../dates.ts';
 import { SYNONYMES } from '../../../data/cotations/synonymes.ts';
@@ -200,4 +200,36 @@ test('lien sans date : un jour qui n\'est pas celui que donne la date du jour se
   assert.equal(signalDuJourDuLien('2026-12-14', 'ouvre'), null);
   assert.equal(signalDuJourDuLien('2026-12-14', undefined), null);
   assert.equal(signalDuJourDuLien('2026-02-30', 'dimanche-ferie'), null);
+});
+
+// ——— Plan 3, tâche 1 : une heure de nuit répondue ne survit pas six heures ———
+
+test('heure de nuit : répondue il y a plus de 6 heures, jour et heure reviennent à leur défaut (même message que la nouvelle journée)', () => {
+  const h = 3_600_000;
+  assert.equal(DUREE_HEURE_DE_NUIT, 6 * h);
+  // Lundi, 0 h 30 : « de minuit à 6 h » ; l'onglet revient à 7 h 10, le même jour.
+  const nuit = { dateActe: '2026-12-14', jour: 'ouvre', heure: '0-6', lieu: 'domicile', age: '0-5', actes: ['ecg'] };
+  const t0 = Date.UTC(2026, 11, 14, 0, 30);
+  const r = heureDeNuitEchue(nuit, '2026-12-14', t0, t0 + 6 * h + 60_000);
+  assert.equal(r.remis, true);
+  assert.deepEqual(r.reponses, { dateActe: '2026-12-14', lieu: 'domicile', age: '0-5', actes: ['ecg'] });
+  assert.equal(nuit.heure, '0-6', 'les réponses d\'avant ne bougent pas');
+  // Six heures pile, ou moins : rien.
+  assert.equal(heureDeNuitEchue(nuit, '2026-12-14', t0, t0 + 6 * h).remis, false);
+  assert.equal(heureDeNuitEchue(nuit, '2026-12-14', t0, t0 + h).remis, false);
+  // « de 19 h à 20 h » aussi (toute tranche autre que « de 8 h à 19 h »).
+  assert.equal(heureDeNuitEchue({ ...nuit, heure: '19-20' }, '2026-12-14', t0, t0 + 7 * h).remis, true);
+});
+
+test('heure de nuit : de jour, sans heure répondue, sans date de réponse, ou un acte daté d\'un autre jour, rien ne bouge', () => {
+  const h = 3_600_000;
+  const t0 = Date.UTC(2026, 11, 14, 0, 30);
+  for (const [reponses, repondueA] of [
+    [{ dateActe: '2026-12-14', heure: 'jour' }, t0],
+    [{ dateActe: '2026-12-14', jour: 'ouvre' }, t0],
+    [{ dateActe: '2026-12-14', heure: '21-24' }, null],
+    [{ dateActe: '2026-12-06', jour: 'dimanche-ferie', heure: '21-24' }, t0],
+  ] as const) {
+    assert.deepEqual(heureDeNuitEchue(reponses, '2026-12-14', repondueA, t0 + 9 * h), { reponses, remis: false }, JSON.stringify(reponses));
+  }
 });

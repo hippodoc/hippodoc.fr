@@ -24,7 +24,9 @@
  *   /outils/cotations, l'adresse ne part jamais vers la mesure (`caviarderUrl`, `scrub`).
  * - Le retour sur l'onglet un autre jour (`visibilitychange`, focus) : la date du jour est relue ; un acte
  *   daté de la veille pré-remplie passe au jour, `jour` et `heure` reviennent au défaut, et un message le
- *   dit (`nouvelleJournee`). Un lien sans date dont le jour ne va pas avec aujourd'hui le signale.
+ *   dit (`nouvelleJournee`). Un lien sans date dont le jour ne va pas avec aujourd'hui le signale. Le même jour,
+ *   une heure de nuit répondue il y a plus de six heures pour un acte d'aujourd'hui fait de même, avec le même
+ *   message (`heureDeNuitEchue`, plan 3, tâche 1).
  * - Mesure : `cotations_contexte` (lieu, jour, heure, garde), `cotations_acte`, `cotations_copie` (portée
  *   « tout », « code », « alternative » ou « lien »),
  *   `cotations_patient_suivant`, `cotations_depuis_page` ; jamais l'âge, la relation ni un montant. La
@@ -39,7 +41,7 @@ import { presenter } from '@/lib/cotations/presentation';
 import { lienDuCas, patientSuivant, SECTEUR_RETENU } from '@/lib/cotations/etat';
 import { signalDuJour, signalDuJourDuLien, signauxDeDate } from '@/lib/cotations/dates';
 import {
-  avecDate, contexteMesure, groupesDeQuestions, lienSansDate, nouvelleJournee, NOUVELLE_JOURNEE, reponsesAuMontage, suggestionDeNuit, suggestionDuJour,
+  avecDate, contexteMesure, groupesDeQuestions, heureDeNuitEchue, lienSansDate, nouvelleJournee, NOUVELLE_JOURNEE, reponsesAuMontage, suggestionDeNuit, suggestionDuJour,
 } from '@/lib/cotations/assistant';
 import { trackEvent } from '@/lib/analytics';
 import type { Base, Question as Q, Reponses, Valeur } from '@/lib/cotations/types';
@@ -87,6 +89,8 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   const [journeeNouvelle, setJourneeNouvelle] = useState(false);
   const aujourdhuiLu = useRef(dateDuRendu);
   const jourDonne = useRef(false);
+  /** Quand l'heure a été répondue (ou reçue du lien), en millisecondes ; `null` sans réponse (`heureDeNuitEchue`). */
+  const heureRepondueA = useRef<number | null>(null);
   const interagi = useRef(false);
   const depuisPage = useRef(false);
   /** Une phrase à dire avant la prochaine annonce de la cotation (« Nouvelle journée… »). */
@@ -106,6 +110,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     const lien = pageActe === undefined ? ((window as unknown as { __cotationsLien?: string }).__cotationsLien ?? '') : null;
     const m = reponsesAuMontage({ base: BASE, aujourdhui: isoLocal(d), preRempli, adresse: lien, secteurRetenu: secteur });
     jourDonne.current = m.jourDonne;
+    heureRepondueA.current = m.reponses.heure === undefined ? null : d.getTime();
     setLienSansSaDate(lienSansDate(BASE, lien));
     setReponses(m.reponses);
     aujourdhuiLu.current = isoLocal(d);
@@ -133,7 +138,8 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   }, []);
 
   // Le retour sur l'onglet (I5) : l'heure et la date du jour sont relues ; un autre jour, l'acte daté de
-  // l'ancien aujourd'hui passe au nouveau, jour et heure reviennent au défaut, et un message le dit.
+  // l'ancien aujourd'hui passe au nouveau, jour et heure reviennent au défaut, et un message le dit. Le même
+  // jour, une heure de nuit répondue il y a plus de six heures fait de même (plan 3, tâche 1).
   useEffect(() => {
     if (!monte) return;
     const relire = () => {
@@ -142,12 +148,16 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
       const nouveau = isoLocal(d);
       setMaintenant({ heures: d.getHours(), minutes: d.getMinutes() });
       const ancien = aujourdhuiLu.current;
-      if (nouveau === ancien) return;
-      aujourdhuiLu.current = nouveau;
-      setAujourdhui(nouveau);
-      const r = nouvelleJournee(reponsesActuelles.current, ancien, nouveau);
+      let r: { reponses: Reponses; remis: boolean } = { reponses: reponsesActuelles.current, remis: false };
+      if (nouveau !== ancien) {
+        aujourdhuiLu.current = nouveau;
+        setAujourdhui(nouveau);
+        r = nouvelleJournee(reponsesActuelles.current, ancien, nouveau);
+      }
+      if (!r.remis) r = heureDeNuitEchue(reponsesActuelles.current, nouveau, heureRepondueA.current, d.getTime());
       if (!r.remis) return;
       jourDonne.current = false;
+      heureRepondueA.current = null;
       setLienSansSaDate(false);
       setReponses(r.reponses);
       setJourneeNouvelle(true);
@@ -196,6 +206,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   const repondre = (id: string, v: Valeur | undefined) => {
     premierAppui();
     if (id === 'jour') jourDonne.current = true;
+    if (id === 'heure') heureRepondueA.current = v === undefined ? null : Date.now();
     // Le jour (ou la date) répondu ici n'est plus celui du lien.
     if (id === 'jour' || id === 'dateActe') setLienSansSaDate(false);
     const suivantes: Reponses = id === 'dateActe' ? avecDate(reponses, String(v ?? ''), jourDonne.current) : { ...reponses };

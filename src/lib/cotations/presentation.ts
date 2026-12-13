@@ -229,6 +229,10 @@ function lignesAffichees(base: BaseAffichee, lignesDuMoteur: Ligne[]): LigneAffi
   return tete.flatMap((l) => [l, ...affichees.filter((x) => x.rattacheeA === l.code)]);
 }
 
+/** Les codes de la cotation pour la barre du téléphone, avec leur quantité comme sur la ligne : « VG + MD + IK × 10 ». */
+export const codesDeLaBarre = (a: Pick<Affichage, 'lignes'>): string =>
+  a.lignes.map((l) => (l.quantite === undefined ? l.code : `${l.code} × ${l.quantite}`)).join(' + ');
+
 const NOMBRES = ['', '', 'Deux', 'Trois', 'Quatre', 'Cinq'];
 const noms = (a: Affichage) => a.lignes.map((l) => l.nomAccessible).join(' plus ');
 
