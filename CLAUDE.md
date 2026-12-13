@@ -201,20 +201,26 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
     téléphone, marge sous l'en-tête 22, 30 et 36 px) sont répétées dans le `<style>` de
     chaque composant, jamais dans `da.css`. Sans le palier du milieu, `da.css` donne plus
     d'air à la tablette qu'à l'ordinateur (§ 9.ex).
-  - Film : sous 700 px, le cadre est une vignette tant que le `<video>` n'a pas
-    l'attribut `controls` ET que le sablier est masqué
-    (`.film:not(:has(video[controls], #film-play-attente:not([hidden])))`). Le script du
-    film, non modifié, retire `controls` au chargement, affiche le sablier à l'appui et
-    rend `controls` à la lecture : le cadre grandit dès l'appui (à la lecture seulement,
-    le saut comptait dans le CLS sur un réseau lent, § 9.ex). Toucher à ce que le script
-    fait de `controls` ou de `hidden` sur le sablier change donc la mise en page. Sans
-    `:has()` ou sans script, le cadre est grand d'emblée ; sans script, l'invitation à
-    lire est retirée (`@media (scripting: none)`) pour laisser les contrôles natifs.
-    De 560 à 699 px, le portrait et les chiffres gardent la grille du téléphone (même
-    seuil que la vignette). Le film est en miroir du portrait (§ 9.fh) : le portrait à
-    gauche, le film à droite, à toutes les largeurs (vignette à droite sur téléphone).
-    Son invitation, « Voir la vidéo · 1 min », est centrée au pied de l'affiche ; sous
-    700 px, « 1 min » seul. Le nom du bouton commence par « Voir la vidéo ».
+  - Film (§ 9.is) : au repos, une scène, pas une affiche : l'application sur un Mac
+    (tableau de bord) et un iPhone (cotisations), images du modèle des partenariats
+    (`src/assets/accueil/appareil-*.png`, ombre cuite dans l'image : écrire la fonction
+    d'ombre des filtres dans le `<style>` ajoute une classe Tailwind à la feuille
+    commune). Toute la scène est le bouton de lecture. Elle s'affiche tant que le
+    `<video>` n'a pas l'attribut `controls` ET que le sablier est masqué
+    (`.film:not(:has(video[controls], #film-play-attente:not([hidden])))`) ; ensuite, le
+    cadre vertical du film (9:16). Le script du film, non modifié, retire `controls` au
+    chargement, affiche le sablier à l'appui et rend `controls` à la lecture : le cadre
+    change dès l'appui (à la lecture seulement, le saut comptait dans le CLS sur un
+    réseau lent, § 9.ex). Toucher à ce que le script fait de `controls` ou de `hidden`
+    sur le sablier change donc la mise en page. Sans `:has()` ou sans script, le cadre
+    vertical d'emblée ; sans script, l'invitation à lire est retirée
+    (`@media (scripting: none)`) pour laisser les contrôles natifs.
+    De 560 à 699 px, le portrait et les chiffres gardent la grille du téléphone. Le
+    film est en miroir du portrait (§ 9.fh) : à partir de 900 px, son texte à gauche, la
+    scène à droite ; en dessous, la scène sous le texte, sur toute la largeur (620 px au
+    plus). Son invitation, « Voir la vidéo · 1 min », est sous le Mac, à gauche. Le nom
+    du bouton commence par « Voir la vidéo ». Jamais le tableau de bord sur le
+    téléphone (il est déjà sur le Mac).
   - Pause du décor : `body:has(.pause:checked)`, une seule pour les deux scènes et les
     bulles. Ne pas donner la classe `pause` à autre chose sur l'accueil. Une fois le
     décor arrêté par l'une des deux cases, l'autre est masquée
