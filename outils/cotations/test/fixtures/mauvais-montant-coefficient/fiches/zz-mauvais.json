@@ -1,0 +1,26 @@
+{
+  "codes": [
+    {
+      "code": "Q6",
+      "nomenclature": "NGAP",
+      "libelle": "Consultation longue (fictive)",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 7.68,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "exemple-texte-officiel-art-11",
+            "exemple-texte-officiel-art-12"
+          ]
+        }
+      ],
+      "sources": [
+        "exemple-texte-officiel-art-11"
+      ]
+    }
+  ]
+}

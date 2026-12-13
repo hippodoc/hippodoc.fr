@@ -1,0 +1,34 @@
+[
+  {
+    "id": "domicile-loin",
+    "titre": "Visite à domicile, 301 km à l'aller",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "region": "metropole",
+      "lieu": "domicile",
+      "age": "adulte",
+      "patient": "suivi",
+      "actes": [],
+      "distance": 301
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "V1",
+          "montant": 40
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "exemple-texte-officiel-art-2",
+      "exemple-texte-officiel-art-41"
+    ],
+    "valideParMedecin": null
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "regles": [
+    {
+      "id": "base-v1-cabinet-enfant-remplace",
+      "type": "base",
+      "si": { "tous": [{ "q": "lieu", "egal": "cabinet" }, { "q": "patient", "egal": "remplace" }, { "q": "age", "egal": "enfant" }] },
+      "code": "V1",
+      "raison": "Enfant du médecin remplacé : la visite, au cabinet",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": ["exemple-texte-officiel-art-43", "exemple-texte-officiel-art-2"]
+    },
+    {
+      "id": "verification-v1-au-cabinet",
+      "type": "verification",
+      "si": { "tous": [{ "q": "lieu", "egal": "cabinet" }, { "ligne": "V1" }] },
+      "raison": "Visite V1 vue au cabinet : à signaler à la caisse.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": ["exemple-texte-officiel-art-43"]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "regles": [
+    {
+      "id": "verification-domicile-enfant-suivi",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "age",
+            "egal": "enfant"
+          },
+          {
+            "q": "patient",
+            "egal": "suivi"
+          }
+        ]
+      },
+      "raison": "L'enfant est-il vu seul ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "exemple-texte-officiel-art-3"
+      ]
+    }
+  ]
+}

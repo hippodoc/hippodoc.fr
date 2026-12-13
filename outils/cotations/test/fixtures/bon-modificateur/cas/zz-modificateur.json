@@ -1,0 +1,44 @@
+[
+  {
+    "id": "domicile-adulte-remplace-acte-modificateur",
+    "titre": "Adulte du médecin remplacé, à domicile, un acte technique et son modificateur, secteur 2",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "region": "metropole",
+      "lieu": "domicile",
+      "age": "adulte",
+      "patient": "remplace",
+      "actes": [
+        "t1"
+      ],
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "V1",
+          "montant": 35
+        },
+        {
+          "code": "ZZZZ901",
+          "montant": 47.73
+        },
+        {
+          "code": "Y",
+          "montant": 26.88
+        }
+      ],
+      "total": 109.61,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": [
+      "exemple-nomenclature-p-5-y",
+      "exemple-texte-officiel-art-4"
+    ],
+    "valideParMedecin": null
+  }
+]

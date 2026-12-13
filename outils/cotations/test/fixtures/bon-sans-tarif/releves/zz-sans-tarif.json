@@ -1,0 +1,15 @@
+{
+  "document": "exemple-nomenclature",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "exemple-nomenclature-p-4-zzzz903",
+      "document": "exemple-nomenclature",
+      "localisation": "Page 4, tableau « Actes techniques », colonnes Code | Libellé | Tarif ; la cellule du tarif est vide : l'extrait la montre par le dernier séparateur « | », sans rien après lui",
+      "adresse": "https://exemple.invalid/nomenclature.pdf#page=4",
+      "extrait": "ZZZZ903 | Acte technique fictif sans tarif |",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

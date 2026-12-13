@@ -1,0 +1,26 @@
+{
+  "regles": [
+    {
+      "id": "association-trois-quarts",
+      "type": "association",
+      "si": {
+        "tous": [
+          {
+            "ligne": "ZZZZ901"
+          },
+          {
+            "ligne": "ZZZZ902"
+          }
+        ]
+      },
+      "code": "ZZZZ901",
+      "taux": 0.75,
+      "raison": "Premier acte aux trois quarts",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "exemple-texte-officiel-art-5"
+      ]
+    }
+  ]
+}

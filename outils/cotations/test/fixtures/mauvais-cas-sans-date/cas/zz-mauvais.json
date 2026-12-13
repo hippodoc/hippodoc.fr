@@ -1,0 +1,18 @@
+[
+  {
+    "id": "cas-sans-date",
+    "titre": "Un cas",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "lieu": "cabinet"
+    },
+    "attendu": {
+      "statut": "ok"
+    },
+    "sources": [
+      "exemple-texte-officiel-art-1"
+    ],
+    "valideParMedecin": null
+  }
+]

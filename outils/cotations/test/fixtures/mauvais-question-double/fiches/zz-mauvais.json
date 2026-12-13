@@ -1,0 +1,11 @@
+{
+  "questions": [
+    {
+      "id": "lieu",
+      "libelle": "Où, encore ?",
+      "type": "oui-non",
+      "defaut": false,
+      "sources": []
+    }
+  ]
+}

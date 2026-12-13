@@ -1,0 +1,19 @@
+[
+  {
+    "id": "cas-domicil",
+    "titre": "Un cas",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicil"
+    },
+    "attendu": {
+      "statut": "ok"
+    },
+    "sources": [
+      "exemple-texte-officiel-art-1"
+    ],
+    "valideParMedecin": null
+  }
+]

@@ -17435,6 +17435,192 @@ série a son propre parcours.
   `blog-liste.css`) ; feuille commune inchangée ; `verify-site.mjs` passe. Procédure tenue à jour
   (`nouvel-article`, « Un épisode des Bases du rempla ») et CLAUDE.md.
 
+### 9.ir Cotations : la base sourcée, le moteur et les cas d'école (13 décembre 2026)
+
+Premier des trois plans de l'outil de cotations de médecine générale (`/outils/cotations`, chantier 2 des
+outils gratuits ; conception : `docs/superpowers/specs/2026-12-07-cotations-design.md`, plan :
+`docs/superpowers/plans/2026-12-07-cotations-base.md`). Ce plan ne fait **aucune page** : il fait la base
+de données sourcée, le moteur qui cote, les cas qui le vérifient et le contrôle mensuel. Le plan 2 fera
+l'assistant, la page `/outils/cotations` et les pages d'actes ; le plan 3, les pages restantes. Aucune page
+du site n'importe la base : la construction est inchangée (116 pages, feuille commune
+`_astro_assets.BW61kIOb.css`).
+
+**La méthode** (celle de la licence de remplacement, § 9.ia) : documents officiels → relevés mot pour mot →
+fiches → assembleur → base → moteur. Rien n'est écrit à la main.
+
+- **Les documents** : `outils/cotations/sources/index.json`, le registre, chacun avec son rang, sa
+  version, son état et, pour ceux qui sont dans le dépôt, leur empreinte. Le rang décide quand deux
+  documents divergent : 1, le Journal officiel (la convention du 4 juin 2024 et les décisions de
+  l'UNCAM) ; 2, les nomenclatures d'ameli (NGAP du 16/11/2026, CCAM) ; 3, les tableaux et mémos d'ameli ;
+  4, le recoupement seulement (présentation de l'URPS, OMNIPrat, communiqué de la CNAM), jamais seule
+  source d'une valeur.
+- **Les relevés** (`outils/cotations/releves/`, 420) : l'extrait exact, l'endroit (page, article,
+  ligne de la feuille Excel), la version, la date. Le Journal officiel a été lu dans les archives
+  ouvertes de la DILA (la base de Légifrance), les documents d'ameli dans les fichiers fournis.
+- **Les fiches** (`outils/cotations/fiches/`, 8) : questions, codes et tarifs datés, règles, chacun
+  avec ses relevés.
+- **L'assembleur** (`node outils/cotations/assembler.mjs`) écrit `src/data/cotations/base.ts` et refuse
+  tout ce qui ne se rattache pas à un relevé : un montant qui n'est pas écrit dans son extrait (jamais
+  calculé d'un coefficient), un libellé absent, une source de rang 4 seule, un document encore à fournir,
+  une règle qu'aucun cas n'exerce, et une soixantaine d'autres refus
+  (`outils/cotations/consigne-fiches.md`).
+- **Le moteur** (`src/lib/cotations/`, TypeScript sans dépendance, sans horloge) cote à la date de
+  l'acte : les lignes, le total, « Ne pas ajouter » (ce qu'on ajouterait de bonne foi, avec la raison),
+  « À vérifier » (les questions que les textes laissent ouvertes), et les questions à poser.
+
+**Les documents fournis par le propriétaire.** Le 7 décembre 2026 (arrêt A), dix fichiers : la NGAP et la
+liste des actes de la CCAM (livres I et III) du 16/11/2026, l'annexe 24 des tarifs CCAM, le Journal
+officiel authentifié du 21 juin 2024 (la convention, 724 pages), les mémos de facturation (médecine
+générale, télémédecine, secteur 2 non OPTAM, visites longues et VSP), les exemples courants (métropole,
+DROM) ; puis (arrêt A bis) la page des tarifs conventionnels d'ameli, datée du 3 décembre 2026, et la
+« CCAM à imprimer », version 85 applicable le 15 décembre 2026. Restent à fournir, sans bloquer le lot 1 :
+les circulaires CIR-32/2024 et CIR-14/2025 (liens cassés chez ameli) et le cahier des charges régional de
+la permanence des soins. Registre au 13 décembre 2026 : 26 documents, 12 dans le dépôt, 11 lus en ligne,
+3 à fournir.
+
+**Ce que la base couvre (lot 1)** : la médecine générale en métropole, actes datés à partir du 1er janvier
+2026, secteurs 1 et 2 au tarif opposable. Consultations et visites (G, VG, MD et IK, montagne), téléconsultation,
+consultations longues et très complexes (GL1 à GL3, VL, VSP), IMT, MPH, sorties d'hospitalisation, examens
+obligatoires de l'enfant, majorations d'âge et de coordination, régimes horaires (garde régulée, SAS et
+15, horaires de la permanence des soins, urgence, nuit, dimanche), TE2 et RQD, et 30 actes de la CCAM (ECG,
+frottis, biopsie, ponctions et infiltrations, DIU, implant, spirométrie, sutures, et le modificateur M sur
+douze sutures). **Ne couvre pas** : les DROM (une question, puis « hors champ »), les dépassements
+d'honoraires du secteur 2, les actes d'avant 2026, un même code deux fois, le certificat de décès, la
+colposcopie et les autres candidats listés dans la carte (§ 7).
+
+**Les chiffres** : 42 questions, 81 codes, 1 833 règles, 420 relevés (402 cités par la base) ; 331 cas
+d'école (174 négatifs, 53 % ; 56 « courants ») et 530 cas de chemin ; 264 tests (`npm run test:cotations`,
+une trentaine de secondes) et les contrôles en grand (`npm run test:cotations:lourd`, 22 minutes). La base
+pèse 3,7 Mo en clair, 164 Ko compressée : le plan 2 mesurera ce que coûte l'îlot qui la charge.
+
+**La validation.** Aucun humain n'a encore relu la base. Chaque famille de fiches a été relue par des
+sessions de relecture automatique (Claude) spécialisées en facturation (montants, pages, combinaisons),
+chaque point corrigé avant la famille suivante. Les 52 cas courants de la tâche 6 (sur les 56 d'aujourd'hui) ont été
+relus par une autre de ces sessions, neuve : rien de faux, aucun indu dans ces cas (codes et montants de
+mars 2026 conformes aux textes). La base, elle, en avait deux, trouvés par la relecture de la tâche 7 et
+corrigés (commit b4cd7d6) : la SNP et la SHE du SAS posées sur une consultation complexe ou très complexe
+(CCP, COE, MPH ; aussi IMT, VL, VSP), que la NGAP exclut (p. 26 et p. 80) ; et le cumul de la spirométrie
+avec la consultation chez un patient de moins de 26 ans, alors que le texte ne l'ouvre qu'au dépistage de
+la BPCO après 40 ans (LAP p. 22). Restent à
+venir : la relecture finale de toute la branche, et la validation des 56 cas courants par le propriétaire
+(la feuille `docs/cotations/validation-cas-courants.html`, arrêt B), **en attente** : ses réponses ne sont
+pas arrivées ; un désaccord se réglera sur le texte, puis dans les fiches et les cas.
+
+**Les décisions qui changent ce que l'outil rend** (prises par le contrôleur du plan, au nom de « on doit
+être dans l'excellence », jamais pour gagner plus) :
+
+- **Les réglages par défaut n'ajoutent jamais d'argent.** Le secteur vaut **secteur 2** par défaut : le
+  secteur 1 aurait ouvert la MOP, la MSH, la MIC et la grille CCAM du secteur 1 à un médecin de secteur 2
+  non OPTAM (un indu) ; le plan 2 demandera le secteur la première fois qu'une ligne en dépend et le
+  retiendra. La relation au patient vaut « à préciser » : aucun code réservé au médecin traitant ne sort
+  sans réponse. De même le rang du patient à domicile.
+- **Jamais le mieux payé.** Deux cotations valides sortent toutes les deux (GL1 ou G + MSH, GL3 ou MPH,
+  COB ou G), ou passent par une question au médecin (urgence ou visite justifiée).
+- **Deux lectures d'un texte (principe M12)** : la ligne porte ce que toutes les lectures facturent ; ce
+  qu'une seule facture va dans « Ne pas ajouter », raison « Non ajoutée : voir « À vérifier » », avec les
+  deux lectures. Si rien n'est commun aux deux, « non couvert ».
+- **Non couverts faute de texte** : deux majorations de jour et de nuit au même moment (P4 : le dimanche
+  ou un pont, de nuit ; fréquent en garde, à trancher en priorité) ; la petite suture urgente (QZJA002 et
+  le modificateur M, P27) ; la visite justifiée en montagne la nuit ou le dimanche (P8).
+- Les autres décisions sont dans la carte (`outils/cotations/carte.md`, § 6 et § 8) et le journal du
+  contrôleur (`.superpowers/sdd/2026-12-07-cotations-base/progress.md`).
+
+**Les points contestés et leurs lectures** (la carte, § 6, avec les citations) — là où l'outil montre deux
+lectures au lieu de trancher :
+
+- **P2, la MOP du remplaçant** (NGAP p. 48, « en l'absence du médecin traitant ») : facturable (il voit le
+  patient en l'absence du médecin traitant), ou non (son activité « est assimilée à celle du médecin
+  remplacé », convention art. 10-4) ; et pour le patient de passage d'un autre médecin traitant. Secteur 1
+  seulement : en secteur 2 non OPTAM, aucune lecture ne la facture.
+- **P3, l'associé** (convention art. 18-3) : assimilé au médecin traitant pour le seul parcours de soins
+  (MOP et SNP permises), ou en tout (codes du médecin traitant ouverts). L'outil : G seul, MOP et SNP en
+  « Non ajoutée ».
+- **P7, MVR et MD** : la liste des cumuls de la MVR (NGAP p. 27) ne dit pas la MD ; la MD ne se cumule
+  pas avec les majorations des articles 14 et 14.1 (NGAP p. 29). MD en « Non ajoutée ».
+- **P11, « plus de 80 ans »** (GL, MOP, VL d) : dès le 80e anniversaire, ou à 81 ans. À 80 ans : la
+  ligne sans la GL, la GL en « Non ajoutée ».
+- **P12, GL3 ou MPH pour le dossier APA** : le mémo réserve la MPH au patient d'un autre médecin ou de
+  moins de 80 ans ; la convention l'ouvre sans condition d'âge (rang 1) : les deux, au choix du médecin,
+  à confirmer.
+- **P13 et P14, un acte de la CCAM avec la consultation** : tranché pour l'ECG ; pour deux actes sans
+  ECG, ou le frottis et la biopsie avec une consultation qui n'est pas de référence, les textes se taisent
+  ou se lisent de deux façons : non couvert.
+- **P20, le COB** : « à partir de 6 ans » (NGAP), « 6 à 18 ans » (mémo).
+- **P23, le patient qui choisit le médecin ce jour-là, adressé par le SAS** : SNP en « Non ajoutée ».
+- **P24, la visite justifiée de nuit demandée avant 19 h** : MD de jour, ou MHP sans MD : la visite
+  seule, les deux en « Non ajoutée ».
+- **P27, « seul l'acte le plus élevé »** : tranché pour les majorations de la NGAP (on compare la
+  consultation seule ; par analogie, à confirmer, pour CRx, VRx, MHP, MUT, MCU) ; contesté pour les
+  modificateurs de la CCAM (QZJA002 + M, non couvert).
+- **P15, l'arrondi d'un acte à 50 %** (texte muet) : aucun texte ne le décide ; le moteur arrondit au
+  centime, demi vers le haut (21,43 € × 50 % = 10,72 €) : un choix de l'outil, à recouper avec un logiciel
+  de facturation.
+- **À confirmer** (le texte répond, un document ou le propriétaire doit le confirmer) : P16 (la date des tarifs CCAM de
+  2026 ; la circulaire CIR-14/2025 le dira) ; P18 (pas d'indemnité forfaitaire de déplacement avec VG) ;
+  P22 (le remplaçant et les codes du médecin traitant : ouverts pour les patients du remplacé, avec un
+  « ? »).
+
+**Textes nouveaux.** La base porte des textes écrits pour l'outil (libellés des questions et des options,
+aides, raisons des lignes et de « Ne pas ajouter », questions de « À vérifier ») qu'aucune page n'affiche
+encore ; le moteur en ajoute un (« Aucun code ne reste sur la ligne : voir « Ne pas ajouter ». »). Le
+plan 2 les relira à l'affichage.
+
+**Le contrôle mensuel** (le 3 de chaque mois, procédure `outils/cotations/controle-mensuel.md`) : une
+session lit le Journal officiel depuis le dernier contrôle (archives de la DILA ; l'outil Légifrance de la
+session ne rend pas les décisions de l'UNCAM), lance `node outils/cotations/controle-sources.mjs` (documents
+présents inchangés, valeurs prévues échues, date de vérification de moins de 36 jours, base à jour des
+fiches ; en mai et juin, le rappel du comité d'alerte), et inscrit son passage au journal
+`outils/cotations/sources/controles.json`. Rien de nouveau : une pull request « Cotations : contrôle du
+<date> », que le propriétaire fusionne, et deux lignes de compte rendu. Du nouveau : rien n'est changé seul ; on lui dit
+quoi et quels documents d'ameli télécharger. Chaque entrée dit si la base est à jour (`baseAJour`) : la date de
+vérification de la base est la plus récente des dates des relevés et des contrôles sans nouvelle (base
+réassemblée) ; un mois sans nouvelle la relève, un contrôle qui trouve du nouveau ou un écart ne la bouge
+pas, puisque la base ne reflète pas encore ce qu'il a vu ; tant qu'une telle entrée est en attente (documents
+pas encore relevés), les suivantes restent « base inchangée », même un mois calme. Premier contrôle, le 13 décembre
+2026 : Journal officiel lu du 7 au 13 décembre, rien de nouveau ; base vérifiée le 13 décembre 2026.
+
+**Les contrôles** : `npm run test:cotations` (à chaque changement), `npm run test:cotations:lourd` (quand
+les fiches changent), `node outils/cotations/assembler.mjs --sec`, `node outils/cotations/controle-sources.mjs`.
+
+**Pour le plan 2** (décisions déjà prises) :
+
+- déduire le jour de la semaine et les jours fériés de la date de l'acte (sinon « du lundi au vendredi »
+  peut se répondre pour un dimanche) ;
+- demander le secteur la première fois qu'une ligne en dépend, et le retenir ;
+- ne pas afficher « l'outil ne couvre pas » pour un hors champ « coche l'un des deux » (deux actes
+  incompatibles cochés) ni pour un « non couvert » qui veut dire « rien à facturer de plus » ;
+- séparer, dans « À vérifier », les rappels (le motif de la MD, de la MDN…) des questions ouvertes, et
+  regrouper ceux qui disent la même chose (les IK) ;
+- afficher la ligne M rattachée à celle de son acte ; montrer le code de prestation (CCE de la MPH, MTX) ;
+- mesurer le poids de l'îlot (3,7 Mo en clair, 164 Ko compressée) et choisir avec la mesure : sortie
+  minifiée, relevés chargés à la demande, ou exclusions regroupées dans le moteur ;
+- corrections mineures reportées : le modificateur F de la CCAM entrerait en conflit avec la majoration F
+  de la NGAP (codes uniques) ; le contrôle « vraies ensemble » de l'assembleur ignore le statut « prévu » ;
+  la question de la zone de montagne s'affiche sur des visites où elle ne change rien (garde, MU, SAS
+  après 24 h hors médecin traitant) ; COB de 16 à 25 ans avec un acte, en deux cotations possibles ; les
+  mineurs de la relecture du code de la tâche 7, triés à la relecture finale de la branche ;
+- aucune page n'importe ni n'affiche la base avant que le propriétaire ait validé les 56 cas courants
+  (arrêt B) et que cette section le note ; le plan 2 ajoute à `verify-site.mjs` une garde qui échoue si une
+  page construite porte la base alors qu'un cas courant a `valideParMedecin` vide ;
+- `tcRegulee` (téléconsultation à la demande du régulateur) sans réponse présélectionnée : son défaut
+  « non » paie plus (TCG + MHP la nuit) ;
+- sept textes de règles écrivent un montant en toutes lettres, sans lien avec les tarifs de la base : un tarif
+  qui change ne les change pas ; les lier, ou les relire à chaque changement ;
+- un acte daté d'avant 2026 rend « non couvert » sans message (J2) : l'assistant le dit ;
+- avant toute valeur datée ou prévue nouvelle : tirer les dates des essais des périodes de la base, et
+  lire les montants attendus des contrôles par `tarifDe` (aujourd'hui des tarifs écrits dans les
+  contrôles) ;
+- un signal à l'écran quand la date de l'acte dépasse la date de vérification, ou qu'une valeur prévue a
+  passé sa date ;
+- mesurer sur téléphone la réactivité (INP) d'un calcul du moteur ;
+- P22 (le remplaçant et les codes du médecin traitant) à trancher par le propriétaire avec la validation
+  des cas (arrêt B) ;
+- les documents lourds dans le dépôt : les fichiers d'ameli et le Journal officiel authentifié y sont
+  (`outils/cotations/sources/documents/`, 21 Mo, le plus lourd 5,3 Mo) ; décider s'ils y restent à chaque
+  nouvelle version, ou si l'on ne garde que l'adresse et l'empreinte ;
+- `engines` (Node 22.18 ou plus) dans `package.json` : l'assembleur et les tests importent des `.ts` sans
+  outil.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

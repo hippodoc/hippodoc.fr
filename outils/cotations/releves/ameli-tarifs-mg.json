@@ -1,0 +1,420 @@
+{
+  "document": "ameli-tarifs-mg",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "ameli-tarifs-mg-p-2-g",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 2, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (les notes (1) et (2) sont à la page 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=2",
+      "extrait": "G : consultation pour le médecin généraliste ou spécialiste de médecine générale (1) | 30,00 | 36,00 | 36,00 | 36,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-24-notes-1-2",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 24, notes (1) et (2) des tableaux",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=24",
+      "extrait": "(1) Médecin en secteur à tarif opposable ou ayant adhéré à l’option pratique tarifaire maîtrisée ou pour les médecins en secteur à honoraires différents en cas de respect du tarif opposable. (2) Médecin secteur 2 non optam en cas de non respect du tarif opposable (avec dépassement)",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-24-note-4",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 24, note (4) des tableaux",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=24",
+      "extrait": "(4) La majoration F s’applique à partir du samedi midi uniquement pour les consultations réalisées par le médecin généraliste de garde au cabinet. La majoration s’applique à partir du samedi midi pour la visite à domicile justifiée des spécialistes.",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-2-vg",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 2, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (la note (1) est à la page 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=2",
+      "extrait": "VG : visite pour les médecins généralistes ou spécialiste de médecine générale (1) | 30,00 | 36,00 | 36,00 | 36,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-4-cod",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 4, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (la note (1) est à la page 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=4",
+      "extrait": "COD : examen obligatoire de l’enfant de 0 à moins de 6 ans pour les médecins généralistes (1) | 35,00 | 41,00 | 41,00 | 41,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-08"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-4-cob",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 4, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (la note (1) est à la page 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=4",
+      "extrait": "COB : examen obligatoire de l’enfant de 6 ans et plus pour les médecins généralistes (1) | 30,00 | 36,00 | 36,00 | 36,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-08"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-8-vl",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 8, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=8",
+      "extrait": "VL : consultation très complexe réalisée au domicile du patient (prévue à l’article 15.2.3 de la NGAP) | 60,00 | 72,00 | 72,00 | 72,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-8-vsp",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 8, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=8",
+      "extrait": "VSP : consultation très complexe réalisée au domicile du patient pour soins palliatifs par le médecin traitant (prévue à l’article 15.2.3 de la NGAP) | 60,00 | 72,00 | 72,00 | 72,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-21-22-md",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Pages 21 et 22 (la ligne passe d’une page à l’autre : « l’article 14.2 de la NGAP) » en haut de la page 22), tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=21",
+      "extrait": "MD : majoration de déplacement pour visite à domicile justifiée (prévue à l’article 14.2 de la NGAP) | 10,00 | 10,00 | 10,00 | 10,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-22-mdm",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 22, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=22",
+      "extrait": "MDM : majoration de déplacement pour visite à domicile justifiée en montagne | 15,00 | 15,00 | 15,00 | 15,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-23-mu",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 23, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=23",
+      "extrait": "MU : majoration d’urgence du médecin généraliste (prévue à l’article 14.1 de la NGAP) | 22,60 | 22,91 | 23,26 | 23,26",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-23-id",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 23, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=23",
+      "extrait": "ID : indemnité forfaitaire de déplacement pour des actes effectués à domicile autre que la visite pour le médecin généraliste (prévue à l’article 13 de la NGAP) | 3,50 | 3,85 | 4,20 | 4,20",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-23-ik",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 23, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=23",
+      "extrait": "IK : indemnité kilométrique en plaine (prévue à l’article 13 de la NGAP) | 0,61 | 0,75 | 0,80 | 0,80",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-23-ikm",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 23, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=23",
+      "extrait": "IKM : indemnité kilométrique en montagne (prévue à l’article 13 de la NGAP) | 1,00 | 1,20 | 1,30 | 1,30",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-6-te2",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 6, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=6",
+      "extrait": "TE2 : acte de téléexpertise d’un médecin ou d’une sage-femme sollicité par un autre professionnel de santé (prévu à l’article 14.9.4 de la NGAP) | 23,00 | 27,60 | 27,60 | 27,60",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-6-tcg",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 6, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=6",
+      "extrait": "TCG : acte de téléconsultation du médecin généraliste (1) | 25,00 | 29,60 | 29,60 | 29,60",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-08"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-7-rqd",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 7, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (tableau sans titre d’unité)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=7",
+      "extrait": "RQD : acte de demande d’une téléexpertise par un professionnel de santé auprès d’un médecin ou d’une sage-femme (prévue à l’article 14.9.6 de la NGAP) | 10 | 12 | 12 | 12",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-14-meg",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 14, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=14",
+      "extrait": "MEG : majoration enfant du médecin généraliste pour la prise en charge des enfants jusqu’à 6 ans (prévue à l’article 14.7 de la NGAP) | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-14-15-mop",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Pages 14 et 15 (la ligne passe d’une page à l’autre : « (prévue à l’article 15.2.5 de la NGAP) (6) » en haut de la page 15 ; la note (6) est à la page 24), tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=14",
+      "extrait": "MOP : majoration personnes âgées du médecin non traitant (prévue à l’article 15.2.5 de la NGAP) (6) | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-15-mcg",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 15, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (la note (1) est à la page 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=15",
+      "extrait": "MCG : majoration de coordination généraliste (1) | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-15-mut",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 15, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=15",
+      "extrait": "MUT : majoration d’urgence du médecin traitant pour adressage vers le médecin correspondant dans les 4 jours ouvrés | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-15-mcu",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 15, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=15",
+      "extrait": "MCU : majoration du médecin correspondant hors psychiatre sollicité par le médecin traitant dans les 4 jours ouvrés | 15,00 | 15,00 | 15,00 | 15,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-15-16-mic",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Pages 15 et 16 (la ligne passe d’une page à l’autre : « 15.5 de la NGAP) » en haut de la page 16), tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=15",
+      "extrait": "MIC : majoration pour une consultation longue et complexe par le médecin traitant d’un patient insuffisant cardiaque après hospitalisation pour décompensation cardiaque (prévue à l’article 15.5 de la NGAP) | 23,00 | 27,60 | 27,60 | 27,60",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-16-msh",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 16, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=16",
+      "extrait": "MSH : majoration pour la consultation de suivi de sortie d’hospitalisation de court séjour des patients à forte comorbidité par le médecin traitant (prévue à l’article 15.5-B de la NGAP) | 23,00 | 27,60 | 27,60 | 27,60",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-18-19-mis",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Pages 18 et 19 (la ligne passe d’une page à l’autre : « atteints de cancer… » et les montants en haut de la page 19), tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=18",
+      "extrait": "MIS : majoration pour consultation initiale d’information du patient et de mise en place d’une stratégie thérapeutique pour les patients atteints de cancer ou de pathologie neurologique grave ou neurodégénérative ou d’un trouble du neurodéveloppement | 30,00 | 30,00 | 30,00 | 30,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-19-piv",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 19, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=19",
+      "extrait": "PIV : majoration pour consultation initiale d’information et organisation de la prise en charge en cas d’infection par le VIH | 30,00 | 30,00 | 30,00 | 30,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-24-note-6",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 24, note (6) des tableaux",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=24",
+      "extrait": "(6) Médecin en secteur à tarif opposable ou ayant adhéré à l’option pratique tarifaire.",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-14-she",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 14, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=14",
+      "extrait": "SHE : majoration pour prise en charge du patient entre 19 h et 21 h sur demande de la régulation SAS en sus de la cotation SNP ou sur demande de la régulation médicale en sus de la MRT | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-14-mvr",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 14, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=14",
+      "extrait": "MVR : majoration visite rapide - médecin intervenant au domicile du patient dans les 24 heures suivant l'appel de la régulation du SAS | 10,00 | 10,00 | 10,00 | 10,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-14-mhp",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 14, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=14",
+      "extrait": "MHP : majoration hors urgence durant les horaires de PDSA (non cumulable avec les majorations de PDSA pour les actes régulés ou avec les majorations F, MN, MM pour les actes non régulés) | 5,00 | 5,00 | 5,00 | 5,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-15-mrt",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 15, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=15",
+      "extrait": "MRT : majoration du médecin traitant pour la consultation réalisée en urgence sur demande du centre de régulation médicale des urgences (prévue dans la convention médicale) | 15,00 | 15,00 | 15,00 | 15,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-22-mdn",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 22, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=22",
+      "extrait": "MDN : majoration de déplacement pour visite à domicile justifiée de nuit (prévue à l’article 14.2 de la NGAP) de 20 H 00 à 00 H 00 et de 06 H 00 à 08 H 00 | 45,00 | 45,00 | 45,00 | 45,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-22-mdi",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 22, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=22",
+      "extrait": "MDI : majoration de déplacement pour visite à domicile justifiée de nuit (prévue à l’article 14.2 de la NGAP) de 00 h 00 à 06 H 00 | 50,00 | 50,00 | 50,00 | 50,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-22-mdd",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 22, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=22",
+      "extrait": "MDD : majoration de déplacement pour visite à domicile justifiée de dimanche et jour férié prévue à l’article 14.2 de la NGAP) | 29,10 | 29,10 | 29,10 | 29,10",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-22-mn",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 22, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=22",
+      "extrait": "MN : majoration urgence de nuit de 20 H 00 à 00 H 00 et de 06 H 00 à 08 H 00 : pour les médecins généralistes et les pédiatres (prévue à l’article 14 de la NGAP) | 35,00 | 35,00 | 35,00 | 35,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-22-mm",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 22, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=22",
+      "extrait": "MM : majoration de urgence de nuit de 00 h 00 à 06 H 00 : pour les médecins généralistes et les pédiatres (prévue à l’article 14 de la NGAP) | 40,00 | 40,00 | 40,00 | 40,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-22-23-f",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Pages 22 et 23 (la ligne passe d’une page à l’autre : « (prévue à l’article 14 de la NGAP) » et les montants en haut de la page 23 ; la note (4) est à la page 24), tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=22",
+      "extrait": "F : majoration urgence de dimanche et jour férié (4) (prévue à l’article 14 de la NGAP) | 19,06 | 19,06 | 19,06 | 19,06",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-23-snp",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 23, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (la note (1) est à la page 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=23",
+      "extrait": "SNP : majoration pour la prise en charge par un médecin correspondant non médecin traitant pour un patient adressé par le médecin régulateur du service d'accès aux soins (SAS) pour une prise en charge dans les 48 heures (1) (prévue à l’article 14.1.3 de la NGAP) | 15,00 | 15,00 | 15,00 | 15,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-20-crn",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 20, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (le renvoi « (3) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. », p. 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=20",
+      "extrait": "CRN : majoration de permanence des soins spécifique de nuit 20 h-0 h/6 h-8 h en cas de consultation au cabinet dans le cadre de la régulation | 42,50 | 42,50 | 42,50 | (3)",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-20-21-vrn",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Pages 20 et 21 (la ligne passe d’une page à l’autre : « soins spécifique de nuit… » et les montants en haut de la page 21), tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (le renvoi « (3) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. », p. 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=20",
+      "extrait": "VRN : majoration de permanence des soins spécifique de nuit 20 h-0 h/6 h-8 h en cas de visite dans le cadre de la régulation | 52,50 | 52,50 | 52,50 | (3)",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-21-crm",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 21, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (le renvoi « (3) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. », p. 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=21",
+      "extrait": "CRM : majoration spécifique de permanence des soins de milieu de nuit 0 h - 6 h en cas de consultation au cabinet dans le cadre de la régulation | 51,50 | 51,50 | 51,50 | (3)",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-21-vrm",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 21, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (le renvoi « (3) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. », p. 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=21",
+      "extrait": "VRM : majoration spécifique de permanence des soins de milieu de nuit 0 h-6 h en cas de visite dans le cadre de la régulation | 66,00 | 66,00 | 66,00 | (3)",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-21-crd",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 21, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (le renvoi « (3) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. », p. 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=21",
+      "extrait": "CRD : majoration spécifique de permanence des soins de dimanche et jours fériés en cas de consultation au cabinet dans le cadre de la régulation | 26,50 | 26,50 | 26,50 | (3)",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-21-vrd",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 21, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (le renvoi « (3) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. », p. 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=21",
+      "extrait": "VRD : majoration spécifique de permanence des soins de dimanche et jours fériés en cas de visite dans le cadre de la régulation | 36,50 | 36,50 | 36,50 | (3)",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-21-crs",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 21, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (le renvoi « (3) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. », p. 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=21",
+      "extrait": "CRS : majoration spécifique de permanence des soins de samedi, lundi veille de jour férié et vendredi lendemain de jour férié en cas de consultation dans le cadre de la régulation | 26,50 | 26,50 | 26,50 | (3)",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-21-vrs",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 21, tableau « Majorations/indemnités », titre « Tarifs en euros au 1er janvier 2026 » (p. 13), colonnes (sans intitulé) | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte (le renvoi « (3) » de la colonne Mayotte : « Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte. », p. 24)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=21",
+      "extrait": "VRS : majoration spécifique de permanence des soins de samedi, lundi veille de jour férié et vendredi lendemain de jour férié en cas de visite dans le cadre de la régulation | 36,50 | 36,50 | 36,50 | (3)",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

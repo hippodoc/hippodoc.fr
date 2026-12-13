@@ -1,0 +1,15 @@
+{
+  "document": "exemple-texte-officiel",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "exemple-texte-officiel-art-30",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 30",
+      "adresse": "https://exemple.invalid/texte-officiel#article-30",
+      "extrait": "Article 30. Un article lu dans une autre version que celle du registre.",
+      "version": "2026-06-01",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "document": "exemple-a-fournir",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "exemple-a-fournir-p-1",
+      "document": "exemple-a-fournir",
+      "localisation": "Page 1",
+      "extrait": "L'enfant vu seul se signale.",
+      "version": "2026-01-15",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "cas-alternatives-statut-ok",
+    "titre": "Un cas à deux cotations, au statut « ok »",
+    "courant": false,
+    "negatif": false,
+    "reponses": { "dateActe": "2026-03-02", "lieu": "cabinet" },
+    "attendu": {
+      "statut": "ok",
+      "aVerifier": 1,
+      "alternatives": [
+        { "lignes": [{ "code": "A1", "montant": 30 }], "total": 30 },
+        { "lignes": [{ "code": "V1", "montant": 40 }], "total": 40 }
+      ]
+    },
+    "sources": ["exemple-texte-officiel-art-1"],
+    "valideParMedecin": null
+  }
+]

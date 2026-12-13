@@ -1,0 +1,15 @@
+{
+  "document": "ameli-memo-secteur-2",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "ameli-memo-secteur-2-p-1-lettre-cle-c",
+      "document": "ameli-memo-secteur-2",
+      "localisation": "Page 1, texte sous le titre",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=1",
+      "extrait": "Pour les médecins en secteur 2 non OPTAM facturant des dépassements, la lettre-clé C est utilisée depuis le 22 décembre 2024 par toutes les spécialités pour la facturation des consultations hormis les psychiatres et les neurologues qui doivent utiliser la lettre-clé CP.",
+      "version": "2026-01-01",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

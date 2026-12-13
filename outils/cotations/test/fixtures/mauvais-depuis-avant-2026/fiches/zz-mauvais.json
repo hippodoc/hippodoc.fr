@@ -1,0 +1,18 @@
+{
+  "regles": [
+    {
+      "id": "verification-2025",
+      "type": "verification",
+      "si": {
+        "q": "age",
+        "egal": "enfant"
+      },
+      "raison": "L'enfant est-il vu seul ?",
+      "depuis": "2025-12-22",
+      "statut": "en-vigueur",
+      "sources": [
+        "exemple-texte-officiel-art-3"
+      ]
+    }
+  ]
+}

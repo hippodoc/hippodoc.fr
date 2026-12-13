@@ -1,0 +1,18 @@
+{
+  "regles": [
+    {
+      "id": "verification-source-inconnue",
+      "type": "verification",
+      "si": {
+        "q": "age",
+        "egal": "enfant"
+      },
+      "raison": "L'enfant est-il vu seul ?",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "exemple-texte-officiel-art-99"
+      ]
+    }
+  ]
+}

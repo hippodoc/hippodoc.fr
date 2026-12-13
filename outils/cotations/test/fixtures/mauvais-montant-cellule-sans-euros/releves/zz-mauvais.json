@@ -1,0 +1,15 @@
+{
+  "document": "exemple-texte-officiel",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "exemple-texte-officiel-annexe-2-q21",
+      "document": "exemple-texte-officiel",
+      "localisation": "Annexe 2, tableau « Tarifs », colonnes Code | Libellé | Métropole",
+      "adresse": "https://exemple.invalid/texte-officiel#annexe-2",
+      "extrait": "Q21 | Demande d'avis fictive | 10",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

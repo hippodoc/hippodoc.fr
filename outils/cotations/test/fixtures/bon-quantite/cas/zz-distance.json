@@ -1,0 +1,53 @@
+[
+  {
+    "id": "domicile-sept-km",
+    "titre": "Visite à domicile, 7 km à l'aller : 10 km comptés",
+    "courant": true,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "region": "metropole",
+      "lieu": "domicile",
+      "age": "adulte",
+      "patient": "suivi",
+      "actes": [],
+      "distance": 7
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        { "code": "V1", "montant": 40 },
+        { "code": "IKX", "montant": 6.1 }
+      ],
+      "total": 46.1,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": ["exemple-texte-officiel-art-2", "exemple-texte-officiel-art-40", "exemple-texte-officiel-art-41"],
+    "valideParMedecin": null
+  },
+  {
+    "id": "domicile-deux-km",
+    "titre": "Visite à domicile, 2 km à l'aller : pas d'indemnité",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "region": "metropole",
+      "lieu": "domicile",
+      "age": "adulte",
+      "patient": "suivi",
+      "actes": [],
+      "distance": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [{ "code": "V1", "montant": 40 }],
+      "total": 40,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    },
+    "sources": ["exemple-texte-officiel-art-2", "exemple-texte-officiel-art-41"],
+    "valideParMedecin": null
+  }
+]

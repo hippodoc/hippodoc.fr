@@ -1,0 +1,412 @@
+[
+  {
+    "id": "n-hors-champ-coe-et-imt",
+    "regle": "hors-champ-coe-et-imt",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "age": "0-5",
+      "relation": "choisit",
+      "actes": [
+        "examen-enfant",
+        "imt"
+      ],
+      "examenEnfant": "coe-8j",
+      "imtAld": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "COE",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G",
+        "MEG",
+        "IMT"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-hors-champ-coe-et-mph",
+    "regle": "hors-champ-coe-et-mph",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "age": "0-5",
+      "relation": "a-preciser",
+      "actes": [
+        "examen-enfant",
+        "dossier"
+      ],
+      "examenEnfant": "coe-8j",
+      "dossier": "a-preciser"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "COE",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G",
+        "MEG"
+      ],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "n-hors-champ-gl1-et-gl3",
+    "regle": "hors-champ-gl1-et-gl3",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "age": "80",
+      "relation": "mt",
+      "actes": [
+        "apres-hospit",
+        "dossier"
+      ],
+      "hospitMotif": "insuffisance-cardiaque",
+      "hospitDelai": "30j",
+      "dossier": "a-preciser"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "GL1",
+        "MIC"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-hors-champ-imt-et-mph",
+    "regle": "hors-champ-imt-et-mph",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "age": "26-79",
+      "relation": "choisit",
+      "actes": [
+        "dossier",
+        "imt"
+      ],
+      "dossier": "mdph",
+      "imtAld": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MPH",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G",
+        "IMT",
+        "MCG"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-hors-champ-ccp-domicile",
+    "regle": "hors-champ-ccp-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "age": "0-5",
+      "actes": [
+        "ccp"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-coe-et-imt",
+    "regle": "hors-champ-coe-et-imt",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "0-5",
+      "relation": "choisit",
+      "actes": [
+        "examen-enfant",
+        "imt"
+      ],
+      "examenEnfant": "coe-8j",
+      "imtAld": true
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-coe-et-mph",
+    "regle": "hors-champ-coe-et-mph",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "0-5",
+      "actes": [
+        "examen-enfant",
+        "dossier"
+      ],
+      "examenEnfant": "coe-8j",
+      "dossier": "mdph"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-dossier-domicile",
+    "regle": "hors-champ-dossier-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "actes": [
+        "dossier"
+      ],
+      "dossier": "mdph"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-gl1-et-gl2",
+    "regle": "hors-champ-gl1-et-gl2",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "80",
+      "relation": "mt",
+      "actes": [
+        "apres-hospit",
+        "deprescription"
+      ],
+      "hospitMotif": "insuffisance-cardiaque",
+      "hospitDelai": "30j"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-gl1-et-gl3",
+    "regle": "hors-champ-gl1-et-gl3",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "80",
+      "relation": "mt",
+      "actes": [
+        "apres-hospit",
+        "dossier"
+      ],
+      "hospitMotif": "insuffisance-cardiaque",
+      "hospitDelai": "30j",
+      "dossier": "apa"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-hors-champ-gl2-domicile",
+    "regle": "hors-champ-gl2-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "age": "80",
+      "relation": "mt",
+      "actes": [
+        "deprescription"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-gl2-et-gl3",
+    "regle": "hors-champ-gl2-et-gl3",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "80",
+      "relation": "mt",
+      "actes": [
+        "deprescription",
+        "dossier"
+      ],
+      "dossier": "apa"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-hors-champ-imt-domicile",
+    "regle": "hors-champ-imt-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "relation": "choisit",
+      "actes": [
+        "imt"
+      ],
+      "imtAld": true
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-imt-et-mph",
+    "regle": "hors-champ-imt-et-mph",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "choisit",
+      "actes": [
+        "dossier",
+        "imt"
+      ],
+      "dossier": "mdph",
+      "imtAld": true
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-imt-teleconsultation",
+    "regle": "ne-pas-ajouter-imt-teleconsultation",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "actes": [
+        "imt"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-verification-gl2-associe",
+    "regle": "verification-gl2-associe",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "associe",
+      "actes": [
+        "deprescription"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "GL2"
+      ],
+      "aVerifier": 1
+    }
+  }
+]

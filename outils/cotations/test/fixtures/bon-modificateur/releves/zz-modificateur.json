@@ -1,0 +1,15 @@
+{
+  "document": "exemple-nomenclature",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "exemple-nomenclature-p-5-y",
+      "document": "exemple-nomenclature",
+      "localisation": "Page 5, annexe « Valeur monétaire des modificateurs », colonnes Code | Libellé | Valeur",
+      "adresse": "https://exemple.invalid/nomenclature.pdf#page=5",
+      "extrait": "Y | Modificateur fictif d'urgence | 26,88 €",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

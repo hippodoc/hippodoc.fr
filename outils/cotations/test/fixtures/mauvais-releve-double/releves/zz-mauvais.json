@@ -1,0 +1,15 @@
+{
+  "document": "exemple-texte-officiel",
+  "releveLe": "2026-12-07",
+  "releves": [
+    {
+      "id": "exemple-texte-officiel-art-1",
+      "document": "exemple-texte-officiel",
+      "localisation": "Article 1",
+      "adresse": "https://exemple.invalid/texte-officiel#article-1",
+      "extrait": "Article 1. Le même identifiant, un autre extrait.",
+      "version": "2025-12-01",
+      "releveLe": "2026-12-07"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "regles": [
+    {
+      "id": "exclusion-m1-t1",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "M1",
+      "retire": "ZZZZ901",
+      "raison": "L'acte ZZZZ901 ne se cumule pas avec M1",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "exemple-texte-officiel-art-4"
+      ]
+    }
+  ]
+}

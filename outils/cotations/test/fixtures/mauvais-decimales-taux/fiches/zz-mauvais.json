@@ -1,0 +1,26 @@
+{
+  "regles": [
+    {
+      "id": "association-tiers",
+      "type": "association",
+      "si": {
+        "tous": [
+          {
+            "ligne": "ZZZZ901"
+          },
+          {
+            "ligne": "ZZZZ902"
+          }
+        ]
+      },
+      "code": "ZZZZ901",
+      "taux": 0.3333333,
+      "raison": "Un taux trop fin",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "exemple-texte-officiel-art-5"
+      ]
+    }
+  ]
+}

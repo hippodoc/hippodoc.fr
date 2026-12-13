@@ -1,0 +1,19 @@
+[
+  {
+    "id": "outre-mer",
+    "titre": "Un cas",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet"
+    },
+    "attendu": {
+      "statut": "ok"
+    },
+    "sources": [
+      "exemple-texte-officiel-art-7"
+    ],
+    "valideParMedecin": null
+  }
+]

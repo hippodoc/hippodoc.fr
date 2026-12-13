@@ -1,0 +1,54 @@
+{
+  "codes": [
+    {
+      "code": "Y",
+      "nomenclature": "CCAM",
+      "libelle": "Modificateur fictif d'urgence",
+      "nature": "majoration",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 26.88,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "exemple-nomenclature-p-5-y"
+          ]
+        }
+      ],
+      "sources": [
+        "exemple-nomenclature-p-5-y"
+      ]
+    }
+  ],
+  "regles": [
+    {
+      "id": "ajout-y",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "t1"
+          },
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "age",
+            "egal": "adulte"
+          }
+        ]
+      },
+      "code": "Y",
+      "raison": "Modificateur fictif, sur l'acte",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "exemple-nomenclature-p-5-y"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "regles": [
+    {
+      "id": "association-sans-taux",
+      "type": "association",
+      "si": {
+        "tous": [
+          {
+            "ligne": "ZZZZ901"
+          },
+          {
+            "ligne": "ZZZZ902"
+          }
+        ]
+      },
+      "code": "ZZZZ902",
+      "codeAssociation": "2",
+      "raison": "Second acte technique de la séance",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "exemple-texte-officiel-art-5"
+      ]
+    }
+  ]
+}

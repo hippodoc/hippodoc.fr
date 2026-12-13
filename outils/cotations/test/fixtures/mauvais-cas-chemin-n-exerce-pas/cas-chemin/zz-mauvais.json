@@ -1,0 +1,31 @@
+[
+  {
+    "id": "p-verification-age-2026-07-01",
+    "regle": "verification-age-2026-07-01",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "age": "enfant"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "A1",
+          "montant": 30
+        },
+        {
+          "code": "M1",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [
+        "MT"
+      ],
+      "aVerifier": 1
+    }
+  }
+]

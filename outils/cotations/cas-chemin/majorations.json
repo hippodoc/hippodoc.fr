@@ -1,0 +1,1263 @@
+[
+  {
+    "id": "n-ajout-mcg",
+    "regle": "ajout-mcg",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "non",
+      "relation": "autre-mt",
+      "adresseParMt": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "n-ajout-mcg-soir",
+    "regle": "ajout-mcg-soir",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "non",
+      "relation": "autre-mt",
+      "adresseParMt": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "n-ajout-mcg-teleconsultation",
+    "regle": "ajout-mcg-teleconsultation",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "non",
+      "relation": "autre-mt",
+      "adresseParMt": false,
+      "tcParcours": "oriente"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-ajout-mcu-teleconsultation",
+    "regle": "ajout-mcu-teleconsultation",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "non",
+      "relation": "autre-mt",
+      "sollicite4j": false,
+      "tcParcours": "oriente"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-ajout-mic-domicile",
+    "regle": "ajout-mic-domicile",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "justifiee": true,
+      "age": "26-79",
+      "relation": "mt",
+      "actes": [
+        "apres-hospit"
+      ],
+      "hospitMotif": "insuffisance-cardiaque",
+      "hospitDelai": "45j",
+      "secteur": "s2",
+      "c2s": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [
+        "GL1",
+        "MIC"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "n-ajout-mop-teleconsultation",
+    "regle": "ajout-mop-teleconsultation",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "81-plus",
+      "relation": "sans-mt",
+      "tcParcours": "exception",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [
+        "MOP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-hors-champ-mcg-et-mcu",
+    "regle": "hors-champ-mcg-et-mcu",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "non",
+      "relation": "autre-mt",
+      "adresseParMt": true,
+      "sollicite4j": false,
+      "tcParcours": "a-preciser"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MCG",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "n-hors-champ-mis-piv-et-cob",
+    "regle": "hors-champ-mis-piv-et-cob",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "age": "6-15",
+      "actes": [
+        "examen-enfant",
+        "annonce"
+      ],
+      "examenEnfant": "autre",
+      "annonceMotif": "mis",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "COB",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MIS",
+        "G"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "n-hors-champ-mis-piv-et-gl1",
+    "regle": "hors-champ-mis-piv-et-gl1",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "age": "80",
+      "relation": "mt",
+      "actes": [
+        "apres-hospit",
+        "annonce"
+      ],
+      "hospitMotif": "autre",
+      "hospitDelai": "30j",
+      "annonceMotif": "mis",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MIS",
+        "GL1"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "n-hors-champ-mis-piv-et-gl3",
+    "regle": "hors-champ-mis-piv-et-gl3",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "age": "80",
+      "relation": "mt",
+      "actes": [
+        "dossier",
+        "annonce"
+      ],
+      "dossier": "apa",
+      "annonceMotif": "mis",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MPH",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "MIS",
+        "G",
+        "GL3"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-hors-champ-msh-mic-et-cob",
+    "regle": "hors-champ-msh-mic-et-cob",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "age": "6-15",
+      "relation": "mt",
+      "actes": [
+        "examen-enfant",
+        "apres-hospit"
+      ],
+      "examenEnfant": "autre",
+      "hospitMotif": "severe",
+      "hospitDelai": "30j",
+      "secteur": "s2",
+      "c2s": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "COB",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "G",
+        "GL1",
+        "MSH"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "n-hors-champ-msh-mic-et-gl3",
+    "regle": "hors-champ-msh-mic-et-gl3",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "age": "80",
+      "relation": "mt",
+      "actes": [
+        "apres-hospit",
+        "dossier"
+      ],
+      "hospitMotif": "insuffisance-cardiaque",
+      "hospitDelai": "2mois",
+      "dossier": "apa",
+      "secteur": "s2",
+      "c2s": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MPH",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "G",
+        "GL1",
+        "GL3",
+        "MIC"
+      ],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "n-ne-pas-ajouter-rqd-teleconsultation-hors-parcours",
+    "regle": "ne-pas-ajouter-rqd-teleconsultation-hors-parcours",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "autre-mt",
+      "tcParcours": "oriente",
+      "actes": [
+        "teleexpertise-demandee"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "RQD",
+          "montant": 10
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-ajout-gl1-sans-msh-mic",
+    "regle": "ajout-gl1-sans-msh-mic",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "80",
+      "relation": "mt",
+      "actes": [
+        "apres-hospit"
+      ],
+      "hospitMotif": "severe",
+      "hospitDelai": "30j"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "GL1",
+        "MSH"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-mcg-hors-plage",
+    "regle": "ajout-mcg-hors-plage",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "jour": "samedi-aprem",
+      "relation": "autre-mt",
+      "adresseParMt": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MCG",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-mcg-soir",
+    "regle": "ajout-mcg-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "relation": "autre-mt",
+      "adresseParMt": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MCG",
+          "montant": 5
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-ajout-mcg-soir-garde",
+    "regle": "ajout-mcg-soir-garde",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "garde": true,
+      "relation": "autre-mt",
+      "adresseParMt": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "CRN",
+          "montant": 42.5
+        },
+        {
+          "code": "MCG",
+          "montant": 5
+        }
+      ],
+      "total": 77.5,
+      "nePasAjouter": [
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-mcg-teleconsultation-hors-plage",
+    "regle": "ajout-mcg-teleconsultation-hors-plage",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "teleconsultation",
+      "jour": "samedi-aprem",
+      "relation": "autre-mt",
+      "adresseParMt": true,
+      "tcParcours": "oriente"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "MCG",
+          "montant": 5
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-ajout-mcg-teleconsultation-soir",
+    "regle": "ajout-mcg-teleconsultation-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "heure": "20-21",
+      "relation": "autre-mt",
+      "adresseParMt": true,
+      "tcParcours": "oriente"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "MCG",
+          "montant": 5
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [
+        "MN"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-mop-domicile-une-lecture",
+    "regle": "ajout-mop-domicile-une-lecture",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "age": "80",
+      "relation": "associe",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MOP"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-mop-teleconsultation-une-lecture",
+    "regle": "ajout-mop-teleconsultation-une-lecture",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "age": "80",
+      "relation": "associe",
+      "tcParcours": "oriente",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [
+        "MOP"
+      ],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-ajout-mut-hors-plage",
+    "regle": "ajout-mut-hors-plage",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "jour": "samedi-aprem",
+      "relation": "mt",
+      "actes": [
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MUT",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-ajout-rqd-teleconsultation-parcours",
+    "regle": "ajout-rqd-teleconsultation-parcours",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "tcParcours": "oriente",
+      "actes": [
+        "teleexpertise-demandee"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "RQD",
+          "montant": 10
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [],
+      "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-hors-champ-mis-piv-et-cob",
+    "regle": "hors-champ-mis-piv-et-cob",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "6-15",
+      "actes": [
+        "examen-enfant",
+        "annonce"
+      ],
+      "examenEnfant": "autre",
+      "annonceMotif": "mis",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-mis-piv-et-cod",
+    "regle": "hors-champ-mis-piv-et-cod",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "0-5",
+      "actes": [
+        "examen-enfant",
+        "annonce"
+      ],
+      "examenEnfant": "autre",
+      "annonceMotif": "mis",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-mis-piv-et-coe",
+    "regle": "hors-champ-mis-piv-et-coe",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "0-5",
+      "actes": [
+        "examen-enfant",
+        "annonce"
+      ],
+      "examenEnfant": "coe-8j",
+      "annonceMotif": "mis",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-mis-piv-et-gl1",
+    "regle": "hors-champ-mis-piv-et-gl1",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "80",
+      "relation": "mt",
+      "actes": [
+        "apres-hospit",
+        "annonce"
+      ],
+      "hospitMotif": "autre",
+      "hospitDelai": "30j",
+      "annonceMotif": "mis",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-mis-piv-et-gl2",
+    "regle": "hors-champ-mis-piv-et-gl2",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "80",
+      "relation": "mt",
+      "actes": [
+        "deprescription",
+        "annonce"
+      ],
+      "annonceMotif": "mis",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-mis-piv-et-gl3",
+    "regle": "hors-champ-mis-piv-et-gl3",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "80",
+      "relation": "mt",
+      "actes": [
+        "dossier",
+        "annonce"
+      ],
+      "dossier": "apa",
+      "annonceMotif": "mis",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-msh-mic-et-cob",
+    "regle": "hors-champ-msh-mic-et-cob",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "6-15",
+      "relation": "mt",
+      "actes": [
+        "examen-enfant",
+        "apres-hospit"
+      ],
+      "examenEnfant": "autre",
+      "hospitMotif": "severe",
+      "hospitDelai": "30j",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-msh-mic-et-cod",
+    "regle": "hors-champ-msh-mic-et-cod",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "0-5",
+      "relation": "mt",
+      "actes": [
+        "examen-enfant",
+        "apres-hospit"
+      ],
+      "examenEnfant": "autre",
+      "hospitMotif": "severe",
+      "hospitDelai": "30j",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-msh-mic-et-coe",
+    "regle": "hors-champ-msh-mic-et-coe",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "0-5",
+      "relation": "mt",
+      "actes": [
+        "examen-enfant",
+        "apres-hospit"
+      ],
+      "examenEnfant": "coe-8j",
+      "hospitMotif": "severe",
+      "hospitDelai": "30j",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-msh-mic-et-gl2",
+    "regle": "hors-champ-msh-mic-et-gl2",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "80",
+      "relation": "mt",
+      "actes": [
+        "apres-hospit",
+        "deprescription"
+      ],
+      "hospitMotif": "insuffisance-cardiaque",
+      "hospitDelai": "2mois",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-msh-mic-et-gl3",
+    "regle": "hors-champ-msh-mic-et-gl3",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "80",
+      "relation": "mt",
+      "actes": [
+        "apres-hospit",
+        "dossier"
+      ],
+      "hospitMotif": "insuffisance-cardiaque",
+      "hospitDelai": "2mois",
+      "dossier": "apa",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-mis-teleconsultation",
+    "regle": "ne-pas-ajouter-mis-teleconsultation",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "actes": [
+        "annonce"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-mut-garde",
+    "regle": "ne-pas-ajouter-mut-garde",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "jour": "samedi-aprem",
+      "garde": true,
+      "relation": "mt",
+      "actes": [
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "CRS",
+          "montant": 26.5
+        }
+      ],
+      "total": 56.5,
+      "nePasAjouter": [
+        "F",
+        "MHP",
+        "MUT"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-piv-domicile",
+    "regle": "ne-pas-ajouter-piv-domicile",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "actes": [
+        "annonce"
+      ],
+      "annonceMotif": "piv"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "PIV"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-rqd-famille-au-dela",
+    "regle": "ne-pas-ajouter-rqd-famille-au-dela",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "famille-au-dela",
+      "actes": [
+        "teleexpertise-demandee"
+      ]
+    },
+    "attendu": {
+      "statut": "non-couvert",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [
+        "G",
+        "RQD"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-verification-msh-mic-associe",
+    "regle": "verification-msh-mic-associe",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "associe",
+      "actes": [
+        "apres-hospit"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "GL1"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-verification-msh-mic-avec-mis-piv",
+    "regle": "verification-msh-mic-avec-mis-piv",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "mt",
+      "actes": [
+        "apres-hospit",
+        "annonce"
+      ],
+      "hospitMotif": "severe",
+      "hospitDelai": "30j",
+      "annonceMotif": "mis",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MIS",
+          "montant": 30
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "MSH",
+        "GL1"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-verification-msh-mic-teleconsultation",
+    "regle": "verification-msh-mic-teleconsultation",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "relation": "mt",
+      "actes": [
+        "apres-hospit"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-verification-mut-associe",
+    "regle": "verification-mut-associe",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "associe",
+      "actes": [
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-verification-precise-annonce",
+    "regle": "verification-precise-annonce",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "annonce"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  }
+]

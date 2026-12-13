@@ -1,0 +1,46 @@
+[
+  {
+    "id": "exemple-texte-officiel",
+    "titre": "Texte officiel fictif (essai de l'assembleur : aucun de ces codes ni tarifs n'existe)",
+    "emetteur": "Aucun : document fictif",
+    "rang": 1,
+    "adresse": "https://exemple.invalid/texte-officiel",
+    "version": "2025-12-01",
+    "empreinte": null,
+    "fichier": null,
+    "statut": "texte-en-ligne"
+  },
+  {
+    "id": "exemple-nomenclature",
+    "titre": "Nomenclature fictive (essai de l'assembleur)",
+    "emetteur": "Aucun : document fictif",
+    "rang": 2,
+    "adresse": "https://exemple.invalid/nomenclature.pdf",
+    "version": "2026-11-16",
+    "empreinte": "0000000000000000000000000000000000000000000000000000000000000000",
+    "fichier": "documents/exemple-nomenclature.pdf",
+    "statut": "present"
+  },
+  {
+    "id": "exemple-a-fournir",
+    "titre": "Circulaire fictive, pas encore fournie (essai de l'assembleur)",
+    "emetteur": "Aucun : document fictif",
+    "rang": 3,
+    "adresse": "https://exemple.invalid/circulaire",
+    "version": "a-preciser",
+    "empreinte": null,
+    "fichier": null,
+    "statut": "a-fournir"
+  },
+  {
+    "id": "exemple-recoupement",
+    "titre": "Présentation fictive, pour recoupement seulement (essai de l'assembleur)",
+    "emetteur": "Aucun : document fictif",
+    "rang": 4,
+    "adresse": "https://exemple.invalid/presentation",
+    "version": "a-preciser",
+    "empreinte": null,
+    "fichier": null,
+    "statut": "texte-en-ligne"
+  }
+]

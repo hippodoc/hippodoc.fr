@@ -1,0 +1,72 @@
+{
+  "questions": [
+    { "id": "dateActe", "libelle": "Date de l'acte", "type": "date", "defaut": "", "sources": [] },
+    {
+      "id": "region",
+      "libelle": "Où exerces-tu ?",
+      "type": "choix",
+      "options": [
+        { "valeur": "metropole", "libelle": "Métropole" },
+        { "valeur": "outre-mer", "libelle": "Outre-mer" }
+      ],
+      "defaut": "metropole",
+      "sources": ["exemple-texte-officiel-art-7"]
+    },
+    {
+      "id": "lieu",
+      "libelle": "Où a lieu l'acte ?",
+      "type": "choix",
+      "options": [
+        { "valeur": "cabinet", "libelle": "Au cabinet" },
+        { "valeur": "domicile", "libelle": "À domicile" }
+      ],
+      "defaut": "cabinet",
+      "sources": ["exemple-texte-officiel-art-1", "exemple-texte-officiel-art-2"]
+    },
+    {
+      "id": "age",
+      "libelle": "Le patient",
+      "type": "choix",
+      "options": [
+        { "valeur": "adulte", "libelle": "Six ans ou plus" },
+        { "valeur": "enfant", "libelle": "Moins de six ans" }
+      ],
+      "defaut": "adulte",
+      "aide": "L'âge le jour de l'acte.",
+      "sources": ["exemple-texte-officiel-art-3"]
+    },
+    {
+      "id": "patient",
+      "libelle": "Ce patient est…",
+      "type": "choix",
+      "options": [
+        { "valeur": "remplace", "libelle": "Du médecin remplacé" },
+        { "valeur": "suivi", "libelle": "Suivi au cabinet" }
+      ],
+      "defaut": "remplace",
+      "sources": ["exemple-texte-officiel-art-6"]
+    },
+    {
+      "id": "actes",
+      "libelle": "Actes techniques",
+      "type": "actes",
+      "options": [
+        { "valeur": "t1", "libelle": "Acte technique fictif 1" },
+        { "valeur": "t2", "libelle": "Acte technique fictif 2" }
+      ],
+      "defaut": [],
+      "sources": []
+    },
+    {
+      "id": "secteur",
+      "libelle": "Secteur du médecin remplacé",
+      "type": "choix",
+      "options": [
+        { "valeur": "s1", "libelle": "Secteur 1" },
+        { "valeur": "s2", "libelle": "Secteur 2" }
+      ],
+      "defaut": "s1",
+      "sources": ["exemple-texte-officiel-art-2"]
+    }
+  ]
+}

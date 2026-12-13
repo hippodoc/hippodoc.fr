@@ -1,0 +1,15 @@
+{
+  "document": "exemple-nomenclature",
+  "releveLe": "2026-12-06",
+  "releves": [
+    {
+      "id": "exemple-nomenclature-p-9",
+      "document": "exemple-nomenclature",
+      "localisation": "Page 9",
+      "adresse": "https://exemple.invalid/nomenclature.pdf#page=9",
+      "extrait": "a) \u0007Une espace que la couche de texte code par un caractère de contrôle.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-06"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "questions": [
+    {
+      "id": "distance",
+      "libelle": "Distance de ton cabinet au domicile du patient, à l'aller (km)",
+      "type": "nombre",
+      "min": 0,
+      "max": 300,
+      "defaut": 0,
+      "sources": [
+        "exemple-texte-officiel-art-41"
+      ]
+    }
+  ],
+  "codes": [
+    {
+      "code": "IKX",
+      "nomenclature": "NGAP",
+      "libelle": "Indemnité de déplacement fictive",
+      "nature": "indemnite",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 0.61,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "exemple-texte-officiel-art-40"
+          ]
+        }
+      ],
+      "sources": [
+        "exemple-texte-officiel-art-40"
+      ]
+    }
+  ],
+  "regles": [
+    {
+      "id": "ajout-ikx-aller-retour",
+      "type": "ajout",
+      "si": {
+        "q": "lieu",
+        "egal": "domicile"
+      },
+      "code": "IKX",
+      "quantite": {
+        "q": "distance",
+        "moins": 2,
+        "allerRetour": true
+      },
+      "raison": "Déplacement au-delà de 2 km",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "exemple-texte-officiel-art-40",
+        "exemple-texte-officiel-art-41"
+      ]
+    },
+    {
+      "id": "ajout-ikx-a-pied",
+      "type": "ajout",
+      "si": {
+        "q": "lieu",
+        "egal": "domicile"
+      },
+      "code": "IKX",
+      "quantite": {
+        "q": "distance",
+        "moins": 2,
+        "allerRetour": false
+      },
+      "raison": "Déplacement au-delà de 2 km",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "exemple-texte-officiel-art-40",
+        "exemple-texte-officiel-art-42"
+      ]
+    }
+  ]
+}
