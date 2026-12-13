@@ -378,3 +378,63 @@ test('T4c : la ligne M se range sous l\'acte au code d\'association 1, les actes
   const sansAssoc: Resultat = { ...fait, lignes: fait.lignes.map((l) => ({ ...l, saisie: { ...l.saisie, association: undefined } })) };
   assert.equal(presenter(MOTEUR, sansAssoc).lignes.find((l) => l.code === 'M')?.rattacheeA, 'QZJA017');
 });
+
+// ——— Plan 3, tâche 1 ———
+
+test('ce que chaque préfixe attrape, règle par règle : une règle nouvelle sous un préfixe large se relit avant de passer', () => {
+  // Un rappel ne s'affiche pas comme une question, un « coche » ne dit pas « Cas non couvert » : un préfixe large
+  // (`hors-champ-gl1-et-`, `hors-champ-samedi-`…) range d'office toute règle nouvelle qui commence comme lui.
+  const attrapees = (prefixes: readonly string[], type: string) =>
+    Object.fromEntries(prefixes.map((p) => [p, MOTEUR.regles.filter((r) => r.type === type && r.id.startsWith(p)).map((r) => r.id).sort()]));
+  assert.deepEqual(attrapees(PREFIXES_RAPPEL, 'verification'), {
+    'verification-md-motif': ['verification-md-motif', 'verification-md-motif-heures'],
+    'verification-ik-distance': ['verification-ik-distance'],
+    'verification-garde-regulee': ['verification-garde-regulee'],
+    'verification-coe-maternite': ['verification-coe-maternite'],
+    'verification-mph-deux-medecins-traitants': ['verification-mph-deux-medecins-traitants'],
+    'verification-ccp-anonymat': ['verification-ccp-anonymat'],
+    'verification-arrondi-demi-tarif': ['verification-arrondi-demi-tarif'],
+  });
+  assert.deepEqual(attrapees(PREFIXES_COCHE_UN_SEUL, 'hors-champ'), {
+    'hors-champ-coe-et-': ['hors-champ-coe-et-imt', 'hors-champ-coe-et-mph'],
+    'hors-champ-gl1-et-': ['hors-champ-gl1-et-gl2', 'hors-champ-gl1-et-gl3', 'hors-champ-gl1-et-mph'],
+    'hors-champ-gl2-et-': ['hors-champ-gl2-et-gl3', 'hors-champ-gl2-et-mph'],
+    'hors-champ-imt-et-mph': ['hors-champ-imt-et-mph'],
+    'hors-champ-te2-et-rqd': ['hors-champ-te2-et-rqd'],
+    'hors-champ-vl-et-vsp': ['hors-champ-vl-et-vsp'],
+    'hors-champ-sans-patient-sans-acte': ['hors-champ-sans-patient-sans-acte'],
+    'hors-champ-samedi-': ['hors-champ-samedi-apres-midi-matin', 'hors-champ-samedi-matin-soir'],
+    'hors-champ-ecg-articulaire-a-preciser': ['hors-champ-ecg-articulaire-a-preciser'],
+    'hors-champ-ecg-diu-a-preciser': ['hors-champ-ecg-diu-a-preciser'],
+    'hors-champ-ecg-implant-a-preciser': ['hors-champ-ecg-implant-a-preciser'],
+    'hors-champ-ecg-suture-a-preciser': ['hors-champ-ecg-suture-a-preciser'],
+  });
+  // Un préfixe ne vise que son type : aucune règle d'un autre type ne commence comme lui.
+  for (const p of PREFIXES_RAPPEL) assert.deepEqual(MOTEUR.regles.filter((r) => r.type !== 'verification' && r.id.startsWith(p)).map((r) => r.id), []);
+  for (const p of PREFIXES_COCHE_UN_SEUL) assert.deepEqual(MOTEUR.regles.filter((r) => r.type !== 'hors-champ' && r.id.startsWith(p)).map((r) => r.id), []);
+});
+
+test('« Ne pas ajouter » : après les actes, une majoration « due dans aucune lecture » passe après celles qu’une lecture facture (la MHP après la MN de nuit)', () => {
+  // Ponction du genou à domicile, premier patient, appelé en urgence la nuit (de 20 h à 21 h, un jour de pont) : l'acte
+  // seul ; la visite, la MN et l'ID « Non ajoutées » (une lecture les facture), la MHP « due dans aucune lecture » (la MN l'exclut).
+  const r: Reponses = {
+    dateActe: '2026-07-01', territoire: 'metropole', lieu: 'domicile', rangDomicile: 'premier', jour: 'pont', heure: '20-21', garde: false, adresse: 'sas',
+    sas24h: true, urgence: true, justifiee: false, mu: true, zoneMontagne: 'les-deux', appel19h7h: true, age: '16-25', relation: 'autre-mt',
+    actes: ['articulaire'], articulaireGeste: 'ponction', articulaireSiege: 'membre-inferieur', memeAgglomeration: false, distanceAller: 0, secteur: 's1',
+  };
+  const x = coter(BASE, r);
+  assert.deepEqual(x.lignes.map((l) => l.code), ['NZHB002']);
+  assert.deepEqual(x.nePasAjouter.map((n) => n.code), ['MHP', 'ID', 'MN', 'VG'], 'l’ordre du moteur (priorité des règles qui retirent)');
+  const a = presenter(MOTEUR, x);
+  assert.deepEqual(a.nePasAjouter.map((n) => n.code), ['VG', 'ID', 'MN']);
+  // Sur tous les cas : jamais un « dû dans aucune lecture » montré devant une majoration ou une indemnité qu'une lecture facture.
+  const fautes: string[] = [];
+  const voir = (id: string, res: Resultat) => {
+    const montres = presenter(MOTEUR, res).nePasAjouter;
+    const i = montres.findIndex((n) => /^Due dans aucune lecture/.test(n.raison));
+    if (i >= 0 && montres.slice(i).some((n) => !/^Due dans aucune lecture/.test(n.raison) && NATURE.get(n.code) !== 'acte')) fautes.push(id);
+    res.alternatives.forEach((y) => voir(`${id} (alternative)`, y));
+  };
+  for (const c of CAS) voir(c.id, coter(BASE, c.reponses));
+  assert.deepEqual(fautes, []);
+});

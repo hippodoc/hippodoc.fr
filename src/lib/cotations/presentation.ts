@@ -99,7 +99,9 @@ export const PREFIXES_COCHE_UN_SEUL: readonly string[] = [
 
 /**
  * « Ne pas ajouter » : trois codes au plus (conception, § 6), ceux qu'on ajouterait de bonne foi : les actes
- * d'abord (une consultation, un acte fait), puis majorations et indemnités, chacun dans l'ordre du moteur.
+ * d'abord (une consultation, un acte fait), puis majorations et indemnités, chacun dans l'ordre du moteur ; parmi
+ * celles-ci, un code « dû dans aucune lecture » passe après ceux qu'une lecture facture (plan 3, tâche 1 : la MHP
+ * que la MN exclut ne passe plus devant la MN de nuit, « Non ajoutée : voir « À vérifier » »).
  */
 export const NE_PAS_AJOUTER_MAX = 3;
 
@@ -238,10 +240,17 @@ const AUCUNE_COTATION = "Aucune cotation de l'outil ne correspond à ces répons
 const AUCUNE_LIGNE = 'Aucun code ne reste sur la ligne : voir « Ne pas ajouter ».';
 const sansTarif = (code: string) => `${code} n'a pas de tarif en vigueur à la date de l'acte.`;
 
-/** Les actes d'abord, puis le reste ; l'ordre du moteur dans chaque groupe (tri stable). */
-function actesDAbord<T extends { code: string }>(base: BaseAffichee, liste: T[]): T[] {
+/** Le début de la raison d'un code qu'aucune lecture ne facture (« Due dans aucune lecture : la MN l'exclut »). */
+const DUE_DANS_AUCUNE = /^Due dans aucune lecture/;
+
+/**
+ * Les actes d'abord, puis le reste, les codes « dus dans aucune lecture » en dernier ; l'ordre du moteur dans
+ * chaque groupe (tri stable).
+ */
+function actesDAbord<T extends { code: string; raison: string }>(base: BaseAffichee, liste: T[]): T[] {
   const estActe = (c: string) => base.codes.find((x) => x.code === c)?.nature === 'acte';
-  return [...liste.filter((n) => estActe(n.code)), ...liste.filter((n) => !estActe(n.code))];
+  const autres = liste.filter((n) => !estActe(n.code));
+  return [...liste.filter((n) => estActe(n.code)), ...autres.filter((n) => !DUE_DANS_AUCUNE.test(n.raison)), ...autres.filter((n) => DUE_DANS_AUCUNE.test(n.raison))];
 }
 
 /** Le résultat du moteur, prêt à afficher. Ne jette pas : tout résultat du moteur a un état et une phrase. */
