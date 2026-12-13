@@ -18072,6 +18072,25 @@ outils/cotations/assembler.mjs --sec` ; `verify-site.mjs`, garde fermée (« cot
 absente du build) et en aperçu (« cotations : publication », les contrôles du moyeu et des pages d'actes,
 « cotations : exemples »).
 
+### 9.ix /ig : un grand module « Outils gratuits » à la place des déclarations (13 décembre 2026)
+
+Demande du propriétaire : à la place de la case du guide des déclarations, un grand module qui mène à
+`/outils`. Contenu nouveau (à relire par le propriétaire).
+
+- Le module « Tes déclarations, case par case » (`ig_declarations`, vers `/guide-declarations`) est
+  retiré : la série PostHog `ig_declarations` s'arrête. À sa place, `m-outils`, un seul lien vers
+  `/outils` (`data-ph="ig_outils"`, nouvelle série) : « Outils gratuits », « N outils pour ton
+  exercice » (N = `OUTILS_EN_LIGNE.length`, 6 au 13 décembre 2026), puis en étiquettes, sans lien,
+  les outils en ligne qui n'ont pas leur propre module sur la page, dans l'ordre de `/outils`
+  (Cotations, Licence de remplacement, Guide des déclarations, Calculette fiscale), et « Tous les
+  outils ». Tout se tire du registre `src/data/outils.ts` : un outil mis en ligne y entre seul.
+- Grille : le module prend toute la largeur au téléphone, deux colonnes sur quatre à partir de
+  700 px (à droite de l'article, sous simulateur et guide). Ryan, resté seul sur sa rangée, passe
+  sur toute la largeur au téléphone (portrait à gauche) et à côté du blog à partir de 700 px ;
+  l'essai prend la dernière rangée entière à partir de 700 px.
+- Preuve : build (124 pages) et `verify-site.mjs` passent ; seule `/ig` change.
+
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

@@ -9,7 +9,7 @@
  * et la troisième vague, coupée aux genoux. Sous la surface, l'eau profonde, où
  * remontent des bulles, et une grille de modules de tailles différentes :
  * l'article en grand (« Tu viens du carrousel ? » : la version longue), puis
- * simulateur, guide, blog, déclarations, Ryan, et l'essai en dernier, seule
+ * simulateur, guide, outils gratuits, blog, Ryan, et l'essai en dernier, seule
  * mention des 30 jours et seul bouton jaune (pas de « pub forcée » en tête).
  *
  * - noindex, hors sitemap (astro.config.mjs), sans l'en-tête ni le pied du site
@@ -30,6 +30,7 @@ import { APP_URL, CALENDLY_URL, SOCIALS } from '@/lib/site';
 import { byNewest } from '@/lib/blog-sort';
 import { resolveCover, srcsetAffiche } from '@/lib/blog-covers';
 import { GUIDE_REMPLACANT } from '@/lib/guide-remplacant';
+import { OUTILS_EN_LIGNE } from '@/data/outils';
 import { nouer, echapper } from '@/lib/typo';
 import selfie from '@/assets/partage/mascotte-f-selfie.webp';
 import portraitRyan from '@/assets/founders/ryan-goburdhun.jpeg';
@@ -65,6 +66,11 @@ const nbArticles = articles.length;
 const minutes = dernier.data.readTime.replace(/\s*min.*$/, '');
 
 const fleche = '<svg class="fl" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+
+/* Le module des outils (§ 9.ix) : un seul lien, vers /outils. En vitrine, les outils en
+   ligne qui n'ont pas leur propre module sur la page, dans l'ordre de /outils. */
+const nbOutils = OUTILS_EN_LIGNE.length;
+const vitrine = OUTILS_EN_LIGNE.filter((o) => o.id !== 'simulateur' && o.id !== 'guide-remplacant');
 
 const portrait = await getImage({ src: portraitRyan, format: 'webp', width: 112 });
 
@@ -149,11 +155,12 @@ const portrait = await getImage({ src: portraitRyan, format: 'webp', width: 112 
             </a>
           </li>
 
-          <li class="m m-decl" style="--i: 4">
-            <a href="/guide-declarations" data-ph="ig_declarations">
-              <span class="cases" aria-hidden="true"><span>2035</span><span>2042-C PRO</span><span>DSFU</span></span>
-              <span class="m-titre">Tes déclarations, case par case</span>
-              <span class="m-pied">Le guide<Fragment set:html={fleche} /></span>
+          <li class="m m-outils" style="--i: 4">
+            <a href="/outils" data-ph="ig_outils">
+              <span class="m-sur">Outils gratuits</span>
+              <span class="m-titre">{nbOutils} outils pour ton exercice</span>
+              <span class="cases" aria-hidden="true">{vitrine.map((o) => <span>{o.titre}</span>)}</span>
+              <span class="m-pied">Tous les outils<Fragment set:html={fleche} /></span>
             </a>
           </li>
 
@@ -290,14 +297,17 @@ const portrait = await getImage({ src: portraitRyan, format: 'webp', width: 112 
   .m-blog > a:hover .eventail img:nth-child(3) { rotate: 16deg; translate: 36px 2px; }
   .m-blog .m-pied { margin-top: 0; }
 
-  /* Les déclarations : les trois formulaires en étiquettes. */
-  .cases { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-  .cases span { padding: 3px 8px; border-radius: 8px; background: var(--sky); color: var(--brand); font-size: 0.75rem; font-weight: var(--tb); line-height: 1.35; white-space: nowrap; }
-  .m-decl > a { min-height: 168px; }
+  /* Les outils gratuits : un seul lien vers /outils, les outils en étiquettes. */
+  .m-outils { grid-column: 1 / -1; }
+  .m-outils > a { min-height: 150px; }
+  .cases { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .cases span { padding: 4px 10px; border-radius: 8px; background: var(--sky); color: var(--brand); font-size: 0.8125rem; font-weight: var(--tb); line-height: 1.35; white-space: nowrap; }
 
-  /* Ryan : son portrait. */
-  .portrait { width: 56px; height: 56px; margin-bottom: 8px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--sky); }
-  .m-ryan > a { min-height: 168px; background: var(--sand); }
+  /* Ryan : son portrait, à gauche, sur toute la largeur. */
+  .portrait { position: absolute; left: 16px; top: 50%; width: 56px; height: 56px; translate: 0 -50%; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--sky); }
+  .m-ryan { grid-column: 1 / -1; }
+  .m-ryan > a { min-height: 96px; padding-left: 90px; justify-content: center; background: var(--sand); }
+  .m-ryan .m-pied { margin-top: 0; }
 
   /* L'essai : le seul bouton jaune, une seule mention des 30 jours. */
   .m-essai { grid-column: 1 / -1; }
@@ -348,8 +358,10 @@ const portrait = await getImage({ src: portraitRyan, format: 'webp', width: 112 
     .m-article .m-titre { font-size: 2rem; max-width: 11em; }
     .m-article .m-texte { max-width: calc(100% - 170px); font-size: 0.96875rem; }
     .affiche { width: 150px; right: 26px; bottom: 28px; }
+    .m-outils { grid-column: 3 / 5; }
     .m-blog { grid-column: 1 / 3; }
-    .m-essai { grid-column: 3 / 5; }
+    .m-ryan { grid-column: 3 / 5; }
+    .m-essai { grid-column: 1 / -1; }
     .m-titre { font-size: 1.25rem; }
   }
 
