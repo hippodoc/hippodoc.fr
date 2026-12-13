@@ -17522,8 +17522,8 @@ pas arrivées ; un désaccord se réglera sur le texte, puis dans les fiches et 
 - **Non couverts faute de texte** : deux majorations de jour et de nuit au même moment (P4 : le dimanche
   ou un pont, de nuit ; fréquent en garde, à trancher en priorité) ; la petite suture urgente (QZJA002 et
   le modificateur M, P27) ; la visite justifiée en montagne la nuit ou le dimanche (P8).
-- Les autres décisions sont dans la carte (`outils/cotations/carte.md`, § 6 et § 8) et le journal du
-  contrôleur (`.superpowers/sdd/2026-12-07-cotations-base/progress.md`).
+- Les autres décisions sont dans la carte (`outils/cotations/carte.md`, § 6 et § 8) et dans
+  `docs/cotations/decisions-plan-1.md` (recopiées du journal du contrôleur).
 
 **Les points contestés et leurs lectures** (la carte, § 6, avec les citations) — là où l'outil montre deux
 lectures au lieu de trancher :
@@ -17699,8 +17699,9 @@ Deuxième des trois plans de l'outil de cotations de médecine générale (le pr
 Ce plan met devant le médecin ce que le plan 1 a construit : l'assistant « Ma consultation », la page
 `/outils/cotations` (le « moyeu » : l'assistant, puis le tableau des 81 codes) et six pages d'actes
 (`/outils/cotations/ecg`, `/consultation-longue`, `/frottis`, `/visite-longue`, `/dossier-mdph`,
-`/visite-a-domicile`). **Rien n'est en ligne** : voir « La garde », plus bas. Journal du contrôleur, décisions et
-mesures : `.superpowers/sdd/2026-12-13-cotations-assistant/` (`progress.md`, rapports des tâches 1 à 8).
+`/visite-a-domicile`). **Rien n'est en ligne** : voir « La garde », plus bas. Décisions du contrôleur, recopiées
+de son journal : `docs/cotations/decisions-plan-2.md` (celles du plan 1 : `decisions-plan-1.md`) ; les
+mesures sont résumées plus bas ; aperçus : `docs/cotations/apercu/`.
 
 **La garde de publication (pourquoi rien n'est en ligne).** Aucune page ne montre la base tant que le
 propriétaire n'a pas validé les 56 cas courants (arrêt B, § 9.ir). Une seule fonction décide,
@@ -17808,8 +17809,8 @@ partagés avec l'îlot).
   « Ce qu'on saisit, ce que la caisse peut demander », l'assistant réglé pour l'acte (« Coter ta
   consultation »), « Les textes » (chaque relevé cité, mot pour mot), trois à cinq questions fréquentes, les
   actes voisins. Aucun montant n'est écrit à la main. Relues par une session de relecture automatique (Claude) de facturation
-  (exemples justes en S1 et S2 ; aucun humain ne les a encore relues) ; textes complets dans le rapport de la tâche 7
-  (`.superpowers/sdd/2026-12-13-cotations-assistant/task-7-report.md`). Les plus interprétés, à relire en
+  (exemples justes en S1 et S2 ; aucun humain ne les a encore relues) ; textes complets dans
+  `src/data/cotations/pages.ts` (ceux du moyeu dans `src/data/cotations/moyeu.ts`). Les plus interprétés, à relire en
   premier : les lectures de la HAS du frottis (« Les recommandations elles-mêmes ne sont pas dans les textes
   que l'outil a relevés »), les GL à 80 ans, GL3 ou MPH, le remplaçant (P22), l'ID avec la visite (P18), la
   distance du remplaçant, « renouvellement » (MPH) pour « pas le premier dépôt ».
@@ -17902,8 +17903,10 @@ nuit ; les contrôles du silence, de l'ordre et des paires restent datés du 2 m
    remplacé, avec un « ? »). Un désaccord se règle sur le texte, puis fiches, cas, `npm run test:cotations`
    et `test:cotations:lourd`. La validation ouvre la garde d'elle-même (`valideParMedecin.le` de chaque cas
    courant) ; noter ici la date.
-2. **Regarder l'aperçu** (`COTATIONS_APERCU=1 npm run build`, puis `npx serve dist -l 4321`) : le moyeu, les
-   six pages, l'assistant au téléphone ; relire les textes listés plus haut, les 81 conditions en premier.
+2. **Regarder l'aperçu** : les captures de `docs/cotations/apercu/` (assistant au téléphone et sur
+   ordinateur, haut du moyeu, page ECG, à 390 et 1 180 px ; non servies par le site), puis l'aperçu local
+   (`COTATIONS_APERCU=1 npm run build`, puis `npx serve dist -l 4321`) : le moyeu, les six pages, l'assistant
+   au téléphone ; relire les textes listés plus haut, les 81 conditions en premier.
 3. **Essayer « Copier » dans trois logiciels de facturation** : coller le texte copié, et vérifier comment
    chacun lit « modificateur M » sur la ligne de l'acte et la ligne « M, modificateur de … ». Si l'un d'eux
    le lit mal, la forme se change dans `presentation.ts`.
