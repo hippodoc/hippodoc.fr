@@ -17998,6 +17998,22 @@ cas »). Sous `/outils/cotations`, rien de cela ne part :
   test:cotations` ; il se réécrit sciemment (`node src/lib/cotations/test/oracle.ts --ecrire`, puis lire le
   diff).
 
+**Loupe de mise en page** (13 décembre 2026, après publication ; retour du propriétaire sur le moyeu en ligne :
+« pas harmonieux, pas stylé », des éléments qui se touchent). Mise en page seule, aucun mot changé. Mesuré par
+script (Chromium, 320 à 1 440 px, moyeu en sept états dont la vue du propriétaire, et les six pages d'actes ;
+WebKitGTK de 320 à 1 180 px) sur l'échelle de CLAUDE.md « Les cotations » : 2 724 écarts avant (23 sortes ;
+257 dans WebKit), 0 après. Causes principales : la remise à zéro `.co :is(p, ul…) { margin: 0 }` pesait plus
+que les classes et annulait leurs marges (ligne d'honnêteté collée aux boutons, précision et signal collés aux
+options) ; les pastilles « aujourd'hui » / « il est … » à cheval sur le bord des options (remplacées par un
+liseré de l'option et une clé au bout de la ligne de la question) ; trois boutons en rangée boiteuse (grille :
+« Copier » et « Patient suivant » à parts égales, « Copier le lien du cas » discret dessous, l'un sous l'autre
+au téléphone) ; un rythme inégal dans la fiche du résultat (13 à 41 px, désormais 27 à 30 px entre parties) ;
+la fiche collée à 16 px de la bulle (32 px), la barre du téléphone touchant la bulle (16 px) ; la raison d'une
+ligne coupée au milieu d'un mot au téléphone (sous le jeton désormais) ; deux cotations possibles côte à côte
+dans une fiche de 400 px (à partir de 560 px seulement). CLS 0 (hydratation, clés de suggestion) ; Lighthouse
+téléphone : moyeu 97–98, ECG 100 ; feuille commune inchangée (`_astro_assets.BW61kIOb.css`), autres pages
+identiques au build de `main`.
+
 **Mineurs connus, reportés** (aucun ne fait payer plus) : la question de la zone de montagne paraît encore
 sur des visites où elle ne change rien (garde, MU, SAS : à régler dans les fiches) ; « km » écrit en dur ; la
 barre du téléphone ne montre pas les quantités (« × 10 ») ; la ligne d'honnêteté peut se recouper d'une

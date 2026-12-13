@@ -15,9 +15,9 @@
  * - Les questions dans l'ordre du moteur, en trois fiches (contexte, patient, actes) ; une question
  *   n'apparaît que si le moteur la rend utile, sous l'appui qui la rend utile.
  * - Jamais une majoration tirée de l'horloge : avec la date du jour, le jour reste « du lundi au vendredi »
- *   et l'heure « de 8 h à 19 h » ; l'option qui va à aujourd'hui et à l'heure porte une pastille
- *   (« aujourd'hui », « il est 23 h 40 ») et se coche d'un appui. La pastille est hors du flux : rien ne
- *   bouge quand elle paraît au montage.
+ *   et l'heure « de 8 h à 19 h » ; l'option qui va à aujourd'hui et à l'heure porte un liseré et une clé
+ *   (« aujourd'hui », « il est 23 h 40 ») et se coche d'un appui. Liseré et clé sont hors du flux : rien ne
+ *   bouge quand ils paraissent au montage.
  * - L'îlot n'écrit jamais les réponses dans l'adresse visible (relecture finale, I1 : le référent de la
  *   page suivante et le cookie de premier contact de PostHog les emportaient) : « Copier le lien du cas »
  *   construit le lien au clic (`lienDuCas`), qui ne porte la date que si ce n'est pas aujourd'hui. Sous
