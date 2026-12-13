@@ -8,6 +8,7 @@
 import { useId, useState } from 'react';
 import { ACTES_FREQUENTS, chercherActes } from '@/lib/cotations/assistant';
 import type { Base, Question } from '@/lib/cotations/types';
+import { TexteNoue } from './TexteNoue';
 
 /** Le libellé de la base sans sa parenthèse (« Consultation longue de déprescription »). */
 const court = (libelle: string) => libelle.split(' (')[0];
@@ -31,13 +32,13 @@ export function Actes({ q, base, coches, basculer }: {
   const caseDe = (valeur: string, libelle: string, classe: string) => (
     <label className={classe} key={valeur}>
       <input type="checkbox" value={valeur} checked={coches.includes(valeur)} onChange={(e) => basculer(valeur, e.target.checked)} data-ph="cotations_acte" />
-      <span>{libelle}</span>
+      <span><TexteNoue t={libelle} /></span>
     </label>
   );
 
   return (
     <fieldset className="co-q co-q-actes">
-      <legend className="co-legende">{q.libelle}</legend>
+      <legend className="co-legende"><TexteNoue t={q.libelle} /></legend>
       <div className="co-pastilles">{pastilles.map((a) => caseDe(a.valeur, a.libelle, 'co-pastille'))}</div>
       <div className="co-recherche">
         <label className="co-recherche-label" htmlFor={idRecherche}>Un autre acte</label>

@@ -8,6 +8,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { LIBELLES_COURTS, valeurAffichee } from '@/lib/cotations/assistant';
+import { TexteNoue } from './TexteNoue';
 import type { Question as Q, Reponses, Valeur } from '@/lib/cotations/types';
 
 /** La disposition des choix d'une question (CSS `co-*`) : contrôle segmenté, grille ou liste. */
@@ -34,7 +35,7 @@ export function Aide({ texte, sujet }: { texte: string; sujet: string }) {
           </svg>
         </button>
       </TooltipTrigger>
-      <TooltipContent side="top" className="co co-bulle">{texte}</TooltipContent>
+      <TooltipContent side="top" className="co co-bulle"><TexteNoue t={texte} /></TooltipContent>
     </Tooltip>
   );
 }
@@ -51,7 +52,7 @@ function Nombre({ q, valeur, repondre }: { q: Q; valeur: Valeur | undefined; rep
   return (
     <div className="co-q co-q-nombre">
       <label className="co-nombre">
-        <span className="co-legende">{q.libelle}</span>
+        <span className="co-legende"><TexteNoue t={q.libelle} /></span>
         <span className="co-nombre-champ">
           <input
             type="number"
@@ -97,7 +98,7 @@ export function Question({ q, reponses, nom, manque, repondre, suggestion, child
     return (
       <div className="co-q co-q-date">
         <label className="co-date">
-          <span className="co-legende">{q.libelle}</span>
+          <span className="co-legende"><TexteNoue t={q.libelle} /></span>
           <input type="date" value={typeof reponses[q.id] === 'string' ? String(reponses[q.id]) : ''} onChange={(e) => repondre(q.id, e.target.value)} data-ph="cotations_date" />
         </label>
         {children}
@@ -127,7 +128,7 @@ export function Question({ q, reponses, nom, manque, repondre, suggestion, child
     // se liraient au rang de l'option) ; le contexte part par l'événement `cotations_contexte`.
     <fieldset className={`co-q co-choix ph-no-capture ${disposition(q)}`} data-manque={manque ? '' : undefined}>
       <legend className="co-legende">
-        {q.libelle}
+        <TexteNoue t={q.libelle} />
         {manque && <span className="co-a-preciser"> à préciser</span>}
       </legend>
       {q.aide && <Aide texte={q.aide} sujet={q.libelle} />}
@@ -136,12 +137,12 @@ export function Question({ q, reponses, nom, manque, repondre, suggestion, child
         {options.map((o) => (
           <label className={suggeree && suggeree.valeur === o.valeur ? 'co-option co-suggeree' : 'co-option'} key={String(o.valeur)}>
             <input type="radio" name={`${nom}-${q.id}`} checked={valeur === o.valeur} onChange={() => repondre(q.id, o.valeur)} data-ph={`cotations_${q.id}`} />
-            <span>{o.libelle}</span>
+            <span><TexteNoue t={o.libelle} /></span>
             {suggeree && suggeree.valeur === o.valeur && <span className="co-sr"> : {suggeree.texte}</span>}
           </label>
         ))}
       </div>
-      {precision && <p className="co-precision">{precision.charAt(0).toUpperCase() + precision.slice(1)}</p>}
+      {precision && <p className="co-precision"><TexteNoue t={precision.charAt(0).toUpperCase() + precision.slice(1)} /></p>}
       {children}
     </fieldset>
   );

@@ -17,11 +17,11 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { etatDePublication, etatDesCas, marqueursDeLaBase, refusDeTraces, refusDePublication, refusDuCompte, textesDeDist } from '../src/lib/cotations/publication.ts';
+import { DATE_DU_RENDU, etatDePublication, etatDesCas, marqueursDeLaBase, refusDeTraces, refusDePublication, refusDuCompte, textesDeDist } from '../src/lib/cotations/publication.ts';
 import { lastmodDeLaPage, refusDesExemples } from '../src/lib/cotations/pages.ts';
 import { PAGES_ACTES, cheminDeLaPage } from '../src/data/cotations/pages.ts';
 import { FAQ_MOYEU, RELU_PAR } from '../src/data/cotations/moyeu.ts';
-import { relecteur, relecture } from '../src/lib/cotations/moyeu.ts';
+import { relecteur, relecture, tarifsPlusRecentsQueLaPage } from '../src/lib/cotations/moyeu.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /* La garde de publication des cotations (bloc « cotations », plus bas) : le plancher des FAQ et le
@@ -2200,6 +2200,12 @@ for (const url of urls) {
       if (indexees && (!attendu || lastmod !== attendu)) refus.push(`cotations : lastmod de /outils/cotations ${lastmod ?? 'absent'}, pages-lastmod.ts dit ${attendu ?? '(illisible)'}`);
       const app = ldDe(html).find((b) => b['@type'] === 'WebApplication');
       if (!app || app.dateModified !== attendu) refus.push(`cotations : dateModified du WebApplication de /outils/cotations ${app?.dateModified ?? 'absent'}, attendu ${attendu}`);
+      /* Plan 3, tâche 1 : un tarif que le tableau montre en vigueur depuis une date d'après COTATIONS_LAST_UPDATED_ISO
+         (`tarifsPlusRecentsQueLaPage`) : la page a changé sans le dire. Avertissement. */
+      const moteurDuMoyeu = JSON.parse(readFileSync(resolve(root, 'src/data/cotations/moteur.json'), 'utf8'));
+      for (const { depuis, codes } of attendu ? tarifsPlusRecentsQueLaPage(moteurDuMoyeu, attendu, DATE_DU_RENDU) : []) {
+        warn(`cotations : /outils/cotations montre le tarif de ${codes.join(', ')} en vigueur depuis le ${depuis}, après COTATIONS_LAST_UPDATED_ISO (${attendu}) : relever COTATIONS_LAST_UPDATED_ISO (src/lib/pages-lastmod.ts) et écrire le changement dans « Ce qui a changé » (CHANGEMENTS, src/data/cotations/moyeu.ts)`);
+      }
       if (app?.aggregateRating) refus.push('cotations : le WebApplication de /outils/cotations porte une note');
       refus.push(...refusDuRelecteur('/outils/cotations', ldDe(html)));
       const lienRelu = personneAttendue && `<a href="${relecteur(reluAttendu.nom).lien}" data-ph="cotations_relu_par">${reluAttendu.nom}</a>`;

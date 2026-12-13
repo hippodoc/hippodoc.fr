@@ -14,6 +14,7 @@ import { dateEnClair, type SignalDeDate } from '@/lib/cotations/dates';
 import { nombreCotation } from '@/lib/cotations/nombres';
 import type { Affichage, LigneAffichee } from '@/lib/cotations/presentation';
 import type { Releve } from '@/lib/cotations/types';
+import { TexteNoue } from './TexteNoue';
 
 export const euros = (montant: number) => `${nombreCotation(montant)} €`;
 
@@ -158,7 +159,7 @@ function Lignes({ a, copiee, copier, cle }: { a: Affichage; copiee: string | nul
                   <span aria-hidden="true">{l.code}{qte}</span>
                   <span className="co-sr">{l.nomAccessible}{qte}</span>
                 </span>
-                <span className="co-raison">{l.raison}</span>
+                <span className="co-raison"><TexteNoue t={l.raison} /></span>
                 <span className="co-montant">{euros(l.montant)}</span>
               </div>
               <div className="co-ligne-pied">
@@ -197,7 +198,7 @@ function Liste({ titre, items, T, classe }: { titre: string; items: { texte: str
       <ul role="list">
         {items.map((x) => (
           <li key={x.texte}>
-            <p>{x.texte}</p>
+            <p><TexteNoue t={x.texte} /></p>
             <Sources ids={x.sources} />
           </li>
         ))}
@@ -214,7 +215,7 @@ function NePasAjouter({ a, T }: { a: Affichage; T: Titre }) {
       <ul role="list">
         {a.nePasAjouter.map((n) => (
           <li key={n.code}>
-            <p><s className="co-jeton co-barre-jeton">{n.code}</s> {n.raison}</p>
+            <p><s className="co-jeton co-barre-jeton">{n.code}</s> <TexteNoue t={n.raison} /></p>
             <Sources ids={n.sources} />
           </li>
         ))}
@@ -284,7 +285,7 @@ function Corps({ a, T, copiee, copier }: { a: Affichage; T: Titre; copiee: strin
       <ul className="co-raisons" role="list">
         {a.questions.map((x) => (
           <li key={x.texte}>
-            <p>{x.texte}</p>
+            <p><TexteNoue t={x.texte} /></p>
             <Sources ids={x.sources} />
           </li>
         ))}
@@ -345,7 +346,7 @@ export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux,
             doit bouger au-dessus d'eux à l'hydratation. Ils suivent la ligne qui dit les dates. */}
         {signaux.length > 0 && (
           <ul className="co-signaux" role="list">
-            {signaux.map((s) => <li key={s.code + s.texte}>{s.texte}</li>)}
+            {signaux.map((s) => <li key={s.code + s.texte}><TexteNoue t={s.texte} /></li>)}
           </ul>
         )}
       </div>

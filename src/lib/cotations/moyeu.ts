@@ -54,6 +54,22 @@ export function tarifsAffiches(c: Code, date: Iso): TarifsAffiches {
   return { lignes, suivants };
 }
 
+/**
+ * Les tarifs que le tableau du moyeu montre en vigueur le jour `date` et qui ont commencé après `derniereMiseAJour`
+ * (`COTATIONS_LAST_UPDATED_ISO`), rangés par date d'effet (plan 3, tâche 1) : la page a changé sans que son `lastmod` ni
+ * son `dateModified` ne le disent. `verify-site.mjs` en fait un avertissement : relever la date et écrire le changement
+ * dans « Ce qui a changé ». Les tarifs à venir (« suivants ») n'y entrent pas : ils s'affichent dès qu'ils sont dans la base.
+ */
+export function tarifsPlusRecentsQueLaPage(base: { codes: Code[] }, derniereMiseAJour: Iso, date: Iso): { depuis: Iso; codes: string[] }[] {
+  const parDate = new Map<Iso, Set<string>>();
+  for (const c of base.codes) {
+    for (const t of tarifsAffiches(c, date).lignes) {
+      if (t.depuis > derniereMiseAJour) (parDate.get(t.depuis) ?? parDate.set(t.depuis, new Set()).get(t.depuis))?.add(c.code);
+    }
+  }
+  return [...parDate].sort(([a], [b]) => (a < b ? -1 : 1)).map(([depuis, codes]) => ({ depuis, codes: [...codes].sort() }));
+}
+
 export interface LigneAffichee { code: string; nomenclature: string; libelle: string; condition: string; releves: string[]; ancre: string; tarifs: TarifsAffiches; unite?: string }
 
 /** Le tableau, groupe par groupe, dans l'ordre de `tableau`, au jour `date`. */

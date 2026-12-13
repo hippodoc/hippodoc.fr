@@ -43,20 +43,53 @@
 .co-page .co-sable { background: var(--sand); }
 
 /* Le tableau des codes : une feuille blanche par groupe. */
-/* Les groupes, en pastilles sous le chapô : le tableau fait plus de 10 000 px au téléphone. */
+/* Les groupes, en pastilles sous le chapô : chacune ouvre son pli et y mène. */
 .co-sauts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .co-sauts a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--r-pill); background: var(--paper); box-shadow: var(--clay-sm); font-size: 0.9375rem; font-weight: var(--tb); color: var(--ink); text-decoration: none; }
 .co-sauts a:hover { background: var(--sky-soft); }
-/* Hors de l'écran, un groupe n'est ni mis en page ni peint (`content-visibility`) : le tableau entier se
-   remettait en page à l'hydratation de l'îlot (Lighthouse, téléphone : 300 ms de blocage, note de 92). Il
-   reste dans le HTML, trouvable dans la page et lu par les lecteurs d'écran ; sa hauteur, estimée d'abord,
-   est retenue après son premier affichage (`auto`). Une adresse à ancre (`#code-deqp003`, `#groupe-…`)
-   rend tout : avec des hauteurs estimées, le navigateur posait la ligne visée 3 000 px trop haut. */
-.co-groupe { content-visibility: auto; contain-intrinsic-size: auto 2400px; }
+/* Hors de l'écran, le tableau d'un groupe n'est ni mis en page ni peint (`content-visibility`) : le tableau
+   entier se remettait en page à l'hydratation de l'îlot (Lighthouse, téléphone : 300 ms de blocage, note de
+   92). Il reste dans le HTML, trouvable dans la page et lu par les lecteurs d'écran ; sa hauteur, estimée
+   d'abord, est retenue après son premier affichage (`auto`). Une adresse à ancre (`#code-deqp003`,
+   `#groupe-…`) rend tout : avec des hauteurs estimées, le navigateur posait la ligne visée 3 000 px trop haut.
+   Plié (téléphone), un groupe est estimé à la hauteur de son titre (60 px) ; montré ouvert (à partir de 640 px), à
+   2 400 px, comme avant le pli. Sur le contenu du pli seul, la règle laissait le tableau plié se mettre en forme à
+   la première mesure de la page (Lighthouse, téléphone : 100 ms de blocage de plus, note de 94). */
+.co-groupe { content-visibility: auto; contain-intrinsic-size: auto 60px; }
+@media (min-width: 640px) { .co-groupe { contain-intrinsic-size: auto 2400px; } }
 .co-page:has(:target) .co-groupe { content-visibility: visible; }
-@media print { .co-groupe { content-visibility: visible; } }
-.co-groupe + .co-groupe { margin-top: 40px; }
-.co-groupe > h3 { margin-bottom: 14px; }
+/* Un pli par groupe (plan 3, tâche 1 ; le tableau faisait environ 10 000 px au téléphone). Fermé dans le HTML :
+   au téléphone, une fiche blanche par groupe, le titre et le signe « + », qui tourne à l'ouverture (pas de jaune,
+   CLAUDE.md « Les cotations »). Une ancre vers une ligne ou un groupe ouvre le pli sans script. */
+.co-groupe > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 10px 16px 10px 20px; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--clay-sm); cursor: pointer; list-style: none; }
+.co-groupe > summary::-webkit-details-marker { display: none; }
+.co-page .co-groupe > summary h3 { margin: 0; }
+.co-groupe > summary > svg { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: var(--sky); color: var(--ink); transition: rotate 0.2s var(--ease); }
+.co-groupe[open] > summary > svg { rotate: 45deg; }
+.co-groupe > summary:hover { background: var(--sky-soft); }
+.co-groupe > summary:focus-visible { outline-offset: -3px; }
+.co-groupe + .co-groupe { margin-top: 12px; }
+.co-groupe-corps { padding-top: 12px; scroll-margin-top: 84px; }
+.co-groupe[open] + .co-groupe { margin-top: 28px; }
+@media (prefers-reduced-motion: reduce) { .co-groupe > summary > svg { transition: none; } }
+/* À partir de 640 px, le contenu se montre sans que le pli s'ouvre (`::details-content`, Chromium 131, Safari
+   18.4, Firefox 143) : le titre redevient un titre, sans signe ni fiche, et le tableau le suit comme avant. Un
+   navigateur sans `::details-content` garde le pli, qui s'ouvre d'un appui. */
+@supports selector(::details-content) {
+  @media (min-width: 640px) {
+    .co-groupe::details-content { content-visibility: visible; display: block; }
+    .co-groupe > summary { display: block; min-height: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; cursor: default; pointer-events: none; }
+    .co-groupe > summary:hover { background: none; }
+    .co-groupe > summary > svg { display: none; }
+    .co-groupe-corps { padding-top: 14px; scroll-margin-top: 64px; }
+    .co-groupe + .co-groupe, .co-groupe[open] + .co-groupe { margin-top: 40px; }
+  }
+}
+@media print {
+  .co-groupe::details-content { content-visibility: visible; display: block; }
+  .co-groupe { content-visibility: visible; }
+  .co-groupe > summary > svg { display: none; }
+}
 /* `table-layout: fixed` : les colonnes ont leur largeur écrite, le navigateur ne mesure pas chaque cellule
    (la mise en page des quatre tableaux coûtait plus de 100 ms de blocage à l'hydratation de l'îlot). */
 .co-table { width: 100%; table-layout: fixed; border-collapse: collapse; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--clay-sm); font-size: 0.9375rem; line-height: 1.45; color: var(--ink); }
@@ -254,6 +287,8 @@
 .co-ile { position: relative; font-size: 1rem; line-height: 1.5; color: var(--ink); }
 .co :where(p, ul, ol, blockquote) { margin: 0; }
 .co :where(ul, ol) { padding: 0; list-style: none; }
+/* Un nombre et son unité, un mot et le « ? » qui le suit (`TexteNoue`, plan 3, tâche 1) : sur une ligne. */
+.co :is(.nb, .num) { white-space: nowrap; }
 .co-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .co-grille { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .co-questions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }

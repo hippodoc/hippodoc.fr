@@ -49,6 +49,7 @@ import { Question } from './Questions';
 import { Actes } from './Actes';
 import { Resultat, useCopie } from './Resultat';
 import { BarreResultat } from './BarreResultat';
+import { TexteNoue } from './TexteNoue';
 
 /** La base de l'îlot (sans les relevés, chargés à la demande). Le moteur ne lit jamais `releves`. */
 const BASE = moteurJson as unknown as Base;
@@ -268,7 +269,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     if (q.type === 'actes') {
       return <Actes key={q.id} q={q} base={BASE} coches={Array.isArray(reponses.actes) ? reponses.actes : []} basculer={basculerActe} />;
     }
-    const sous: ReactNode = q.id === 'jour' && signalJour ? <p className="co-signal">{signalJour.texte}</p> : null;
+    const sous: ReactNode = q.id === 'jour' && signalJour ? <p className="co-signal"><TexteNoue t={signalJour.texte} /></p> : null;
     const suggestion =
       q.id === 'jour' && jourDuJour ? { valeur: jourDuJour.reponse, badge: jourDuJour.badge, texte: jourDuJour.texte }
         : q.id === 'heure' && nuit ? { valeur: nuit.tranche, badge: nuit.badge, texte: nuit.texte }

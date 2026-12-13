@@ -12,7 +12,8 @@
  * - Le ciel, court : fil d'Ariane, titre, l'assistant « Ma consultation » (îlot `client:visible`).
  * - Une feuille sable : le tableau des codes, construit au build depuis la base (libellé, tarif, date
  *   d'effet) avec la condition de chaque code (src/data/cotations/moyeu.ts, chacune avec ses relevés :
- *   la construction s'arrête si l'un manque, `refusDuMoyeu`). Une ancre par ligne (`#code-g`).
+ *   la construction s'arrête si l'un manque, `refusDuMoyeu`). Une ancre par ligne (`#code-g`). Un pli
+ *   (`<details>`) par groupe, fermé au téléphone, montré ouvert à partir de 640 px (plan 3, tâche 1).
  * - Une feuille ciel : « Ce qui a changé » (les changements datés et les contrôles du journal à
  *   `baseAJour: true`) et « Comment on vérifie » (rang des sources, dates, ce qui n'est pas couvert,
  *   « Relu par » seulement après la validation des cas courants).
@@ -179,12 +180,20 @@ const faqSchema = {
             </ul>
           </nav>
         </div>
+        {/* Un pli par groupe (plan 3, tâche 1) : fermé dans le HTML, il se déplie d'un appui au téléphone ; à partir
+            de 640 px, la feuille montre son contenu sans l'ouvrir (`::details-content`). Tout le texte reste dans le
+            HTML. Une ancre vers une ligne (`#code-g`) ou vers un groupe (`#groupe-…`, posée sur son contenu) l'ouvre
+            sans script (Chromium, Firefox, WebKit : un pli fermé s'ouvre sur la cible qu'il contient). */}
         {groupes.map((g) => (
-          <div class="co-groupe">
-            <h3 id={`groupe-${g.id}`}>{g.titre}</h3>
+          <details class="co-groupe">
+            <summary data-ph="cotations_tableau_pli">
+              <h3 id={`groupe-${g.id}-titre`}>{g.titre}</h3>
+              <svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg>
+            </summary>
+            <div class="co-groupe-corps" id={`groupe-${g.id}`}>
             {/* Rôles écrits : sous 640 px les rangées se dessinent en fiches (grille), et WebKit retire au tableau
                 ses rôles quand l'affichage change. */}
-            <table class="co-table" role="table" aria-labelledby={`groupe-${g.id}`}>
+            <table class="co-table" role="table" aria-labelledby={`groupe-${g.id}-titre`}>
               <thead role="rowgroup">
                 <tr role="row">
                   <th scope="col" role="columnheader" class="co-t-code">{TEXTES.colonnes.code}</th>
@@ -223,7 +232,8 @@ const faqSchema = {
                 ))}
               </tbody>
             </table>
-          </div>
+            </div>
+          </details>
         ))}
       </div>
     </section>
