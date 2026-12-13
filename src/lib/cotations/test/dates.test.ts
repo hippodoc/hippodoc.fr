@@ -70,20 +70,25 @@ test('signauxDeDate : après la dernière vérification', () => {
   assert.deepEqual(signauxDeDate({ ...MOTEUR, verifieLe: '2026-12-13' }, '2026-12-13', '2026-12-20'), [], 'le jour même : vérifié');
 });
 
-test('signauxDeDate : une valeur prévue dont la date est passée', () => {
+test('signauxDeDate : une valeur prévue dont la date est passée, pour un acte daté de ce jour ou après', () => {
   const g = MOTEUR.codes.find((c) => c.code === 'G');
   assert.ok(g);
   const prevue = { secteur: 'tous' as const, montant: 31, depuis: '2026-07-01', statut: 'prevue' as const, sources: [] };
   const base = { verifieLe: '2026-12-13', regles: MOTEUR.regles, codes: [...MOTEUR.codes.filter((c) => c !== g), { ...g, tarifs: [...g.tarifs, prevue] }] };
-  assert.deepEqual(signauxDeDate(base, '2026-03-02', '2026-07-01'), [{
+  assert.deepEqual(signauxDeDate(base, '2026-07-01', '2026-07-01'), [{
     code: 'prevue-echue',
     texte: "Une valeur annoncée est entrée en vigueur le 1er juillet 2026 et n'est pas encore confirmée ici : vérifie le montant.",
   }]);
-  assert.deepEqual(signauxDeDate(base, '2026-03-02', '2026-06-30'), [], 'pas encore échue');
+  assert.equal(signauxDeDate(base, '2026-09-10', '2026-09-10').length, 1, 'acte après la date annoncée');
+  assert.deepEqual(signauxDeDate(base, '2026-03-02', '2026-08-01'), [], 'acte daté d\'avant la valeur annoncée : pas concerné');
+  assert.deepEqual(signauxDeDate(base, '2026-06-30', '2026-08-01'), [], 'la veille de la valeur annoncée');
+  assert.deepEqual(signauxDeDate(base, '2026-07-02', '2026-06-30'), [], 'pas encore échue');
   // Une règle prévue compte aussi ; deux valeurs à la même date ne font qu'un signal.
   const regle = { ...MOTEUR.regles[0], id: 'essai-prevue', depuis: '2026-07-01', statut: 'prevue' as const };
-  assert.equal(signauxDeDate({ ...base, regles: [...base.regles, regle] }, '2026-03-02', '2026-08-01').length, 1);
-  assert.equal(signauxDeDate({ ...base, regles: [...base.regles, { ...regle, depuis: '2026-04-01' }] }, '2026-03-02', '2026-08-01').length, 2);
+  assert.equal(signauxDeDate({ ...base, regles: [...base.regles, regle] }, '2026-08-01', '2026-08-01').length, 1);
+  const avril = { ...base, regles: [...base.regles, { ...regle, depuis: '2026-04-01' }] };
+  assert.equal(signauxDeDate(avril, '2026-08-01', '2026-08-01').length, 2);
+  assert.equal(signauxDeDate(avril, '2026-05-01', '2026-08-01').length, 1, 'seule la valeur d\'avril concerne un acte de mai');
 });
 
 test('signauxDeDate : avant 2026 (J2)', () => {

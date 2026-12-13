@@ -121,7 +121,8 @@ export type SignalDeDate = { code: 'apres-verification' | 'prevue-echue' | 'avan
  * - `avant-2026` : l'acte est daté d'avant le 1er janvier 2026, hors de la base (carte J2) ;
  * - `apres-verification` : l'acte est daté d'après `verifieLe` ;
  * - `prevue-echue` : une valeur annoncée (`prevue`, tarif ou règle) a une date d'entrée en vigueur passée
- *   (au plus `aujourdhui`) sans avoir été confirmée ; un signal par date.
+ *   (au plus `aujourdhui`) sans avoir été confirmée, et l'acte est daté de ce jour ou après (un acte
+ *   d'avant n'est pas concerné : l'ancienne valeur vaut pour lui) ; un signal par date.
  * Une date de l'acte illisible ne fait rien dire (le moteur réclame la date).
  */
 export function signauxDeDate(base: Pick<Base, 'verifieLe' | 'codes' | 'regles'>, dateActe: Iso, aujourdhui: Iso): SignalDeDate[] {
@@ -135,7 +136,7 @@ export function signauxDeDate(base: Pick<Base, 'verifieLe' | 'codes' | 'regles'>
     });
   }
   const echues = [...base.codes.flatMap((c) => c.tarifs), ...base.regles]
-    .filter((v) => v.statut === 'prevue' && v.depuis <= aujourdhui)
+    .filter((v) => v.statut === 'prevue' && v.depuis <= aujourdhui && v.depuis <= dateActe)
     .map((v) => v.depuis);
   for (const depuis of [...new Set(echues)].sort()) {
     signaux.push({
