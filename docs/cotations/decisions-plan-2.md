@@ -31,3 +31,4 @@ Final whole-branch review (808620c..026bda2), single fix wave:
   - Ruling: a new day on tab return resets jour and heure when the act was dated « today » (message shown and announced); a dateless link whose jour does not fit today shows a signal — cost: one more sentence to reread.
   - Ruling: each alternative renders its own « Ne pas ajouter »; `rien-de-plus` announces the engine's sentence; `coche-un-seul` only when every reason is a « coche » one; the M line attaches to the association-code-1 act and CCAM acts are listed in association-code order — cost: the ECG + suture display order changes (suture first).
   - Ruling: the Resultat render test bundles the TSX with esbuild (already present through Vite, no new dependency) — cost: the test depends on Vite's esbuild staying installed.
+

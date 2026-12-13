@@ -17952,7 +17952,11 @@ nuit ; les contrôles du silence, de l'ordre et des paires restent datés du 2 m
    ligne, pour mesurer ensuite.
 6. GA4, « mesure améliorée » (changements d'historique) : plus rien à vérifier, gtag.js ne se charge pas sur
    ces pages.
-7. **Publier** (relecture finale, I4) : une fois les points 1 à 6 faits, poser la date de mise en ligne dans
+6 bis. **Correction de code à faire avant de publier** (seconde relecture finale, N1) : le script de tête des
+   pages des cotations retire toute la requête de l'adresse, paramètres de campagne compris (`utm_*`, `fbclid`,
+   `gclid`) : un lien d'Instagram ou d'une lettre vers ces pages perd sa source dans PostHog. Garder ces
+   paramètres dans l'adresse (liste blanche), avec un essai.
+7. **Publier** (relecture finale, I4) : une fois les points 1 à 6 bis faits, poser la date de mise en ligne dans
    `PUBLICATION_COTATIONS` (`src/lib/cotations/publication.ts`, `AAAA-MM-JJ`) et la noter ici ; les pages se
    publient au premier build de ce jour-là ou après. Le même jour : relire ce qui nomme les outils à la main (CLAUDE.md, « Le menu ») — le
    `title`, la description et le chapô de `/outils`, la deuxième réponse de sa FAQ (les outils qui disent leur
