@@ -556,14 +556,18 @@ Aucune page ne l'importe encore (le plan 2 fera l'assistant, `/outils/cotations`
 **Aucune page n'importe ni n'affiche `src/data/cotations/` avant que le propriétaire ait validé les 56 cas
 courants (arrêt B, feuille `docs/cotations/validation-cas-courants.html`) et que MIGRATION.md § 9.ir le
 note**. La garde (plan 2, tâche 2) : `cotationsPubliees()` (`src/lib/cotations/publication.ts`) vaut
-`false` tant qu'un cas `courant` de `outils/cotations/cas/` n'a pas `valideParMedecin.le` (et quand il n'y
-en a aucun) ; seules les pages l'appellent, au build (`getStaticPaths`), jamais l'îlot. `COTATIONS_APERCU=1`
+`false` tant qu'un cas `courant` de `outils/cotations/cas/` n'a pas `valideParMedecin.le`, et tant qu'il y
+a moins de `COURANTS_MINIMUM` (56) cas courants (on en ajoute, on n'en retire jamais ; le nombre ne se
+baisse pas) ; seules les pages l'appellent, au build (`getStaticPaths`), jamais l'îlot. `COTATIONS_APERCU=1`
 dans l'environnement du build l'ouvre pour une page de travail (`COTATIONS_APERCU=1 npm run build`, puis
 `COTATIONS_APERCU=1 node scripts/verify-site.mjs`) ; jamais sur Vercel. Le contrôle « cotations :
 publication » de `verify-site.mjs` (`refusDePublication`, essayé dans
 `src/lib/cotations/test/publication.test.ts`) échoue si, garde fermée, une adresse qui commence par
 `/outils/cotations` est au sitemap ou un fichier dans `dist/` (relevés à la demande compris) ; garde
-ouverte, si une page construite sous `/outils/cotations` n'est pas au sitemap.
+ouverte, si une page construite sous `/outils/cotations` n'est pas au sitemap ; dans les deux cas, s'il y a
+moins de 56 cas courants ; et, garde fermée, si un fichier texte de `dist/` (page, morceau JS, JSON…) porte
+un marqueur de la base (`marqueursDeLaBase` : `verifieLe` et sa date, trois identifiants de règle et trois de
+relevé) : « la base est dans <fichier> alors que la publication est fermée ».
 
 ```bash
 npm run test:cotations                      # moteur, assembleur, cas rejoués, contrôles (échantillon) : à chaque changement ; Node ≥ 22.18 (lit le TypeScript par effacement des types)

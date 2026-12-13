@@ -14,12 +14,20 @@
  * où il était.
  */
 import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { extname, join, relative, sep } from 'node:path';
 
 export const DOSSIER_DES_CAS = join(process.cwd(), 'outils/cotations/cas');
 
 export const MESSAGE_PUBLICATION =
   "les pages des cotations ne se publient qu'après la validation des 56 cas courants (CLAUDE.md, « Les cotations »)";
+
+/**
+ * Le nombre de cas courants que le propriétaire valide (arrêt B) : la garde ne s'ouvre par validation
+ * qu'avec au moins autant de cas courants, tous validés. Le propriétaire peut en ajouter, jamais en
+ * retirer : un cas non validé qu'on retire, ou qu'on passe à `courant: false`, ne doit pas ouvrir la
+ * garde. Monter ce nombre quand des cas courants s'ajoutent ; ne jamais le baisser.
+ */
+export const COURANTS_MINIMUM = 56;
 
 /** Le préfixe des adresses des cotations (le moyeu, les pages d'actes, les relevés à la demande). */
 const PREFIXE = '/outils/cotations';
@@ -45,12 +53,19 @@ export function etatDesCas(dossier: string = DOSSIER_DES_CAS): EtatDesCas {
 
 /**
  * Les pages des cotations se construisent-elles ? Oui si chaque cas courant est validé (et qu'il y en a
- * au moins un : la garde ne s'ouvre pas à vide), ou si `env.COTATIONS_APERCU` vaut exactement « 1 ».
+ * au moins `COURANTS_MINIMUM`), ou si `env.COTATIONS_APERCU` vaut exactement « 1 ».
  */
 export function cotationsPubliees(env: Record<string, string | undefined> = process.env, dossier: string = DOSSIER_DES_CAS): boolean {
   if (env.COTATIONS_APERCU === '1') return true;
   const { courants, valides } = etatDesCas(dossier);
-  return courants > 0 && valides === courants;
+  return courants >= COURANTS_MINIMUM && valides === courants;
+}
+
+/** Le contrôle du compte, pour `verify-site.mjs` : moins de `COURANTS_MINIMUM` cas courants est une faute, garde ouverte ou non. */
+export function refusDuCompte({ courants }: EtatDesCas): string[] {
+  return courants < COURANTS_MINIMUM
+    ? [`cotations : ${courants} cas courants, au moins ${COURANTS_MINIMUM} attendus (un cas courant ne se retire pas, et ne repasse pas à courant: false : CLAUDE.md, « Les cotations »)`]
+    : [];
 }
 
 /**
@@ -75,4 +90,50 @@ export function refusDePublication({ publiees, sitemap, fichiers }: { publiees: 
     .map((f) => f.replace(/\/index\.html$/, ''))
     .filter((chemin) => !plan.has(chemin));
   return horsPlan.length > 0 ? [`cotations : page(s) construite(s) absente(s) du sitemap : ${horsPlan.join(', ')}`] : [];
+}
+
+// ——— La base ne sort pas dans le build tant que la garde est fermée ———
+
+export interface Marqueur { nom: string; motif: RegExp }
+
+const echapper = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** Une chaîne écrite entre guillemets (JSON, ou littéral JS d'un morceau mis en paquet). */
+const entreGuillemets = (t: string) => new RegExp(`["'\`]${echapper(t)}["'\`]`);
+/** Le premier, celui du milieu et le dernier. */
+const troisDe = <T>(l: T[]) => (l.length === 0 ? [] : [...new Set([l[0], l[Math.floor(l.length / 2)], l[l.length - 1]])]);
+
+/**
+ * Ce qui trahit la base dans un fichier du build, qu'elle y soit copiée en JSON ou mise en module par
+ * Vite (clés sans guillemets, `const verifieLe = "…"`) : la date de vérification écrite comme valeur de
+ * `verifieLe`, trois identifiants de règle longs (24 signes au moins : aucun texte du site ne les
+ * écrit) et trois identifiants de relevé, chacun entre guillemets.
+ */
+export function marqueursDeLaBase(moteur: { regles: { id: string }[]; verifieLe: string }, releves: Record<string, unknown>): Marqueur[] {
+  return [
+    { nom: `verifieLe ${moteur.verifieLe}`, motif: new RegExp(`verifieLe["'\`]?\\s*[:=]\\s*["'\`]${echapper(moteur.verifieLe)}["'\`]`) },
+    ...troisDe(moteur.regles.map((r) => r.id).filter((id) => id.length >= 24)).map((id) => ({ nom: `règle ${id}`, motif: entreGuillemets(id) })),
+    ...troisDe(Object.keys(releves)).map((id) => ({ nom: `relevé ${id}`, motif: entreGuillemets(id) })),
+  ];
+}
+
+/** Les extensions lues comme texte dans `dist/` (pages, morceaux JS, JSON, feuilles…) ; les images ne se lisent pas. */
+const TEXTES = new Set(['.html', '.js', '.mjs', '.cjs', '.json', '.xml', '.txt', '.css', '.map', '.svg', '.webmanifest']);
+
+/** Les fichiers texte d'un dossier de build, `[chemin depuis la racine (« /_astro/x.js »), texte]`, rangés par chemin. */
+export function textesDeDist(dist: string): [string, string][] {
+  return readdirSync(dist, { recursive: true, withFileTypes: true })
+    .filter((f) => f.isFile() && TEXTES.has(extname(f.name).toLowerCase()))
+    .map((f) => join(f.parentPath, f.name))
+    .map((chemin): [string, string] => [`/${relative(dist, chemin).split(sep).join('/')}`, readFileSync(chemin, 'utf8')])
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+}
+
+/** Garde fermée : un refus par fichier qui porte un marqueur de la base. Garde ouverte : rien. */
+export function refusDeTraces({ publiees, fichiers, marqueurs }: { publiees: boolean; fichiers: Iterable<[string, string]>; marqueurs: Marqueur[] }): string[] {
+  if (publiees) return [];
+  return [...fichiers]
+    .filter(([, texte]) => marqueurs.some((m) => m.motif.test(texte)))
+    .map(([chemin]) => chemin)
+    .sort()
+    .map((chemin) => `cotations : la base est dans ${chemin} alors que la publication est fermée`);
 }

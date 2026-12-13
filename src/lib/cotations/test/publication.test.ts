@@ -7,10 +7,12 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { cotationsPubliees, etatDesCas, MESSAGE_PUBLICATION, refusDePublication } from '../publication.ts';
+import {
+  COURANTS_MINIMUM, cotationsPubliees, etatDesCas, marqueursDeLaBase, MESSAGE_PUBLICATION, refusDeTraces, refusDePublication, refusDuCompte, textesDeDist,
+} from '../publication.ts';
 
 const cas = (id: string, courant: boolean, valide: string | null) => ({
   id, titre: id, courant, negatif: false, reponses: {}, attendu: { statut: 'ok' }, sources: [], valideParMedecin: valide === null ? null : { le: valide },
@@ -25,17 +27,37 @@ function dossier(...fichiers: object[][]): string {
 }
 
 test('un cas courant non validé : pas publié', () => {
-  const d = dossier([cas('a', true, '2026-12-20'), cas('b', false, null)], [cas('c', true, null)]);
-  assert.deepEqual(etatDesCas(d), { courants: 2, valides: 1 });
+  const d = dossier([...courants(55, '2026-12-20'), cas('b', false, null)], [cas('c', true, null)]);
+  assert.deepEqual(etatDesCas(d), { courants: 56, valides: 55 });
   assert.equal(cotationsPubliees({}, d), false);
   assert.equal(cotationsPubliees({ COTATIONS_APERCU: '0' }, d), false);
   assert.equal(cotationsPubliees({ COTATIONS_APERCU: 'oui' }, d), false, 'seul « 1 » ouvre l\'aperçu');
 });
 
-test('tous les cas courants validés : publié (les cas non courants ne comptent pas)', () => {
-  const d = dossier([cas('a', true, '2026-12-20'), cas('b', false, null)], [cas('c', true, '2026-12-21')]);
-  assert.deepEqual(etatDesCas(d), { courants: 2, valides: 2 });
+/** `n` cas courants, validés ou non. */
+const courants = (n: number, valide: string | null, prefixe = 'k') => Array.from({ length: n }, (_, i) => cas(`${prefixe}${i}`, true, valide));
+
+test('les 56 cas courants validés : publié (les cas non courants ne comptent pas)', () => {
+  assert.equal(COURANTS_MINIMUM, 56);
+  const d = dossier([...courants(54, '2026-12-20'), cas('b', false, null)], courants(2, '2026-12-21', 'm'));
+  assert.deepEqual(etatDesCas(d), { courants: 56, valides: 56 });
   assert.equal(cotationsPubliees({}, d), true);
+  assert.equal(cotationsPubliees({}, dossier(courants(60, '2026-12-20'))), true, 'le propriétaire peut ajouter des cas');
+});
+
+test('55 cas courants, tous validés : pas publié (un cas retiré ou passé à courant: false n\'ouvre pas la garde)', () => {
+  const d = dossier(courants(55, '2026-12-20'), [cas('x', false, null)]);
+  assert.deepEqual(etatDesCas(d), { courants: 55, valides: 55 });
+  assert.equal(cotationsPubliees({}, d), false);
+  assert.equal(cotationsPubliees({ COTATIONS_APERCU: '1' }, d), true, 'l\'aperçu reste un aperçu');
+});
+
+test('verify-site : moins de 56 cas courants, refus (garde ouverte ou non) ; 56 ou plus, rien', () => {
+  const refus = refusDuCompte({ courants: 55, valides: 55 });
+  assert.equal(refus.length, 1);
+  assert.match(refus[0], /^cotations : 55 cas courants, au moins 56/);
+  assert.deepEqual(refusDuCompte({ courants: 56, valides: 0 }), []);
+  assert.deepEqual(refusDuCompte({ courants: 57, valides: 57 }), []);
 });
 
 test('non validé, avec COTATIONS_APERCU=1 : publié (l\'aperçu de travail)', () => {
@@ -50,7 +72,7 @@ test('aucun cas courant : pas publié (la garde ne s\'ouvre pas à vide)', () =>
 
 test('un valideParMedecin sans date ne vaut pas validation', () => {
   const sansDate = { ...cas('a', true, null), valideParMedecin: { le: '' } };
-  assert.equal(cotationsPubliees({}, dossier([sansDate])), false);
+  assert.equal(cotationsPubliees({}, dossier([...courants(55, '2026-12-20'), sansDate])), false);
 });
 
 test('un fichier de cas qui n\'est pas un tableau : erreur, pas un « non » silencieux', () => {
@@ -118,4 +140,60 @@ test('verify-site : garde ouverte, une page construite hors du sitemap : refus',
 test('verify-site : toute adresse qui commence par /outils/cotations compte (fermé par défaut)', () => {
   assert.equal(refusDePublication({ publiees: false, sitemap: ['/outils/cotations-ngap'], fichiers: [] }).length, 1);
   assert.deepEqual(refusDePublication({ publiees: false, sitemap: ['/outils/cotisations'], fichiers: ['/outils/cotisations/index.html'] }), []);
+});
+
+// ——— La base ne sort pas dans le build tant que la garde est fermée ———
+
+const MOTEUR = JSON.parse(readFileSync('src/data/cotations/moteur.json', 'utf8'));
+const RELEVES = JSON.parse(readFileSync('src/data/cotations/releves.json', 'utf8'));
+const MARQUEURS = marqueursDeLaBase(MOTEUR, RELEVES);
+
+/** Un faux dist/ : une page propre, une image, et les fichiers donnés. */
+function fauxDist(fichiers: Record<string, string>): string {
+  const d = mkdtempSync(join(tmpdir(), 'cotations-dist-'));
+  mkdirSync(join(d, '_astro'));
+  writeFileSync(join(d, 'index.html'), '<!doctype html><html lang="fr"><title>Accueil</title><p>Les cotations du médecin.</p></html>');
+  writeFileSync(join(d, '_astro', 'image.webp'), Buffer.from([0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0]));
+  for (const [chemin, texte] of Object.entries(fichiers)) {
+    mkdirSync(join(d, chemin, '..'), { recursive: true });
+    writeFileSync(join(d, chemin), texte);
+  }
+  return d;
+}
+
+test('les marqueurs de la base : la date de vérification et des identifiants que seule la base porte', () => {
+  assert.ok(MARQUEURS.length >= 5, MARQUEURS.map((m) => m.nom).join(', '));
+  assert.ok(MARQUEURS.some((m) => m.nom.includes(MOTEUR.verifieLe)));
+});
+
+test('verify-site : faux dist/ sans la base, rien ; textes lus (HTML, JS, JSON), images non', () => {
+  const d = fauxDist({ '_astro/page.abc.js': 'export const a = "cotations";', 'blog/x/index.html': '<p>verifieLe</p>' });
+  const textes = textesDeDist(d);
+  assert.deepEqual(textes.map(([c]) => c).sort(), ['/_astro/page.abc.js', '/blog/x/index.html', '/index.html']);
+  assert.deepEqual(refusDeTraces({ publiees: false, fichiers: textes, marqueurs: MARQUEURS }), []);
+});
+
+test('verify-site : un morceau JS qui porte la base (JSON mis en module par Vite), garde fermée : refus', () => {
+  const regle = MOTEUR.regles.at(-1).id;
+  const morceau = `const verifieLe = "${MOTEUR.verifieLe}";const regles=[{id:"${regle}"}];export default {verifieLe,regles};`;
+  const d = fauxDist({ '_astro/moteur.Xy12.js': morceau });
+  const refus = refusDeTraces({ publiees: false, fichiers: textesDeDist(d), marqueurs: MARQUEURS });
+  assert.deepEqual(refus, ['cotations : la base est dans /_astro/moteur.Xy12.js alors que la publication est fermée']);
+  assert.deepEqual(refusDeTraces({ publiees: true, fichiers: textesDeDist(d), marqueurs: MARQUEURS }), [], 'garde ouverte : la base peut sortir');
+});
+
+test('verify-site : moteur.json ou releves.json copiés tels quels dans dist/, garde fermée : refus', () => {
+  const d = fauxDist({
+    'outils/x/moteur.json': JSON.stringify(MOTEUR),
+    'data/r.json': JSON.stringify(RELEVES),
+  });
+  const refus = refusDeTraces({ publiees: false, fichiers: textesDeDist(d), marqueurs: MARQUEURS });
+  assert.deepEqual(refus, [
+    'cotations : la base est dans /data/r.json alors que la publication est fermée',
+    'cotations : la base est dans /outils/x/moteur.json alors que la publication est fermée',
+  ]);
+});
+
+test('verify-site : le dist/ du dernier build ne porte pas la base', { skip: !existsSync('dist/index.html') && 'pas de build' }, () => {
+  assert.deepEqual(refusDeTraces({ publiees: false, fichiers: textesDeDist('dist'), marqueurs: MARQUEURS }), []);
 });

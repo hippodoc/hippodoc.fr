@@ -17,7 +17,7 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cotationsPubliees, etatDesCas, refusDePublication } from '../src/lib/cotations/publication.ts';
+import { cotationsPubliees, etatDesCas, marqueursDeLaBase, refusDeTraces, refusDePublication, refusDuCompte, textesDeDist } from '../src/lib/cotations/publication.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
@@ -2116,17 +2116,32 @@ for (const url of urls) {
    essayé dans src/lib/cotations/test/publication.test.ts) échoue (message « cotations : … ») si :
      - la garde est fermée et une adresse qui commence par /outils/cotations est au sitemap, ou un
        fichier dans dist/ (page ou relevés à la demande) ;
-     - la garde est ouverte et une page construite sous /outils/cotations n'est pas au sitemap. */
+     - la garde est ouverte et une page construite sous /outils/cotations n'est pas au sitemap ;
+     - il y a moins de `COURANTS_MINIMUM` (56) cas courants, garde ouverte ou non (`refusDuCompte` : un
+       cas non validé retiré, ou passé à `courant: false`, ouvrirait la garde) ;
+     - la garde est fermée et un fichier texte de dist/ (HTML, morceau JS, JSON, XML…), à toute
+       adresse, porte un marqueur de la base (`marqueursDeLaBase` : la date `verifieLe` de
+       src/data/cotations/moteur.json écrite comme valeur de `verifieLe`, trois identifiants de
+       règle et trois de relevé) : « aucune page n'importe ni n'affiche la base ». */
 {
   const dossierDesCas = resolve(root, 'outils/cotations/cas');
   const publiees = cotationsPubliees(process.env, dossierDesCas);
   const { courants, valides } = etatDesCas(dossierDesCas);
-  const refus = refusDePublication({ publiees, sitemap: cheminsSitemap, fichiers: fichiersDist });
+  const donnees = resolve(root, 'src/data/cotations');
+  const marqueurs = marqueursDeLaBase(
+    JSON.parse(readFileSync(resolve(donnees, 'moteur.json'), 'utf8')),
+    JSON.parse(readFileSync(resolve(donnees, 'releves.json'), 'utf8')),
+  );
+  const refus = [
+    ...refusDuCompte({ courants, valides }),
+    ...refusDePublication({ publiees, sitemap: cheminsSitemap, fichiers: fichiersDist }),
+    ...refusDeTraces({ publiees, fichiers: publiees ? [] : textesDeDist(dist), marqueurs }),
+  ];
   refus.forEach(fail);
   if (refus.length === 0) {
     const pages = [...cheminsSitemap].filter((c) => c.startsWith('/outils/cotations')).length;
     const raison = process.env.COTATIONS_APERCU === '1' ? 'aperçu (COTATIONS_APERCU=1)' : publiees ? 'cas courants validés' : 'fermée';
-    console.log(`Cotations : publication ${raison}, ${valides}/${courants} cas courants validés, ${pages} page(s) au sitemap`);
+    console.log(`Cotations : publication ${raison}, ${valides}/${courants} cas courants validés, ${pages} page(s) au sitemap${publiees ? '' : `, base absente du build (${marqueurs.length} marqueurs)`}`);
   }
 }
 
