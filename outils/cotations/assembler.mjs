@@ -138,7 +138,7 @@ const SUR_LA_LIGNE = ['association', 'verification'];
  * normalisées (une insécable compte pour une espace). La liste est mécanique ; la relecture fait le
  * reste.
  */
-const MOTS_INTERDITS = [
+export const MOTS_INTERDITS = [
   /optimis\p{L}*/iu,
   /maximis\p{L}*/iu,
   /rentabilis\p{L}*/iu,
