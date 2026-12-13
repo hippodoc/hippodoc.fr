@@ -18124,15 +18124,20 @@ et 15 000 jeux tirés, ancienne base contre nouvelle, aucune ligne ni aucun tota
 - **Le tableau du moyeu se replie par groupe au téléphone** : un pli (`<details>`) par groupe, fermé sous 640 px
   (fiche blanche, titre et « + », qui tourne à l'ouverture ; pas de jaune), montré ouvert à partir de 640 px sans que
   le pli s'ouvre (`::details-content`, Chromium 131, Safari 18.4, Firefox 143 ; sans lui, le pli s'ouvre d'un appui).
-  Une ancre vers une ligne (`#code-g`) ou un groupe (`#groupe-…`, posée désormais sur le contenu du pli, le titre
-  prend `#groupe-…-titre`) ouvre son pli sans script (vérifié dans Chromium et WebKitGTK 2.52). Hauteur de la page
-  à 390 px : 16 623 → 7 179 px ; à partir de 640 px, inchangée. Tout le texte reste dans le HTML : texte visible et
-  JSON-LD du moyeu et des six pages identiques au build d'avant (spans mis à part). Nouvelle série PostHog :
-  `cotations_tableau_pli` (le titre d'un pli).
+  Le titre du groupe (`<h3>`, `#groupe-…-titre`) est devant le pli, un vrai titre ; le `<summary>` ne porte que
+  « Les {n} codes » (texte nouveau, quatre fois) et le signe, et disparaît à partir de 640 px sous
+  `@supports selector(::details-content)` seulement (pas d'arrêt de tabulation mort, pas de pli annoncé fermé sur un
+  contenu visible ; sans ce support, il reste, sinon le contenu serait hors d'atteinte). Une ancre vers une ligne
+  (`#code-g`) ou un groupe (`#groupe-…`, posée sur le contenu du pli) ouvre son pli sans script, dans Chromium et
+  WebKitGTK 2.52, aussi quand `::details-content` manque (essayé dans WebKit en annulant sa règle : le pli s'ouvre et
+  la cible arrive sous l'en-tête). Hauteur de la page à 390 px : 16 623 → 7 403 px ; à partir de 640 px, identique
+  au build d'avant. Texte visible du moyeu identique au build d'avant aux quatre « Les {n} codes » près, JSON-LD
+  identique ; six pages d'actes identiques (spans mis à part). Nouvelle série PostHog : `cotations_tableau_pli`.
 - **La barre du téléphone dit les quantités** : « VG + MDM + IKM × 12 », comme la ligne.
-- **Une heure de nuit répondue ne tient que six heures** : au retour sur l'onglet, plus de six heures après la
-  réponse, pour un acte daté d'aujourd'hui, le jour et l'heure reviennent à leur défaut avec le message de la
-  nouvelle journée (« Nouvelle journée : jour et heure remis à zéro. »).
+- **Une heure de nuit répondue ne tient que six heures** : au retour sur l'onglet, et au début de chaque réponse
+  (un onglet resté ouvert et au premier plan ; `horlogeRelue`), plus de six heures après la réponse, pour un acte
+  daté d'aujourd'hui, le jour et l'heure reviennent à leur défaut avec le message de la nouvelle journée
+  (« Nouvelle journée : jour et heure remis à zéro. »).
 - **Les coupures** : dans l'îlot, un nombre et son unité (« 6 h », « 23 h 40 », « 48 heures », « 81 ans »,
   « 53,00 € ») et un mot et le « ? », « : »… qui le suivent ne se séparent plus en fin de ligne (`TexteNoue` :
   `nouerUnites`, nouvelle fonction de `src/lib/typo.ts`, puis `nouer`) ; aucun caractère des données ne change.
@@ -18143,14 +18148,16 @@ et 15 000 jeux tirés, ancienne base contre nouvelle, aucune ligne ni aucun tota
 - **La zone de montagne** (base, relecture de facturation à faire) :
   - la question se pose après la relation et les actes (fiche « Les actes », juste avant le contexte de la visite
     longue ; plus bas, elle faisait paraître ce contexte pour des soins palliatifs) : elle ne paraît plus quand un
-    acte met le cas hors champ, ni pour une visite adressée par le SAS hors patient du médecin, ni en garde sans
-    visite justifiée ; elle paraît où elle change la ligne (MDM, IKM) ; quand une visite de nuit en montagne est hors
-    champ (P8), l'âge, la relation et les actes se demandent avant ce hors champ ;
-  - garde sans visite justifiée : « Ne pas ajouter » nomme les IK (plus l'IKM), dès 1 km au-delà de l'agglomération
-    (avant : 2 km en plaine, 1 km en montagne), et le « ? » des IK ajoute « (IKM quand ton cabinet et le domicile du
-    patient sont tous deux en zone de montagne) » ; la règle `ne-pas-ajouter-ikm-garde-non-justifiee` est retirée
-    (identifiant à ne pas réutiliser) ; le « ? » de l'IKM sur un trajet mixte en garde ne vaut plus que pour une
-    visite justifiée (il disait « la ligne porte les IK de plaine » là où elles ne sont pas ajoutées) ;
+    acte met le cas hors champ, ni pour une visite adressée par le SAS hors patient du médecin ; elle paraît où elle
+    change la ligne (MDM, IKM), et en garde sans visite justifiée (elle y décide de ce que la lecture A facturerait) ;
+    quand une visite de nuit en montagne est hors champ (P8), l'âge, la relation et les actes se demandent avant ce
+    hors champ ;
+  - garde sans visite justifiée : « Ne pas ajouter » garde ses seuils de l'article 13 C (IK au-delà de 2 km en plaine,
+    IKM au-delà de 1 km en montagne ; relecture de facturation, ronde 1 : un essai à 1 km pour tous avait été
+    retiré, il mettait des IK « Non ajoutées » à 2 km en plaine, où aucune lecture n'en facture) ; le « ? » des IK
+    ajoute « (IKM quand ton cabinet et le domicile du patient sont tous deux en zone de montagne) » ; le « ? » de
+    l'IKM sur un trajet mixte en garde ne vaut plus que pour une visite justifiée (il disait « la ligne porte les IK
+    de plaine » là où elles ne sont pas ajoutées) ;
   - le « ? » de la MD des visites adressées par le SAS (sous 24 heures, et après 24 heures hors patient du
     médecin) nomme la MDM : « la MD (la MDM en zone de montagne) se lit de deux façons », « L'outil n'ajoute pas la
     MD ou la MDM, ni les IK qu'elle ouvrirait. » (relevé NGAP p. 29, art. 14.2, 5 ajouté à leurs sources) ;
@@ -18167,10 +18174,12 @@ nouvelle période, « pas un samedi » un jour férié, ce que chaque préfixe d
 ne compte plus la raison de la bande quand, sans le geste, le cas reste hors champ (un dossier à domicile, par
 exemple : la cotation n'en dépend pas ; écart déjà présent, révélé par les nouveaux tirages). L'oracle du moteur tire
 ses jeux dans l'ordre des identifiants (un déplacement de question ne les retire plus tous) et a été réécrit :
-1 641 empreintes sur 2 412 changent : 1 387 par le nouveau tirage seul (même sortie des deux bases sur ces jeux),
-232 par l'ordre des questions, 13 par la zone qui ne se pose plus, 3 par des questions de plus avant un hors champ
-de montagne, 6 par un texte de « ? » changé (4 d'entre elles sans la question de la zone) ; aucune par une ligne ;
-deux cas de chemin retirés avec leurs règles. `verify-site.mjs` avertit quand le moyeu
+1 642 empreintes sur 2 413 changent par rapport à l'oracle d'avant le plan 3 : 1 387 par le nouveau tirage seul
+(même sortie des deux bases sur ces jeux), 239 par l'ordre des questions seul, 1 par le « ? » de l'IKM qui ne sort
+plus en garde non justifiée, 6 par la zone qui ne se pose plus, 3 par des questions de plus avant un hors champ de
+montagne, 6 par un texte de « ? » changé (3 d'entre elles sans la question de la zone) ; aucune par une ligne ; un
+cas de chemin retiré avec sa règle. Ronde 1 : par rapport au premier oracle de la tâche, 9 entrées changent, toutes
+par la zone qui se demande de nouveau en garde non justifiée (et l'IKM de retour en « Ne pas ajouter » sur son cas). `verify-site.mjs` avertit quand le moyeu
 montre un tarif en vigueur depuis une date d'après `COTATIONS_LAST_UPDATED_ISO`. L'essai du dernier build dit quoi
 faire quand son `dist/` vient d'un aperçu.
 
@@ -18180,9 +18189,11 @@ est sur le pli (sur son contenu seul, le tableau plié se mettait en forme à la
 en page : 0 écart. Feuille commune inchangée (`_astro_assets.BW61kIOb.css`) ; seules les sept pages des cotations
 changent dans le build.
 
-**À relire par le propriétaire** : la relecture de facturation des changements de la base (liste ci-dessus, et le
-rapport de la tâche) ; l'ordre de « Ne pas ajouter » ; faut-il une ligne dans « Ce qui a changé » du moyeu pour ces
-règles (non ajoutée : aucune cotation ne change).
+**Relectures** (ronde 1) : la relecture de facturation a jugé justes le « ? » de la MD qui nomme la MDM, le « ? »
+de l'IKM réservé à la visite justifiée, la règle impossible retirée et les exclusions du « ? » de la SNP ; elle a
+fait revenir les seuils des IK en garde non justifiée (plus haut). L'ordre de « Ne pas ajouter » (préfixe « Due dans
+aucune lecture ») est gardé. Pas de ligne dans « Ce qui a changé » : aucune cotation ne change, et
+`COTATIONS_LAST_UPDATED_ISO` est déjà au 13 décembre 2026, la date de ces changements.
 
 
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)

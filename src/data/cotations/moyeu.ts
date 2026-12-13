@@ -208,6 +208,8 @@ export const TEXTES = {
   /** Le nom de la liste des groupes, sous le chapô (le tableau est long au téléphone). */
   groupesNav: 'Les groupes de codes',
   groupeLien: (titre: string, n: number) => `${titre} (${n})`,
+  /** Le libellé du pli d'un groupe, au téléphone (plan 3, tâche 1). */
+  groupePli: (n: number) => `Les ${n} codes`,
   /** `n` codes ; `depuis` : la date d'effet commune, en clair. */
   tableauChapo: (n: number, depuis: string) =>
     typographier(

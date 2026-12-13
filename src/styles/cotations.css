@@ -55,40 +55,39 @@
    Plié (téléphone), un groupe est estimé à la hauteur de son titre (60 px) ; montré ouvert (à partir de 640 px), à
    2 400 px, comme avant le pli. Sur le contenu du pli seul, la règle laissait le tableau plié se mettre en forme à
    la première mesure de la page (Lighthouse, téléphone : 100 ms de blocage de plus, note de 94). */
-.co-groupe { content-visibility: auto; contain-intrinsic-size: auto 60px; }
+.co-groupe { content-visibility: auto; contain-intrinsic-size: auto 104px; }
 @media (min-width: 640px) { .co-groupe { contain-intrinsic-size: auto 2400px; } }
 .co-page:has(:target) .co-groupe { content-visibility: visible; }
-/* Un pli par groupe (plan 3, tâche 1 ; le tableau faisait environ 10 000 px au téléphone). Fermé dans le HTML :
-   au téléphone, une fiche blanche par groupe, le titre et le signe « + », qui tourne à l'ouverture (pas de jaune,
-   CLAUDE.md « Les cotations »). Une ancre vers une ligne ou un groupe ouvre le pli sans script. */
-.co-groupe > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 10px 16px 10px 20px; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--clay-sm); cursor: pointer; list-style: none; }
-.co-groupe > summary::-webkit-details-marker { display: none; }
-.co-page .co-groupe > summary h3 { margin: 0; }
-.co-groupe > summary > svg { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: var(--sky); color: var(--ink); transition: rotate 0.2s var(--ease); }
-.co-groupe[open] > summary > svg { rotate: 45deg; }
-.co-groupe > summary:hover { background: var(--sky-soft); }
-.co-groupe > summary:focus-visible { outline-offset: -3px; }
-.co-groupe + .co-groupe { margin-top: 12px; }
-.co-groupe-corps { padding-top: 12px; scroll-margin-top: 84px; }
-.co-groupe[open] + .co-groupe { margin-top: 28px; }
-@media (prefers-reduced-motion: reduce) { .co-groupe > summary > svg { transition: none; } }
+/* Un pli par groupe (plan 3, tâche 1 ; le tableau faisait environ 10 000 px au téléphone). Le titre du groupe est un
+   titre, devant le pli ; au téléphone, le pli fermé est une fiche blanche « Les N codes » et le signe « + », qui tourne
+   à l'ouverture (pas de jaune, CLAUDE.md « Les cotations »). Une ancre vers une ligne ou un groupe ouvre le pli sans
+   script. */
+.co-groupe + .co-groupe { margin-top: 28px; }
+.co-pli { margin-top: 12px; }
+.co-pli > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 8px 8px 8px 16px; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--clay-sm); font-size: 1rem; font-weight: var(--tb); color: var(--ink); cursor: pointer; list-style: none; }
+.co-pli > summary::-webkit-details-marker { display: none; }
+.co-pli > summary > svg { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: var(--sky); color: var(--ink); transition: rotate 0.2s var(--ease); }
+.co-pli[open] > summary > svg { rotate: 45deg; }
+.co-pli > summary:hover { background: var(--sky-soft); }
+.co-pli > summary:focus-visible { outline-offset: -3px; }
+.co-groupe-corps { padding-top: 12px; scroll-margin-top: 140px; }
+@media (prefers-reduced-motion: reduce) { .co-pli > summary > svg { transition: none; } }
 /* À partir de 640 px, le contenu se montre sans que le pli s'ouvre (`::details-content`, Chromium 131, Safari
-   18.4, Firefox 143) : le titre redevient un titre, sans signe ni fiche, et le tableau le suit comme avant. Un
-   navigateur sans `::details-content` garde le pli, qui s'ouvre d'un appui. */
+   18.4, Firefox 143), et le `<summary>` disparaît (ni arrêt de tabulation mort, ni pli annoncé fermé) : le tableau
+   suit le titre comme avant. Un navigateur sans `::details-content` garde le `<summary>`, qui ouvre le pli. */
 @supports selector(::details-content) {
   @media (min-width: 640px) {
-    .co-groupe::details-content { content-visibility: visible; display: block; }
-    .co-groupe > summary { display: block; min-height: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; cursor: default; pointer-events: none; }
-    .co-groupe > summary:hover { background: none; }
-    .co-groupe > summary > svg { display: none; }
-    .co-groupe-corps { padding-top: 14px; scroll-margin-top: 64px; }
-    .co-groupe + .co-groupe, .co-groupe[open] + .co-groupe { margin-top: 40px; }
+    .co-pli { margin-top: 0; }
+    .co-pli::details-content { content-visibility: visible; display: block; }
+    .co-pli > summary { display: none; }
+    .co-groupe-corps { padding-top: 14px; scroll-margin-top: 110px; }
+    .co-groupe + .co-groupe { margin-top: 40px; }
   }
 }
 @media print {
-  .co-groupe::details-content { content-visibility: visible; display: block; }
+  .co-pli::details-content { content-visibility: visible; display: block; }
+  .co-pli > summary { display: none; }
   .co-groupe { content-visibility: visible; }
-  .co-groupe > summary > svg { display: none; }
 }
 /* `table-layout: fixed` : les colonnes ont leur largeur écrite, le navigateur ne mesure pas chaque cellule
    (la mise en page des quatre tableaux coûtait plus de 100 ms de blocage à l'hydratation de l'îlot). */

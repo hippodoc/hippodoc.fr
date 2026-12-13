@@ -111,6 +111,17 @@ export function heureDeNuitEchue(reponses: Reponses, aujourdhui: Iso, repondueA:
   return { reponses: r, remis: true };
 }
 
+/**
+ * L'horloge relue (plan 3, tâche 1) : au retour sur l'onglet ET au début de chaque réponse (un onglet resté ouvert
+ * et au premier plan plus de six heures), la nouvelle journée d'abord (`nouvelleJournee`, quand `aujourdhui` a
+ * changé), sinon l'heure de nuit échue (`heureDeNuitEchue`). `remis` : l'îlot le dit par `NOUVELLE_JOURNEE`.
+ */
+export function horlogeRelue(reponses: Reponses, ancien: Iso, aujourdhui: Iso, heureRepondueA: number | null, maintenant: number): { reponses: Reponses; remis: boolean } {
+  const jour = nouvelleJournee(reponses, ancien, aujourdhui);
+  if (jour.remis) return jour;
+  return heureDeNuitEchue(reponses, aujourdhui, heureRepondueA, maintenant);
+}
+
 /** La date de l'acte changée : `jour` la suit tant que le médecin ne l'a pas donné lui-même. */
 export function avecDate(reponses: Reponses, date: string, jourDonne: boolean): Reponses {
   const r: Reponses = { ...reponses, dateActe: date };

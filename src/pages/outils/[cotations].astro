@@ -180,14 +180,18 @@ const faqSchema = {
             </ul>
           </nav>
         </div>
-        {/* Un pli par groupe (plan 3, tâche 1) : fermé dans le HTML, il se déplie d'un appui au téléphone ; à partir
-            de 640 px, la feuille montre son contenu sans l'ouvrir (`::details-content`). Tout le texte reste dans le
-            HTML. Une ancre vers une ligne (`#code-g`) ou vers un groupe (`#groupe-…`, posée sur son contenu) l'ouvre
-            sans script (Chromium, Firefox, WebKit : un pli fermé s'ouvre sur la cible qu'il contient). */}
+        {/* Un pli par groupe (plan 3, tâche 1) : le titre du groupe est un vrai titre, devant le pli ; le pli, fermé
+            dans le HTML, se déplie d'un appui au téléphone (« Les N codes ») ; à partir de 640 px, la feuille montre son
+            contenu sans l'ouvrir et cache le `<summary>` (`::details-content`, sous `@supports` : sans lui, le
+            `<summary>` reste, sinon le contenu serait hors d'atteinte). Tout le texte reste dans le HTML. Une ancre vers
+            une ligne (`#code-g`) ou vers un groupe (`#groupe-…`, posée sur son contenu) l'ouvre sans script
+            (Chromium, Firefox, WebKit : un pli fermé s'ouvre sur la cible qu'il contient). */}
         {groupes.map((g) => (
-          <details class="co-groupe">
+          <div class="co-groupe">
+            <h3 id={`groupe-${g.id}-titre`}>{g.titre}</h3>
+            <details class="co-pli">
             <summary data-ph="cotations_tableau_pli">
-              <h3 id={`groupe-${g.id}-titre`}>{g.titre}</h3>
+              <span>{TEXTES.groupePli(g.lignes.length)}</span>
               <svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg>
             </summary>
             <div class="co-groupe-corps" id={`groupe-${g.id}`}>
@@ -234,6 +238,7 @@ const faqSchema = {
             </table>
             </div>
           </details>
+          </div>
         ))}
       </div>
     </section>

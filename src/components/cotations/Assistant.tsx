@@ -26,7 +26,7 @@
  *   daté de la veille pré-remplie passe au jour, `jour` et `heure` reviennent au défaut, et un message le
  *   dit (`nouvelleJournee`). Un lien sans date dont le jour ne va pas avec aujourd'hui le signale. Le même jour,
  *   une heure de nuit répondue il y a plus de six heures pour un acte d'aujourd'hui fait de même, avec le même
- *   message (`heureDeNuitEchue`, plan 3, tâche 1).
+ *   message ; l'horloge se relit aussi au début de chaque réponse (`horlogeRelue`, plan 3, tâche 1).
  * - Mesure : `cotations_contexte` (lieu, jour, heure, garde), `cotations_acte`, `cotations_copie` (portée
  *   « tout », « code », « alternative » ou « lien »),
  *   `cotations_patient_suivant`, `cotations_depuis_page` ; jamais l'âge, la relation ni un montant. La
@@ -41,7 +41,7 @@ import { presenter } from '@/lib/cotations/presentation';
 import { lienDuCas, patientSuivant, SECTEUR_RETENU } from '@/lib/cotations/etat';
 import { signalDuJour, signalDuJourDuLien, signauxDeDate } from '@/lib/cotations/dates';
 import {
-  avecDate, contexteMesure, groupesDeQuestions, heureDeNuitEchue, lienSansDate, nouvelleJournee, NOUVELLE_JOURNEE, reponsesAuMontage, suggestionDeNuit, suggestionDuJour,
+  avecDate, contexteMesure, groupesDeQuestions, horlogeRelue, lienSansDate, NOUVELLE_JOURNEE, reponsesAuMontage, suggestionDeNuit, suggestionDuJour,
 } from '@/lib/cotations/assistant';
 import { trackEvent } from '@/lib/analytics';
 import type { Base, Question as Q, Reponses, Valeur } from '@/lib/cotations/types';
@@ -138,33 +138,37 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     window.setTimeout(() => setAnnonce(t), 50);
   }, []);
 
-  // Le retour sur l'onglet (I5) : l'heure et la date du jour sont relues ; un autre jour, l'acte daté de
-  // l'ancien aujourd'hui passe au nouveau, jour et heure reviennent au défaut, et un message le dit. Le même
-  // jour, une heure de nuit répondue il y a plus de six heures fait de même (plan 3, tâche 1).
+  // L'horloge relue (I5 ; plan 3, tâche 1) : l'heure et la date du jour sont relues ; un autre jour, l'acte daté de
+  // l'ancien aujourd'hui passe au nouveau, jour et heure reviennent au défaut, et un message le dit ; le même jour,
+  // une heure de nuit répondue il y a plus de six heures fait de même. Au retour sur l'onglet, et au début de
+  // chaque réponse (un onglet resté ouvert et au premier plan). Rend les réponses sur lesquelles répondre.
+  const relireHorloge = useCallback((): Reponses => {
+    const d = new Date();
+    const nouveau = isoLocal(d);
+    setMaintenant({ heures: d.getHours(), minutes: d.getMinutes() });
+    const ancien = aujourdhuiLu.current;
+    if (nouveau !== ancien) {
+      aujourdhuiLu.current = nouveau;
+      setAujourdhui(nouveau);
+    }
+    const r = horlogeRelue(reponsesActuelles.current, ancien, nouveau, heureRepondueA.current, d.getTime());
+    if (!r.remis) return reponsesActuelles.current;
+    jourDonne.current = false;
+    heureRepondueA.current = null;
+    reponsesActuelles.current = r.reponses;
+    setLienSansSaDate(false);
+    setReponses(r.reponses);
+    setJourneeNouvelle(true);
+    // Après un appui, l'annonce de la cotation suit le changement : la phrase la précède ; sinon, seule.
+    if (interagi.current) avantAnnonce.current = NOUVELLE_JOURNEE;
+    else annoncer(NOUVELLE_JOURNEE);
+    return r.reponses;
+  }, [annoncer]);
+
   useEffect(() => {
     if (!monte) return;
     const relire = () => {
-      if (document.visibilityState === 'hidden') return;
-      const d = new Date();
-      const nouveau = isoLocal(d);
-      setMaintenant({ heures: d.getHours(), minutes: d.getMinutes() });
-      const ancien = aujourdhuiLu.current;
-      let r: { reponses: Reponses; remis: boolean } = { reponses: reponsesActuelles.current, remis: false };
-      if (nouveau !== ancien) {
-        aujourdhuiLu.current = nouveau;
-        setAujourdhui(nouveau);
-        r = nouvelleJournee(reponsesActuelles.current, ancien, nouveau);
-      }
-      if (!r.remis) r = heureDeNuitEchue(reponsesActuelles.current, nouveau, heureRepondueA.current, d.getTime());
-      if (!r.remis) return;
-      jourDonne.current = false;
-      heureRepondueA.current = null;
-      setLienSansSaDate(false);
-      setReponses(r.reponses);
-      setJourneeNouvelle(true);
-      // Après un appui, l'annonce de la cotation suit le changement : la phrase la précède ; sinon, seule.
-      if (interagi.current) avantAnnonce.current = NOUVELLE_JOURNEE;
-      else annoncer(NOUVELLE_JOURNEE);
+      if (document.visibilityState !== 'hidden') relireHorloge();
     };
     document.addEventListener('visibilitychange', relire);
     window.addEventListener('focus', relire);
@@ -172,7 +176,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
       document.removeEventListener('visibilitychange', relire);
       window.removeEventListener('focus', relire);
     };
-  }, [monte, annoncer]);
+  }, [monte, relireHorloge]);
 
   // L'annonce, 600 ms après le dernier appui : la zone `role="status"` lit la cotation, pas toute la zone.
   useEffect(() => {
@@ -206,6 +210,8 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
 
   const repondre = (id: string, v: Valeur | undefined) => {
     premierAppui();
+    // Un onglet resté ouvert : l'horloge se relit avant la réponse (plan 3, tâche 1).
+    const reponses = relireHorloge();
     if (id === 'jour') jourDonne.current = true;
     if (id === 'heure') heureRepondueA.current = v === undefined ? null : Date.now();
     // Le jour (ou la date) répondu ici n'est plus celui du lien.
@@ -235,7 +241,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
 
   const suivant = () => {
     premierAppui();
-    setReponses(patientSuivant(reponsesActuelles.current));
+    setReponses(patientSuivant(relireHorloge()));
     trackEvent('cotations_patient_suivant');
   };
 

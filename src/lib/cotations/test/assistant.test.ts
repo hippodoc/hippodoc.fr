@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { coter, questionsUtiles } from '../moteur.ts';
 import {
   ACTES_FREQUENTS, chercherActes, codesDesActes, contexteMesure, groupesDeQuestions, heureEnClair, jourDeLaDate, reponsesAuMontage,
-  avecDate, DUREE_HEURE_DE_NUIT, heureDeNuitEchue, lienSansDate, nouvelleJournee, NOUVELLE_JOURNEE, suggestionDeNuit, suggestionDuJour, trancheDeLHeure, valeurAffichee,
+  avecDate, DUREE_HEURE_DE_NUIT, heureDeNuitEchue, horlogeRelue, lienSansDate, nouvelleJournee, NOUVELLE_JOURNEE, suggestionDeNuit, suggestionDuJour, trancheDeLHeure, valeurAffichee,
 } from '../assistant.ts';
 import { signalDuJourDuLien } from '../dates.ts';
 import { SYNONYMES } from '../../../data/cotations/synonymes.ts';
@@ -232,4 +232,20 @@ test('heure de nuit : de jour, sans heure répondue, sans date de réponse, ou u
   ] as const) {
     assert.deepEqual(heureDeNuitEchue(reponses, '2026-12-14', repondueA, t0 + 9 * h), { reponses, remis: false }, JSON.stringify(reponses));
   }
+});
+
+test('horlogeRelue (retour sur l’onglet et chaque réponse) : nouvelle journée d’abord, sinon heure de nuit échue, sinon rien', () => {
+  const h = 3_600_000;
+  const t0 = Date.UTC(2026, 11, 14, 0, 30);
+  const nuit = { dateActe: '2026-12-14', jour: 'ouvre', heure: '0-6', lieu: 'domicile' };
+  // Onglet resté ouvert et au premier plan : à la réponse suivante, 7 heures après, l'heure de nuit tombe.
+  assert.deepEqual(horlogeRelue(nuit, '2026-12-14', '2026-12-14', t0, t0 + 7 * h), { reponses: { dateActe: '2026-12-14', lieu: 'domicile' }, remis: true });
+  assert.deepEqual(horlogeRelue(nuit, '2026-12-14', '2026-12-14', t0, t0 + h), { reponses: nuit, remis: false });
+  // Le lendemain : la nouvelle journée.
+  const r = horlogeRelue(nuit, '2026-12-14', '2026-12-15', t0, t0 + 25 * h);
+  assert.equal(r.remis, true);
+  assert.equal(r.reponses.dateActe, '2026-12-15');
+  // Un acte daté d'un autre jour ne bouge pas.
+  const autre = { ...nuit, dateActe: '2026-12-01' };
+  assert.deepEqual(horlogeRelue(autre, '2026-12-14', '2026-12-15', t0, t0 + 25 * h), { reponses: autre, remis: false });
 });
