@@ -40,21 +40,31 @@ function caviarderParametres(params: URLSearchParams): boolean {
  */
 const COTATIONS = /^\/outils\/cotations(\/|$)/;
 
+/**
+ * L'adresse sans ses jetons de connexion (et, sous /outils/cotations, sans requête ni fragment). Une adresse
+ * qui n'a rien à retirer revient telle quelle, au caractère près : `new URL().toString()` ajoute une barre à
+ * une origine nue et encode certains signes, ce qui couperait les séries PostHog qui la portent (ronde 3 de
+ * la tâche 5 des cotations).
+ */
 export function caviarderUrl(brute: string): string {
   if (!brute) return brute;
   try {
     const u = new URL(brute);
     if (COTATIONS.test(u.pathname)) {
+      if (u.search === '' && u.hash === '') return brute;
       u.search = '';
       u.hash = '';
       return u.toString();
     }
-    caviarderParametres(u.searchParams);
+    let touche = caviarderParametres(u.searchParams);
     if (u.hash.length > 1) {
       const fragment = new URLSearchParams(u.hash.slice(1));
-      if (caviarderParametres(fragment)) u.hash = fragment.toString();
+      if (caviarderParametres(fragment)) {
+        u.hash = fragment.toString();
+        touche = true;
+      }
     }
-    return u.toString();
+    return touche ? u.toString() : brute;
   } catch {
     // URL illisible : on ne sait pas la caviarder proprement, on n'en garde
     // que ce qui précède le premier « ? » ou « # ».

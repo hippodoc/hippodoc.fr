@@ -102,3 +102,21 @@ test('ni GA4 ni le pixel Meta ne se chargent sous /outils/cotations (script en l
   const pixel = source.slice(source.indexOf('function loadPixel()'), source.indexOf("connect.facebook.net"));
   assert.match(pixel, /if \(horsMesure\(\)\) return;/);
 });
+
+test('une adresse sans rien à retirer reste telle quelle (aucune série PostHog coupée)', () => {
+  for (const brute of [
+    'https://www.bpifrance.fr',
+    'https://calendly.com/hippodoc/decouverte-d-hippodoc',
+    'https://www.hippodoc.fr/blog?utm_source=newsletter&utm_medium=email',
+    'https://www.hippodoc.fr/outils/cotations',
+    'https://exemple.fr/chemin avec espace?q=é',
+  ]) {
+    assert.equal(caviarderUrl(brute), brute, brute);
+    const e = caviarderEvenement({ properties: { $external_click_url: brute } });
+    assert.equal((e.properties as Record<string, unknown>).$external_click_url, brute, brute);
+  }
+  // Ce qui a quelque chose à retirer l'est toujours.
+  assert.equal(caviarderUrl('https://www.hippodoc.fr/outils/cotations?age=0-5'), 'https://www.hippodoc.fr/outils/cotations');
+  assert.equal(caviarderUrl('https://www.hippodoc.fr/outils/cotations#co-resultat'), 'https://www.hippodoc.fr/outils/cotations');
+  assert.equal(caviarderUrl('https://www.hippodoc.fr/simulateur?code=abc'), 'https://www.hippodoc.fr/simulateur?code=%3Credacted%3E');
+});
