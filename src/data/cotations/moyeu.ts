@@ -65,7 +65,7 @@ export const TABLEAU: GroupeDuTableau[] = [
       L('GL1', 'Médecin traitant, patient de plus de 80 ans, dans les 45 jours après sa sortie d’hospitalisation ; une fois par an ; une seule de GL1, MIC ou MSH par hospitalisation', 'jo-decision-uncam-2024-10-29-art-7-viii-a', 'ameli-memo-facturation-mg-p-6-gl1'),
       L('GL2', 'Médecin traitant, déprescription pour un patient de plus de 80 ans qui a au moins 10 lignes de traitement, sur un bilan de médication réalisé en pharmacie', 'jo-decision-uncam-2024-10-29-art-7-viii-b'),
       L('GL3', 'Médecin traitant, dossier d’APA d’un patient de plus de 80 ans ; GL3 ou MPH, pas les deux', 'jo-decision-uncam-2024-10-29-art-7-viii-c'),
-      L('VL', 'Médecin traitant : maladie neurodégénérative en ALD, ou 80 ans et plus en ALD ; ou première visite d’un patient qui veut te déclarer médecin traitant (ALD ou plus de 80 ans) ; 4 par an au plus', 'ameli-ngap-p-43-art-15-2-3-a', 'ameli-ngap-p-44-art-15-2-3-c', 'ameli-ngap-p-44-art-15-2-3-d', 'ameli-ngap-p-44-art-15-2-3-quatre-vl'),
+      L('VL', 'Médecin traitant : maladie neurodégénérative en ALD, ou 80 ans et plus en ALD ; ou première visite d’un patient qui ne peut pas se déplacer et veut te déclarer médecin traitant (ALD ou plus de 80 ans) ; 4 par an au plus', 'ameli-ngap-p-43-art-15-2-3-a', 'ameli-ngap-p-44-art-15-2-3-c', 'ameli-ngap-p-44-art-15-2-3-d', 'ameli-ngap-p-44-art-15-2-3-quatre-vl'),
       L('VSP', 'Au domicile d’un patient en soins palliatifs, par le médecin traitant', 'ameli-ngap-p-43-art-15-2-3-b'),
       L('IMT', 'Le patient en ALD te déclare médecin traitant ; une seule fois par patient, à tarif opposable', 'ameli-ngap-p-83-art-18-2'),
       L('MPH', 'Premier certificat complet de la MDPH, passage de dossier d’un handicap sévère, ou dossier d’APA', 'ameli-ngap-p-68-art-15-9-a-mph-1', 'ameli-ngap-p-69-art-15-9-a-mph-2', 'jo-convention-2024-06-04-p-126-art-78-1-mph-apa'),
@@ -87,7 +87,7 @@ export const TABLEAU: GroupeDuTableau[] = [
       L('MUT', 'Médecin traitant qui adresse à un autre spécialiste pour une intervention sous 4 jours ouvrés', 'ameli-ngap-p-27-28-art-14-1-6'),
       L('MCU', 'Médecin correspondant sollicité par le médecin traitant, un urgentiste ou le régulateur du 15, consultation dans les 4 jours ouvrés', 'ameli-ngap-p-27-28-art-14-1-6'),
       L('MRT', 'Médecin traitant, à la demande de la régulation des urgences, dans les 48 heures, pendant les horaires habituels de ses consultations', 'ameli-ngap-p-89-90-art-22-2-mrt'),
-      L('SNP', 'Adressé par le régulateur du SAS, vu sous 48 heures, patient hors de ta patientèle médecin traitant ; 20 par semaine au plus ; pas avec une consultation complexe ou très complexe de soins non programmés', 'ameli-ngap-p-26-art-14-1-3', 'ameli-ngap-p-26-art-14-1-3-limite', 'ameli-ngap-p-26-art-14-1-3-non-cumul'),
+      L('SNP', 'Adressé par le régulateur du SAS, vu sous 48 heures, patient hors de ta patientèle médecin traitant ; 20 par semaine au plus ; pas avec une consultation complexe ou très complexe (CCP, COE, MPH, IMT, VL, VSP)', 'ameli-ngap-p-26-art-14-1-3', 'ameli-ngap-p-26-art-14-1-3-limite', 'ameli-ngap-p-26-art-14-1-3-non-cumul', 'ameli-ngap-p-32-art-14-8-consultation-complexe', 'ameli-ngap-p-80-art-18-b-c', 'ameli-ngap-p-67-68-art-15-9-a-mph', 'ameli-ngap-p-83-art-18-2-tres-complexe', 'ameli-ngap-p-43-art-15-2-3-titre'),
       L('SHE', 'Entre 19 h et 21 h, à la demande du SAS (avec SNP) ou de la régulation (avec MRT)', 'ameli-ngap-p-26-art-14-1-3', 'ameli-ngap-p-90-art-22-2-she'),
       L('MVR', 'Visite dans les 24 heures après l’appel de la régulation du SAS, à tarif opposable', 'ameli-ngap-p-27-art-14-1-5'),
       L('MD', 'Visite justifiée : l’état du patient ne lui permet pas de venir au cabinet', 'ameli-ngap-p-28-art-14-2'),
@@ -120,7 +120,7 @@ export const TABLEAU: GroupeDuTableau[] = [
     lignes: [
       L('ID', 'Acte à domicile autre que la visite du généraliste', 'ameli-tarifs-mg-p-23-id', 'ameli-ngap-p-18-art-13-a-visite'),
       L('IK', 'Plus de 2 km en plaine, hors de l’agglomération ; 2 km déduits à l’aller et au retour ; pour une visite, seulement si elle ouvre droit à la MD ou à la MU', 'ameli-ngap-p-19-art-13-c', 'ameli-ngap-p-19-art-13-c-1', 'ameli-ngap-p-19-art-13-c-mu-md'),
-      L('IKM', 'Cabinet et domicile en zone de montagne ; plus de 1 km hors de l’agglomération, 1 km déduit à l’aller et au retour ; pour une visite, seulement si elle ouvre droit à la MD ou à la MU', 'ameli-ngap-p-19-art-13-c', 'ameli-ngap-p-21-art-13-c-4', 'ameli-ngap-p-19-art-13-c-1', 'ameli-ngap-p-19-art-13-c-mu-md'),
+      L('IKM', 'Cabinet et domicile en zone de montagne (un seul des deux : à vérifier) ; plus de 1 km hors de l’agglomération, 1 km déduit à l’aller et au retour ; pour une visite, seulement si elle ouvre droit à la MD ou à la MU', 'ameli-ngap-p-19-art-13-c', 'ameli-ngap-p-21-art-13-c-4', 'ameli-ngap-p-19-art-13-c-1', 'ameli-ngap-p-19-art-13-c-mu-md'),
     ],
   },
   {
