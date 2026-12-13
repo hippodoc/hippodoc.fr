@@ -27,7 +27,7 @@ relatedArticles:
   - "acheter-logement-medecin-remplacant"
   - "base-financiere-rempla"
   - "super-net-budget"
-  - "simulateur-super-net-combien-reste"
+  - "per-medecin-remplacant"
   - "regime-fiscal-micro-bnc-vs-reel"
   - "interets-composes-meilleur-remplacement"
 ---

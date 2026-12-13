@@ -17643,6 +17643,34 @@ qui lance le film au clic.
 - Vérifié : feuille commune inchangée (même nom), `verify-site.mjs` passe, lecture au clic à
   390 et 1 440 px (Chromium).
 
+### 9.it Nouvel article : le PER du médecin remplaçant (13 décembre 2026)
+
+`/blog/per-medecin-remplacant` (`src/content/blog/per-medecin-remplacant.md`), texte et affiche du
+propriétaire.
+
+- **Affiche** : `per-medecin-remplacant-cover.webp`, 1 122 × 1 402 (0,80), sans métadonnées, copiée telle quelle.
+- **Thème** : `budget-patrimoine`, celui des enveloppes d'investissement (épargne retraite).
+- **Titre** raccourci : « PER avant le 31 décembre : utile ou pas pour un médecin remplaçant ? » (plus de
+  60 signes) devient « PER du médecin remplaçant : verser avant le 31 décembre ? » (57).
+- **Écrits ici** : description, accroche (« Teste ton versement PER dans le simulateur », vers `/simulateur`,
+  dont les options avancées prennent le PER), « L'essentiel » et six questions, tirés de l'article.
+- **Mise en forme** : ligne « À jour au… » retirée (la date est dans le titre des sources) ; l'astuce du report
+  en « Conseil » ; « Ce qui ne change pas » et « Un achat proche » en « Attention » ; deux paragraphes coupés ;
+  liens sur des mots du texte (micro-BNC, RSPM, résidence principale, épargne de précaution, Super-Net) et
+  sur trois sources officielles.
+- **Chiffres relus** : fiche F34982, actualité A18841, BOFiP BOI-IR-BASE-20-50-20 et -30 (10 août 2026) : 4 710 et
+  37 680 €, report de 5 ans à partir du plafond 2026, plafond 2023 utilisable en 2026 (BOFiP, § 80 ; la fiche
+  F34982 n'en parle pas), 31,4 %, 70 ans, ordre d'imputation. Calculs d'impôt refaits. Aucune correction.
+  Non relues : les cases 6NS, 6NT et 6QR.
+- **Maillage entrant** (`relatedArticles`) : enveloppes d'investissement (à la place du simulateur, déjà lié par
+  son bouton), intérêts composés, base financière.
+- **À suivre** : le barème des revenus 2026 vient du projet de loi de finances pour 2027 (+ 2,1 %, « en
+  discussion au 12 décembre 2026 ») : à relire au vote définitif. L'article est daté par nature (31 décembre).
+- `PLANCHER_FAQ` : 102 pages, 624 questions. La une ne change pas.
+- Preuve : contre `main`, seuls changent `/blog`, le thème, `/ig`, `/qui-sommes-nous`, les trois articles du
+  maillage, la recherche, RSS, `llms.txt` et le sitemap ; feuille commune inchangée ; texte comparé mot à mot ;
+  Lighthouse mobile 100 partout, CLS 0.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
