@@ -26,6 +26,7 @@ import { BLOG_THEMES, themePath } from './blog-themes';
 import { GUIDE_REMPLACANT } from './guide-remplacant';
 import { SITE_URL } from './site';
 import { CONSEILS_LICENCE } from '../data/licenceConseils';
+import { cotationsPubliees } from './cotations/publication';
 
 export interface PartagePage {
   /** La pastille, au-dessus du titre. */
@@ -86,6 +87,11 @@ export const PARTAGE_PAGES: Record<string, PartagePage> = {
   // Les outils gratuits, rangés par besoin (§ 9.il) : elle montre la liste (pose large et en pied,
   // réglée comme pour la 2042-C-PRO).
   '/outils': { libelle: 'Outils gratuits', titre: 'Tes outils de médecin, gratuits et au même endroit', fond: 'ciel', pose: 'f-par-ici', hauteur: 0.66, ...EN_PIED },
+  /* Les cotations (plan 2, tâche 6) : seulement quand leur page se construit (garde de publication,
+     CLAUDE.md « Les cotations ») ; elle montre sa tablette, sur l'eau de ce qu'Hippodoc calcule. */
+  ...(cotationsPubliees()
+    ? { '/outils/cotations': { libelle: 'Outils gratuits', titre: 'Cotations en médecine générale', fond: 'eau', pose: 'f-tablette' } satisfies PartagePage }
+    : {}),
   /* La licence, fac par fac (§ 9.ia) : une image par fiche, la ville dans le titre ; lui et elle
      alternent (la liste de contrôle : le dossier). */
   '/licence-remplacement': { libelle: 'Licence de remplacement', titre: 'Ton conseil de l’Ordre, fac par fac', fond: 'sable', pose: 'f-checklist' },

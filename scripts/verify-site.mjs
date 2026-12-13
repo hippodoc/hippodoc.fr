@@ -20,6 +20,9 @@ import { fileURLToPath } from 'node:url';
 import { cotationsPubliees, etatDesCas, marqueursDeLaBase, refusDeTraces, refusDePublication, refusDuCompte, textesDeDist } from '../src/lib/cotations/publication.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+/* La garde de publication des cotations (bloc « cotations », plus bas) : le plancher des FAQ et le
+   registre des outils en dépendent. */
+const COTATIONS_PUBLIEES = cotationsPubliees(process.env, resolve(root, 'outils/cotations/cas'));
 const dist = resolve(root, 'dist');
 const SITE = 'https://www.hippodoc.fr';
 
@@ -1132,6 +1135,9 @@ const estRepereFaq = (signes, chiffresAdmis) =>
    avertissement, relever le plancher. En dessous : une erreur, ne l'abaisser que si la
    disparition est voulue. */
 const PLANCHER_FAQ = { pages: 101, questions: 618 };
+/* Le moyeu des cotations (`/outils/cotations`, quatre questions) ne se construit que si la garde de
+   publication est ouverte : il compte alors en plus. */
+if (COTATIONS_PUBLIEES) { PLANCHER_FAQ.pages += 1; PLANCHER_FAQ.questions += 4; }
 /* Écarts connus entre l'écran et le schéma, déclarés un par un. Chaque passage sort un
    avertissement par exception ; une exception qui ne correspond plus à rien (page ou
    question disparue, texte qui n'est plus à l'écran) fait échouer le contrôle : on la
@@ -2060,7 +2066,10 @@ for (const url of urls) {
     }
     // Le nombre de lignes en préparation de la page est celui du registre : sans cela, un gabarit
     // qui perdrait `data-etat="en-preparation"` ferait passer la clause « aucun lien » à vide.
-    const nbPrepRegistre = (registre.match(/\betat:\s*'en-preparation'/g) ?? []).length;
+    // L'état des cotations suit la garde de publication (`etat: ETAT_COTATIONS`) : en préparation tant
+    // qu'elle est fermée.
+    const nbPrepRegistre = (registre.match(/\betat:\s*'en-preparation'/g) ?? []).length
+      + (COTATIONS_PUBLIEES ? 0 : (registre.match(/\betat:\s*ETAT_COTATIONS\b/g) ?? []).length);
     if (enPreparation !== nbPrepRegistre) fail(`outils : /outils a ${enPreparation} élément(s) data-etat="en-preparation", le registre src/data/outils.ts en compte ${nbPrepRegistre}`);
     // L'article des outils de consultation renvoie à /outils, dans le corps (§ 9.il).
     const fichierArticleOutils = resolve(dist, 'blog/outils-numeriques-indispensables-cabinet/index.html');
@@ -2137,6 +2146,24 @@ for (const url of urls) {
     ...refusDePublication({ publiees, sitemap: cheminsSitemap, fichiers: fichiersDist }),
     ...refusDeTraces({ publiees, fichiers: publiees ? [] : textesDeDist(dist), marqueurs }),
   ];
+  /* Le moyeu, quand il est construit (tâche 6) : `lastmod` du sitemap et `dateModified` de son
+     WebApplication = COTATIONS_LAST_UPDATED_ISO (src/lib/pages-lastmod.ts, lue par expression
+     régulière, comme la table des pages statiques) ; aucun bouton jaune dans son <main>. */
+  if (publiees) {
+    const html = lireHtml(`${SITE}/outils/cotations`);
+    const attendu = readFileSync(resolve(root, 'src/lib/pages-lastmod.ts'), 'utf8').match(/COTATIONS_LAST_UPDATED_ISO\s*=\s*'([\d-]{10})'/)?.[1];
+    if (!html) refus.push('cotations : /outils/cotations n\'est pas construite alors que la garde est ouverte');
+    else {
+      const lastmod = entrees.find(([, loc]) => loc === `${SITE}/outils/cotations`)?.[2];
+      if (!attendu || lastmod !== attendu) refus.push(`cotations : lastmod de /outils/cotations ${lastmod ?? 'absent'}, pages-lastmod.ts dit ${attendu ?? '(illisible)'}`);
+      const app = ldDe(html).find((b) => b['@type'] === 'WebApplication');
+      if (!app || app.dateModified !== attendu) refus.push(`cotations : dateModified du WebApplication de /outils/cotations ${app?.dateModified ?? 'absent'}, attendu ${attendu}`);
+      if (app?.aggregateRating) refus.push('cotations : le WebApplication de /outils/cotations porte une note');
+      if (ldDe(html).some((b) => ['Product', 'Offer'].includes(b['@type']))) refus.push('cotations : /outils/cotations porte un Product ou un Offer à la racine (jamais pour un tarif)');
+      const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+      if (/\bclass="[^"]*\bbtn-brand\b/.test(main)) refus.push('cotations : un bouton jaune (btn-brand) dans le <main> de /outils/cotations');
+    }
+  }
   refus.forEach(fail);
   if (refus.length === 0) {
     const pages = [...cheminsSitemap].filter((c) => c.startsWith('/outils/cotations')).length;

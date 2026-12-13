@@ -1,0 +1,255 @@
+---
+/**
+ * Cotations : le moyeu `/outils/cotations` (plan 2, tâche 6 ; conception :
+ * docs/superpowers/specs/2026-12-07-cotations-design.md, § 6 « Le moyeu » et § 8).
+ *
+ * Construit seulement quand la garde de publication est ouverte (`cotationsPubliees()`, CLAUDE.md « Les
+ * cotations ») : sinon `getStaticPaths` ne rend rien, et l'îlot, qu'Astro met quand même en paquet, reçoit
+ * une base vide (`gardeDeLaBase`, astro.config.mjs). Une route à paramètre, `outils/[cotations].astro`
+ * (et non `outils/cotations/[...moyeu].astro`, tâche 5) : la feuille de la page prend le nom de la page,
+ * et un nom tiré de `[...moyeu]` sortait en `_..*.css`.
+ *
+ * - Le ciel, court : fil d'Ariane, titre, l'assistant « Ma consultation » (îlot `client:visible`).
+ * - Une feuille sable : le tableau des codes, construit au build depuis la base (libellé, tarif, date
+ *   d'effet) avec la condition de chaque code (src/data/cotations/moyeu.ts, chacune avec ses relevés :
+ *   la construction s'arrête si l'un manque, `refusDuMoyeu`). Une ancre par ligne (`#code-g`).
+ * - Une feuille ciel : « Ce qui a changé » (les changements datés et les contrôles du journal à
+ *   `baseAJour: true`) et « Comment on vérifie » (rang des sources, dates, ce qui n'est pas couvert,
+ *   « Relu par » seulement après la validation des cas courants).
+ * - Une feuille sable : les questions (gabarit `.qa`, = FAQPage, contrôle « 4 septies »).
+ * Aucun bouton jaune. JSON-LD : WebApplication (offre gratuite, sans note), BreadcrumbList, FAQPage ;
+ * jamais Product ni Offer pour un tarif.
+ *
+ * L'adresse du moyeu porte les réponses (un cas envoyé à un confrère). Le HTML du build montre les
+ * réponses par défaut (G) : quand l'adresse porte des réponses, le petit script en ligne qui suit l'îlot
+ * pose `data-lien` sur son hôte avant le premier affichage, et cotations.css montre « Lecture de ton
+ * lien… » à la place du résultat jusqu'à l'hydratation (jamais une mauvaise réponse le temps du chargement),
+ * 8 s au plus : un îlot qui ne s'hydrate pas laisse reparaître le résultat du build.
+ */
+import '@/styles/cotations.css';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Assistant from '@/components/cotations/Assistant.tsx';
+import moteur from '@/data/cotations/moteur.json';
+import releves from '@/data/cotations/releves.json';
+import controles from '../../../outils/cotations/sources/controles.json';
+import { CHANGEMENTS, FAQ_MOYEU, PAGES_D_ACTES, RELU_PAR, TABLEAU, TEXTES, UNITES, texteDuControle } from '@/data/cotations/moyeu';
+import { anneeDesDonnees, dateCommune, journalDesChangements, lignesDuTableau, refusDuMoyeu, relecture, type Controle, type TarifAffiche } from '@/lib/cotations/moyeu';
+import { cotationsPubliees, etatDesCas } from '@/lib/cotations/publication';
+import { dateEnClair } from '@/lib/cotations/dates';
+import type { Code } from '@/lib/cotations/types';
+import { COTATIONS_LAST_UPDATED_ISO } from '@/lib/pages-lastmod';
+import { nombreFr } from '@/lib/simulateur/nombres';
+import { SITE_URL } from '@/lib/site';
+
+export function getStaticPaths() {
+  return cotationsPubliees() ? [{ params: { cotations: 'cotations' } }] : [];
+}
+
+const base = moteur as { verifieLe: string; questions: { id: string }[]; codes: Code[] };
+const refus = refusDuMoyeu(base, releves, TABLEAU);
+if (refus.length > 0) throw new Error(refus.join('\n'));
+
+/* La date de la construction : celle que montre le HTML du build (l'îlot la remplace par la date du jour au
+   montage) ; le tableau montre les tarifs en vigueur ce jour-là. */
+const dateDuRendu = new Date().toISOString().slice(0, 10);
+const path = '/outils/cotations';
+const title = `Cotations en médecine générale\u00a0: codes et tarifs ${anneeDesDonnees(base.verifieLe)}`;
+const description =
+  'Ta consultation en trois appuis\u00a0: les codes NGAP et CCAM, leur montant, ce qu’il ne faut pas ajouter et le texte de chaque règle. Gratuit, sans compte.';
+/* Les identifiants des questions, pour le script qui reconnaît une adresse porteuse de réponses. */
+const idsDesQuestions = JSON.stringify(base.questions.map((q) => q.id));
+
+const groupes = lignesDuTableau(base, TABLEAU, dateDuRendu, UNITES);
+const depuisCommun = dateCommune(groupes.flatMap((g) => g.lignes));
+const nbCodes = base.codes.length;
+const euros = (m: number) => `${nombreFr(m, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\u00a0€`;
+
+const lesControles = controles as Controle[];
+const journal = journalDesChangements(CHANGEMENTS, lesControles);
+const dernierControle = [...lesControles].sort((a, b) => (a.le < b.le ? -1 : 1)).at(-1);
+const relu = relecture(RELU_PAR, etatDesCas());
+
+const reglage = (t: TarifAffiche) => (t.depuis !== depuisCommun ? TEXTES.depuis(dateEnClair(t.depuis)) : null);
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  '@id': `${SITE_URL}${path}#outil`,
+  name: 'Cotations en médecine générale',
+  description,
+  url: `${SITE_URL}${path}`,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  inLanguage: 'fr',
+  dateModified: COTATIONS_LAST_UPDATED_ISO,
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+};
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Outils gratuits', item: `${SITE_URL}/outils` },
+    { '@type': 'ListItem', position: 3, name: 'Cotations', item: `${SITE_URL}${path}` },
+  ],
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ_MOYEU.map((q) => ({ '@type': 'Question', name: q.question, acceptedAnswer: { '@type': 'Answer', text: q.reponse } })),
+};
+---
+
+<BaseLayout {title} {description} {path} jsonLd={[appSchema, breadcrumbSchema, faqSchema]} bodyClass="da-fond">
+  <Fragment slot="head">
+    <meta name="theme-color" content="#C9DEFF" />
+  </Fragment>
+  <Header />
+  <main class="co-page">
+    <section class="co-tete da-bloc">
+      <div class="wrap">
+        <nav aria-label="Fil d'Ariane" class="co-fil">
+          <ol role="list">
+            <li><a href="/" data-ph="cotations_fil_accueil">Accueil</a></li>
+            <li aria-hidden="true">›</li>
+            <li><a href="/outils" data-ph="cotations_fil_outils">Outils gratuits</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page">Cotations</li>
+          </ol>
+        </nav>
+        <h1 class="aff co-h1">Cotations en médecine générale</h1>
+        <div class="co-hote" id="co-hote">
+          <Assistant client:visible dateDuRendu={dateDuRendu} />
+        </div>
+        <script is:inline define:vars={{ idsDesQuestions }}>
+          (function () {
+            var p = new URLSearchParams(location.search);
+            var ids = JSON.parse(idsDesQuestions);
+            var hote = document.getElementById('co-hote');
+            for (var i = 0; i < ids.length; i++) {
+              if (p.has(ids[i])) {
+                hote.setAttribute('data-lien', '');
+                // L'îlot ne s'hydrate pas en 8 s (script bloqué, réseau perdu) : le résultat du build reparaît.
+                return setTimeout(function () { hote.removeAttribute('data-lien'); }, 8000);
+              }
+            }
+          })();
+        </script>
+      </div>
+    </section>
+
+    <section class="band co-sable da-bloc" aria-labelledby="codes">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 id="codes">{TEXTES.tableauTitre}</h2>
+          <p class="co-chapo">{TEXTES.tableauChapo(nbCodes, dateEnClair(depuisCommun ?? dateDuRendu))}</p>
+          <nav aria-label={TEXTES.groupesNav}>
+            <ul class="co-sauts" role="list">
+              {groupes.map((g) => <li><a href={`#groupe-${g.id}`} data-ph="cotations_tableau_groupe">{TEXTES.groupeLien(g.titre, g.lignes.length)}</a></li>)}
+            </ul>
+          </nav>
+        </div>
+        {groupes.map((g) => (
+          <div class="co-groupe">
+            <h3 id={`groupe-${g.id}`}>{g.titre}</h3>
+            {/* Rôles écrits : sous 640 px les rangées se dessinent en fiches (grille), et WebKit retire au tableau
+                ses rôles quand l'affichage change. */}
+            <table class="co-table" role="table" aria-labelledby={`groupe-${g.id}`}>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader" class="co-t-code">{TEXTES.colonnes.code}</th>
+                  <th scope="col" role="columnheader">{TEXTES.colonnes.acte}</th>
+                  <th scope="col" role="columnheader" class="co-t-tarif">{TEXTES.colonnes.tarif}</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                {g.lignes.map((l) => (
+                  <tr id={l.ancre} role="row">
+                    <th scope="row" role="rowheader" class="co-t-code"><span class="co-jeton">{l.code}</span></th>
+                    <td role="cell" class="co-t-acte">
+                      <p class="co-t-libelle">{l.libelle}</p>
+                      <p class="co-t-cond">{l.condition}</p>
+                      {PAGES_D_ACTES[l.code] && (
+                        <a class="co-t-page" href={PAGES_D_ACTES[l.code].href} data-ph="cotations_tableau_page">{PAGES_D_ACTES[l.code].texte}</a>
+                      )}
+                    </td>
+                    <td role="cell" class="co-t-tarif">
+                      {l.tarifs.lignes.length === 0 ? (
+                        <span class="co-t-rien">{TEXTES.sansTarif}</span>
+                      ) : (
+                        l.tarifs.lignes.map((t) => (
+                          <span class="co-t-montant">
+                            {t.secteur && <span class="co-t-secteur">{t.secteur}</span>}
+                            <span class="co-t-euros">{euros(t.montant)}{l.unite && ` ${l.unite}`}</span>
+                            {reglage(t) && <span class="co-t-date">{reglage(t)}</span>}
+                          </span>
+                        ))
+                      )}
+                      {l.tarifs.suivants.map((s) => (
+                        <span class="co-t-date">{s.prevu ? TEXTES.prevu(euros(s.montant), dateEnClair(s.depuis)) : TEXTES.suivant(euros(s.montant), dateEnClair(s.depuis))}</span>
+                      ))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="band air co-ciel da-bloc">
+      <div class="wrap co-deux">
+        <div class="co-encart">
+          <h2 id="changements">{TEXTES.changementsTitre}</h2>
+          <ol class="co-journal" role="list">
+            {journal.map((e) => (
+              <li>
+                <time datetime={e.le}>{dateEnClair(e.le)}</time>
+                <p>{e.controle ? texteDuControle(dateEnClair(e.controle)) : e.texte}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="co-encart">
+          <h2 id="verification">{TEXTES.verificationTitre}</h2>
+          <p>{TEXTES.verificationChapo(Object.keys(releves).length)}</p>
+          <h3>{TEXTES.rangsTitre}</h3>
+          <ol class="co-rangs" role="list">
+            {TEXTES.rangs.map((r, i) => <li><span class="co-rang">{i + 1}</span> {r}</li>)}
+          </ol>
+          <p>{TEXTES.dates(dateEnClair(base.verifieLe), dateEnClair(dernierControle?.journalOfficielJusquAu ?? base.verifieLe))}</p>
+          <h3>{TEXTES.nonCouvertTitre}</h3>
+          <ul class="co-hors" role="list">
+            {TEXTES.nonCouvert.map((t) => <li>{t}</li>)}
+          </ul>
+          {relu && <p class="co-relu">{TEXTES.reluPar(relu.nom, dateEnClair(relu.le))}</p>}
+        </div>
+      </div>
+    </section>
+
+    <section class="band co-sable co-questions-bande da-bloc" aria-labelledby="questions">
+      <div class="wrap co-faq-wrap">
+        <div class="band-head">
+          <h2 id="questions">{TEXTES.faqTitre}</h2>
+        </div>
+        <div class="co-faq">
+          {FAQ_MOYEU.map((q) => (
+            <details class="qa">
+              <summary>
+                <span class="qa-t">{q.question}</span>
+                <svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg>
+              </summary>
+              <div class="qa-in"><p>{q.reponse}</p></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,253 @@
+/**
+ * Cotations (plan 2, tâche 6) : les textes du moyeu `/outils/cotations` (conception :
+ * docs/superpowers/specs/2026-12-07-cotations-design.md, § 6 « Le moyeu » et § 8).
+ *
+ * - `TABLEAU` : le tableau des codes, par groupe, dans l'ordre d'affichage. Le libellé, le tarif et la
+ *   date viennent de la base (`src/data/cotations/moteur.json`) ; ici, la condition en une ligne de chaque
+ *   code, avec les relevés qui la disent (`outils/cotations/releves/`, identifiants de `releves.json`).
+ *   Écrites d'après les relevés et la carte (`outils/cotations/carte.md`), jamais de mémoire. La page
+ *   refuse de se construire si un code de la base manque ici, si un code d'ici n'est pas dans la base, ou
+ *   si un relevé cité n'existe pas (`refusDuMoyeu`, src/lib/cotations/moyeu.ts) ; les essais
+ *   (src/lib/cotations/test/moyeu.test.ts) refusent aussi les mots interdits de l'assembleur.
+ * - `CHANGEMENTS` : « Ce qui a changé », les changements de tarifs ou de règles, datés, écrits à la main
+ *   (avec leurs relevés) ; la page y ajoute les contrôles du journal `outils/cotations/sources/controles.json`
+ *   à `baseAJour: true`.
+ * - `RELU_PAR` : le médecin qui a validé les cas courants, nommé avec son accord écrit (§ 10 de la
+ *   conception). `null` tant qu'il n'a pas validé ; même renseigné, la page ne le montre que si tous les
+ *   cas courants portent leur validation (`relecture`).
+ * - `PAGES_D_ACTES` : les pages d'actes (tâche 7) vers lesquelles une ligne renvoie, le code dans le texte
+ *   du lien.
+ * - Textes : tutoiement, apostrophe typographique ; `typographier` pose les espaces insécables (avant
+ *   « : », « ; », « ? », « ! », après « « », et entre un nombre et son unité).
+ */
+import type { Iso } from '../../lib/cotations/types.ts';
+
+/** Espaces insécables, sans changer un mot. */
+export const typographier = (t: string) =>
+  t
+    .replace(/ ([?!:;»])/g, '\u00a0$1')
+    .replace(/« /g, '«\u00a0')
+    .replace(/(\d) (?=(?:h|ans|jours|mois|km|cm|lignes|paquets|%|€)(?![\p{L}]))/gu, '$1\u00a0')
+    .replace(/(\b\d{1,2}|1er) (?=(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\b)/gu, '$1\u00a0');
+
+export interface LigneDuTableau {
+  code: string;
+  /** Une ligne, factuelle. */
+  condition: string;
+  /** Au moins un relevé qui la dit. */
+  releves: string[];
+}
+
+export interface GroupeDuTableau {
+  id: string;
+  titre: string;
+  lignes: LigneDuTableau[];
+}
+
+const L = (code: string, condition: string, ...releves: string[]): LigneDuTableau => ({ code, condition: typographier(condition), releves });
+
+const ART_11_A = 'ameli-ngap-p-15-art-11-a';
+const URGENCE = 'ameli-ngap-p-24-art-14-urgence';
+const GARDE = 'ameli-ngap-p-90-art-22-3';
+const CUMUL_ARTICULAIRE = 'jo-decision-uncam-2024-10-29-art-5-iv-9';
+const CUMUL_DIU = 'jo-decision-uncam-2024-10-29-art-5-iv-10';
+const SUTURE = 'Plaies additionnées par siège et par type ; avec la consultation, seul le plus élevé est noté';
+const PLAIES = 'ameli-ccam-complete-l-27464';
+
+export const TABLEAU: GroupeDuTableau[] = [
+  {
+    id: 'consultations',
+    titre: 'Consultations et visites',
+    lignes: [
+      L('G', 'Consultation de référence du généraliste, au cabinet, à tarif opposable', 'jo-convention-2024-06-04-p-122-art-74-reference'),
+      L('VG', 'Visite de référence du généraliste, au domicile du patient', 'jo-convention-2024-06-04-p-122-art-74-reference', 'ameli-ngap-p-226-annexe-2-vg'),
+      L('TCG', 'Téléconsultation ; le patient est orienté par son médecin traitant, sauf exceptions', 'jo-convention-2024-06-04-p-134-art-87-3', 'jo-convention-2024-06-04-p-134-135-art-87-4'),
+      L('GL1', 'Médecin traitant, patient de plus de 80 ans, dans les 45 jours après sa sortie d’hospitalisation', 'jo-decision-uncam-2024-10-29-art-7-viii-a'),
+      L('GL2', 'Médecin traitant, déprescription pour un patient de plus de 80 ans qui a au moins 10 lignes de traitement', 'jo-decision-uncam-2024-10-29-art-7-viii-b'),
+      L('GL3', 'Médecin traitant, dossier d’APA d’un patient de plus de 80 ans ; GL3 ou MPH, pas les deux', 'jo-decision-uncam-2024-10-29-art-7-viii-c'),
+      L('VL', 'Au domicile, dans l’une des trois situations de la NGAP ; 4 par an et par patient au plus', 'ameli-ngap-p-44-art-15-2-3-quatre-vl'),
+      L('VSP', 'Au domicile d’un patient en soins palliatifs, par le médecin traitant', 'ameli-ngap-p-43-art-15-2-3-b'),
+      L('IMT', 'Le patient en ALD te déclare médecin traitant ; une seule fois par patient, à tarif opposable', 'ameli-ngap-p-83-art-18-2'),
+      L('MPH', 'Premier certificat complet de la MDPH, passage de dossier d’un handicap sévère, ou dossier d’APA', 'ameli-ngap-p-68-art-15-9-a-mph-1', 'ameli-ngap-p-69-art-15-9-a-mph-2', 'jo-convention-2024-06-04-p-126-art-78-1-mph-apa'),
+      L('CCP', 'Santé sexuelle, contraception et prévention, patient de moins de 26 ans', 'ameli-ngap-p-31-art-14-8'),
+      L('COD', 'Examen obligatoire de l’enfant de moins de 6 ans, hors examens du nourrisson (COE)', 'jo-decision-uncam-2024-10-29-art-7-vii-b'),
+      L('COB', 'Examen obligatoire de l’enfant à partir de 6 ans', 'jo-decision-uncam-2024-10-29-art-7-vii-b'),
+      L('COE', 'Examen obligatoire du nourrisson : 8 premiers jours, entre 8 et 10 mois, entre 23 et 25 mois', 'ameli-ngap-p-32-art-14-9-coe'),
+      L('TE2', 'Téléexpertise donnée, hors de la présence du patient ; rien ne s’y ajoute', 'ameli-ngap-p-36-art-14-9-4-hors-presence', 'ameli-ngap-p-37-art-14-9-4-non-cumul'),
+      L('RQD', 'Demande de téléexpertise, consentement du patient recueilli ; 4 par an et par patient au plus', 'ameli-ngap-p-39-art-14-9-6-dossier', 'ameli-ngap-p-39-40-art-14-9-6-limite'),
+    ],
+  },
+  {
+    id: 'majorations',
+    titre: 'Majorations',
+    lignes: [
+      L('MEG', 'Enfant jusqu’à la veille de ses 6 ans, consultation ou visite du généraliste', 'ameli-ngap-p-31-art-14-7'),
+      L('MOP', 'Patient de plus de 80 ans dont tu n’es pas le médecin traitant ; secteur 1 ou OPTAM', 'ameli-ngap-p-48-art-15-2-5'),
+      L('MCG', 'Patient adressé par son médecin traitant, avec un retour d’information vers lui', 'jo-decision-uncam-2024-10-29-art-7-i'),
+      L('MUT', 'Médecin traitant qui adresse à un autre spécialiste pour une intervention sous 4 jours ouvrés', 'ameli-ngap-p-27-28-art-14-1-6'),
+      L('MCU', 'Médecin correspondant sollicité, consultation dans les 4 jours ouvrés', 'ameli-ngap-p-27-28-art-14-1-6'),
+      L('MRT', 'Médecin traitant, à la demande de la régulation des urgences, dans les 48 heures', 'ameli-ngap-p-89-90-art-22-2-mrt'),
+      L('SNP', 'Adressé par le régulateur du SAS, vu sous 48 heures, quand tu n’es pas son médecin traitant', 'ameli-ngap-p-26-art-14-1-3'),
+      L('SHE', 'Entre 19 h et 21 h, à la demande du SAS (avec SNP) ou de la régulation (avec MRT)', 'ameli-ngap-p-26-art-14-1-3', 'ameli-ngap-p-90-art-22-2-she'),
+      L('MVR', 'Visite dans les 24 heures après l’appel de la régulation du SAS, à tarif opposable', 'ameli-ngap-p-27-art-14-1-5'),
+      L('MD', 'Visite justifiée : l’état du patient ne lui permet pas de venir au cabinet', 'ameli-ngap-p-28-art-14-2'),
+      L('MDN', 'Visite justifiée, de 20 h à minuit ou de 6 h à 8 h', 'ameli-tarifs-mg-p-22-mdn'),
+      L('MDI', 'Visite justifiée, de minuit à 6 h', 'ameli-tarifs-mg-p-22-mdi'),
+      L('MDD', 'Visite justifiée, le dimanche ou un jour férié, et dès le samedi midi', 'ameli-ngap-p-29-art-14-2-1', 'jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2'),
+      L('MDM', 'Visite justifiée, quand le domicile du patient ou le cabinet est en zone de montagne', 'ameli-ngap-p-29-art-14-2-5'),
+      L('MU', 'Consultations interrompues pour partir sur-le-champ, à la demande du 15 ou du patient', 'ameli-ngap-p-25-art-14-1'),
+      L('F', 'Urgence au sens de la NGAP, le dimanche ou un jour férié', URGENCE, 'ameli-tarifs-mg-p-22-23-f'),
+      L('MN', 'Urgence au sens de la NGAP, de 20 h à minuit ou de 6 h à 8 h', URGENCE, 'ameli-tarifs-mg-p-22-mn'),
+      L('MM', 'Urgence au sens de la NGAP, de minuit à 6 h', URGENCE, 'ameli-tarifs-mg-p-22-mm'),
+      L('MHP', 'Consultation ou visite non régulée aux horaires de la permanence des soins, à tarif opposable', 'ameli-ngap-p-91-art-22-4'),
+      L('CRN', 'Garde régulée, au cabinet, de 20 h à minuit ou de 6 h à 8 h', GARDE),
+      L('CRM', 'Garde régulée, au cabinet, de minuit à 6 h', GARDE),
+      L('CRD', 'Garde régulée, au cabinet, le dimanche ou un jour férié', GARDE),
+      L('CRS', 'Garde régulée, au cabinet, le samedi, le lundi veille ou le vendredi lendemain d’un jour férié', GARDE),
+      L('VRN', 'Garde régulée, en visite, de 20 h à minuit ou de 6 h à 8 h', GARDE),
+      L('VRM', 'Garde régulée, en visite, de minuit à 6 h', GARDE),
+      L('VRD', 'Garde régulée, en visite, le dimanche ou un jour férié', GARDE),
+      L('VRS', 'Garde régulée, en visite, le samedi, le lundi veille ou le vendredi lendemain d’un jour férié', GARDE),
+      L('MSH', 'Médecin traitant, dans les 30 jours après une hospitalisation avec notion de sévérité', 'ameli-ngap-p-52-53-art-15-5-b'),
+      L('MIC', 'Médecin traitant, insuffisant cardiaque hospitalisé, avant la fin du 2e mois après sa sortie', 'ameli-ngap-p-52-art-15-5-a'),
+      L('MIS', 'Après l’annonce d’une pathologie grave ; secteur 1 ou OPTAM', 'ameli-ngap-p-74-art-15-9-b-mis', 'ameli-ngap-p-72-art-15-9-b-secteur'),
+      L('PIV', 'Après l’annonce d’une infection par le VIH ; secteur 1 ou OPTAM', 'ameli-ngap-p-75-art-15-9-b-piv', 'ameli-ngap-p-72-art-15-9-b-secteur'),
+    ],
+  },
+  {
+    id: 'indemnites',
+    titre: 'Indemnités de déplacement',
+    lignes: [
+      L('ID', 'Acte à domicile autre que la visite du généraliste', 'ameli-tarifs-mg-p-23-id', 'ameli-ngap-p-18-art-13-a-visite'),
+      L('IK', 'Plus de 2 km en plaine, hors de l’agglomération ; 2 km déduits à l’aller et au retour', 'ameli-ngap-p-19-art-13-c', 'ameli-ngap-p-19-art-13-c-1'),
+      L('IKM', 'Plus de 1 km en montagne, hors de l’agglomération ; 1 km déduit à l’aller et au retour', 'ameli-ngap-p-19-art-13-c', 'ameli-ngap-p-19-art-13-c-1'),
+    ],
+  },
+  {
+    id: 'actes-techniques',
+    titre: 'Actes techniques (CCAM)',
+    lignes: [
+      L('DEQP003', 'Cumulable à 100 % avec la consultation ou la visite de référence', 'ameli-ccam-livres-1-3-p-20-art-iii-3-a-3'),
+      L('JKHD001', 'Frottis de dépistage du cancer du col : cumulable à 100 % avec la consultation', 'ameli-ccam-livres-1-3-p-20-art-iii-3-a-5'),
+      L('QZHA001', 'Cumulable à 50 % avec la consultation', 'ameli-ccam-livres-1-3-p-20-21-art-iii-3-a-6'),
+      L('JKLD001', 'Cumulable à 100 % avec la consultation de référence à tarif opposable', CUMUL_DIU),
+      L('JKKD001', 'Cumulable à 100 % avec la consultation de référence à tarif opposable', CUMUL_DIU),
+      L('JKGD001', 'Cumulable à 100 % avec la consultation de référence à tarif opposable', CUMUL_DIU),
+      L('JKGD004', 'Sans tarif dans la CCAM : avec la consultation, seule la consultation est notée', 'ameli-ccam-complete-l-18827', ART_11_A),
+      L('QZLA004', 'Implant contraceptif ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-28169', ART_11_A),
+      L('QZGA002', 'Avec la consultation, seul le plus élevé est noté', ART_11_A),
+      L('GLQP012', 'Dépistage de la BPCO chez un patient à risque de plus de 40 ans : cumulable à 100 %, une fois par an', 'jo-decision-uncam-2024-10-29-art-5-iv-11'),
+      L('MZLB001', 'Cumulable à 100 % avec la consultation de référence à tarif opposable', CUMUL_ARTICULAIRE),
+      L('NZLB001', 'Cumulable à 100 % avec la consultation de référence à tarif opposable', CUMUL_ARTICULAIRE),
+      L('LHLB001', 'Cumulable à 100 % avec la consultation de référence à tarif opposable', CUMUL_ARTICULAIRE),
+      L('MZHB002', 'Cumulable à 100 % avec la consultation de référence à tarif opposable', CUMUL_ARTICULAIRE),
+      L('NZHB002', 'Cumulable à 100 % avec la consultation de référence à tarif opposable', CUMUL_ARTICULAIRE),
+      L('MZJB001', 'Cumulable à 100 % avec la consultation de référence à tarif opposable', CUMUL_ARTICULAIRE),
+      L('NZJB001', 'Cumulable à 100 % avec la consultation de référence à tarif opposable', CUMUL_ARTICULAIRE),
+      L('QZJA002', SUTURE, PLAIES, ART_11_A),
+      L('QZJA017', SUTURE, PLAIES, ART_11_A),
+      L('QZJA015', SUTURE, PLAIES, ART_11_A),
+      L('QZJA016', SUTURE, PLAIES, ART_11_A),
+      L('QZJA012', SUTURE, PLAIES, ART_11_A),
+      L('QZJA001', SUTURE, PLAIES, ART_11_A),
+      L('QAJA013', SUTURE, PLAIES, ART_11_A),
+      L('QAJA005', SUTURE, PLAIES, ART_11_A),
+      L('QAJA002', SUTURE, PLAIES, ART_11_A),
+      L('QAJA004', SUTURE, PLAIES, ART_11_A),
+      L('QAJA006', SUTURE, PLAIES, ART_11_A),
+      L('QAJA012', SUTURE, PLAIES, ART_11_A),
+      L('QCJA001', SUTURE, PLAIES, ART_11_A),
+      L('M', 'Modificateur des soins d’urgence au cabinet ; aussi pour une suture en urgence à domicile', 'ameli-ccam-livres-1-3-p-17-art-iii-2-m'),
+    ],
+  },
+];
+
+/** L'unité d'un tarif, quand ce n'est pas l'acte : « 0,61 € le km ». */
+export const UNITES: Record<string, string> = { IK: 'le km', IKM: 'le km' };
+
+/** Les pages d'actes (tâche 7) : code → adresse et texte du lien (le code y figure). Vide avant elles. */
+export const PAGES_D_ACTES: Record<string, { href: string; texte: string }> = {};
+
+export interface Changement { le: Iso; texte: string; releves?: string[] }
+
+/** « Ce qui a changé » : les changements de tarifs ou de règles, le plus récent d'abord. */
+export const CHANGEMENTS: Changement[] = [
+  // La base du plan 1, achevée le 13 décembre 2026 (MIGRATION.md § 9.ir).
+  { le: '2026-12-13', texte: typographier('Première version : NGAP et CCAM en vigueur au 1er janvier 2026.') },
+];
+
+/** Un contrôle du journal sans rien de nouveau (`baseAJour: true`). */
+export const texteDuControle = (journalOfficielJusquAu: string) =>
+  typographier(`Journal officiel relu jusqu’au ${journalOfficielJusquAu} : rien de nouveau sur ces codes.`);
+
+/** Le médecin qui a relu et validé les cas courants, avec son accord écrit ; `null` d'ici là. */
+export const RELU_PAR: { nom: string; le: Iso } | null = null;
+
+// ——— Les textes de la page ———
+
+export const TEXTES = {
+  tableauTitre: 'Les codes et leurs tarifs',
+  /** Le nom de la liste des groupes, sous le chapô (le tableau est long au téléphone). */
+  groupesNav: 'Les groupes de codes',
+  groupeLien: (titre: string, n: number) => `${titre} (${n})`,
+  /** `n` codes ; `depuis` : la date d'effet commune, en clair. */
+  tableauChapo: (n: number, depuis: string) =>
+    typographier(
+      `Les ${n} codes de la NGAP et de la CCAM que l’outil connaît, au tarif opposable, en métropole, en vigueur depuis le ${depuis}. S1 : secteur 1, ou secteur 2 avec OPTAM ou OPTAM-ACO. S2 : secteur 2 sans OPTAM, au tarif opposable.`,
+    ),
+  colonnes: { code: 'Code', acte: 'Acte et condition', tarif: 'Tarif' },
+  sansTarif: 'Aucun tarif',
+  depuis: (date: string) => `depuis le ${date}`,
+  prevu: (montant: string, date: string) => `prévu\u00a0: ${montant} au ${date}`,
+  suivant: (montant: string, date: string) => `${montant} à partir du ${date}`,
+  changementsTitre: 'Ce qui a changé',
+  verificationTitre: 'Comment on vérifie',
+  verificationChapo: (n: number) =>
+    typographier(
+      `Chaque code, chaque montant et chaque règle vient d’un texte officiel, recopié mot pour mot avec sa page ou son article : ${n} extraits en tout. Quand deux textes divergent, le rang le plus haut l’emporte ; quand un texte se lit de deux façons, l’outil montre les deux lectures.`,
+    ),
+  rangsTitre: 'Les sources, par rang',
+  rangs: [
+    'Le Journal officiel : la convention médicale du 4 juin 2024, les arrêtés et les décisions de l’UNCAM.',
+    'La NGAP et la CCAM de l’Assurance Maladie.',
+    'Les tableaux de tarifs et les mémos de facturation de l’Assurance Maladie.',
+    'Pour recouper seulement, jamais seule source : les présentations des URPS, les communiqués de l’Assurance Maladie, les autres outils.',
+  ].map(typographier),
+  /** `verifieLe` et `jusquAu` en clair. */
+  dates: (verifieLe: string, jusquAu: string) =>
+    typographier(`Base vérifiée le ${verifieLe}. Le Journal officiel est relu chaque mois ; dernier contrôle : textes parus jusqu’au ${jusquAu}.`),
+  nonCouvertTitre: 'Ce que l’outil ne couvre pas',
+  nonCouvert: [
+    'Les départements et régions d’outre-mer.',
+    'Les dépassements d’honoraires : en secteur 2, l’outil donne le tarif opposable.',
+    'Les autres spécialités que la médecine générale.',
+    'Les actes datés d’avant le 1er janvier 2026.',
+    'La CCAM entière : seulement les actes techniques fréquents en médecine générale, ceux du tableau.',
+  ].map(typographier),
+  reluPar: (nom: string, le: string) => `Cas courants relus et validés par ${nom}, le ${le}.`,
+  faqTitre: 'Questions fréquentes',
+};
+
+/** Trois à cinq vraies questions (conception, § 8), chacune avec ses sources dans le texte. */
+export const FAQ_MOYEU: { question: string; reponse: string }[] = [
+  {
+    question: 'D’où vient la cotation que donne l’outil ?',
+    reponse:
+      'Il applique les règles de la NGAP et de la CCAM en vigueur à la date de l’acte. Chaque code, chaque montant et chaque règle vient d’un texte officiel, que tu peux ouvrir sous chaque ligne du résultat. Les réglages de départ (cabinet, jour ouvré, pas d’urgence) n’ajoutent aucune majoration, et quand deux cotations sont possibles, l’outil montre les deux avec leurs conditions, sans choisir pour toi.',
+  },
+  {
+    question: 'Que veut dire « À vérifier » ?',
+    reponse:
+      'Un point que l’outil ne peut pas trancher seul : une condition que toi seul connais (« Première CCP de ce patient ? »), ou un texte qui se lit de deux façons. Dans ce second cas, il donne les deux lectures avec leurs textes, et la ligne ne compte que ce que les deux lectures facturent.',
+  },
+  {
+    question: 'Je suis en secteur 2 : ces tarifs sont-ils les miens ?',
+    reponse:
+      'Oui, si tu factures au tarif opposable. Pour les actes techniques, la CCAM a deux grilles, secteur 1 ou OPTAM d’un côté, secteur 2 sans OPTAM de l’autre : l’outil te demande ton secteur quand il change le montant. Pour les consultations, un médecin de secteur 2 sans OPTAM qui respecte le tarif opposable facture les mêmes codes. Avec un dépassement d’honoraires, la consultation se facture avec d’autres lettres-clés (C au lieu de G, d’après le mémo secteur 2 de l’Assurance Maladie) : l’outil ne les couvre pas.',
+  },
+  {
+    question: 'Je suis remplaçant : je réponds pour moi ou pour le médecin remplacé ?',
+    reponse:
+      'Pour le médecin que tu remplaces. Tu adoptes sa situation, et ton activité est assimilée à la sienne pour la facturation (convention médicale, article 10-4) : choisis son secteur, et pour un patient dont il est le médecin traitant, réponds « le mien, ou celui du médecin que je remplace ». Tu factures alors comme lui, sans majoration de coordination (convention, articles 10-4 et 18-3).',
+  },
+].map((q) => ({ question: typographier(q.question), reponse: typographier(q.reponse) }));

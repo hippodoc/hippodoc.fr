@@ -10,7 +10,7 @@ import { rehypeArticle } from './src/lib/rehype-article.mjs';
 import { OPTIONS_ARTICLE } from './src/lib/article-options.mjs';
 import { createHash } from 'node:crypto';
 import blogMeta from './src/generated/blog-meta.json' with { type: 'json' };
-import { STATIC_LASTMOD } from './src/lib/pages-lastmod.ts';
+import { COTATIONS_LAST_UPDATED_ISO, STATIC_LASTMOD } from './src/lib/pages-lastmod.ts';
 import { themePath } from './src/lib/blog-themes.ts';
 import { CONSEILS_LICENCE } from './src/data/licenceConseils.ts';
 import { cotationsPubliees, gardeDeLaBase } from './src/lib/cotations/publication.ts';
@@ -48,6 +48,9 @@ const LICENCE_LASTMOD = new Map(CONSEILS_LICENCE.map((c) => [`/licence-remplacem
 for (const c of CONSEILS_LICENCE) LICENCE_LASTMOD.set('/licence-remplacement', plusRecente(LICENCE_LASTMOD.get('/licence-remplacement'), c.verifieLe));
 
 const LASTMOD = new Map([...BLOG_LASTMOD, ...Object.entries(STATIC_LASTMOD), ...LIST_LASTMOD, ...LICENCE_LASTMOD]);
+/* Le moyeu des cotations : seulement quand sa page se construit (garde de publication, CLAUDE.md « Les
+   cotations »). */
+if (cotationsPubliees()) LASTMOD.set('/outils/cotations', COTATIONS_LAST_UPDATED_ISO);
 
 /* Empreinte du rendu des articles (MIGRATION.md § 9.fj). Astro garde en cache le HTML rendu
    de chaque article (node_modules/.astro, que Vercel garde aussi entre deux constructions)

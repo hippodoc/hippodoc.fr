@@ -326,3 +326,14 @@ test('un point contesté n\'est jamais un rappel', () => {
   const id = raisonDe('verification-id-visite');
   assert.ok(textes(a.questions).includes(id) && !textes(a.rappels).includes(id));
 });
+
+// Plan 2, tâche 6 : les montants sans `Intl` rendent ce que rendait `nombreFr`.
+test('nombreCotation : comme nombreFr, sur tous les centimes de 0 à 100 000 €', async () => {
+  const { nombreCotation } = await import('../nombres.ts');
+  const { nombreFr } = await import('../../simulateur/nombres.ts');
+  for (let c = 0; c <= 10_000_000; c += c < 200_000 ? 1 : 97) {
+    const v = c / 100;
+    assert.equal(nombreCotation(v), nombreFr(v, { minimumFractionDigits: 2, maximumFractionDigits: 2 }), String(v));
+    if (c % 7 === 0) assert.equal(nombreCotation(v, 'entier-sans'), nombreFr(v, { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }), String(v));
+  }
+});

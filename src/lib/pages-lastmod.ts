@@ -73,6 +73,14 @@ export const SIMULATEUR_LAST_UPDATED_ISO = '2026-11-22';
  *  jamais celle d'une construction. Page créée le 7 décembre 2026. */
 export const OUTILS_LAST_UPDATED_ISO = '2026-12-07';
 
+/** /outils/cotations, le moyeu des cotations (plan 2, tâche 6) : date du dernier changement d'une valeur
+ *  de la base qu'il affiche (tarif, libellé, règle) ou de son texte, jamais celle d'un contrôle mensuel sans
+ *  nouvelle (« vérifiée le » de la page avance seul) ni d'une construction. `lastmod` du sitemap et
+ *  `dateModified` du JSON-LD. Hors de `STATIC_LASTMOD` : la page ne se construit que si la garde de
+ *  publication est ouverte (astro.config.mjs l'ajoute alors ; verify-site.mjs, bloc « cotations », le
+ *  vérifie). Page écrite le 13 décembre 2026. */
+export const COTATIONS_LAST_UPDATED_ISO = '2026-12-13';
+
 export const STATIC_LASTMOD: Record<string, string> = {
   '/guide-declarations': GUIDE_DECLARATIONS_LAST_UPDATED_ISO,
   '/guide-declarations/dsfu-pamc': GUIDE_SOUS_PAGES_LAST_UPDATED_ISO,

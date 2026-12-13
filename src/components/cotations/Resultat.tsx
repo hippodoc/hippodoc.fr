@@ -11,11 +11,11 @@
  */
 import { useEffect, useState, type ReactNode } from 'react';
 import { dateEnClair, type SignalDeDate } from '@/lib/cotations/dates';
-import { nombreFr } from '@/lib/simulateur/nombres';
+import { nombreCotation } from '@/lib/cotations/nombres';
 import type { Affichage, LigneAffichee } from '@/lib/cotations/presentation';
 import type { Releve } from '@/lib/cotations/types';
 
-export const euros = (montant: number) => `${nombreFr(montant, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+export const euros = (montant: number) => `${nombreCotation(montant)} €`;
 
 type Titre = 'h2' | 'h3' | 'h4';
 

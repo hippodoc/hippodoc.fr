@@ -26,6 +26,8 @@ import { GUIDE_REMPLACANT } from '@/lib/guide-remplacant';
 import { OUTILS_LAST_UPDATED_ISO, SIMULATEUR_LAST_UPDATED_ISO } from '@/lib/pages-lastmod';
 import { caseopedia, questionsFAQ } from '@/data/boussoleData';
 import { CALCULETTE_EXAMPLES } from '@/components/calculette/calculetteExamples';
+import { cotationsPubliees } from '@/lib/cotations/publication';
+import moteurCotations from '@/data/cotations/moteur.json';
 
 export { OUTILS_LAST_UPDATED_ISO };
 
@@ -59,6 +61,20 @@ export const GROUPES: { id: GroupeOutil; titre: string; ligne: string }[] = [
   { id: 'impots', titre: 'Cotisations et impôts', ligne: 'Ce que tu paies, et quand.' },
   { id: 'carriere', titre: 'Revenus et carrière', ligne: 'Ce que tu gagnes, et ce qui change.' },
 ];
+
+/**
+ * Les cotations (CLAUDE.md, « Les cotations ») : en ligne seulement quand leur page se construit, c'est-à-dire
+ * quand la garde de publication est ouverte (`cotationsPubliees()`, la même que celle de la page) ; sinon
+ * « En préparation », sans adresse ni preuve. Garde fermée, la base importée ici est vide (greffon
+ * `gardeDeLaBase`) : la preuve ne se calcule qu'en ligne. `verify-site.mjs` (« 4 novodecies ») compte
+ * l'entrée qui porte l'état ETAT_COTATIONS en préparation quand la garde est fermée.
+ */
+const COTATIONS_EN_LIGNE = cotationsPubliees();
+const ETAT_COTATIONS: EtatOutil = COTATIONS_EN_LIGNE ? 'en-ligne' : 'en-preparation';
+const cotationsEnLigne = (): Pick<Outil, 'href' | 'preuve'> => ({
+  href: '/outils/cotations',
+  preuve: `${moteurCotations.codes.length} codes, vérifiés le ${dateLongue(moteurCotations.verifieLe)}`,
+});
 
 /** Facultés de toutes les fiches de la licence (comme la page de la licence). */
 const nbFacs = CONSEILS_LICENCE.reduce((n, c) => n + c.facs.length, 0);
@@ -134,10 +150,11 @@ export const OUTILS: Outil[] = [
     titre: 'Cotations',
     phrase: 'Ce que tu as fait, la bonne cotation et son montant.',
     groupe: 'coter',
-    etat: 'en-preparation',
+    etat: ETAT_COTATIONS,
     profils: ['remplacant', 'installe'],
-    requete: 'cotation médecin',
+    requete: 'cotation médecine générale',
     articlesVoisins: [],
+    ...(COTATIONS_EN_LIGNE ? cotationsEnLigne() : {}),
   },
   {
     id: 'contrat',

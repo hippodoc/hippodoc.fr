@@ -19,11 +19,11 @@
  * - Ce qu'on saisit : le code (× la quantité), puis ce que la base dit de sa saisie (activité, phase,
  *   modificateurs, code d'association, code de prestation, parcours, tiers payant obligatoire), et le
  *   montant ; une ligne par code. La ligne d'un acte porte en modificateur les codes rangés sous elle
- *   (M), la ligne rangée garde son montant. Montants par `nombreFr` du simulateur (espace insécable).
+ *   (M), la ligne rangée garde son montant. Montants par `nombreCotation` (`nombres.ts`, sans `Intl`).
  */
 import { enVigueur } from './moteur.ts';
 import type { Base, Ligne, Resultat } from './types.ts';
-import { nombreFr } from '../simulateur/nombres.ts';
+import { nombreCotation } from './nombres.ts';
 
 export interface LigneAffichee {
   code: string;
@@ -164,10 +164,10 @@ export function nomAccessible(code: string): string {
 }
 
 /** « 30,00 € » : deux décimales, espace insécable. */
-const euros = (montant: number) => `${nombreFr(montant, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+const euros = (montant: number) => `${nombreCotation(montant)} €`;
 /** « 35 euros », « 80,83 euros » : ce que lit le lecteur d'écran. */
 const enEuros = (montant: number) =>
-  `${nombreFr(montant, { minimumFractionDigits: Number.isInteger(montant) ? 0 : 2, maximumFractionDigits: 2 })} euros`;
+  `${nombreCotation(montant, 'entier-sans')} euros`;
 
 /**
  * `rattachees` : les codes des lignes rangées sous celle-ci (le M d'une suture). Dans le logiciel, ils vont
