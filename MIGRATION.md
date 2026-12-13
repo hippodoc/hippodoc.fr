@@ -17621,6 +17621,28 @@ les fiches changent), `node outils/cotations/assembler.mjs --sec`, `node outils/
 - `engines` (Node 22.18 ou plus) dans `package.json` : l'assembleur et les tests importent des `.ts` sans
   outil.
 
+### 9.is Le film de l'accueil : une scène Mac et iPhone à la place de l'affiche (13 décembre 2026)
+
+Demande du propriétaire : montrer, à la place de l'affiche du film (« Découvre Hippodoc en
+vidéo », bloc fondateur), une illustration de l'application sur téléphone ET sur ordinateur,
+qui lance le film au clic.
+
+- `Fondateur.astro` : le bouton de lecture porte une scène (ciel, soleil, mer de la DA) avec
+  le Mac du tableau de bord et l'iPhone des cotisations, détourés, repris du modèle des
+  partenariats (artifact « Modèle d'annonce de partenariat Hippodoc », `img/s-mac-accueil.png`
+  et `img/s-iphone-cotisations.png`), copiés dans `src/assets/accueil/appareil-*.png`, rognés
+  et l'ombre cuite dans l'image. AVIF et WebP, chargement paresseux.
+- Au repos, la scène remplit la colonne (620 px au plus ; à droite du texte à partir de
+  900 px, sous lui en dessous). À l'appui, le cadre vertical du film la remplace (même
+  sélecteur qu'avant : sablier ou `controls`), dans la demi-seconde du geste (hors CLS).
+  La vignette de 150 px sous 700 px est retirée.
+- `src/assets/accueil/film-affiche.jpg` est supprimé (plus cité) ; l'affiche du schéma
+  `VideoObject` (`public/hippodoc-film-v21-poster.jpg`) ne change pas.
+- Inchangés : script du film (à l'octet), identifiants, `data-ph="landing_video_play_button"`,
+  nom du bouton, `preload="none"`, textes. Aucun mot ajouté ni retiré à la page.
+- Vérifié : feuille commune inchangée (même nom), `verify-site.mjs` passe, lecture au clic à
+  390 et 1 440 px (Chromium).
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
