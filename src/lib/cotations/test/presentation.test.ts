@@ -21,6 +21,7 @@ import {
   type Affichage,
 } from '../presentation.ts';
 import type { Base, Reponses, Resultat } from '../types.ts';
+import { DEUX_LECTURES, LECTURES_RELUES } from './controles.ts';
 import { MOTS_INTERDITS } from '../../../../outils/cotations/assembler.mjs';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '../../../..');
@@ -58,7 +59,10 @@ test('suture avec M : la ligne M sous son acte, activité et phase saisies, mont
   const a = afficher({ ...JOUR, actes: ['suture'], plaie: 'superficielle-ailleurs', plaieLongueur: '3-10', soinsUrgence: true, secteur: 's1' });
   assert.equal(a.etat, 'cotation');
   assert.deepEqual(a.lignes.map((l) => [l.code, l.rattacheeA]), [['QZJA017', undefined], ['M', 'QZJA017']]);
-  assert.equal(a.texteCopie, 'QZJA017, activité 1, phase 0 : 53,95 €\nM, modificateur de QZJA017 : 26,88 €');
+  // Dans le logiciel, M va dans le champ des modificateurs de la ligne de l'acte : la ligne de l'acte le porte
+  // (copiée seule, elle ne le perd pas), la ligne M garde son montant.
+  assert.equal(a.lignes[0].saisie, 'QZJA017, activité 1, phase 0, modificateur M : 53,95 €');
+  assert.equal(a.texteCopie, 'QZJA017, activité 1, phase 0, modificateur M : 53,95 €\nM, modificateur de QZJA017 : 26,88 €');
   assert.equal(a.annonce, 'Cotation : Q Z J A zéro un sept plus M, 80,83 euros');
   assert.deepEqual(a.nePasAjouter.map((n) => n.code), ['G']);
 });
@@ -262,4 +266,63 @@ test('parcours des cas : jamais d\'erreur, jamais d\'état vide ni de zone vide,
     }
   }
   assert.deepEqual([...etats].sort(), ['a-completer', 'alternatives', 'coche-un-seul', 'cotation', 'hors-champ', 'rien-de-plus']);
+});
+
+// ——— Ronde 1 (relecture de facturation) ———
+
+const CAS_PAR_ID = new Map(CAS.map((c) => [c.id, c.reponses]));
+const NATURE = new Map(MOTEUR.codes.map((c) => [c.code, c.nature]));
+
+test('« Ne pas ajouter » : un acte n\'est jamais coupé quand une majoration ou une indemnité est montrée', () => {
+  const fautes: string[] = [];
+  const voir = (id: string, r: Resultat) => {
+    const a = presenter(MOTEUR, r);
+    const montres = new Set(a.nePasAjouter.map((n) => n.code));
+    const coupes = r.nePasAjouter.filter((n) => !montres.has(n.code));
+    const autreMontre = a.nePasAjouter.some((n) => NATURE.get(n.code) !== 'acte');
+    for (const c of coupes) if (NATURE.get(c.code) === 'acte' && autreMontre) fautes.push(`${id} : ${c.code} coupé`);
+    r.alternatives.forEach((x) => voir(`${id} (alternative)`, x));
+  };
+  for (const c of CAS) voir(c.id, coter(BASE, c.reponses));
+  assert.deepEqual(fautes, []);
+  // L'acte fait (JKGD004) se montre.
+  const r = CAS_PAR_ID.get('p-exclusion-deqp003-mhp-jkgd004-aucune-mn');
+  assert.ok(r);
+  const a = presenter(MOTEUR, coter(BASE, r));
+  assert.ok(a.nePasAjouter.some((n) => n.code === 'JKGD004'), a.nePasAjouter.map((n) => n.code).join(','));
+});
+
+test('« précise l\'acte » avec l\'ECG : une réponse à corriger, pas un cas non couvert', () => {
+  const reponses: Record<string, Reponses> = {
+    'hors-champ-ecg-articulaire-a-preciser': { ...JOUR, actes: ['ecg', 'articulaire'] },
+    'hors-champ-ecg-diu-a-preciser': { ...JOUR, actes: ['ecg', 'diu'] },
+    'hors-champ-ecg-implant-a-preciser': { ...JOUR, actes: ['ecg', 'implant'] },
+    'hors-champ-ecg-suture-a-preciser': { ...JOUR, actes: ['ecg', 'suture'] },
+  };
+  for (const [id, r] of Object.entries(reponses)) {
+    assert.ok(PREFIXES_COCHE_UN_SEUL.includes(id), id);
+    const a = afficher(r);
+    assert.equal(a.etat, 'coche-un-seul', id);
+    assert.ok(textes(a.questions).includes(raisonDe(id)), id);
+  }
+  // Pas le préfixe commun : il viserait des règles vraiment non couvertes (ECG, un acte et un autre acte coché).
+  assert.ok(!PREFIXES_COCHE_UN_SEUL.some((p) => 'hors-champ-ecg-second-acte-autre-acte'.startsWith(p)));
+});
+
+test('un point contesté n\'est jamais un rappel', () => {
+  // Aucune lecture relue (une condition contestée qui change la ligne) n'est visée par un préfixe de rappel.
+  for (const id of Object.keys(LECTURES_RELUES)) assert.ok(!PREFIXES_RAPPEL.some((p) => id.startsWith(p)), `${id} est un rappel`);
+  // Aucun rappel ne dit deux lectures. Exception : la distance des IK. Ses deux lectures (cabinet du remplacé
+  // ou domicile professionnel du remplaçant) ne changent pas la ligne : l'outil compte la distance saisie, la
+  // plus courte des deux, que les deux lectures remboursent. Le texte reste une consigne de saisie.
+  const EXCEPTIONS = ['verification-ik-distance'];
+  const fautes = MOTEUR.regles
+    .filter((r) => r.type === 'verification' && PREFIXES_RAPPEL.some((p) => r.id.startsWith(p)) && !EXCEPTIONS.includes(r.id))
+    .filter((r) => DEUX_LECTURES.test(r.raison))
+    .map((r) => r.id);
+  assert.deepEqual(fautes, []);
+  // L'ID avec la visite (P18) est une question.
+  const a = afficher({ ...JOUR, lieu: 'domicile', rangDomicile: 'premier', justifiee: false });
+  const id = raisonDe('verification-id-visite');
+  assert.ok(textes(a.questions).includes(id) && !textes(a.rappels).includes(id));
 });

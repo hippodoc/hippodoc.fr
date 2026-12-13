@@ -18,7 +18,8 @@
  * - Une majoration de la CCAM (le modificateur M) se range sous l'acte de la CCAM de la ligne.
  * - Ce qu'on saisit : le code (× la quantité), puis ce que la base dit de sa saisie (activité, phase,
  *   modificateurs, code d'association, code de prestation, parcours, tiers payant obligatoire), et le
- *   montant ; une ligne par code. Montants par `nombreFr` du simulateur (espace insécable).
+ *   montant ; une ligne par code. La ligne d'un acte porte en modificateur les codes rangés sous elle
+ *   (M), la ligne rangée garde son montant. Montants par `nombreFr` du simulateur (espace insécable).
  */
 import { enVigueur } from './moteur.ts';
 import type { Base, Ligne, Resultat } from './types.ts';
@@ -66,7 +67,6 @@ export interface Affichage {
 export const PREFIXES_RAPPEL: readonly string[] = [
   'verification-md-motif', // le motif de la visite (MD, MDN…) se communique au service médical
   'verification-ik-distance', // comment se compte la distance des IK
-  'verification-id-visite', // pas d'ID avec la visite (ID et pont)
   'verification-garde-regulee', // dispense d'avance de frais, pas de forfait de régulation
   'verification-coe-maternite', // prise en charge au titre de l'assurance maternité
   'verification-mph-deux-medecins-traitants', // l'ancien et le nouveau médecin traitant facturent chacun
@@ -88,9 +88,18 @@ export const PREFIXES_COCHE_UN_SEUL: readonly string[] = [
   'hors-champ-vl-et-vsp',
   'hors-champ-sans-patient-sans-acte', // coche la téléexpertise donnée ou la demande
   'hors-champ-samedi-', // samedi matin le soir, samedi après-midi avant 8 h : choisis l'autre tranche
+  // ECG et un second acte à décrire (« précise l'acte ») ; pas `hors-champ-ecg-`, qui vise aussi des cas
+  // vraiment non couverts (ECG, un second acte et un autre acte coché).
+  'hors-champ-ecg-articulaire-a-preciser',
+  'hors-champ-ecg-diu-a-preciser',
+  'hors-champ-ecg-implant-a-preciser',
+  'hors-champ-ecg-suture-a-preciser',
 ];
 
-/** « Ne pas ajouter » : trois codes au plus (conception, § 6). */
+/**
+ * « Ne pas ajouter » : trois codes au plus (conception, § 6), ceux qu'on ajouterait de bonne foi : les actes
+ * d'abord (une consultation, un acte fait), puis majorations et indemnités, chacun dans l'ordre du moteur.
+ */
 export const NE_PAS_AJOUTER_MAX = 3;
 
 type Classe = 'rappel' | 'coche-un-seul' | 'question';
@@ -160,13 +169,18 @@ const euros = (montant: number) => `${nombreFr(montant, { minimumFractionDigits:
 const enEuros = (montant: number) =>
   `${nombreFr(montant, { minimumFractionDigits: Number.isInteger(montant) ? 0 : 2, maximumFractionDigits: 2 })} euros`;
 
-function saisieDe(l: Ligne, rattacheeA: string | undefined): string {
+/**
+ * `rattachees` : les codes des lignes rangées sous celle-ci (le M d'une suture). Dans le logiciel, ils vont
+ * dans le champ des modificateurs de la ligne de l'acte : copiée seule, elle les garde.
+ */
+function saisieDe(l: Ligne, rattacheeA: string | undefined, rattachees: string[]): string {
   const s = l.saisie;
+  const modificateurs = [...(s.modificateurs ?? []), ...rattachees];
   const parts = [l.quantite === undefined ? l.code : `${l.code} × ${l.quantite}`];
   if (rattacheeA !== undefined) parts.push(`modificateur de ${rattacheeA}`);
   if (s.activite !== undefined) parts.push(`activité ${s.activite}`);
   if (s.phase !== undefined) parts.push(`phase ${s.phase}`);
-  if (s.modificateurs?.length) parts.push(`${s.modificateurs.length > 1 ? 'modificateurs' : 'modificateur'} ${s.modificateurs.join(' ')}`);
+  if (modificateurs.length) parts.push(`${modificateurs.length > 1 ? 'modificateurs' : 'modificateur'} ${modificateurs.join(' ')}`);
   if (s.association !== undefined) parts.push(`code d'association ${s.association}`);
   if (s.codePrestation !== undefined) parts.push(`code prestation ${s.codePrestation}`);
   if (s.parcours !== undefined) parts.push(`parcours ${s.parcours}`);
@@ -178,16 +192,20 @@ function saisieDe(l: Ligne, rattacheeA: string | undefined): string {
 function lignesAffichees(base: BaseAffichee, lignes: Ligne[]): LigneAffichee[] {
   const code = (c: string) => base.codes.find((x) => x.code === c);
   const acteCcam = lignes.find((l) => code(l.code)?.nomenclature === 'CCAM' && code(l.code)?.nature === 'acte')?.code;
-  const affichees = lignes.map((l): LigneAffichee => {
+  const rattachementDe = (l: Ligne) => {
     const c = code(l.code);
-    const rattacheeA = c?.nomenclature === 'CCAM' && c.nature === 'majoration' ? acteCcam : undefined;
+    return c?.nomenclature === 'CCAM' && c.nature === 'majoration' ? acteCcam : undefined;
+  };
+  const affichees = lignes.map((l): LigneAffichee => {
+    const rattacheeA = rattachementDe(l);
+    const rattachees = lignes.filter((x) => x !== l && rattachementDe(x) === l.code).map((x) => x.code);
     return {
       code: l.code,
       nomAccessible: nomAccessible(l.code),
       raison: l.raison,
       montant: l.montant,
       ...(l.quantite === undefined ? {} : { quantite: l.quantite }),
-      saisie: saisieDe(l, rattacheeA),
+      saisie: saisieDe(l, rattacheeA, rattachees),
       sources: [...l.sources],
       ...(rattacheeA === undefined ? {} : { rattacheeA }),
     };
@@ -204,6 +222,12 @@ const MANQUE_REPONSE = 'Il manque une réponse pour coter : réponds aux questio
 const AUCUNE_REGLE = "Aucune règle de l'outil ne vaut à la date de l'acte : vérifie la date.";
 const AUCUNE_COTATION = "Aucune cotation de l'outil ne correspond à ces réponses.";
 const sansTarif = (code: string) => `${code} n'a pas de tarif en vigueur à la date de l'acte.`;
+
+/** Les actes d'abord, puis le reste ; l'ordre du moteur dans chaque groupe (tri stable). */
+function actesDAbord<T extends { code: string }>(base: BaseAffichee, liste: T[]): T[] {
+  const estActe = (c: string) => base.codes.find((x) => x.code === c)?.nature === 'acte';
+  return [...liste.filter((n) => estActe(n.code)), ...liste.filter((n) => !estActe(n.code))];
+}
 
 /** Le résultat du moteur, prêt à afficher. Ne jette pas : tout résultat du moteur a un état et une phrase. */
 export function presenter(base: BaseAffichee, resultat: Resultat): Affichage {
@@ -236,7 +260,7 @@ export function presenter(base: BaseAffichee, resultat: Resultat): Affichage {
     etat,
     lignes,
     total: resultat.total,
-    nePasAjouter: (etat === 'rien-de-plus' ? resultat.nePasAjouter : resultat.nePasAjouter.slice(0, NE_PAS_AJOUTER_MAX)).map((n) => ({
+    nePasAjouter: (etat === 'rien-de-plus' ? resultat.nePasAjouter : actesDAbord(base, resultat.nePasAjouter).slice(0, NE_PAS_AJOUTER_MAX)).map((n) => ({
       code: n.code,
       raison: n.raison,
       sources: [...n.sources],

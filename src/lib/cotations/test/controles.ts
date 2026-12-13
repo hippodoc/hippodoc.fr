@@ -699,7 +699,7 @@ export const LECTURES_RELUES: Record<string, { codes: string[]; raison: string }
 };
 
 /** Ce qui marque, dans un « ? », un point à deux lectures (contrôle « lectures » de la famille 6). */
-const DEUX_LECTURES = /lecture|deux façons|se lit|à confirmer|Autre lecture|ne dit pas|ne dit rien|texte muet|n’est pas nommé|n'est pas nommé|aucun texte ne/i;
+export const DEUX_LECTURES = /lecture|deux façons|se lit|à confirmer|Autre lecture|ne dit pas|ne dit rien|texte muet|n’est pas nommé|n'est pas nommé|aucun texte ne/i;
 const codesNommes = (base: Base, t: string) =>
   base.codes.map((c) => c.code).filter((c) => (c.length > 1 || c === 'F' || c === 'M') && new RegExp(`(^|[^A-Za-z0-9])${c}([^A-Za-z0-9]|$)`).test(t));
 
