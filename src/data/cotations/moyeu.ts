@@ -127,7 +127,7 @@ export const TABLEAU: GroupeDuTableau[] = [
     id: 'actes-techniques',
     titre: 'Actes techniques (CCAM)',
     lignes: [
-      L('DEQP003', 'Cumulable à 100 % avec la consultation ou la visite de référence ; avec un autre acte technique, plus de consultation', 'ameli-ccam-livres-1-3-p-20-art-iii-3-a-3'),
+      L('DEQP003', 'Cumulable à 100 % avec la consultation ou la visite de référence ; avec un autre acte technique, plus de consultation (point 3 ; deux lectures quand l’autre acte a son propre cumul : à vérifier)', 'ameli-ccam-livres-1-3-p-20-art-iii-3-a-3', 'ameli-ccam-livres-1-3-p-20-art-iii-3-a-5', 'ameli-ccam-livres-1-3-p-20-21-art-iii-3-a-6', CUMUL_ARTICULAIRE, CUMUL_DIU, 'jo-decision-uncam-2024-10-29-art-5-iv-11'),
       L('JKHD001', 'Frottis de dépistage du cancer du col : cumulable à 100 % avec la consultation', 'ameli-ccam-livres-1-3-p-20-art-iii-3-a-5'),
       L('QZHA001', 'Cumulable à 50 % avec la consultation', 'ameli-ccam-livres-1-3-p-20-21-art-iii-3-a-6'),
       L('JKLD001', 'Cumulable à 100 % avec la consultation de référence à tarif opposable', CUMUL_DIU),

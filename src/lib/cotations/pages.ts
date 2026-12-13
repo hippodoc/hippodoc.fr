@@ -244,6 +244,19 @@ export function refusDesExemples(base: BaseMoteur, chemin: string, html: string,
     if (affiche === undefined) refus.push(`${de} « ${texte} » n'est pas un montant (exemple ${attribut})`);
     else if (attendu === undefined) refus.push(`${de} le moteur ne rend aucun montant${code ? ` pour ${code}` : ''} avec ${attribut}`);
     else if (Math.round(affiche * 100) !== Math.round(attendu * 100)) refus.push(`${de} ${texte} affiché, le moteur rend ${attendu.toFixed(2)} pour ${attribut}${code ? ` (${code})` : ''}`);
+    // Le secteur affiché à côté du montant (« en secteur 1 ou OPTAM » après lui, « S1 » devant lui) est celui de ses réponses.
+    const secteur = reponses[Q_SECTEUR] === 's1' ? '1' : '2';
+    const apres = decoderHtml(html.slice(m.index! + m[0].length, m.index! + m[0].length + 300).replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ');
+    const avant = html.slice(Math.max(0, m.index! - 200), m.index!);
+    const affiche1 = /^ ?en secteur ([12])\b/.exec(apres)?.[1]
+      ?? /<span class="co-t-secteur">S([12])<\/span>\s*(?:<span class="co-t-ou">[^<]*<\/span>\s*)?$/.exec(avant)?.[1];
+    if (affiche1 !== undefined && affiche1 !== secteur) refus.push(`${de} ${texte} affiché en secteur ${affiche1}, ses réponses sont en secteur ${secteur} (${attribut})`);
+  }
+  // Tout montant d'exemple de la page (classes `co-montant`, `co-t-euros`) porte ses réponses ; l'îlot, qui a
+  // ses propres montants (calculés dans le navigateur), est hors du contrôle.
+  const horsIlot = html.replace(/<astro-island\b[\s\S]*?<\/astro-island>/g, '');
+  for (const t of horsIlot.matchAll(/<[a-z][a-z0-9]*\b[^>]*\bclass="[^"]*\b(?:co-montant|co-t-euros)\b[^"]*"[^>]*>([^<]*)/gi)) {
+    if (!/\bdata-cotations-exemple="/.test(t[0])) refus.push(`${de} un montant d'exemple sans data-cotations-exemple (« ${decoderHtml(t[1]).trim()} »)`);
   }
   if (n < auMoins) refus.push(`${de} ${n} exemple(s), au moins ${auMoins} attendu(s)`);
   // Aucun montant dans un attribut (aria-label, title, data-*, style…).

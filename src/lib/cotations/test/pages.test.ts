@@ -157,3 +157,20 @@ test('lastmodDeLaPage : la plus récente des dates d\'effet et de la date du tex
   autre.codes.find((c) => c.code === 'JKHD001')!.tarifs.push({ secteur: 's1', montant: 20, depuis: '2027-03-01', statut: 'prevue', sources: [] });
   assert.equal(lastmodDeLaPage(autre, { codes: ['JKHD001'], texteLe: '2026-12-13' }), '2026-12-13', 'une valeur prévue ne compte pas');
 });
+
+test('refusDesExemples : un montant d\'exemple sans ses réponses, un secteur affiché qui n\'est pas celui des réponses', () => {
+  const e1 = exemple(MOTEUR, { actes: ['ecg'] }, LUNDI, 's1');
+  const e2 = exemple(MOTEUR, { actes: ['ecg'] }, LUNDI, 's2');
+  const m = (n: number) => `${n.toFixed(2).replace('.', ',')}&nbsp;€`;
+  const b = (e: typeof e1, classe = 'co-montant') => `<b class="${classe}" data-cotations-exemple="${e.attribut.replace(/&/g, '&amp;')}">${m(e.resultat.total)}</b>`;
+  const juste = html(`<p>${b(e1)} <span class="co-reponse-secteur">en secteur 1 ou OPTAM</span></p><p>${b(e2)} en secteur 2 sans OPTAM</p>`
+    + `<span class="co-t-montant"><span class="co-t-secteur">S1</span>${b(e1, 'co-t-euros')}</span><span class="co-t-montant"><span class="co-t-secteur">S2</span>${b(e2, 'co-t-euros')}</span>`
+    + '<astro-island><span class="co-montant">43,81&nbsp;€</span></astro-island>');
+  assert.deepEqual(refusDesExemples(MOTEUR, '/x', juste), [], 'l\'îlot a ses propres montants, hors du contrôle');
+  const sansReponses = juste.replace('<p>', '<p><b class="co-montant">44,77&nbsp;€</b> ');
+  assert.ok(refusDesExemples(MOTEUR, '/x', sansReponses).some((r) => /sans data-cotations-exemple/.test(r)), refusDesExemples(MOTEUR, '/x', sansReponses).join('\n'));
+  const phraseInversee = html(`<p>${b(e2)} en secteur 1 ou OPTAM</p>`);
+  assert.ok(refusDesExemples(MOTEUR, '/x', phraseInversee).some((r) => /affiché en secteur 1, ses réponses sont en secteur 2/.test(r)), refusDesExemples(MOTEUR, '/x', phraseInversee).join('\n'));
+  const colonneInversee = html(`<span class="co-t-montant"><span class="co-t-secteur">S2</span>${b(e1, 'co-t-euros')}</span>`);
+  assert.ok(refusDesExemples(MOTEUR, '/x', colonneInversee).some((r) => /affiché en secteur 2, ses réponses sont en secteur 1/.test(r)));
+});

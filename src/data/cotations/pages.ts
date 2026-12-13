@@ -21,6 +21,8 @@ const LAP_A = 'ameli-ccam-livres-1-3-p-20-art-iii-3-a';
 const ECG_POINT_3 = 'ameli-ccam-livres-1-3-p-20-art-iii-3-a-3';
 const FROTTIS_POINT_5 = 'ameli-ccam-livres-1-3-p-20-art-iii-3-a-5';
 const REGLE_B = 'ameli-ccam-livres-1-3-p-22-art-iii-3-b-1';
+/** Les actes qui ont leur propre cumul avec la consultation (LAP p. 20-22, points 5, 6, 9, 10, 11) : avec l’ECG, deux lectures. */
+const PROPRES_CUMULS = ['ameli-ccam-livres-1-3-p-20-art-iii-3-a-5', 'ameli-ccam-livres-1-3-p-20-21-art-iii-3-a-6', 'jo-decision-uncam-2024-10-29-art-5-iv-9', 'jo-decision-uncam-2024-10-29-art-5-iv-10', 'jo-decision-uncam-2024-10-29-art-5-iv-11'];
 const CODES_1_2 = 'ameli-ccam-livres-1-3-p-25-art-iii-3-codes-1-2';
 const ARRONDI = 'jo-decision-uncam-2024-10-29-art-5-iii';
 const REFERENCE = 'jo-convention-2024-06-04-p-122-art-74-reference';
@@ -105,13 +107,13 @@ export const PAGES_ACTES: PageActe[] = [
       B('DEQP003 est l’« électrocardiographie sur au moins 12 dérivations » de la CCAM.', ECG_LIGNE),
       B('Il se cumule à 100 % avec la consultation ou la visite de référence. Celle du généraliste est G au cabinet, VG à domicile, en secteur 1, en OPTAM, ou en secteur 2 quand elle est facturée au tarif opposable.', ECG_POINT_3, REFERENCE),
       B('En visite, la majoration de déplacement MD se cumule avec l’ECG ; la majoration d’urgence MU ne fait pas obstacle à sa cotation non plus.', MD_ECG, MU_ECG),
-      B('Avec un autre acte technique de la CCAM fait dans le même temps, plus de consultation : les deux actes seuls, celui dont le tarif est le plus élevé à 100 %, l’autre à 50 %.', ECG_POINT_3, REGLE_B),
+      B('Avec un autre acte technique de la CCAM fait dans le même temps, plus de consultation : les deux actes seuls, celui dont le tarif est le plus élevé à 100 %, l’autre à 50 %. L’outil suit le point 3. Autre lecture : le frottis de dépistage (comme la biopsie, le geste articulaire, le stérilet ou la spirométrie de dépistage) garde son propre cumul avec la consultation ; l’outil le signale en « À vérifier ».', ECG_POINT_3, REGLE_B, ...PROPRES_CUMULS),
       B('Le tarif dépend du secteur : une grille pour le secteur 1 et les adhérents à l’OPTAM ou à l’OPTAM-ACO, une autre hors de ces dispositifs.', ECG_LIGNE, ECG_A24),
     ],
     pieges: [
       B('Mettre une majoration de la NGAP (MEG, MOP…) sur l’ECG : elle ne s’applique pas à un acte de la CCAM, elle reste sur la consultation.', ART_11_A),
       B('Ajouter l’ECG à une consultation qui n’est pas celle de référence : visite longue (VL), VSP, consultations longues (GL1 à GL3), MPH, CCP, examen obligatoire de l’enfant. Le cumul ne vaut qu’avec G ou VG ; sinon, seul l’acte dont les honoraires sont les plus élevés est noté.', ECG_POINT_3, REFERENCE, ART_11_A),
-      B('Garder la consultation quand un second acte technique est fait (frottis, infiltration, stérilet…) : avec l’ECG, elle ne se cumule plus.', ECG_POINT_3, REGLE_B),
+      B('Avec un second acte qui a son propre cumul avec la consultation (frottis de dépistage, infiltration, stérilet…), le texte se lit de deux façons : voir « À vérifier ».', ECG_POINT_3, REGLE_B, ...PROPRES_CUMULS),
       B('Un acte à 50 % : aucun texte n’écrit l’arrondi du demi-tarif. L’outil arrondit au centime, le demi-centime vers le haut ; à recouper avec ton logiciel de facturation.', REGLE_B, ARRONDI),
     ],
     caisse: [
@@ -122,7 +124,7 @@ export const PAGES_ACTES: PageActe[] = [
     faq: [
       Q('L’ECG se cumule-t-il avec la consultation ?', 'Oui, à 100 %, avec la consultation ou la visite de référence : G au cabinet, VG à domicile (CCAM, livre III, article III-3, A, point 3). Avec une autre consultation, comme une visite longue ou une consultation longue, seul l’acte le plus élevé est noté.', ECG_POINT_3, REFERENCE, ART_11_A),
       Q('Et avec la majoration de déplacement MD ?', 'Oui. La NGAP le dit : « La facturation de la MD peut se cumuler avec la cotation de l’électrocardiogramme » (article 14.2, 2). En visite justifiée, la ligne porte VG, MD et DEQP003.', MD_ECG),
-      Q('ECG et frottis le même jour : que facturer ?', 'Les deux actes, sans la consultation : celui dont le tarif est le plus élevé à 100 % (code association 1), l’autre à 50 % (code 2), d’après le point 3 et le paragraphe B de l’article III-3 de la CCAM.', ECG_POINT_3, REGLE_B, CODES_1_2),
+      Q('ECG et frottis le même jour : que facturer ?', 'Les deux actes, sans la consultation : celui dont le tarif est le plus élevé à 100 % (code association 1), l’autre à 50 % (code 2), d’après le point 3 et le paragraphe B de l’article III-3 de la CCAM. L’outil suit le point 3. Autre lecture : le frottis de dépistage (comme la biopsie, le geste articulaire, le stérilet ou la spirométrie de dépistage) garde son propre cumul avec la consultation ; l’outil le signale en « À vérifier ».', ECG_POINT_3, REGLE_B, CODES_1_2, ...PROPRES_CUMULS),
       Q('Pourquoi deux tarifs ?', 'La CCAM a deux grilles : le secteur 1 et les adhérents à l’OPTAM ou à l’OPTAM-ACO d’un côté, les autres de l’autre. Si tu remplaces, réponds pour le médecin remplacé : tu adoptes sa situation, et ton activité est assimilée à la sienne pour la facturation (convention médicale, article 10-4).', ECG_LIGNE, REMPLACANT),
     ],
     voisines: ['frottis', 'visite-a-domicile', 'consultation-longue'],
@@ -194,7 +196,7 @@ export const PAGES_ACTES: PageActe[] = [
       B('JKHD001 est le « prélèvement cervicovaginal » de la CCAM.', FROTTIS_LIGNE),
       B('Il se cumule à 100 % avec la consultation « dans le cadre du dépistage du cancer du col utérin selon les recommandations de la HAS en vigueur ».', FROTTIS_POINT_5),
       B('Hors de ce cadre, la règle générale : les honoraires de la consultation ne se cumulent pas avec ceux de l’acte, seul l’acte dont les honoraires sont les plus élevés est noté.', LAP_A, ART_11_A),
-      B('Avec un ECG fait dans le même temps, plus de consultation : les deux actes seuls, celui dont le tarif est le plus élevé à 100 %, l’autre à 50 %.', ECG_POINT_3, REGLE_B),
+      B('Avec un ECG fait dans le même temps, plus de consultation : les deux actes seuls, celui dont le tarif est le plus élevé à 100 %, l’autre à 50 %. L’outil suit le point 3. Autre lecture : le frottis de dépistage garde son propre cumul avec la consultation (comme la biopsie, le geste articulaire, le stérilet ou la spirométrie de dépistage) ; l’outil le signale en « À vérifier ».', ECG_POINT_3, REGLE_B, ...PROPRES_CUMULS),
       B('Le tarif dépend du secteur : une grille pour le secteur 1 et les adhérents à l’OPTAM ou à l’OPTAM-ACO, une autre hors de ces dispositifs.', FROTTIS_LIGNE, FROTTIS_A24),
     ],
     pieges: [
@@ -211,7 +213,7 @@ export const PAGES_ACTES: PageActe[] = [
     faq: [
       Q('Le frottis se cumule-t-il avec G ?', 'Oui, à 100 %, s’il est fait dans le cadre du dépistage du cancer du col utérin selon les recommandations de la HAS en vigueur (CCAM, livre III, article III-3, A, point 5). Sinon, seul l’acte dont les honoraires sont les plus élevés est noté.', FROTTIS_POINT_5, ART_11_A),
       Q('Pourquoi le tarif change-t-il en secteur 2 ?', 'La CCAM a deux grilles : le secteur 1 et les adhérents à l’OPTAM ou à l’OPTAM-ACO d’un côté, les autres de l’autre. Le frottis a un tarif dans chacune.', FROTTIS_LIGNE, FROTTIS_A24),
-      Q('Frottis et ECG le même jour ?', 'Les deux actes, sans la consultation : celui dont le tarif est le plus élevé à 100 % (code association 1), l’autre à 50 % (code 2), d’après le point 3 et le paragraphe B de l’article III-3 de la CCAM.', ECG_POINT_3, REGLE_B, CODES_1_2),
+      Q('Frottis et ECG le même jour ?', 'Les deux actes, sans la consultation : celui dont le tarif est le plus élevé à 100 % (code association 1), l’autre à 50 % (code 2), d’après le point 3 et le paragraphe B de l’article III-3 de la CCAM. L’outil suit le point 3. Autre lecture : le frottis de dépistage garde son propre cumul avec la consultation (comme la biopsie, le geste articulaire, le stérilet ou la spirométrie de dépistage) ; l’outil le signale en « À vérifier ».', ECG_POINT_3, REGLE_B, CODES_1_2, ...PROPRES_CUMULS),
       Q('Frottis pendant une consultation de contraception (CCP) ?', 'Le texte du frottis dit « avec ceux de la consultation », sans préciser laquelle : toute consultation, dans une lecture ; la seule consultation de référence, G, dans l’autre. L’outil ne choisit pas : il donne ce cas « non couvert », avec les deux lectures.', FROTTIS_POINT_5, REFERENCE),
     ],
     voisines: ['ecg', 'visite-a-domicile'],
@@ -232,7 +234,7 @@ export const PAGES_ACTES: PageActe[] = [
       { libelle: t('Maladie neurodégénérative en ALD'), reponses: { actes: ['visite-longue'], ...VISITE_JUSTIFIEE, justifiee: false, relation: 'mt', vlContexte: 'neurodegeneratif' } },
       { libelle: t('Même visite, justifiée : avec la MD'), reponses: { actes: ['visite-longue'], ...VISITE_JUSTIFIEE, relation: 'mt', vlContexte: 'neurodegeneratif' } },
       { libelle: t('80 ans et plus en ALD, à 80 ans'), reponses: { actes: ['visite-longue'], ...VISITE_JUSTIFIEE, justifiee: false, relation: 'mt', vlContexte: '80-ald', age: '80' } },
-      { libelle: t('Première visite d’un patient en ALD qui te déclare médecin traitant'), reponses: { actes: ['visite-longue'], ...VISITE_JUSTIFIEE, justifiee: false, relation: 'choisit', vlContexte: 'premiere-visite-ald' } },
+      { libelle: t('Première visite d’un patient en ALD qui ne peut se déplacer et te déclare médecin traitant'), reponses: { actes: ['visite-longue'], ...VISITE_JUSTIFIEE, justifiee: false, relation: 'choisit', vlContexte: 'premiere-visite-ald' } },
       { libelle: t('Soins palliatifs : VSP'), reponses: { actes: ['soins-palliatifs'], ...VISITE_JUSTIFIEE, justifiee: false, relation: 'mt' } },
       { libelle: t('Avec un ECG : seul l’acte le plus élevé'), reponses: { actes: ['ecg', 'visite-longue'], ...VISITE_JUSTIFIEE, justifiee: false, relation: 'mt', vlContexte: 'neurodegeneratif' }, sans: ['DEQP003'] },
       { libelle: t('Patient d’un autre médecin traitant'), reponses: { actes: ['visite-longue'], ...VISITE_JUSTIFIEE, justifiee: false, relation: 'autre-mt', vlContexte: 'neurodegeneratif' }, sans: ['VL'] },
@@ -338,7 +340,7 @@ export const PAGES_ACTES: PageActe[] = [
     conditions: [
       B('VG est la visite de référence du généraliste au domicile du patient.', REFERENCE, 'ameli-ngap-p-226-annexe-2-vg'),
       B('MD : quand la situation de la personne ne permet pas d’envisager une consultation au cabinet. La nuit, le dimanche, les jours fériés et dès le samedi midi, elle prend une autre forme (MDN, MDI, MDD), avec ses propres conditions : le tableau du moyeu les donne.', MD, 'ameli-ngap-p-29-art-14-2-1', 'jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2'),
-      B('MDM, à la place de la MD, si l’un ou l’autre des domiciles du patient ou du cabinet se situe en zone de montagne (au sens de la loi Montagne).', MDM, 'jo-convention-2024-06-04-p-128-art-80-1-mdm'),
+      B('MDM, à la place de la MD, si l’un ou l’autre des domiciles du patient ou du cabinet se situe en zone de montagne (au sens de la loi Montagne) ; la nuit, le dimanche ou le samedi après-midi en zone de montagne : MDM ou majoration de nuit ou du dimanche, le texte ne le dit pas : non couvert.', MDM, 'jo-convention-2024-06-04-p-128-art-80-1-mdm', 'ameli-ngap-p-29-art-14-2-1'),
       B('IK : quand la résidence du patient et ton domicile professionnel ne sont pas dans la même agglomération, et à plus de 2 km en plaine ou 1 km en montagne ; IK en plaine, IKM en montagne. Elles se calculent à chaque déplacement, 2 km déduits à l’aller et autant au retour (1 km en montagne).', IK, IK_CALCUL),
       B('Pour une visite du généraliste, les IK ne sont remboursées que si la visite ouvre droit à la majoration d’urgence (MU) ou à la majoration de déplacement (MD).', IK_MU_MD),
       B('Plusieurs patients de la même famille habitant ensemble : seul le premier compte pour une visite, les suivants comme des consultations, deux au plus en plus de la première visite.', 'ameli-ngap-p-77-art-16'),
