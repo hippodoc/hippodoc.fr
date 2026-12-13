@@ -38,8 +38,10 @@ brut, JSON-LD parsable. Le lancer avant tout commit qui touche aux pages.
   l'accueil (`src/components/accueil/Fondateur.astro`, bouton de lecture — MIGRATION.md
   § 9.t), le script inline de tête de `BaseLayout.astro` (jetons de connexion Supabase
   renvoyés vers l'app — MIGRATION.md § 9.ea ; à garder en premier dans `<head>`), l'îlot
-  des cotations et le script inline du moyeu `/outils/cotations` (après l'îlot : pose `data-lien`
-  sur `#co-hote` quand l'adresse porte une réponse, retiré après 8 s — MIGRATION.md § 9.iu), et la
+  des cotations, le script inline du moyeu `/outils/cotations` (après l'îlot : pose `data-lien`
+  sur `#co-hote` quand le lien reçu porte une réponse, retiré après 8 s — MIGRATION.md § 9.iu) et
+  le script inline de tête des pages des cotations (`SCRIPT_DU_LIEN`, créneau « head », après celui
+  de Supabase : garde la requête dans `window.__cotationsLien` et remet l'adresse nue), et la
   recherche de `/blog` (script de page ~1 Ko ; module `src/lib/blog-search.ts` et index
   `/blog/recherche.json` chargés au premier focus — MIGRATION.md § 9.db). Les interactions
   des pages statiques sont CSS-only (radios/checkbox, `:has()`) ou natives
@@ -486,8 +488,8 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   une ligne par outil en ligne dans son groupe (ordre : « Coter et facturer », « Contrats et
   démarches », « Cotisations et impôts », « Revenus et carrière » ; un groupe sans outil en
   ligne ne s'affiche pas). L'état de `cotations` suit la garde de publication (`ETAT_COTATIONS` :
-  en ligne, avec adresse et preuve calculée de `moteur.json`, seulement si `cotationsPubliees()` ;
-  sinon « en préparation » ; « 4 novodecies » compte de même). L'`id` fait le `data-ph` de la ligne (`outils_outil_<id>`) : il ne
+  en ligne, avec adresse et preuve calculée de `moteur.json`, seulement si `cotationsIndexees()` ;
+  sinon, aperçu compris, « en préparation » ; « 4 novodecies » compte de même). L'`id` fait le `data-ph` de la ligne (`outils_outil_<id>`) : il ne
   change pas, et un `id` retiré ne se réutilise pas. Un outil en ligne sans icône
   (`ICONES` de la page) arrête la construction.
 - **Preuves** (une par ligne) : calculées depuis les constantes et les données
@@ -567,23 +569,38 @@ moyeu `/outils/cotations` et six pages d'actes, construits mais pas publiés. Pl
 6 janvier 2027), fils d'Ariane des outils existants (une semaine après le lancement), liens des articles.
 **Aucune page publiée n'importe ni n'affiche `src/data/cotations/` avant que le propriétaire ait validé les
 56 cas courants (arrêt B, feuille `docs/cotations/validation-cas-courants.html`) et que MIGRATION.md § 9.iu le
-note** (sa liste « Ce qui reste au propriétaire » se fait avant). La garde (plan 2, tâche 2) : `cotationsPubliees()` (`src/lib/cotations/publication.ts`) vaut
-`false` tant qu'un cas `courant` de `outils/cotations/cas/` n'a pas `valideParMedecin.le`, et tant qu'il y
-a moins de `COURANTS_MINIMUM` (56) cas courants (on en ajoute, on n'en retire jamais ; le nombre ne se
-baisse pas, et se relève à la main quand on en ajoute) ; seul le build l'appelle (`getStaticPaths` des
-pages, `astro.config.mjs`, `outils.ts`, `partage-pages.ts`, `llms.txt.ts`), jamais l'îlot. Astro met l'îlot en
+note** (sa liste « Ce qui reste au propriétaire » se fait avant). La garde (plan 2, tâche 2 ; relecture
+finale, I4) : `etatDePublication()` (`src/lib/cotations/publication.ts`) rend `fermee`, `apercu` ou `publiee`.
+Deux conditions distinctes pour publier : la VALIDATION (chaque cas `courant` de `outils/cotations/cas/` a
+`valideParMedecin.le` en `AAAA-MM-JJ`, et il y a au moins `COURANTS_MINIMUM` (56) cas courants : on en
+ajoute, on n'en retire jamais ; le nombre ne se baisse pas, et se relève à la main) et la PUBLICATION
+(`PUBLICATION_COTATIONS`, une date `AAAA-MM-JJ`, `null` aujourd'hui, atteinte le jour du build,
+`DATE_DU_RENDU`). `cotationsPubliees()` : les pages se construisent (aperçu ou publiées) ;
+`cotationsIndexees()` : elles sont publiées (sitemap, `/outils` en ligne, `llms.txt`, indexables). Seul le
+build les appelle (`getStaticPaths` des pages, `astro.config.mjs`, `outils.ts`, `partage-pages.ts`,
+`llms.txt.ts`), jamais l'îlot. **Marche à suivre pour publier** : 1. le propriétaire valide les 56 cas
+courants (feuille, `valideParMedecin.le`) ; 2. il relit la liste « Ce qui reste au propriétaire » de
+MIGRATION.md § 9.iu ; 3. il pose la date dans `PUBLICATION_COTATIONS` (le jour de la mise en ligne ; une
+date à venir garde tout fermé jusqu'au premier build de ce jour-là) et la note en § 9.iu. Astro met l'îlot en
 paquet même quand aucune page ne se construit : garde fermée, le greffon de Vite `gardeDeLaBase(publiees)`
 (`astro.config.mjs`, `vite.plugins`) sert à l'import de `moteur.json` une base vide et de `releves.json` `{}` ;
-il en sort une feuille orpheline (`Assistant.*.css`) sans donnée, attendue. `COTATIONS_APERCU=1`
-dans l'environnement du build l'ouvre pour une page de travail (`COTATIONS_APERCU=1 npm run build`, puis
-`COTATIONS_APERCU=1 node scripts/verify-site.mjs`) ; jamais sur Vercel. Le contrôle « cotations :
-publication » de `verify-site.mjs` (`refusDePublication`, essayé dans
+il en sort une feuille orpheline sans donnée, attendue (`lien.*.css` depuis la relecture finale : Vite la nomme d'après un module partagé des deux pages ; `Assistant.*.css` avant). `COTATIONS_APERCU=1`
+dans l'environnement du build construit un aperçu (`COTATIONS_APERCU=1 npm run build`, puis
+`COTATIONS_APERCU=1 node scripts/verify-site.mjs`) : pages en `noindex`, hors sitemap, « en préparation »
+dans `/outils`, absentes de `llms.txt` ; ignoré quand `VERCEL_ENV` vaut `production`. Le contrôle
+« cotations : publication » de `verify-site.mjs` (`refusDePublication`, essayé dans
 `src/lib/cotations/test/publication.test.ts`) échoue si, garde fermée, une adresse qui commence par
-`/outils/cotations` est au sitemap ou un fichier dans `dist/` (relevés à la demande compris) ; garde
-ouverte, si une page construite sous `/outils/cotations` n'est pas au sitemap ; dans les deux cas, s'il y a
-moins de 56 cas courants ; et, garde fermée, si un fichier texte de `dist/` (page, morceau JS, JSON…) porte
-un marqueur de la base (`marqueursDeLaBase` : `verifieLe` et sa date, trois identifiants de règle et trois de
-relevé) : « la base est dans <fichier> alors que la publication est fermée ».
+`/outils/cotations` est au sitemap ou un fichier dans `dist/` (relevés à la demande compris) ; en aperçu, si
+l'une est au sitemap ou n'est pas `noindex` ; publiées, si une page construite sous `/outils/cotations`
+n'est pas au sitemap ou est `noindex` ; construites, si une page n'a pas `<meta name="referrer"
+content="origin">` ; dans tous les cas, s'il y a moins de 56 cas courants ; et, garde fermée, si un fichier
+texte de `dist/` (page, morceau JS, JSON…) porte un marqueur de la base (`marqueursDeLaBase` : `verifieLe` et
+sa date, trois identifiants de règle et trois de relevé) : « la base est dans <fichier> alors que la
+publication est fermée ». Les réponses d'un lien ne restent jamais dans l'adresse (relecture finale, I1) :
+le script de tête `SCRIPT_DU_LIEN` (`src/lib/cotations/lien.ts`, créneau « head », après le script de
+Supabase, avant PostHog) les garde dans `window.__cotationsLien` et remet l'adresse nue ; l'îlot lit la
+variable et ne fait plus de `replaceState` ; le lien à partager se construit au clic sur « Copier le lien du
+cas ».
 
 ```bash
 npm run test:cotations                      # moteur, assembleur, cas rejoués, contrôles (échantillon) : à chaque changement ; Node ≥ 22.18 (lit le TypeScript par effacement des types)

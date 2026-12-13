@@ -20,9 +20,12 @@
  * Aucun bouton jaune. JSON-LD : WebApplication (offre gratuite, sans note), BreadcrumbList, FAQPage ;
  * jamais Product ni Offer pour un tarif.
  *
- * L'adresse du moyeu porte les réponses (un cas envoyé à un confrère). Le HTML du build montre les
- * réponses par défaut (G) : quand l'adresse porte des réponses, le petit script en ligne qui suit l'îlot
- * pose `data-lien` sur son hôte avant le premier affichage, et cotations.css montre « Lecture de ton
+ * Un lien du moyeu peut porter des réponses (un cas envoyé à un confrère, « Copier le lien du cas »). Le
+ * script en ligne de tête (`SCRIPT_DU_LIEN`, src/lib/cotations/lien.ts) les garde dans
+ * `window.__cotationsLien` et remet l'adresse nue avant toute mesure ; la page demande un référent réduit à
+ * l'origine (relecture finale, I1). Le HTML du build montre les réponses par défaut (G) : quand le lien porte
+ * des réponses, le petit script en ligne qui suit l'îlot pose `data-lien` sur son hôte avant le premier
+ * affichage, et cotations.css montre « Lecture de ton
  * lien… » à la place du résultat jusqu'à l'hydratation (jamais une mauvaise réponse le temps du chargement),
  * 8 s au plus : un îlot qui ne s'hydrate pas laisse reparaître le résultat du build.
  */
@@ -36,7 +39,8 @@ import releves from '@/data/cotations/releves.json';
 import controles from '../../../outils/cotations/sources/controles.json';
 import { CHANGEMENTS, FAQ_MOYEU, PAGES_D_ACTES, RELU_PAR, TABLEAU, TEXTES, UNITES, texteDuControle } from '@/data/cotations/moyeu';
 import { anneeDesDonnees, dateCommune, journalDesChangements, lignesDuTableau, refusDuMoyeu, relecture, type Controle, type TarifAffiche } from '@/lib/cotations/moyeu';
-import { cotationsPubliees, etatDesCas } from '@/lib/cotations/publication';
+import { cotationsIndexees, cotationsPubliees, DATE_DU_RENDU, etatDesCas } from '@/lib/cotations/publication';
+import { SCRIPT_DU_LIEN } from '@/lib/cotations/lien';
 import { dateEnClair } from '@/lib/cotations/dates';
 import type { Code } from '@/lib/cotations/types';
 import { COTATIONS_LAST_UPDATED_ISO } from '@/lib/pages-lastmod';
@@ -51,9 +55,12 @@ const base = moteur as { verifieLe: string; questions: { id: string }[]; codes: 
 const refus = refusDuMoyeu(base, releves, TABLEAU);
 if (refus.length > 0) throw new Error(refus.join('\n'));
 
-/* La date de la construction : celle que montre le HTML du build (l'îlot la remplace par la date du jour au
-   montage) ; le tableau montre les tarifs en vigueur ce jour-là. */
-const dateDuRendu = new Date().toISOString().slice(0, 10);
+/* La date de la construction (`DATE_DU_RENDU`, la même que celle des pages d'actes et de la garde) : celle
+   que montre le HTML du build (l'îlot la remplace par la date du jour au montage) ; le tableau montre les
+   tarifs en vigueur ce jour-là. */
+const dateDuRendu = DATE_DU_RENDU;
+/* Un aperçu (`COTATIONS_APERCU=1`) construit la page sans la publier : noindex, hors sitemap. */
+const noindex = !cotationsIndexees();
 const path = '/outils/cotations';
 const title = `Cotations en médecine générale\u00a0: codes et tarifs ${anneeDesDonnees(base.verifieLe)}`;
 const description =
@@ -104,8 +111,10 @@ const faqSchema = {
 };
 ---
 
-<BaseLayout {title} {description} {path} jsonLd={[appSchema, breadcrumbSchema, faqSchema]} bodyClass="da-fond">
+<BaseLayout {title} {description} {path} {noindex} jsonLd={[appSchema, breadcrumbSchema, faqSchema]} bodyClass="da-fond">
   <Fragment slot="head">
+    <script is:inline set:html={SCRIPT_DU_LIEN} />
+    <meta name="referrer" content="origin" />
     <meta name="theme-color" content="#C9DEFF" />
   </Fragment>
   <Header />
@@ -127,7 +136,7 @@ const faqSchema = {
         </div>
         <script is:inline define:vars={{ idsDesQuestions }}>
           (function () {
-            var p = new URLSearchParams(location.search);
+            var p = new URLSearchParams(window.__cotationsLien || '');
             var ids = JSON.parse(idsDesQuestions);
             var hote = document.getElementById('co-hote');
             for (var i = 0; i < ids.length; i++) {

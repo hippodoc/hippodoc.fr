@@ -65,6 +65,33 @@ export function reponsesAuMontage({ base, aujourdhui, preRempli, adresse, secteu
   return { reponses, jourDonne };
 }
 
+/**
+ * Le lien du moyeu ne porte pas de date mais porte un `jour` (relecture finale, I5) : la date retenue est
+ * celle du jour, et le jour reçu peut ne pas lui aller (`signalDuJourDuLien`).
+ */
+export function lienSansDate(base: Pick<BaseIlot, 'questions'>, adresse: string | null | undefined): boolean {
+  if (!adresse) return false;
+  const lien = depuisAdresse(base, adresse);
+  return lien.jour !== undefined && !estDate(lien.dateActe);
+}
+
+/** Le message discret de `nouvelleJournee`, affiché et annoncé. */
+export const NOUVELLE_JOURNEE = 'Nouvelle journée : jour et heure remis à zéro.';
+
+/**
+ * Le retour sur l'onglet un autre jour (relecture finale, I5 : `visibilitychange` et focus) : un acte daté de
+ * l'ancien aujourd'hui (la date pré-remplie) passe au nouveau, et `jour` et `heure` reviennent à leur
+ * défaut (une nuit ou un dimanche ne survit pas au lendemain). Un acte daté d'un autre jour, à la main ou
+ * par un lien, ne bouge pas. Les réponses d'avant ne sont pas modifiées.
+ */
+export function nouvelleJournee(reponses: Reponses, ancien: Iso, nouveau: Iso): { reponses: Reponses; remis: boolean } {
+  if (ancien === nouveau || reponses.dateActe !== ancien) return { reponses, remis: false };
+  const r: Reponses = { ...reponses, dateActe: nouveau };
+  delete r.jour;
+  delete r.heure;
+  return { reponses: r, remis: true };
+}
+
 /** La date de l'acte changée : `jour` la suit tant que le médecin ne l'a pas donné lui-même. */
 export function avecDate(reponses: Reponses, date: string, jourDonne: boolean): Reponses {
   const r: Reponses = { ...reponses, dateActe: date };

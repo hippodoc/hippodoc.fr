@@ -17,15 +17,17 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cotationsPubliees, etatDesCas, marqueursDeLaBase, refusDeTraces, refusDePublication, refusDuCompte, textesDeDist } from '../src/lib/cotations/publication.ts';
+import { etatDePublication, etatDesCas, marqueursDeLaBase, refusDeTraces, refusDePublication, refusDuCompte, textesDeDist } from '../src/lib/cotations/publication.ts';
 import { lastmodDeLaPage, refusDesExemples } from '../src/lib/cotations/pages.ts';
 import { PAGES_ACTES, cheminDeLaPage } from '../src/data/cotations/pages.ts';
 import { FAQ_MOYEU } from '../src/data/cotations/moyeu.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /* La garde de publication des cotations (bloc « cotations », plus bas) : le plancher des FAQ et le
-   registre des outils en dépendent. */
-const COTATIONS_PUBLIEES = cotationsPubliees(process.env, resolve(root, 'outils/cotations/cas'));
+   registre des outils dépendent de la publication (pages au sitemap) ; un aperçu (`COTATIONS_APERCU=1`)
+   construit les pages, en `noindex` et hors sitemap. */
+const ETAT_COTATIONS = etatDePublication(process.env, resolve(root, 'outils/cotations/cas'));
+const COTATIONS_PUBLIEES = ETAT_COTATIONS === 'publiee';
 const dist = resolve(root, 'dist');
 const SITE = 'https://www.hippodoc.fr';
 
@@ -1141,7 +1143,7 @@ const PLANCHER_FAQ = { pages: 102, questions: 624 };
 /* Le moyeu des cotations (`/outils/cotations`, quatre questions) et les six pages d'actes (trois à cinq
    questions chacune, `src/data/cotations/pages.ts`) ne se construisent que si la garde de publication est
    ouverte : ils comptent alors en plus. */
-if (COTATIONS_PUBLIEES) {
+if (ETAT_COTATIONS !== 'fermee') {
   PLANCHER_FAQ.pages += 1 + PAGES_ACTES.length;
   PLANCHER_FAQ.questions += FAQ_MOYEU.length + PAGES_ACTES.reduce((n, p) => n + p.faq.length, 0);
 }
@@ -2126,13 +2128,16 @@ for (const url of urls) {
 }
 /* Cotations : publication (MIGRATION.md § 9.ir ; plan 2 des cotations, tâche 2). Arrêt B : aucune
    page des cotations ne se publie avant que le propriétaire ait validé les cas courants
-   (outils/cotations/cas/*.json, `valideParMedecin.le`), sauf `COTATIONS_APERCU=1` dans
-   l'environnement (page de travail). La garde est `cotationsPubliees()` de
+   (outils/cotations/cas/*.json, `valideParMedecin.le`) et posé la date de publication
+   (`PUBLICATION_COTATIONS`) ; `COTATIONS_APERCU=1` dans l'environnement construit un aperçu (noindex, hors
+   sitemap ; jamais en production). La garde est `etatDePublication()` de
    src/lib/cotations/publication.ts, la même que celle des pages ; le contrôle (`refusDePublication`,
    essayé dans src/lib/cotations/test/publication.test.ts) échoue (message « cotations : … ») si :
      - la garde est fermée et une adresse qui commence par /outils/cotations est au sitemap, ou un
        fichier dans dist/ (page ou relevés à la demande) ;
-     - la garde est ouverte et une page construite sous /outils/cotations n'est pas au sitemap ;
+     - en aperçu, une adresse des cotations est au sitemap, ou une page n'est pas noindex ;
+     - publiées, une page construite sous /outils/cotations n'est pas au sitemap, ou est noindex ;
+     - construite, une page n'a pas <meta name="referrer" content="origin"> ;
      - il y a moins de `COURANTS_MINIMUM` (56) cas courants, garde ouverte ou non (`refusDuCompte` : un
        cas non validé retiré, ou passé à `courant: false`, ouvrirait la garde) ;
      - la garde est fermée et un fichier texte de dist/ (HTML, morceau JS, JSON, XML…), à toute
@@ -2141,7 +2146,8 @@ for (const url of urls) {
        règle et trois de relevé) : « aucune page n'importe ni n'affiche la base ». */
 {
   const dossierDesCas = resolve(root, 'outils/cotations/cas');
-  const publiees = cotationsPubliees(process.env, dossierDesCas);
+  const publiees = ETAT_COTATIONS !== 'fermee';
+  const indexees = ETAT_COTATIONS === 'publiee';
   const { courants, valides } = etatDesCas(dossierDesCas);
   const donnees = resolve(root, 'src/data/cotations');
   const marqueurs = marqueursDeLaBase(
@@ -2150,9 +2156,20 @@ for (const url of urls) {
   );
   const refus = [
     ...refusDuCompte({ courants, valides }),
-    ...refusDePublication({ publiees, sitemap: cheminsSitemap, fichiers: fichiersDist }),
+    ...refusDePublication({ publiees, indexees, sitemap: cheminsSitemap, fichiers: fichiersDist }),
     ...refusDeTraces({ publiees, fichiers: publiees ? [] : textesDeDist(dist), marqueurs }),
   ];
+  /* Publiées, les pages sont indexables ; en aperçu, `noindex` (BaseLayout : robots « noindex, nofollow »,
+     sans canonique). Construites, elles portent `<meta name="referrer" content="origin">` (relecture
+     finale, I1 : une page suivante ne reçoit que l'origine). */
+  const refusDIndexation = (chemin, html) => {
+    const r = [];
+    const noindex = /<meta name="robots" content="noindex, nofollow"/.test(html);
+    if (indexees && noindex) r.push(`cotations : ${chemin} est noindex alors que les pages sont publiées`);
+    if (!indexees && !noindex) r.push(`cotations : aperçu, ${chemin} n'est pas noindex`);
+    if (!/<meta name="referrer" content="origin"/.test(html)) r.push(`cotations : ${chemin} sans <meta name="referrer" content="origin">`);
+    return r;
+  };
   /* Le moyeu, quand il est construit (tâche 6) : `lastmod` du sitemap et `dateModified` de son
      WebApplication = COTATIONS_LAST_UPDATED_ISO (src/lib/pages-lastmod.ts, lue par expression
      régulière, comme la table des pages statiques) ; aucun bouton jaune dans son <main>. */
@@ -2161,8 +2178,9 @@ for (const url of urls) {
     const attendu = readFileSync(resolve(root, 'src/lib/pages-lastmod.ts'), 'utf8').match(/COTATIONS_LAST_UPDATED_ISO\s*=\s*'([\d-]{10})'/)?.[1];
     if (!html) refus.push('cotations : /outils/cotations n\'est pas construite alors que la garde est ouverte');
     else {
+      refus.push(...refusDIndexation('/outils/cotations', html));
       const lastmod = entrees.find(([, loc]) => loc === `${SITE}/outils/cotations`)?.[2];
-      if (!attendu || lastmod !== attendu) refus.push(`cotations : lastmod de /outils/cotations ${lastmod ?? 'absent'}, pages-lastmod.ts dit ${attendu ?? '(illisible)'}`);
+      if (indexees && (!attendu || lastmod !== attendu)) refus.push(`cotations : lastmod de /outils/cotations ${lastmod ?? 'absent'}, pages-lastmod.ts dit ${attendu ?? '(illisible)'}`);
       const app = ldDe(html).find((b) => b['@type'] === 'WebApplication');
       if (!app || app.dateModified !== attendu) refus.push(`cotations : dateModified du WebApplication de /outils/cotations ${app?.dateModified ?? 'absent'}, attendu ${attendu}`);
       if (app?.aggregateRating) refus.push('cotations : le WebApplication de /outils/cotations porte une note');
@@ -2185,9 +2203,10 @@ for (const url of urls) {
       const chemin = cheminDeLaPage(p.slug);
       const page = lireHtml(`${SITE}${chemin}`);
       if (!page) { refus.push(`cotations : ${chemin} n'est pas construite alors que la garde est ouverte`); continue; }
+      refus.push(...refusDIndexation(chemin, page));
       const attendu = lastmodDeLaPage(moteurCotations, p);
       const lastmod = entrees.find(([, loc]) => loc === `${SITE}${chemin}`)?.[2];
-      if (lastmod !== attendu) refus.push(`cotations : lastmod de ${chemin} ${lastmod ?? 'absent'}, attendu ${attendu}`);
+      if (indexees && lastmod !== attendu) refus.push(`cotations : lastmod de ${chemin} ${lastmod ?? 'absent'}, attendu ${attendu}`);
       const wp = ldDe(page).find((b) => b['@type'] === 'WebPage');
       if (!wp) refus.push(`cotations : ${chemin} sans WebPage`);
       else {
@@ -2200,7 +2219,8 @@ for (const url of urls) {
       if (ldDe(page).some((b) => ['Product', 'Offer'].includes(b['@type']))) refus.push(`cotations : ${chemin} porte un Product ou un Offer à la racine (jamais pour un tarif)`);
       const main = page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
       if (/\bclass="[^"]*\bbtn-brand\b/.test(main)) refus.push(`cotations : un bouton jaune (btn-brand) dans le <main> de ${chemin}`);
-      if (!llms.includes(`${SITE}${chemin})`)) refus.push(`cotations : llms.txt ne cite pas ${chemin}`);
+      if (indexees && !llms.includes(`${SITE}${chemin})`)) refus.push(`cotations : llms.txt ne cite pas ${chemin}`);
+      if (!indexees && llms.includes(`${SITE}${chemin})`)) refus.push(`cotations : aperçu, llms.txt cite ${chemin}`);
       refus.push(...refusDesExemples(moteurCotations, chemin, page));
       exemples += (page.match(/\bdata-cotations-exemple="/g) ?? []).length;
     }
@@ -2209,7 +2229,7 @@ for (const url of urls) {
   refus.forEach(fail);
   if (refus.length === 0) {
     const pages = [...cheminsSitemap].filter((c) => c.startsWith('/outils/cotations')).length;
-    const raison = process.env.COTATIONS_APERCU === '1' ? 'aperçu (COTATIONS_APERCU=1)' : publiees ? 'cas courants validés' : 'fermée';
+    const raison = ETAT_COTATIONS === 'apercu' ? 'aperçu (COTATIONS_APERCU=1, noindex, hors sitemap)' : indexees ? 'publiée (cas courants validés, date de publication atteinte)' : 'fermée';
     console.log(`Cotations : publication ${raison}, ${valides}/${courants} cas courants validés, ${pages} page(s) au sitemap${publiees ? '' : `, base absente du build (${marqueurs.length} marqueurs)`}`);
   }
 }

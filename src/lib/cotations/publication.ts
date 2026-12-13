@@ -1,13 +1,20 @@
 /**
- * Cotations (MIGRATION.md § 9.ir ; plan 2, tâche 2) : la garde de publication (arrêt B). Aucune page
- * des cotations ne se construit avant que le propriétaire ait validé les cas courants
- * (`outils/cotations/cas/*.json`, `courant: true`, `valideParMedecin: { le }`, feuille
- * `docs/cotations/validation-cas-courants.html`), sauf `COTATIONS_APERCU=1` dans l'environnement du
- * build (page de travail, jamais en production).
+ * Cotations (MIGRATION.md § 9.ir, § 9.iu ; plan 2, tâche 2 et relecture finale) : la garde de publication
+ * (arrêt B). Deux conditions, distinctes : la VALIDATION (le propriétaire a validé les cas courants,
+ * `outils/cotations/cas/*.json`, `courant: true`, `valideParMedecin: { le: 'AAAA-MM-JJ' }`, feuille
+ * `docs/cotations/validation-cas-courants.html`) et la PUBLICATION (`PUBLICATION_COTATIONS`, une date que le
+ * propriétaire pose quand il a relu la liste « Ce qui reste au propriétaire » de § 9.iu ; `null` tant qu'il
+ * ne l'a pas fait). Les pages se publient (construites, indexées, au sitemap) seulement quand les deux sont là
+ * et que la date est atteinte le jour de la construction (`DATE_DU_RENDU`).
  *
- * `cotationsPubliees()` : seules les pages l'appellent, au build (`getStaticPaths`) ; jamais l'îlot.
- * `refusDePublication()` : le contrôle de `scripts/verify-site.mjs` (« cotations : publication »), sur
- * l'inventaire du build.
+ * `COTATIONS_APERCU=1` dans l'environnement du build les construit sans les publier (page de travail :
+ * `noindex`, hors sitemap, « en préparation » dans `/outils` et absentes de `llms.txt`) ; ignoré quand
+ * `VERCEL_ENV` vaut « production ».
+ *
+ * `etatDePublication()` : « fermee », « apercu » ou « publiee » ; `cotationsPubliees()` : les pages se
+ * construisent (aperçu ou publication) ; `cotationsIndexees()` : elles sont publiées. Seul le build les
+ * appelle (`getStaticPaths`, astro.config.mjs…), jamais l'îlot. `refusDePublication()` : le contrôle de
+ * `scripts/verify-site.mjs` (« cotations : publication »), sur l'inventaire du build.
  *
  * Le dossier des cas se lit depuis le répertoire de travail (`process.cwd()`) : `astro build` et
  * `verify-site.mjs` se lancent à la racine du dépôt, et le module, mis en paquet par Astro, ne sait plus
@@ -17,6 +24,28 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { extname, join, relative, sep } from 'node:path';
 
 export const DOSSIER_DES_CAS = join(process.cwd(), 'outils/cotations/cas');
+
+/**
+ * La date de publication des cotations (« AAAA-MM-JJ »), que le propriétaire pose quand les 56 cas courants
+ * sont validés et qu'il a relu la liste de § 9.iu (CLAUDE.md, « Les cotations ») ; `null` : pas de
+ * publication. Une date à venir garde les pages fermées jusqu'à ce jour-là (date de la construction).
+ */
+export const PUBLICATION_COTATIONS: string | null = null;
+
+/**
+ * La date de la construction (« AAAA-MM-JJ », UTC), lue une fois : celle que montrent les pages des
+ * cotations (tableau du moyeu, exemples des pages d'actes) et celle à laquelle se compare
+ * `PUBLICATION_COTATIONS`. Les deux pages la partagent (une seule horloge par module).
+ */
+export const DATE_DU_RENDU: string = new Date().toISOString().slice(0, 10);
+
+/** Une date « AAAA-MM-JJ » qui existe au calendrier. */
+export function estDateIso(v: unknown): v is string {
+  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const [a, m, j] = v.split('-').map(Number);
+  const d = new Date(Date.UTC(a, m - 1, j));
+  return d.getUTCFullYear() === a && d.getUTCMonth() === m - 1 && d.getUTCDate() === j;
+}
 
 export const MESSAGE_PUBLICATION =
   "les pages des cotations ne se publient qu'après la validation des 56 cas courants (CLAUDE.md, « Les cotations »)";
@@ -34,7 +63,7 @@ const PREFIXE = '/outils/cotations';
 
 export interface EtatDesCas { courants: number; valides: number }
 
-/** Les cas courants du dossier, et combien portent une date de validation. */
+/** Les cas courants du dossier, et combien portent une date de validation « AAAA-MM-JJ » qui existe. */
 export function etatDesCas(dossier: string = DOSSIER_DES_CAS): EtatDesCas {
   let courants = 0;
   let valides = 0;
@@ -45,20 +74,53 @@ export function etatDesCas(dossier: string = DOSSIER_DES_CAS): EtatDesCas {
       if (c?.courant !== true) continue;
       courants++;
       const le = c.valideParMedecin?.le;
-      if (typeof le === 'string' && le !== '') valides++;
+      if (estDateIso(le)) valides++;
     }
   }
   return { courants, valides };
 }
 
+export type EtatDePublication = 'fermee' | 'apercu' | 'publiee';
+
+export interface OptionsDePublication {
+  /** La date de publication (défaut : `PUBLICATION_COTATIONS`). */
+  publication?: string | null;
+  /** Le jour de la construction (défaut : `DATE_DU_RENDU`). */
+  aujourdhui?: string;
+}
+
 /**
- * Les pages des cotations se construisent-elles ? Oui si chaque cas courant est validé (et qu'il y en a
- * au moins `COURANTS_MINIMUM`), ou si `env.COTATIONS_APERCU` vaut exactement « 1 ».
+ * L'état des pages des cotations :
+ * - « publiee » : au moins `COURANTS_MINIMUM` cas courants, tous validés à une date « AAAA-MM-JJ », ET
+ *   `publication` posée et atteinte (`publication <= aujourdhui`) ;
+ * - « apercu » : sinon, si `env.COTATIONS_APERCU` vaut exactement « 1 » et que `env.VERCEL_ENV` n'est pas
+ *   « production » ;
+ * - « fermee » : sinon.
+ * Une date de publication mal écrite arrête la construction (jamais un « non » silencieux).
  */
-export function cotationsPubliees(env: Record<string, string | undefined> = process.env, dossier: string = DOSSIER_DES_CAS): boolean {
-  if (env.COTATIONS_APERCU === '1') return true;
+export function etatDePublication(
+  env: Record<string, string | undefined> = process.env,
+  dossier: string = DOSSIER_DES_CAS,
+  { publication = PUBLICATION_COTATIONS, aujourdhui = DATE_DU_RENDU }: OptionsDePublication = {},
+): EtatDePublication {
+  if (publication !== null && !estDateIso(publication)) {
+    throw new Error(`cotations : PUBLICATION_COTATIONS (${publication}) n'est pas une date AAAA-MM-JJ (src/lib/cotations/publication.ts)`);
+  }
   const { courants, valides } = etatDesCas(dossier);
-  return courants >= COURANTS_MINIMUM && valides === courants;
+  const validees = courants >= COURANTS_MINIMUM && valides === courants;
+  if (validees && publication !== null && publication <= aujourdhui) return 'publiee';
+  if (env.COTATIONS_APERCU === '1' && env.VERCEL_ENV !== 'production') return 'apercu';
+  return 'fermee';
+}
+
+/** Les pages des cotations se construisent-elles ? Oui en aperçu et une fois publiées. */
+export function cotationsPubliees(env: Record<string, string | undefined> = process.env, dossier: string = DOSSIER_DES_CAS, options: OptionsDePublication = {}): boolean {
+  return etatDePublication(env, dossier, options) !== 'fermee';
+}
+
+/** Les pages des cotations sont-elles publiées (indexées, au sitemap, en ligne dans `/outils`) ? */
+export function cotationsIndexees(env: Record<string, string | undefined> = process.env, dossier: string = DOSSIER_DES_CAS, options: OptionsDePublication = {}): boolean {
+  return etatDePublication(env, dossier, options) === 'publiee';
 }
 
 /** Le contrôle du compte, pour `verify-site.mjs` : moins de `COURANTS_MINIMUM` cas courants est une faute, garde ouverte ou non. */
@@ -70,11 +132,12 @@ export function refusDuCompte({ courants }: EtatDesCas): string[] {
 
 /**
  * Le contrôle de `verify-site.mjs`. `sitemap` : les chemins du sitemap (« /outils/cotations ») ;
- * `fichiers` : les fichiers de `dist/` (« /outils/cotations/index.html »). Garde fermée : toute adresse
- * qui commence par /outils/cotations, au sitemap ou dans dist/, est refusée. Garde ouverte : chaque page
- * construite sous /outils/cotations est au sitemap. Rend les refus, préfixés « cotations : ».
+ * `fichiers` : les fichiers de `dist/` (« /outils/cotations/index.html »). Garde fermée (`publiees` faux) :
+ * toute adresse qui commence par /outils/cotations, au sitemap ou dans dist/, est refusée. Aperçu
+ * (`publiees` vrai, `indexees` faux) : aucune au sitemap. Publiées (`indexees`, par défaut `publiees`) :
+ * chaque page construite sous /outils/cotations est au sitemap. Rend les refus, préfixés « cotations : ».
  */
-export function refusDePublication({ publiees, sitemap, fichiers }: { publiees: boolean; sitemap: Iterable<string>; fichiers: Iterable<string> }): string[] {
+export function refusDePublication({ publiees, indexees = publiees, sitemap, fichiers }: { publiees: boolean; indexees?: boolean; sitemap: Iterable<string>; fichiers: Iterable<string> }): string[] {
   const dessous = (chemin: string) => chemin.startsWith(PREFIXE);
   const auSitemap = [...sitemap].filter(dessous).sort();
   const construits = [...fichiers].filter(dessous).sort();
@@ -83,6 +146,9 @@ export function refusDePublication({ publiees, sitemap, fichiers }: { publiees: 
     if (auSitemap.length > 0) refus.push(`cotations : ${auSitemap.length} adresse(s) au sitemap (${auSitemap.join(', ')}) : ${MESSAGE_PUBLICATION}`);
     if (construits.length > 0) refus.push(`cotations : ${construits.length} fichier(s) dans dist/ (${construits.join(', ')}) : ${MESSAGE_PUBLICATION}`);
     return refus;
+  }
+  if (!indexees) {
+    return auSitemap.length > 0 ? [`cotations : aperçu, ${auSitemap.length} adresse(s) au sitemap (${auSitemap.join(', ')}) : un aperçu reste hors du sitemap`] : [];
   }
   const plan = new Set(auSitemap);
   const horsPlan = construits

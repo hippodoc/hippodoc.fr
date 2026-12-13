@@ -112,7 +112,7 @@ async function ecrire(texte: string): Promise<boolean> {
   }
 }
 
-export type Copier = (texte: string, cle: string, portee: 'tout' | 'code' | 'alternative') => void;
+export type Copier = (texte: string, cle: string, portee: 'tout' | 'code' | 'alternative' | 'lien') => void;
 
 const Copie = () => (
   <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
@@ -133,11 +133,11 @@ export function useCopie(annoncer: (t: string) => void): { copiee: string | null
     const t = setTimeout(() => setCopiee(null), 2000);
     return () => clearTimeout(t);
   }, [copiee]);
-  const copier: Copier = (texte, cle) => {
+  const copier: Copier = (texte, cle, portee) => {
     void ecrire(texte).then((ok) => {
       if (!ok) return annoncer('La copie a échoué : sélectionne le texte à la main.');
       setCopiee(cle);
-      annoncer('Copié.');
+      annoncer(portee === 'lien' ? 'Lien copié.' : 'Copié.');
     });
   };
   return { copiee, copier };
@@ -262,6 +262,8 @@ function Corps({ a, T, copiee, copier }: { a: Affichage; T: Titre; copiee: strin
               <T className="co-sous-titre">Cotation {i + 1}</T>
               <Lignes a={x} copiee={copiee} copier={copier} cle={`alt${i}`} />
               <Liste titre="Conditions" items={x.questions} T={T} classe="co-questions-ouvertes" />
+              {/* Chaque cotation possible a son propre « Ne pas ajouter » (relecture finale, I2). */}
+              <NePasAjouter a={x} T={T} />
               <Liste titre="Rappels" items={x.rappels} T={T} classe="co-rappels" />
               {x.texteCopie && (
                 <button type="button" className="co-btn co-btn-petit" onClick={() => copier(x.texteCopie, `alt${i}`, 'alternative')} data-ph="cotations_copie_alternative">
@@ -293,7 +295,7 @@ function Corps({ a, T, copiee, copier }: { a: Affichage; T: Titre; copiee: strin
   );
 }
 
-export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux, copiee, copier, patientSuivant, idTitre, avant }: {
+export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux, copiee, copier, patientSuivant, copierLien, idTitre, avant }: {
   affichage: Affichage;
   titreNiveau: 2 | 3;
   dateActe: string;
@@ -302,6 +304,8 @@ export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux,
   copiee: string | null;
   copier: Copier;
   patientSuivant: () => void;
+  /** « Copier le lien du cas » : le lien se construit au clic (jamais écrit dans l'adresse visible). */
+  copierLien?: () => void;
   idTitre: string;
   avant?: ReactNode;
 }) {
@@ -323,6 +327,11 @@ export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux,
             </button>
           )}
           <button type="button" className="co-btn" onClick={patientSuivant} data-ph="cotations_patient_suivant">Patient suivant</button>
+          {copierLien && (
+            <button type="button" className="co-btn" onClick={copierLien} data-ph="cotations_copie_lien">
+              {copiee === 'lien' ? 'Lien copié' : 'Copier le lien du cas'}
+            </button>
+          )}
         </div>
         {dateLisible && (
           <p className="co-honnete">

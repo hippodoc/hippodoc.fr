@@ -15,7 +15,8 @@
  *   raison (préfixes ci-dessous, un essai par préfixe), jamais des mots du texte ; deux règles au même texte
  *   ont la même classe (`conflitsDeClasse`, essayé sur la base), et un texte qu'aucune règle ne porte (les
  *   phrases du moteur lui-même) est une question. Deux éléments au même texte n'en font qu'un.
- * - Une majoration de la CCAM (le modificateur M) se range sous l'acte de la CCAM de la ligne.
+ * - Une majoration de la CCAM (le modificateur M) se range sous l'acte de la CCAM à plein tarif (code
+ *   d'association « 1 ») ; les actes de la CCAM se suivent dans l'ordre de leurs codes d'association.
  * - Ce qu'on saisit : le code (× la quantité), puis ce que la base dit de sa saisie (activité, phase,
  *   modificateurs, code d'association, code de prestation, parcours, tiers payant obligatoire), et le
  *   montant ; une ligne par code. La ligne d'un acte porte en modificateur les codes rangés sous elle
@@ -188,10 +189,22 @@ function saisieDe(l: Ligne, rattacheeA: string | undefined, rattachees: string[]
   return `${parts.join(', ')} : ${euros(l.montant)}`;
 }
 
-/** Les lignes, chaque majoration de la CCAM rangée sous l'acte de la CCAM de la ligne. */
-function lignesAffichees(base: BaseAffichee, lignes: Ligne[]): LigneAffichee[] {
+/** Le rang d'un acte de la CCAM : son code d'association (« 1 » d'abord), sinon le plein tarif avant le reste. */
+const rangCcam = (l: Ligne) => (l.saisie.association !== undefined ? Number(l.saisie.association) : l.taux === 1 ? 1 : 2);
+
+/**
+ * Les lignes, chaque majoration de la CCAM rangée sous l'acte de la CCAM à plein tarif (code d'association
+ * « 1 », ou taux 1 ; relecture finale, T4c), et les actes de la CCAM dans l'ordre de leurs codes
+ * d'association (les autres lignes gardent leur place).
+ */
+function lignesAffichees(base: BaseAffichee, lignesDuMoteur: Ligne[]): LigneAffichee[] {
   const code = (c: string) => base.codes.find((x) => x.code === c);
-  const acteCcam = lignes.find((l) => code(l.code)?.nomenclature === 'CCAM' && code(l.code)?.nature === 'acte')?.code;
+  const estActeCcam = (l: Ligne) => code(l.code)?.nomenclature === 'CCAM' && code(l.code)?.nature === 'acte';
+  const actes = lignesDuMoteur.filter(estActeCcam);
+  const ordonnes = [...actes].sort((a, b) => rangCcam(a) - rangCcam(b));
+  let i = 0;
+  const lignes = lignesDuMoteur.map((l) => (estActeCcam(l) ? ordonnes[i++] : l));
+  const acteCcam = ordonnes[0]?.code;
   const rattachementDe = (l: Ligne) => {
     const c = code(l.code);
     return c?.nomenclature === 'CCAM' && c.nature === 'majoration' ? acteCcam : undefined;
@@ -221,6 +234,8 @@ const MANQUE_DATE = "Indique la date de l'acte : les tarifs et les règles en d�
 const MANQUE_REPONSE = 'Il manque une réponse pour coter : réponds aux questions encore « à préciser ».';
 const AUCUNE_REGLE = "Aucune règle de l'outil ne vaut à la date de l'acte : vérifie la date.";
 const AUCUNE_COTATION = "Aucune cotation de l'outil ne correspond à ces réponses.";
+/** La phrase du moteur quand tout est retiré (moteur.ts, `AUCUNE_LIGNE`), reprise mot pour mot. */
+const AUCUNE_LIGNE = 'Aucun code ne reste sur la ligne : voir « Ne pas ajouter ».';
 const sansTarif = (code: string) => `${code} n'a pas de tarif en vigueur à la date de l'acte.`;
 
 /** Les actes d'abord, puis le reste ; l'ordre du moteur dans chaque groupe (tri stable). */
@@ -241,7 +256,9 @@ export function presenter(base: BaseAffichee, resultat: Resultat): Affichage {
 
   let etat: Etat;
   if (resultat.statut === 'ok') etat = 'cotation';
-  else if (resultat.statut === 'hors-champ') etat = items.some((x) => x.classe === 'coche-un-seul') ? 'coche-un-seul' : 'hors-champ';
+  // « Une réponse à corriger » seulement quand TOUTES les raisons le sont : une seule raison « Cas non
+  // couvert » fait un hors champ (relecture finale, T4b).
+  else if (resultat.statut === 'hors-champ') etat = items.length > 0 && items.every((x) => x.classe === 'coche-un-seul') ? 'coche-un-seul' : 'hors-champ';
   else if (alternatives.length > 0) etat = 'alternatives';
   else if (reponses.length > 0) etat = 'a-completer';
   else if (tarifs.length === 0 && resultat.nePasAjouter.length > 0) etat = 'rien-de-plus';
@@ -289,7 +306,9 @@ function annonceDe(a: Affichage): string {
     case 'coche-un-seul':
       return 'Une réponse est à corriger : voir le résultat.';
     case 'rien-de-plus':
-      return 'Rien à facturer pour ces réponses : voir « Ne pas ajouter ».';
+      // La phrase du moteur (relecture finale, T4a) : « rien à facturer » se lisait comme une consultation
+      // gratuite, alors que seuls les codes de l'outil sont retirés.
+      return AUCUNE_LIGNE;
     case 'hors-champ':
       return 'Cas non couvert : la raison est dans le résultat.';
   }

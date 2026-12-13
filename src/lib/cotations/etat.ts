@@ -104,6 +104,14 @@ export function versAdresse(base: Pick<Base, 'questions'>, reponses: Reponses, a
   return morceaux.length === 0 ? '' : `?${morceaux.join('&')}`;
 }
 
+/**
+ * Le lien du cas, construit au clic sur « Copier le lien du cas » (relecture finale, I1 : l'îlot n'écrit plus
+ * les réponses dans l'adresse visible) : le moyeu et `versAdresse`, sur l'origine de la page.
+ */
+export function lienDuCas(origine: string, base: Pick<Base, 'questions'>, reponses: Reponses, aujourdhui?: Iso): string {
+  return `${origine}/outils/cotations${versAdresse(base, reponses, aujourdhui)}`;
+}
+
 /** « Patient suivant » : le contexte reste (`CONTEXTE`), le patient et les actes s'effacent. */
 export function patientSuivant(reponses: Reponses): Reponses {
   const gardees: Reponses = {};

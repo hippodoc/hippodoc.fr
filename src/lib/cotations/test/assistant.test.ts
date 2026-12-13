@@ -10,8 +10,9 @@ import { readFileSync } from 'node:fs';
 import { coter, questionsUtiles } from '../moteur.ts';
 import {
   ACTES_FREQUENTS, chercherActes, codesDesActes, contexteMesure, groupesDeQuestions, heureEnClair, jourDeLaDate, reponsesAuMontage,
-  avecDate, suggestionDeNuit, suggestionDuJour, trancheDeLHeure, valeurAffichee,
+  avecDate, lienSansDate, nouvelleJournee, NOUVELLE_JOURNEE, suggestionDeNuit, suggestionDuJour, trancheDeLHeure, valeurAffichee,
 } from '../assistant.ts';
+import { signalDuJourDuLien } from '../dates.ts';
 import { SYNONYMES } from '../../../data/cotations/synonymes.ts';
 import type { Base } from '../types.ts';
 
@@ -154,4 +155,49 @@ test('valeur affichée et mesure du contexte : jamais l\'âge, jamais la relatio
   assert.equal(valeurAffichee(relation, {}), undefined); // « à préciser » : aucun choix coché
   const m = contexteMesure(MOTEUR, { lieu: 'domicile', garde: true, age: '0-5', relation: 'mt' });
   assert.deepEqual(m, { lieu: 'domicile', jour: 'ouvre', heure: 'jour', garde: true });
+});
+
+// ——— Relecture finale (I5) : une nuit ou un dimanche qui survit au lendemain ———
+
+test('nouvelle journée : l\'acte daté de l\'ancien aujourd\'hui passe au nouveau, jour et heure à leur défaut', () => {
+  // Dimanche soir, 23 h 40 : dimanche et nuit cochés ; l'onglet revient lundi matin.
+  const dimanche = { dateActe: '2026-12-13', jour: 'dimanche-ferie', heure: '21-24', lieu: 'domicile', age: '0-5', actes: ['ecg'] };
+  const r = nouvelleJournee(dimanche, '2026-12-13', '2026-12-14');
+  assert.equal(r.remis, true);
+  assert.deepEqual(r.reponses, { dateActe: '2026-12-14', lieu: 'domicile', age: '0-5', actes: ['ecg'] });
+  assert.deepEqual(dimanche.actes, ['ecg'], 'les réponses d\'avant ne bougent pas');
+  // Lundi : plus aucune majoration du dimanche ni de la nuit.
+  assert.deepEqual(coter(BASE, r.reponses).lignes.map((l) => l.code).filter((c) => /^(MD|MN|F|CRN|CRD|CRM)/.test(c)), []);
+  assert.equal(NOUVELLE_JOURNEE, 'Nouvelle journée : jour et heure remis à zéro.');
+});
+
+test('nouvelle journée : un acte daté à la main (un autre jour) ne bouge pas ; le même jour, rien', () => {
+  const autre = { dateActe: '2026-12-06', jour: 'dimanche-ferie', heure: '21-24' };
+  assert.deepEqual(nouvelleJournee(autre, '2026-12-13', '2026-12-14'), { reponses: autre, remis: false });
+  const meme = { dateActe: '2026-12-13', jour: 'dimanche-ferie' };
+  assert.deepEqual(nouvelleJournee(meme, '2026-12-13', '2026-12-13'), { reponses: meme, remis: false });
+});
+
+test('lien sans date : il porte un jour, la date est celle du jour ; avec sa date, ou sans jour, non', () => {
+  assert.equal(lienSansDate(MOTEUR, '?jour=dimanche-ferie&heure=21-24'), true);
+  assert.equal(lienSansDate(MOTEUR, '?jour=dimanche-ferie&dateActe=2026-12-13'), false);
+  assert.equal(lienSansDate(MOTEUR, '?heure=21-24&age=0-5'), false);
+  assert.equal(lienSansDate(MOTEUR, '?jour=pas-un-jour'), false);
+  assert.equal(lienSansDate(MOTEUR, ''), false);
+  assert.equal(lienSansDate(MOTEUR, null), false);
+});
+
+test('lien sans date : un jour qui n\'est pas celui que donne la date du jour se signale (même le dimanche reçu un lundi)', () => {
+  const texte = 'Ce lien ne dit pas la date de l\'acte : la date du jour est retenue, et le jour reçu ne lui correspond pas. Vérifie le jour.';
+  // Un lien d'un dimanche soir, ouvert le lundi : « dimanche ou jour férié » se signale.
+  assert.deepEqual(signalDuJourDuLien('2026-12-14', 'dimanche-ferie'), { code: 'lien-sans-date', texte });
+  assert.deepEqual(signalDuJourDuLien('2026-12-14', 'samedi-aprem'), { code: 'lien-sans-date', texte });
+  assert.deepEqual(signalDuJourDuLien('2026-12-13', 'ouvre'), { code: 'lien-sans-date', texte });
+  // Le jour qui va avec la date : rien (le samedi, matin ou après-midi).
+  assert.equal(signalDuJourDuLien('2026-12-13', 'dimanche-ferie'), null);
+  assert.equal(signalDuJourDuLien('2026-12-12', 'samedi-aprem'), null);
+  assert.equal(signalDuJourDuLien('2026-12-12', 'samedi-matin'), null);
+  assert.equal(signalDuJourDuLien('2026-12-14', 'ouvre'), null);
+  assert.equal(signalDuJourDuLien('2026-12-14', undefined), null);
+  assert.equal(signalDuJourDuLien('2026-02-30', 'dimanche-ferie'), null);
 });

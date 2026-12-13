@@ -175,7 +175,7 @@ test('« rien-de-plus » : tout est retiré, rien à facturer ; « Ne pas ajoute
   const a = afficher({ ...JOUR, lieu: 'domicile', rangDomicile: 'famille-au-dela' });
   assert.equal(a.etat, 'rien-de-plus');
   assert.deepEqual(a.nePasAjouter.map((n) => n.code), ['G']);
-  assert.equal(a.annonce, 'Rien à facturer pour ces réponses : voir « Ne pas ajouter ».');
+  assert.equal(a.annonce, 'Aucun code ne reste sur la ligne : voir « Ne pas ajouter ».');
   const quatre = afficher({ dateActe: '2026-03-02', lieu: 'domicile', rangDomicile: 'famille-au-dela', actes: ['apres-hospit'] });
   assert.equal(quatre.etat, 'rien-de-plus');
   assert.deepEqual(quatre.nePasAjouter.map((n) => n.code), ['GL1', 'MIC', 'MSH', 'G']);
@@ -336,4 +336,45 @@ test('nombreCotation : comme nombreFr, sur tous les centimes de 0 à 100 000 €
     assert.equal(nombreCotation(v), nombreFr(v, { minimumFractionDigits: 2, maximumFractionDigits: 2 }), String(v));
     if (c % 7 === 0) assert.equal(nombreCotation(v, 'entier-sans'), nombreFr(v, { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }), String(v));
   }
+});
+
+// ——— Relecture finale (T4a, T4b, T4c) ———
+
+test('T4a : « rien-de-plus » s\'annonce par la phrase du moteur (téléconsultation hors parcours)', () => {
+  const a = afficher({ ...JOUR, lieu: 'teleconsultation', relation: 'sans-mt', tcParcours: 'non' });
+  assert.equal(a.etat, 'rien-de-plus');
+  assert.deepEqual(a.nePasAjouter.map((n) => n.code), ['TCG']);
+  assert.equal(a.annonce, 'Aucun code ne reste sur la ligne : voir « Ne pas ajouter ».');
+  assert.ok(!/Rien à facturer/.test(JSON.stringify(a)), 'jamais « Rien à facturer »');
+});
+
+test('T4b : « coche-un-seul » seulement si toutes les raisons sont à corriger ; un vrai non couvert reste « hors-champ »', () => {
+  // ECG, implant et CCP : une raison « précise l'acte », deux « Cas non couvert ».
+  const a = afficher({ dateActe: '2026-03-02', actes: ['ecg', 'implant', 'ccp'] });
+  assert.equal(a.etat, 'hors-champ');
+  assert.equal(a.annonce, 'Cas non couvert : la raison est dans le résultat.');
+  assert.equal(a.questions.length, 3);
+  // Deux paires à corriger à la fois : toujours « coche-un-seul ».
+  const deux = afficher({ dateActe: '2026-03-02', age: '80', relation: 'mt', actes: ['apres-hospit', 'dossier'], hospitMotif: 'insuffisance-cardiaque', hospitDelai: '30j', dossier: 'apa' });
+  assert.equal(deux.etat, 'coche-un-seul');
+});
+
+test('T4c : la ligne M se range sous l\'acte au code d\'association 1, les actes CCAM dans l\'ordre de leurs codes d\'association', () => {
+  const r = coter(BASE, { ...JOUR, actes: ['ecg', 'suture'], plaie: 'superficielle-ailleurs', plaieLongueur: '3-10', soinsUrgence: false, secteur: 's1' });
+  assert.deepEqual(r.lignes.map((l) => [l.code, l.saisie.association]), [['DEQP003', '2'], ['QZJA017', '1']]);
+  // Ordre des codes d'association : l'acte à plein tarif d'abord.
+  assert.deepEqual(presenter(MOTEUR, r).lignes.map((l) => l.code), ['QZJA017', 'DEQP003']);
+  // Deux actes de la CCAM et le M (la base ne le produit pas : un résultat fait à la main, montants du moteur).
+  const suture = coter(BASE, { ...JOUR, actes: ['suture'], plaie: 'superficielle-ailleurs', plaieLongueur: '3-10', soinsUrgence: true, secteur: 's1' });
+  const m = suture.lignes.find((l) => l.code === 'M');
+  assert.ok(m, 'la suture d\'urgence porte un M');
+  const fait: Resultat = { ...r, lignes: [...r.lignes, m], total: r.total + m.montant };
+  const a = presenter(MOTEUR, fait);
+  assert.deepEqual(a.lignes.map((l) => [l.code, l.rattacheeA]), [['QZJA017', undefined], ['M', 'QZJA017'], ['DEQP003', undefined]]);
+  assert.match(a.lignes[0].saisie, /^QZJA017, activité 1, phase 0, modificateur M, code d'association 1 :/);
+  assert.match(a.lignes[1].saisie, /^M, modificateur de QZJA017 :/);
+  assert.ok(!/modificateur/.test(a.lignes[2].saisie), a.lignes[2].saisie);
+  // Sans code d'association : l'acte à plein tarif (taux 1), pas le premier.
+  const sansAssoc: Resultat = { ...fait, lignes: fait.lignes.map((l) => ({ ...l, saisie: { ...l.saisie, association: undefined } })) };
+  assert.equal(presenter(MOTEUR, sansAssoc).lignes.find((l) => l.code === 'M')?.rattacheeA, 'QZJA017');
 });

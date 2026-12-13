@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  COURANTS_MINIMUM, cotationsPubliees, etatDesCas, gardeDeLaBase, marqueursDeLaBase, MESSAGE_PUBLICATION, refusDeTraces, refusDePublication, refusDuCompte, textesDeDist,
+  COURANTS_MINIMUM, cotationsIndexees, cotationsPubliees, DATE_DU_RENDU, etatDePublication, etatDesCas, gardeDeLaBase, PUBLICATION_COTATIONS, marqueursDeLaBase, MESSAGE_PUBLICATION, refusDeTraces, refusDePublication, refusDuCompte, textesDeDist,
 } from '../publication.ts';
 
 const cas = (id: string, courant: boolean, valide: string | null) => ({
@@ -34,6 +34,9 @@ test('un cas courant non validé : pas publié', () => {
   assert.equal(cotationsPubliees({ COTATIONS_APERCU: 'oui' }, d), false, 'seul « 1 » ouvre l\'aperçu');
 });
 
+/** Une date de publication posée et atteinte. */
+const POSEE = { publication: '2026-12-20', aujourdhui: '2026-12-20' };
+
 /** `n` cas courants, validés ou non. */
 const courants = (n: number, valide: string | null, prefixe = 'k') => Array.from({ length: n }, (_, i) => cas(`${prefixe}${i}`, true, valide));
 
@@ -41,14 +44,14 @@ test('les 56 cas courants validés : publié (les cas non courants ne comptent p
   assert.equal(COURANTS_MINIMUM, 56);
   const d = dossier([...courants(54, '2026-12-20'), cas('b', false, null)], courants(2, '2026-12-21', 'm'));
   assert.deepEqual(etatDesCas(d), { courants: 56, valides: 56 });
-  assert.equal(cotationsPubliees({}, d), true);
-  assert.equal(cotationsPubliees({}, dossier(courants(60, '2026-12-20'))), true, 'le propriétaire peut ajouter des cas');
+  assert.equal(cotationsPubliees({}, d, POSEE), true);
+  assert.equal(cotationsPubliees({}, dossier(courants(60, '2026-12-20')), POSEE), true, 'le propriétaire peut ajouter des cas');
 });
 
 test('55 cas courants, tous validés : pas publié (un cas retiré ou passé à courant: false n\'ouvre pas la garde)', () => {
   const d = dossier(courants(55, '2026-12-20'), [cas('x', false, null)]);
   assert.deepEqual(etatDesCas(d), { courants: 55, valides: 55 });
-  assert.equal(cotationsPubliees({}, d), false);
+  assert.equal(cotationsPubliees({}, d, POSEE), false);
   assert.equal(cotationsPubliees({ COTATIONS_APERCU: '1' }, d), true, 'l\'aperçu reste un aperçu');
 });
 
@@ -66,13 +69,72 @@ test('non validé, avec COTATIONS_APERCU=1 : publié (l\'aperçu de travail)', (
 });
 
 test('aucun cas courant : pas publié (la garde ne s\'ouvre pas à vide)', () => {
-  assert.equal(cotationsPubliees({}, dossier([cas('a', false, null)])), false);
-  assert.equal(cotationsPubliees({}, dossier()), false);
+  assert.equal(cotationsPubliees({}, dossier([cas('a', false, null)]), POSEE), false);
+  assert.equal(cotationsPubliees({}, dossier(), POSEE), false);
 });
 
 test('un valideParMedecin sans date ne vaut pas validation', () => {
   const sansDate = { ...cas('a', true, null), valideParMedecin: { le: '' } };
-  assert.equal(cotationsPubliees({}, dossier([...courants(55, '2026-12-20'), sansDate])), false);
+  assert.equal(cotationsPubliees({}, dossier([...courants(55, '2026-12-20'), sansDate]), POSEE), false);
+});
+
+test('valideParMedecin.le doit être une date AAAA-MM-JJ qui existe', () => {
+  for (const le of ['20/12/2026', '2026-12-2', '2026-02-30', 'oui', '2026-13-01']) {
+    const d = dossier([...courants(55, '2026-12-20'), cas('z', true, le)]);
+    assert.deepEqual(etatDesCas(d), { courants: 56, valides: 55 }, le);
+    assert.equal(etatDePublication({}, d, POSEE), 'fermee', le);
+  }
+  const nombre = { ...cas('z', true, null), valideParMedecin: { le: 20261220 } };
+  assert.equal(etatDesCas(dossier([nombre])).valides, 0);
+});
+
+// ——— Validation et publication : deux conditions (relecture finale, I4) ———
+
+test('la date de publication n\'est pas posée aujourd\'hui (null) : rien ne se publie, même validé', () => {
+  assert.equal(PUBLICATION_COTATIONS, null);
+  const valides = dossier(courants(56, '2026-12-20'));
+  assert.equal(etatDePublication({}, valides), 'fermee');
+  assert.equal(etatDePublication({}, valides, { publication: null, aujourdhui: '2027-06-01' }), 'fermee');
+  assert.equal(cotationsPubliees({}, valides), false);
+});
+
+test('validé, date posée : publié le jour même et après, pas avant', () => {
+  const d = dossier(courants(56, '2026-12-20'));
+  assert.equal(etatDePublication({}, d, { publication: '2027-01-06', aujourdhui: '2027-01-05' }), 'fermee');
+  assert.equal(etatDePublication({}, d, { publication: '2027-01-06', aujourdhui: '2027-01-06' }), 'publiee');
+  assert.equal(etatDePublication({}, d, { publication: '2027-01-06', aujourdhui: '2027-03-01' }), 'publiee');
+  assert.equal(cotationsIndexees({}, d, { publication: '2027-01-06', aujourdhui: '2027-01-06' }), true);
+});
+
+test('date posée, cas non validés : rien ne se publie', () => {
+  const d = dossier([...courants(55, '2026-12-20'), cas('z', true, null)]);
+  assert.equal(etatDePublication({}, d, POSEE), 'fermee');
+  assert.equal(etatDePublication({ COTATIONS_APERCU: '1' }, d, POSEE), 'apercu');
+});
+
+test('une date de publication mal écrite arrête la construction', () => {
+  const d = dossier(courants(56, '2026-12-20'));
+  for (const publication of ['06/01/2027', '2027-1-6', '2027-02-30', '']) {
+    assert.throws(() => etatDePublication({}, d, { publication, aujourdhui: '2027-06-01' }), /^Error: cotations : PUBLICATION_COTATIONS/, publication);
+  }
+});
+
+test('le jour de la construction par défaut : DATE_DU_RENDU, la date UTC du build', () => {
+  assert.match(DATE_DU_RENDU, /^\d{4}-\d{2}-\d{2}$/);
+  const d = dossier(courants(56, '2026-12-20'));
+  assert.equal(etatDePublication({}, d, { publication: DATE_DU_RENDU }), 'publiee');
+});
+
+test('COTATIONS_APERCU : un aperçu (construit, pas publié), jamais en production', () => {
+  const d = dossier([cas('a', true, null)]);
+  assert.equal(etatDePublication({ COTATIONS_APERCU: '1' }, d), 'apercu');
+  assert.equal(etatDePublication({ COTATIONS_APERCU: '1', VERCEL_ENV: 'preview' }, d), 'apercu');
+  assert.equal(etatDePublication({ COTATIONS_APERCU: '1', VERCEL_ENV: 'production' }, d), 'fermee');
+  assert.equal(cotationsPubliees({ COTATIONS_APERCU: '1' }, d), true, 'construites');
+  assert.equal(cotationsIndexees({ COTATIONS_APERCU: '1' }, d), false, 'pas publiées');
+  // Publiées pour de bon : l'aperçu n'y change rien.
+  const v = dossier(courants(56, '2026-12-20'));
+  assert.equal(etatDePublication({ COTATIONS_APERCU: '1', VERCEL_ENV: 'production' }, v, POSEE), 'publiee');
 });
 
 test('un fichier de cas qui n\'est pas un tableau : erreur, pas un « non » silencieux', () => {
@@ -84,7 +146,8 @@ test('un fichier de cas qui n\'est pas un tableau : erreur, pas un « non » sil
 test('le dossier des cas du dépôt : 56 cas courants, la garde est fermée tant qu\'ils ne sont pas validés', () => {
   const { courants, valides } = etatDesCas();
   assert.equal(courants, 56);
-  assert.equal(cotationsPubliees({}), valides === courants);
+  assert.equal(cotationsIndexees({}), valides === courants && PUBLICATION_COTATIONS !== null);
+  assert.equal(etatDePublication({}), 'fermee', 'ni validation ni date de publication aujourd\'hui');
 });
 
 // ——— Le contrôle de verify-site.mjs ———
@@ -135,6 +198,14 @@ test('verify-site : garde ouverte, une page construite hors du sitemap : refus',
   });
   assert.equal(refus.length, 1);
   assert.match(refus[0], /^cotations : .*sitemap.*\/outils\/cotations\/ecg$/);
+});
+
+test('verify-site : aperçu (construit, pas publié), une adresse des cotations au sitemap : refus ; hors sitemap : rien', () => {
+  const fichiers = [...SANS_COTATIONS.fichiers, '/outils/cotations/index.html', '/outils/cotations/ecg/index.html'];
+  assert.deepEqual(refusDePublication({ publiees: true, indexees: false, sitemap: SANS_COTATIONS.sitemap, fichiers }), []);
+  const refus = refusDePublication({ publiees: true, indexees: false, sitemap: [...SANS_COTATIONS.sitemap, '/outils/cotations'], fichiers });
+  assert.equal(refus.length, 1);
+  assert.match(refus[0], /^cotations : aperçu, 1 adresse\(s\) au sitemap \(\/outils\/cotations\)/);
 });
 
 test('verify-site : toute adresse qui commence par /outils/cotations compte (fermé par défaut)', () => {
@@ -213,7 +284,7 @@ test('verify-site : la base échappée dans un JSON.parse("…") (forme de Vite 
 });
 
 test('verify-site : le dist/ du dernier build ne porte pas la base', { skip: !existsSync('dist/index.html') && 'pas de build' }, () => {
-  assert.deepEqual(refusDeTraces({ publiees: false, fichiers: textesDeDist('dist'), marqueurs: MARQUEURS }), []);
+  assert.deepEqual(refusDeTraces({ publiees: cotationsPubliees(), fichiers: textesDeDist('dist'), marqueurs: MARQUEURS }), []);
 });
 
 test('garde fermée : l\'îlot reçoit une base vide à la construction, la vraie quand la garde est ouverte', () => {

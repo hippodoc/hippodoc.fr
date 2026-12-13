@@ -115,6 +115,19 @@ export function signalDuJour(dateActe: Iso, jour: Valeur | undefined): { code: '
   return null;
 }
 
+/**
+ * Un lien sans date (relecture finale, I5) : la date de l'acte est celle du jour, et le `jour` du lien a pu
+ * être choisi un autre jour (un lien d'un dimanche soir ouvert le lundi). Quand ce jour n'est pas celui que
+ * la date donne (`jourSuggere` ; le samedi, matin ou après-midi), un signal le dit, y compris « dimanche ou
+ * jour férié » un jour de semaine, que `signalDuJour` ne signale pas (Alsace-Moselle).
+ */
+export function signalDuJourDuLien(dateActe: Iso, jour: Valeur | undefined): { code: 'lien-sans-date'; texte: string } | null {
+  if (jour === undefined || natureDu(dateActe) === undefined) return null;
+  const famille = jour === 'samedi-matin' || jour === 'samedi-aprem' ? 'samedi' : jour;
+  if (famille === jourSuggere(dateActe)) return null;
+  return { code: 'lien-sans-date', texte: "Ce lien ne dit pas la date de l'acte : la date du jour est retenue, et le jour reçu ne lui correspond pas. Vérifie le jour." };
+}
+
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
 /** « 13 décembre 2026 », « 1er juillet 2026 ». */

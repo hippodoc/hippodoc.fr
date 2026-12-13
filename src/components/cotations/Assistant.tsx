@@ -5,21 +5,28 @@
  *
  * L'îlot ne fait que dessiner et écouter : le moteur (`coter`, `questionsUtiles`) cote, `presenter` dit
  * quoi afficher, `etat.ts`, `dates.ts` et `assistant.ts` font le reste, sans DOM ni horloge. Ici seulement :
- * l'heure et la date du jour, l'adresse, `localStorage`, le presse-papiers, PostHog.
+ * l'heure et la date du jour, le lien reçu, `localStorage`, le presse-papiers, PostHog.
  *
  * - Rendu du build : la date de la page (`dateDuRendu`), les réponses par défaut (ou celles de la page
  *   d'acte), donc G et son montant ; au montage, la date du jour, le jour tiré de la date, le secteur
- *   retenu, et sur le moyeu les réponses de l'adresse (qui l'emportent sur `preRempli`). Une page d'acte
- *   (`pageActe`) ne lit ni n'écrit l'adresse.
+ *   retenu, et sur le moyeu les réponses du lien reçu (qui l'emportent sur `preRempli`). Le lien est lu dans
+ *   `window.__cotationsLien`, où le script de tête (`SCRIPT_DU_LIEN`, src/lib/cotations/lien.ts) l'a gardé
+ *   avant de remettre l'adresse nue ; une page d'acte (`pageActe`) ne le lit pas.
  * - Les questions dans l'ordre du moteur, en trois fiches (contexte, patient, actes) ; une question
  *   n'apparaît que si le moteur la rend utile, sous l'appui qui la rend utile.
  * - Jamais une majoration tirée de l'horloge : avec la date du jour, le jour reste « du lundi au vendredi »
  *   et l'heure « de 8 h à 19 h » ; l'option qui va à aujourd'hui et à l'heure porte une pastille
  *   (« aujourd'hui », « il est 23 h 40 ») et se coche d'un appui. La pastille est hors du flux : rien ne
  *   bouge quand elle paraît au montage.
- * - L'adresse ne porte la date que si ce n'est pas aujourd'hui (`versAdresse`) : un rechargement n'est pas
- *   un lien. Sous /outils/cotations, l'adresse ne part jamais vers la mesure (`caviarderUrl`, `scrub`).
- * - Mesure : `cotations_contexte` (lieu, jour, heure, garde), `cotations_acte`, `cotations_copie`,
+ * - L'îlot n'écrit jamais les réponses dans l'adresse visible (relecture finale, I1 : le référent de la
+ *   page suivante et le cookie de premier contact de PostHog les emportaient) : « Copier le lien du cas »
+ *   construit le lien au clic (`lienDuCas`), qui ne porte la date que si ce n'est pas aujourd'hui. Sous
+ *   /outils/cotations, l'adresse ne part jamais vers la mesure (`caviarderUrl`, `scrub`).
+ * - Le retour sur l'onglet un autre jour (`visibilitychange`, focus) : la date du jour est relue ; un acte
+ *   daté de la veille pré-remplie passe au jour, `jour` et `heure` reviennent au défaut, et un message le
+ *   dit (`nouvelleJournee`). Un lien sans date dont le jour ne va pas avec aujourd'hui le signale.
+ * - Mesure : `cotations_contexte` (lieu, jour, heure, garde), `cotations_acte`, `cotations_copie` (portée
+ *   « tout », « code », « alternative » ou « lien »),
  *   `cotations_patient_suivant`, `cotations_depuis_page` ; jamais l'âge, la relation ni un montant. La
  *   racine porte `ph-sensitive` (aucun texte de l'îlot ne part par l'autocapture), les choix
  *   `ph-no-capture` (Questions.tsx).
@@ -29,9 +36,11 @@ import moteurJson from '@/data/cotations/moteur.json';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { coter, questionsUtiles, Q_SECTEUR } from '@/lib/cotations/moteur';
 import { presenter } from '@/lib/cotations/presentation';
-import { patientSuivant, SECTEUR_RETENU, versAdresse } from '@/lib/cotations/etat';
-import { signalDuJour, signauxDeDate } from '@/lib/cotations/dates';
-import { avecDate, contexteMesure, groupesDeQuestions, reponsesAuMontage, suggestionDeNuit, suggestionDuJour } from '@/lib/cotations/assistant';
+import { lienDuCas, patientSuivant, SECTEUR_RETENU } from '@/lib/cotations/etat';
+import { signalDuJour, signalDuJourDuLien, signauxDeDate } from '@/lib/cotations/dates';
+import {
+  avecDate, contexteMesure, groupesDeQuestions, lienSansDate, nouvelleJournee, NOUVELLE_JOURNEE, reponsesAuMontage, suggestionDeNuit, suggestionDuJour,
+} from '@/lib/cotations/assistant';
 import { trackEvent } from '@/lib/analytics';
 import type { Base, Question as Q, Reponses, Valeur } from '@/lib/cotations/types';
 import { Question } from './Questions';
@@ -59,7 +68,7 @@ export interface PropsAssistant {
   preRempli?: Reponses;
   /** Niveau des titres de l'îlot (2 sur le moyeu, 3 dans une page d'acte). */
   titreNiveau?: 2 | 3;
-  /** L'adresse de la page d'acte qui embarque l'îlot : il ne lit ni n'écrit alors l'adresse. */
+  /** L'adresse de la page d'acte qui embarque l'îlot : il ne lit alors pas le lien reçu. */
   pageActe?: string;
   /** La date de la construction de la page (« AAAA-MM-JJ ») : celle du rendu du build. */
   dateDuRendu: string;
@@ -74,9 +83,14 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   const [maintenant, setMaintenant] = useState({ heures: 12, minutes: 0 });
   const [annonce, setAnnonce] = useState('');
   const [resultatEnVue, setResultatEnVue] = useState(true);
+  const [lienSansSaDate, setLienSansSaDate] = useState(false);
+  const [journeeNouvelle, setJourneeNouvelle] = useState(false);
+  const aujourdhuiLu = useRef(dateDuRendu);
   const jourDonne = useRef(false);
   const interagi = useRef(false);
   const depuisPage = useRef(false);
+  /** Une phrase à dire avant la prochaine annonce de la cotation (« Nouvelle journée… »). */
+  const avantAnnonce = useRef('');
   const colonneResultat = useRef<HTMLDivElement>(null);
 
   // Le montage : l'horloge, l'appareil et l'adresse entrent ici, jamais au rendu.
@@ -88,9 +102,13 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     } catch {
       /* stockage refusé : rien de retenu */
     }
-    const m = reponsesAuMontage({ base: BASE, aujourdhui: isoLocal(d), preRempli, adresse: pageActe === undefined ? window.location.search : null, secteurRetenu: secteur });
+    // Le lien reçu, gardé par le script de tête avant qu'il ne remette l'adresse nue (I1).
+    const lien = pageActe === undefined ? ((window as unknown as { __cotationsLien?: string }).__cotationsLien ?? '') : null;
+    const m = reponsesAuMontage({ base: BASE, aujourdhui: isoLocal(d), preRempli, adresse: lien, secteurRetenu: secteur });
     jourDonne.current = m.jourDonne;
+    setLienSansSaDate(lienSansDate(BASE, lien));
     setReponses(m.reponses);
+    aujourdhuiLu.current = isoLocal(d);
     setAujourdhui(isoLocal(d));
     setMaintenant({ heures: d.getHours(), minutes: d.getMinutes() });
     setMonte(true);
@@ -109,17 +127,49 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   const manque = useMemo(() => new Set(affichage.manque), [affichage]);
   const dateActe = typeof reponses.dateActe === 'string' ? reponses.dateActe : '';
 
-  // L'adresse du moyeu suit les réponses, après le premier appui seulement (un lien à partager).
+  const annoncer = useCallback((t: string) => {
+    setAnnonce('');
+    window.setTimeout(() => setAnnonce(t), 50);
+  }, []);
+
+  // Le retour sur l'onglet (I5) : l'heure et la date du jour sont relues ; un autre jour, l'acte daté de
+  // l'ancien aujourd'hui passe au nouveau, jour et heure reviennent au défaut, et un message le dit.
   useEffect(() => {
-    if (!monte || !interagi.current || pageActe !== undefined) return;
-    const { pathname, hash } = window.location;
-    window.history.replaceState(window.history.state, '', `${pathname}${versAdresse(BASE, reponses, aujourdhui)}${hash}`);
-  }, [reponses, monte, pageActe, aujourdhui]);
+    if (!monte) return;
+    const relire = () => {
+      if (document.visibilityState === 'hidden') return;
+      const d = new Date();
+      const nouveau = isoLocal(d);
+      setMaintenant({ heures: d.getHours(), minutes: d.getMinutes() });
+      const ancien = aujourdhuiLu.current;
+      if (nouveau === ancien) return;
+      aujourdhuiLu.current = nouveau;
+      setAujourdhui(nouveau);
+      const r = nouvelleJournee(reponsesActuelles.current, ancien, nouveau);
+      if (!r.remis) return;
+      jourDonne.current = false;
+      setLienSansSaDate(false);
+      setReponses(r.reponses);
+      setJourneeNouvelle(true);
+      // Après un appui, l'annonce de la cotation suit le changement : la phrase la précède ; sinon, seule.
+      if (interagi.current) avantAnnonce.current = NOUVELLE_JOURNEE;
+      else annoncer(NOUVELLE_JOURNEE);
+    };
+    document.addEventListener('visibilitychange', relire);
+    window.addEventListener('focus', relire);
+    return () => {
+      document.removeEventListener('visibilitychange', relire);
+      window.removeEventListener('focus', relire);
+    };
+  }, [monte, annoncer]);
 
   // L'annonce, 600 ms après le dernier appui : la zone `role="status"` lit la cotation, pas toute la zone.
   useEffect(() => {
     if (!interagi.current) return;
-    const t = setTimeout(() => setAnnonce(affichage.annonce), 600);
+    const t = setTimeout(() => {
+      setAnnonce(avantAnnonce.current ? `${avantAnnonce.current} ${affichage.annonce}` : affichage.annonce);
+      avantAnnonce.current = '';
+    }, 600);
     return () => clearTimeout(t);
   }, [affichage, reponses]);
 
@@ -132,14 +182,11 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     return () => o.disconnect();
   }, []);
 
-  const annoncer = useCallback((t: string) => {
-    setAnnonce('');
-    window.setTimeout(() => setAnnonce(t), 50);
-  }, []);
   const { copiee, copier: copierTexte } = useCopie(annoncer);
 
   const premierAppui = () => {
     interagi.current = true;
+    setJourneeNouvelle(false);
     if (pageActe !== undefined && !depuisPage.current) {
       depuisPage.current = true;
       trackEvent('cotations_depuis_page', { page: pageActe });
@@ -149,6 +196,8 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   const repondre = (id: string, v: Valeur | undefined) => {
     premierAppui();
     if (id === 'jour') jourDonne.current = true;
+    // Le jour (ou la date) répondu ici n'est plus celui du lien.
+    if (id === 'jour' || id === 'dateActe') setLienSansSaDate(false);
     const suivantes: Reponses = id === 'dateActe' ? avecDate(reponses, String(v ?? ''), jourDonne.current) : { ...reponses };
     if (id !== 'dateActe') {
       if (v === undefined) delete suivantes[id];
@@ -184,6 +233,9 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     trackEvent('cotations_copie', { portee });
   };
 
+  // Le lien du cas, construit au clic seulement (I1) : jamais écrit dans l'adresse visible.
+  const copierLien = () => copier(lienDuCas(window.location.origin, BASE, reponsesActuelles.current, aujourdhuiLu.current), 'lien', 'lien');
+
   const detail = () => {
     const titre = document.getElementById(idTitre);
     if (!titre) return;
@@ -197,7 +249,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   const jourUtile = utiles.some((q) => q.id === 'jour');
   const nuit = monte ? suggestionDeNuit(maintenant, reponses, aujourdhui, heureUtile) : null;
   const jourDuJour = monte ? suggestionDuJour(BASE, maintenant, reponses, aujourdhui, jourUtile) : null;
-  const signalJour = monte ? signalDuJour(dateActe, reponses.jour) : null;
+  const signalJour = monte ? signalDuJour(dateActe, reponses.jour) ?? (lienSansSaDate ? signalDuJourDuLien(dateActe, reponses.jour) : null) : null;
   const dateCalculee = typeof calculees.dateActe === 'string' ? calculees.dateActe : '';
   const signaux = monte ? signauxDeDate(BASE, dateCalculee, aujourdhui) : [];
 
@@ -230,6 +282,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
         copiee={copiee}
         copier={copier}
         patientSuivant={suivant}
+        copierLien={copierLien}
         idTitre={idTitre}
       />
     ),
@@ -237,10 +290,11 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     [affichage, titreNiveau, dateCalculee, cleSignaux, copiee, idTitre],
   );
 
-  const fiche = (titre: string, questions: Q[], classe: string) =>
+  const fiche = (titre: string, questions: Q[], classe: string, avant?: ReactNode) =>
     questions.length === 0 ? null : (
       <section className={`co-fiche ${classe}`} aria-label={titre}>
         <T className="co-fiche-titre">{titre}</T>
+        {avant}
         {questions.map(dessiner)}
       </section>
     );
@@ -251,7 +305,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
         <a className="co-evite" href="#co-resultat" data-ph="cotations_evitement">Aller au résultat</a>
         <div className="co-grille">
           <div className="co-questions">
-            {fiche('La consultation', groupes.contexte, 'co-fiche-contexte')}
+            {fiche('La consultation', groupes.contexte, 'co-fiche-contexte', journeeNouvelle ? <p className="co-signal">{NOUVELLE_JOURNEE}</p> : null)}
             {fiche('Le patient', groupes.patient, 'co-fiche-patient')}
             {fiche('Les actes', groupes.actes, 'co-fiche-actes')}
           </div>

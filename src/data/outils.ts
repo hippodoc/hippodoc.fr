@@ -26,7 +26,7 @@ import { GUIDE_REMPLACANT } from '@/lib/guide-remplacant';
 import { OUTILS_LAST_UPDATED_ISO, SIMULATEUR_LAST_UPDATED_ISO } from '@/lib/pages-lastmod';
 import { caseopedia, questionsFAQ } from '@/data/boussoleData';
 import { CALCULETTE_EXAMPLES } from '@/components/calculette/calculetteExamples';
-import { cotationsPubliees } from '@/lib/cotations/publication';
+import { cotationsIndexees } from '@/lib/cotations/publication';
 import moteurCotations from '@/data/cotations/moteur.json';
 
 export { OUTILS_LAST_UPDATED_ISO };
@@ -63,13 +63,14 @@ export const GROUPES: { id: GroupeOutil; titre: string; ligne: string }[] = [
 ];
 
 /**
- * Les cotations (CLAUDE.md, « Les cotations ») : en ligne seulement quand leur page se construit, c'est-à-dire
- * quand la garde de publication est ouverte (`cotationsPubliees()`, la même que celle de la page) ; sinon
- * « En préparation », sans adresse ni preuve. Garde fermée, la base importée ici est vide (greffon
- * `gardeDeLaBase`) : la preuve ne se calcule qu'en ligne. `verify-site.mjs` (« 4 novodecies ») compte
- * l'entrée qui porte l'état ETAT_COTATIONS en préparation quand la garde est fermée.
+ * Les cotations (CLAUDE.md, « Les cotations ») : en ligne seulement quand leurs pages sont publiées
+ * (`cotationsIndexees()` : cas courants validés et date de publication atteinte) ; sinon, aperçu compris
+ * (`COTATIONS_APERCU=1`, pages construites mais hors sitemap), « En préparation », sans adresse ni preuve.
+ * Garde fermée, la base importée ici est vide (greffon `gardeDeLaBase`) : la preuve ne se calcule qu'en
+ * ligne. `verify-site.mjs` (« 4 novodecies ») compte l'entrée qui porte l'état ETAT_COTATIONS en
+ * préparation tant que les pages ne sont pas publiées.
  */
-const COTATIONS_EN_LIGNE = cotationsPubliees();
+const COTATIONS_EN_LIGNE = cotationsIndexees();
 const ETAT_COTATIONS: EtatOutil = COTATIONS_EN_LIGNE ? 'en-ligne' : 'en-preparation';
 const cotationsEnLigne = (): Pick<Outil, 'href' | 'preuve'> => ({
   href: '/outils/cotations',

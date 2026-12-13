@@ -33,6 +33,12 @@ const CAS: [string, string][] = [
   ['https://www.hippodoc.fr/outils/cotationsx?age=1', 'https://www.hippodoc.fr/outils/cotationsx?age=1'],
   ['https://www.hippodoc.fr/simulateur?code=abc', 'https://www.hippodoc.fr/simulateur?code=%3Credacted%3E'],
   ['https://www.hippodoc.fr/#access_token=abc&type=magiclink', 'https://www.hippodoc.fr/#access_token=%3Credacted%3E&type=magiclink'],
+  // Rien à retirer : l'adresse revient telle quelle, au caractère près (relecture finale, M2 : `scrub()`
+  // rendait `new URL().toString()`, qui ajoute une barre à une origine nue et encode certains signes).
+  ['https://www.hippodoc.fr', 'https://www.hippodoc.fr'],
+  ['https://www.hippodoc.fr/outils?q=a b&x=é', 'https://www.hippodoc.fr/outils?q=a b&x=é'],
+  ['https://www.hippodoc.fr/blog#plan', 'https://www.hippodoc.fr/blog#plan'],
+  ['', ''],
 ];
 
 test('caviarderUrl : sous /outils/cotations, ni requête ni fragment', () => {

@@ -17704,15 +17704,19 @@ de son journal : `docs/cotations/decisions-plan-2.md` (celles du plan 1 : `decis
 mesures sont résumées plus bas ; aperçus : `docs/cotations/apercu/`.
 
 **La garde de publication (pourquoi rien n'est en ligne).** Aucune page ne montre la base tant que le
-propriétaire n'a pas validé les 56 cas courants (arrêt B, § 9.ir). Une seule fonction décide,
-`cotationsPubliees()` (`src/lib/cotations/publication.ts`) : fermée tant qu'un cas `courant` n'a pas
-`valideParMedecin.le`, ou qu'il y a moins de 56 cas courants. Fermée, les pages ne se construisent pas, le
+propriétaire n'a pas validé les 56 cas courants (arrêt B, § 9.ir) ET posé la date de publication. Une seule
+fonction décide, `etatDePublication()` (`src/lib/cotations/publication.ts`, relecture finale, I4) : « publiee »
+seulement si chaque cas `courant` a `valideParMedecin.le` en `AAAA-MM-JJ`, qu'il y a au moins 56 cas courants,
+et que `PUBLICATION_COTATIONS` (`null` aujourd'hui) porte une date atteinte le jour du build ; « apercu » avec
+`COTATIONS_APERCU=1` (ignoré quand `VERCEL_ENV` vaut `production`) : pages construites, en `noindex`, hors
+sitemap, « en préparation » dans `/outils`, absentes de `llms.txt` ; « fermee » sinon. La validation seule
+n'ouvre donc plus rien. Fermée, les pages ne se construisent pas, le
 registre de `/outils` garde les cotations « en préparation », le sitemap, `llms.txt` et les images de partage
 ne les citent pas, et un greffon de Vite (`gardeDeLaBase`) sert une base vide à l'îlot (Astro met l'îlot en
 paquet même quand sa page ne se construit pas). `verify-site.mjs` échoue si une adresse `/outils/cotations…`
 ou un morceau de la base (sept marqueurs) est dans le build. Pour regarder l'aperçu en local :
-`COTATIONS_APERCU=1 npm run build`, puis `npx serve dist -l 4321` (124 pages au lieu de 117 ; jamais sur
-Vercel). Le site en ligne est inchangé : sans la variable, tous les HTML, XML et TXT sont ceux d'avant le plan,
+`COTATIONS_APERCU=1 npm run build`, puis `npx serve dist -l 4321` (124 pages au lieu de 117, aucune au
+sitemap ; jamais en production). Le site en ligne est inchangé : sans la variable, tous les HTML, XML et TXT sont ceux d'avant le plan,
 sauf le script des mesures (« Ce qui part vers les mesures », plus bas) et les noms de quelques morceaux JS
 (`/simulateur`, guide des déclarations, articles à carrousel : React et la bulle d'aide sont maintenant
 partagés avec l'îlot).
@@ -17759,6 +17763,12 @@ partagés avec l'îlot).
   {h} h {mm} » ; pour les lecteurs d'écran, « Nous sommes dimanche : {option} ? », « Nous sommes un jour
   férié : {option} ? », « Nous sommes samedi : {option} ? », « Il est {h} h {mm} : nuit ? », « Il est {h} h
   {mm} : de 19 h à 20 h ? ».
+- **Ajoutés à la relecture finale** (13 décembre 2026) : le bouton « Copier le lien du cas » (« Lien copié »
+  une fois copié ; annonce « Lien copié. ») ; le message « Nouvelle journée : jour et heure remis à zéro. »
+  (en tête de « La consultation » et annoncé, quand l'onglet revient un autre jour) ; le signal « Ce lien ne
+  dit pas la date de l'acte : la date du jour est retenue, et le jour reçu ne lui correspond pas. Vérifie le
+  jour. » ; l'annonce de « Rien de plus à facturer » devient la phrase du moteur, « Aucun code ne reste sur la
+  ligne : voir « Ne pas ajouter ». ».
 - **Le résultat** : « Ta cotation », « Aller au résultat », « Lecture de ton lien… », « Total », « Ne pas
   ajouter », « Rappels », « À vérifier », « Conditions », « À saisir dans ton logiciel » ; titres d'état
   « Deux (Trois…) cotations possibles », « À compléter », « Une réponse à corriger », « Rien de plus à
@@ -17776,8 +17786,9 @@ partagés avec l'îlot).
   cotation de l'outil ne correspond à ces réponses. » ; « {code} n'a pas de tarif en vigueur à la date de
   l'acte. » Annonces (lecteurs d'écran) : « Cotation : {codes épelés}, {montant} euros », « {Deux}
   cotations possibles : … ; ou … », « Cotation à compléter : une réponse manque. », « Une réponse est à
-  corriger : voir le résultat. », « Rien à facturer pour ces réponses : voir « Ne pas ajouter ». », « Cas
-  non couvert : la raison est dans le résultat. », « Copié. », « La copie a échoué : sélectionne le texte à
+  corriger : voir le résultat. », « Aucun code ne reste sur la ligne : voir « Ne pas ajouter ». » (la phrase
+  du moteur ; avant la relecture finale, « Rien à facturer pour ces réponses… »), « Cas non couvert : la raison
+  est dans le résultat. », « Copié. », « Lien copié. », « La copie a échoué : sélectionne le texte à
   la main. »
 - **Le texte copié** (une ligne par code) : `{code}[ × {quantité}][, modificateur de {acte}][, activité
   {a}][, phase {p}][, modificateur(s) {…}][, code d'association {n}][, code prestation {CCE|MTX}][, parcours
@@ -17825,21 +17836,34 @@ partagés avec l'îlot).
   lundi au vendredi » reste coché et une pastille propose le jour d'aujourd'hui, d'un appui (spec : jamais une
   majoration tirée de l'horloge). Une réponse qui ne colle pas à la date est signalée sous la question. Un
   lien garde un « du lundi au vendredi » voulu un dimanche (Alsace-Moselle, pont) ; un lien partagé
-  « aujourd'hui » ne porte pas de date.
+  « aujourd'hui » ne porte pas de date, et quand son jour ne va pas avec la date du jour où on l'ouvre (un
+  dimanche soir ouvert le lundi), un signal le dit sous la question (relecture finale, I5).
+- **Une nouvelle journée** (relecture finale, I5) : au retour sur l'onglet (`visibilitychange`, focus), la date
+  du jour est relue ; si l'acte était daté de l'ancien aujourd'hui, il passe au nouveau, et le jour et l'heure
+  reviennent à leur défaut (une nuit ou un dimanche ne survit pas au lendemain) ; un acte daté d'un autre jour
+  ne bouge pas.
+- **Le lien du cas** (relecture finale, I1) : l'îlot n'écrit plus les réponses dans l'adresse ; « Copier le
+  lien du cas » le construit au clic (presse-papiers), sur le moyeu comme sur une page d'acte (le lien mène
+  au moyeu).
 - **La nuit** : une pastille sur l'option, jamais une réponse ; à 23 h 40 la cotation reste G.
 - **Le signal « après la dernière vérification »** ne paraît qu'au-delà de 35 jours après la date de la base
   (la fenêtre du contrôle mensuel) : affiché chaque jour, il ne disait rien. « Valeur annoncée » ne paraît
   que pour un acte daté du jour où elle vaut, ou après.
 - **« Ne pas ajouter »** : trois codes au plus, les actes d'abord (un acte techniquement exclu ne se cache
   pas derrière une majoration) ; tous quand rien ne reste à facturer (« Rien de plus à facturer », qui ne se
-  dit pas « l'outil ne couvre pas »).
+  dit pas « l'outil ne couvre pas »). Chaque cotation possible a son propre « Ne pas ajouter » (relecture
+  finale, I2 : G + MSH ou GL1, GL1 ou MIC, GL3 ou MPH le perdaient).
 - **« Coche l'un des deux »** (deux codes incompatibles cochés, un samedi au mauvais créneau, un ECG avec un
-  acte à préciser) : « Une réponse à corriger », pas « Cas non couvert ».
+  acte à préciser) : « Une réponse à corriger », pas « Cas non couvert », seulement quand toutes les raisons
+  sont de ce genre ; une seule raison « Cas non couvert » (ECG, implant et CCP) fait un cas non couvert
+  (relecture finale, T4b).
 - **Rappels et questions** : sept familles de « À vérifier » qui ne changent pas la ligne passent en
   « Rappels » (motif de la MD, distance des IK, garde régulée, COE de maternité, MPH à deux médecins
   traitants, anonymat de la CCP, arrondi du demi-tarif), les textes identiques regroupés ; tout le reste,
   dont toute condition d'un code et tout point contesté (l'ID avec la visite, P18), reste une question.
-- **Le M sur la ligne de l'acte** (« modificateur M »), en plus de sa propre ligne.
+- **Le M sur la ligne de l'acte** (« modificateur M »), en plus de sa propre ligne ; l'acte est celui du code
+  d'association « 1 » (à plein tarif), et les actes de la CCAM se suivent dans l'ordre de leurs codes
+  d'association (relecture finale, T4c : avec l'ECG, la suture passe avant lui).
 - **ECG et second acte** : quand l'autre acte a son propre cumul avec la consultation (frottis de dépistage,
   biopsie, geste articulaire, stérilet, spirométrie de dépistage), le texte se lit de deux façons ; l'outil
   suit le point 3 de l'article III-3 de la CCAM et le dit en « À vérifier », sur la page ECG, la page frottis
@@ -17848,16 +17872,27 @@ partagés avec l'îlot).
 - **Pas de jaune** dans l'assistant ni sur les pages des cotations (« Copier » est à l'encre) ; aucun bouton
   jaune dans le `<main>` (contrôlé).
 
-**Ce qui part vers les mesures (vie privée).** L'assistant écrit les réponses dans l'adresse (pour partager
-un cas) : âge, relation au patient. Sous `/outils/cotations`, rien de cela ne part :
+**Ce qui part vers les mesures (vie privée).** Un lien partagé peut porter des réponses (âge, relation au
+patient) ; l'îlot ne les écrit jamais dans l'adresse (le lien se construit au clic sur « Copier le lien du
+cas »). Sous `/outils/cotations`, rien de cela ne part :
 
+- **Le lien reçu** (relecture finale, I1) : le script en ligne de tête des pages (`SCRIPT_DU_LIEN`,
+  `src/lib/cotations/lien.ts`, après celui de Supabase, avant le module de PostHog) garde la requête dans
+  `window.__cotationsLien`, que l'îlot lit, et remet l'adresse nue avant toute mesure. Avant, deux chemins
+  n'étaient pas couverts : le référent de la page suivante (le pixel Meta sur `/tarifs` lisait
+  `document.referrer` avec les réponses) et le cookie de premier contact de PostHog (`$initial_person_info`,
+  domaine `.hippodoc.fr`, lu par app.hippodoc.fr). Les pages portent en plus `<meta name="referrer"
+  content="origin">` : une page suivante, du site ou d'ailleurs, ne reçoit que l'origine.
 - PostHog : toute propriété d'un événement dont la valeur est une adresse est coupée de sa requête et de son
   fragment (`caviarderUrl`, `src/lib/caviardage-url.ts`), y compris celles que posthog-js ajoute
   (`$session_entry_url`…) ; une adresse qui n'a rien à retirer reste identique au caractère près (séries
   continues, `$external_click_url` compris). Les événements de l'îlot ne portent ni âge, ni relation, ni
   montant (`cotations_contexte` {lieu, jour, heure, garde}, `cotations_acte`, `cotations_copie`,
-  `cotations_patient_suivant`, `cotations_depuis_page`) ; la zone du résultat porte `ph-sensitive`, les
-  choix `ph-no-capture` (le rang de l'option cliquée trahirait la tranche d'âge).
+  `cotations_patient_suivant`, `cotations_depuis_page` ; `cotations_copie` porte la portée « lien » pour le
+  lien du cas, sans le lien) ; la racine de l'îlot porte `ph-sensitive` (aucun texte de l'îlot ne part par
+  l'autocapture), les choix `ph-no-capture` (le rang de l'option cliquée trahirait la tranche d'âge).
+  `scrub()` du script des tiers rend, comme `caviarderUrl`, l'adresse telle quelle quand il n'a rien à
+  retirer (relecture finale, M2).
 - GA4 et le pixel Meta ne se chargent pas sur ces pages (`horsMesure()` du script des tiers). Il n'y a donc
   rien à régler dans la « mesure améliorée » de GA4 (changements d'historique) pour ces pages.
 - **Crisp**, ouvert par « Signaler une erreur » (geste du médecin), reçoit l'adresse de la page, réponses
@@ -17890,7 +17925,7 @@ sur des visites où elle ne change rien (garde, MU, SAS : à régler dans les fi
 barre du téléphone ne montre pas les quantités (« × 10 ») ; la ligne d'honnêteté peut se recouper d'une
 ligne le jour où la date du build devient celle du jour (décalage d'environ 0,005 sur ordinateur) ; les
 exemples des pages d'actes sont datés du jour de la construction (le HTML change chaque jour) ; une feuille
-orpheline (`Assistant.*.css`) sort du build garde fermée, sans aucune donnée ; le tableau du moyeu fait
+orpheline (`lien.*.css`, `Assistant.*.css` avant la relecture finale : le nom vient d'un module partagé) sort du build garde fermée, sans aucune donnée ; le tableau du moyeu fait
 environ 10 000 px au téléphone (pastilles de groupe pour s'y déplacer ; le replier en plis casserait les
 ancres) ; la bulle de chat passe sur le bord droit du tableau des associations à 1 180 px pendant le
 défilement ; dans « Ne pas ajouter », une MHP « due dans aucune lecture » peut passer avant une majoration de
@@ -17901,8 +17936,8 @@ nuit ; les contrôles du silence, de l'ordre et des paires restent datés du 2 m
 1. **Valider les 56 cas courants** (feuille `docs/cotations/validation-cas-courants.html`, arrêt B) et
    **trancher P22** (le remplaçant et les codes du médecin traitant : aujourd'hui ouverts pour les patients du
    remplacé, avec un « ? »). Un désaccord se règle sur le texte, puis fiches, cas, `npm run test:cotations`
-   et `test:cotations:lourd`. La validation ouvre la garde d'elle-même (`valideParMedecin.le` de chaque cas
-   courant) ; noter ici la date.
+   et `test:cotations:lourd`. La validation (`valideParMedecin.le` de chaque cas courant, en `AAAA-MM-JJ`)
+   n'ouvre rien seule ; noter ici la date.
 2. **Regarder l'aperçu** : les captures de `docs/cotations/apercu/` (assistant au téléphone et sur
    ordinateur, haut du moyeu, page ECG, à 390 et 1 180 px ; non servies par le site), puis l'aperçu local
    (`COTATIONS_APERCU=1 npm run build`, puis `npx serve dist -l 4321`) : le moyeu, les six pages, l'assistant
@@ -17917,7 +17952,9 @@ nuit ; les contrôles du silence, de l'ordre et des paires restent datés du 2 m
    ligne, pour mesurer ensuite.
 6. GA4, « mesure améliorée » (changements d'historique) : plus rien à vérifier, gtag.js ne se charge pas sur
    ces pages.
-7. **Le jour de la publication** : relire ce qui nomme les outils à la main (CLAUDE.md, « Le menu ») — le
+7. **Publier** (relecture finale, I4) : une fois les points 1 à 6 faits, poser la date de mise en ligne dans
+   `PUBLICATION_COTATIONS` (`src/lib/cotations/publication.ts`, `AAAA-MM-JJ`) et la noter ici ; les pages se
+   publient au premier build de ce jour-là ou après. Le même jour : relire ce qui nomme les outils à la main (CLAUDE.md, « Le menu ») — le
    `title`, la description et le chapô de `/outils`, la deuxième réponse de sa FAQ (les outils qui disent leur
    date de vérification), la ligne de `/outils` dans `llms.txt`, l'explication de « Tous les outils » — et
    relever `OUTILS_LAST_UPDATED_ISO` ; vérifier `COTATIONS_LAST_UPDATED_ISO`.
@@ -17927,7 +17964,7 @@ nuit ; les contrôles du silence, de l'ordre et des paires restent datés du 2 m
    le 6 janvier 2027 ; le fil d'Ariane Accueil › Outils gratuits › outil sur les outils existants, une semaine
    après le lancement ; les liens des articles du blog vers les pages d'actes ; les pages restantes.
 
-**Les contrôles** : `npm run test:cotations` (384 tests), `npm run test:cotations:lourd`, `node
+**Les contrôles** : `npm run test:cotations` (407 tests, dont un qui demande un build), `npm run test:cotations:lourd`, `node
 outils/cotations/assembler.mjs --sec` ; `verify-site.mjs`, garde fermée (« cotations : publication » : base
 absente du build) et en aperçu (« cotations : publication », les contrôles du moyeu et des pages d'actes,
 « cotations : exemples »).
