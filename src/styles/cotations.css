@@ -149,6 +149,105 @@
   .co-table tr:target > *, .co-table tr:target { outline: 2px solid Highlight; outline-offset: -2px; }
 }
 
+/* ───────── Les pages d'actes (tâche 7) ─────────
+   `/outils/cotations/<slug>` : la phrase-réponse dans le premier écran du téléphone (390 × 844, bannière
+   cookies affichée), puis le petit tableau des associations, sur le ciel. Pas de jaune : le bouton vers
+   l'assistant est un `btn-line`. */
+.co-acte .co-tete { padding-bottom: 64px; }
+.co-acte .co-h1 { margin-bottom: 18px; }
+.co-reponse { max-width: 46rem; padding: 18px 20px 20px; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--clay-sm); }
+.co-reponse > * + * { margin-top: 8px; }
+.co-reponse-tarif { font-size: 1.0625rem; line-height: 1.5; color: var(--ink); }
+.co-reponse-code { display: inline; }
+.co-reponse-code .co-jeton { font-size: 0.9375rem; }
+.co-montant { font-weight: var(--tb); letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.co-reponse-cumul { font-size: 1rem; line-height: 1.5; color: var(--ink-2); text-wrap-style: pretty; }
+.co-reponse-total { font-size: 1.25rem; line-height: 1.4; color: var(--ink); }
+.co-reponse-total > .co-montant { font-size: 1.375rem; }
+.co-reponse-lignes { font-weight: var(--tb); }
+.co-reponse-secteur { font-size: 1rem; color: var(--ink-2); }
+.co-reponse-s2 { display: block; margin-top: 2px; font-size: 1rem; color: var(--ink-2); }
+.co-reponse-s2 > .co-montant { color: var(--ink); }
+.co-reponse-date { font-size: 0.875rem; color: var(--ink-2); }
+.co-reponse .co-reponse-btn { margin-top: 14px; min-height: 48px; font-size: 1rem; }
+@media (max-width: 559px) {
+  .co-acte .co-tete { padding-top: 96px; }
+  .co-acte .co-h1 { margin: 6px 0 14px; }
+  .co-reponse { padding: 14px 16px 16px; }
+  .co-reponse .co-reponse-btn { width: 100%; }
+}
+.co-assoc { margin-top: 40px; }
+.co-acte .co-assoc-titre { --corps: clamp(1.375rem, 3vw, 1.75rem); margin-bottom: 14px; }
+.co-assoc-table { table-layout: auto; }
+.co-assoc-table .co-a-situation { font-weight: var(--tb); }
+.co-a-lignes { display: block; font-weight: var(--tb); }
+.co-a-sans { display: block; margin-top: 2px; font-size: 0.8125rem; color: var(--ink-2); }
+.co-t-ou { margin-right: 4px; font-size: 0.8125rem; color: var(--ink-2); }
+.co-assoc-note { margin-top: 10px; font-size: 0.875rem; color: var(--ink-2); }
+@media (min-width: 640px) {
+  .co-assoc-table .co-t-tarif { width: 9.5rem; }
+  /* Les colonnes nomment le secteur : pas de S1 ni de S2 devant chaque montant. */
+  .co-assoc-table .co-t-secteur { display: none; }
+}
+/* Téléphone : la situation, puis la cotation à gauche et les montants à droite, l'un sous l'autre. */
+@media (max-width: 639px) {
+  .co-assoc-table tr { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: none; row-gap: 2px; }
+  .co-assoc-table tbody .co-a-situation { grid-area: auto; grid-column: 1 / -1; grid-row: 1; }
+  .co-assoc-table tbody .co-a-cotation { grid-area: auto; grid-column: 1; grid-row: 2 / span 2; margin-top: 4px; }
+  .co-assoc-table tbody .co-t-tarif { grid-area: auto; grid-column: 2; grid-row: 2; margin-top: 4px; }
+  .co-assoc-table tbody td.co-t-tarif + td.co-t-tarif { grid-row: 3; margin-top: 0; }
+}
+/* Les règles : trois listes, chaque point renvoie par son numéro à son texte. */
+.co-regles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; }
+.co-regle > h2 { margin-bottom: 18px; }
+.co-regle ul { margin: 0; padding: 0; list-style: none; }
+.co-regle li { position: relative; padding: 12px 0 12px 22px; border-top: 1px solid rgba(20, 37, 79, 0.12); font-size: 1.03125rem; line-height: 1.55; color: var(--ink); text-wrap-style: pretty; }
+.co-regle li:first-child { border-top: 0; padding-top: 0; }
+.co-regle li::before { content: ""; position: absolute; top: calc(12px + 0.7em); left: 4px; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
+.co-regle li:first-child::before { top: 0.7em; }
+.co-ref { display: inline-grid; place-items: center; min-width: 26px; height: 26px; margin: -4px 0; padding: 0 6px; border-radius: var(--r-pill); background: var(--paper); box-shadow: var(--clay-sm); font-size: 0.8125rem; font-weight: var(--tb); color: var(--ink); text-decoration: none; vertical-align: 1px; }
+.co-ref:hover { background: var(--sky-soft); }
+/* Une cible de 44 px autour du numéro, sans changer la ligne. */
+.co-ref { position: relative; }
+.co-ref::after { content: ""; position: absolute; inset: -9px 0; }
+@media (min-width: 1024px) {
+  .co-regles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+  .co-page .co-regle > h2 { --corps: clamp(1.5rem, 2.2vw, 1.875rem); }
+}
+/* Les textes : des plis numérotés. */
+.co-textes { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.co-texte { border-radius: 18px; background: var(--paper); box-shadow: var(--clay-sm); scroll-margin-top: 110px; }
+.co-texte > summary { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: start; gap: 12px; min-height: 52px; padding: 12px 16px; border-radius: 18px; cursor: pointer; list-style: none; }
+.co-texte > summary::-webkit-details-marker { display: none; }
+.co-texte > summary:hover { background: #F4F7FE; }
+.co-texte > summary:focus-visible { outline-offset: -4px; }
+.co-texte .co-rang { box-shadow: none; background: var(--sky-1); }
+.co-texte-nom { font-size: 0.9375rem; line-height: 1.45; color: var(--ink-2); overflow-wrap: anywhere; }
+.co-texte-doc { font-weight: var(--tb); color: var(--ink); }
+.co-texte:target > summary { background: var(--sky-soft); }
+.co-texte-corps { padding: 0 16px 16px 56px; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-2); }
+.co-texte-extrait { padding-left: 12px; border-left: 3px solid rgba(20, 37, 79, 0.18); color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; }
+.co-texte-version { margin-top: 8px; font-size: 0.875rem; }
+.co-texte-version a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 559px) {
+  .co-texte-corps { padding-left: 16px; }
+}
+/* Les actes voisins et le moyeu. */
+.co-voisines { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.co-voisines a { display: flex; flex-direction: column; gap: 4px; min-height: 64px; height: 100%; box-sizing: border-box; padding: 16px 20px; border-radius: 20px; background: var(--paper); box-shadow: var(--clay-sm); color: var(--ink); text-decoration: none; }
+.co-voisines a:hover { background: var(--sky-soft); }
+.co-voisine-titre { font-size: 1.0625rem; font-weight: var(--tb); line-height: 1.35; }
+.co-voisines .co-voisine-moyeu { justify-content: center; color: var(--brand); }
+@media (min-width: 760px) {
+  .co-voisines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .co-voisines { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (forced-colors: active) {
+  .co-reponse, .co-texte, .co-voisines a, .co-ref { border: 1px solid CanvasText; }
+}
+
 /* ───────── L'îlot ───────── */
 .co-ile { position: relative; font-size: 1rem; line-height: 1.5; color: var(--ink); }
 .co :is(p, ul, ol, blockquote) { margin: 0; }

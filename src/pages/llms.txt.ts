@@ -19,11 +19,14 @@ import { BLOG_THEMES, themePath } from '@/lib/blog-themes';
 import { byNewest } from '@/lib/blog-sort';
 import { GUIDE_REMPLACANT } from '@/lib/guide-remplacant';
 import { cotationsPubliees } from '@/lib/cotations/publication';
+import { PAGES_ACTES, cheminDeLaPage } from '@/data/cotations/pages';
 
 /* Le moyeu des cotations, seulement quand sa page se construit (garde de publication, CLAUDE.md « Les
    cotations »). */
 const LIGNE_COTATIONS = cotationsPubliees()
   ? "\n- [Cotations en médecine générale](https://www.hippodoc.fr/outils/cotations): Les codes NGAP et CCAM de la médecine générale, leur tarif et la condition de chacun ; un assistant donne la cotation d'une consultation, ligne par ligne, avec le texte qui la fonde."
+    // Les pages d'actes (tâche 7) : leur titre et leur description.
+    + PAGES_ACTES.map((p) => `\n- [${p.h1.replace(/\u00a0/g, ' ')}](https://www.hippodoc.fr${cheminDeLaPage(p.slug)}): ${p.description.replace(/\u00a0/g, ' ')}`).join('')
   : '';
 
 const EN_TETE = `# Hippodoc

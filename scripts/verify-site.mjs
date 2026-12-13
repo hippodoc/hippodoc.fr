@@ -18,6 +18,9 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cotationsPubliees, etatDesCas, marqueursDeLaBase, refusDeTraces, refusDePublication, refusDuCompte, textesDeDist } from '../src/lib/cotations/publication.ts';
+import { lastmodDeLaPage, refusDesExemples } from '../src/lib/cotations/pages.ts';
+import { PAGES_ACTES, cheminDeLaPage } from '../src/data/cotations/pages.ts';
+import { FAQ_MOYEU } from '../src/data/cotations/moyeu.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /* La garde de publication des cotations (bloc « cotations », plus bas) : le plancher des FAQ et le
@@ -1135,9 +1138,13 @@ const estRepereFaq = (signes, chiffresAdmis) =>
    avertissement, relever le plancher. En dessous : une erreur, ne l'abaisser que si la
    disparition est voulue. */
 const PLANCHER_FAQ = { pages: 101, questions: 618 };
-/* Le moyeu des cotations (`/outils/cotations`, quatre questions) ne se construit que si la garde de
-   publication est ouverte : il compte alors en plus. */
-if (COTATIONS_PUBLIEES) { PLANCHER_FAQ.pages += 1; PLANCHER_FAQ.questions += 4; }
+/* Le moyeu des cotations (`/outils/cotations`, quatre questions) et les six pages d'actes (trois à cinq
+   questions chacune, `src/data/cotations/pages.ts`) ne se construisent que si la garde de publication est
+   ouverte : ils comptent alors en plus. */
+if (COTATIONS_PUBLIEES) {
+  PLANCHER_FAQ.pages += 1 + PAGES_ACTES.length;
+  PLANCHER_FAQ.questions += FAQ_MOYEU.length + PAGES_ACTES.reduce((n, p) => n + p.faq.length, 0);
+}
 /* Écarts connus entre l'écran et le schéma, déclarés un par un. Chaque passage sort un
    avertissement par exception ; une exception qui ne correspond plus à rien (page ou
    question disparue, texte qui n'est plus à l'écran) fait échouer le contrôle : on la
@@ -2163,6 +2170,41 @@ for (const url of urls) {
       const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
       if (/\bclass="[^"]*\bbtn-brand\b/.test(main)) refus.push('cotations : un bouton jaune (btn-brand) dans le <main> de /outils/cotations');
     }
+    /* Les pages d'actes (tâche 7). Chacune construite et au sitemap ; `lastmod` et `dateModified` de son
+       WebPage = `lastmodDeLaPage` (dates d'effet de ses codes, date de son texte) ; `lastReviewed` = la date
+       de vérification de la base ; pas de `reviewedBy` tant que les cas courants ne sont pas validés et
+       nommés (`RELU_PAR`) ; ni Product ni Offer ; aucun bouton jaune ; une ligne dans llms.txt.
+       « cotations : exemples » (`refusDesExemples`, essayé dans src/lib/cotations/test/pages.test.ts) :
+       chaque montant affiché porte ses réponses (`data-cotations-exemple`, l'adresse que `versAdresse`
+       écrit), que le moteur recote au centime ; une page sans exemple, un attribut qui porte autre chose
+       que des réponses, un montant écrit dans un attribut échouent. */
+    const moteurCotations = JSON.parse(readFileSync(resolve(donnees, 'moteur.json'), 'utf8'));
+    const llms = existsSync(resolve(dist, 'llms.txt')) ? readFileSync(resolve(dist, 'llms.txt'), 'utf8') : '';
+    let exemples = 0;
+    for (const p of PAGES_ACTES) {
+      const chemin = cheminDeLaPage(p.slug);
+      const page = lireHtml(`${SITE}${chemin}`);
+      if (!page) { refus.push(`cotations : ${chemin} n'est pas construite alors que la garde est ouverte`); continue; }
+      const attendu = lastmodDeLaPage(moteurCotations, p);
+      const lastmod = entrees.find(([, loc]) => loc === `${SITE}${chemin}`)?.[2];
+      if (lastmod !== attendu) refus.push(`cotations : lastmod de ${chemin} ${lastmod ?? 'absent'}, attendu ${attendu}`);
+      const wp = ldDe(page).find((b) => b['@type'] === 'WebPage');
+      if (!wp) refus.push(`cotations : ${chemin} sans WebPage`);
+      else {
+        if (wp.dateModified !== attendu) refus.push(`cotations : dateModified du WebPage de ${chemin} ${wp.dateModified}, attendu ${attendu}`);
+        if (wp.lastReviewed !== moteurCotations.verifieLe) refus.push(`cotations : lastReviewed de ${chemin} ${wp.lastReviewed}, la base est vérifiée le ${moteurCotations.verifieLe}`);
+        if (wp.reviewedBy) refus.push(`cotations : ${chemin} porte reviewedBy avant la validation nommée des cas courants`);
+        const termes = [wp.about].flat().filter((t) => t?.['@type'] === 'DefinedTerm').map((t) => t.termCode);
+        if (p.codes.some((c) => !termes.includes(c))) refus.push(`cotations : le WebPage de ${chemin} n'a pas chacun de ses codes en DefinedTerm`);
+      }
+      if (ldDe(page).some((b) => ['Product', 'Offer'].includes(b['@type']))) refus.push(`cotations : ${chemin} porte un Product ou un Offer à la racine (jamais pour un tarif)`);
+      const main = page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+      if (/\bclass="[^"]*\bbtn-brand\b/.test(main)) refus.push(`cotations : un bouton jaune (btn-brand) dans le <main> de ${chemin}`);
+      if (!llms.includes(`${SITE}${chemin})`)) refus.push(`cotations : llms.txt ne cite pas ${chemin}`);
+      refus.push(...refusDesExemples(moteurCotations, chemin, page));
+      exemples += (page.match(/\bdata-cotations-exemple="/g) ?? []).length;
+    }
+    if (refus.length === 0) console.log(`Cotations : exemples : ${exemples} montants des ${PAGES_ACTES.length} pages d'actes recotés par le moteur, tous égaux`);
   }
   refus.forEach(fail);
   if (refus.length === 0) {

@@ -165,8 +165,22 @@ export const TABLEAU: GroupeDuTableau[] = [
 /** L'unité d'un tarif, quand ce n'est pas l'acte : « 0,61 € le km ». */
 export const UNITES: Record<string, string> = { IK: 'le km', IKM: 'le km' };
 
-/** Les pages d'actes (tâche 7) : code → adresse et texte du lien (le code y figure). Vide avant elles. */
-export const PAGES_D_ACTES: Record<string, { href: string; texte: string }> = {};
+/**
+ * Les pages d'actes (tâche 7, `src/data/cotations/pages.ts`) : code → adresse et texte du lien (le code y
+ * figure). Écrit à la main ; les essais (src/lib/cotations/test/pages.test.ts) le tiennent aligné sur les
+ * codes de chaque page.
+ */
+const lien = (slug: string) => (code: string) => ({ href: `/outils/cotations/${slug}`, texte: `${code}\u00a0: pièges et exemples` });
+export const PAGES_D_ACTES: Record<string, { href: string; texte: string }> = Object.fromEntries(
+  ([
+    ['ecg', ['DEQP003']],
+    ['consultation-longue', ['GL1', 'GL2', 'GL3']],
+    ['frottis', ['JKHD001']],
+    ['visite-longue', ['VL', 'VSP']],
+    ['dossier-mdph', ['MPH']],
+    ['visite-a-domicile', ['VG', 'MD', 'MDM', 'IK', 'IKM']],
+  ] as const).flatMap(([slug, codes]) => codes.map((c) => [c, lien(slug)(c)])),
+);
 
 export interface Changement { le: Iso; texte: string; releves?: string[] }
 

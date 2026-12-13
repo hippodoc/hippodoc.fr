@@ -14,6 +14,8 @@ import { COTATIONS_LAST_UPDATED_ISO, STATIC_LASTMOD } from './src/lib/pages-last
 import { themePath } from './src/lib/blog-themes.ts';
 import { CONSEILS_LICENCE } from './src/data/licenceConseils.ts';
 import { cotationsPubliees, gardeDeLaBase } from './src/lib/cotations/publication.ts';
+import { PAGES_ACTES, cheminDeLaPage } from './src/data/cotations/pages.ts';
+import { lastmodDeLaPage } from './src/lib/cotations/pages.ts';
 import { readdirSync, readFileSync } from 'node:fs';
 import pkg from './package.json' with { type: 'json' };
 
@@ -50,7 +52,13 @@ for (const c of CONSEILS_LICENCE) LICENCE_LASTMOD.set('/licence-remplacement', p
 const LASTMOD = new Map([...BLOG_LASTMOD, ...Object.entries(STATIC_LASTMOD), ...LIST_LASTMOD, ...LICENCE_LASTMOD]);
 /* Le moyeu des cotations : seulement quand sa page se construit (garde de publication, CLAUDE.md « Les
    cotations »). */
-if (cotationsPubliees()) LASTMOD.set('/outils/cotations', COTATIONS_LAST_UPDATED_ISO);
+if (cotationsPubliees()) {
+  LASTMOD.set('/outils/cotations', COTATIONS_LAST_UPDATED_ISO);
+  /* Les pages d'actes (tâche 7) : la plus récente des dates d'effet de leurs codes et de la date de leur
+     texte (`lastmodDeLaPage`), jamais celle de la construction ; verify-site.mjs le vérifie. */
+  const moteurCotations = JSON.parse(readFileSync('./src/data/cotations/moteur.json', 'utf8'));
+  for (const p of PAGES_ACTES) LASTMOD.set(cheminDeLaPage(p.slug), lastmodDeLaPage(moteurCotations, p));
+}
 
 /* Empreinte du rendu des articles (MIGRATION.md § 9.fj). Astro garde en cache le HTML rendu
    de chaque article (node_modules/.astro, que Vercel garde aussi entre deux constructions)
