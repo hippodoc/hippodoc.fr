@@ -15,9 +15,10 @@
  *   80 ans, et chaque « ? » à deux lectures dont un code nommé serait sur la ligne) ;
  * - `p27` : contextes de majoration × actes de la CCAM qui l'emportent sur G × secteurs ;
  * - `paires` : chaque paire d'actes cochés ensemble, avec les contrôles de l'écran et des lignes.
- * Les dates (plan 2, tâche 1) : les tirages et P27 prennent leurs dates dans les périodes de la base (`periodesDeLaBase` :
- * chaque `depuis` et chaque `jusquAu` et leur lendemain) ; les montants attendus se lisent dans la base au jour de l'acte, jamais
- * écrits ici. Ainsi un nouveau tarif daté (31 € en 2027) est contrôlé sans retoucher les contrôles.
+ * Les dates (plan 2, tâche 1 ; plan 3, tâche 1) : les tirages et P27 prennent leurs dates dans les périodes de la base
+ * (`periodesDeLaBase` : chaque `depuis` et chaque `jusquAu`, leur lendemain, et la veille de `jusquAu`, dernier jour d'une période
+ * qui se ferme), le silence, l'ordre, les paires et M12 aussi, à tour de rôle (`dateDuJeu`) ; les montants attendus se lisent dans
+ * la base au jour de l'acte, jamais écrits ici. Ainsi un nouveau tarif daté (31 € en 2027) est contrôlé sans retoucher les contrôles.
  * `ecrans.test.ts`, `controles.test.ts` en tirent un échantillon ; `outils/cotations/controles-lourds.mjs`
  * (`npm run test:cotations:lourd`) les passe en grand, sur plusieurs processus.
  */
@@ -93,8 +94,9 @@ export const decaler = (d: Iso, jours: number): Iso => new Date(Date.parse(`${d}
 
 /**
  * Les bornes des périodes de la base : chaque `depuis` et chaque `jusquAu` de ses tarifs et de ses règles (prévus compris : on
- * vérifie le jour même qu'ils ne s'appliquent pas), et le lendemain de chacun, triés, sans doublon. Chaque période de la base
- * commence à l'une d'elles : y prendre ses dates, c'est en prendre une dans chaque période, et le jour même de chaque borne.
+ * vérifie le jour même qu'ils ne s'appliquent pas), le lendemain de chacun, et la veille de chaque `jusquAu` (le dernier jour de
+ * la période qui se ferme : plan 3, tâche 1), triés, sans doublon. Chaque période de la base commence à l'une d'elles : y prendre
+ * ses dates, c'est en prendre une dans chaque période, et le jour même de chaque borne.
  */
 export function periodesDeLaBase(base: Base): Iso[] {
   const bornes = new Set<Iso>();
@@ -104,6 +106,7 @@ export function periodesDeLaBase(base: Base): Iso[] {
       bornes.add(b);
       bornes.add(decaler(b, 1));
     }
+    if (d.jusquAu !== undefined) bornes.add(decaler(d.jusquAu, -1));
   }
   return [...bornes].sort();
 }
@@ -126,6 +129,16 @@ export function datesDesTirages(base: Base): { veille: Iso; dates: Iso[] } {
   const x = { veille: decaler(bornes[0], -1), dates: [...new Set([...bornes, ...milieux])].sort() };
   DATES.set(base, x);
   return x;
+}
+
+/**
+ * La date du `k`-ième jeu des contrôles du silence, de l'ordre, des paires et de M12 (plan 3, tâche 1) : les dates des tirages
+ * (`datesDesTirages`, sans la veille du lot), à tour de rôle. Sans tirage au hasard : les autres réponses tirées restent celles
+ * d'avant, seule la date change.
+ */
+export function dateDuJeu(base: Base, k: number): Iso {
+  const { dates } = datesDesTirages(base);
+  return dates[k % dates.length];
 }
 
 /** Valeur datée qui vaut le jour `date`, lue ici sans le moteur : `depuis` ≤ date < `jusquAu`. Le statut se lit à part. */
@@ -466,7 +479,7 @@ export function controlerPaires(base: Base, n: number, graine: number, parLieu: 
     for (let j = i + 1; j < actes.length; j++) {
       for (const lieu of parLieu ? lieux : [null]) {
         for (let k = 0; k < (parLieu ? n : 1); k++) {
-          const r: Reponses = { dateActe: '2026-03-02', territoire: 'metropole', lieu: lieu ?? parmi(h, ['cabinet', 'cabinet', 'domicile', 'teleconsultation', 'sans-patient']), actes: [actes[i], actes[j]] };
+          const r: Reponses = { dateActe: dateDuJeu(base, joues), territoire: 'metropole', lieu: lieu ?? parmi(h, ['cabinet', 'cabinet', 'domicile', 'teleconsultation', 'sans-patient']), actes: [actes[i], actes[j]] };
           for (const q of base.questions) {
             if (q.id in r || q.id === 'dateActe' || h() < 0.3) continue;
             if (q.id === 'rangDomicile') r[q.id] = h() < 0.6 ? 'premier' : parmi(h, optionsDe(base, q.id));
@@ -550,7 +563,7 @@ export function controlerSilence(base: Base, n: number, graine: number, f: Faute
   for (const acte of tous) {
     for (const lieu of lieux) {
       for (let k = 0; k < n; k++) {
-        const r: Reponses = { dateActe: '2026-03-02', territoire: 'metropole', lieu, actes: h() < 0.8 ? [acte] : [...new Set([acte, parmi(h, tous)])] };
+        const r: Reponses = { dateActe: dateDuJeu(base, joues), territoire: 'metropole', lieu, actes: h() < 0.8 ? [acte] : [...new Set([acte, parmi(h, tous)])] };
         for (const q of base.questions) {
           if (q.id in r || q.id === 'dateActe' || h() < 0.35) continue;
           if (q.id === 'rangDomicile') r[q.id] = h() < 0.4 ? 'famille-au-dela' : parmi(h, optionsDe(base, q.id));
@@ -575,11 +588,11 @@ export function controlerOrdre(base: Base, n: number, graine: number, f: Fautes)
   const h = hasard(graine);
   const Q = base.questions;
   const valeurs = (q: (typeof Q)[number]): unknown[] =>
-    q.options ? q.options.map((o) => o.valeur) : q.type === 'oui-non' ? [true, false] : q.type === 'nombre' ? [0, 3, 12] : q.type === 'date' ? ['2026-03-02', '2025-06-02'] : [true, false];
+    q.options ? q.options.map((o) => o.valeur) : q.type === 'oui-non' ? [true, false] : q.type === 'nombre' ? [0, 3, 12] : q.type === 'date' ? [dateDuJeu(base, 1), '2025-06-02'] : [true, false];
   for (let k = 0; k < n; k++) {
     const r: Reponses = {};
     for (const q of Q) if (h() < 0.7) r[q.id] = (q.type === 'actes' ? valeurs(q).filter(() => h() < 0.15) : parmi(h, valeurs(q))) as never;
-    r.dateActe = '2026-03-02';
+    r.dateActe = dateDuJeu(base, k);
     const avant = new Set(questionsUtiles(base, r).map((q) => q.id));
     const i = Math.floor(h() * Q.length);
     const q = Q[i];
@@ -608,7 +621,7 @@ export function controlerM12Domicile(base: Base, n: number, graine: number, f: F
     ['injection', 'membre-superieur'], ['injection', 'membre-inferieur'], ['injection', 'rachis']];
   for (let k = 0; k < n; k++) {
     const [geste, siege] = parmi(h, GESTES);
-    const r: Reponses = { dateActe: '2026-03-02', lieu: 'domicile', rangDomicile: 'premier', articulaireGeste: geste, articulaireSiege: siege };
+    const r: Reponses = { dateActe: dateDuJeu(base, k), lieu: 'domicile', rangDomicile: 'premier', articulaireGeste: geste, articulaireSiege: siege };
     for (const q of base.questions) {
       if (q.id in r || q.id === 'dateActe' || q.id === 'territoire' || (h() < 0.15 && !['jour', 'heure', 'actes'].includes(q.id))) continue;
       if (q.type === 'oui-non') r[q.id] = h() < 0.5;
@@ -654,7 +667,7 @@ export function controlerM12Domicile(base: Base, n: number, graine: number, f: F
 export function controlerM12Quatrevingts(base: Base, n: number, graine: number, f: Fautes): void {
   const h = hasard(graine);
   for (let k = 0; k < n; k++) {
-    const r: Reponses = { dateActe: '2026-03-02', territoire: 'metropole', lieu: 'cabinet', relation: 'mt', age: '80' };
+    const r: Reponses = { dateActe: dateDuJeu(base, k), territoire: 'metropole', lieu: 'cabinet', relation: 'mt', age: '80' };
     for (const q of base.questions) {
       if (q.id in r || q.id === 'dateActe' || (h() < 0.2 && !['jour', 'heure', 'actes'].includes(q.id))) continue;
       if (q.id === 'actes') r.actes = [parmi(h, ['apres-hospit', 'deprescription', 'dossier']), ...optionsDe(base, 'actes').filter(() => h() < 0.04)];
