@@ -37,7 +37,9 @@ brut, JSON-LD parsable. Le lancer avant tout commit qui touche aux pages.
   se modifie pas : `verify-site.mjs` en fige l'empreinte), le script inline du lecteur du film de
   l'accueil (`src/components/accueil/Fondateur.astro`, bouton de lecture — MIGRATION.md
   § 9.t), le script inline de tête de `BaseLayout.astro` (jetons de connexion Supabase
-  renvoyés vers l'app — MIGRATION.md § 9.ea ; à garder en premier dans `<head>`), et la
+  renvoyés vers l'app — MIGRATION.md § 9.ea ; à garder en premier dans `<head>`), l'îlot
+  des cotations et le script inline du moyeu `/outils/cotations` (après l'îlot : pose `data-lien`
+  sur `#co-hote` quand l'adresse porte une réponse, retiré après 8 s — MIGRATION.md § 9.iu), et la
   recherche de `/blog` (script de page ~1 Ko ; module `src/lib/blog-search.ts` et index
   `/blog/recherche.json` chargés au premier focus — MIGRATION.md § 9.db). Les interactions
   des pages statiques sont CSS-only (radios/checkbox, `:has()`) ou natives
@@ -483,7 +485,9 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   son `ItemList` et son JSON-LD se construisent d'ici : le simulateur en carte, en tête, puis
   une ligne par outil en ligne dans son groupe (ordre : « Coter et facturer », « Contrats et
   démarches », « Cotisations et impôts », « Revenus et carrière » ; un groupe sans outil en
-  ligne ne s'affiche pas). L'`id` fait le `data-ph` de la ligne (`outils_outil_<id>`) : il ne
+  ligne ne s'affiche pas). L'état de `cotations` suit la garde de publication (`ETAT_COTATIONS` :
+  en ligne, avec adresse et preuve calculée de `moteur.json`, seulement si `cotationsPubliees()` ;
+  sinon « en préparation » ; « 4 novodecies » compte de même). L'`id` fait le `data-ph` de la ligne (`outils_outil_<id>`) : il ne
   change pas, et un `id` retiré ne se réutilise pas. Un outil en ligne sans icône
   (`ICONES` de la page) arrête la construction.
 - **Preuves** (une par ligne) : calculées depuis les constantes et les données
@@ -554,17 +558,23 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   la page, jamais celle d'un build ; le changement de l'en-tête ne touche le `lastmod` d'aucune
   page.
 
-## Les cotations (§ 9.ir)
+## Les cotations (§ 9.ir, § 9.iu)
 
-La base sourcée et le moteur de l'outil de cotations de médecine générale (plan 1 de trois ; conception :
-`docs/superpowers/specs/2026-12-07-cotations-design.md`, plan : `docs/superpowers/plans/2026-12-07-cotations-base.md`).
-Aucune page ne l'importe encore (le plan 2 fera l'assistant, `/outils/cotations` et les pages d'actes).
-**Aucune page n'importe ni n'affiche `src/data/cotations/` avant que le propriétaire ait validé les 56 cas
-courants (arrêt B, feuille `docs/cotations/validation-cas-courants.html`) et que MIGRATION.md § 9.ir le
-note**. La garde (plan 2, tâche 2) : `cotationsPubliees()` (`src/lib/cotations/publication.ts`) vaut
+L'outil de cotations de médecine générale (conception : `docs/superpowers/specs/2026-12-07-cotations-design.md`).
+Plan 1 (§ 9.ir, `docs/superpowers/plans/2026-12-07-cotations-base.md`) : la base sourcée et le moteur. Plan 2
+(§ 9.iu, `docs/superpowers/plans/2026-12-13-cotations-assistant.md`) : l'assistant « Ma consultation », le
+moyeu `/outils/cotations` et six pages d'actes, construits mais pas publiés. Plan 3 : menu (pas avant le
+6 janvier 2027), fils d'Ariane des outils existants (une semaine après le lancement), liens des articles.
+**Aucune page publiée n'importe ni n'affiche `src/data/cotations/` avant que le propriétaire ait validé les
+56 cas courants (arrêt B, feuille `docs/cotations/validation-cas-courants.html`) et que MIGRATION.md § 9.iu le
+note** (sa liste « Ce qui reste au propriétaire » se fait avant). La garde (plan 2, tâche 2) : `cotationsPubliees()` (`src/lib/cotations/publication.ts`) vaut
 `false` tant qu'un cas `courant` de `outils/cotations/cas/` n'a pas `valideParMedecin.le`, et tant qu'il y
 a moins de `COURANTS_MINIMUM` (56) cas courants (on en ajoute, on n'en retire jamais ; le nombre ne se
-baisse pas) ; seules les pages l'appellent, au build (`getStaticPaths`), jamais l'îlot. `COTATIONS_APERCU=1`
+baisse pas, et se relève à la main quand on en ajoute) ; seul le build l'appelle (`getStaticPaths` des
+pages, `astro.config.mjs`, `outils.ts`, `partage-pages.ts`, `llms.txt.ts`), jamais l'îlot. Astro met l'îlot en
+paquet même quand aucune page ne se construit : garde fermée, le greffon de Vite `gardeDeLaBase(publiees)`
+(`astro.config.mjs`, `vite.plugins`) sert à l'import de `moteur.json` une base vide et de `releves.json` `{}` ;
+il en sort une feuille orpheline (`Assistant.*.css`) sans donnée, attendue. `COTATIONS_APERCU=1`
 dans l'environnement du build l'ouvre pour une page de travail (`COTATIONS_APERCU=1 npm run build`, puis
 `COTATIONS_APERCU=1 node scripts/verify-site.mjs`) ; jamais sur Vercel. Le contrôle « cotations :
 publication » de `verify-site.mjs` (`refusDePublication`, essayé dans
@@ -623,8 +633,60 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
   un écart) ne bouge pas la date et ne demande pas de réassembler, et tant qu'elle est en attente les
   entrées suivantes restent à `false` ; `controle-sources.mjs` échoue au-delà de 35 jours. Du nouveau : rien n'est changé
   seul, le propriétaire fournit les documents d'ameli (ameli refuse les téléchargements automatiques).
-- **Poids** : `base.ts` fait 3,7 Mo (164 Ko compressé) ; `moteur.json` 1,4 Mo (72 Ko en gzip -9),
-  `releves.json` 371 Ko (41 Ko), au 13 décembre 2026 ; le plan 2 mesure l'îlot avant de la charger.
+- **Poids** : `base.ts` fait 3,7 Mo (164 Ko compressé) ; `moteur.json` 1,4 Mo (72 Ko en gzip -9, plafond
+  100 Ko), `releves.json` 371 Ko (41 Ko), au 13 décembre 2026. Îlot : 84 Ko compressé, 233 Ko pour la page.
+- **Couche sans écran** (TypeScript pur, `node --test`) : `etat.ts` (réponses ↔ adresse : seulement les
+  réponses valides qui diffèrent du défaut ; une clé inconnue, une option renommée, une date fausse
+  s'ignorent ; la date du jour ne s'écrit pas ; `jour` s'écrit quand le lien a sa date et un autre jour que
+  celui de la date ; « Patient suivant » garde les huit clés de `CONTEXTE` ; `SECTEUR_RETENU`, la clé de
+  `localStorage`) ; `dates.ts` (fériés par Pâques, `jourDeLaDate`, `signalDuJour`, `signauxDeDate` :
+  « après la dernière vérification » au-delà de `verifieLe` + `MARGE_DE_VERIFICATION` (35 j), « valeur
+  annoncée » pour un acte daté de sa date ou après) ; `presentation.ts` (`presenter` : états `cotation`,
+  `alternatives`, `a-completer`, `coche-un-seul`, `rien-de-plus`, `hors-champ`, jamais une zone vide ;
+  rappels par `PREFIXES_RAPPEL` (sept familles qui ne changent pas la ligne ; un point contesté ou une
+  condition de code reste une question, garde de test sur `LECTURES_RELUES`), `PREFIXES_COCHE_UN_SEUL` ;
+  « Ne pas ajouter » coupé à `NE_PAS_AJOUTER_MAX` (3), actes d'abord, entier en `rien-de-plus` ; texte
+  copié, le M aussi sur la ligne de son acte ; annonce) ; `nombres.ts` (`nombreCotation` : les montants
+  sans `Intl`, égaux à `nombreFr` ; le premier `toLocaleString` coûtait 43 ms à l'hydratation).
+- **L'îlot** (`src/components/cotations/`, `client:visible`, feuille `src/styles/cotations.css`, classes
+  `co-*`, sans utilitaire : `src/components/cotations/**`, `src/pages/outils/cotations/**` et
+  `src/pages/outils/?cotations?.astro` sont exclus du `content` de Tailwind, comme `src/data/cotations/**`
+  et `src/lib/cotations/test/**`). Rendu du build : réponses par défaut à `dateDuRendu` (G) ; au montage la
+  date du jour, le secteur retenu, l'adresse (moyeu seulement ; une page d'acte passe `preRempli` et
+  `pageActe`). Jamais de majoration tirée de l'horloge : `jour` n'est tiré de la date que si le médecin
+  (ou le lien) l'a donnée ; jour et nuit d'aujourd'hui sont des pastilles hors du flux posées sur l'option
+  (CLS 0). Calcul derrière `useDeferredValue`. Zone du résultat `ph-sensitive`, choix `ph-no-capture`,
+  aucun montant dans un attribut, aucun âge ni relation ni montant dans un événement ; chaque contrôle a un
+  `data-ph="cotations_*"`. Pas de jaune. À partir de 960 px, résultat collé à `top: 100px`,
+  `max-height: calc(100vh - 188px)` (88 px pour la bulle) ; au téléphone, barre fixe à 72 px du bord droit,
+  cachée sous la bannière, le tiroir et un champ qui a le focus. Bloc `ssr` comme les autres outils.
+- **Le moyeu** : `src/pages/outils/[cotations].astro` (ce nom pour que sa feuille sorte en
+  `_cotations_.*.css`), textes `src/data/cotations/moyeu.ts` (`TABLEAU` : 81 conditions, chacune avec ses
+  relevés ; `refusDuMoyeu` arrête la construction si un code n'a pas sa ligne ou un relevé manque ;
+  `PAGES_D_ACTES`, `RELU_PAR` = `null` jusqu'à l'accord écrit du propriétaire), fonctions
+  `src/lib/cotations/moyeu.ts`. Relevés servis par `src/pages/outils/cotations/[releves].json.ts` (une route
+  à paramètre, pour ne se construire que garde ouverte). Tableau : `content-visibility: auto` par groupe,
+  rendu entier dès qu'une ancre est visée (`.co-page:has(:target) .co-groupe`) et à l'impression ; ne pas
+  retirer l'un sans l'autre (`#code-deqp003` arrivait 3 000 px trop haut). `COTATIONS_LAST_UPDATED_ISO`
+  (`pages-lastmod.ts`, hors de `STATIC_LASTMOD`) : quand une valeur affichée ou un texte change.
+- **Les pages d'actes** : `src/pages/outils/cotations/[acte].astro`, textes `src/data/cotations/pages.ts`
+  (`PAGES_ACTES`, aucun montant écrit), fonctions `src/lib/cotations/pages.ts` (`refusDesPages` arrête la
+  construction : relevé absent, réponse d'exemple invalide, exemple qui n'est pas une cotation complète en
+  S1 et S2…). Chaque montant affiché porte `data-cotations-exemple` (l'adresse `versAdresse` de ses
+  réponses, date et secteur compris) ; exemples datés du jour de la construction. `lastmod` :
+  `lastmodDeLaPage`.
+- **Contrôles de `verify-site.mjs`** : « cotations : publication » (plus haut) ; garde ouverte, ceux du
+  moyeu et des pages (construites, `lastmod` et `dateModified`, `lastReviewed` = `verifieLe`, pas de
+  `reviewedBy`, chaque code en `DefinedTerm`, ni note, ni `Product` ou `Offer`, pas de `btn-brand` dans le
+  `<main>`, une ligne dans `llms.txt`) et « cotations : exemples » (`refusDesExemples` : chaque montant
+  recoté par le moteur au centime, secteur affiché = secteur des réponses, aucun montant sans attribut).
+  `PLANCHER_FAQ` monte du moyeu et des pages garde ouverte. Vérifier les deux : build et `verify-site.mjs`
+  sans la variable, puis avec `COTATIONS_APERCU=1` (laisser `dist/` sans).
+- **Moteur et caches** : `analyser` garde par tableau de règles (`WeakMap`) les questions lues et les règles
+  en vigueur par date ; il suppose une base immuable (ne jamais modifier un tableau de règles après un
+  appel). L'oracle `src/lib/cotations/test/oracle-moteur.json` (2 414 jeux, empreinte de toute la sortie)
+  échoue au premier changement de sortie ; changement voulu : `node src/lib/cotations/test/oracle.ts
+  --ecrire`, puis LIRE LE DIFF.
 
 ## Blog
 
@@ -1189,6 +1251,14 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
 - **PostHog** (`src/components/PostHog.astro`) : clé projet
   `phc_x3JYWa7EjhuuwVVBLyks74ud58ZmUppaC666QkmTUXox`, proxy first-party
   `https://t.hippodoc.fr`, persistance `memory` → `localStorage+cookie` après consentement.
+- **Cotations** (§ 9.iu) : sous `/outils/cotations`, l'adresse porte les réponses du médecin (âge,
+  relation). `caviarderEvenement` (`src/lib/caviardage-url.ts`, `before_send`) passe par `caviarderUrl`
+  TOUTE propriété dont la valeur est une adresse http(s) (premier niveau, `$set`, `$set_once` ;
+  `$session_entry_*` compris) : requête et fragment coupés sous `/outils/cotations`, jetons de connexion
+  partout ; une adresse sans rien à retirer ressort identique au caractère près (séries continues). Le
+  `scrub()` du script des tiers fait de même, et `horsMesure()` n'y charge ni gtag.js ni le pixel sur ces
+  pages (test `caviardage-url.test.ts`, qui exécute le script extrait du fichier). Crisp, ouvert par
+  « Signaler une erreur », reçoit l'adresse entière : accepté.
 - **Instrumentation** : attributs `data-ph="landing_*"` (autocapture) et `data-track-*`
   sur les CTA — suivre la convention de nommage de la SPA source pour ne pas casser les
   insights PostHog existants.
