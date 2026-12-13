@@ -13,6 +13,7 @@ import blogMeta from './src/generated/blog-meta.json' with { type: 'json' };
 import { STATIC_LASTMOD } from './src/lib/pages-lastmod.ts';
 import { themePath } from './src/lib/blog-themes.ts';
 import { CONSEILS_LICENCE } from './src/data/licenceConseils.ts';
+import { cotationsPubliees, gardeDeLaBase } from './src/lib/cotations/publication.ts';
 import { readdirSync, readFileSync } from 'node:fs';
 import pkg from './package.json' with { type: 'json' };
 
@@ -120,6 +121,10 @@ export default defineConfig({
          qui en contiennent (`:is(…)`), ce qui change leur poids. */
       cssTarget: ['safari16.4', 'ios16.4', 'chrome111', 'edge111', 'firefox121'],
     },
+    /* Cotations (CLAUDE.md, « Les cotations ») : tant que la garde de publication est fermée, l'îlot de
+       l'assistant, qu'Astro met en paquet même quand sa page ne se construit pas, reçoit une base vide
+       (src/lib/cotations/publication.ts, `gardeDeLaBase`). */
+    plugins: [gardeDeLaBase(cotationsPubliees())],
     define: {
       // Injecté au build et joint à chaque événement `landing_*` (propriété
       // `app_version` de l'historique PostHog). Passe par `define` plutôt qu'un

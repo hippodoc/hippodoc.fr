@@ -94,6 +94,27 @@ export function refusDePublication({ publiees, sitemap, fichiers }: { publiees: 
 
 // ——— La base ne sort pas dans le build tant que la garde est fermée ———
 
+/**
+ * Le greffon de Vite de `astro.config.mjs` (tâche 5). Astro met en paquet l'îlot d'une page même quand
+ * cette page ne se construit pas (`getStaticPaths` vide : garde fermée) : sans lui, `moteur.json` sortait
+ * dans `dist/_astro/` (constaté sur un essai, refusé par `refusDeTraces`). Garde fermée, l'import des deux
+ * fichiers de la base coupée en deux (`src/data/cotations/moteur.json`, `releves.json`) reçoit une base
+ * vide, qu'aucune page construite ne rend ; garde ouverte, rien ne change.
+ */
+export function gardeDeLaBase(publiees: boolean): { name: string; enforce: 'pre'; load: (id: string) => string | null } {
+  return {
+    name: 'cotations-garde-de-la-base',
+    enforce: 'pre',
+    load(id: string) {
+      if (publiees) return null;
+      const chemin = id.split('?')[0].split('\\').join('/');
+      if (chemin.endsWith('/src/data/cotations/moteur.json')) return JSON.stringify({ verifieLe: '', questions: [], codes: [], regles: [] });
+      if (chemin.endsWith('/src/data/cotations/releves.json')) return '{}';
+      return null;
+    },
+  };
+}
+
 export interface Marqueur { nom: string; motif: RegExp }
 
 const echapper = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  COURANTS_MINIMUM, cotationsPubliees, etatDesCas, marqueursDeLaBase, MESSAGE_PUBLICATION, refusDeTraces, refusDePublication, refusDuCompte, textesDeDist,
+  COURANTS_MINIMUM, cotationsPubliees, etatDesCas, gardeDeLaBase, marqueursDeLaBase, MESSAGE_PUBLICATION, refusDeTraces, refusDePublication, refusDuCompte, textesDeDist,
 } from '../publication.ts';
 
 const cas = (id: string, courant: boolean, valide: string | null) => ({
@@ -214,4 +214,24 @@ test('verify-site : la base échappée dans un JSON.parse("…") (forme de Vite 
 
 test('verify-site : le dist/ du dernier build ne porte pas la base', { skip: !existsSync('dist/index.html') && 'pas de build' }, () => {
   assert.deepEqual(refusDeTraces({ publiees: false, fichiers: textesDeDist('dist'), marqueurs: MARQUEURS }), []);
+});
+
+test('garde fermée : l\'îlot reçoit une base vide à la construction, la vraie quand la garde est ouverte', () => {
+  const fermee = gardeDeLaBase(false);
+  const ouverte = gardeDeLaBase(true);
+  const moteur = '/depot/src/data/cotations/moteur.json';
+  const releves = '/depot/src/data/cotations/releves.json';
+  // Garde fermée : les deux fichiers sont remplacés, jamais un autre.
+  assert.deepEqual(JSON.parse(String(fermee.load(moteur))), { verifieLe: '', questions: [], codes: [], regles: [] });
+  assert.deepEqual(JSON.parse(String(fermee.load(`${releves}?import`))), {});
+  assert.equal(fermee.load('/depot/src/data/cotations/base.ts'), null);
+  assert.equal(fermee.load('/depot/src/data/autre/moteur.json'), null);
+  assert.equal(fermee.load('C:\\depot\\src\\data\\cotations\\moteur.json'), fermee.load(moteur));
+  // Garde ouverte : rien n'est remplacé.
+  assert.equal(ouverte.load(moteur), null);
+  assert.equal(ouverte.load(releves), null);
+  // Les marqueurs de la base ne sont pas dans la base vide.
+  for (const texte of [fermee.load(moteur), fermee.load(releves)]) {
+    assert.equal(marqueursDeLaBase(MOTEUR, RELEVES).some((m) => m.motif.test(String(texte))), false);
+  }
 });

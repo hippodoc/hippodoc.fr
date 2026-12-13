@@ -1,0 +1,134 @@
+/**
+ * Cotations (plan 2, tâche 5) : ce que l'îlot « Ma consultation » calcule sans dessiner (`assistant.ts`) :
+ * les réponses au montage (adresse, réponses d'une page d'acte, secteur retenu, date du jour, jour tiré de
+ * la date), la date changée, la suggestion de nuit (jamais appliquée seule), la recherche d'un acte, les
+ * trois groupes de questions et ce que l'événement `cotations_contexte` emporte.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { coter, questionsUtiles } from '../moteur.ts';
+import {
+  ACTES_FREQUENTS, chercherActes, codesDesActes, contexteMesure, groupesDeQuestions, heureEnClair, jourDeLaDate, reponsesAuMontage,
+  avecDate, suggestionDeNuit, trancheDeLHeure, valeurAffichee,
+} from '../assistant.ts';
+import { SYNONYMES } from '../../../data/cotations/synonymes.ts';
+import type { Base } from '../types.ts';
+
+const MOTEUR: Omit<Base, 'releves'> = JSON.parse(readFileSync('src/data/cotations/moteur.json', 'utf8'));
+const BASE = MOTEUR as Base;
+
+test('montage : la date du jour, le jour tiré de la date, rien d\'autre', () => {
+  // Lundi 14 décembre 2026 : jour ouvré, rien ne s'ajoute aux défauts.
+  const lundi = reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-14' });
+  assert.deepEqual(lundi, { reponses: { dateActe: '2026-12-14', jour: 'ouvre' }, jourDonne: false });
+  assert.equal(coter(BASE, lundi.reponses).lignes.map((l) => l.code).join(' '), 'G');
+  // Un samedi : le matin, qui n'ajoute rien ; un dimanche ou un jour férié : la date le dit.
+  assert.equal(reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-12' }).reponses.jour, 'samedi-matin');
+  assert.equal(reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-13' }).reponses.jour, 'dimanche-ferie');
+  assert.equal(reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-25' }).reponses.jour, 'dimanche-ferie');
+});
+
+test('montage : l\'adresse l\'emporte sur les réponses de la page, le jour donné n\'est pas récrit', () => {
+  const m = reponsesAuMontage({
+    base: MOTEUR, aujourdhui: '2026-12-14', preRempli: { actes: ['ecg'], lieu: 'cabinet' },
+    adresse: '?dateActe=2026-12-14&jour=pont&lieu=domicile&age=99',
+  });
+  // Un lundi, mais « pont » donné : il reste (la date ne dit pas le pont).
+  assert.deepEqual(m, { reponses: { actes: ['ecg'], lieu: 'domicile', dateActe: '2026-12-14', jour: 'pont' }, jourDonne: true });
+  // « du lundi au vendredi » est le défaut : l'adresse ne le porte pas, et le jour suit la date (un
+  // dimanche partagé avec « du lundi au vendredi », que le signal aurait dit faux, arrive en dimanche).
+  assert.equal(reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-14', adresse: '?dateActe=2026-12-13&jour=ouvre' }).reponses.jour, 'dimanche-ferie');
+  // Sans jour dans l'adresse : tiré de sa date.
+  const d = reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-14', adresse: '?dateActe=2026-12-13' });
+  assert.deepEqual(d, { reponses: { dateActe: '2026-12-13', jour: 'dimanche-ferie' }, jourDonne: false });
+  // Une date de la page invalide : la date du jour.
+  const p = reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-14', preRempli: { dateActe: '2026-02-30' } });
+  assert.equal(p.reponses.dateActe, '2026-12-14');
+});
+
+test('montage : le secteur retenu sur l\'appareil, s\'il est valide et que rien d\'autre ne le donne', () => {
+  assert.equal(reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-14', secteurRetenu: 's1' }).reponses.secteur, 's1');
+  assert.equal(reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-14', secteurRetenu: 's3' }).reponses.secteur, undefined);
+  assert.equal(reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-14', secteurRetenu: null }).reponses.secteur, undefined);
+  const a = reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-14', secteurRetenu: 's1', adresse: '?secteur=s2' });
+  // « s2 » est le défaut : l'adresse ne le porte pas, le secteur retenu vaut.
+  assert.equal(a.reponses.secteur, 's1');
+  const b = reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-14', secteurRetenu: 's2', preRempli: { secteur: 's1' } });
+  assert.equal(b.reponses.secteur, 's1');
+});
+
+test('date changée : le jour suit la date tant qu\'il n\'a pas été donné', () => {
+  assert.deepEqual(avecDate({ dateActe: '2026-12-14', jour: 'ouvre', age: '0-5' }, '2026-12-13', false), { dateActe: '2026-12-13', jour: 'dimanche-ferie', age: '0-5' });
+  assert.deepEqual(avecDate({ dateActe: '2026-12-14', jour: 'pont' }, '2026-12-13', true), { dateActe: '2026-12-13', jour: 'pont' });
+  // Une date effacée : le jour ne bouge pas (le moteur réclame la date).
+  assert.deepEqual(avecDate({ dateActe: '2026-12-13', jour: 'dimanche-ferie' }, '', false), { dateActe: '', jour: 'dimanche-ferie' });
+  assert.equal(jourDeLaDate('2026-12-14'), 'ouvre');
+  assert.equal(jourDeLaDate('2026-12-12'), 'samedi-matin');
+  assert.equal(jourDeLaDate('pas une date'), 'ouvre');
+});
+
+test('heure : les tranches de la base', () => {
+  const cas: [number, number, string][] = [[8, 0, 'jour'], [18, 59, 'jour'], [19, 0, '19-20'], [20, 30, '20-21'], [21, 0, '21-24'], [23, 59, '21-24'], [0, 0, '0-6'], [5, 59, '0-6'], [6, 0, '6-8'], [7, 59, '6-8']];
+  for (const [h, m, t] of cas) assert.equal(trancheDeLHeure(h, m), t, `${h}:${m}`);
+  const heure = MOTEUR.questions.find((q) => q.id === 'heure');
+  for (const [, , t] of cas) assert.ok(heure?.options?.some((o) => o.valeur === t), t);
+  assert.equal(heureEnClair(23, 40), '23 h 40');
+  assert.equal(heureEnClair(0, 5), '0 h 05');
+});
+
+test('nuit : une suggestion d\'un appui, jamais une réponse', () => {
+  const r = { dateActe: '2026-12-14' };
+  const s = suggestionDeNuit({ heures: 23, minutes: 40 }, r, '2026-12-14', true);
+  assert.deepEqual(s, { tranche: '21-24', texte: 'Il est 23 h 40 : nuit ?' });
+  assert.deepEqual(suggestionDeNuit({ heures: 19, minutes: 5 }, r, '2026-12-14', true), { tranche: '19-20', texte: 'Il est 19 h 05 : de 19 h à 20 h ?' });
+  assert.equal(suggestionDeNuit({ heures: 10, minutes: 0 }, r, '2026-12-14', true), null);
+  // Acte d'un autre jour, heure déjà répondue, question cachée : rien.
+  assert.equal(suggestionDeNuit({ heures: 23, minutes: 40 }, { dateActe: '2026-12-13' }, '2026-12-14', true), null);
+  assert.equal(suggestionDeNuit({ heures: 23, minutes: 40 }, { ...r, heure: 'jour' }, '2026-12-14', true), null);
+  assert.equal(suggestionDeNuit({ heures: 23, minutes: 40 }, r, '2026-12-14', false), null);
+  // Les réponses ne changent pas : le moteur cote toujours G sans majoration.
+  assert.equal(coter(BASE, r).lignes.map((l) => l.code).join(' '), 'G');
+});
+
+test('actes : les huit pastilles existent dans la base, la recherche lit libellés, synonymes et codes', () => {
+  const actes = MOTEUR.questions.find((q) => q.id === 'actes');
+  const valeurs = new Set(actes?.options?.map((o) => o.valeur));
+  assert.equal(ACTES_FREQUENTS.length, 8);
+  for (const a of ACTES_FREQUENTS) assert.ok(valeurs.has(a.valeur), a.valeur);
+  for (const id of Object.keys(SYNONYMES)) assert.ok(valeurs.has(id), `synonyme d'un acte inconnu : ${id}`);
+  const codes = codesDesActes(MOTEUR);
+  assert.deepEqual(codes.ecg, ['DEQP003']);
+  // Majorations et indemnités ne désignent pas un acte (MD, IK : une visite longue, pas que).
+  assert.ok(!codes['visite-longue'].includes('IK') && codes['visite-longue'].includes('VL'));
+  assert.deepEqual(chercherActes(MOTEUR, 'deqp'), ['ecg']);
+  assert.deepEqual(chercherActes(MOTEUR, 'Sterilet'), ['diu']);
+  assert.deepEqual(chercherActes(MOTEUR, 'electrocardio'), ['ecg']);
+  assert.ok(chercherActes(MOTEUR, 'MDPH').includes('dossier'));
+  assert.ok(chercherActes(MOTEUR, 'téléexpertise').length === 2);
+  assert.deepEqual(chercherActes(MOTEUR, ''), []);
+  assert.deepEqual(chercherActes(MOTEUR, '   '), []);
+  assert.deepEqual(chercherActes(MOTEUR, 'zzzz'), []);
+  // Plusieurs mots : tous doivent se trouver.
+  assert.deepEqual(chercherActes(MOTEUR, 'visite palliatifs'), ['soins-palliatifs']);
+});
+
+test('groupes : contexte, patient, actes, dans l\'ordre de la base, sans rien perdre', () => {
+  const q = questionsUtiles(BASE, { dateActe: '2026-12-14', actes: ['suture'], lieu: 'domicile' });
+  const g = groupesDeQuestions(q);
+  assert.deepEqual([...g.contexte, ...g.patient, ...g.actes].map((x) => x.id), q.map((x) => x.id));
+  assert.equal(g.patient[0]?.id, 'age');
+  assert.equal(g.actes[0]?.id, 'actes');
+  assert.ok(g.contexte.some((x) => x.id === 'lieu'));
+});
+
+test('valeur affichée et mesure du contexte : jamais l\'âge, jamais la relation', () => {
+  const age = MOTEUR.questions.find((q) => q.id === 'age');
+  const relation = MOTEUR.questions.find((q) => q.id === 'relation');
+  assert.ok(age && relation);
+  assert.equal(valeurAffichee(age, {}), '26-79');
+  assert.equal(valeurAffichee(age, { age: '99' }), '26-79');
+  assert.equal(valeurAffichee(relation, {}), undefined); // « à préciser » : aucun choix coché
+  const m = contexteMesure(MOTEUR, { lieu: 'domicile', garde: true, age: '0-5', relation: 'mt' });
+  assert.deepEqual(m, { lieu: 'domicile', jour: 'ouvre', heure: 'jour', garde: true });
+});

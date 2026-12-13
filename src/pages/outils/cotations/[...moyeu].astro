@@ -1,0 +1,70 @@
+---
+/**
+ * Cotations : le moyeu `/outils/cotations` (plan 2). Tâche 5 : une page de travail réduite à l'assistant
+ * « Ma consultation » (ciel court, fil d'Ariane, titre, l'îlot) ; la tâche 6 la complète (tableau des
+ * actes, « Ce qui a changé », « Comment on vérifie », FAQ, JSON-LD, registre).
+ *
+ * Construite seulement quand la garde de publication est ouverte (`cotationsPubliees()`, CLAUDE.md « Les
+ * cotations ») : sinon `getStaticPaths` ne rend rien, et l'îlot, qu'Astro met quand même en paquet, reçoit
+ * une base vide (`gardeDeLaBase`, astro.config.mjs).
+ *
+ * L'adresse du moyeu porte les réponses (un cas envoyé à un confrère). Le HTML du build montre les
+ * réponses par défaut (G) : quand l'adresse porte des réponses, le petit script en ligne qui suit l'îlot
+ * pose `data-lien` sur son hôte avant le premier affichage, et cotations.css montre « Lecture de ton
+ * lien… » à la place du résultat jusqu'à l'hydratation (jamais une mauvaise réponse le temps du chargement).
+ */
+import '@/styles/cotations.css';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Assistant from '@/components/cotations/Assistant.tsx';
+import moteur from '@/data/cotations/moteur.json';
+import { cotationsPubliees } from '@/lib/cotations/publication';
+
+export function getStaticPaths() {
+  return cotationsPubliees() ? [{ params: { moyeu: undefined } }] : [];
+}
+
+const title = 'Cotations en médecine générale : codes et tarifs 2026';
+const description =
+  "Ta consultation en trois appuis : les codes NGAP et CCAM, leur montant, ce qu'il ne faut pas ajouter et le texte de chaque règle. Gratuit, sans compte.";
+const path = '/outils/cotations';
+/* La date de la construction : celle que montre le HTML du build, remplacée par la date du jour au montage. */
+const dateDuRendu = new Date().toISOString().slice(0, 10);
+/* Les identifiants des questions, pour le script qui reconnaît une adresse porteuse de réponses. */
+const idsDesQuestions = JSON.stringify((moteur as { questions: { id: string }[] }).questions.map((q) => q.id));
+---
+
+<BaseLayout {title} {description} {path} bodyClass="da-fond">
+  <Fragment slot="head">
+    <meta name="theme-color" content="#C9DEFF" />
+  </Fragment>
+  <Header />
+  <main class="co-page">
+    <section class="co-tete da-bloc">
+      <div class="wrap">
+        <nav aria-label="Fil d'Ariane" class="co-fil">
+          <ol role="list">
+            <li><a href="/" data-ph="cotations_fil_accueil">Accueil</a></li>
+            <li aria-hidden="true">›</li>
+            <li><a href="/outils" data-ph="cotations_fil_outils">Outils gratuits</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page">Cotations</li>
+          </ol>
+        </nav>
+        <h1 class="aff co-h1">Cotations en médecine générale</h1>
+        <div class="co-hote" id="co-hote">
+          <Assistant client:visible dateDuRendu={dateDuRendu} />
+        </div>
+        <script is:inline define:vars={{ idsDesQuestions }}>
+          (function () {
+            var p = new URLSearchParams(location.search);
+            var ids = JSON.parse(idsDesQuestions);
+            for (var i = 0; i < ids.length; i++) if (p.has(ids[i])) return document.getElementById('co-hote').setAttribute('data-lien', '');
+          })();
+        </script>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
