@@ -27,6 +27,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { assembler, aujourdhuiAParis } from './assembler.mjs';
+import { DOCUMENT as PAGE_DES_TARIFS, ecartsDeCouverture } from './couverture-codes.mjs';
 import { estDate } from '../../src/lib/cotations/moteur.ts';
 
 /** Au-delà, le contrôle mensuel (le 3 de chaque mois) a manqué un passage. */
@@ -98,6 +99,25 @@ export async function controler({ dossier, base, le }) {
     }
   } finally {
     rmSync(tmp, { recursive: true, force: true });
+  }
+
+  // 3 bis. La couverture (plan 3, tâche 2) : la liste des codes de la page des tarifs est celle du PDF du
+  // registre, et chaque code a un verdict dans couverture.md. Une nouvelle page des tarifs rangée au registre
+  // change l'empreinte : relancer couverture-codes.mjs, puis donner un verdict à chaque code nouveau.
+  const cheminCodes = join(dossier, 'couverture-codes.json');
+  const cheminCouverture = join(dossier, 'couverture.md');
+  if (existsSync(cheminCodes) && existsSync(cheminCouverture)) {
+    const liste = lireJson(cheminCodes);
+    const page = registre.find((d) => d.id === PAGE_DES_TARIFS);
+    if (!page || liste.empreinte !== page.empreinte) {
+      ecarts.push(
+        `couverture : la liste des codes (couverture-codes.json) n'est pas tirée de la page des tarifs du registre (${g(PAGE_DES_TARIFS)}) : node outils/cotations/couverture-codes.mjs, puis un verdict pour chaque code nouveau dans couverture.md, à inscrire au journal (controle-mensuel.md, § 3 ter)`,
+      );
+    } else if (ecrite !== null) {
+      for (const e of ecartsDeCouverture({ codes: liste.codes, md: readFileSync(cheminCouverture, 'utf8'), codesDeLaBase: ecrite.codes.map((c) => c.code) })) {
+        ecarts.push(`${e} : à inscrire au journal, verdict à donner d'après le texte (controle-mensuel.md, § 3 ter)`);
+      }
+    }
   }
 
   // 4. Le journal des contrôles, et la saison du comité d'alerte.
