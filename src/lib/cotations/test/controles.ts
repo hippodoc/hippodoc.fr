@@ -205,8 +205,7 @@ function apparaitQuand(base: Base): Record<string, (e: Eff) => boolean> {
     urgence: (e) => CD(e) && e.garde === false && e.adresse === 'non' && (nuit(e) || e.jour === 'dimanche-ferie'),
     justifiee: (e) => e.lieu === 'domicile' && ((e.garde === false && ['premier', 'etablissement'].includes(e.rangDomicile as string)) || (e.garde === true && e.rangDomicile === 'premier')),
     mu: (e) => e.lieu === 'domicile' && e.rangDomicile === 'premier' && e.garde === false && e.adresse !== 'sas' && ['ouvre', 'samedi-matin'].includes(e.jour as string) && ['jour', '19-20'].includes(e.heure as string),
-    // Plan 3, tâche 1 : plus en garde sans visite justifiée (les IK n'y sont pas ajoutées, la zone n'y change rien).
-    zoneMontagne: (e) => e.lieu === 'domicile' && (e.justifiee === true || (e.rangDomicile === 'premier' && e.mu === true)),
+    zoneMontagne: (e) => e.lieu === 'domicile' && (e.justifiee === true || (e.rangDomicile === 'premier' && (e.mu === true || e.garde === true))),
     appel19h7h: (e) => nuit(e) && e.garde === false && (e.urgence === true || e.justifiee === true),
     adresseParMt: (e) => e.relation === 'autre-mt' && e.adresse === 'non',
     sollicite4j: (e) => ['autre-mt', 'sans-mt'].includes(e.relation as string) && e.garde === false && e.adresse !== 'sas' && ['ouvre', 'samedi-matin'].includes(e.jour as string) && ['jour', '19-20'].includes(e.heure as string),

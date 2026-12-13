@@ -107385,8 +107385,15 @@ export const BASE: Base = {
             "egal": false
           },
           {
+            "q": "zoneMontagne",
+            "dans": [
+              "aucun",
+              "un-seul"
+            ]
+          },
+          {
             "q": "distanceAller",
-            "plusDe": 1
+            "plusDe": 2
           }
         ]
       },
@@ -107717,6 +107724,120 @@ export const BASE: Base = {
         "ameli-ngap-p-19-art-13-c-mu-md",
         "ameli-ngap-p-24-art-14-urgence",
         "ameli-ngap-p-29-art-14-2-3"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ikm-garde-non-justifiee",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "samedi-aprem",
+                      "pont"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "memeAgglomeration",
+            "egal": false
+          },
+          {
+            "q": "zoneMontagne",
+            "dans": [
+              "un-seul",
+              "les-deux"
+            ]
+          },
+          {
+            "q": "distanceAller",
+            "plusDe": 1
+          }
+        ]
+      },
+      "code": "IKM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-90-91-art-22-3-non-cumul",
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-21-art-13-c-4"
       ]
     },
     {
@@ -116244,8 +116365,38 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "distanceAller",
-            "plusDe": 1
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "zoneMontagne",
+                    "dans": [
+                      "aucun",
+                      "un-seul"
+                    ]
+                  },
+                  {
+                    "q": "distanceAller",
+                    "plusDe": 2
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "zoneMontagne",
+                    "dans": [
+                      "un-seul",
+                      "les-deux"
+                    ]
+                  },
+                  {
+                    "q": "distanceAller",
+                    "plusDe": 1
+                  }
+                ]
+              }
+            ]
           }
         ]
       },

@@ -1301,6 +1301,43 @@
     }
   },
   {
+    "id": "p-ne-pas-ajouter-ikm-garde-non-justifiee",
+    "regle": "ne-pas-ajouter-ikm-garde-non-justifiee",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "garde": true,
+      "zoneMontagne": "un-seul",
+      "memeAgglomeration": false,
+      "distanceAller": 2
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "VRN",
+          "montant": 52.5
+        }
+      ],
+      "total": 82.5,
+      "nePasAjouter": [
+        "IKM",
+        "MDN",
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
     "id": "p-ne-pas-ajouter-ikm-un-seul-garde",
     "regle": "ne-pas-ajouter-ikm-un-seul-garde",
     "sens": "positif",

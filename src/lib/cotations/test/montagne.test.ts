@@ -24,8 +24,7 @@ test('soins palliatifs à domicile sans visite longue : le contexte de la visite
   assert.equal(questionsUtiles(BASE, r).some((q) => q.id === 'vlContexte'), false);
 });
 
-test('elle ne paraît plus où elle ne change rien : garde sans visite justifiée, SAS après 24 heures hors patient du médecin, acte hors champ', () => {
-  assert.equal(affichee({ ...VISITE, jour: 'ouvre', heure: '21-24', garde: true, justifiee: false, relation: 'mt' }), false);
+test('elle ne paraît plus où elle ne change rien : SAS après 24 heures hors patient du médecin, acte hors champ', () => {
   for (const relation of ['autre-mt', 'sans-mt', 'associe', 'choisit']) {
     assert.equal(affichee({ ...VISITE, jour: 'ouvre', heure: 'jour', garde: false, adresse: 'sas', sas24h: false, justifiee: true, relation }), false, relation);
   }
@@ -47,12 +46,20 @@ test('elle paraît où elle change la ligne, et la change : garde justifiée (IK
   }
 });
 
-test('garde sans visite justifiée : les IK en « Ne pas ajouter » et leur « ? », qui nomme l’IKM, sans la zone', () => {
-  const r = coter(BASE, { ...VISITE, jour: 'ouvre', heure: '21-24', garde: true, justifiee: false, relation: 'mt', memeAgglomeration: false, distanceAller: 12 });
+test('garde sans visite justifiée : la zone se demande (elle change la lecture A), IK au-delà de 2 km en plaine, IKM au-delà de 1 km en montagne, jamais sur la ligne', () => {
+  const garde: Reponses = { ...VISITE, jour: 'ouvre', heure: '21-24', garde: true, justifiee: false, relation: 'mt', memeAgglomeration: false };
+  assert.equal(affichee(garde), true);
+  const npa = (zoneMontagne: string, distanceAller: number) => coter(BASE, { ...garde, zoneMontagne, distanceAller }).nePasAjouter.map((n) => n.code).filter((c) => c.startsWith('IK'));
+  assert.deepEqual(npa('aucun', 2), [], '2 km en plaine : aucune lecture ne facture d’IK');
+  assert.deepEqual(npa('aucun', 3), ['IK']);
+  assert.deepEqual(npa('les-deux', 2), ['IKM']);
+  assert.deepEqual(npa('un-seul', 3), ['IK', 'IKM']);
+  const r = coter(BASE, { ...garde, zoneMontagne: 'aucun', distanceAller: 12 });
   assert.deepEqual(r.lignes.map((l) => l.code), ['VG', 'VRN']);
-  assert.ok(r.nePasAjouter.some((n) => n.code === 'IK'));
-  assert.ok(!r.nePasAjouter.some((n) => n.code === 'IKM'));
   assert.ok(r.aVerifier.some((v) => v.question.startsWith('Garde régulée, visite non justifiée') && v.question.includes('IKM quand ton cabinet et le domicile du patient sont tous deux en zone de montagne')));
+  assert.ok(!coter(BASE, { ...garde, zoneMontagne: 'aucun', distanceAller: 2 }).aVerifier.some((v) => v.question.startsWith('Garde régulée, visite non justifiée')));
+  // Le « ? » de l'IKM sur un trajet mixte ne vaut que pour une visite justifiée (« la ligne porte les IK de plaine »).
+  assert.ok(!coter(BASE, { ...garde, zoneMontagne: 'un-seul', distanceAller: 12 }).aVerifier.some((v) => v.question.startsWith('Un seul des deux en zone de montagne')));
 });
 
 test('le « ? » de la MD des visites adressées par le SAS nomme la MDM, en zone de montagne', () => {
