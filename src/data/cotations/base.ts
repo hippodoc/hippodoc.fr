@@ -9,7 +9,7 @@
 import type { Base } from '../../lib/cotations/types.ts';
 
 export const BASE: Base = {
-  "verifieLe": "2026-12-08",
+  "verifieLe": "2026-12-13",
   "questions": [
     {
       "id": "dateActe",

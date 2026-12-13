@@ -3,6 +3,7 @@
  * Cotations (MIGRATION.md § 9.ir) : l'assembleur. Il lit le registre des documents
  * (`sources/index.json`), les relevés mot pour mot (`releves/*.json`), les fiches (`fiches/*.json`),
  * les cas d'école (`cas/*.json`) et les cas de chemin (`cas-chemin/*.json`, écrits par `cas-chemin.mjs`),
+ * lit le journal des contrôles mensuels (`sources/controles.json`),
  * refuse tout ce qui ne se rattache pas à un document officiel
  * lu, puis écrit `src/data/cotations/base.ts`, que lit le moteur (`src/lib/cotations/moteur.ts`).
  * Même principe que la licence (`outils/licence-conseils/assembler.mjs`) : rien de ce que l'outil
@@ -34,6 +35,9 @@
  * - un cas n'exerce une règle que s'il est daté dans sa période, et une règle dont la condition ne
  *   lit rien (« toujours ») ne demande pas de cas négatif ;
  * - `verifieLe` est la date de relevé la plus récente parmi les relevés que la base cite.
+ * Tâche 8 : `verifieLe` est la plus récente des dates des relevés cités et des contrôles du journal
+ * (`sources/controles.json`) : un contrôle mensuel qui ne trouve rien la relève sans écrire de relevé.
+ * La base ne dépend toujours pas de la date du jour : seul le refus d'un contrôle daté d'avance la lit.
  * Tâche 4b (question « nombre », condition « plusDe », règle à quantité, « seul l'acte le plus élevé ») :
  * - l'abattement d'une quantité (`moins`) s'écrit en nombre entier dans un relevé de rang 1 à 3 de la
  *   règle, et un aller et retour y écrit « aller » et « retour » ;
@@ -105,6 +109,7 @@ const CLES = {
   attendu: ['statut', 'lignes', 'total', 'nePasAjouter', 'aVerifier', 'alternatives'],
   alternative: ['lignes', 'total', 'nePasAjouter', 'aVerifier'],
   ligneAttendue: ['code', 'montant'],
+  controle: ['le', 'journalOfficielJusquAu', 'resultat'],
   base: ['verifieLe', 'questions', 'codes', 'regles', 'releves'],
   releve: ['document', 'titreDocument', 'localisation', 'adresse', 'extrait', 'version'],
 };
@@ -680,6 +685,49 @@ function lireReleves(ctx) {
   }
 }
 
+// ——— 2 bis. Le journal des contrôles ———
+
+/** Aujourd'hui à Paris, AAAA-MM-JJ (l'assembleur n'est pas le moteur : il peut lire l'horloge). */
+export function aujourdhuiAParis(maintenant = new Date()) {
+  return new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(maintenant);
+}
+
+/**
+ * Le journal des contrôles mensuels (`sources/controles.json`, tâche 8 ; facultatif : un dossier
+ * d'essai peut ne pas en avoir) : une entrée par session, { le, journalOfficielJusquAu, resultat }.
+ * Refusés : une entrée mal formée, un contrôle daté après `aujourdhui`, un Journal officiel lu
+ * au-delà du jour du contrôle, des entrées hors de l'ordre chronologique (deux le même jour passent).
+ * Rend les dates `le` des contrôles acceptés.
+ */
+function lireControles(ctx, aujourdhui) {
+  const chemin = 'sources/controles.json';
+  if (!existsSync(join(ctx.dossier, chemin))) return [];
+  const { ok, valeur } = ctx.lire(chemin);
+  if (!ok) return [];
+  if (!Array.isArray(valeur)) {
+    ctx.signaler(`${chemin} : le journal des contrôles doit être une liste de { le, journalOfficielJusquAu, resultat }`);
+    return [];
+  }
+  const dates = [];
+  let precedent = null;
+  valeur.forEach((c, i) => {
+    const ou = ctx.lieu('contrôle', c, 'le', i + 1, chemin);
+    if (!estObjet(c)) return ctx.refus(ou, 'doit être un objet');
+    let bon = ctx.inconnus(c, CLES.controle, ou);
+    bon = ctx.champ(c, 'le', ou, estDate, 'une date AAAA-MM-JJ') && bon;
+    bon = ctx.champ(c, 'journalOfficielJusquAu', ou, estDate, 'une date AAAA-MM-JJ') && bon;
+    bon = ctx.texte(c, 'resultat', ou) && bon;
+    if (estDate(c.le) && c.le > aujourdhui) bon = ctx.refus(ou, `le ${c.le} est après aujourd'hui (${aujourdhui}) : un contrôle ne se date pas d'avance`);
+    if (estDate(c.le) && estDate(c.journalOfficielJusquAu) && c.journalOfficielJusquAu > c.le) {
+      bon = ctx.refus(ou, `journalOfficielJusquAu (${c.journalOfficielJusquAu}) après le jour du contrôle (${c.le}) : le Journal officiel ne se lit pas d'avance`);
+    }
+    if (estDate(c.le) && precedent !== null && c.le < precedent) bon = ctx.refus(ou, `hors de l'ordre chronologique (il suit le contrôle du ${precedent})`);
+    if (estDate(c.le)) precedent = precedent === null || c.le > precedent ? c.le : precedent;
+    if (bon) dates.push(c.le);
+  });
+  return dates;
+}
+
 // ——— 3. Les fiches ———
 
 /** Chaque élément des fiches : { valeur, fichier, rang (dans sa liste), valide (après contrôle) }. */
@@ -1082,9 +1130,10 @@ function verifierPlusEleve(ctx, reglesValides, codesValides) {
  * Questions dans l'ordre des fiches (l'ordre d'affichage), codes par nomenclature, nature puis code
  * (l'ordre des lignes), tarifs par secteur, date et statut, règles par identifiant (le moteur ne
  * dépend pas de leur ordre) ; puis les relevés que la base cite (questions, codes, tarifs, règles ;
- * pas les cas), par identifiant, et la date de vérification : celle du plus récent d'entre eux.
+ * pas les cas), par identifiant, et la date de vérification : la plus récente de leurs dates de relevé
+ * et des dates des contrôles du journal (`controles`).
  */
-function construireBase(ctx, { questions, codes }, reglesValides) {
+function construireBase(ctx, { questions, codes }, reglesValides, controles = []) {
   const cites = new Set();
   const citer = (x) => x.sources.forEach((s) => cites.add(s));
   const brute = {
@@ -1121,7 +1170,7 @@ function construireBase(ctx, { questions, codes }, reglesValides) {
       return [id, ranger({ ...r, titreDocument: ctx.registre.get(r.document)?.titre, adresse: r.adresse ?? null }, CLES.releve)];
     }),
   );
-  brute.verifieLe = ids.map((id) => ctx.releves.get(id).releveLe).sort().at(-1) ?? '';
+  brute.verifieLe = [...ids.map((id) => ctx.releves.get(id).releveLe), ...controles].sort().at(-1) ?? '';
   return ranger(brute, CLES.base);
 }
 
@@ -1328,14 +1377,16 @@ export function exercice(r, { c, effectives, lignes }) {
 /**
  * Assemble le dossier `dossier` (qui contient `sources/index.json`, `releves/`, `fiches/` et `cas/`).
  * `sortie` : le fichier à écrire (`null` : ne rien écrire, c'est `--sec`) ; `sansCas` : ne pas lire
- * les cas, ni contrôler que chaque règle est exercée. Rend les refus (`erreurs`, messages préfixés
+ * les cas, ni contrôler que chaque règle est exercée ; `aujourdhui` (AAAA-MM-JJ, défaut : la date du
+ * jour à Paris) : un contrôle du journal daté après lui est refusé. Rend les refus (`erreurs`, messages préfixés
  * « cotations : »), la base quand il n'y en a aucun, et un résumé (nombres de fiches, de questions,
  * de codes, de règles et de cas). Rien n'est écrit quand il y a un refus.
  */
-export function assembler({ dossier, sortie = null, sansCas = false }) {
+export function assembler({ dossier, sortie = null, sansCas = false, aujourdhui = aujourdhuiAParis() }) {
   const ctx = nouveauContexte(dossier);
   lireRegistre(ctx);
   lireReleves(ctx);
+  const controles = lireControles(ctx, aujourdhui);
   const fiches = lireFiches(ctx);
   const resume = { fiches: fiches.noms.length, questions: fiches.questions.length, codes: fiches.codes.length, regles: fiches.regles.length, cas: 0, casChemin: 0 };
   if (fiches.noms.length === 0) ctx.signaler('aucune fiche dans fiches/ : rien à assembler');
@@ -1354,7 +1405,7 @@ export function assembler({ dossier, sortie = null, sansCas = false }) {
   const reglesValides = verifierRegles(ctx, fiches.regles, questions, codesDeclares, sansTarif);
   verifierEntreRegles(ctx, reglesValides, questions.valides);
   verifierPlusEleve(ctx, reglesValides, new Map(fiches.codes.filter((x) => x.valide).map((x) => [x.valeur.code, x.valeur])));
-  const base = construireBase(ctx, fiches, reglesValides);
+  const base = construireBase(ctx, fiches, reglesValides, controles);
 
   if (!sansCas) {
     const { noms, cas, chemin } = lireCas(ctx, questions, codesDeclares);

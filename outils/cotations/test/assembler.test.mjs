@@ -62,6 +62,7 @@ const ART = (n) => `exemple-texte-officiel-art-${n}`;
 const AT = 'fiches/actes-techniques.json';
 const CZ = 'cas/zz-mauvais.json';
 const CC = 'cas-chemin/zz-mauvais.json';
+const JC = 'sources/controles.json';
 const REGLE_2 = "un montant se relève là où il est écrit, jamais calculé d'un coefficient (consigne-releve.md, règle 2)";
 /** Le refus d'un caractère de contrôle (U+0000 à U+001F) dans un extrait : son code et sa place (à partir de 1). */
 const CONTROLE = (code, signe) =>
@@ -160,6 +161,11 @@ const REFUS = {
   'mauvais-cas-chemin-n-exerce-pas': [{ sansCas: false }, `cotations : cas de chemin « p-verification-age-2026-07-01 » (${CC}) : n'exerce pas sa règle « verification-age-2026-07-01 » en positif (relancer node outils/cotations/cas-chemin.mjs)`],
   'mauvais-cas-chemin-attendu-ecrit': [{ sansCas: false }, `cotations : cas de chemin « p-verification-age-2026-07-01 » (${CC}) : attenduDe doit être « moteur » (l'attendu d'un cas de chemin est la sortie du moteur)`],
   'mauvais-cas-chemin-double': [{ sansCas: false }, 'cotations : cas en double « outre-mer » (cas/cas.json, cas-chemin/zz-mauvais.json)'],
+  // Tâche 8 : le journal des contrôles mensuels (`sources/controles.json`), qui date la vérification.
+  'mauvais-controle-mal-forme': [{ sansCas: true }, `cotations : contrôle « 2026-12-10 » (${JC}) : resultat manque`],
+  'mauvais-controle-futur': [{ sansCas: true, aujourdhui: '2026-12-13' }, `cotations : contrôle « 2026-12-20 » (${JC}) : le 2026-12-20 est après aujourd'hui (2026-12-13) : un contrôle ne se date pas d'avance`],
+  'mauvais-controle-jo-apres': [{ sansCas: true }, `cotations : contrôle « 2026-12-10 » (${JC}) : journalOfficielJusquAu (2026-12-11) après le jour du contrôle (2026-12-10) : le Journal officiel ne se lit pas d'avance`],
+  'mauvais-controle-ordre': [{ sansCas: true }, `cotations : contrôle « 2026-12-05 » (${JC}) : hors de l'ordre chronologique (il suit le contrôle du 2026-12-10)`],
 };
 
 test('chaque fixture mauvais-* a son refus attendu, et réciproquement', () => {
@@ -192,13 +198,13 @@ test('bon : accepté, cas compris ; la base écrite se charge et le moteur la co
   assert.deepEqual(BASE, base);
 
   // Ce que l'assembleur range : les questions dans l'ordre des fiches, les codes par nomenclature,
-  // nature puis code, les règles par identifiant ; la date de vérification, celle du relevé cité le
-  // plus récent.
+  // nature puis code, les règles par identifiant ; la date de vérification, la plus récente des dates
+  // des relevés cités et des contrôles du journal.
   assert.deepEqual(BASE.questions.map((q) => q.id), ['dateActe', 'region', 'lieu', 'age', 'patient', 'actes', 'secteur']);
   assert.deepEqual(BASE.codes.map((c) => c.code), ['A1', 'V1', 'M1', 'MT', 'ZZZZ901', 'ZZZZ902']);
   const ids = BASE.regles.map((r) => r.id);
   assert.deepEqual(ids, [...ids].sort());
-  assert.equal(BASE.verifieLe, '2026-12-07');
+  assert.equal(BASE.verifieLe, '2026-12-10', 'le dernier contrôle du journal, plus récent que les relevés');
 
   // Les relevés de la base : exactement ceux que citent questions, codes, tarifs et règles (pas ceux
   // que seuls les cas citent, ni les autres), rangés par identifiant, avec le titre de leur document.
@@ -323,6 +329,13 @@ const VARIANTES = [
   ['cas : acte inconnu', (d) => modifier(d, 'cas/cas.json', (c) => (c[0].reponses.actes = ['t3'])), 'cotations : cas « cabinet-adulte-suivi », reponses (cas/cas.json) : valeur impossible pour la question « actes » : ["t3"]', { sansCas: false }],
   ['cas : code inconnu dans « Ne pas ajouter »', (d) => modifier(d, 'cas/cas.json', (c) => (c[1].attendu.nePasAjouter = ['M1', 'Q9'])), 'cotations : cas « domicile-enfant-remplace-deux-actes », attendu (cas/cas.json) : code inconnu « Q9 » (nePasAjouter)', { sansCas: false }],
   ['fichier de cas qui n\'est pas une liste', (d) => writeFileSync(join(d, 'cas/zz.json'), '{}'), 'cotations : cas/zz.json : doit être une liste de cas', { sansCas: false }],
+  // Tâche 8 : le journal des contrôles.
+  ['journal des contrôles qui n\'est pas une liste', (d) => writeFileSync(join(d, JC), '{}'), `cotations : ${JC} : le journal des contrôles doit être une liste de { le, journalOfficielJusquAu, resultat }`],
+  ['contrôle qui n\'est pas un objet', (d) => modifier(d, JC, (j) => j.push('2026-12-11')), `cotations : contrôle 3 (${JC}) : doit être un objet`],
+  ['contrôle au champ inconnu', (d) => modifier(d, JC, (j) => (j[1].note = 'x')), `cotations : contrôle « 2026-12-10 » (${JC}) : champ inconnu « note »`],
+  ['contrôle à la date mal écrite', (d) => modifier(d, JC, (j) => (j[1].le = '10/12/2026')), `cotations : contrôle « 10/12/2026 » (${JC}) : le doit être une date AAAA-MM-JJ`],
+  ['contrôle au résultat vide', (d) => modifier(d, JC, (j) => (j[1].resultat = '')), `cotations : contrôle « 2026-12-10 » (${JC}) : resultat doit être un texte non vide`],
+  ['journal des contrôles illisible', (d) => writeFileSync(join(d, JC), '[{'), /^cotations : sources\/controles\.json : JSON illisible \(.+\)$/],
   // Tâche 4b.
   ['bornes sur une question oui-non', (d) => writeFileSync(join(d, F), JSON.stringify({ questions: [{ id: 'urgence', libelle: 'Urgence ?', type: 'oui-non', min: 0, defaut: false, sources: [] }] })), `cotations : question « urgence » (${F}) : min ne sert pas à une question « oui-non »`],
   ['borne qui n\'est pas un entier', (d) => writeFileSync(join(d, F), JSON.stringify({ questions: [{ ...DISTANCE, min: 0.5 }] })), `cotations : question « distance » (${F}) : min doit être un nombre entier`],
@@ -352,7 +365,11 @@ for (const [nom, changer, attendu, options = { sansCas: true }] of VARIANTES) {
   test(`variante : ${nom}`, () => {
     const d = dossier();
     changer(d);
-    assert.deepEqual(assembler({ dossier: d, sortie: null, ...options }).erreurs, [attendu]);
+    const { erreurs } = assembler({ dossier: d, sortie: null, ...options });
+    if (attendu instanceof RegExp) {
+      assert.equal(erreurs.length, 1, erreurs.join('\n'));
+      assert.match(erreurs[0], attendu);
+    } else assert.deepEqual(erreurs, [attendu]);
   });
 }
 
@@ -740,4 +757,32 @@ test("bon-chemin : un cas de chemin exerce la règle qu'aucun cas d'école n'exe
   ]);
   // Avec --sans-cas, les cas de chemin ne sont pas lus non plus.
   assert.deepEqual(assembler({ dossier: dossier('mauvais-cas-chemin-regle-inconnue'), sortie: null, sansCas: true }).erreurs, []);
+});
+
+test('journal des contrôles : la date de vérification suit le plus récent des contrôles et des relevés', () => {
+  // Avec le journal de `bon/` : son dernier contrôle (10 décembre), plus récent que les relevés (7 décembre).
+  assert.equal(assembler({ dossier: dossier(), sansCas: true }).base.verifieLe, '2026-12-10');
+  // Sans journal (facultatif) : le relevé cité le plus récent.
+  const sans = dossier();
+  rmSync(join(sans, JC));
+  assert.equal(assembler({ dossier: sans, sansCas: true }).base.verifieLe, '2026-12-07');
+  // Un journal plus ancien que les relevés ne recule pas la date ; un journal vide n'y change rien.
+  const ancien = dossier();
+  writeFileSync(join(ancien, JC), JSON.stringify([{ le: '2026-12-01', journalOfficielJusquAu: '2026-11-30', resultat: 'rien de nouveau' }]));
+  assert.equal(assembler({ dossier: ancien, sansCas: true }).base.verifieLe, '2026-12-07');
+  writeFileSync(join(ancien, JC), '[]');
+  assert.equal(assembler({ dossier: ancien, sansCas: true }).base.verifieLe, '2026-12-07');
+  // Deux contrôles le même jour : acceptés (l'ordre chronologique n'exige pas deux jours différents).
+  const meme = dossier();
+  modifier(meme, JC, (j) => j.push({ ...j[1], resultat: 'rien de nouveau (second passage)' }));
+  assert.deepEqual(assembler({ dossier: meme, sansCas: true }).erreurs, []);
+});
+
+test("journal des contrôles : sans date donnée, « aujourd'hui » est l'horloge, à Paris", () => {
+  const d = dossier();
+  const demain = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date(Date.now() + 2 * 86400000));
+  modifier(d, JC, (j) => j.push({ le: demain, journalOfficielJusquAu: demain, resultat: 'rien de nouveau' }));
+  const { erreurs } = assembler({ dossier: d, sansCas: true });
+  assert.equal(erreurs.length, 1, erreurs.join('\n'));
+  assert.match(erreurs[0], /un contrôle ne se date pas d'avance$/);
 });
