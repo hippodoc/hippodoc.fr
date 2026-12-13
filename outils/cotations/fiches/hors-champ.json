@@ -1221,7 +1221,7 @@
           },
           {
             "q": "tcRegulee",
-            "egal": true
+            "egal": "oui"
           }
         ]
       },
@@ -1281,7 +1281,7 @@
           },
           {
             "q": "tcRegulee",
-            "egal": true
+            "egal": "oui"
           }
         ]
       },

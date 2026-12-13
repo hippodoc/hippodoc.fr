@@ -18,6 +18,16 @@ import { SITE_URL } from '@/lib/site';
 import { BLOG_THEMES, themePath } from '@/lib/blog-themes';
 import { byNewest } from '@/lib/blog-sort';
 import { GUIDE_REMPLACANT } from '@/lib/guide-remplacant';
+import { cotationsIndexees } from '@/lib/cotations/publication';
+import { PAGES_ACTES, cheminDeLaPage } from '@/data/cotations/pages';
+
+/* Le moyeu des cotations, seulement quand ses pages sont publiées (garde de publication, CLAUDE.md « Les
+   cotations ») : pas en aperçu. */
+const LIGNE_COTATIONS = cotationsIndexees()
+  ? "\n- [Cotations en médecine générale](https://www.hippodoc.fr/outils/cotations): Les codes NGAP et CCAM de la médecine générale, leur tarif et la condition de chacun ; un assistant donne la cotation d'une consultation, ligne par ligne, avec le texte qui la fonde."
+    // Les pages d'actes (tâche 7) : leur titre et leur description.
+    + PAGES_ACTES.map((p) => `\n- [${p.h1.replace(/\u00a0/g, ' ')}](https://www.hippodoc.fr${cheminDeLaPage(p.slug)}): ${p.description.replace(/\u00a0/g, ' ')}`).join('')
+  : '';
 
 const EN_TETE = `# Hippodoc
 
@@ -40,7 +50,7 @@ Contact : contact@hippodoc.fr
 - [Déclaration médecin remplaçant : cases et pièges](https://www.hippodoc.fr/guide-declarations/medecin-remplacant): Micro-BNC ou réel, 5HQ ou 5QC, DSCS et DSAV côté URSSAF : les cases que remplit un médecin remplaçant, et les erreurs qui reviennent chaque année.
 - [Guide du médecin remplaçant 2026-2027 (PDF gratuit)](https://www.hippodoc.fr/guide): Guide offert de ${GUIDE_REMPLACANT.pages} pages pour internes et jeunes remplaçants : licence, contrat, rétrocession, RSPM ou PAMC, CARMF, micro-BNC, acomptes d'impôt, Super-Net.
 - [Licence de remplacement, fac par fac](https://www.hippodoc.fr/licence-remplacement): Pour chaque faculté de médecine, le conseil de l'Ordre qui délivre la licence de remplacement, son canal, les pièces qu'il demande et un message prêt à envoyer.
-- [Outils gratuits](https://www.hippodoc.fr/outils): Les outils gratuits d'Hippodoc pour les médecins, rangés par besoin : simulateur Super-Net, calculette fiscale, guide des déclarations, licence de remplacement, guide du remplaçant.
+- [Outils gratuits](https://www.hippodoc.fr/outils): Les outils gratuits d'Hippodoc pour les médecins, rangés par besoin : simulateur Super-Net, calculette fiscale, guide des déclarations, licence de remplacement, guide du remplaçant.${LIGNE_COTATIONS}
 - [Tarifs](https://www.hippodoc.fr/tarifs): Mensuel 29 €/mois ou annuel 19 €/mois, essai gratuit 30 jours, résiliation à tout moment.
 - [Blog](https://www.hippodoc.fr/blog): Fiches pratiques fiscalité, cotisations, contrats et conseils pour médecins remplaçants.
 - [FAQ](https://www.hippodoc.fr/faq): Questions fréquentes sur l'usage d'Hippodoc.

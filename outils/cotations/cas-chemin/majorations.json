@@ -610,17 +610,13 @@
         {
           "code": "MCG",
           "montant": 5
-        },
-        {
-          "code": "MHP",
-          "montant": 5
         }
       ],
-      "total": 35,
+      "total": 30,
       "nePasAjouter": [
         "MN"
       ],
-      "aVerifier": 2
+      "aVerifier": 3
     }
   },
   {

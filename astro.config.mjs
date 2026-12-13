@@ -10,9 +10,12 @@ import { rehypeArticle } from './src/lib/rehype-article.mjs';
 import { OPTIONS_ARTICLE } from './src/lib/article-options.mjs';
 import { createHash } from 'node:crypto';
 import blogMeta from './src/generated/blog-meta.json' with { type: 'json' };
-import { STATIC_LASTMOD } from './src/lib/pages-lastmod.ts';
+import { COTATIONS_LAST_UPDATED_ISO, STATIC_LASTMOD } from './src/lib/pages-lastmod.ts';
 import { themePath } from './src/lib/blog-themes.ts';
 import { CONSEILS_LICENCE } from './src/data/licenceConseils.ts';
+import { cotationsIndexees, cotationsPubliees, gardeDeLaBase } from './src/lib/cotations/publication.ts';
+import { PAGES_ACTES, cheminDeLaPage } from './src/data/cotations/pages.ts';
+import { lastmodDeLaPage } from './src/lib/cotations/pages.ts';
 import { readdirSync, readFileSync } from 'node:fs';
 import pkg from './package.json' with { type: 'json' };
 
@@ -47,6 +50,16 @@ const LICENCE_LASTMOD = new Map(CONSEILS_LICENCE.map((c) => [`/licence-remplacem
 for (const c of CONSEILS_LICENCE) LICENCE_LASTMOD.set('/licence-remplacement', plusRecente(LICENCE_LASTMOD.get('/licence-remplacement'), c.verifieLe));
 
 const LASTMOD = new Map([...BLOG_LASTMOD, ...Object.entries(STATIC_LASTMOD), ...LIST_LASTMOD, ...LICENCE_LASTMOD]);
+/* Le moyeu des cotations : seulement quand ses pages sont publiées (garde de publication, CLAUDE.md « Les
+   cotations ») ; un aperçu (`COTATIONS_APERCU=1`) les construit sans les mettre au sitemap. */
+const COTATIONS_INDEXEES = cotationsIndexees();
+if (COTATIONS_INDEXEES) {
+  LASTMOD.set('/outils/cotations', COTATIONS_LAST_UPDATED_ISO);
+  /* Les pages d'actes (tâche 7) : la plus récente des dates d'effet de leurs codes et de la date de leur
+     texte (`lastmodDeLaPage`), jamais celle de la construction ; verify-site.mjs le vérifie. */
+  const moteurCotations = JSON.parse(readFileSync('./src/data/cotations/moteur.json', 'utf8'));
+  for (const p of PAGES_ACTES) LASTMOD.set(cheminDeLaPage(p.slug), lastmodDeLaPage(moteurCotations, p));
+}
 
 /* Empreinte du rendu des articles (MIGRATION.md § 9.fj). Astro garde en cache le HTML rendu
    de chaque article (node_modules/.astro, que Vercel garde aussi entre deux constructions)
@@ -82,7 +95,12 @@ export default defineConfig({
       // /essai (page campagne Instagram) et /ig (lien de la bio Instagram) sont
       // noindex : hors sitemap. Égalité stricte : une sous-chaîne excluait aussi
       // tout futur /blog/essai-… (§ 9.bi).
-      filter: (page) => !['/essai', '/ig'].includes(new URL(page).pathname.replace(/\/$/, '')),
+      // Les cotations construites en aperçu (noindex) : hors sitemap aussi (CLAUDE.md « Les cotations »).
+      filter: (page) => {
+        const chemin = new URL(page).pathname.replace(/\/$/, '');
+        if (!COTATIONS_INDEXEES && /^\/outils\/cotations(\/|$)/.test(chemin)) return false;
+        return !['/essai', '/ig'].includes(chemin);
+      },
       serialize(item) {
         const path = new URL(item.url).pathname.replace(/\/$/, '') || '/';
         const lastmod = LASTMOD.get(path);
@@ -120,6 +138,10 @@ export default defineConfig({
          qui en contiennent (`:is(…)`), ce qui change leur poids. */
       cssTarget: ['safari16.4', 'ios16.4', 'chrome111', 'edge111', 'firefox121'],
     },
+    /* Cotations (CLAUDE.md, « Les cotations ») : tant que la garde de publication est fermée, l'îlot de
+       l'assistant, qu'Astro met en paquet même quand sa page ne se construit pas, reçoit une base vide
+       (src/lib/cotations/publication.ts, `gardeDeLaBase`). */
+    plugins: [gardeDeLaBase(cotationsPubliees())],
     define: {
       // Injecté au build et joint à chaque événement `landing_*` (propriété
       // `app_version` de l'historique PostHog). Passe par `define` plutôt qu'un

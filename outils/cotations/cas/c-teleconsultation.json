@@ -557,7 +557,7 @@
       "jour": "ouvre",
       "heure": "21-24",
       "relation": "mt",
-      "tcRegulee": false
+      "tcRegulee": "non"
     },
     "attendu": {
       "statut": "ok",
@@ -601,7 +601,8 @@
       "lieu": "teleconsultation",
       "jour": "dimanche-ferie",
       "heure": "jour",
-      "relation": "mt"
+      "relation": "mt",
+      "tcRegulee": "non"
     },
     "attendu": {
       "statut": "ok",
@@ -644,7 +645,7 @@
       "jour": "ouvre",
       "heure": "21-24",
       "relation": "mt",
-      "tcRegulee": true
+      "tcRegulee": "oui"
     },
     "attendu": {
       "statut": "ok",
@@ -667,6 +668,43 @@
       "ameli-ngap-p-91-art-22-4",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
       "ameli-ngap-p-90-art-22-3",
+      "ameli-ngap-p-34-art-14-9-3-a-territorialite"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "c10-tc-regulee-a-preciser",
+    "titre": "Téléconsultation de ton patient un mardi à 22 h, sans dire si le régulateur l’a demandée : pas de MHP, à préciser",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-03",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "21-24",
+      "relation": "mt",
+      "tcRegulee": "a-preciser"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [
+        "MN"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ngap-p-91-art-22-4",
+      "jo-convention-2024-06-04-p-80-art-50-2-mhp",
+      "ameli-memo-telemedecine-p-1-tcg",
+      "ameli-tarifs-mg-p-6-tcg",
+      "ameli-memo-telemedecine-p-1-urgence",
       "ameli-ngap-p-34-art-14-9-3-a-territorialite"
     ],
     "valideParMedecin": null

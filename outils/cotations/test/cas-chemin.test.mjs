@@ -8,8 +8,8 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, wri
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assembler } from '../assembler.mjs';
-import { chercherCasDeChemin, ecrireCasDeChemin, instantane } from '../cas-chemin.mjs';
+import { assembler, sansNegatifRequis } from '../assembler.mjs';
+import { chercherCasDeChemin, convient, ecartsCasDeChemin, ecrireCasDeChemin, instantane } from '../cas-chemin.mjs';
 import { coter } from '../../../src/lib/cotations/moteur.ts';
 
 const FIXTURES = join(dirname(fileURLToPath(import.meta.url)), 'fixtures');
@@ -91,4 +91,55 @@ test('un cas de chemin trouvé pour une règle de ligne : la règle qui pose le 
   assert.deepEqual([r.mortes, r.sansNegatif], [[], []]);
   const cas = [...r.parFiche.values()].flat();
   assert.ok(cas.some((c) => c.id === 'p-verification-essai-deux-actes-cabinet' && c.attendu.lignes.some((l) => l.code === 'ZZZZ902')), JSON.stringify(cas));
+});
+
+// ——— Plan 2, tâche 1 ———
+
+test('une règle d’une période à venir (à partir du 1er janvier 2027) : son cas positif est daté dans sa période, un jour ouvré', () => {
+  const d = dossier();
+  ajouterRegle(d, { id: 'verification-essai-2027', type: 'verification', depuis: '2027-01-01', si: { tous: [{ q: 'lieu', egal: 'cabinet' }, { q: 'age', egal: 'enfant' }] } });
+  const r = chercherCasDeChemin({ dossier: d });
+  assert.deepEqual([r.mortes, r.sansNegatif], [[], []]);
+  const cas = [...r.parFiche.values()].flat().filter((c) => c.regle === 'verification-essai-2027');
+  // Le 1er janvier 2027 est férié (un vendredi), le 2 un samedi : le lundi 4.
+  assert.deepEqual(cas.map((c) => [c.sens, c.reponses.dateActe]), [['negatif', '2027-01-04'], ['positif', '2027-01-04']]);
+  ecrireCasDeChemin(d, r.parFiche);
+  assert.deepEqual(assembler({ dossier: d, sortie: null, sansCas: false }).erreurs, []);
+});
+
+test('un cas d’école mal écrit : le générateur s’arrête sur le refus de l’assembleur, sans rien chercher', () => {
+  const d = dossier();
+  writeFileSync(join(d, 'cas', 'zz-mal-ecrit.json'), JSON.stringify([{ id: 'cas-sans-reponses', titre: 'Essai', courant: false, negatif: false,
+    attendu: { statut: 'ok', lignes: [], total: 0, nePasAjouter: [], aVerifier: 0 }, sources: ['exemple-texte-officiel-art-1'], valideParMedecin: null }]));
+  assert.throws(() => chercherCasDeChemin({ dossier: d }), /cas « cas-sans-reponses » \(cas\/zz-mal-ecrit\.json\) : reponses manque/);
+});
+
+test('cas-chemin/ comparé à ce que le générateur écrirait : à jour, puis un fichier changé, un fichier de trop, un fichier manquant', () => {
+  const d = dossier('bon-chemin');
+  const r = chercherCasDeChemin({ dossier: d });
+  assert.deepEqual(ecartsCasDeChemin(d, r.parFiche), ['majorations.json : absent']);
+  ecrireCasDeChemin(d, r.parFiche);
+  assert.deepEqual(ecartsCasDeChemin(d, r.parFiche), []);
+  const f = join(d, 'cas-chemin', 'majorations.json');
+  writeFileSync(f, readFileSync(f, 'utf8').replace('"positif"', '"positif" '));
+  writeFileSync(join(d, 'cas-chemin', 'zz-vieux.json'), '[]\n');
+  assert.deepEqual(ecartsCasDeChemin(d, r.parFiche), ['majorations.json : différent', 'zz-vieux.json : en trop']);
+});
+
+test('sansNegatifRequis : une seule définition, celle de l’assembleur (une condition qui ne lit rien, sans quantité)', () => {
+  const r = (x) => ({ id: 'essai', depuis: '2026-01-01', statut: 'en-vigueur', sources: [], raison: 'Essai', ...x });
+  assert.equal(sansNegatifRequis(r({ type: 'verification', si: { toujours: true } })), true);
+  assert.equal(sansNegatifRequis(r({ type: 'verification', si: { q: 'lieu', egal: 'cabinet' } })), false);
+  assert.equal(sansNegatifRequis(r({ type: 'association', code: 'T2', taux: 0.5, si: { ligne: 'T1' } })), false);
+  assert.equal(sansNegatifRequis(r({ type: 'ajout', code: 'IKX', si: { toujours: true }, quantite: { q: 'distance', moins: 2, allerRetour: false } })), false);
+});
+
+test('le jour de l’acte et la réponse « jour » concordent : jours ouvrés, samedis, dimanches et fériés, ponts', () => {
+  const de = (iso) => ['ouvre', 'samedi-matin', 'dimanche-ferie', 'pont'].filter((j) => convient(j, iso));
+  assert.deepEqual(
+    ['2026-01-01', '2026-01-02', '2026-01-05', '2026-03-02', '2026-03-07', '2026-03-08', '2026-05-14', '2026-05-15', '2026-07-13', '2026-07-14', '2027-01-01', '2027-01-04', '2027-05-06', '2027-05-07'].map((d) => [d, de(d)]),
+    [['2026-01-01', ['dimanche-ferie']], ['2026-01-02', ['pont']], ['2026-01-05', ['ouvre']], ['2026-03-02', ['ouvre']], ['2026-03-07', ['samedi-matin']],
+      ['2026-03-08', ['dimanche-ferie']], ['2026-05-14', ['dimanche-ferie']], ['2026-05-15', ['pont']], ['2026-07-13', ['pont']], ['2026-07-14', ['dimanche-ferie']],
+      ['2027-01-01', ['dimanche-ferie']], ['2027-01-04', ['ouvre']], ['2027-05-06', ['dimanche-ferie']], ['2027-05-07', ['pont']]],
+  );
 });

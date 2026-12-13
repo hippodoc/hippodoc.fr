@@ -27,7 +27,8 @@ documents (sources/)  →  relevés mot pour mot (releves/)  →  fiches (fiches
 3. **Les fiches** (tâche 5) : une fiche par famille (questions, codes et leurs tarifs datés,
    règles) ; chaque valeur renvoie à un relevé. Règles d'écriture : `consigne-fiches.md`.
 4. **L'assembleur** (tâche 3, `node outils/cotations/assembler.mjs [--sec] [--sans-cas]`) écrit
-   `src/data/cotations/base.ts` et refuse, entre autres, une valeur sans relevé, un montant absent de
+   `src/data/cotations/base.ts` (et, à côté, la même base coupée pour l'îlot : `moteur.json` et
+   `releves.json`, minifiés ; plan 2, tâche 2) et refuse, entre autres, une valeur sans relevé, un montant absent de
    l'extrait de son relevé, un relevé sans document du registre, un code en double, des exclusions
    en cycle, une règle qu'aucun cas positif et aucun cas négatif n'exerce (liste entière :
    `consigne-fiches.md`). Les cas : les cas d'école (`cas/`, écrits d'après la carte : `consigne-cas.md`)

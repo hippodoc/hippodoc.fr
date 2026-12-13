@@ -156,6 +156,8 @@ const REFUS = {
   'mauvais-cas-alternative-une-seule': [{ sansCas: false }, `cotations : cas « cas-une-alternative », attendu (${CZ}) : alternatives : au moins deux cotations (une seule, c'est le résultat lui-même)`],
   'mauvais-cas-alternatives-statut-ok': [{ sansCas: false }, `cotations : cas « cas-alternatives-statut-ok », attendu (${CZ}) : alternatives : le statut est « non-couvert » (deux cotations possibles, aucune ligne en propre)`],
   'mauvais-cas-alternative-mal-ecrite': [{ sansCas: false }, `cotations : cas « cas-alternative-mal-ecrite », attendu (${CZ}) : alternatives doit être une liste de { lignes, total, nePasAjouter, aVerifier } (lignes et total exigés)`],
+  // Plan 2, tâche 1 : une alternative vidée n'est pas une cotation possible (consigne-cas.md, « Un cas »).
+  'mauvais-cas-alternative-vide': [{ sansCas: false }, `cotations : cas « cas-alternative-vide », attendu (${CZ}) : alternatives : la cotation 2 n'a aucune ligne (une alternative vidée n'est pas une cotation possible)`],
   // Tâche 7 : les cas de chemin (`cas-chemin/`), instantanés du moteur pour les règles que les cas d'école n'exercent pas.
   'mauvais-cas-chemin-regle-inconnue': [{ sansCas: false }, `cotations : cas de chemin « p-verification-inconnue » (${CC}) : règle inconnue « verification-inconnue » (relancer node outils/cotations/cas-chemin.mjs)`],
   'mauvais-cas-chemin-n-exerce-pas': [{ sansCas: false }, `cotations : cas de chemin « p-verification-age-2026-07-01 » (${CC}) : n'exerce pas sa règle « verification-age-2026-07-01 » en positif (relancer node outils/cotations/cas-chemin.mjs)`],
@@ -182,6 +184,7 @@ for (const [nom, [options, attendu]] of Object.entries(REFUS)) {
     if (attendu instanceof RegExp) assert.match(erreurs[0], attendu);
     else assert.equal(erreurs[0], attendu);
     assert.equal(existsSync(sortie), false, 'rien ne s\'écrit quand l\'assembleur refuse');
+    assert.deepEqual(existsSync(join(d, 'sortie')) ? readdirSync(join(d, 'sortie')) : [], [], 'ni moteur.json ni releves.json');
   });
 }
 
@@ -244,6 +247,26 @@ test('bon : accepté, cas compris ; la base écrite se charge et le moteur la co
   assert.equal(deuxActes.lignes[2].saisie.association, '2');
 });
 
+test('bon : la base coupée pour l\'îlot, moteur.json (sans les relevés) et releves.json, minifiés, redonnent BASE', async () => {
+  const d = dossier();
+  const sortie = join(d, 'sortie', 'base.ts');
+  const { erreurs } = assembler({ dossier: d, sortie, sansCas: false });
+  assert.deepEqual(erreurs, []);
+  const { BASE } = await import(pathToFileURL(sortie).href);
+  const texteMoteur = readFileSync(join(d, 'sortie', 'moteur.json'), 'utf8');
+  const texteReleves = readFileSync(join(d, 'sortie', 'releves.json'), 'utf8');
+  for (const t of [texteMoteur, texteReleves]) {
+    assert.ok(t.endsWith('}\n'), 'un objet, puis une fin de ligne');
+    assert.equal(t.slice(0, -1).includes('\n'), false, 'minifié : une seule ligne');
+    assert.equal(t, `${JSON.stringify(JSON.parse(t))}\n`, 'minifié : sans espace de mise en forme');
+  }
+  const moteur = JSON.parse(texteMoteur);
+  const releves = JSON.parse(texteReleves);
+  assert.deepEqual(Object.keys(moteur), Object.keys(BASE).filter((k) => k !== 'releves'), 'les clés de la base, dans son ordre, sans les relevés');
+  assert.deepEqual(Object.keys(releves), Object.keys(BASE.releves), 'par identifiant, dans l\'ordre de la base');
+  assert.deepEqual({ ...moteur, releves }, BASE);
+});
+
 test('bon : sans --sans-cas comme avec, la même base ; et --sec (sans sortie) n\'écrit rien', () => {
   const d = dossier();
   const a = assembler({ dossier: d, sortie: null, sansCas: false });
@@ -254,13 +277,14 @@ test('bon : sans --sans-cas comme avec, la même base ; et --sec (sans sortie) n
   assert.equal(existsSync(join(d, 'sortie')), false);
 });
 
-test('bon : relancé sans changement, le fichier écrit est identique à l\'octet près', () => {
+test('bon : relancé sans changement, les fichiers écrits (base.ts, moteur.json, releves.json) sont identiques à l\'octet près', () => {
   const d = dossier();
   const sortie = join(d, 'base.ts');
+  const fichiers = [sortie, join(d, 'moteur.json'), join(d, 'releves.json')];
   assembler({ dossier: d, sortie, sansCas: false });
-  const premier = readFileSync(sortie);
+  const premiers = fichiers.map((f) => readFileSync(f));
   assembler({ dossier: d, sortie, sansCas: false });
-  assert.equal(Buffer.compare(premier, readFileSync(sortie)), 0);
+  fichiers.forEach((f, i) => assert.equal(Buffer.compare(premiers[i], readFileSync(f)), 0, f));
 });
 
 for (const nom of ['bon', 'bon-quantite']) {
@@ -794,4 +818,13 @@ test("journal des contrôles : sans date donnée, « aujourd'hui » est l'horlog
   const { erreurs } = assembler({ dossier: d, sansCas: true });
   assert.equal(erreurs.length, 1, erreurs.join('\n'));
   assert.match(erreurs[0], /un contrôle ne se date pas d'avance$/);
+});
+
+test('la base du dépôt : src/data/cotations/moteur.json et releves.json redonnent BASE de base.ts (écrits ensemble par l\'assembleur)', async () => {
+  const donnees = join(ici, '../../../src/data/cotations');
+  const { BASE } = await import(pathToFileURL(join(donnees, 'base.ts')).href);
+  const moteur = JSON.parse(readFileSync(join(donnees, 'moteur.json'), 'utf8'));
+  const releves = JSON.parse(readFileSync(join(donnees, 'releves.json'), 'utf8'));
+  assert.equal('releves' in moteur, false);
+  assert.deepEqual({ ...moteur, releves }, BASE);
 });

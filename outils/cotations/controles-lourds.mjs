@@ -4,14 +4,16 @@
  * contrôles que `npm run test:cotations` (`src/lib/cotations/test/controles.ts`), sur bien plus de jeux : 120 000 écrans
  * contre « Apparaît quand » avec les invariants des familles, du plan et les lectures (graines et répartition de la
  * famille 5), le silence à 300 jeux par acte et par lieu, l'ordre sur 8 000 paires, M12 sur 20 000 jeux (geste à domicile,
- * 80 ans), P27 sur ses 364 combinaisons, les 190 paires d'actes dans chaque lieu (20 jeux par paire et par lieu). Environ 80 minutes de calcul, 22 minutes sur 4 processeurs (une tranche
- * par processus) ; déterministe (graines fixes). À lancer quand les fiches changent, avant de pousser.
+ * 80 ans), P27 sur ses 364 combinaisons à chaque date des périodes de la base, les 190 paires d'actes dans chaque lieu (20 jeux
+ * par paire et par lieu), et les cas de chemin du dépôt contre ce que le générateur écrirait (`cas-chemin.mjs --sec` : un fichier
+ * absent, différent ou en trop est une faute ; plan 2, tâche 1). Environ 80 minutes de calcul, 22 minutes sur 4 processeurs (une
+ * tranche par processus) ; déterministe (graines fixes). À lancer quand les fiches changent, avant de pousser.
  *
- *   node outils/cotations/controles-lourds.mjs     # tout ; sortie 1 à la première faute trouvée, listée
+ *   node outils/cotations/controles-lourds.mjs     # tout ; sortie 1 s'il y a une faute (toutes les tranches tournent, chaque faute listée)
  */
 import { spawn } from 'node:child_process';
 import { availableParallelism } from 'node:os';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ICI = fileURLToPath(import.meta.url);
@@ -26,6 +28,7 @@ const TRANCHES = [
   ['m12dom', 10000, 5], ['m12dom', 10000, 6],
   ['p11', 10000, 7], ['p11', 10000, 8],
   ['p27', 1, 0],
+  ['chemin', 1, 0],
   ['paires', 5, 11], ['paires', 5, 12], ['paires', 5, 13], ['paires', 5, 14],
 ];
 
@@ -49,6 +52,13 @@ async function tranche(quoi, n, graine, profil) {
   else if (quoi === 'p11') C.controlerM12Quatrevingts(BASE, n, graine, f);
   else if (quoi === 'p27') C.controlerP27(BASE, f);
   else if (quoi === 'paires') C.controlerPaires(BASE, n, graine, true, f);
+  else if (quoi === 'chemin') {
+    const { chercherCasDeChemin, ecartsCasDeChemin } = await import('./cas-chemin.mjs');
+    const dossier = dirname(ICI);
+    const res = chercherCasDeChemin({ dossier });
+    for (const e of ecartsCasDeChemin(dossier, res.parFiche)) C.noter(f, `cas-chemin/${e} (relancer node outils/cotations/cas-chemin.mjs, lire le diff)`, {});
+    for (const id of [...res.mortes, ...res.sansNegatif]) C.noter(f, `règle sans cas de chemin : ${id}`, {});
+  }
   else throw new Error(`contrôle inconnu : ${quoi}`);
   process.stdout.write(JSON.stringify({ fautes: [...f], secondes: Math.round((performance.now() - debut) / 1000) }));
 }

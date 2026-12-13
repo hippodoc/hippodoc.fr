@@ -27,6 +27,8 @@ import { BLOG_THEMES, themePath } from './blog-themes';
 import { GUIDE_REMPLACANT } from './guide-remplacant';
 import { SITE_URL } from './site';
 import { CONSEILS_LICENCE } from '../data/licenceConseils';
+import { cotationsIndexees } from './cotations/publication';
+import { PAGES_ACTES, cheminDeLaPage } from '../data/cotations/pages';
 
 export interface PartagePage {
   /** La pastille, au-dessus du titre. */
@@ -70,6 +72,16 @@ const POSE_THEME: Record<string, Pick<PartagePage, 'pose' | 'garde'>> = {
   'budget-patrimoine': { pose: 'f-pouce' }, // ce qu'il te reste
 };
 
+/** La pose de chaque page d'acte des cotations : ce que fait le médecin. */
+const POSE_ACTE: Record<string, Pick<PartagePage, 'pose' | 'garde'>> = {
+  ecg: { pose: 'calcul' },
+  'consultation-longue': { pose: 'f-checklist' },
+  frottis: { pose: 'reflexion' },
+  'visite-longue': { pose: 'f-tablette' },
+  'dossier-mdph': { pose: 'checklist' },
+  'visite-a-domicile': { pose: 'f-marche', ...EN_PIED },
+};
+
 /** Chemin de la page (comme la prop `path` de BaseLayout) → ce que montre son image. */
 export const PARTAGE_PAGES: Record<string, PartagePage> = {
   '/simulateur': { libelle: 'Simulateur gratuit', titre: 'Super-Net : ton revenu net de médecin', fond: 'eau', pose: 'f-pouce' },
@@ -90,6 +102,16 @@ export const PARTAGE_PAGES: Record<string, PartagePage> = {
   // Les outils gratuits, rangés par besoin (§ 9.il) : elle montre la liste (pose large et en pied,
   // réglée comme pour la 2042-C-PRO).
   '/outils': { libelle: 'Outils gratuits', titre: 'Tes outils de médecin, gratuits et au même endroit', fond: 'ciel', pose: 'f-par-ici', hauteur: 0.66, ...EN_PIED },
+  /* Les cotations (plan 2, tâche 6) : seulement quand leurs pages sont publiées (garde de publication,
+     CLAUDE.md « Les cotations » ; un aperçu, hors sitemap, garde l'image de l'accueil) ; elle montre sa tablette, sur l'eau de ce qu'Hippodoc calcule. */
+  ...(cotationsIndexees()
+    ? { '/outils/cotations': { libelle: 'Outils gratuits', titre: 'Cotations en médecine générale', fond: 'eau', pose: 'f-tablette' } satisfies PartagePage }
+    : {}),
+  /* Les six pages d'actes (tâche 7), avec le moyeu : sur l'eau, la pastille « Cotations », le titre court
+     de la page (`partage`, src/data/cotations/pages.ts) ; lui et elle alternent. */
+  ...(cotationsIndexees()
+    ? Object.fromEntries(PAGES_ACTES.map((p) => [cheminDeLaPage(p.slug), { libelle: 'Cotations', titre: p.partage, fond: 'eau', ...POSE_ACTE[p.slug] } satisfies PartagePage]))
+    : {}),
   /* La licence, fac par fac (§ 9.ia) : une image par fiche, la ville dans le titre ; lui et elle
      alternent (la liste de contrôle : le dossier). */
   '/licence-remplacement': { libelle: 'Licence de remplacement', titre: 'Ton conseil de l’Ordre, fac par fac', fond: 'sable', pose: 'f-checklist' },

@@ -136,14 +136,20 @@
       if (!raw) return raw;
       try {
         var sensitive = ['access_token','refresh_token','provider_token','provider_refresh_token','id_token','code','token','token_hash','confirmation_token','recovery_token','invite_token'];
-        var u = new URL(raw);
-        for (var i = 0; i < sensitive.length; i++) if (u.searchParams.has(sensitive[i])) u.searchParams.set(sensitive[i], '<redacted>');
-        if (u.hash.length > 1) {
-          var f = new URLSearchParams(u.hash.slice(1)), touche = false;
-          for (var j = 0; j < sensitive.length; j++) if (f.has(sensitive[j])) { f.set(sensitive[j], '<redacted>'); touche = true; }
-          if (touche) u.hash = f.toString();
+        var u = new URL(raw), touche = false;
+        /* Sous /outils/cotations, ni requête ni fragment (un lien de l'assistant porte des réponses). */
+        if (/^\/outils\/cotations(\/|$)/.test(u.pathname)) {
+          if (u.search === '' && u.hash === '') return raw;
+          u.search = ''; u.hash = ''; return u.toString();
         }
-        return u.toString();
+        for (var i = 0; i < sensitive.length; i++) if (u.searchParams.has(sensitive[i])) { u.searchParams.set(sensitive[i], '<redacted>'); touche = true; }
+        if (u.hash.length > 1) {
+          var f = new URLSearchParams(u.hash.slice(1)), fragment = false;
+          for (var j = 0; j < sensitive.length; j++) if (f.has(sensitive[j])) { f.set(sensitive[j], '<redacted>'); fragment = true; }
+          if (fragment) { u.hash = f.toString(); touche = true; }
+        }
+        /* Rien à retirer : l'adresse telle quelle, au caractère près (comme caviarderUrl). */
+        return touche ? u.toString() : raw;
       } catch (e) { return String(raw).split(/[?#]/)[0]; }
     }
     window.hippodocScrubLocation = scrub;
@@ -195,6 +201,12 @@
     var DENIED = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' };
     if (consent() === 'accepted') gtag('consent', 'update', GRANTED);
 
+    /* L'assistant des cotations écrit les réponses (âge, relation au patient) dans l'adresse : ni GA4 ni
+       le pixel Meta ne s'y chargent (tous deux peuvent lire l'adresse eux-mêmes, sans `scrub`). */
+    function horsMesure() {
+      return /^\/outils\/cotations(\/|$)/.test(location.pathname);
+    }
+
     function inject(src, cb) {
       var s = document.createElement('script');
       s.async = true; s.src = src;
@@ -205,6 +217,7 @@
     var pixelLoaded = false;
     function loadPixel() {
       if (pixelLoaded || consent() !== 'accepted') return;
+      if (horsMesure()) return;
       pixelLoaded = true;
       !(function (f, b, e, v, n, t) {
         if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
@@ -220,6 +233,7 @@
       if (deferredDone) return;
       deferredDone = true;
       /* GA4 : page_view manuel (cookieless ping si consentement refusé/absent) */
+      if (horsMesure()) return;
       inject('https://www.googletagmanager.com/gtag/js?id=' + GA_ID, function () {
         gtag('event', 'page_view', {
           page_path: window.location.pathname,

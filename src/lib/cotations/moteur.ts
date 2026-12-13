@@ -155,32 +155,86 @@ interface Analyse {
  * Ce critère ne cache jamais une question qui peut changer une règle : une règle décidée en logique
  * à trois valeurs l'est pour toutes les réponses possibles.
  */
-function analyser(base: Base, reponses: Reponses): Analyse {
+/**
+ * Ce qui ne dépend que de la base, calculé une fois par tableau de règles (plan 2, tâche 6 : l'îlot
+ * analysait la base deux fois par rendu, 1 800 règles pour chacune des 42 questions ; Lighthouse comptait
+ * plus de 300 ms de blocage au chargement du moyeu). Les identifiants sont contrôlés, et les questions que
+ * lit chaque règle relevées, une seule fois. Rien du résultat n'en dépend : mêmes règles, mêmes réponses.
+ */
+const LUES_PAR_REGLE = new WeakMap<Regle[], Map<Regle, string[]>>();
+function questionsLuesParRegle(regles: Regle[]): Map<Regle, string[]> {
+  let lues = LUES_PAR_REGLE.get(regles);
+  if (lues) return lues;
   const ids = new Set<string>();
-  for (const r of base.regles) {
+  for (const r of regles) {
     if (ids.has(r.id)) throw new Error(`Cotations : identifiant de règle en double : ${r.id}`);
     ids.add(r.id);
   }
+  lues = new Map(regles.map((r) => [r, questionsLues(r.si)]));
+  LUES_PAR_REGLE.set(regles, lues);
+  return lues;
+}
+
+interface EnVigueur {
+  /** Les règles en vigueur le jour de l'acte, dans l'ordre de la base. */
+  regles: Regle[];
+  /** Les règles en vigueur qui lisent chaque question : seules elles peuvent la rendre utile. */
+  parQuestion: Map<string, Regle[]>;
+  reglesHorsChamp: Regle[];
+  reglesDeBase: Regle[];
+}
+const EN_VIGUEUR = new WeakMap<Regle[], Map<Iso, EnVigueur>>();
+/** Les règles en vigueur le jour `dateActe`, rangées une fois par jour d'acte (même raison que plus haut). */
+function enVigueurLe(toutes: Regle[], luesParRegle: Map<Regle, string[]>, dateActe: Iso | undefined): EnVigueur {
+  if (dateActe === undefined) return { regles: [], parQuestion: new Map(), reglesHorsChamp: [], reglesDeBase: [] };
+  let parDate = EN_VIGUEUR.get(toutes);
+  if (!parDate) EN_VIGUEUR.set(toutes, (parDate = new Map()));
+  const deja = parDate.get(dateActe);
+  if (deja) return deja;
+  const regles = toutes.filter((r) => enVigueur(r, dateActe));
+  const parQuestion = new Map<string, Regle[]>();
+  for (const r of regles) {
+    for (const q of luesParRegle.get(r) ?? []) {
+      const liste = parQuestion.get(q);
+      if (liste) liste.push(r);
+      else parQuestion.set(q, [r]);
+    }
+  }
+  const rangees = { regles, parQuestion, reglesHorsChamp: regles.filter((r) => r.type === 'hors-champ'), reglesDeBase: regles.filter((r) => r.type === 'base') };
+  parDate.set(dateActe, rangees);
+  return rangees;
+}
+
+function analyser(base: Base, reponses: Reponses): Analyse {
+  const luesParRegle = questionsLuesParRegle(base.regles);
   const questionDate = base.questions.find((q) => q.id === Q_DATE_ACTE);
   const donnee = reponses[Q_DATE_ACTE];
   const dateActe = estDate(donnee) ? donnee : questionDate && estDate(questionDate.defaut) ? questionDate.defaut : undefined;
-  const regles = dateActe === undefined ? [] : base.regles.filter((r) => enVigueur(r, dateActe));
-  const lues = regles.map((r) => ({ regle: r, lues: questionsLues(r.si) }));
+  const { regles, parQuestion, reglesHorsChamp, reglesDeBase } = enVigueurLe(base.regles, luesParRegle, dateActe);
 
   const effectives: Reponses = {};
   if (dateActe !== undefined) effectives[Q_DATE_ACTE] = dateActe;
   else if (questionDate) effectives[Q_DATE_ACTE] = copie(questionDate.defaut);
   const connues = new Set<string>([Q_DATE_ACTE]);
   const connue = (id: string) => connues.has(id);
-  const etat = (r: Regle) => evaluePartielle(r.si, effectives, connue);
+  // L'état d'une règle ne change que quand une question qu'elle lit devient connue : il se garde jusque-là.
+  const etats = new Map<Regle, boolean | null>();
+  const etat = (r: Regle) => {
+    let v = etats.get(r);
+    if (v === undefined) {
+      v = evaluePartielle(r.si, effectives, connue);
+      etats.set(r, v);
+    }
+    return v;
+  };
   const utiles = new Set<string>();
 
   const estUtile = (q: Question): boolean => {
-    const horsChamp = regles.filter((r) => r.type === 'hors-champ').map(etat);
+    const horsChamp = reglesHorsChamp.map(etat);
     if (horsChamp.includes(true)) return false;
-    const aucuneBase = regles.filter((r) => r.type === 'base').every((r) => etat(r) === false);
+    const aucuneBase = reglesDeBase.every((r) => etat(r) === false);
     if (aucuneBase && horsChamp.every((v) => v === false)) return false;
-    if (lues.some((l) => l.lues.includes(q.id) && etat(l.regle) === null)) return true;
+    if ((parQuestion.get(q.id) ?? []).some((r) => etat(r) === null)) return true;
     if (regles.some((r) => r.type === 'ajout' && r.quantite?.q === q.id && etat(r) !== false)) return true;
     if (q.id !== Q_SECTEUR || dateActe === undefined) return false;
     return regles.some((r) => {
@@ -200,6 +254,7 @@ function analyser(base: Base, reponses: Reponses): Analyse {
     effectives[q.id] = valeur !== undefined ? valeur : copie(q.defaut);
     if (utile) utiles.add(q.id);
     connues.add(q.id);
+    for (const r of parQuestion.get(q.id) ?? []) etats.delete(r);
   }
   return { dateActe, regles, effectives, utiles };
 }

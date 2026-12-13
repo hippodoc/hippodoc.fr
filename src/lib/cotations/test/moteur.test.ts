@@ -838,3 +838,19 @@ test('ordre des règles indifférent avec une règle à quantité', () => {
     }
   }
 });
+
+// Plan 2, tâche 6 : ce que `analyser` garde d'un appel à l'autre (les questions lues par règle, les règles
+// en vigueur par jour d'acte) ne change aucun résultat.
+test('rangements gardés : un identifiant en double lève à chaque appel ; deux dates, deux jeux de règles', () => {
+  const double = avecRegles(B, { ...B.regles[0] });
+  assert.throws(() => questionsUtiles(double, cab), /identifiant de règle en double/);
+  assert.throws(() => coter(double, cab), /identifiant de règle en double/, 'le second appel lève encore');
+  const avant = { ...cab, dateActe: '2025-12-31' };
+  const montant = (r: Reponses) => coter(B, r).lignes.find((l) => l.code === 'A1')?.montant;
+  // Mêmes règles (même tableau), dates alternées : chaque appel lit les règles de son jour.
+  for (let i = 0; i < 3; i++) {
+    assert.deepEqual([ids(B, cab), montant(cab)], [ids(B, cab), NOUVEAU]);
+    assert.equal(coter(B, avant).total, ANCIEN);
+    assert.deepEqual(coter(B, avant), coter({ ...B, regles: [...B.regles] }, avant), 'une copie du tableau rend la même chose');
+  }
+});

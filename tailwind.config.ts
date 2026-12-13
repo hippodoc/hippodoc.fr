@@ -36,7 +36,11 @@ export default {
 		   des textes officiels mot pour mot, et « 20 h-0 h/6 h-8 h » y ferait lire
 		   `h-0` à Tailwind. Une règle de plus dans la feuille commune changerait
 		   son nom, donc le HTML de toutes les pages (MIGRATION.md § 9.ir). */
-		files: ["./src/**/*.{astro,ts,tsx,md,mdx}", "!./src/data/cotations/**", "!./src/lib/cotations/test/**"],
+		/* L'assistant des cotations (îlot, pages et feuille `cotations.css`) n'a aucune classe utilitaire :
+		   ses fichiers ne sont pas lus non plus (un mot de ses textes ne peut pas devenir une règle). Le
+		   moyeu est `src/pages/outils/[cotations].astro` (« ? » : un crochet dans un motif est une classe de
+		   caractères). */
+		files: ["./src/**/*.{astro,ts,tsx,md,mdx}", "!./src/data/cotations/**", "!./src/lib/cotations/test/**", "!./src/components/cotations/**", "!./src/pages/outils/cotations/**", "!./src/pages/outils/?cotations?.astro"],
 		/* Retire du texte que lit Tailwind tout mot qui contient le préfixe
 		   « dark » suivi de deux-points. Le fichier, lui, n'est pas modifié. */
 		transform: (contenu: string) => contenu.replace(/[^\s"'`]*\bdark:[^\s"'`]*/g, ''),

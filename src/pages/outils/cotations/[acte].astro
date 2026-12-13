@@ -1,0 +1,358 @@
+---
+/**
+ * Cotations : les six pages d'actes du lot 1, `/outils/cotations/<slug>` (plan 2, tâche 7 ; conception :
+ * docs/superpowers/specs/2026-12-07-cotations-design.md, § 6 « Les pages d'actes » et § 8).
+ *
+ * Construites seulement quand la garde de publication est ouverte (`cotationsPubliees()`, CLAUDE.md « Les
+ * cotations ») : sinon `getStaticPaths` ne rend rien. Les textes sont dans `src/data/cotations/pages.ts` ;
+ * la construction s'arrête si l'un ne cite aucun relevé existant ou si un exemple ne cote pas
+ * (`refusDesPages`, src/lib/cotations/pages.ts).
+ *
+ * - Le ciel : fil d'Ariane (Accueil › Outils gratuits › Cotations › page), titre avec le code, puis la
+ *   phrase-réponse (tarif du code, cumul avec la consultation, total), calculée par le moteur à la date de
+ *   la construction ; « En vigueur depuis … · vérifié le … » ; le bouton vers l'assistant ; le petit tableau
+ *   des associations, calculé aussi. Chaque montant porte ses réponses (`data-cotations-exemple`, l'adresse
+ *   que `versAdresse` écrit ; jamais un montant dans un attribut) : verify-site.mjs les recote
+ *   (« cotations : exemples »).
+ * - Une feuille sable : conditions, pièges, ce que la caisse peut demander ; chaque texte renvoie par son
+ *   numéro à son extrait, plus bas.
+ * - Une feuille ciel : l'assistant, pré-rempli pour l'acte (îlot `client:visible` ; `pageActe` : il ne lit
+ *   ni n'écrit l'adresse).
+ * - Une feuille sable : les textes (extraits dépliables, mot pour mot), puis les questions (gabarit `.qa`,
+ *   = FAQPage), puis les actes voisins et le moyeu.
+ * Aucun bouton jaune. JSON-LD : WebPage (`about` : le code en DefinedTerm, `lastReviewed`, `citation` ;
+ * `reviewedBy` seulement après une validation nommée), BreadcrumbList, FAQPage ; jamais Product ni Offer.
+ */
+import '@/styles/cotations.css';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Assistant from '@/components/cotations/Assistant.tsx';
+import moteur from '@/data/cotations/moteur.json';
+import releves from '@/data/cotations/releves.json';
+import { PAGES_ACTES, TEXTES_PAGE as T, cheminDeLaPage } from '@/data/cotations/pages';
+import { exemple, depuisDuResultat, lastmodDeLaPage, refusDesPages, relevesDeLaPage, SECTEURS, type Exemple, type PageActe } from '@/lib/cotations/pages';
+import { cotationsIndexees, cotationsPubliees, DATE_DU_RENDU } from '@/lib/cotations/publication';
+import { SCRIPT_DU_LIEN } from '@/lib/cotations/lien';
+import { dateEnClair } from '@/lib/cotations/dates';
+import { nombreCotation } from '@/lib/cotations/nombres';
+import type { Base, Releve, Resultat } from '@/lib/cotations/types';
+import { SITE_URL } from '@/lib/site';
+
+/* La date de la construction (`DATE_DU_RENDU`, une seule lecture de l'horloge, partagée avec le moyeu et
+   `getStaticPaths`) : les exemples sont cotés ce jour-là (comme le tableau du moyeu), et elle est écrite dans
+   leurs réponses : verify-site.mjs les recote à cette date. */
+const dateDuRendu = DATE_DU_RENDU;
+/* Un aperçu (`COTATIONS_APERCU=1`) construit la page sans la publier : noindex, hors sitemap. */
+const noindex = !cotationsIndexees();
+
+export function getStaticPaths() {
+  if (!cotationsPubliees()) return [];
+  const refus = refusDesPages(moteur as unknown as Base, releves, PAGES_ACTES, DATE_DU_RENDU);
+  if (refus.length > 0) throw new Error(refus.join('\n'));
+  return PAGES_ACTES.map((page) => ({ params: { acte: page.slug }, props: { page } }));
+}
+
+interface Props { page: PageActe }
+const { page } = Astro.props;
+const base = moteur as unknown as Base;
+const lesReleves = releves as Record<string, Releve>;
+const path = cheminDeLaPage(page.slug);
+const lastmod = lastmodDeLaPage(base, page);
+
+const euros = (m: number) => `${nombreCotation(m)} €`;
+/** Un exemple dans les deux secteurs. */
+const deuxSecteurs = (reponses: PageActe['reponse']) => SECTEURS.map((s) => exemple(base, reponses, dateDuRendu, s)) as [Exemple, Exemple];
+/** Les cotations complètes d'un résultat : lui-même, ou ses deux cotations possibles. */
+const cotations = (r: Resultat) => (r.statut === 'ok' ? [r] : r.alternatives);
+/** Ce qu'on lit d'une cotation : « G + DEQP003 », « DEQP003 + JKHD001 à 50 % », « VG + MD + IK × 10 ». */
+const lignesEnClair = (r: Resultat) =>
+  r.lignes.map((l) => `${l.code}${l.taux === 0.5 ? ' à 50 %' : ''}${l.quantite !== undefined ? ` × ${l.quantite}` : ''}`).join(' + ');
+const montantDe = (r: Resultat, code: string) => r.lignes.filter((l) => l.code === code).reduce((s, l) => s + l.montant, 0);
+/** Les deux secteurs paient-ils pareil ? */
+const memes = (e: [Exemple, Exemple]) => cotations(e[0].resultat).every((c, i) => c.total === cotations(e[1].resultat)[i]?.total);
+
+// La phrase-réponse.
+const phrase = deuxSecteurs(page.reponse);
+const phraseMemes = memes(phrase);
+const depuis = depuisDuResultat(base, phrase[0].resultat, 's1') ?? dateDuRendu;
+
+// Le tableau des associations.
+const associations = page.associations.map((a) => ({ ...a, ex: deuxSecteurs(a.reponses) }));
+const deuxColonnes = !associations.every((a) => memes(a.ex));
+
+// Les textes cités, numérotés dans l'ordre de la page.
+const ids = relevesDeLaPage(page);
+const numero = (id: string) => ids.indexOf(id) + 1;
+const versionEnClair = (v: string) => (/^\d{4}-\d{2}-\d{2}$/.test(v) ? dateEnClair(v) : v);
+
+const voisines = page.voisines.map((s) => PAGES_ACTES.find((p) => p.slug === s)!);
+
+// JSON-LD.
+const url = `${SITE_URL}${path}`;
+const documents = [...new Map(ids.map((id) => lesReleves[id]).map((r) => [r.document, r])).values()];
+const webPage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${url}#page`,
+  name: page.h1,
+  description: page.description,
+  url,
+  inLanguage: 'fr',
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  about: page.codes.map((code) => {
+    const c = base.codes.find((x) => x.code === code)!;
+    return {
+      '@type': 'DefinedTerm',
+      name: code,
+      termCode: code,
+      description: c.libelle.charAt(0).toUpperCase() + c.libelle.slice(1),
+      inDefinedTermSet: { '@type': 'DefinedTermSet', name: c.nomenclature === 'CCAM' ? 'Classification commune des actes médicaux (CCAM)' : 'Nomenclature générale des actes professionnels (NGAP)' },
+    };
+  }),
+  lastReviewed: base.verifieLe,
+  dateModified: lastmod,
+  citation: documents.map((r) => ({ '@type': 'CreativeWork', name: r.titreDocument, ...(r.adresse ? { url: r.adresse } : {}) })),
+};
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Outils gratuits', item: `${SITE_URL}/outils` },
+    { '@type': 'ListItem', position: 3, name: 'Cotations', item: `${SITE_URL}/outils/cotations` },
+    { '@type': 'ListItem', position: 4, name: page.fil, item: url },
+  ],
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: page.faq.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.r } })),
+};
+const blocs = [
+  { id: 'conditions', titre: T.conditionsTitre, liste: page.conditions },
+  { id: 'pieges', titre: T.piegesTitre, liste: page.pieges },
+  { id: 'caisse', titre: T.caisseTitre, liste: page.caisse },
+];
+---
+
+<BaseLayout title={page.titre} description={page.description} {path} {noindex} jsonLd={[webPage, breadcrumbSchema, faqSchema]} bodyClass="da-fond">
+  <Fragment slot="head">
+    <script is:inline set:html={SCRIPT_DU_LIEN} />
+    <meta name="referrer" content="origin" />
+    <meta name="theme-color" content="#C9DEFF" />
+  </Fragment>
+  <Header />
+  <main class="co-page co-acte">
+    <section class="co-tete da-bloc">
+      <div class="wrap">
+        <nav aria-label="Fil d'Ariane" class="co-fil">
+          <ol role="list">
+            <li><a href="/" data-ph="cotations_fil_accueil">Accueil</a></li>
+            <li aria-hidden="true">›</li>
+            <li><a href="/outils" data-ph="cotations_fil_outils">Outils gratuits</a></li>
+            <li aria-hidden="true">›</li>
+            <li><a href="/outils/cotations" data-ph="cotations_fil_moyeu">Cotations</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page">{page.fil}</li>
+          </ol>
+        </nav>
+        <h1 class="aff co-h1">{page.h1}</h1>
+
+        <div class="co-reponse">
+          <p class="co-reponse-tarif">
+            {page.phrase.codes.map((code, i) => (
+              <span class="co-reponse-code">
+                <span class="co-jeton">{code}</span>{' : '}
+                {phraseMemes || montantDe(phrase[0].resultat, code) === montantDe(phrase[1].resultat, code) ? (
+                  <b class="co-montant" data-cotations-exemple={phrase[1].attribut} data-cotations-code={code}>{euros(montantDe(phrase[1].resultat, code))}</b>
+                ) : (
+                  <Fragment>
+                    <b class="co-montant" data-cotations-exemple={phrase[0].attribut} data-cotations-code={code}>{euros(montantDe(phrase[0].resultat, code))}</b> {T.s1},{' '}
+                    <b class="co-montant" data-cotations-exemple={phrase[1].attribut} data-cotations-code={code}>{euros(montantDe(phrase[1].resultat, code))}</b> {T.s2}
+                  </Fragment>
+                )}
+                {i < page.phrase.codes.length - 1 ? ' ; ' : '.'}
+              </span>
+            ))}
+          </p>
+          <p class="co-reponse-cumul">{page.phrase.cumul.texte}</p>
+          <p class="co-reponse-total">
+            <span class="co-reponse-lignes">{lignesEnClair(phrase[0].resultat)}</span>{' = '}
+            <b class="co-montant" data-cotations-exemple={phrase[0].attribut}>{euros(phrase[0].resultat.total)}</b>
+            {!phraseMemes && (
+              <Fragment>
+                {' '}<span class="co-reponse-secteur">{T.s1}</span>
+                <span class="co-reponse-s2"><b class="co-montant" data-cotations-exemple={phrase[1].attribut}>{euros(phrase[1].resultat.total)}</b> {T.s2}</span>
+              </Fragment>
+            )}
+          </p>
+          <p class="co-reponse-date">{T.vigueur(dateEnClair(depuis), dateEnClair(base.verifieLe))}</p>
+          <a class="btn btn-line co-reponse-btn" href="#assistant" data-ph="cotations_page_assistant">{T.bouton}</a>
+        </div>
+
+        <div class="co-assoc">
+          <h2 id="associations" class="co-assoc-titre">{T.associationsTitre}</h2>
+          <table class="co-table co-assoc-table" role="table" aria-labelledby="associations">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">{T.colonnes.situation}</th>
+                <th scope="col" role="columnheader">{T.colonnes.cotation}</th>
+                {deuxColonnes ? (
+                  <Fragment>
+                    <th scope="col" role="columnheader" class="co-t-tarif">{T.colonneS1}</th>
+                    <th scope="col" role="columnheader" class="co-t-tarif">{T.colonneS2}</th>
+                  </Fragment>
+                ) : (
+                  <th scope="col" role="columnheader" class="co-t-tarif">{T.colonnes.total}</th>
+                )}
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              {associations.map((a) => {
+                const [e1, e2] = a.ex;
+                const c1 = cotations(e1.resultat);
+                const c2 = cotations(e2.resultat);
+                const montants = (e: Exemple, cs: Resultat[], secteur?: string) =>
+                  cs.map((c, i) => (
+                    <span class="co-t-montant">
+                      {secteur && <span class="co-t-secteur">{secteur}</span>}
+                      {i > 0 && <span class="co-t-ou">{T.ou}</span>}
+                      <b class="co-t-euros" data-cotations-exemple={e.attribut} data-cotations-alternative={cs.length > 1 ? String(i) : undefined}>{euros(c.total)}</b>
+                    </span>
+                  ));
+                return (
+                  <tr role="row">
+                    <th scope="row" role="rowheader" class="co-a-situation">{a.libelle}</th>
+                    <td role="cell" class="co-a-cotation">
+                      {c1.map((c, i) => (
+                        <span class="co-a-lignes">{i > 0 && <span class="co-t-ou">{T.ou} </span>}{lignesEnClair(c)}</span>
+                      ))}
+                      {a.sans && a.sans.length > 0 && <span class="co-a-sans">{T.sans(a.sans.join(', '))}</span>}
+                    </td>
+                    {deuxColonnes ? (
+                      <Fragment>
+                        <td role="cell" class="co-t-tarif">{montants(e1, c1, 'S1')}</td>
+                        <td role="cell" class="co-t-tarif">{montants(e2, c2, 'S2')}</td>
+                      </Fragment>
+                    ) : (
+                      <td role="cell" class="co-t-tarif">{montants(e2, c2)}</td>
+                    )}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          <p class="co-assoc-note">{T.associationsNote}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band co-sable da-bloc" aria-labelledby="regles">
+      <div class="wrap co-regles">
+        {blocs.map((b, i) => (
+          <div class="co-regle">
+            <h2 id={i === 0 ? 'regles' : b.id}>{b.titre}</h2>
+            <ul role="list">
+              {b.liste.map((x) => (
+                <li>
+                  {x.texte}
+                  {x.releves.map((id) => (
+                    <Fragment>{' '}<a class="co-ref" href={`#texte-${id}`} data-ph="cotations_page_texte" aria-label={T.source(numero(id))}>{numero(id)}</a></Fragment>
+                  ))}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="band air da-bloc" id="assistant" aria-labelledby="ma-consultation">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 id="ma-consultation">{T.assistantTitre}</h2>
+          <p class="co-chapo">{T.assistantChapo}</p>
+        </div>
+        <div class="co-hote">
+          <Assistant client:visible dateDuRendu={dateDuRendu} preRempli={page.preRempli} pageActe={path} titreNiveau={3} />
+        </div>
+      </div>
+    </section>
+
+    <section class="band co-sable da-bloc" aria-labelledby="textes">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 id="textes">{T.textesTitre}</h2>
+          <p class="co-chapo">{T.textesChapo}</p>
+        </div>
+        <ol class="co-textes" role="list">
+          {ids.map((id, i) => {
+            const r = lesReleves[id];
+            return (
+              <li>
+                <details class="co-texte" id={`texte-${id}`}>
+                  <summary data-ph="cotations_page_texte_ouvert">
+                    <span class="co-rang">{i + 1}</span>
+                    <span class="co-texte-nom"><span class="co-texte-doc">{r.titreDocument}</span> <span class="co-texte-lieu">{r.localisation}</span></span>
+                  </summary>
+                  <div class="co-texte-corps">
+                    <p class="co-texte-extrait">{r.extrait}</p>
+                    <p class="co-texte-version">
+                      {T.version(versionEnClair(r.version))}
+                      {r.adresse && (
+                        <Fragment>{' · '}<a href={r.adresse} target="_blank" rel="noopener noreferrer" data-ph="cotations_page_texte_lien">{T.lire}</a></Fragment>
+                      )}
+                    </p>
+                  </div>
+                </details>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
+
+    <section class="band air co-questions-bande da-bloc" aria-labelledby="questions">
+      <div class="wrap co-faq-wrap">
+        <div class="band-head">
+          <h2 id="questions">{T.faqTitre}</h2>
+        </div>
+        <div class="co-faq">
+          {page.faq.map((q) => (
+            <details class="qa">
+              <summary>
+                <span class="qa-t">{q.q}</span>
+                <svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg>
+              </summary>
+              <div class="qa-in"><p>{q.r}</p></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band co-sable da-bloc" aria-labelledby="voisins">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 id="voisins">{T.voisinesTitre}</h2>
+        </div>
+        <ul class="co-voisines" role="list">
+          {voisines.map((v) => (
+            <li>
+              <a href={cheminDeLaPage(v.slug)} data-ph="cotations_page_voisine">
+                <span class="co-voisine-titre">{v.h1}</span>
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="/outils/cotations" data-ph="cotations_page_moyeu" class="co-voisine-moyeu">
+              <span class="co-voisine-titre">{T.moyeu}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

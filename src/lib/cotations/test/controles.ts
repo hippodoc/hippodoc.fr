@@ -15,12 +15,15 @@
  *   80 ans, et chaque « ? » à deux lectures dont un code nommé serait sur la ligne) ;
  * - `p27` : contextes de majoration × actes de la CCAM qui l'emportent sur G × secteurs ;
  * - `paires` : chaque paire d'actes cochés ensemble, avec les contrôles de l'écran et des lignes.
- * `cas.test.ts`, `controles.test.ts` en tirent un échantillon ; `outils/cotations/controles-lourds.mjs`
+ * Les dates (plan 2, tâche 1) : les tirages et P27 prennent leurs dates dans les périodes de la base (`periodesDeLaBase` :
+ * chaque `depuis` et chaque `jusquAu` et leur lendemain) ; les montants attendus se lisent dans la base au jour de l'acte, jamais
+ * écrits ici. Ainsi un nouveau tarif daté (31 € en 2027) est contrôlé sans retoucher les contrôles.
+ * `ecrans.test.ts`, `controles.test.ts` en tirent un échantillon ; `outils/cotations/controles-lourds.mjs`
  * (`npm run test:cotations:lourd`) les passe en grand, sur plusieurs processus.
  */
-import { coter, enVigueur, questionsUtiles, quantiteDe, reponsesEffectives, tarifDe } from '../moteur.ts';
+import { coter, estDate, questionsUtiles, quantiteDe, reponsesEffectives, tarifDe } from '../moteur.ts';
 import { vraie } from '../conditions.ts';
-import type { Base, Reponses, Resultat } from '../types.ts';
+import type { Base, Code, Datee, Iso, Reponses, Resultat, Tarif } from '../types.ts';
 
 /** Les fautes trouvées : par sorte, combien de fois, et les réponses du premier exemple. */
 export type Fautes = Map<string, { fois: number; exemple: Reponses }>;
@@ -83,15 +86,71 @@ const CODE_DU_GESTE: Record<string, string> = {
 /** Le début de la raison hors champ d'un geste articulaire à domicile dans la bande (fiche `hors-champ.json`). */
 const RAISON_BANDE = /^Geste articulaire à domicile, qui vaut plus que VG seule/;
 
+// ——— Les périodes de la base ———
+
+/** Le jour `d` décalé de `jours` (calcul sur la date seule, en temps universel : aucune horloge). */
+export const decaler = (d: Iso, jours: number): Iso => new Date(Date.parse(`${d}T00:00:00Z`) + jours * 86_400_000).toISOString().slice(0, 10);
+
+/**
+ * Les bornes des périodes de la base : chaque `depuis` et chaque `jusquAu` de ses tarifs et de ses règles (prévus compris : on
+ * vérifie le jour même qu'ils ne s'appliquent pas), et le lendemain de chacun, triés, sans doublon. Chaque période de la base
+ * commence à l'une d'elles : y prendre ses dates, c'est en prendre une dans chaque période, et le jour même de chaque borne.
+ */
+export function periodesDeLaBase(base: Base): Iso[] {
+  const bornes = new Set<Iso>();
+  for (const d of [...base.codes.flatMap((c) => c.tarifs), ...base.regles]) {
+    for (const b of [d.depuis, d.jusquAu]) {
+      if (b === undefined) continue;
+      bornes.add(b);
+      bornes.add(decaler(b, 1));
+    }
+  }
+  return [...bornes].sort();
+}
+
+const DATES = new WeakMap<Base, { veille: Iso; dates: Iso[] }>();
+/**
+ * Les dates des tirages : les bornes de `periodesDeLaBase` (le jour même de chacune), le milieu de chaque période de plus de deux
+ * jours, six mois après la dernière borne (la période ouverte), et à part, la veille de la première (avant le lot : rien ne vaut).
+ */
+export function datesDesTirages(base: Base): { veille: Iso; dates: Iso[] } {
+  const deja = DATES.get(base);
+  if (deja) return deja;
+  const bornes = periodesDeLaBase(base);
+  const jours = (a: Iso, b: Iso) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
+  const milieux = bornes.flatMap((a, i) => {
+    const b = bornes[i + 1];
+    if (b === undefined) return [decaler(a, 180)];
+    return jours(a, b) > 2 ? [decaler(a, Math.floor(jours(a, b) / 2))] : [];
+  });
+  const x = { veille: decaler(bornes[0], -1), dates: [...new Set([...bornes, ...milieux])].sort() };
+  DATES.set(base, x);
+  return x;
+}
+
+/** Valeur datée qui vaut le jour `date`, lue ici sans le moteur : `depuis` ≤ date < `jusquAu`. Le statut se lit à part. */
+const dansSesDates = (d: Datee, date: Iso) => d.depuis <= date && (d.jusquAu === undefined || date < d.jusquAu);
+
+/**
+ * Les tarifs d'un code le jour `date` au statut donné, lus sans le moteur : ceux du secteur s'il en a, sinon ceux de « tous ».
+ */
+function tarifsDuJour(code: Code, secteur: unknown, date: Iso, statut: Tarif['statut']): Tarif[] {
+  const duJour = code.tarifs.filter((t) => t.statut === statut && dansSesDates(t, date));
+  const duSecteur = duJour.filter((t) => (secteur === 's1' || secteur === 's2') && t.secteur === secteur);
+  return duSecteur.length > 0 ? duSecteur : duJour.filter((t) => t.secteur === 'tous');
+}
+
 // ——— Les tirages ———
 
 /**
  * Un jeu de réponses tiré au hasard, comme les contrôles des familles 5 et 6 : `tout` (tous lieux), `visite`
  * (à domicile, premier patient plus souvent), `ccam` (les actes de la CCAM plus souvent). Une question sur
- * trois environ reste sans réponse (son défaut), sauf le jour et l'heure ; une date sur vingt est en 2025.
+ * trois environ reste sans réponse (son défaut), sauf le jour et l'heure. La date est prise dans les périodes de la base
+ * (`datesDesTirages`) ; une sur vingt est la veille de la première (avant le lot).
  */
 export function tirer(base: Base, h: () => number, profil: 'tout' | 'visite' | 'ccam' = 'tout'): Reponses {
-  const dateActe = h() < 0.05 ? '2025-12-31' : parmi(h, ['2026-03-02', '2026-03-02', '2026-07-15', '2026-12-15']);
+  const { veille, dates } = datesDesTirages(base);
+  const dateActe = h() < 0.05 ? veille : parmi(h, dates);
   const r: Reponses =
     profil === 'visite'
       ? { dateActe, lieu: 'domicile', rangDomicile: parmi(h, ['premier', 'premier', 'premier', 'etablissement', 'famille']) }
@@ -288,7 +347,9 @@ function lignesDesFamilles(base: Base, e: Eff, res: Resultat, faute: (sorte: str
   if (ccam.length > 0 && e.lieu === 'teleconsultation') faute('acte CCAM en téléconsultation');
   if (has('JKGD004')) faute('JKGD004 sur la ligne');
   // Famille 6.
-  if (has('MHP') && e.lieu === 'teleconsultation' && e.tcRegulee === true) faute('MHP sur une téléconsultation régulée');
+  // Plan 2, tâche 1 : la MHP d'une téléconsultation seulement quand le médecin répond qu'elle n'est pas régulée (« à préciser »,
+  // le défaut, n'ajoute rien).
+  if (has('MHP') && e.lieu === 'teleconsultation' && e.tcRegulee !== 'non') faute('MHP en téléconsultation sans « non » à tcRegulee');
   if (has('IKM') && e.zoneMontagne !== 'les-deux') faute(`IKM sans les deux en zone de montagne : ${ligne}`);
   if (has('IK') && e.zoneMontagne === 'les-deux') faute(`IK de plaine, les deux en zone de montagne : ${ligne}`);
   if (has('IKM') && e.zoneMontagne === 'un-seul') faute('IKM sur un trajet mixte');
@@ -325,12 +386,14 @@ const centimes = (euros: number, taux: number, quantite = 1) =>
 
 /**
  * Les invariants du plan sur un résultat (et ses alternatives) : chacun se lit sur les règles et les tarifs
- * de la base, sans refaire le calcul du moteur.
+ * de la base, sans refaire le calcul du moteur. Ce qui vaut le jour de l'acte se décide ici, depuis `r.dateActe`, sans
+ * `enVigueur` ni `dateValeurs` du moteur (plan 2, tâche 1) : sans quoi un tarif prévu que le moteur appliquerait passerait.
  */
 export function controlerInvariants(base: Base, r: Reponses, x: Resultat, f: Fautes): void {
   const e = reponsesEffectives(base, r);
-  const date = x.dateValeurs;
-  const enCours = base.regles.filter((g) => date && enVigueur(g, date));
+  const date = estDate(r.dateActe) ? r.dateActe : '';
+  if (x.dateValeurs !== date) noter(f, `dateValeurs ${x.dateValeurs || '-'} ≠ date de l’acte ${date || '-'}`, r);
+  const enCours = base.regles.filter((g) => date && g.statut === 'en-vigueur' && dansSesDates(g, date));
   const vraies = enCours.filter((g) => g.type !== 'association' && g.type !== 'verification' && vraie(g.si, e));
   const sansTarif = new Set(base.codes.filter((c) => c.tarifs.length === 0).map((c) => c.code));
   if (x.alternatives.length === 1) noter(f, 'une seule alternative (c’est le résultat lui-même)', r);
@@ -354,17 +417,23 @@ export function controlerInvariants(base: Base, r: Reponses, x: Resultat, f: Fau
         continue;
       }
       if (sansTarif.has(l.code)) noter(f, `code sans tarif sur la ligne : ${l.code}`, r);
-      // Jamais une ligne issue d'une règle fausse : une base ou un ajout vrai, en vigueur, qui pose ce code avec cette raison
-      // (et une quantité positive).
-      const porteuse = vraies.find((g) => (g.type === 'base' || g.type === 'ajout') && g.code === l.code && g.raison === l.raison && (quantiteDe(g, e) ?? 1) > 0);
-      if (!porteuse) noter(f, `ligne ${l.code} sans règle vraie qui la pose`, r);
+      // Jamais une ligne issue d'une règle fausse : une base ou un ajout vrai, en vigueur, qui pose ce code avec cette raison, et
+      // à la quantité qu'il compte (une ligne à quantité : la réponse moins l'abattement, positive ; sinon, aucune quantité).
+      const quantites = vraies
+        .filter((g) => (g.type === 'base' || g.type === 'ajout') && g.code === l.code && g.raison === l.raison)
+        .map((g) => quantiteDe(g, e))
+        .filter((q) => q === undefined || q > 0);
+      if (quantites.length === 0) noter(f, `ligne ${l.code} sans règle vraie qui la pose`, r);
+      else if (!quantites.includes(l.quantite)) noter(f, `quantité de ${l.code} : ${l.quantite ?? '-'} pour ${quantites.map((q) => q ?? '-').join(' ou ')}`, r);
       // Montant = tarif en vigueur le jour de l'acte (celui du secteur, sinon « tous »), × taux × quantité ; jamais une valeur prévue.
-      const t = tarifDe(code, e.secteur, date);
-      if (!t) noter(f, `ligne ${l.code} sans tarif en vigueur le ${date}`, r);
-      else {
-        if (t.statut !== 'en-vigueur' || !enVigueur(t, date)) noter(f, `tarif de ${l.code} hors de ses dates ou prévu`, r);
-        if (centimes(t.montant, l.taux, l.quantite ?? 1) !== Math.round(l.montant * 100)) noter(f, `montant de ${l.code} : ${l.montant} pour ${t.montant} × ${l.taux} × ${l.quantite ?? 1}`, r);
+      const enVig = date ? tarifsDuJour(code, e.secteur, date, 'en-vigueur') : [];
+      const montant = (t: Tarif) => centimes(t.montant, l.taux, l.quantite ?? 1);
+      if (date && tarifsDuJour(code, e.secteur, date, 'prevue').some((t) => montant(t) === Math.round(l.montant * 100) && !enVig.some((v) => montant(v) === montant(t)))) {
+        noter(f, `ligne ${l.code} au tarif prévu`, r);
       }
+      if (enVig.length === 0) noter(f, `ligne ${l.code} sans tarif en vigueur le ${date}`, r);
+      else if (enVig.length > 1) noter(f, `ligne ${l.code} : deux tarifs en vigueur le ${date}`, r);
+      else if (montant(enVig[0]) !== Math.round(l.montant * 100)) noter(f, `montant de ${l.code} : ${l.montant} pour ${enVig[0].montant} × ${l.taux} × ${l.quantite ?? 1}`, r);
       // Un taux autre que 1 vient d'une association vraie sur la ligne, qui vise ce code avec ce taux.
       if (l.taux !== 1 && !enCours.some((g) => g.type === 'association' && g.code === l.code && g.taux === l.taux && vraie(g.si, e, codes))) noter(f, `taux de ${l.code} sans association vraie`, r);
     }
@@ -418,27 +487,64 @@ export function controlerPaires(base: Base, n: number, graine: number, parLieu: 
 
 // ——— Le silence : aucun acte coché ne disparaît sans un mot ———
 
-/** Les codes (ou les mots) qui nomment chaque acte de la liste. */
-const MOTS_DES_ACTES: Record<string, string[]> = {
-  'examen-enfant': ['COE', 'COD', 'COB', 'examen obligatoire'], 'apres-hospit': ['GL1', 'MSH', 'MIC', 'séjour'], deprescription: ['GL2'],
-  dossier: ['MPH', 'GL3', 'dossier'], 'visite-longue': ['VL', 'visite longue'], 'soins-palliatifs': ['VSP'], imt: ['IMT'], ccp: ['CCP'],
-  annonce: ['MIS', 'PIV', 'pathologie annoncée'], 'adressage-4j': ['MUT'], 'teleexpertise-donnee': ['TE2'], 'teleexpertise-demandee': ['RQD'],
-  ecg: ['DEQP003', 'ECG'], frottis: ['JKHD001', 'rottis'], articulaire: [...GESTES_ARTICULAIRES, 'articul'],
-  diu: ['JKLD001', 'JKKD001', 'JKGD001', 'JKGD004', 'stérilet'], implant: ['QZLA004', 'QZGA002', 'mplant'], suture: ['QZJA', 'QAJA', 'QCJA001', 'plaie', 'uture'],
-  biopsie: ['QZHA001', 'iopsie'], spirometrie: ['GLQP012', 'pirom'],
+/** Les codes qui nomment chaque acte de la liste : en mots entiers, à la casse (« MIC », pas « domicile »). */
+const CODES_DES_ACTES: Record<string, string[]> = {
+  'examen-enfant': ['COE', 'COD', 'COB'], 'apres-hospit': ['GL1', 'MSH', 'MIC'], deprescription: ['GL2'], dossier: ['MPH', 'GL3'], 'visite-longue': ['VL'],
+  'soins-palliatifs': ['VSP'], imt: ['IMT'], ccp: ['CCP'], annonce: ['MIS', 'PIV'], 'adressage-4j': ['MUT'], 'teleexpertise-donnee': ['TE2'],
+  'teleexpertise-demandee': ['RQD'], ecg: ['DEQP003'], frottis: ['JKHD001'], articulaire: GESTES_ARTICULAIRES, diu: ['JKLD001', 'JKKD001', 'JKGD001', 'JKGD004'],
+  implant: ['QZLA004', 'QZGA002'], suture: [...GAGNE_G.slice(0, 12), 'QZJA002'], biopsie: ['QZHA001'], spirometrie: ['GLQP012'],
 };
+/** Les mots qui nomment chaque acte : au début d'un mot, sans la casse (« articul », pas « particulier »). */
+const MOTS_DES_ACTES: Record<string, string[]> = {
+  'examen-enfant': ['examen obligatoire'], 'apres-hospit': ['séjour'], dossier: ['dossier'], 'visite-longue': ['visite longue'], annonce: ['pathologie annoncée'],
+  ecg: ['ECG'], frottis: ['frottis'], articulaire: ['articul'], diu: ['stérilet'], implant: ['implant'], suture: ['plaie', 'suture'], biopsie: ['biopsie'],
+  spirometrie: ['spirom'],
+};
+const echapper = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * Le résultat nomme l'acte : un de ses codes sur la ligne, en « Ne pas ajouter », ou en mot entier dans une raison ou un « ? » ;
+ * ou un de ses mots au début d'un mot d'une raison ou d'un « ? ».
+ */
+export function nommeLActe(acte: string, x: Resultat): boolean {
+  const codes = CODES_DES_ACTES[acte] ?? [];
+  const mots = MOTS_DES_ACTES[acte] ?? [];
+  if ([...x.lignes.map((l) => l.code), ...x.nePasAjouter.map((y) => y.code)].some((c) => codes.includes(c))) return true;
+  const textes = [...x.nePasAjouter.map((y) => y.raison), ...x.aVerifier.map((v) => v.question)];
+  return textes.some(
+    (t) =>
+      codes.some((c) => new RegExp(`(^|[^A-Za-z0-9])${echapper(c)}([^A-Za-z0-9]|$)`).test(t)) ||
+      mots.some((m) => new RegExp(`(^|[^\\p{L}\\p{N}])${echapper(m)}`, 'iu').test(t)),
+  );
+}
 
 /**
  * Chaque acte de la liste × chaque lieu, `n` jeux de réponses tirés (l'acte seul coché quatre fois sur cinq,
  * sinon avec un second) : un résultat est muet pour l'acte s'il n'est ni hors champ, ni « manque », ni à deux
- * cotations, et que ni ses lignes, ni « Ne pas ajouter », ni « À vérifier » ne nomment l'acte (un « Précise »
- * suffit pour un acte de la NGAP). Contrôle de la famille 6 (« rien ne reste » compris).
+ * cotations, et que ni ses lignes, ni « Ne pas ajouter », ni « À vérifier » ne nomment l'acte (`acteMuet`). Contrôle de la
+ * famille 6 (« rien ne reste » compris).
  */
+/**
+ * L'acte coché disparaît sans un mot du résultat `x` des réponses `r` : ni hors champ, ni « manque », ni deux cotations, et
+ * `nommeLActe` faux. Un « Précise » n'excuse un acte de la NGAP que s'il le concerne (plan 2, tâche 1, ronde 1) : répondre à
+ * l'une des questions encore « à préciser » (réponse effective) le fait paraître (une autre option, et le résultat est hors
+ * champ, à deux cotations, ou nomme l'acte). Sans quoi n'importe quel « Précise » (celui de `tcRegulee`, la nuit en
+ * téléconsultation) excusait n'importe quel acte disparu.
+ */
+export function acteMuet(base: Base, r: Reponses, acte: string, x: Resultat): boolean {
+  const parle = (y: Resultat) => y.statut === 'hors-champ' || y.alternatives.length > 0 || nommeLActe(acte, y);
+  if (parle(x) || x.manque.length > 0) return false;
+  if (ACTES_CCAM.includes(acte) || !x.aVerifier.some((v) => /^Précise/.test(v.question))) return true;
+  const e = reponsesEffectives(base, r);
+  const ouvertes = base.questions.filter((q) => e[q.id] === 'a-preciser');
+  return !ouvertes.some((q) => optionsDe(base, q.id).some((o) => o !== 'a-preciser' && parle(coter(base, { ...r, [q.id]: o }))));
+}
+
 export function controlerSilence(base: Base, n: number, graine: number, f: Fautes): number {
   const h = hasard(graine);
   const lieux = optionsDe(base, 'lieu');
   const tous = optionsDe(base, 'actes');
-  const inconnus = tous.filter((x) => !(x in MOTS_DES_ACTES));
+  const inconnus = tous.filter((x) => !(x in CODES_DES_ACTES));
   if (inconnus.length > 0) noter(f, `acte sans mots pour le contrôle du silence : ${inconnus.join(', ')}`, {});
   let joues = 0;
   for (const acte of tous) {
@@ -455,11 +561,7 @@ export function controlerSilence(base: Base, n: number, graine: number, f: Faute
         }
         joues++;
         const x = coter(base, r);
-        if (x.statut === 'hors-champ' || x.manque.length > 0 || x.alternatives.length > 0) continue;
-        const textes = [...x.lignes.map((l) => l.code), ...x.nePasAjouter.map((y) => `${y.code} ${y.raison}`), ...x.aVerifier.map((v) => v.question)].join(' | ').toLowerCase();
-        if ((MOTS_DES_ACTES[acte] ?? []).some((m) => textes.includes(m.toLowerCase()))) continue;
-        if (!ACTES_CCAM.includes(acte) && x.aVerifier.some((v) => /^Précise/.test(v.question))) continue;
-        noter(f, `${acte} × ${lieu} (${x.statut}) : l'acte disparaît sans un mot`, r);
+        if (acteMuet(base, r, acte, x)) noter(f, `${acte} × ${lieu} (${x.statut}) : l'acte disparaît sans un mot`, r);
       }
     }
   }
@@ -597,7 +699,7 @@ export const LECTURES_RELUES: Record<string, { codes: string[]; raison: string }
 };
 
 /** Ce qui marque, dans un « ? », un point à deux lectures (contrôle « lectures » de la famille 6). */
-const DEUX_LECTURES = /lecture|deux façons|se lit|à confirmer|Autre lecture|ne dit pas|ne dit rien|texte muet|n’est pas nommé|n'est pas nommé|aucun texte ne/i;
+export const DEUX_LECTURES = /lecture|deux façons|se lit|à confirmer|Autre lecture|ne dit pas|ne dit rien|texte muet|n’est pas nommé|n'est pas nommé|aucun texte ne/i;
 const codesNommes = (base: Base, t: string) =>
   base.codes.map((c) => c.code).filter((c) => (c.length > 1 || c === 'F' || c === 'M') && new RegExp(`(^|[^A-Za-z0-9])${c}([^A-Za-z0-9]|$)`).test(t));
 
@@ -636,12 +738,12 @@ export function lecturesPerimees(base: Base): string[] {
  * P27 par analogie (relecture de la tâche 6) : pour chaque contexte de majoration, chaque acte qui l'emporte sur G seule et
  * chaque secteur, l'outil rend l'acte seul si l'acte vaut au moins G et la majoration, et « hors champ » sinon ; quand G porterait
  * la MHP, l'acte seul a le « ? » de la MHP, sinon jamais (tâche 7, ronde 1). 13 contextes × 14 actes × 2 secteurs = 364
- * combinaisons.
+ * combinaisons, à chaque date de `periodesDeLaBase` ; G, la majoration et l'acte à leur tarif de ce jour (plan 2, tâche 1).
  */
 export function controlerP27(base: Base, f: Fautes): number {
-  const tarif = (c: string, s: string) => {
+  const tarif = (c: string, s: string, date: Iso) => {
     const code = base.codes.find((k) => k.code === c);
-    return code ? tarifDe(code, s, '2026-03-03')?.montant ?? NaN : NaN;
+    return code ? tarifDe(code, s, date)?.montant ?? NaN : NaN;
   };
   const SUT: Record<string, [string, string | null]> = {
     QZJA017: ['superficielle-ailleurs', '3-10'], QZJA015: ['superficielle-ailleurs', 'plus-10'], QAJA013: ['superficielle-face', 'moins-3'],
@@ -655,30 +757,33 @@ export function controlerP27(base: Base, f: Fautes): number {
       : c === 'QZGA002'
         ? { actes: ['implant'], implantGeste: 'ablation-changement', soinsUrgence: false }
         : { actes: ['spirometrie'], spiroBpco: false };
-  const CTX: [string, number, Reponses & { plus?: string }][] = [
-    ['CRN', 42.5, { jour: 'ouvre', heure: '21-24', garde: true }], ['CRM', 51.5, { jour: 'ouvre', heure: '0-6', garde: true }],
-    ['CRD', 26.5, { jour: 'dimanche-ferie', heure: 'jour', garde: true }], ['CRS', 26.5, { jour: 'samedi-aprem', heure: 'jour', garde: true }],
-    ['MHP', 5, { jour: 'ouvre', heure: '21-24', garde: false, urgence: false }], ['MHP soir', 5, { jour: 'ouvre', heure: '20-21', garde: false, adresse: 'non', urgence: false }],
-    ['MHP appel', 5, { jour: 'ouvre', heure: '0-6', garde: false, urgence: true, appel19h7h: false }],
-    ['MHP+MUT', 10, { jour: 'ouvre', heure: '21-24', garde: false, urgence: false, relation: 'mt', plus: 'adressage-4j' }],
-    ['MUT', 5, { jour: 'ouvre', heure: 'jour', relation: 'mt', plus: 'adressage-4j' }],
-    ['MUT samedi', 5, { jour: 'samedi-aprem', heure: 'jour', garde: false, relation: 'mt', plus: 'adressage-4j' }],
-    ['MCU', 15, { jour: 'ouvre', heure: 'jour', relation: 'sans-mt', sollicite4j: true }],
+  // Chaque contexte et les majorations que G y porterait (leurs tarifs se lisent dans la base, au jour de l'acte).
+  const CTX: [string, string[], Reponses & { plus?: string }][] = [
+    ['CRN', ['CRN'], { jour: 'ouvre', heure: '21-24', garde: true }], ['CRM', ['CRM'], { jour: 'ouvre', heure: '0-6', garde: true }],
+    ['CRD', ['CRD'], { jour: 'dimanche-ferie', heure: 'jour', garde: true }], ['CRS', ['CRS'], { jour: 'samedi-aprem', heure: 'jour', garde: true }],
+    ['MHP', ['MHP'], { jour: 'ouvre', heure: '21-24', garde: false, urgence: false }],
+    ['MHP soir', ['MHP'], { jour: 'ouvre', heure: '20-21', garde: false, adresse: 'non', urgence: false }],
+    ['MHP appel', ['MHP'], { jour: 'ouvre', heure: '0-6', garde: false, urgence: true, appel19h7h: false }],
+    ['MHP+MUT', ['MHP', 'MUT'], { jour: 'ouvre', heure: '21-24', garde: false, urgence: false, relation: 'mt', plus: 'adressage-4j' }],
+    ['MUT', ['MUT'], { jour: 'ouvre', heure: 'jour', relation: 'mt', plus: 'adressage-4j' }],
+    ['MUT samedi', ['MUT'], { jour: 'samedi-aprem', heure: 'jour', garde: false, relation: 'mt', plus: 'adressage-4j' }],
+    ['MCU', ['MCU'], { jour: 'ouvre', heure: 'jour', relation: 'sans-mt', sollicite4j: true }],
     // Tâche 7, ronde 1 : G porterait F ou MN (« en sus des honoraires »), qui excluent la MHP : l'acte seul, sans le « ? » de la MHP.
-    ['F', 0, { jour: 'dimanche-ferie', heure: 'jour', garde: false, urgence: true }],
-    ['MN', 0, { jour: 'ouvre', heure: '21-24', garde: false, urgence: true, appel19h7h: true }],
+    ['F', [], { jour: 'dimanche-ferie', heure: 'jour', garde: false, urgence: true }],
+    ['MN', [], { jour: 'ouvre', heure: '21-24', garde: false, urgence: true, appel19h7h: true }],
   ];
   let n = 0;
-  for (const [nom, maj, ctx] of CTX) {
+  for (const date of periodesDeLaBase(base)) for (const [nom, majorations, ctx] of CTX) {
     for (const code of [...Object.keys(SUT), 'QZGA002', 'GLQP012']) {
       for (const s of ['s1', 's2']) {
         const x = acte(code);
         const { plus, ...c } = ctx;
         if (plus) x.actes = [...(x.actes as string[]), plus];
-        const r: Reponses = { dateActe: '2026-03-03', lieu: 'cabinet', ...c, ...x, secteur: s };
+        const r: Reponses = { dateActe: date, lieu: 'cabinet', ...c, ...x, secteur: s };
         const res = coter(base, r);
         n++;
-        const attendu = 30 + maj > tarif(code, s) ? 'hors-champ' : 'ok';
+        const gEtMaj = [{ code: 'G' }, ...majorations.map((m) => ({ code: m }))].reduce((t, { code: m }) => t + tarif(m, s, date), 0);
+        const attendu = gEtMaj > tarif(code, s, date) ? 'hors-champ' : 'ok';
         const lignes = res.lignes.map((l) => l.code).join('+');
         if (res.statut !== attendu || (attendu === 'ok' && lignes !== code)) noter(f, `P27 ${nom} ${code} ${s} : ${res.statut} ${lignes}, attendu ${attendu}`, r);
         // Le « ? » de la MHP (« sans sa majoration MHP ») quand G la porterait, et seulement alors (tâche 7, ronde 1).

@@ -124,7 +124,7 @@
       "lieu": "teleconsultation",
       "jour": "ouvre",
       "heure": "21-24",
-      "tcRegulee": true,
+      "tcRegulee": "a-preciser",
       "relation": "mt",
       "tcParcours": "a-preciser"
     },
@@ -138,7 +138,6 @@
       ],
       "total": 25,
       "nePasAjouter": [
-        "MHP",
         "MN"
       ],
       "aVerifier": 2
@@ -155,7 +154,37 @@
       "jour": "ouvre",
       "heure": "20-21",
       "adresse": "non",
-      "tcRegulee": true,
+      "tcRegulee": "a-preciser",
+      "relation": "mt",
+      "tcParcours": "a-preciser"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [
+        "MN"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-verification-precise-tc-regulee-soir",
+    "regle": "verification-precise-tc-regulee-soir",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "adresse": "non",
+      "tcRegulee": "oui",
       "relation": "autre-mt",
       "adresseParMt": true,
       "tcParcours": "oriente"
@@ -178,45 +207,6 @@
         "MN"
       ],
       "aVerifier": 3
-    }
-  },
-  {
-    "id": "n-ne-pas-ajouter-mhp-teleconsultation-soir-regulee",
-    "regle": "ne-pas-ajouter-mhp-teleconsultation-soir-regulee",
-    "sens": "negatif",
-    "attenduDe": "moteur",
-    "reponses": {
-      "dateActe": "2026-03-02",
-      "lieu": "teleconsultation",
-      "jour": "ouvre",
-      "heure": "20-21",
-      "adresse": "non",
-      "tcRegulee": false,
-      "relation": "autre-mt",
-      "adresseParMt": true,
-      "tcParcours": "oriente"
-    },
-    "attendu": {
-      "statut": "ok",
-      "lignes": [
-        {
-          "code": "TCG",
-          "montant": 25
-        },
-        {
-          "code": "MCG",
-          "montant": 5
-        },
-        {
-          "code": "MHP",
-          "montant": 5
-        }
-      ],
-      "total": 35,
-      "nePasAjouter": [
-        "MN"
-      ],
-      "aVerifier": 2
     }
   },
   {
@@ -713,6 +703,37 @@
         "MHP"
       ],
       "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-ajout-mhp-teleconsultation-soir",
+    "regle": "ajout-mhp-teleconsultation-soir",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "heure": "20-21",
+      "tcRegulee": "non",
+      "relation": "mt"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MN"
+      ],
+      "aVerifier": 1
     }
   },
   {
@@ -1421,6 +1442,34 @@
         "MHP"
       ],
       "aVerifier": 3
+    }
+  },
+  {
+    "id": "p-ne-pas-ajouter-mhp-teleconsultation-soir-regulee",
+    "regle": "ne-pas-ajouter-mhp-teleconsultation-soir-regulee",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "heure": "20-21",
+      "tcRegulee": "oui",
+      "relation": "mt"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "TCG",
+          "montant": 25
+        }
+      ],
+      "total": 25,
+      "nePasAjouter": [
+        "MHP",
+        "MN"
+      ],
+      "aVerifier": 2
     }
   },
   {
