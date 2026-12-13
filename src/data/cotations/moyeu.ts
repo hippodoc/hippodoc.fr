@@ -27,7 +27,7 @@ export const typographier = (t: string) =>
   t
     .replace(/ ([?!:;»])/g, '\u00a0$1')
     .replace(/« /g, '«\u00a0')
-    .replace(/(\d) (?=(?:h|ans|jours|mois|km|cm|lignes|paquets|%|€)(?![\p{L}]))/gu, '$1\u00a0')
+    .replace(/(\d) (?=(?:h|heures|ans|jours|mois|km|cm|lignes|paquets|%|€)(?![\p{L}]))/gu, '$1\u00a0')
     .replace(/(\b\d{1,2}|1er) (?=(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\b)/gu, '$1\u00a0');
 
 export interface LigneDuTableau {
@@ -61,15 +61,15 @@ export const TABLEAU: GroupeDuTableau[] = [
     lignes: [
       L('G', 'Consultation de référence du généraliste, au cabinet, à tarif opposable', 'jo-convention-2024-06-04-p-122-art-74-reference'),
       L('VG', 'Visite de référence du généraliste, au domicile du patient', 'jo-convention-2024-06-04-p-122-art-74-reference', 'ameli-ngap-p-226-annexe-2-vg'),
-      L('TCG', 'Téléconsultation ; le patient est orienté par son médecin traitant, sauf exceptions', 'jo-convention-2024-06-04-p-134-art-87-3', 'jo-convention-2024-06-04-p-134-135-art-87-4'),
-      L('GL1', 'Médecin traitant, patient de plus de 80 ans, dans les 45 jours après sa sortie d’hospitalisation', 'jo-decision-uncam-2024-10-29-art-7-viii-a'),
-      L('GL2', 'Médecin traitant, déprescription pour un patient de plus de 80 ans qui a au moins 10 lignes de traitement', 'jo-decision-uncam-2024-10-29-art-7-viii-b'),
+      L('TCG', 'Téléconsultation ; le patient est orienté par son médecin traitant quand ce n’est pas toi, sauf exceptions', 'jo-convention-2024-06-04-p-134-art-87-3', 'jo-convention-2024-06-04-p-134-135-art-87-4'),
+      L('GL1', 'Médecin traitant, patient de plus de 80 ans, dans les 45 jours après sa sortie d’hospitalisation ; une fois par an ; une seule de GL1, MIC ou MSH par hospitalisation', 'jo-decision-uncam-2024-10-29-art-7-viii-a', 'ameli-memo-facturation-mg-p-6-gl1'),
+      L('GL2', 'Médecin traitant, déprescription pour un patient de plus de 80 ans qui a au moins 10 lignes de traitement, sur un bilan de médication réalisé en pharmacie', 'jo-decision-uncam-2024-10-29-art-7-viii-b'),
       L('GL3', 'Médecin traitant, dossier d’APA d’un patient de plus de 80 ans ; GL3 ou MPH, pas les deux', 'jo-decision-uncam-2024-10-29-art-7-viii-c'),
-      L('VL', 'Au domicile, dans l’une des trois situations de la NGAP ; 4 par an et par patient au plus', 'ameli-ngap-p-44-art-15-2-3-quatre-vl'),
+      L('VL', 'Médecin traitant : maladie neurodégénérative en ALD, ou 80 ans et plus en ALD ; ou première visite d’un patient qui veut te déclarer médecin traitant (ALD ou plus de 80 ans) ; 4 par an au plus', 'ameli-ngap-p-43-art-15-2-3-a', 'ameli-ngap-p-44-art-15-2-3-c', 'ameli-ngap-p-44-art-15-2-3-d', 'ameli-ngap-p-44-art-15-2-3-quatre-vl'),
       L('VSP', 'Au domicile d’un patient en soins palliatifs, par le médecin traitant', 'ameli-ngap-p-43-art-15-2-3-b'),
       L('IMT', 'Le patient en ALD te déclare médecin traitant ; une seule fois par patient, à tarif opposable', 'ameli-ngap-p-83-art-18-2'),
       L('MPH', 'Premier certificat complet de la MDPH, passage de dossier d’un handicap sévère, ou dossier d’APA', 'ameli-ngap-p-68-art-15-9-a-mph-1', 'ameli-ngap-p-69-art-15-9-a-mph-2', 'jo-convention-2024-06-04-p-126-art-78-1-mph-apa'),
-      L('CCP', 'Santé sexuelle, contraception et prévention, patient de moins de 26 ans', 'ameli-ngap-p-31-art-14-8'),
+      L('CCP', 'Santé sexuelle, contraception et prévention, patient de moins de 26 ans ; une fois par patient', 'ameli-ngap-p-31-art-14-8', 'ameli-ngap-p-31-art-14-8-une-fois'),
       L('COD', 'Examen obligatoire de l’enfant de moins de 6 ans, hors examens du nourrisson (COE)', 'jo-decision-uncam-2024-10-29-art-7-vii-b'),
       L('COB', 'Examen obligatoire de l’enfant à partir de 6 ans', 'jo-decision-uncam-2024-10-29-art-7-vii-b'),
       L('COE', 'Examen obligatoire du nourrisson : 8 premiers jours, entre 8 et 10 mois, entre 23 et 25 mois', 'ameli-ngap-p-32-art-14-9-coe'),
@@ -82,23 +82,23 @@ export const TABLEAU: GroupeDuTableau[] = [
     titre: 'Majorations',
     lignes: [
       L('MEG', 'Enfant jusqu’à la veille de ses 6 ans, consultation ou visite du généraliste', 'ameli-ngap-p-31-art-14-7'),
-      L('MOP', 'Patient de plus de 80 ans dont tu n’es pas le médecin traitant ; secteur 1 ou OPTAM', 'ameli-ngap-p-48-art-15-2-5'),
+      L('MOP', 'Patient de plus de 80 ans, « pour les patients dont ils ne sont pas le médecin traitant et pour les médecins généralistes en l’absence du médecin traitant » (NGAP) ; secteur 1 ou OPTAM', 'ameli-ngap-p-48-art-15-2-5'),
       L('MCG', 'Patient adressé par son médecin traitant, avec un retour d’information vers lui', 'jo-decision-uncam-2024-10-29-art-7-i'),
       L('MUT', 'Médecin traitant qui adresse à un autre spécialiste pour une intervention sous 4 jours ouvrés', 'ameli-ngap-p-27-28-art-14-1-6'),
-      L('MCU', 'Médecin correspondant sollicité, consultation dans les 4 jours ouvrés', 'ameli-ngap-p-27-28-art-14-1-6'),
-      L('MRT', 'Médecin traitant, à la demande de la régulation des urgences, dans les 48 heures', 'ameli-ngap-p-89-90-art-22-2-mrt'),
-      L('SNP', 'Adressé par le régulateur du SAS, vu sous 48 heures, quand tu n’es pas son médecin traitant', 'ameli-ngap-p-26-art-14-1-3'),
+      L('MCU', 'Médecin correspondant sollicité par le médecin traitant, un urgentiste ou le régulateur du 15, consultation dans les 4 jours ouvrés', 'ameli-ngap-p-27-28-art-14-1-6'),
+      L('MRT', 'Médecin traitant, à la demande de la régulation des urgences, dans les 48 heures, pendant les horaires habituels de ses consultations', 'ameli-ngap-p-89-90-art-22-2-mrt'),
+      L('SNP', 'Adressé par le régulateur du SAS, vu sous 48 heures, patient hors de ta patientèle médecin traitant ; 20 par semaine au plus ; pas avec une consultation complexe ou très complexe de soins non programmés', 'ameli-ngap-p-26-art-14-1-3', 'ameli-ngap-p-26-art-14-1-3-limite', 'ameli-ngap-p-26-art-14-1-3-non-cumul'),
       L('SHE', 'Entre 19 h et 21 h, à la demande du SAS (avec SNP) ou de la régulation (avec MRT)', 'ameli-ngap-p-26-art-14-1-3', 'ameli-ngap-p-90-art-22-2-she'),
       L('MVR', 'Visite dans les 24 heures après l’appel de la régulation du SAS, à tarif opposable', 'ameli-ngap-p-27-art-14-1-5'),
       L('MD', 'Visite justifiée : l’état du patient ne lui permet pas de venir au cabinet', 'ameli-ngap-p-28-art-14-2'),
-      L('MDN', 'Visite justifiée, de 20 h à minuit ou de 6 h à 8 h', 'ameli-tarifs-mg-p-22-mdn'),
-      L('MDI', 'Visite justifiée, de minuit à 6 h', 'ameli-tarifs-mg-p-22-mdi'),
+      L('MDN', 'Visite justifiée, de 20 h à minuit ou de 6 h à 8 h, demande reçue entre 19 h et 7 h', 'ameli-tarifs-mg-p-22-mdn', 'ameli-ngap-p-29-art-14-2-1', 'ameli-ngap-p-24-art-14-nuit'),
+      L('MDI', 'Visite justifiée, de minuit à 6 h, demande reçue entre 19 h et 7 h', 'ameli-tarifs-mg-p-22-mdi', 'ameli-ngap-p-29-art-14-2-1', 'ameli-ngap-p-24-art-14-nuit'),
       L('MDD', 'Visite justifiée, le dimanche ou un jour férié, et dès le samedi midi', 'ameli-ngap-p-29-art-14-2-1', 'jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2'),
       L('MDM', 'Visite justifiée, quand le domicile du patient ou le cabinet est en zone de montagne', 'ameli-ngap-p-29-art-14-2-5'),
       L('MU', 'Consultations interrompues pour partir sur-le-champ, à la demande du 15 ou du patient', 'ameli-ngap-p-25-art-14-1'),
       L('F', 'Urgence au sens de la NGAP, le dimanche ou un jour férié', URGENCE, 'ameli-tarifs-mg-p-22-23-f'),
-      L('MN', 'Urgence au sens de la NGAP, de 20 h à minuit ou de 6 h à 8 h', URGENCE, 'ameli-tarifs-mg-p-22-mn'),
-      L('MM', 'Urgence au sens de la NGAP, de minuit à 6 h', URGENCE, 'ameli-tarifs-mg-p-22-mm'),
+      L('MN', 'Urgence au sens de la NGAP, de 20 h à minuit ou de 6 h à 8 h, demande reçue entre 19 h et 7 h', URGENCE, 'ameli-tarifs-mg-p-22-mn', 'ameli-ngap-p-24-art-14-nuit'),
+      L('MM', 'Urgence au sens de la NGAP, de minuit à 6 h, demande reçue entre 19 h et 7 h', URGENCE, 'ameli-tarifs-mg-p-22-mm', 'ameli-ngap-p-24-art-14-nuit'),
       L('MHP', 'Consultation ou visite non régulée aux horaires de la permanence des soins, à tarif opposable', 'ameli-ngap-p-91-art-22-4'),
       L('CRN', 'Garde régulée, au cabinet, de 20 h à minuit ou de 6 h à 8 h', GARDE),
       L('CRM', 'Garde régulée, au cabinet, de minuit à 6 h', GARDE),
@@ -108,10 +108,10 @@ export const TABLEAU: GroupeDuTableau[] = [
       L('VRM', 'Garde régulée, en visite, de minuit à 6 h', GARDE),
       L('VRD', 'Garde régulée, en visite, le dimanche ou un jour férié', GARDE),
       L('VRS', 'Garde régulée, en visite, le samedi, le lundi veille ou le vendredi lendemain d’un jour férié', GARDE),
-      L('MSH', 'Médecin traitant, dans les 30 jours après une hospitalisation avec notion de sévérité', 'ameli-ngap-p-52-53-art-15-5-b'),
-      L('MIC', 'Médecin traitant, insuffisant cardiaque hospitalisé, avant la fin du 2e mois après sa sortie', 'ameli-ngap-p-52-art-15-5-a'),
-      L('MIS', 'Après l’annonce d’une pathologie grave ; secteur 1 ou OPTAM', 'ameli-ngap-p-74-art-15-9-b-mis', 'ameli-ngap-p-72-art-15-9-b-secteur'),
-      L('PIV', 'Après l’annonce d’une infection par le VIH ; secteur 1 ou OPTAM', 'ameli-ngap-p-75-art-15-9-b-piv', 'ameli-ngap-p-72-art-15-9-b-secteur'),
+      L('MSH', 'Médecin traitant, dans les 30 jours après une hospitalisation avec notion de sévérité ; secteur 1 ou OPTAM, ou secteur 2 pour un patient bénéficiaire de la C2S', 'ameli-ngap-p-52-53-art-15-5-b', 'ameli-ngap-p-51-art-15-5-c2s'),
+      L('MIC', 'Médecin traitant, insuffisant cardiaque hospitalisé, avant la fin du 2e mois après sa sortie ; secteur 1 ou OPTAM, ou secteur 2 pour un patient bénéficiaire de la C2S', 'ameli-ngap-p-52-art-15-5-a', 'ameli-ngap-p-51-art-15-5-c2s'),
+      L('MIS', 'Après l’annonce d’une pathologie grave ; une seule fois par patient ; secteur 1 ou OPTAM', 'ameli-ngap-p-74-art-15-9-b-mis', 'ameli-ngap-p-74-art-15-9-b-mis-une-fois', 'ameli-ngap-p-72-art-15-9-b-secteur'),
+      L('PIV', 'Après l’annonce d’une infection par le VIH ; une seule fois par patient ; secteur 1 ou OPTAM', 'ameli-ngap-p-75-art-15-9-b-piv', 'ameli-ngap-p-75-art-15-9-b-piv-une-fois', 'ameli-ngap-p-72-art-15-9-b-secteur'),
     ],
   },
   {
@@ -119,15 +119,15 @@ export const TABLEAU: GroupeDuTableau[] = [
     titre: 'Indemnités de déplacement',
     lignes: [
       L('ID', 'Acte à domicile autre que la visite du généraliste', 'ameli-tarifs-mg-p-23-id', 'ameli-ngap-p-18-art-13-a-visite'),
-      L('IK', 'Plus de 2 km en plaine, hors de l’agglomération ; 2 km déduits à l’aller et au retour', 'ameli-ngap-p-19-art-13-c', 'ameli-ngap-p-19-art-13-c-1'),
-      L('IKM', 'Plus de 1 km en montagne, hors de l’agglomération ; 1 km déduit à l’aller et au retour', 'ameli-ngap-p-19-art-13-c', 'ameli-ngap-p-19-art-13-c-1'),
+      L('IK', 'Plus de 2 km en plaine, hors de l’agglomération ; 2 km déduits à l’aller et au retour ; pour une visite, seulement si elle ouvre droit à la MD ou à la MU', 'ameli-ngap-p-19-art-13-c', 'ameli-ngap-p-19-art-13-c-1', 'ameli-ngap-p-19-art-13-c-mu-md'),
+      L('IKM', 'Cabinet et domicile en zone de montagne ; plus de 1 km hors de l’agglomération, 1 km déduit à l’aller et au retour ; pour une visite, seulement si elle ouvre droit à la MD ou à la MU', 'ameli-ngap-p-19-art-13-c', 'ameli-ngap-p-21-art-13-c-4', 'ameli-ngap-p-19-art-13-c-1', 'ameli-ngap-p-19-art-13-c-mu-md'),
     ],
   },
   {
     id: 'actes-techniques',
     titre: 'Actes techniques (CCAM)',
     lignes: [
-      L('DEQP003', 'Cumulable à 100 % avec la consultation ou la visite de référence', 'ameli-ccam-livres-1-3-p-20-art-iii-3-a-3'),
+      L('DEQP003', 'Cumulable à 100 % avec la consultation ou la visite de référence ; avec un autre acte technique, plus de consultation', 'ameli-ccam-livres-1-3-p-20-art-iii-3-a-3'),
       L('JKHD001', 'Frottis de dépistage du cancer du col : cumulable à 100 % avec la consultation', 'ameli-ccam-livres-1-3-p-20-art-iii-3-a-5'),
       L('QZHA001', 'Cumulable à 50 % avec la consultation', 'ameli-ccam-livres-1-3-p-20-21-art-iii-3-a-6'),
       L('JKLD001', 'Cumulable à 100 % avec la consultation de référence à tarif opposable', CUMUL_DIU),
@@ -136,7 +136,7 @@ export const TABLEAU: GroupeDuTableau[] = [
       L('JKGD004', 'Sans tarif dans la CCAM : avec la consultation, seule la consultation est notée', 'ameli-ccam-complete-l-18827', ART_11_A),
       L('QZLA004', 'Implant contraceptif ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-28169', ART_11_A),
       L('QZGA002', 'Avec la consultation, seul le plus élevé est noté', ART_11_A),
-      L('GLQP012', 'Dépistage de la BPCO chez un patient à risque de plus de 40 ans : cumulable à 100 %, une fois par an', 'jo-decision-uncam-2024-10-29-art-5-iv-11'),
+      L('GLQP012', 'Dépistage de la BPCO : plus de 40 ans, plus de 20 paquets par an, à risque au questionnaire de la HAS, médecin formé à la spirométrie ; cumulable à 100 %, une fois par an', 'jo-decision-uncam-2024-10-29-art-5-iv-11'),
       L('MZLB001', 'Cumulable à 100 % avec la consultation de référence à tarif opposable', CUMUL_ARTICULAIRE),
       L('NZLB001', 'Cumulable à 100 % avec la consultation de référence à tarif opposable', CUMUL_ARTICULAIRE),
       L('LHLB001', 'Cumulable à 100 % avec la consultation de référence à tarif opposable', CUMUL_ARTICULAIRE),
@@ -243,11 +243,11 @@ export const FAQ_MOYEU: { question: string; reponse: string }[] = [
   {
     question: 'Je suis en secteur 2 : ces tarifs sont-ils les miens ?',
     reponse:
-      'Oui, si tu factures au tarif opposable. Pour les actes techniques, la CCAM a deux grilles, secteur 1 ou OPTAM d’un côté, secteur 2 sans OPTAM de l’autre : l’outil te demande ton secteur quand il change le montant. Pour les consultations, un médecin de secteur 2 sans OPTAM qui respecte le tarif opposable facture les mêmes codes. Avec un dépassement d’honoraires, la consultation se facture avec d’autres lettres-clés (C au lieu de G, d’après le mémo secteur 2 de l’Assurance Maladie) : l’outil ne les couvre pas.',
+      'Oui, si tu factures au tarif opposable. Pour les actes techniques, la CCAM a deux grilles, secteur 1 ou OPTAM d’un côté, secteur 2 sans OPTAM de l’autre : l’outil te demande ton secteur quand il change le montant. Certaines majorations (MOP, MIS, PIV, et MSH ou MIC hors C2S) sont réservées au secteur 1 et à l’OPTAM : l’outil te le dit sur la ligne. Pour les consultations, un médecin de secteur 2 sans OPTAM qui respecte le tarif opposable facture les mêmes codes. Avec un dépassement d’honoraires, la consultation se facture avec d’autres lettres-clés (C au lieu de G, d’après le mémo secteur 2 de l’Assurance Maladie) : l’outil ne les couvre pas.',
   },
   {
     question: 'Je suis remplaçant : je réponds pour moi ou pour le médecin remplacé ?',
     reponse:
-      'Pour le médecin que tu remplaces. Tu adoptes sa situation, et ton activité est assimilée à la sienne pour la facturation (convention médicale, article 10-4) : choisis son secteur, et pour un patient dont il est le médecin traitant, réponds « le mien, ou celui du médecin que je remplace ». Tu factures alors comme lui, sans majoration de coordination (convention, articles 10-4 et 18-3).',
+      'Pour le médecin que tu remplaces. Tu adoptes sa situation, et ton activité est assimilée à la sienne pour la facturation (convention médicale, article 10-4) : choisis son secteur, et pour un patient dont il est le médecin traitant, réponds « le mien, ou celui du médecin que je remplace ». Tu factures alors comme lui, sans majoration de coordination (convention, articles 10-4 et 18-3) ; quand un texte se lit autrement pour le remplaçant, l’outil le signale en « À vérifier ».',
   },
 ].map((q) => ({ question: typographier(q.question), reponse: typographier(q.reponse) }));

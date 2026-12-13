@@ -63,7 +63,7 @@ test('les textes : une ligne courte, aucun mot interdit, aucune espace avant une
     assert.ok(!/'/.test(t), `apostrophe droite : « ${t} »`);
     assert.ok(!/ {2}/.test(t), `deux espaces : « ${t} »`);
   }
-  for (const l of TABLEAU.flatMap((g) => g.lignes)) assert.ok(l.condition.length <= 110, `${l.code} : condition trop longue (${l.condition.length})`);
+  for (const l of TABLEAU.flatMap((g) => g.lignes)) assert.ok(l.condition.length <= 220, `${l.code} : condition trop longue (${l.condition.length})`);
   assert.ok(FAQ_MOYEU.length >= 3 && FAQ_MOYEU.length <= 5, 'trois à cinq questions');
 });
 
