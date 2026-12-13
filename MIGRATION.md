@@ -17621,6 +17621,77 @@ les fiches changent), `node outils/cotations/assembler.mjs --sec`, `node outils/
 - `engines` (Node 22.18 ou plus) dans `package.json` : l'assembleur et les tests importent des `.ts` sans
   outil.
 
+### 9.is Le film de l'accueil : une scène Mac et iPhone à la place de l'affiche (13 décembre 2026)
+
+Demande du propriétaire : montrer, à la place de l'affiche du film (« Découvre Hippodoc en
+vidéo », bloc fondateur), une illustration de l'application sur téléphone ET sur ordinateur,
+qui lance le film au clic.
+
+- `Fondateur.astro` : le bouton de lecture porte une scène (ciel, soleil, mer de la DA) avec
+  le Mac du tableau de bord et l'iPhone des cotisations, détourés, repris du modèle des
+  partenariats (artifact « Modèle d'annonce de partenariat Hippodoc », `img/s-mac-accueil.png`
+  et `img/s-iphone-cotisations.png`), copiés dans `src/assets/accueil/appareil-*.png`, rognés
+  et l'ombre cuite dans l'image. AVIF et WebP, chargement paresseux.
+- Au repos, la scène remplit la colonne (620 px au plus ; à droite du texte à partir de
+  900 px, sous lui en dessous). À l'appui, le cadre vertical du film la remplace (même
+  sélecteur qu'avant : sablier ou `controls`), dans la demi-seconde du geste (hors CLS).
+  La vignette de 150 px sous 700 px est retirée.
+- `src/assets/accueil/film-affiche.jpg` est supprimé (plus cité) ; l'affiche du schéma
+  `VideoObject` (`public/hippodoc-film-v21-poster.jpg`) ne change pas.
+- Inchangés : script du film (à l'octet), identifiants, `data-ph="landing_video_play_button"`,
+  nom du bouton, `preload="none"`, textes. Aucun mot ajouté ni retiré à la page.
+- Vérifié : feuille commune inchangée (même nom), `verify-site.mjs` passe, lecture au clic à
+  390 et 1 440 px (Chromium).
+
+### 9.it Nouvel article : le PER du médecin remplaçant (13 décembre 2026)
+
+`/blog/per-medecin-remplacant` (`src/content/blog/per-medecin-remplacant.md`), texte et affiche du
+propriétaire.
+
+- **Affiche** : `per-medecin-remplacant-cover.webp`, 1 122 × 1 402 (0,80), sans métadonnées, copiée telle quelle.
+- **Thème** : `budget-patrimoine`, celui des enveloppes d'investissement (épargne retraite).
+- **Titre** raccourci : « PER avant le 31 décembre : utile ou pas pour un médecin remplaçant ? » (plus de
+  60 signes) devient « PER du médecin remplaçant : verser avant le 31 décembre ? » (57).
+- **Écrits ici** : description, accroche (« Teste ton versement PER dans le simulateur », vers `/simulateur`,
+  dont les options avancées prennent le PER), « L'essentiel » et six questions, tirés de l'article.
+- **Mise en forme** : ligne « À jour au… » retirée (la date est dans le titre des sources) ; l'astuce du report
+  en « Conseil » ; « Ce qui ne change pas » et « Un achat proche » en « Attention » ; deux paragraphes coupés ;
+  liens sur des mots du texte (micro-BNC, RSPM, résidence principale, épargne de précaution, Super-Net) et
+  sur trois sources officielles.
+- **Chiffres relus** : fiche F34982, actualité A18841, BOFiP BOI-IR-BASE-20-50-20 et -30 (10 août 2026) : 4 710 et
+  37 680 €, report de 5 ans à partir du plafond 2026, plafond 2023 utilisable en 2026 (BOFiP, § 80 ; la fiche
+  F34982 n'en parle pas), 31,4 %, 70 ans, ordre d'imputation. Calculs d'impôt refaits. Aucune correction.
+  Non relues : les cases 6NS, 6NT et 6QR.
+- **Maillage entrant** (`relatedArticles`) : enveloppes d'investissement (à la place du simulateur, déjà lié par
+  son bouton), intérêts composés, base financière.
+- **À suivre** : le barème des revenus 2026 vient du projet de loi de finances pour 2027 (+ 2,1 %, « en
+  discussion au 12 décembre 2026 ») : à relire au vote définitif. L'article est daté par nature (31 décembre).
+- `PLANCHER_FAQ` : 102 pages, 624 questions.
+- **À la une** (décision du propriétaire) : `featured: true` passe du logement à cet article, jusqu'au
+  31 décembre ; `/ig` suit. Après cette date, le rendre au logement.
+- Preuve : contre `main`, seuls changent `/blog`, le thème, `/ig`, `/qui-sommes-nous`, les trois articles du
+  maillage, la recherche, RSS, `llms.txt` et le sitemap ; feuille commune inchangée ; texte comparé mot à mot ;
+  Lighthouse mobile 100 partout, CLS 0.
+
+### 9.it L'image de partage de l'accueil montre l'application (13 décembre 2026)
+
+Demande du propriétaire : que l'aperçu d'un lien vers hippodoc.fr (Facebook, LinkedIn, WhatsApp,
+iMessage) montre l'application, pour faire « premium et pro ».
+
+- `public/partage/accueil-a3730662.jpg` (83 Ko) remplace `accueil-f5111c3b.jpg` (retiré ; la
+  nouvelle adresse fait relire l'image aux réseaux). Même gabarit « bannière » de la DA, mêmes
+  textes (plaque Hippodoc, « Logiciel de gestion pour médecin remplaçant », « Sors la tête de
+  l'eau ») ; le buste de la mascotte laisse sa place au Mac (tableau de bord) et à l'iPhone
+  (cotisations) du modèle des partenariats, qui sortent de l'eau devant le soleil. Rendu par
+  `rendre.cjs` du skill `hippodoc-da` (OK, plus petit texte 28 px), loupe design : rien à reprendre.
+- Écart à la DA, décidé : la bannière n'a pas de mascotte (les appareils en tiennent la place) et
+  porte une scène d'écrans ; aucun chiffre écrit dans le texte de l'image, ceux des écrans sont ceux
+  du compte fictif des maquettes.
+- Contenu modifié : le texte alternatif (`IMAGE_ACCUEIL.alt`) ajoute « , l'application sur un
+  ordinateur et sur un téléphone ».
+- Vignette carrée de WhatsApp (découpe au milieu) : « la tête … eau » et le Mac, comme avant
+  « la tête … eau » et la moitié de la mascotte.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

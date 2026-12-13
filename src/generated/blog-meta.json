@@ -222,5 +222,9 @@
   "acheter-logement-medecin-remplacant": {
     "pubDate": "2026-12-06",
     "updatedDate": "2026-12-06"
+  },
+  "per-medecin-remplacant": {
+    "pubDate": "2026-12-13",
+    "updatedDate": "2026-12-13"
   }
 }
