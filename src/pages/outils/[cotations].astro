@@ -254,6 +254,7 @@ const faqSchema = {
             {TEXTES.nonCouvert.map((t) => <li>{t}</li>)}
           </ul>
           {relu && fiche && <p class="co-relu">{TEXTES.reluParAvant}<a href={fiche.lien} data-ph="cotations_relu_par">{relu.nom}</a>{TEXTES.reluParApres(dateEnClair(relu.le))}</p>}
+          <p class="co-relu">{TEXTES.protection}</p>
         </div>
       </div>
     </section>

@@ -243,6 +243,8 @@ export const TEXTES = {
     'La CCAM entière : seulement les actes techniques fréquents en médecine générale, ceux du tableau.',
   ].map(typographier),
   /** « Relu par » en deux morceaux : le nom, entre les deux, est un lien vers sa fiche. */
+  protection:
+    'Cette base (règles, conditions, cas et sources rassemblés par Hippodoc) est protégée au titre du droit des producteurs de bases de données (code de la propriété intellectuelle, articles L341-1 et suivants) : toute extraction ou réutilisation d\u2019une partie substantielle est interdite sans accord écrit.',
   reluParAvant: 'Cas courants relus et validés par ',
   reluParApres: (le: string) => `, le ${le}.`,
   faqTitre: 'Questions fréquentes',

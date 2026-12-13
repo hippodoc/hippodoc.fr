@@ -18025,6 +18025,13 @@ ancres) ; la bulle de chat passe sur le bord droit du tableau des associations �
 défilement ; dans « Ne pas ajouter », une MHP « due dans aucune lecture » peut passer avant une majoration de
 nuit ; les contrôles du silence, de l'ordre et des paires restent datés du 2 mars 2026.
 
+**Contenu ajouté : protection de la base (13 décembre 2026).** Le dépôt GitHub est passé en privé par le
+propriétaire le 13 décembre 2026. Une phrase s'ajoute en fin de « Comment on vérifie » sur `/outils/cotations`
+(`TEXTES.protection` de `src/data/cotations/moyeu.ts`) et une phrase à l'article 10 des conditions d'utilisation
+(`src/pages/conditions-utilisations.astro`) : la base de l'outil de cotations est protégée au titre du droit des
+producteurs de bases de données (CPI, L341-1 et suivants), extraction ou réutilisation substantielle interdite sans
+accord écrit. Le moteur et la base restent lisibles dans le navigateur (calcul local) : la protection est juridique.
+
 **Ce qui reste au propriétaire avant la publication** (dans cet ordre ; état au 13 décembre 2026 : « Validation et
 publication », plus haut) :
 
