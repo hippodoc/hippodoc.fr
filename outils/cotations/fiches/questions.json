@@ -267,35 +267,6 @@
       ]
     },
     {
-      "id": "zoneMontagne",
-      "libelle": "Ton cabinet et le domicile du patient sont-ils en zone de montagne (loi Montagne) ?",
-      "type": "choix",
-      "options": [
-        {
-          "valeur": "aucun",
-          "libelle": "ni l’un ni l’autre"
-        },
-        {
-          "valeur": "un-seul",
-          "libelle": "un seul des deux"
-        },
-        {
-          "valeur": "les-deux",
-          "libelle": "les deux"
-        }
-      ],
-      "defaut": "aucun",
-      "aide": "Toute la Corse en relève depuis le 1er janvier 2026.",
-      "sources": [
-        "ameli-ngap-p-29-art-14-2-5",
-        "jo-decision-uncam-2024-10-29-art-8-ii",
-        "jo-convention-2024-06-04-p-128-art-80-3",
-        "ameli-ngap-p-19-art-13-c",
-        "ameli-ngap-p-19-art-13-c-1",
-        "ameli-ngap-p-21-art-13-c-4"
-      ]
-    },
-    {
       "id": "appel19h7h",
       "libelle": "La demande t'est parvenue entre 19 h et 7 h ?",
       "type": "oui-non",
@@ -869,6 +840,35 @@
         "ameli-ngap-p-69-art-15-9-a-mph-2",
         "ameli-ngap-p-69-art-15-9-a-mph-3",
         "jo-decision-uncam-2024-10-29-art-7-viii-c"
+      ]
+    },
+    {
+      "id": "zoneMontagne",
+      "libelle": "Ton cabinet et le domicile du patient sont-ils en zone de montagne (loi Montagne) ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "aucun",
+          "libelle": "ni l’un ni l’autre"
+        },
+        {
+          "valeur": "un-seul",
+          "libelle": "un seul des deux"
+        },
+        {
+          "valeur": "les-deux",
+          "libelle": "les deux"
+        }
+      ],
+      "defaut": "aucun",
+      "aide": "Toute la Corse en relève depuis le 1er janvier 2026.",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii",
+        "jo-convention-2024-06-04-p-128-art-80-3",
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4"
       ]
     },
     {

@@ -37,9 +37,12 @@ export function jeux(): [string, Reponses][] {
   }
   let graine = 20261213;
   const hasard = () => ((graine = (Math.imul(graine, 1103515245) + 12345) >>> 0) / 2 ** 32);
+  // Les questions par identifiant, pas dans l'ordre de la base (plan 3, tâche 1) : déplacer une question ne retire
+  // pas tous les jeux tirés.
+  const parIdentifiant = [...BASE.questions].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   for (let n = 0; n < 500; n++) {
     const r: Reponses = {};
-    for (const q of BASE.questions) {
+    for (const q of parIdentifiant) {
       if (q.id === 'dateActe' || hasard() < 0.5) continue;
       if (q.type === 'actes' && q.options) r[q.id] = q.options.filter(() => hasard() < 0.2).map((o) => o.valeur);
       else if (q.options) r[q.id] = q.options[Math.floor(hasard() * q.options.length)].valeur;

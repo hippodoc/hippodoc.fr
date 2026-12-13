@@ -205,7 +205,8 @@ function apparaitQuand(base: Base): Record<string, (e: Eff) => boolean> {
     urgence: (e) => CD(e) && e.garde === false && e.adresse === 'non' && (nuit(e) || e.jour === 'dimanche-ferie'),
     justifiee: (e) => e.lieu === 'domicile' && ((e.garde === false && ['premier', 'etablissement'].includes(e.rangDomicile as string)) || (e.garde === true && e.rangDomicile === 'premier')),
     mu: (e) => e.lieu === 'domicile' && e.rangDomicile === 'premier' && e.garde === false && e.adresse !== 'sas' && ['ouvre', 'samedi-matin'].includes(e.jour as string) && ['jour', '19-20'].includes(e.heure as string),
-    zoneMontagne: (e) => e.lieu === 'domicile' && (e.justifiee === true || (e.rangDomicile === 'premier' && (e.mu === true || e.garde === true))),
+    // Plan 3, tâche 1 : plus en garde sans visite justifiée (les IK n'y sont pas ajoutées, la zone n'y change rien).
+    zoneMontagne: (e) => e.lieu === 'domicile' && (e.justifiee === true || (e.rangDomicile === 'premier' && e.mu === true)),
     appel19h7h: (e) => nuit(e) && e.garde === false && (e.urgence === true || e.justifiee === true),
     adresseParMt: (e) => e.relation === 'autre-mt' && e.adresse === 'non',
     sollicite4j: (e) => ['autre-mt', 'sans-mt'].includes(e.relation as string) && e.garde === false && e.adresse !== 'sas' && ['ouvre', 'samedi-matin'].includes(e.jour as string) && ['jour', '19-20'].includes(e.heure as string),
@@ -634,7 +635,10 @@ export function controlerM12Domicile(base: Base, n: number, graine: number, f: F
     // seulement dans la bande.
     const bd = bandeDuGeste(base, reponsesEffectives(base, r));
     if (bd?.dans && x.lignes.length > 0) noter(f, `geste dans la bande, sur une ligne : ${bd.acte} (${bd.montant}) entre VG et ${bd.visite}`, r);
-    if (!bd?.dans && x.aVerifier.some((v) => RAISON_BANDE.test(v.question))) noter(f, `raison de la bande hors de la bande : ${bd ? `${bd.acte} (${bd.montant}), visite ${bd.visite}` : 'sans visite VG'}`, r);
+    // Plan 3, tâche 1 : sans le geste, le cas reste hors champ (un autre acte à domicile, le dossier, la montagne la nuit) :
+    // la raison de la bande peut s'y ajouter aux autres, la cotation n'en dépend pas.
+    const horsChampSansGeste = !bd && coter(base, { ...r, actes: (r.actes as string[]).filter((v) => v !== 'articulaire') }).statut === 'hors-champ';
+    if (!bd?.dans && !horsChampSansGeste && x.aVerifier.some((v) => RAISON_BANDE.test(v.question))) noter(f, `raison de la bande hors de la bande : ${bd ? `${bd.acte} (${bd.montant}), visite ${bd.visite}` : 'sans visite VG'}`, r);
     if (x.statut !== 'ok') continue;
     const b = coter(base, { ...r, actes: (r.actes as string[]).filter((v) => v !== 'articulaire') });
     if (b.statut !== 'ok') continue;

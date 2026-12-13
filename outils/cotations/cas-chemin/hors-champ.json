@@ -227,13 +227,13 @@
       "garde": false,
       "urgence": false,
       "justifiee": true,
-      "zoneMontagne": "aucun",
       "appel19h7h": false,
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "aucun",
       "secteur": "s2"
     },
     "attendu": {
@@ -268,13 +268,13 @@
       "adresse": "non",
       "urgence": false,
       "justifiee": true,
-      "zoneMontagne": "aucun",
       "appel19h7h": false,
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "aucun",
       "secteur": "s2"
     },
     "attendu": {

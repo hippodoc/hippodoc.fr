@@ -278,35 +278,6 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "zoneMontagne",
-      "libelle": "Ton cabinet et le domicile du patient sont-ils en zone de montagne (loi Montagne) ?",
-      "type": "choix",
-      "options": [
-        {
-          "valeur": "aucun",
-          "libelle": "ni l’un ni l’autre"
-        },
-        {
-          "valeur": "un-seul",
-          "libelle": "un seul des deux"
-        },
-        {
-          "valeur": "les-deux",
-          "libelle": "les deux"
-        }
-      ],
-      "defaut": "aucun",
-      "aide": "Toute la Corse en relève depuis le 1er janvier 2026.",
-      "sources": [
-        "ameli-ngap-p-29-art-14-2-5",
-        "jo-decision-uncam-2024-10-29-art-8-ii",
-        "jo-convention-2024-06-04-p-128-art-80-3",
-        "ameli-ngap-p-19-art-13-c",
-        "ameli-ngap-p-19-art-13-c-1",
-        "ameli-ngap-p-21-art-13-c-4"
-      ]
-    },
-    {
       "id": "appel19h7h",
       "libelle": "La demande t'est parvenue entre 19 h et 7 h ?",
       "type": "oui-non",
@@ -880,6 +851,35 @@ export const BASE: Base = {
         "ameli-ngap-p-69-art-15-9-a-mph-2",
         "ameli-ngap-p-69-art-15-9-a-mph-3",
         "jo-decision-uncam-2024-10-29-art-7-viii-c"
+      ]
+    },
+    {
+      "id": "zoneMontagne",
+      "libelle": "Ton cabinet et le domicile du patient sont-ils en zone de montagne (loi Montagne) ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "aucun",
+          "libelle": "ni l’un ni l’autre"
+        },
+        {
+          "valeur": "un-seul",
+          "libelle": "un seul des deux"
+        },
+        {
+          "valeur": "les-deux",
+          "libelle": "les deux"
+        }
+      ],
+      "defaut": "aucun",
+      "aide": "Toute la Corse en relève depuis le 1er janvier 2026.",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii",
+        "jo-convention-2024-06-04-p-128-art-80-3",
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4"
       ]
     },
     {
@@ -51766,242 +51766,6 @@ export const BASE: Base = {
               {
                 "q": "justifiee",
                 "egal": true
-              },
-              {
-                "q": "zoneMontagne",
-                "dans": [
-                  "un-seul",
-                  "les-deux"
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "garde": "MZJB001",
-      "retire": "MD",
-      "raison": "Due dans aucune lecture : la MDM la remplace",
-      "priorite": 1,
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "jo-decision-uncam-2024-10-29-art-5-iv-9",
-        "jo-decision-uncam-2024-10-29-art-5-vii",
-        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
-        "jo-convention-2024-06-04-p-122-art-74-reference",
-        "ameli-ngap-p-15-art-11-a",
-        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
-        "ameli-ccam-annexe-24-p-211-mzjb001",
-        "ameli-ngap-p-29-art-14-2-5",
-        "jo-decision-uncam-2024-10-29-art-8-ii"
-      ]
-    },
-    {
-      "id": "exclusion-mzjb001-md-aucune-mdm-premier-vl-domicile",
-      "type": "exclusion",
-      "si": {
-        "tous": [
-          {
-            "tous": [
-              {
-                "q": "lieu",
-                "egal": "domicile"
-              },
-              {
-                "q": "rangDomicile",
-                "egal": "premier"
-              },
-              {
-                "tous": [
-                  {
-                    "q": "actes",
-                    "contient": "articulaire"
-                  },
-                  {
-                    "q": "articulaireGeste",
-                    "egal": "evacuation"
-                  },
-                  {
-                    "q": "articulaireSiege",
-                    "egal": "membre-superieur"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "tous": [
-              {
-                "q": "lieu",
-                "egal": "domicile"
-              },
-              {
-                "q": "rangDomicile",
-                "egal": "premier"
-              },
-              {
-                "q": "jour",
-                "dans": [
-                  "ouvre",
-                  "samedi-matin"
-                ]
-              },
-              {
-                "q": "heure",
-                "dans": [
-                  "jour",
-                  "19-20"
-                ]
-              },
-              {
-                "q": "adresse",
-                "dans": [
-                  "non",
-                  "15"
-                ]
-              },
-              {
-                "q": "justifiee",
-                "egal": true
-              },
-              {
-                "q": "mu",
-                "egal": true
-              },
-              {
-                "un": [
-                  {
-                    "tous": [
-                      {
-                        "q": "lieu",
-                        "egal": "domicile"
-                      },
-                      {
-                        "q": "actes",
-                        "contient": "visite-longue"
-                      },
-                      {
-                        "q": "rangDomicile",
-                        "dans": [
-                          "premier",
-                          "etablissement",
-                          "etablissement-au-dela"
-                        ]
-                      },
-                      {
-                        "q": "vlContexte",
-                        "egal": "neurodegeneratif"
-                      },
-                      {
-                        "q": "relation",
-                        "egal": "mt"
-                      }
-                    ]
-                  },
-                  {
-                    "tous": [
-                      {
-                        "q": "lieu",
-                        "egal": "domicile"
-                      },
-                      {
-                        "q": "actes",
-                        "contient": "visite-longue"
-                      },
-                      {
-                        "q": "rangDomicile",
-                        "dans": [
-                          "premier",
-                          "etablissement",
-                          "etablissement-au-dela"
-                        ]
-                      },
-                      {
-                        "q": "vlContexte",
-                        "egal": "80-ald"
-                      },
-                      {
-                        "q": "relation",
-                        "egal": "mt"
-                      },
-                      {
-                        "q": "age",
-                        "dans": [
-                          "80",
-                          "81-plus"
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "tous": [
-                      {
-                        "q": "lieu",
-                        "egal": "domicile"
-                      },
-                      {
-                        "q": "actes",
-                        "contient": "visite-longue"
-                      },
-                      {
-                        "q": "rangDomicile",
-                        "dans": [
-                          "premier",
-                          "etablissement",
-                          "etablissement-au-dela"
-                        ]
-                      },
-                      {
-                        "q": "relation",
-                        "egal": "choisit"
-                      },
-                      {
-                        "un": [
-                          {
-                            "q": "vlContexte",
-                            "egal": "premiere-visite-ald"
-                          },
-                          {
-                            "tous": [
-                              {
-                                "q": "vlContexte",
-                                "egal": "premiere-visite-80"
-                              },
-                              {
-                                "q": "age",
-                                "egal": "81-plus"
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "tous": [
-                      {
-                        "q": "lieu",
-                        "egal": "domicile"
-                      },
-                      {
-                        "q": "actes",
-                        "contient": "soins-palliatifs"
-                      },
-                      {
-                        "q": "rangDomicile",
-                        "dans": [
-                          "premier",
-                          "etablissement",
-                          "etablissement-au-dela"
-                        ]
-                      },
-                      {
-                        "q": "relation",
-                        "egal": "mt"
-                      }
-                    ]
-                  }
-                ]
               },
               {
                 "q": "zoneMontagne",
@@ -107621,15 +107385,8 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "q": "zoneMontagne",
-            "dans": [
-              "aucun",
-              "un-seul"
-            ]
-          },
-          {
             "q": "distanceAller",
-            "plusDe": 2
+            "plusDe": 1
           }
         ]
       },
@@ -107960,120 +107717,6 @@ export const BASE: Base = {
         "ameli-ngap-p-19-art-13-c-mu-md",
         "ameli-ngap-p-24-art-14-urgence",
         "ameli-ngap-p-29-art-14-2-3"
-      ]
-    },
-    {
-      "id": "ne-pas-ajouter-ikm-garde-non-justifiee",
-      "type": "ne-pas-ajouter",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "domicile"
-          },
-          {
-            "q": "rangDomicile",
-            "egal": "premier"
-          },
-          {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "jour",
-                    "egal": "ouvre"
-                  },
-                  {
-                    "q": "heure",
-                    "dans": [
-                      "20-21",
-                      "21-24",
-                      "6-8"
-                    ]
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "jour",
-                    "egal": "ouvre"
-                  },
-                  {
-                    "q": "heure",
-                    "egal": "0-6"
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "jour",
-                    "egal": "dimanche-ferie"
-                  },
-                  {
-                    "q": "heure",
-                    "dans": [
-                      "jour",
-                      "19-20"
-                    ]
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "jour",
-                    "dans": [
-                      "samedi-aprem",
-                      "pont"
-                    ]
-                  },
-                  {
-                    "q": "heure",
-                    "dans": [
-                      "jour",
-                      "19-20"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "q": "garde",
-            "egal": true
-          },
-          {
-            "q": "justifiee",
-            "egal": false
-          },
-          {
-            "q": "memeAgglomeration",
-            "egal": false
-          },
-          {
-            "q": "zoneMontagne",
-            "dans": [
-              "un-seul",
-              "les-deux"
-            ]
-          },
-          {
-            "q": "distanceAller",
-            "plusDe": 1
-          }
-        ]
-      },
-      "code": "IKM",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ngap-p-90-91-art-22-3-non-cumul",
-        "ameli-ngap-p-19-art-13-c-mu-md",
-        "ameli-ngap-p-19-art-13-c",
-        "ameli-ngap-p-21-art-13-c-4"
       ]
     },
     {
@@ -116601,42 +116244,12 @@ export const BASE: Base = {
             "egal": false
           },
           {
-            "un": [
-              {
-                "tous": [
-                  {
-                    "q": "zoneMontagne",
-                    "dans": [
-                      "aucun",
-                      "un-seul"
-                    ]
-                  },
-                  {
-                    "q": "distanceAller",
-                    "plusDe": 2
-                  }
-                ]
-              },
-              {
-                "tous": [
-                  {
-                    "q": "zoneMontagne",
-                    "dans": [
-                      "un-seul",
-                      "les-deux"
-                    ]
-                  },
-                  {
-                    "q": "distanceAller",
-                    "plusDe": 1
-                  }
-                ]
-              }
-            ]
+            "q": "distanceAller",
+            "plusDe": 1
           }
         ]
       },
-      "raison": "Garde régulée, visite non justifiée : deux lectures pour les IK. Lecture A : les majorations de garde ne se cumulent avec aucune autre majoration, « à l’exception des indemnités kilométriques (IK) de l’article 13 (C) » (NGAP, article 22-3) : IK dues, hors de l’agglomération. Lecture B : l’article 13 C ne rembourse les IK du généraliste qu’« à la condition que la visite ouvre droit » à la MU ou à la majoration de déplacement, ce que fait seulement une visite justifiée : pas d’IK. L’outil ne les ajoute pas ; visite justifiée, il les ajoute.",
+      "raison": "Garde régulée, visite non justifiée : deux lectures pour les IK. Lecture A : les majorations de garde ne se cumulent avec aucune autre majoration, « à l’exception des indemnités kilométriques (IK) de l’article 13 (C) » (NGAP, article 22-3) : IK dues, hors de l’agglomération (IKM quand ton cabinet et le domicile du patient sont tous deux en zone de montagne). Lecture B : l’article 13 C ne rembourse les IK du généraliste qu’« à la condition que la visite ouvre droit » à la MU ou à la majoration de déplacement, ce que fait seulement une visite justifiée : pas d’IK. L’outil ne les ajoute pas ; visite justifiée, il les ajoute.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -117309,6 +116922,10 @@ export const BASE: Base = {
           },
           {
             "q": "garde",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
             "egal": true
           },
           {
@@ -118758,14 +118375,15 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Visite justifiée, adressée par le SAS, faite sous 24 heures : la MD se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la MVR, à l’article 14.1.5, est « cumulable avec les majorations SNP, SHE et le code prestation MCY », sans la MD. L’outil n’ajoute pas la MD, ni les IK qu’elle ouvrirait.",
+      "raison": "Visite justifiée, adressée par le SAS, faite sous 24 heures : la MD (la MDM en zone de montagne) se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la MVR, à l’article 14.1.5, est « cumulable avec les majorations SNP, SHE et le code prestation MCY », sans la MD. L’outil n’ajoute pas la MD ou la MDM, ni les IK qu’elle ouvrirait.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-28-art-14-2",
         "ameli-ngap-p-29-art-14-2-3",
         "ameli-ngap-p-27-art-14-1-5",
-        "ameli-ngap-p-19-art-13-c-mu-md"
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-29-art-14-2-5"
       ]
     },
     {
@@ -118885,14 +118503,15 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Visite justifiée, adressée par le SAS, faite plus de 24 heures après l’appel : la MD se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2), et la liste de ce que la SNP ne cumule pas ne la nomme pas (article 14.1.3). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la SNP est à l’article 14.1.3. L’outil n’ajoute pas la MD, ni les IK qu’elle ouvrirait.",
+      "raison": "Visite justifiée, adressée par le SAS, faite plus de 24 heures après l’appel : la MD (la MDM en zone de montagne) se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2), et la liste de ce que la SNP ne cumule pas ne la nomme pas (article 14.1.3). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la SNP est à l’article 14.1.3. L’outil n’ajoute pas la MD ou la MDM, ni les IK qu’elle ouvrirait.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-28-art-14-2",
         "ameli-ngap-p-29-art-14-2-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "ameli-ngap-p-19-art-13-c-mu-md"
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-29-art-14-2-5"
       ]
     },
     {
@@ -118950,14 +118569,15 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Visite justifiée, adressée par le SAS, faite plus de 24 heures après l’appel : la MD se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2), et la liste de ce que la SNP ne cumule pas ne la nomme pas (article 14.1.3). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la SNP est à l’article 14.1.3. L’outil n’ajoute pas la MD, ni les IK qu’elle ouvrirait.",
+      "raison": "Visite justifiée, adressée par le SAS, faite plus de 24 heures après l’appel : la MD (la MDM en zone de montagne) se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2), et la liste de ce que la SNP ne cumule pas ne la nomme pas (article 14.1.3). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la SNP est à l’article 14.1.3. L’outil n’ajoute pas la MD ou la MDM, ni les IK qu’elle ouvrirait.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-28-art-14-2",
         "ameli-ngap-p-29-art-14-2-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "ameli-ngap-p-19-art-13-c-mu-md"
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-29-art-14-2-5"
       ]
     },
     {
@@ -119006,14 +118626,15 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Visite justifiée, adressée par le SAS, faite sous 24 heures : la MD se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la MVR, à l’article 14.1.5, est « cumulable avec les majorations SNP, SHE et le code prestation MCY », sans la MD. L’outil n’ajoute pas la MD, ni les IK qu’elle ouvrirait.",
+      "raison": "Visite justifiée, adressée par le SAS, faite sous 24 heures : la MD (la MDM en zone de montagne) se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la MVR, à l’article 14.1.5, est « cumulable avec les majorations SNP, SHE et le code prestation MCY », sans la MD. L’outil n’ajoute pas la MD ou la MDM, ni les IK qu’elle ouvrirait.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-28-art-14-2",
         "ameli-ngap-p-29-art-14-2-3",
         "ameli-ngap-p-27-art-14-1-5",
-        "ameli-ngap-p-19-art-13-c-mu-md"
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-29-art-14-2-5"
       ]
     },
     {
@@ -124173,6 +123794,30 @@ export const BASE: Base = {
                 "ligne": "VG"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                }
+              ]
+            }
           }
         ]
       },
@@ -124274,6 +123919,30 @@ export const BASE: Base = {
                 "ligne": "LHLB001"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                }
+              ]
+            }
           }
         ]
       },
@@ -124380,6 +124049,30 @@ export const BASE: Base = {
                 "ligne": "LHLB001"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                }
+              ]
+            }
           }
         ]
       },
@@ -124461,6 +124154,30 @@ export const BASE: Base = {
                 "ligne": "VG"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                }
+              ]
+            }
           }
         ]
       },
@@ -124538,6 +124255,30 @@ export const BASE: Base = {
                 "ligne": "VG"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                }
+              ]
+            }
           }
         ]
       },
@@ -124614,6 +124355,30 @@ export const BASE: Base = {
                 "ligne": "VG"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                }
+              ]
+            }
           }
         ]
       },
@@ -124715,6 +124480,30 @@ export const BASE: Base = {
                 "ligne": "LHLB001"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                }
+              ]
+            }
           }
         ]
       },
@@ -124821,6 +124610,30 @@ export const BASE: Base = {
                 "ligne": "LHLB001"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                }
+              ]
+            }
           }
         ]
       },
@@ -124902,6 +124715,30 @@ export const BASE: Base = {
                 "ligne": "VG"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                }
+              ]
+            }
           }
         ]
       },
@@ -124979,6 +124816,30 @@ export const BASE: Base = {
                 "ligne": "VG"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                }
+              ]
+            }
           }
         ]
       },

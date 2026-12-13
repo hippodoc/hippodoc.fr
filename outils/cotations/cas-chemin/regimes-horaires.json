@@ -14,8 +14,8 @@
       "adresse": "non",
       "urgence": true,
       "justifiee": true,
-      "zoneMontagne": "aucun",
       "appel19h7h": true,
+      "zoneMontagne": "aucun",
       "choixMajoration": "deplacement",
       "memeAgglomeration": false,
       "distanceAller": 0
@@ -54,9 +54,9 @@
       "adresse": "sas",
       "sas24h": false,
       "justifiee": true,
-      "zoneMontagne": "aucun",
       "appel19h7h": true,
       "relation": "mt",
+      "zoneMontagne": "aucun",
       "memeAgglomeration": false,
       "distanceAller": 0
     },
@@ -1179,8 +1179,8 @@
       "heure": "20-21",
       "adresse": "sas",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
-      "relation": "mt"
+      "relation": "mt",
+      "zoneMontagne": "un-seul"
     },
     "attendu": {
       "statut": "hors-champ",
@@ -1298,43 +1298,6 @@
         "IK"
       ],
       "aVerifier": 1
-    }
-  },
-  {
-    "id": "p-ne-pas-ajouter-ikm-garde-non-justifiee",
-    "regle": "ne-pas-ajouter-ikm-garde-non-justifiee",
-    "sens": "positif",
-    "attenduDe": "moteur",
-    "reponses": {
-      "dateActe": "2026-03-02",
-      "lieu": "domicile",
-      "rangDomicile": "premier",
-      "heure": "20-21",
-      "garde": true,
-      "zoneMontagne": "un-seul",
-      "memeAgglomeration": false,
-      "distanceAller": 2
-    },
-    "attendu": {
-      "statut": "ok",
-      "lignes": [
-        {
-          "code": "VG",
-          "montant": 30
-        },
-        {
-          "code": "VRN",
-          "montant": 52.5
-        }
-      ],
-      "total": 82.5,
-      "nePasAjouter": [
-        "IKM",
-        "MDN",
-        "MHP",
-        "MN"
-      ],
-      "aVerifier": 3
     }
   },
   {

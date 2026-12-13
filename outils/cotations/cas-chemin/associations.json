@@ -308,31 +308,29 @@
       "heure": "jour",
       "garde": false,
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "injection",
-      "articulaireSiege": "a-preciser"
+      "articulaireSiege": "rachis",
+      "zoneMontagne": "aucun"
     },
     "attendu": {
       "statut": "ok",
       "lignes": [
         {
-          "code": "VG",
-          "montant": 30
-        },
-        {
-          "code": "MDM",
-          "montant": 15
+          "code": "LHLB001",
+          "montant": 35.7
         }
       ],
-      "total": 45,
+      "total": 35.7,
       "nePasAjouter": [
+        "ID",
         "MD",
+        "VG",
         "MHP"
       ],
-      "aVerifier": 2
+      "aVerifier": 1
     }
   },
   {
@@ -349,13 +347,13 @@
       "adresse": "non",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "relation": "a-preciser",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "injection",
       "articulaireSiege": "rachis",
+      "zoneMontagne": "un-seul",
       "choixMajoration": "a-preciser"
     },
     "attendu": {
@@ -388,7 +386,6 @@
       "adresse": "non",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "age": "26-79",
       "relation": "a-preciser",
       "actes": [
@@ -397,6 +394,7 @@
       ],
       "articulaireGeste": "injection",
       "articulaireSiege": "rachis",
+      "zoneMontagne": "un-seul",
       "vlContexte": "a-preciser",
       "choixMajoration": "a-preciser"
     },
@@ -430,32 +428,30 @@
       "adresse": "sas",
       "sas24h": false,
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "relation": "mt",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "injection",
-      "articulaireSiege": "a-preciser"
+      "articulaireSiege": "rachis",
+      "zoneMontagne": "aucun"
     },
     "attendu": {
       "statut": "ok",
       "lignes": [
         {
-          "code": "VG",
-          "montant": 30
-        },
-        {
-          "code": "MDM",
-          "montant": 15
+          "code": "LHLB001",
+          "montant": 35.7
         }
       ],
-      "total": 45,
+      "total": 35.7,
       "nePasAjouter": [
+        "ID",
         "MD",
+        "VG",
         "SNP"
       ],
-      "aVerifier": 2
+      "aVerifier": 1
     }
   },
   {
@@ -622,12 +618,12 @@
       "heure": "jour",
       "garde": false,
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "un-seul",
       "secteur": "s2"
     },
     "attendu": {
@@ -665,13 +661,13 @@
       "adresse": "non",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "relation": "a-preciser",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "un-seul",
       "choixMajoration": "deplacement",
       "secteur": "s2"
     },
@@ -709,7 +705,6 @@
       "adresse": "non",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "age": "26-79",
       "relation": "a-preciser",
       "actes": [
@@ -718,6 +713,7 @@
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "un-seul",
       "vlContexte": "a-preciser",
       "choixMajoration": "deplacement",
       "secteur": "s2"
@@ -756,13 +752,13 @@
       "adresse": "sas",
       "sas24h": false,
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "relation": "mt",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "un-seul",
       "secteur": "s2"
     },
     "attendu": {
@@ -2354,12 +2350,12 @@
       "rangDomicile": "premier",
       "jour": "pont",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "injection",
-      "articulaireSiege": "rachis"
+      "articulaireSiege": "rachis",
+      "zoneMontagne": "un-seul"
     },
     "attendu": {
       "statut": "ok",
@@ -2391,12 +2387,12 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "injection",
       "articulaireSiege": "rachis",
+      "zoneMontagne": "un-seul",
       "choixMajoration": "deplacement"
     },
     "attendu": {
@@ -2428,13 +2424,13 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire",
         "visite-longue"
       ],
       "articulaireGeste": "injection",
       "articulaireSiege": "rachis",
+      "zoneMontagne": "un-seul",
       "choixMajoration": "deplacement"
     },
     "attendu": {
@@ -2465,12 +2461,12 @@
       "lieu": "domicile",
       "rangDomicile": "premier",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "injection",
-      "articulaireSiege": "rachis"
+      "articulaireSiege": "rachis",
+      "zoneMontagne": "un-seul"
     },
     "attendu": {
       "statut": "ok",
@@ -2501,13 +2497,13 @@
       "rangDomicile": "premier",
       "adresse": "sas",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "relation": "mt",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "injection",
-      "articulaireSiege": "rachis"
+      "articulaireSiege": "rachis",
+      "zoneMontagne": "un-seul"
     },
     "attendu": {
       "statut": "ok",
@@ -2539,7 +2535,6 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "relation": "mt",
       "actes": [
         "articulaire",
@@ -2547,6 +2542,7 @@
       ],
       "articulaireGeste": "injection",
       "articulaireSiege": "rachis",
+      "zoneMontagne": "un-seul",
       "vlContexte": "neurodegeneratif"
     },
     "attendu": {
@@ -3270,12 +3266,12 @@
       "rangDomicile": "premier",
       "jour": "pont",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "un-seul",
       "secteur": "s1"
     },
     "attendu": {
@@ -3308,12 +3304,12 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "un-seul",
       "choixMajoration": "deplacement",
       "secteur": "s1"
     },
@@ -3346,13 +3342,13 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire",
         "visite-longue"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "un-seul",
       "choixMajoration": "deplacement",
       "secteur": "s1"
     },
@@ -3384,12 +3380,12 @@
       "lieu": "domicile",
       "rangDomicile": "premier",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "un-seul",
       "secteur": "s1"
     },
     "attendu": {
@@ -3421,13 +3417,13 @@
       "rangDomicile": "premier",
       "adresse": "sas",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "relation": "mt",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "un-seul",
       "secteur": "s1"
     },
     "attendu": {
@@ -3460,7 +3456,6 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "relation": "mt",
       "actes": [
         "articulaire",
@@ -3468,6 +3463,7 @@
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "un-seul",
       "vlContexte": "neurodegeneratif",
       "secteur": "s1"
     },
@@ -4268,12 +4264,12 @@
       "rangDomicile": "premier",
       "jour": "pont",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "evacuation",
-      "articulaireSiege": "membre-superieur"
+      "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "un-seul"
     },
     "attendu": {
       "statut": "ok",
@@ -4305,12 +4301,12 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "evacuation",
       "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "un-seul",
       "choixMajoration": "deplacement"
     },
     "attendu": {
@@ -4342,13 +4338,13 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire",
         "visite-longue"
       ],
       "articulaireGeste": "evacuation",
       "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "un-seul",
       "choixMajoration": "deplacement"
     },
     "attendu": {
@@ -4379,12 +4375,12 @@
       "lieu": "domicile",
       "rangDomicile": "premier",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "evacuation",
-      "articulaireSiege": "membre-superieur"
+      "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "un-seul"
     },
     "attendu": {
       "statut": "ok",
@@ -4415,13 +4411,13 @@
       "rangDomicile": "premier",
       "adresse": "sas",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "relation": "mt",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "evacuation",
-      "articulaireSiege": "membre-superieur"
+      "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "un-seul"
     },
     "attendu": {
       "statut": "ok",
@@ -4439,35 +4435,6 @@
         "VG",
         "SNP"
       ],
-      "aVerifier": 1
-    }
-  },
-  {
-    "id": "p-exclusion-mzjb001-md-aucune-mdm-premier-vl-domicile",
-    "regle": "exclusion-mzjb001-md-aucune-mdm-premier-vl-domicile",
-    "sens": "positif",
-    "attenduDe": "moteur",
-    "reponses": {
-      "dateActe": "2026-03-02",
-      "lieu": "domicile",
-      "rangDomicile": "premier",
-      "justifiee": true,
-      "mu": true,
-      "zoneMontagne": "un-seul",
-      "relation": "mt",
-      "actes": [
-        "articulaire",
-        "visite-longue"
-      ],
-      "articulaireGeste": "evacuation",
-      "articulaireSiege": "membre-superieur",
-      "vlContexte": "neurodegeneratif"
-    },
-    "attendu": {
-      "statut": "hors-champ",
-      "lignes": [],
-      "total": 0,
-      "nePasAjouter": [],
       "aVerifier": 1
     }
   },
@@ -5201,12 +5168,12 @@
       "rangDomicile": "premier",
       "jour": "pont",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul",
       "secteur": "s1"
     },
     "attendu": {
@@ -5239,12 +5206,12 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul",
       "choixMajoration": "deplacement",
       "secteur": "s1"
     },
@@ -5277,13 +5244,13 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire",
         "visite-longue"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul",
       "choixMajoration": "deplacement",
       "secteur": "s1"
     },
@@ -5315,12 +5282,12 @@
       "lieu": "domicile",
       "rangDomicile": "premier",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul",
       "secteur": "s1"
     },
     "attendu": {
@@ -5352,13 +5319,13 @@
       "rangDomicile": "premier",
       "adresse": "sas",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "relation": "mt",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul",
       "secteur": "s1"
     },
     "attendu": {
@@ -5391,7 +5358,6 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "relation": "mt",
       "actes": [
         "articulaire",
@@ -5399,6 +5365,7 @@
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul",
       "vlContexte": "neurodegeneratif",
       "secteur": "s1"
     },
@@ -6242,12 +6209,12 @@
       "rangDomicile": "premier",
       "jour": "pont",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "evacuation",
-      "articulaireSiege": "membre-inferieur"
+      "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul"
     },
     "attendu": {
       "statut": "ok",
@@ -6279,12 +6246,12 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "evacuation",
       "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul",
       "choixMajoration": "deplacement"
     },
     "attendu": {
@@ -6316,13 +6283,13 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire",
         "visite-longue"
       ],
       "articulaireGeste": "evacuation",
       "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul",
       "choixMajoration": "deplacement"
     },
     "attendu": {
@@ -6353,12 +6320,12 @@
       "lieu": "domicile",
       "rangDomicile": "premier",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "evacuation",
-      "articulaireSiege": "membre-inferieur"
+      "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul"
     },
     "attendu": {
       "statut": "ok",
@@ -6389,13 +6356,13 @@
       "rangDomicile": "premier",
       "adresse": "sas",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "relation": "mt",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "evacuation",
-      "articulaireSiege": "membre-inferieur"
+      "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul"
     },
     "attendu": {
       "statut": "ok",
@@ -6427,7 +6394,6 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "relation": "mt",
       "actes": [
         "articulaire",
@@ -6435,6 +6401,7 @@
       ],
       "articulaireGeste": "evacuation",
       "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul",
       "vlContexte": "neurodegeneratif"
     },
     "attendu": {
@@ -7093,12 +7060,12 @@
       "rangDomicile": "premier",
       "jour": "pont",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "injection",
-      "articulaireSiege": "membre-inferieur"
+      "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul"
     },
     "attendu": {
       "statut": "ok",
@@ -7130,12 +7097,12 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "injection",
       "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul",
       "choixMajoration": "deplacement"
     },
     "attendu": {
@@ -7167,13 +7134,13 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire",
         "visite-longue"
       ],
       "articulaireGeste": "injection",
       "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul",
       "choixMajoration": "deplacement"
     },
     "attendu": {
@@ -7204,12 +7171,12 @@
       "lieu": "domicile",
       "rangDomicile": "premier",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "injection",
-      "articulaireSiege": "membre-inferieur"
+      "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul"
     },
     "attendu": {
       "statut": "ok",
@@ -7240,13 +7207,13 @@
       "rangDomicile": "premier",
       "adresse": "sas",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "relation": "mt",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "injection",
-      "articulaireSiege": "membre-inferieur"
+      "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul"
     },
     "attendu": {
       "statut": "ok",
@@ -7278,7 +7245,6 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "relation": "mt",
       "actes": [
         "articulaire",
@@ -7286,6 +7252,7 @@
       ],
       "articulaireGeste": "injection",
       "articulaireSiege": "membre-inferieur",
+      "zoneMontagne": "un-seul",
       "vlContexte": "neurodegeneratif"
     },
     "attendu": {
