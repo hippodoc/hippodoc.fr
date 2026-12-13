@@ -137,6 +137,8 @@
       try {
         var sensitive = ['access_token','refresh_token','provider_token','provider_refresh_token','id_token','code','token','token_hash','confirmation_token','recovery_token','invite_token'];
         var u = new URL(raw);
+        /* L'assistant des cotations écrit les réponses (âge, relation au patient) dans l'adresse. */
+        if (/^\/outils\/cotations(\/|$)/.test(u.pathname)) { u.search = ''; u.hash = ''; return u.toString(); }
         for (var i = 0; i < sensitive.length; i++) if (u.searchParams.has(sensitive[i])) u.searchParams.set(sensitive[i], '<redacted>');
         if (u.hash.length > 1) {
           var f = new URLSearchParams(u.hash.slice(1)), touche = false;
@@ -205,6 +207,8 @@
     var pixelLoaded = false;
     function loadPixel() {
       if (pixelLoaded || consent() !== 'accepted') return;
+      /* Le pixel lit l'adresse lui-même (sans `scrub`) : jamais sur l'assistant des cotations. */
+      if (/^\/outils\/cotations(\/|$)/.test(window.location.pathname)) return;
       pixelLoaded = true;
       !(function (f, b, e, v, n, t) {
         if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };

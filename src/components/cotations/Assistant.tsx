@@ -13,7 +13,12 @@
  *   (`pageActe`) ne lit ni n'écrit l'adresse.
  * - Les questions dans l'ordre du moteur, en trois fiches (contexte, patient, actes) ; une question
  *   n'apparaît que si le moteur la rend utile, sous l'appui qui la rend utile.
- * - Jamais une majoration tirée de l'horloge : « Il est 23 h 40 : nuit ? » se répond d'un appui.
+ * - Jamais une majoration tirée de l'horloge : avec la date du jour, le jour reste « du lundi au vendredi »
+ *   et l'heure « de 8 h à 19 h » ; l'option qui va à aujourd'hui et à l'heure porte une pastille
+ *   (« aujourd'hui », « il est 23 h 40 ») et se coche d'un appui. La pastille est hors du flux : rien ne
+ *   bouge quand elle paraît au montage.
+ * - L'adresse ne porte la date que si ce n'est pas aujourd'hui (`versAdresse`) : un rechargement n'est pas
+ *   un lien. Sous /outils/cotations, l'adresse ne part jamais vers la mesure (`caviarderUrl`, `scrub`).
  * - Mesure : `cotations_contexte` (lieu, jour, heure, garde), `cotations_acte`, `cotations_copie`,
  *   `cotations_patient_suivant`, `cotations_depuis_page` ; jamais l'âge, la relation ni un montant. La
  *   racine porte `ph-sensitive` (aucun texte de l'îlot ne part par l'autocapture), les choix
@@ -26,7 +31,7 @@ import { coter, questionsUtiles, Q_SECTEUR } from '@/lib/cotations/moteur';
 import { presenter } from '@/lib/cotations/presentation';
 import { patientSuivant, SECTEUR_RETENU, versAdresse } from '@/lib/cotations/etat';
 import { signalDuJour, signauxDeDate } from '@/lib/cotations/dates';
-import { avecDate, contexteMesure, groupesDeQuestions, reponsesAuMontage, suggestionDeNuit } from '@/lib/cotations/assistant';
+import { avecDate, contexteMesure, groupesDeQuestions, reponsesAuMontage, suggestionDeNuit, suggestionDuJour } from '@/lib/cotations/assistant';
 import { trackEvent } from '@/lib/analytics';
 import type { Base, Question as Q, Reponses, Valeur } from '@/lib/cotations/types';
 import { Question } from './Questions';
@@ -108,8 +113,8 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   useEffect(() => {
     if (!monte || !interagi.current || pageActe !== undefined) return;
     const { pathname, hash } = window.location;
-    window.history.replaceState(window.history.state, '', `${pathname}${versAdresse(BASE, reponses)}${hash}`);
-  }, [reponses, monte, pageActe]);
+    window.history.replaceState(window.history.state, '', `${pathname}${versAdresse(BASE, reponses, aujourdhui)}${hash}`);
+  }, [reponses, monte, pageActe, aujourdhui]);
 
   // L'annonce, 600 ms après le dernier appui : la zone `role="status"` lit la cotation, pas toute la zone.
   useEffect(() => {
@@ -189,7 +194,9 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
 
   const T = `h${titreNiveau}` as 'h2' | 'h3';
   const heureUtile = utiles.some((q) => q.id === 'heure');
+  const jourUtile = utiles.some((q) => q.id === 'jour');
   const nuit = monte ? suggestionDeNuit(maintenant, reponses, aujourdhui, heureUtile) : null;
+  const jourDuJour = monte ? suggestionDuJour(BASE, maintenant, reponses, aujourdhui, jourUtile) : null;
   const signalJour = monte ? signalDuJour(dateActe, reponses.jour) : null;
   const dateCalculee = typeof calculees.dateActe === 'string' ? calculees.dateActe : '';
   const signaux = monte ? signauxDeDate(BASE, dateCalculee, aujourdhui) : [];
@@ -198,17 +205,13 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     if (q.type === 'actes') {
       return <Actes key={q.id} q={q} base={BASE} coches={Array.isArray(reponses.actes) ? reponses.actes : []} basculer={basculerActe} />;
     }
-    let sous: ReactNode = null;
-    if (q.id === 'jour' && signalJour) sous = <p className="co-signal">{signalJour.texte}</p>;
-    if (q.id === 'heure' && nuit) {
-      sous = (
-        <button type="button" className="co-suggestion" onClick={() => repondre('heure', nuit.tranche)} data-ph="cotations_suggestion_nuit">
-          {nuit.texte}
-        </button>
-      );
-    }
+    const sous: ReactNode = q.id === 'jour' && signalJour ? <p className="co-signal">{signalJour.texte}</p> : null;
+    const suggestion =
+      q.id === 'jour' && jourDuJour ? { valeur: jourDuJour.reponse, badge: jourDuJour.badge, texte: jourDuJour.texte }
+        : q.id === 'heure' && nuit ? { valeur: nuit.tranche, badge: nuit.badge, texte: nuit.texte }
+          : undefined;
     return (
-      <Question key={q.id} q={q} reponses={reponses} nom={nom} manque={manque.has(q.id)} repondre={repondre}>
+      <Question key={q.id} q={q} reponses={reponses} nom={nom} manque={manque.has(q.id)} repondre={repondre} suggestion={suggestion}>
         {sous}
       </Question>
     );

@@ -11,7 +11,7 @@
  */
 import { estDate, Q_SECTEUR, reponseValide } from './moteur.ts';
 import { depuisAdresse } from './etat.ts';
-import { jourSuggere } from './dates.ts';
+import { jourDeLaDate, natureDu } from './dates.ts';
 import { SYNONYMES } from '../../data/cotations/synonymes.ts';
 import type { Base, Condition, Iso, Question, Reponses, Valeur } from './types.ts';
 
@@ -38,16 +38,14 @@ export const LIBELLES_COURTS: Record<string, Record<string, string>> = {
   territoire: { metropole: 'Métropole', drom: 'Outre-mer' },
 };
 
-/** La réponse à `jour` que suggère la date : le samedi, le matin (qui n'ajoute rien). */
-export function jourDeLaDate(date: Iso): 'ouvre' | 'samedi-matin' | 'dimanche-ferie' {
-  const j = jourSuggere(date);
-  return j === 'samedi' ? 'samedi-matin' : j;
-}
+export { jourDeLaDate };
 
 /**
  * Les réponses au montage de l'îlot. Ordre : les réponses de la page d'acte (`preRempli`), puis celles de
  * l'adresse (le moyeu seul la lit), qui l'emportent ; le secteur retenu sur l'appareil s'il n'est pas donné ;
- * la date du jour si aucune date valide n'est donnée ; `jour` tiré de la date s'il n'est pas donné.
+ * la date du jour si aucune date valide n'est donnée. `jour` n'est tiré de la date que si la date est donnée
+ * (par la page ou par le lien) et le jour non : avec la date du jour, il reste au défaut, et
+ * `suggestionDuJour` propose le jour d'un appui (jamais d'argent tiré de l'horloge).
  * `jourDonne` : la réponse à `jour` vient d'ailleurs que de la date (elle ne suivra plus la date).
  */
 export function reponsesAuMontage({ base, aujourdhui, preRempli, adresse, secteurRetenu }: {
@@ -58,9 +56,12 @@ export function reponsesAuMontage({ base, aujourdhui, preRempli, adresse, secteu
   if (reponses[Q_SECTEUR] === undefined && secteur && secteurRetenu && reponseValide(secteur, secteurRetenu) !== undefined) {
     reponses[Q_SECTEUR] = secteurRetenu;
   }
-  if (!estDate(reponses.dateActe)) reponses.dateActe = aujourdhui;
   const jourDonne = reponses.jour !== undefined;
-  if (!jourDonne) reponses.jour = jourDeLaDate(reponses.dateActe as Iso);
+  if (!estDate(reponses.dateActe)) {
+    reponses.dateActe = aujourdhui;
+  } else if (!jourDonne) {
+    reponses.jour = jourDeLaDate(reponses.dateActe);
+  }
   return { reponses, jourDonne };
 }
 
@@ -90,12 +91,29 @@ export const heureEnClair = (heures: number, minutes: number) => `${heures} h ${
  * l'heure est posée et sans réponse, et que l'heure locale n'est pas « de 8 h à 19 h ». Un appui la répond ;
  * elle ne répond jamais seule (aucune majoration tirée de l'horloge).
  */
-export function suggestionDeNuit(maintenant: { heures: number; minutes: number }, reponses: Reponses, aujourdhui: Iso, heureUtile: boolean): { tranche: string; texte: string } | null {
+export function suggestionDeNuit(maintenant: { heures: number; minutes: number }, reponses: Reponses, aujourdhui: Iso, heureUtile: boolean): { tranche: string; badge: string; texte: string } | null {
   if (!heureUtile || reponses.heure !== undefined || reponses.dateActe !== aujourdhui) return null;
   const tranche = trancheDeLHeure(maintenant.heures, maintenant.minutes);
   if (tranche === 'jour') return null;
   const quoi = tranche === '19-20' ? 'de 19 h à 20 h' : 'nuit';
-  return { tranche, texte: `Il est ${heureEnClair(maintenant.heures, maintenant.minutes)} : ${quoi} ?` };
+  const heure = heureEnClair(maintenant.heures, maintenant.minutes);
+  return { tranche, badge: `il est ${heure}`, texte: `Il est ${heure} : ${quoi} ?` };
+}
+
+/**
+ * La suggestion du jour (ronde 1 de la tâche 5) : avec la date du jour et sans réponse au jour, si
+ * aujourd'hui est un samedi, un dimanche ou un jour férié national, l'option qui lui va, d'un appui (le
+ * samedi : avant ou après midi selon l'heure locale). Elle ne répond jamais seule.
+ */
+export function suggestionDuJour(base: Pick<BaseIlot, 'questions'>, maintenant: { heures: number; minutes: number }, reponses: Reponses, aujourdhui: Iso, jourUtile: boolean): { reponse: string; badge: string; texte: string } | null {
+  if (!jourUtile || reponses.jour !== undefined || reponses.dateActe !== aujourdhui) return null;
+  const nature = natureDu(aujourdhui);
+  if (nature === undefined || nature === 'ouvre') return null;
+  const reponse = nature === 'samedi' ? (maintenant.heures < 12 ? 'samedi-matin' : 'samedi-aprem') : 'dimanche-ferie';
+  const libelle = base.questions.find((q) => q.id === 'jour')?.options?.find((o) => o.valeur === reponse)?.libelle;
+  if (!libelle) return null;
+  const nom = nature === 'ferie' ? 'un jour férié' : nature;
+  return { reponse, badge: "aujourd'hui", texte: `Nous sommes ${nom} : ${libelle} ?` };
 }
 
 /** Les actes qu'une condition demande d'avoir cochés (pas ceux qu'elle exclut). */

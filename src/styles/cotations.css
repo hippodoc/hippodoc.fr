@@ -88,10 +88,12 @@
 .co-unite { font-size: 0.9375rem; color: var(--ink-2); }
 .co-date input:focus-visible, .co-nombre input:focus-visible, .co-recherche input[type="search"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-/* Ce que la date dit du jour, la suggestion de nuit (un appui, jamais appliquée seule). */
+/* Ce que la date dit du jour. */
 .co-signal { clear: both; margin-top: 10px; padding: 8px 12px; border-radius: 12px; background: var(--wait-bg); font-size: 0.875rem; line-height: 1.45; color: var(--wait); }
-.co-suggestion { clear: both; display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--brand); font: inherit; font-size: 0.9375rem; font-weight: var(--tb); color: var(--brand); cursor: pointer; }
-.co-suggestion:hover { background: var(--sky-soft); }
+/* Les suggestions du jour et de la nuit : une pastille sur le bord haut de l'option suggérée, hors du flux
+   (elle paraît au montage : rien ne bouge). L'espace entre les rangées des deux grilles lui laisse la place. */
+.co-grille-2 .co-options { row-gap: 14px; }
+.co-badge { position: absolute; top: -10px; right: 10px; z-index: 1; height: 20px; padding: 0 9px; border-radius: var(--r-pill); background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--brand); font-size: 0.75rem; font-weight: var(--tb); line-height: 20px; white-space: nowrap; color: var(--brand); pointer-events: none; }
 
 /* Les actes : pastilles, puis la recherche. */
 .co-q-actes > legend { float: left; width: 100%; margin: 0 0 10px; padding: 0; }
@@ -196,11 +198,12 @@
 
 /* ───────── Ordinateur : deux colonnes, le résultat collé à droite ─────────
    `top` de 100 px, plus bas que le `scroll-padding-top` de la page (84 px) : aucun contrôle du résultat
-   n'est dans cette bande (CLAUDE.md, barres collantes). Plus haut que la fenêtre, il défile en lui-même. */
+   n'est dans cette bande (CLAUDE.md, barres collantes). Son bas reste à 88 px au moins du bas de la fenêtre
+   (la bulle de chat, 72 px du bas) : plus haut que la place, il défile en lui-même. */
 @media (min-width: 960px) {
   .co-grille { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); align-items: start; gap: 24px; }
   .co-col-res { position: sticky; top: 100px; }
-  .co-res { max-height: calc(100vh - 116px); overflow-y: auto; overscroll-behavior: contain; }
+  .co-res { max-height: calc(100vh - 188px); overflow-y: auto; overscroll-behavior: contain; }
 }
 @media (min-width: 1180px) {
   .co-grille { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 28px; }
@@ -257,7 +260,7 @@ astro-island[ssr] .co-fiche:first-child::before { content: ""; position: absolut
 /* Contrastes forcés (Windows) : sans fond ni ombre, un contour rend leur forme aux fiches et aux
    boutons ; les boutons radio et les cases natifs reparaissent (le fond coché ne se voit plus). */
 @media (forced-colors: active) {
-  .co-fiche, .co-res, .co-option, .co-pastille, .co-btn, .co-alternative, .co-barre, .co-jeton, .co.co-bulle, .co-signal, .co-signaux li { border: 1px solid CanvasText; }
+  .co-fiche, .co-res, .co-option, .co-pastille, .co-btn, .co-alternative, .co-barre, .co-jeton, .co.co-bulle, .co-signal, .co-signaux li, .co-badge { border: 1px solid CanvasText; }
   .co-option input, .co-pastille input { position: static; flex: none; width: 18px; height: 18px; margin: 0 10px 0 0; opacity: 1; }
   .co-seg .co-option { justify-content: flex-start; text-align: left; }
   .co-option:has(input:checked), .co-pastille:has(input:checked) { outline: 2px solid Highlight; outline-offset: 1px; }

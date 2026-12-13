@@ -61,8 +61,13 @@ test('signauxDeDate : aucun pour un acte ordinaire', () => {
   assert.deepEqual(signauxDeDate({ ...MOTEUR, verifieLe: '2026-12-13' }, '2026-03-02', '2026-12-13'), []);
 });
 
-test('signauxDeDate : après la dernière vérification', () => {
-  const s = signauxDeDate({ ...MOTEUR, verifieLe: '2026-12-13' }, '2026-12-14', '2026-12-14');
+test('signauxDeDate : plus de 35 jours après la dernière vérification', () => {
+  // Dans le mois du contrôle (35 jours) : rien, l'acte d'aujourd'hui ne porte pas de signal.
+  assert.deepEqual(signauxDeDate({ ...MOTEUR, verifieLe: '2026-12-13' }, '2026-12-14', '2026-12-14'), []);
+  assert.deepEqual(signauxDeDate({ ...MOTEUR, verifieLe: '2026-12-13' }, '2027-01-17', '2027-01-17'), [], '35 jours après : encore couvert');
+  // Une base sans date de vérification (base vide de la garde) : rien, et rien ne casse.
+  assert.deepEqual(signauxDeDate({ ...MOTEUR, verifieLe: '' }, '2027-01-17', '2027-01-17'), []);
+  const s = signauxDeDate({ ...MOTEUR, verifieLe: '2026-12-13' }, '2027-01-18', '2027-01-18');
   assert.deepEqual(s, [{
     code: 'apres-verification',
     texte: 'Cette date est après la dernière vérification des textes (le 13 décembre 2026) : un tarif ou une règle a pu changer depuis.',

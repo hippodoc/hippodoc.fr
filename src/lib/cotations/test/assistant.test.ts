@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { coter, questionsUtiles } from '../moteur.ts';
 import {
   ACTES_FREQUENTS, chercherActes, codesDesActes, contexteMesure, groupesDeQuestions, heureEnClair, jourDeLaDate, reponsesAuMontage,
-  avecDate, suggestionDeNuit, trancheDeLHeure, valeurAffichee,
+  avecDate, suggestionDeNuit, suggestionDuJour, trancheDeLHeure, valeurAffichee,
 } from '../assistant.ts';
 import { SYNONYMES } from '../../../data/cotations/synonymes.ts';
 import type { Base } from '../types.ts';
@@ -18,33 +18,56 @@ import type { Base } from '../types.ts';
 const MOTEUR: Omit<Base, 'releves'> = JSON.parse(readFileSync('src/data/cotations/moteur.json', 'utf8'));
 const BASE = MOTEUR as Base;
 
-test('montage : la date du jour, le jour tiré de la date, rien d\'autre', () => {
-  // Lundi 14 décembre 2026 : jour ouvré, rien ne s'ajoute aux défauts.
+test('montage : la date du jour, et le jour laissé au défaut (jamais d\'argent tiré de l\'horloge)', () => {
+  // Lundi 14 décembre 2026 : rien ne s'ajoute aux défauts.
   const lundi = reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-14' });
-  assert.deepEqual(lundi, { reponses: { dateActe: '2026-12-14', jour: 'ouvre' }, jourDonne: false });
+  assert.deepEqual(lundi, { reponses: { dateActe: '2026-12-14' }, jourDonne: false });
   assert.equal(coter(BASE, lundi.reponses).lignes.map((l) => l.code).join(' '), 'G');
-  // Un samedi : le matin, qui n'ajoute rien ; un dimanche ou un jour férié : la date le dit.
-  assert.equal(reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-12' }).reponses.jour, 'samedi-matin');
-  assert.equal(reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-13' }).reponses.jour, 'dimanche-ferie');
-  assert.equal(reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-25' }).reponses.jour, 'dimanche-ferie');
+  // Un dimanche, un jour férié, un samedi : la date du jour ne répond pas au jour (une suggestion le propose).
+  for (const jour of ['2026-12-13', '2026-12-25', '2026-12-12']) {
+    const m = reponsesAuMontage({ base: MOTEUR, aujourdhui: jour });
+    assert.deepEqual(m.reponses, { dateActe: jour }, jour);
+    assert.equal(coter(BASE, m.reponses).lignes.map((l) => l.code).join(' '), 'G', jour);
+  }
 });
 
-test('montage : l\'adresse l\'emporte sur les réponses de la page, le jour donné n\'est pas récrit', () => {
+test('montage : l\'adresse l\'emporte sur les réponses de la page ; une date donnée donne le jour, sauf jour donné', () => {
   const m = reponsesAuMontage({
     base: MOTEUR, aujourdhui: '2026-12-14', preRempli: { actes: ['ecg'], lieu: 'cabinet' },
     adresse: '?dateActe=2026-12-14&jour=pont&lieu=domicile&age=99',
   });
   // Un lundi, mais « pont » donné : il reste (la date ne dit pas le pont).
   assert.deepEqual(m, { reponses: { actes: ['ecg'], lieu: 'domicile', dateActe: '2026-12-14', jour: 'pont' }, jourDonne: true });
-  // « du lundi au vendredi » est le défaut : l'adresse ne le porte pas, et le jour suit la date (un
-  // dimanche partagé avec « du lundi au vendredi », que le signal aurait dit faux, arrive en dimanche).
-  assert.equal(reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-14', adresse: '?dateActe=2026-12-13&jour=ouvre' }).reponses.jour, 'dimanche-ferie');
-  // Sans jour dans l'adresse : tiré de sa date.
+  // Un dimanche avec « du lundi au vendredi » dans le lien : il reste, et le moteur cote G seul.
+  const o = reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-14', adresse: '?jour=ouvre&dateActe=2026-12-20' });
+  assert.deepEqual(o, { reponses: { dateActe: '2026-12-20', jour: 'ouvre' }, jourDonne: true });
+  assert.deepEqual(coter(BASE, o.reponses).lignes.map((l) => l.code), ['G']);
+  // La date portée par le lien, sans jour : le jour en est tiré.
   const d = reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-14', adresse: '?dateActe=2026-12-13' });
   assert.deepEqual(d, { reponses: { dateActe: '2026-12-13', jour: 'dimanche-ferie' }, jourDonne: false });
-  // Une date de la page invalide : la date du jour.
+  // Une date donnée par la page aussi ; une date invalide : la date du jour, et pas de jour.
+  assert.equal(reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-14', preRempli: { dateActe: '2026-12-19' } }).reponses.jour, 'samedi-matin');
   const p = reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-14', preRempli: { dateActe: '2026-02-30' } });
-  assert.equal(p.reponses.dateActe, '2026-12-14');
+  assert.deepEqual(p.reponses, { dateActe: '2026-12-14' });
+});
+
+test('jour : une suggestion d\'un appui quand la date du jour n\'est pas un jour ouvré', () => {
+  const r = (date: string) => ({ dateActe: date });
+  assert.deepEqual(suggestionDuJour(MOTEUR, { heures: 10, minutes: 0 }, r('2026-12-13'), '2026-12-13', true), {
+    reponse: 'dimanche-ferie', badge: 'aujourd\'hui', texte: 'Nous sommes dimanche : un dimanche ou un jour férié ?',
+  });
+  assert.deepEqual(suggestionDuJour(MOTEUR, { heures: 10, minutes: 0 }, r('2026-12-25'), '2026-12-25', true), {
+    reponse: 'dimanche-ferie', badge: 'aujourd\'hui', texte: 'Nous sommes un jour férié : un dimanche ou un jour férié ?',
+  });
+  assert.deepEqual(suggestionDuJour(MOTEUR, { heures: 10, minutes: 0 }, r('2026-12-12'), '2026-12-12', true), {
+    reponse: 'samedi-matin', badge: 'aujourd\'hui', texte: 'Nous sommes samedi : le samedi avant midi ?',
+  });
+  assert.equal(suggestionDuJour(MOTEUR, { heures: 14, minutes: 0 }, r('2026-12-12'), '2026-12-12', true)?.reponse, 'samedi-aprem');
+  // Un jour ouvré, un jour déjà répondu, un acte d'un autre jour, la question cachée : rien.
+  assert.equal(suggestionDuJour(MOTEUR, { heures: 10, minutes: 0 }, r('2026-12-14'), '2026-12-14', true), null);
+  assert.equal(suggestionDuJour(MOTEUR, { heures: 10, minutes: 0 }, { dateActe: '2026-12-13', jour: 'ouvre' }, '2026-12-13', true), null);
+  assert.equal(suggestionDuJour(MOTEUR, { heures: 10, minutes: 0 }, r('2026-12-12'), '2026-12-13', true), null);
+  assert.equal(suggestionDuJour(MOTEUR, { heures: 10, minutes: 0 }, r('2026-12-13'), '2026-12-13', false), null);
 });
 
 test('montage : le secteur retenu sur l\'appareil, s\'il est valide et que rien d\'autre ne le donne', () => {
@@ -80,8 +103,8 @@ test('heure : les tranches de la base', () => {
 test('nuit : une suggestion d\'un appui, jamais une réponse', () => {
   const r = { dateActe: '2026-12-14' };
   const s = suggestionDeNuit({ heures: 23, minutes: 40 }, r, '2026-12-14', true);
-  assert.deepEqual(s, { tranche: '21-24', texte: 'Il est 23 h 40 : nuit ?' });
-  assert.deepEqual(suggestionDeNuit({ heures: 19, minutes: 5 }, r, '2026-12-14', true), { tranche: '19-20', texte: 'Il est 19 h 05 : de 19 h à 20 h ?' });
+  assert.deepEqual(s, { tranche: '21-24', badge: 'il est 23 h 40', texte: 'Il est 23 h 40 : nuit ?' });
+  assert.deepEqual(suggestionDeNuit({ heures: 19, minutes: 5 }, r, '2026-12-14', true), { tranche: '19-20', badge: 'il est 19 h 05', texte: 'Il est 19 h 05 : de 19 h à 20 h ?' });
   assert.equal(suggestionDeNuit({ heures: 10, minutes: 0 }, r, '2026-12-14', true), null);
   // Acte d'un autre jour, heure déjà répondue, question cachée : rien.
   assert.equal(suggestionDeNuit({ heures: 23, minutes: 40 }, { dateActe: '2026-12-13' }, '2026-12-14', true), null);

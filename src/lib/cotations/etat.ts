@@ -15,11 +15,14 @@
  * retiré, date qui n'existe pas, nombre hors bornes) est ignoré : la question garde son défaut, qui
  * n'ajoute jamais d'argent.
  */
-import { Q_DATE_ACTE, Q_SECTEUR, questionsUtiles, reponsesEffectives, reponseValide } from './moteur.ts';
-import type { Base, Question, Reponses, Valeur } from './types.ts';
+import { estDate, Q_DATE_ACTE, Q_SECTEUR, questionsUtiles, reponsesEffectives, reponseValide } from './moteur.ts';
+import { jourDeLaDate } from './dates.ts';
+import type { Base, Iso, Question, Reponses, Valeur } from './types.ts';
 
 /** Ce que « Patient suivant » garde : le contexte de la séance (où, quand, de garde, secteur). */
 export const CONTEXTE: readonly string[] = [Q_DATE_ACTE, 'territoire', 'lieu', 'jour', 'heure', 'garde', Q_SECTEUR, 'zoneMontagne'];
+
+const Q_JOUR = 'jour';
 
 /** La clé de `localStorage` où l'îlot retient le secteur du médecin (ou du remplacé). */
 export const SECTEUR_RETENU = 'hippodoc.cotations.secteur';
@@ -70,7 +73,8 @@ export function depuisAdresse(base: Pick<Base, 'questions'>, recherche: string):
     const texte = params.get(q.id);
     if (texte === null) continue;
     const lue = lire(q, texte);
-    const v = lue === undefined ? undefined : retenue(q, lue);
+    // `jour` se relit même à son défaut : un lien ne l'écrit que quand il n'est pas celui de sa date.
+    const v = lue === undefined ? undefined : q.id === Q_JOUR ? reponseValide(q, lue) : retenue(q, lue);
     if (v !== undefined) reponses[q.id] = v;
   }
   return reponses;
@@ -78,13 +82,23 @@ export function depuisAdresse(base: Pick<Base, 'questions'>, recherche: string):
 
 /**
  * L'adresse des réponses : « » quand rien ne diffère des défauts, sinon « ?… » (à poser après le chemin
- * de la page). `depuisAdresse(base, versAdresse(base, r))` redonne `r` sans ses défauts ni ses réponses
+ * de la page). La date de l'acte ne s'écrit pas quand elle est `aujourdhui` (un rechargement n'est pas un
+ * lien) ; quand elle s'écrit, `jour` s'écrit s'il n'est pas celui que la date donne (`jourDeLaDate`), même
+ * à son défaut (« du lundi au vendredi » un dimanche), et `depuisAdresse` le relit tel quel. `depuisAdresse(base, versAdresse(base, r))` redonne `r` sans ses défauts ni ses réponses
  * invalides.
  */
-export function versAdresse(base: Pick<Base, 'questions'>, reponses: Reponses): string {
+export function versAdresse(base: Pick<Base, 'questions'>, reponses: Reponses, aujourdhui?: Iso): string {
   const morceaux: string[] = [];
+  const date = reponses[Q_DATE_ACTE];
+  const dateEcrite = estDate(date) && date !== aujourdhui;
   for (const q of base.questions) {
-    const v = retenue(q, reponses[q.id]);
+    let v = retenue(q, reponses[q.id]);
+    if (q.id === Q_DATE_ACTE && !dateEcrite) v = undefined;
+    if (q.id === Q_JOUR && dateEcrite) {
+      // Le lien porte sa date : le jour s'écrit s'il n'est pas celui que cette date donne (même au défaut).
+      const jour = reponseValide(q, reponses[q.id]) ?? q.defaut;
+      v = jour === jourDeLaDate(date as Iso) ? undefined : jour;
+    }
     if (v !== undefined) morceaux.push(`${encodeURIComponent(q.id)}=${ecrire(v)}`);
   }
   return morceaux.length === 0 ? '' : `?${morceaux.join('&')}`;

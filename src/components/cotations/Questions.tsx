@@ -75,8 +75,14 @@ function Nombre({ q, valeur, repondre }: { q: Q; valeur: Valeur | undefined; rep
   );
 }
 
-export function Question({ q, reponses, nom, manque, repondre, children }: {
+export function Question({ q, reponses, nom, manque, repondre, suggestion, children }: {
   q: Q;
+  /**
+   * L'option qu'aujourd'hui ou l'heure suggèrent (jour, nuit) : une pastille posée sur son bord, hors du flux
+   * (rien ne bouge quand elle paraît au montage), et la phrase entière pour les lecteurs d'écran. Un appui
+   * sur l'option la répond ; rien n'est répondu sans lui.
+   */
+  suggestion?: { valeur: Valeur; badge: string; texte: string };
   reponses: Reponses;
   /** Préfixe des noms de groupes de boutons radio (un par îlot). */
   nom: string;
@@ -126,6 +132,12 @@ export function Question({ q, reponses, nom, manque, repondre, children }: {
           <label className="co-option" key={String(o.valeur)}>
             <input type="radio" name={`${nom}-${q.id}`} checked={valeur === o.valeur} onChange={() => repondre(q.id, o.valeur)} data-ph={`cotations_${q.id}`} />
             <span>{o.libelle}</span>
+            {suggestion && suggestion.valeur === o.valeur && valeur !== o.valeur && (
+              <>
+                <span className="co-badge" aria-hidden="true">{suggestion.badge}</span>
+                <span className="co-sr"> : {suggestion.texte}</span>
+              </>
+            )}
           </label>
         ))}
       </div>

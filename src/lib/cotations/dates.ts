@@ -70,7 +70,7 @@ function semaine(date: Iso): number {
 }
 
 /** Ce qu'est le jour, d'après le seul calendrier national ; `undefined` pour une date qui n'existe pas. */
-function natureDu(date: Iso): Nature | undefined {
+export function natureDu(date: Iso): Nature | undefined {
   if (!estDate(date)) return undefined;
   if (joursFeries(Number(date.slice(0, 4))).includes(date)) return 'ferie';
   const s = semaine(date);
@@ -85,6 +85,15 @@ function natureDu(date: Iso): Nature | undefined {
 export function jourSuggere(date: Iso): 'ouvre' | 'samedi' | 'dimanche-ferie' {
   const nature = natureDu(date);
   return nature === 'dimanche' || nature === 'ferie' ? 'dimanche-ferie' : nature === 'samedi' ? 'samedi' : 'ouvre';
+}
+
+/**
+ * La réponse à `jour` que l'assistant tire de la date (tâche 5) : celle de `jourSuggere`, et le samedi le
+ * matin, qui n'ajoute rien (le médecin choisit l'après-midi).
+ */
+export function jourDeLaDate(date: Iso): 'ouvre' | 'samedi-matin' | 'dimanche-ferie' {
+  const j = jourSuggere(date);
+  return j === 'samedi' ? 'samedi-matin' : j;
 }
 
 const NOMS: Record<Exclude<Nature, 'ouvre'>, string> = { samedi: 'un samedi', dimanche: 'un dimanche', ferie: 'un jour férié' };
@@ -114,12 +123,25 @@ export function dateEnClair(date: Iso): string {
   return `${jour === 1 ? '1er' : jour} ${MOIS[mois - 1]} ${annee}`;
 }
 
+/**
+ * La base est contrôlée chaque mois (le 3, `controle-sources.mjs` échoue au-delà de 35 jours) : un acte
+ * daté de moins de 35 jours après `verifieLe` est dans le mois couvert, et ne se signale pas (ronde 1 de la
+ * tâche 5 : sinon le signal s'affichait presque à chaque visite).
+ */
+export const MARGE_DE_VERIFICATION = 35;
+
+/** La date `n` jours après une date ISO qui existe. */
+function plusJours(date: Iso, n: number): Iso {
+  const [annee, mois, jour] = date.split('-').map(Number);
+  return plus(annee, mois, jour, n);
+}
+
 export type SignalDeDate = { code: 'apres-verification' | 'prevue-echue' | 'avant-2026'; texte: string };
 
 /**
  * Ce que la date de l'acte et celle du jour font dire, dans cet ordre :
  * - `avant-2026` : l'acte est daté d'avant le 1er janvier 2026, hors de la base (carte J2) ;
- * - `apres-verification` : l'acte est daté d'après `verifieLe` ;
+ * - `apres-verification` : l'acte est daté de plus de `MARGE_DE_VERIFICATION` jours après `verifieLe` ;
  * - `prevue-echue` : une valeur annoncée (`prevue`, tarif ou règle) a une date d'entrée en vigueur passée
  *   (au plus `aujourdhui`) sans avoir été confirmée, et l'acte est daté de ce jour ou après (un acte
  *   d'avant n'est pas concerné : l'ancienne valeur vaut pour lui) ; un signal par date.
@@ -129,7 +151,7 @@ export function signauxDeDate(base: Pick<Base, 'verifieLe' | 'codes' | 'regles'>
   if (!estDate(dateActe)) return [];
   const signaux: SignalDeDate[] = [];
   if (dateActe < '2026-01-01') signaux.push({ code: 'avant-2026', texte: "L'outil couvre les actes depuis le 1er janvier 2026." });
-  if (dateActe > base.verifieLe) {
+  if (estDate(base.verifieLe) && dateActe > plusJours(base.verifieLe, MARGE_DE_VERIFICATION)) {
     signaux.push({
       code: 'apres-verification',
       texte: `Cette date est après la dernière vérification des textes (le ${dateEnClair(base.verifieLe)}) : un tarif ou une règle a pu changer depuis.`,

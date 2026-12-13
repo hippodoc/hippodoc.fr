@@ -34,10 +34,21 @@ function caviarderParametres(params: URLSearchParams): boolean {
   return touche;
 }
 
+/**
+ * L'assistant des cotations (plan 2, tâche 5) écrit les réponses dans l'adresse (l'âge, la relation au
+ * patient, les actes) : sous /outils/cotations, ni la requête ni le fragment ne partent.
+ */
+const COTATIONS = /^\/outils\/cotations(\/|$)/;
+
 export function caviarderUrl(brute: string): string {
   if (!brute) return brute;
   try {
     const u = new URL(brute);
+    if (COTATIONS.test(u.pathname)) {
+      u.search = '';
+      u.hash = '';
+      return u.toString();
+    }
     caviarderParametres(u.searchParams);
     if (u.hash.length > 1) {
       const fragment = new URLSearchParams(u.hash.slice(1));

@@ -32,6 +32,26 @@ test('adresse : aller-retour, seulement ce qui diffère du défaut, dans l\'ordr
   assert.deepEqual(depuisAdresse(MOTEUR, 'lieu=domicile&actes=ecg%2Cfrottis'), { lieu: 'domicile', actes: ['ecg', 'frottis'] });
 });
 
+test('adresse : le jour s\'écrit quand il n\'est pas celui que la date donne, la date du jour ne s\'écrit pas', () => {
+  // Dimanche 20 décembre 2026 avec « du lundi au vendredi » : le jour s'écrit, même au défaut, et se relit.
+  assert.equal(versAdresse(MOTEUR, { dateActe: '2026-12-20', jour: 'ouvre' }), '?dateActe=2026-12-20&jour=ouvre');
+  assert.deepEqual(depuisAdresse(MOTEUR, '?jour=ouvre&dateActe=2026-12-20'), { dateActe: '2026-12-20', jour: 'ouvre' });
+  assert.deepEqual(coter(BASE_MOTEUR, depuisAdresse(MOTEUR, '?jour=ouvre&dateActe=2026-12-20')).lignes.map((l) => l.code), ['G']);
+  // Le jour que la date donne ne s'écrit pas : le lien le retrouve par sa date.
+  assert.equal(versAdresse(MOTEUR, { dateActe: '2026-12-20', jour: 'dimanche-ferie' }), '?dateActe=2026-12-20');
+  assert.equal(versAdresse(MOTEUR, { dateActe: '2026-12-19', jour: 'samedi-matin' }), '?dateActe=2026-12-19');
+  assert.equal(versAdresse(MOTEUR, { dateActe: '2026-12-19', jour: 'samedi-aprem' }), '?dateActe=2026-12-19&jour=samedi-aprem');
+  // Un dimanche sans réponse au jour : c'est le défaut (« du lundi au vendredi ») qui part.
+  assert.equal(versAdresse(MOTEUR, { dateActe: '2026-12-20' }), '?dateActe=2026-12-20&jour=ouvre');
+  // La date du jour ne s'écrit pas (un rechargement n'est pas un lien) ; le jour suit alors la règle du défaut.
+  assert.equal(versAdresse(MOTEUR, { dateActe: '2026-12-14', age: '0-5' }, '2026-12-14'), '?age=0-5');
+  assert.equal(versAdresse(MOTEUR, { dateActe: '2026-12-14', jour: 'ouvre' }, '2026-12-14'), '');
+  assert.equal(versAdresse(MOTEUR, { dateActe: '2026-12-13', jour: 'dimanche-ferie' }, '2026-12-13'), '?jour=dimanche-ferie');
+  assert.equal(versAdresse(MOTEUR, { dateActe: '2026-12-13', jour: 'ouvre' }, '2026-12-14'), '?dateActe=2026-12-13&jour=ouvre');
+  // Le jour seul, au défaut, se relit aussi (rien d'autre que `jour` ne se relit à son défaut).
+  assert.deepEqual(depuisAdresse(MOTEUR, '?jour=ouvre&lieu=cabinet'), { jour: 'ouvre' });
+});
+
 test('adresse : tout ce qui n\'est pas une réponse valide est ignoré, rien n\'ajoute d\'argent', () => {
   assert.deepEqual(depuisAdresse(MOTEUR, '?age=99&actes=ecg,inconnu&dateActe=2026-02-30'), { actes: ['ecg'] });
   assert.deepEqual(depuisAdresse(MOTEUR, ''), {});

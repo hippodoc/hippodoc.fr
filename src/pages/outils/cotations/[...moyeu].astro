@@ -11,7 +11,8 @@
  * L'adresse du moyeu porte les réponses (un cas envoyé à un confrère). Le HTML du build montre les
  * réponses par défaut (G) : quand l'adresse porte des réponses, le petit script en ligne qui suit l'îlot
  * pose `data-lien` sur son hôte avant le premier affichage, et cotations.css montre « Lecture de ton
- * lien… » à la place du résultat jusqu'à l'hydratation (jamais une mauvaise réponse le temps du chargement).
+ * lien… » à la place du résultat jusqu'à l'hydratation (jamais une mauvaise réponse le temps du chargement),
+ * 8 s au plus : un îlot qui ne s'hydrate pas laisse reparaître le résultat du build.
  */
 import '@/styles/cotations.css';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -60,7 +61,14 @@ const idsDesQuestions = JSON.stringify((moteur as { questions: { id: string }[] 
           (function () {
             var p = new URLSearchParams(location.search);
             var ids = JSON.parse(idsDesQuestions);
-            for (var i = 0; i < ids.length; i++) if (p.has(ids[i])) return document.getElementById('co-hote').setAttribute('data-lien', '');
+            var hote = document.getElementById('co-hote');
+            for (var i = 0; i < ids.length; i++) {
+              if (p.has(ids[i])) {
+                hote.setAttribute('data-lien', '');
+                // L'îlot ne s'hydrate pas en 8 s (script bloqué, réseau perdu) : le résultat du build reparaît.
+                return setTimeout(function () { hote.removeAttribute('data-lien'); }, 8000);
+              }
+            }
           })();
         </script>
       </div>
