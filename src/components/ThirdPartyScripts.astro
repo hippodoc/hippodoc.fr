@@ -197,6 +197,12 @@
     var DENIED = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' };
     if (consent() === 'accepted') gtag('consent', 'update', GRANTED);
 
+    /* L'assistant des cotations écrit les réponses (âge, relation au patient) dans l'adresse : ni GA4 ni
+       le pixel Meta ne s'y chargent (tous deux peuvent lire l'adresse eux-mêmes, sans `scrub`). */
+    function horsMesure() {
+      return /^\/outils\/cotations(\/|$)/.test(location.pathname);
+    }
+
     function inject(src, cb) {
       var s = document.createElement('script');
       s.async = true; s.src = src;
@@ -207,8 +213,7 @@
     var pixelLoaded = false;
     function loadPixel() {
       if (pixelLoaded || consent() !== 'accepted') return;
-      /* Le pixel lit l'adresse lui-même (sans `scrub`) : jamais sur l'assistant des cotations. */
-      if (/^\/outils\/cotations(\/|$)/.test(window.location.pathname)) return;
+      if (horsMesure()) return;
       pixelLoaded = true;
       !(function (f, b, e, v, n, t) {
         if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
@@ -224,6 +229,7 @@
       if (deferredDone) return;
       deferredDone = true;
       /* GA4 : page_view manuel (cookieless ping si consentement refusé/absent) */
+      if (horsMesure()) return;
       inject('https://www.googletagmanager.com/gtag/js?id=' + GA_ID, function () {
         gtag('event', 'page_view', {
           page_path: window.location.pathname,

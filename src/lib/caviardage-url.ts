@@ -62,21 +62,34 @@ export function caviarderUrl(brute: string): string {
   }
 }
 
-/** Propriétés PostHog qui portent une URL complète. */
-const PROPRIETES_URL = ['$current_url', '$referrer', '$initial_current_url', '$initial_referrer'];
-
 type Proprietes = Record<string, unknown>;
 
-function caviarderProprietes(props: Proprietes | undefined): void {
-  if (!props) return;
-  for (const cle of PROPRIETES_URL) {
-    const v = props[cle];
-    if (typeof v === 'string') props[cle] = caviarderUrl(v);
+/** Une chaîne qui est une adresse http(s) complète. */
+function estAdresse(v: string): boolean {
+  if (!/^https?:\/\//i.test(v)) return false;
+  try {
+    new URL(v);
+    return true;
+  } catch {
+    return false;
   }
 }
 
 /**
- * `before_send` de PostHog : caviarde les URL de l'événement, y compris dans
+ * Toute propriété dont la valeur est une adresse http(s) passe par `caviarderUrl`, quel que soit son nom :
+ * posthog-js en ajoute que nulle liste ne suit (`$session_entry_url`, `$session_entry_referrer`… :
+ * « $session_entry_ » + la clé), et une session commencée sur un lien des cotations les enverrait avec
+ * chaque événement, sur chaque page (ronde 2 de la tâche 5 des cotations).
+ */
+function caviarderProprietes(props: Proprietes | undefined): void {
+  if (!props) return;
+  for (const [cle, v] of Object.entries(props)) {
+    if (typeof v === 'string' && estAdresse(v)) props[cle] = caviarderUrl(v);
+  }
+}
+
+/**
+ * `before_send` de PostHog : caviarde toutes les adresses de l'événement, y compris dans
  * `$set` / `$set_once` (propriétés de personne). Ne rejette jamais l'événement.
  */
 export function caviarderEvenement<T extends { properties?: Proprietes; $set?: Proprietes; $set_once?: Proprietes } | null>(
