@@ -1,6 +1,6 @@
 # Cotations, plan 2 : les décisions prises en cours de route
 
-Recopiées telles quelles du journal du chantier (en anglais), dans l'ordre où elles ont été prises. Chacune dit ce qui a été décidé, pourquoi, et ce que cela coûte si c'est faux. Les décisions qui changent ce que voit le médecin sont aussi en français dans MIGRATION.md § 9.iu.
+Recopiées telles quelles du journal du chantier (en anglais), dans l'ordre où elles ont été prises. Chacune dit ce qui a été décidé, pourquoi, et ce que cela coûte si c'est faux. Les décisions qui changent ce que voit le médecin sont aussi en français dans MIGRATION.md § 9.iv.
 
 Rulings:
 - Ruling: breadcrumbs of existing tools move « une semaine après le lancement » (spec § 8) → plan 3, though CLAUDE.md (outils) says « à ce moment-là » — the spec is the later, specific decision — cost: none before launch.

@@ -39,7 +39,7 @@ brut, JSON-LD parsable. Le lancer avant tout commit qui touche aux pages.
   § 9.t), le script inline de tête de `BaseLayout.astro` (jetons de connexion Supabase
   renvoyés vers l'app — MIGRATION.md § 9.ea ; à garder en premier dans `<head>`), l'îlot
   des cotations, le script inline du moyeu `/outils/cotations` (après l'îlot : pose `data-lien`
-  sur `#co-hote` quand le lien reçu porte une réponse, retiré après 8 s — MIGRATION.md § 9.iu) et
+  sur `#co-hote` quand le lien reçu porte une réponse, retiré après 8 s — MIGRATION.md § 9.iv) et
   le script inline de tête des pages des cotations (`SCRIPT_DU_LIEN`, créneau « head », après celui
   de Supabase : garde la requête dans `window.__cotationsLien` et remet l'adresse nue), et la
   recherche de `/blog` (script de page ~1 Ko ; module `src/lib/blog-search.ts` et index
@@ -455,7 +455,9 @@ chaque page a son entrée dans `PARTAGE_PAGES` (`src/lib/partage-pages.ts` : pas
 de la page, fond selon le propos, pose qui le dit, jamais retournée), image fabriquée à la
 construction par le générateur des articles ; l'accueil a un fichier rendu avec le gabarit
 « bannière » du skill de la DA (`public/partage/accueil-<empreinte>.jpg`). Une nouvelle page s'y
-ajoute : `verify-site.mjs` (« 4 octodecies ») échoue sinon. Planche à regarder avant de pousser :
+ajoute : `verify-site.mjs` (« 4 octodecies ») échoue sinon. Une page qui parle du produit lui-même (`/tarifs`, `/essai`, `/ig`, `/comparatif`)
+porte `appareils: true` : le Mac et l'iPhone de l'application à la place de la mascotte (§ 9.iu) ; jamais
+un outil gratuit ni un article. Retoucher `image-partage.mjs` change l'adresse de toutes les images. Planche à regarder avant de pousser :
 `node scripts/apercu-partage.mjs`. Constantes partagées (URLs, tarifs, schémas Organization/SoftwareApplication,
 PRODUCT_DEFINITION réutilisée mot pour mot) : `src/lib/site.ts`.
 **Fil d'Ariane** (§ 9.in) : dans tout `BreadcrumbList`, « Accueil » est `SITE_URL`, la canonique de
@@ -560,15 +562,15 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   la page, jamais celle d'un build ; le changement de l'en-tête ne touche le `lastmod` d'aucune
   page.
 
-## Les cotations (§ 9.ir, § 9.iu)
+## Les cotations (§ 9.ir, § 9.iv)
 
 L'outil de cotations de médecine générale (conception : `docs/superpowers/specs/2026-12-07-cotations-design.md`).
 Plan 1 (§ 9.ir, `docs/superpowers/plans/2026-12-07-cotations-base.md`) : la base sourcée et le moteur. Plan 2
-(§ 9.iu, `docs/superpowers/plans/2026-12-13-cotations-assistant.md`) : l'assistant « Ma consultation », le
+(§ 9.iv, `docs/superpowers/plans/2026-12-13-cotations-assistant.md`) : l'assistant « Ma consultation », le
 moyeu `/outils/cotations` et six pages d'actes, construits mais pas publiés. Plan 3 : menu (pas avant le
 6 janvier 2027), fils d'Ariane des outils existants (une semaine après le lancement), liens des articles.
 **Aucune page publiée n'importe ni n'affiche `src/data/cotations/` avant que le propriétaire ait validé les
-56 cas courants (arrêt B, feuille `docs/cotations/validation-cas-courants.html`) et que MIGRATION.md § 9.iu le
+56 cas courants (arrêt B, feuille `docs/cotations/validation-cas-courants.html`) et que MIGRATION.md § 9.iv le
 note** (sa liste « Ce qui reste au propriétaire » se fait avant). La garde (plan 2, tâche 2 ; relecture
 finale, I4) : `etatDePublication()` (`src/lib/cotations/publication.ts`) rend `fermee`, `apercu` ou `publiee`.
 Deux conditions distinctes pour publier : la VALIDATION (chaque cas `courant` de `outils/cotations/cas/` a
@@ -580,8 +582,8 @@ ajoute, on n'en retire jamais ; le nombre ne se baisse pas, et se relève à la 
 build les appelle (`getStaticPaths` des pages, `astro.config.mjs`, `outils.ts`, `partage-pages.ts`,
 `llms.txt.ts`), jamais l'îlot. **Marche à suivre pour publier** : 1. le propriétaire valide les 56 cas
 courants (feuille, `valideParMedecin.le`) ; 2. il relit la liste « Ce qui reste au propriétaire » de
-MIGRATION.md § 9.iu ; 3. il pose la date dans `PUBLICATION_COTATIONS` (le jour de la mise en ligne ; une
-date à venir garde tout fermé jusqu'au premier build de ce jour-là) et la note en § 9.iu. Astro met l'îlot en
+MIGRATION.md § 9.iv ; 3. il pose la date dans `PUBLICATION_COTATIONS` (le jour de la mise en ligne ; une
+date à venir garde tout fermé jusqu'au premier build de ce jour-là) et la note en § 9.iv. Astro met l'îlot en
 paquet même quand aucune page ne se construit : garde fermée, le greffon de Vite `gardeDeLaBase(publiees)`
 (`astro.config.mjs`, `vite.plugins`) sert à l'import de `moteur.json` une base vide et de `releves.json` `{}` ;
 il en sort une feuille orpheline sans donnée, attendue (`lien.*.css` depuis la relecture finale : Vite la nomme d'après un module partagé des deux pages ; `Assistant.*.css` avant). `COTATIONS_APERCU=1`
@@ -1268,7 +1270,7 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
 - **PostHog** (`src/components/PostHog.astro`) : clé projet
   `phc_x3JYWa7EjhuuwVVBLyks74ud58ZmUppaC666QkmTUXox`, proxy first-party
   `https://t.hippodoc.fr`, persistance `memory` → `localStorage+cookie` après consentement.
-- **Cotations** (§ 9.iu) : sous `/outils/cotations`, l'adresse porte les réponses du médecin (âge,
+- **Cotations** (§ 9.iv) : sous `/outils/cotations`, l'adresse porte les réponses du médecin (âge,
   relation). `caviarderEvenement` (`src/lib/caviardage-url.ts`, `before_send`) passe par `caviarderUrl`
   TOUTE propriété dont la valeur est une adresse http(s) (premier niveau, `$set`, `$set_once` ;
   `$session_entry_*` compris) : requête et fragment coupés sous `/outils/cotations`, jetons de connexion

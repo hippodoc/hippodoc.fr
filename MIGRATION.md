@@ -17692,7 +17692,24 @@ iMessage) montre l'application, pour faire « premium et pro ».
 - Vignette carrée de WhatsApp (découpe au milieu) : « la tête … eau » et le Mac, comme avant
   « la tête … eau » et la moitié de la mascotte.
 
-### 9.iu Cotations : l'assistant « Ma consultation », le moyeu et six pages d'actes, construits mais pas en ligne (13 décembre 2026)
+### 9.iu Les pages du produit partagent l'application, comme l'accueil (13 décembre 2026)
+
+Suite de § 9.it, demande du propriétaire (« pareil pour les autres pages, si nécessaire »).
+
+- Le générateur des images de partage (`src/lib/image-partage.mjs`) reçoit l'option `appareils` :
+  le Mac (tableau de bord) et l'iPhone (cotisations) de l'accueil (`src/assets/accueil/appareil-*.png`,
+  lus par chemin, ombre dans l'image) à la place de la mascotte, devant le halo, sortant des vagues.
+  Mêmes pastille, titre, marque et fond ; le titre garde sa colonne à gauche des écrans.
+- Pris : `/tarifs`, `/essai`, `/ig` et `/comparatif`, les pages qui parlent du produit lui-même
+  (son prix, son essai, le lien de la bio, la comparaison avec les autres logiciels).
+- Gardent leur mascotte, par choix : les outils gratuits (simulateur, guide des déclarations,
+  calculette, licence, guide PDF, `/outils`), le blog et ses thèmes, les articles, `/faq`,
+  `/qui-sommes-nous` et les pages légales : leur image dit leur sujet, pas le logiciel.
+- Le code du générateur faisant partie de l'empreinte, l'adresse de TOUTES les images de partage
+  change une fois (pages et articles) ; hors des quatre pages, leurs pixels ne changent pas.
+- Vérifié : `verify-site.mjs` (114 pages, chacune son image, 1 200 × 630, moins de 300 Ko).
+
+### 9.iv Cotations : l'assistant « Ma consultation », le moyeu et six pages d'actes, construits mais pas en ligne (13 décembre 2026)
 
 Deuxième des trois plans de l'outil de cotations de médecine générale (le premier : § 9.ir ; conception :
 `docs/superpowers/specs/2026-12-07-cotations-design.md`, plan : `docs/superpowers/plans/2026-12-13-cotations-assistant.md`).

@@ -1,9 +1,9 @@
 /**
- * Cotations (MIGRATION.md § 9.ir, § 9.iu ; plan 2, tâche 2 et relecture finale) : la garde de publication
+ * Cotations (MIGRATION.md § 9.ir, § 9.iv ; plan 2, tâche 2 et relecture finale) : la garde de publication
  * (arrêt B). Deux conditions, distinctes : la VALIDATION (le propriétaire a validé les cas courants,
  * `outils/cotations/cas/*.json`, `courant: true`, `valideParMedecin: { le: 'AAAA-MM-JJ' }`, feuille
  * `docs/cotations/validation-cas-courants.html`) et la PUBLICATION (`PUBLICATION_COTATIONS`, une date que le
- * propriétaire pose quand il a relu la liste « Ce qui reste au propriétaire » de § 9.iu ; `null` tant qu'il
+ * propriétaire pose quand il a relu la liste « Ce qui reste au propriétaire » de § 9.iv ; `null` tant qu'il
  * ne l'a pas fait). Les pages se publient (construites, indexées, au sitemap) seulement quand les deux sont là
  * et que la date est atteinte le jour de la construction (`DATE_DU_RENDU`).
  *
@@ -27,7 +27,7 @@ export const DOSSIER_DES_CAS = join(process.cwd(), 'outils/cotations/cas');
 
 /**
  * La date de publication des cotations (« AAAA-MM-JJ »), que le propriétaire pose quand les 56 cas courants
- * sont validés et qu'il a relu la liste de § 9.iu (CLAUDE.md, « Les cotations ») ; `null` : pas de
+ * sont validés et qu'il a relu la liste de § 9.iv (CLAUDE.md, « Les cotations ») ; `null` : pas de
  * publication. Une date à venir garde les pages fermées jusqu'à ce jour-là (date de la construction).
  */
 export const PUBLICATION_COTATIONS: string | null = null;
