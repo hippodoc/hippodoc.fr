@@ -17495,12 +17495,13 @@ pèse 3,7 Mo en clair, 164 Ko compressée : le plan 2 mesurera ce que coûte l'�
 
 **La validation.** Aucun humain n'a encore relu la base. Chaque famille de fiches a été relue par des
 sessions de relecture automatique (Claude) spécialisées en facturation (montants, pages, combinaisons),
-chaque point corrigé avant la famille suivante. Les 52 cas courants de la tâche 6 (56 aujourd'hui) ont été
+chaque point corrigé avant la famille suivante. Les 52 cas courants de la tâche 6 (sur les 56 d'aujourd'hui) ont été
 relus par une autre de ces sessions, neuve : rien de faux, aucun indu dans ces cas (codes et montants de
 mars 2026 conformes aux textes). La base, elle, en avait deux, trouvés par la relecture de la tâche 7 et
 corrigés (commit b4cd7d6) : la SNP et la SHE du SAS posées sur une consultation complexe ou très complexe
 (CCP, COE, MPH ; aussi IMT, VL, VSP), que la NGAP exclut (p. 26 et p. 80) ; et le cumul de la spirométrie
-avec la consultation avant 26 ans, que seul le dépistage de la BPCO à partir de 26 ans permet. Restent à
+avec la consultation chez un patient de moins de 26 ans, alors que le texte ne l'ouvre qu'au dépistage de
+la BPCO après 40 ans (LAP p. 22). Restent à
 venir : la relecture finale de toute la branche, et la validation des 56 cas courants par le propriétaire
 (la feuille `docs/cotations/validation-cas-courants.html`, arrêt B), **en attente** : ses réponses ne sont
 pas arrivées ; un désaccord se réglera sur le texte, puis dans les fiches et les cas.
@@ -17569,8 +17570,10 @@ présents inchangés, valeurs prévues échues, date de vérification de moins d
 fiches ; en mai et juin, le rappel du comité d'alerte), et inscrit son passage au journal
 `outils/cotations/sources/controles.json`. Rien de nouveau : une pull request « Cotations : contrôle du
 <date> », que le propriétaire fusionne, et deux lignes de compte rendu. Du nouveau : rien n'est changé seul ; on lui dit
-quoi et quels documents d'ameli télécharger. La date de vérification de la base est la plus récente des
-dates des relevés et des contrôles : un mois sans nouvelle la relève. Premier contrôle, le 13 décembre
+quoi et quels documents d'ameli télécharger. Chaque entrée dit si la base est à jour (`baseAJour`) : la date de
+vérification de la base est la plus récente des dates des relevés et des contrôles sans nouvelle (base
+réassemblée) ; un mois sans nouvelle la relève, un contrôle qui trouve du nouveau ou un écart ne la bouge
+pas, puisque la base ne reflète pas encore ce qu'il a vu. Premier contrôle, le 13 décembre
 2026 : Journal officiel lu du 7 au 13 décembre, rien de nouveau ; base vérifiée le 13 décembre 2026.
 
 **Les contrôles** : `npm run test:cotations` (à chaque changement), `npm run test:cotations:lourd` (quand

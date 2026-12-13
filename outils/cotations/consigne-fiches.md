@@ -345,8 +345,9 @@ fichier, à l'octet près. `verifieLe` est la plus récente des dates de relevé
 relevés que la base cite et des dates (`le`) des contrôles du journal `sources/controles.json`
 (tâche 8, 13 décembre 2026 ; avant, les relevés seuls) : un contrôle mensuel qui ne trouve rien la
 relève sans écrire de relevé. Le journal est facultatif (un dossier d'essai peut ne pas en avoir) ;
-une entrée par session de contrôle, `{ le, journalOfficielJusquAu, resultat }`, dans l'ordre
-chronologique (voir `controle-mensuel.md`).
+une entrée par session de contrôle, `{ le, journalOfficielJusquAu, resultat, baseAJour }`, dans l'ordre
+chronologique (voir `controle-mensuel.md`) ; seules les entrées à `baseAJour: true` (contrôle sans
+nouvelle, base réassemblée) relèvent la date, une entrée à `false` (du nouveau, un écart) ne la bouge pas.
 
 ## Les commandes
 
@@ -420,7 +421,7 @@ produit ce refus et lui seul (`test/assembler.test.mjs`).
 | Mot interdit | `mot interdit « Pense à ajouter » dans raison` | `mauvais-mot-interdit` |
 | Code sans tarif cité ailleurs qu'en « Ne pas ajouter » | `code sans tarif « ZZZZ903 » (code) : il ne se cite que dans une règle « ne-pas-ajouter »` (aussi `garde`, `retire`, `condition « ligne »`) | `mauvais-sans-tarif-ajoute` (les autres : dans le test de `bon-sans-tarif`, accepté) |
 | Règle non exercée | `aucun cas ne la rend vraie (cas positif)` ; `aucun cas ne la rend fausse en répondant à « … » (cas négatif)` ; `aucun cas ne l'exerce (ni positif ni négatif)` ; règle à quantité : `aucun cas ne fait sortir sa ligne, avec une quantité positive (cas positif)`, `aucun cas ne la laisse sans ligne (cas négatif) : … quantité nulle ou négative en répondant à « distance »` | `mauvais-sans-cas-positif`, `mauvais-sans-cas-negatif`, `mauvais-negatif-cache` (la seule réponse qui la rendrait fausse est cachée par le moteur), `mauvais-non-exercee`, `mauvais-quantite-sans-cas-positif` (2 km : condition vraie, quantité nulle), `mauvais-quantite-sans-cas-negatif` |
-| Journal des contrôles (`sources/controles.json`) mal formé | `le journal des contrôles doit être une liste de { le, journalOfficielJusquAu, resultat }` (sans autre endroit) ; `resultat manque`, `le doit être une date AAAA-MM-JJ`, `champ inconnu « note »`, `doit être un objet` (endroit : `contrôle « 2026-12-10 » (sources/controles.json)`, ou son rang) | `mauvais-controle-mal-forme` (les autres : `VARIANTES`) |
+| Journal des contrôles (`sources/controles.json`) mal formé | `le journal des contrôles doit être une liste de { le, journalOfficielJusquAu, resultat, baseAJour }` (sans autre endroit) ; `resultat manque`, `baseAJour manque`, `baseAJour doit être true ou false`, `le doit être une date AAAA-MM-JJ`, `champ inconnu « note »`, `doit être un objet` (endroit : `contrôle « 2026-12-10 » (sources/controles.json)`, ou son rang) | `mauvais-controle-mal-forme` (les autres : `VARIANTES`) |
 | Contrôle daté d'avance | `le 2026-12-20 est après aujourd'hui (2026-12-13) : un contrôle ne se date pas d'avance` (« aujourd'hui » : la date du jour à Paris, ou l'option `aujourdhui` de `assembler()`, que `controle-sources.mjs` fixe à sa date `--le`) | `mauvais-controle-futur` |
 | Journal officiel lu au-delà du jour du contrôle | `journalOfficielJusquAu (2026-12-11) après le jour du contrôle (2026-12-10) : le Journal officiel ne se lit pas d'avance` | `mauvais-controle-jo-apres` |
 | Contrôles hors de l'ordre chronologique | `hors de l'ordre chronologique (il suit le contrôle du 2026-12-10)` (deux contrôles le même jour passent) | `mauvais-controle-ordre` |

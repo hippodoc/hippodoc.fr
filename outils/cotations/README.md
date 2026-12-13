@@ -37,9 +37,10 @@ documents (sources/)  →  relevés mot pour mot (releves/)  →  fiches (fiches
    arrêtés), lance `node outils/cotations/controle-sources.mjs` (local : documents présents inchangés,
    valeurs prévues échues, date de vérification de moins de 36 jours, base à jour des fiches) et
    inscrit son passage au journal des contrôles, `sources/controles.json` (`{ le,
-   journalOfficielJusquAu, resultat }`). La date de vérification de la base (`verifieLe`) est la plus
-   récente des dates des relevés cités et des contrôles du journal : un contrôle sans nouvelle la
-   relève.
+   journalOfficielJusquAu, resultat, baseAJour }`). La date de vérification de la base (`verifieLe`) est
+   la plus récente des dates des relevés cités et des contrôles du journal à `baseAJour: true` : un
+   contrôle sans nouvelle (base réassemblée) la relève ; un contrôle qui trouve du nouveau ou un écart
+   s'inscrit à `baseAJour: false` et ne la bouge pas.
 
 Jamais une valeur écrite à la main, tirée de la mémoire, d'une habitude, de l'ancien guide de
 l'application (`roshangbd/hippodocfinary`, `src/data/cotations/` : liste de contrôle seulement) ou

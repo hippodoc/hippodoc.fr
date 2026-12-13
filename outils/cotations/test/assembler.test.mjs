@@ -330,11 +330,13 @@ const VARIANTES = [
   ['cas : code inconnu dans « Ne pas ajouter »', (d) => modifier(d, 'cas/cas.json', (c) => (c[1].attendu.nePasAjouter = ['M1', 'Q9'])), 'cotations : cas « domicile-enfant-remplace-deux-actes », attendu (cas/cas.json) : code inconnu « Q9 » (nePasAjouter)', { sansCas: false }],
   ['fichier de cas qui n\'est pas une liste', (d) => writeFileSync(join(d, 'cas/zz.json'), '{}'), 'cotations : cas/zz.json : doit être une liste de cas', { sansCas: false }],
   // Tâche 8 : le journal des contrôles.
-  ['journal des contrôles qui n\'est pas une liste', (d) => writeFileSync(join(d, JC), '{}'), `cotations : ${JC} : le journal des contrôles doit être une liste de { le, journalOfficielJusquAu, resultat }`],
+  ['journal des contrôles qui n\'est pas une liste', (d) => writeFileSync(join(d, JC), '{}'), `cotations : ${JC} : le journal des contrôles doit être une liste de { le, journalOfficielJusquAu, resultat, baseAJour }`],
   ['contrôle qui n\'est pas un objet', (d) => modifier(d, JC, (j) => j.push('2026-12-11')), `cotations : contrôle 3 (${JC}) : doit être un objet`],
   ['contrôle au champ inconnu', (d) => modifier(d, JC, (j) => (j[1].note = 'x')), `cotations : contrôle « 2026-12-10 » (${JC}) : champ inconnu « note »`],
   ['contrôle à la date mal écrite', (d) => modifier(d, JC, (j) => (j[1].le = '10/12/2026')), `cotations : contrôle « 10/12/2026 » (${JC}) : le doit être une date AAAA-MM-JJ`],
   ['contrôle au résultat vide', (d) => modifier(d, JC, (j) => (j[1].resultat = '')), `cotations : contrôle « 2026-12-10 » (${JC}) : resultat doit être un texte non vide`],
+  ['contrôle sans baseAJour', (d) => modifier(d, JC, (j) => delete j[1].baseAJour), `cotations : contrôle « 2026-12-10 » (${JC}) : baseAJour manque`],
+  ['contrôle à baseAJour qui n\'est pas oui ou non', (d) => modifier(d, JC, (j) => (j[1].baseAJour = 'oui')), `cotations : contrôle « 2026-12-10 » (${JC}) : baseAJour doit être true ou false`],
   ['journal des contrôles illisible', (d) => writeFileSync(join(d, JC), '[{'), /^cotations : sources\/controles\.json : JSON illisible \(.+\)$/],
   // Tâche 4b.
   ['bornes sur une question oui-non', (d) => writeFileSync(join(d, F), JSON.stringify({ questions: [{ id: 'urgence', libelle: 'Urgence ?', type: 'oui-non', min: 0, defaut: false, sources: [] }] })), `cotations : question « urgence » (${F}) : min ne sert pas à une question « oui-non »`],
@@ -768,10 +770,17 @@ test('journal des contrôles : la date de vérification suit le plus récent des
   assert.equal(assembler({ dossier: sans, sansCas: true }).base.verifieLe, '2026-12-07');
   // Un journal plus ancien que les relevés ne recule pas la date ; un journal vide n'y change rien.
   const ancien = dossier();
-  writeFileSync(join(ancien, JC), JSON.stringify([{ le: '2026-12-01', journalOfficielJusquAu: '2026-11-30', resultat: 'rien de nouveau' }]));
+  writeFileSync(join(ancien, JC), JSON.stringify([{ le: '2026-12-01', journalOfficielJusquAu: '2026-11-30', resultat: 'rien de nouveau', baseAJour: true }]));
   assert.equal(assembler({ dossier: ancien, sansCas: true }).base.verifieLe, '2026-12-07');
   writeFileSync(join(ancien, JC), '[]');
   assert.equal(assembler({ dossier: ancien, sansCas: true }).base.verifieLe, '2026-12-07');
+  // Un contrôle qui a trouvé du nouveau, ou un écart (`baseAJour` à false), ne relève pas la date : la base
+  // ne reflète pas encore ce qu'il a vu.
+  const nouveau = dossier();
+  modifier(nouveau, JC, (j) => j.push({ le: '2026-12-12', journalOfficielJusquAu: '2026-12-12', resultat: 'une décision de l\'UNCAM : documents demandés', baseAJour: false }));
+  const avecNouveau = assembler({ dossier: nouveau, sansCas: true });
+  assert.deepEqual(avecNouveau.erreurs, []);
+  assert.equal(avecNouveau.base.verifieLe, '2026-12-10');
   // Deux contrôles le même jour : acceptés (l'ordre chronologique n'exige pas deux jours différents).
   const meme = dossier();
   modifier(meme, JC, (j) => j.push({ ...j[1], resultat: 'rien de nouveau (second passage)' }));
@@ -781,7 +790,7 @@ test('journal des contrôles : la date de vérification suit le plus récent des
 test("journal des contrôles : sans date donnée, « aujourd'hui » est l'horloge, à Paris", () => {
   const d = dossier();
   const demain = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date(Date.now() + 2 * 86400000));
-  modifier(d, JC, (j) => j.push({ le: demain, journalOfficielJusquAu: demain, resultat: 'rien de nouveau' }));
+  modifier(d, JC, (j) => j.push({ le: demain, journalOfficielJusquAu: demain, resultat: 'rien de nouveau', baseAJour: true }));
   const { erreurs } = assembler({ dossier: d, sansCas: true });
   assert.equal(erreurs.length, 1, erreurs.join('\n'));
   assert.match(erreurs[0], /un contrôle ne se date pas d'avance$/);

@@ -6,10 +6,14 @@ et, s'il n'y a rien, relève la date de vérification de la base. Elle ne change
 Méthode de la base : `README.md` ; MIGRATION.md § 9.ir ; CLAUDE.md, « Les cotations ».
 
 Le journal des contrôles est `sources/controles.json` (une entrée par session, dans l'ordre :
-`{ "le": "AAAA-MM-JJ", "journalOfficielJusquAu": "AAAA-MM-JJ", "resultat": "…" }`). L'assembleur le lit :
-la date de vérification de la base (`verifieLe`) est la plus récente des dates des relevés et des
-contrôles. Il refuse une entrée mal formée, datée d'avance, un Journal officiel lu au-delà du jour du
-contrôle, des entrées hors de l'ordre.
+`{ "le": "AAAA-MM-JJ", "journalOfficielJusquAu": "AAAA-MM-JJ", "resultat": "…", "baseAJour": true }`).
+`baseAJour` est exigé : `true` quand le contrôle n'a rien trouvé et que la base est réassemblée (§ 4),
+`false` quand il a trouvé du nouveau ou un écart (§ 3 bis, § 5 : la base ne reflète pas encore ce qu'il a
+vu). L'assembleur le lit : la date de vérification de la base (`verifieLe`) est la plus récente des dates
+des relevés et des contrôles à `baseAJour: true` ; un contrôle à `false` ne la bouge pas, et la base n'a
+pas à être réassemblée (elle reste celle que donnent les fiches : pas de fausse alerte le mois suivant).
+Il refuse une entrée mal formée (dont `baseAJour` absent ou qui n'est ni `true` ni `false`), datée
+d'avance, un Journal officiel lu au-delà du jour du contrôle, des entrées hors de l'ordre.
 
 ## 1. Lire le Journal officiel depuis le dernier contrôle
 
@@ -130,7 +134,8 @@ Un écart : § 3 bis.
 ## 3 bis. Quand `controle-sources.mjs` signale un écart (code 1)
 
 Tout écart compte comme « du nouveau » (§ 5), même si le Journal officiel n'a rien publié, sauf le
-dernier cas ci-dessous. La session n'écrit rien d'autre qu'une entrée au journal qui dit l'écart, et le
+dernier cas ci-dessous. La session n'écrit rien d'autre qu'une entrée au journal qui dit l'écart, avec
+`"baseAJour": false` (la base n'est pas touchée ni réassemblée, la date affichée ne bouge pas), et le
 compte rendu au propriétaire :
 
 - **une valeur « prévue » dont la date est passée** : elle ne passe « en vigueur » (ou à une autre date)
@@ -142,7 +147,8 @@ compte rendu au propriétaire :
   entier) ou s'il a été abîmé ;
 - **la base écrite n'est plus celle des fiches, ou l'assembleur refuse les fiches** : quelqu'un a changé
   la base ou les fiches à la main ; le dire, ne rien réassembler ;
-- **« plus de 35 jours » seul** (un contrôle manqué) : continuer au § 4 (entrée au journal, réassembler),
+- **« plus de 35 jours » seul** (un contrôle manqué) : continuer au § 4 (entrée au journal à
+  `"baseAJour": true`, réassembler),
   puis relancer `controle-sources.mjs`, qui doit alors passer ; s'il signale encore quelque chose, c'est
   l'un des cas ci-dessus.
 
@@ -150,8 +156,9 @@ compte rendu au propriétaire :
 
 1. Une entrée au journal : `le` = la date du jour, `journalOfficielJusquAu` = la plus haute date de
    publication (`DATE_PUBLI`) lue (pas plus tard que `le`), `resultat` = « rien de nouveau : » puis ce qui a été lu (les archives, du
-   … au …), et les textes du champ vus et écartés.
-2. `node outils/cotations/assembler.mjs` (la date de vérification suit) puis
+   … au …), et les textes du champ vus et écartés, `baseAJour` = `true`.
+2. `node outils/cotations/assembler.mjs` (la date de vérification suit ; sans ce passage, la base écrite
+   ne serait plus celle que donne le journal, et le contrôle du mois suivant le signalerait) puis
    `node outils/cotations/controle-sources.mjs` et `npm run test:cotations`.
 3. Commit sur une branche `claude/…` (les deux lignes de fin de session), pull request vers `main` au titre
    « Cotations : contrôle du <date> ». Le propriétaire la fusionne.
@@ -164,7 +171,9 @@ Ne rien changer seul. Le compte rendu dit quoi (le texte, sa date, son lien Lég
 s'applique, ce qu'il touche dans la base (codes, règles, cas), et quels documents d'ameli demander au
 propriétaire (ameli refuse les téléchargements automatiques : c'est lui qui les fournit ; d'habitude la
 NGAP et la « CCAM à imprimer » à jour, la page des tarifs, un mémo de facturation). Une entrée au journal
-dit ce qui a été trouvé et ce qui en a été fait (« demandé au propriétaire le … »), sur la même branche.
+dit ce qui a été trouvé et ce qui en a été fait (« demandé au propriétaire le … »), avec
+`"baseAJour": false` : la base n'est pas réassemblée, sa date ne bouge pas (elle ne reflète pas encore ce
+texte). Commit et pull request comme au § 4.
 
 Quand les documents arrivent :
 
@@ -177,7 +186,8 @@ Quand les documents arrivent :
    recopiant le moteur dans le cas ;
 5. `npm run test:cotations:lourd` (22 minutes) ;
 6. relire `LECTURES_RELUES` (`src/lib/cotations/test/controles.ts`) : chaque entrée vaut-elle encore ?
-7. l'entrée au journal, puis la pull request, comme au § 4.
+7. l'entrée au journal (`"baseAJour": true` : la base reflète maintenant les textes lus), réassembler, puis
+   la pull request, comme au § 4.
 
 ## 6. Ce que la session n'a pas le droit de faire
 

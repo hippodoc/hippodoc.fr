@@ -592,9 +592,10 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
 - **Le contrôle mensuel** (le 3, `outils/cotations/controle-mensuel.md`, tâche programmée) : Journal
   officiel lu dans les archives de la DILA depuis le dernier contrôle (l'outil Légifrance de la session ne
   rend pas les décisions de l'UNCAM), `controle-sources.mjs`, une entrée au journal
-  `outils/cotations/sources/controles.json` (`le`, `journalOfficielJusquAu`, `resultat`), pull request
+  `outils/cotations/sources/controles.json` (`le`, `journalOfficielJusquAu`, `resultat`, `baseAJour`), pull request
   « Cotations : contrôle du <date> ». `verifieLe` de la base = la plus récente des dates des relevés et
-  des contrôles ; `controle-sources.mjs` échoue au-delà de 35 jours. Du nouveau : rien n'est changé
+  des contrôles à `baseAJour: true` (sans nouvelle, base réassemblée) ; une entrée à `false` (du nouveau,
+  un écart) ne bouge pas la date et ne demande pas de réassembler ; `controle-sources.mjs` échoue au-delà de 35 jours. Du nouveau : rien n'est changé
   seul, le propriétaire fournit les documents d'ameli (ameli refuse les téléchargements automatiques).
 - **Poids** : `base.ts` fait 3,7 Mo (164 Ko compressé) ; le plan 2 mesure l'îlot avant de la charger.
 

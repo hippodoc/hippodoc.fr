@@ -36,7 +36,8 @@
  *   lit rien (« toujours ») ne demande pas de cas négatif ;
  * - `verifieLe` est la date de relevé la plus récente parmi les relevés que la base cite.
  * Tâche 8 : `verifieLe` est la plus récente des dates des relevés cités et des contrôles du journal
- * (`sources/controles.json`) : un contrôle mensuel qui ne trouve rien la relève sans écrire de relevé.
+ * (`sources/controles.json`) marqués `baseAJour` : un contrôle mensuel qui ne trouve rien la relève sans
+ * écrire de relevé ; un contrôle qui trouve du nouveau ne la relève pas.
  * La base ne dépend toujours pas de la date du jour : seul le refus d'un contrôle daté d'avance la lit.
  * Tâche 4b (question « nombre », condition « plusDe », règle à quantité, « seul l'acte le plus élevé ») :
  * - l'abattement d'une quantité (`moins`) s'écrit en nombre entier dans un relevé de rang 1 à 3 de la
@@ -109,7 +110,7 @@ const CLES = {
   attendu: ['statut', 'lignes', 'total', 'nePasAjouter', 'aVerifier', 'alternatives'],
   alternative: ['lignes', 'total', 'nePasAjouter', 'aVerifier'],
   ligneAttendue: ['code', 'montant'],
-  controle: ['le', 'journalOfficielJusquAu', 'resultat'],
+  controle: ['le', 'journalOfficielJusquAu', 'resultat', 'baseAJour'],
   base: ['verifieLe', 'questions', 'codes', 'regles', 'releves'],
   releve: ['document', 'titreDocument', 'localisation', 'adresse', 'extrait', 'version'],
 };
@@ -694,10 +695,13 @@ export function aujourdhuiAParis(maintenant = new Date()) {
 
 /**
  * Le journal des contrôles mensuels (`sources/controles.json`, tâche 8 ; facultatif : un dossier
- * d'essai peut ne pas en avoir) : une entrée par session, { le, journalOfficielJusquAu, resultat }.
+ * d'essai peut ne pas en avoir) : une entrée par session, { le, journalOfficielJusquAu, resultat,
+ * baseAJour }. `baseAJour` (exigé, oui ou non) : vrai quand le contrôle n'a rien trouvé et que la base a
+ * été réassemblée ; faux quand il a trouvé du nouveau ou un écart (la base ne reflète pas encore ce qu'il
+ * a vu).
  * Refusés : une entrée mal formée, un contrôle daté après `aujourdhui`, un Journal officiel lu
  * au-delà du jour du contrôle, des entrées hors de l'ordre chronologique (deux le même jour passent).
- * Rend les dates `le` des contrôles acceptés.
+ * Rend les dates `le` des contrôles acceptés dont `baseAJour` est vrai : seuls eux relèvent `verifieLe`.
  */
 function lireControles(ctx, aujourdhui) {
   const chemin = 'sources/controles.json';
@@ -705,7 +709,7 @@ function lireControles(ctx, aujourdhui) {
   const { ok, valeur } = ctx.lire(chemin);
   if (!ok) return [];
   if (!Array.isArray(valeur)) {
-    ctx.signaler(`${chemin} : le journal des contrôles doit être une liste de { le, journalOfficielJusquAu, resultat }`);
+    ctx.signaler(`${chemin} : le journal des contrôles doit être une liste de { le, journalOfficielJusquAu, resultat, baseAJour }`);
     return [];
   }
   const dates = [];
@@ -717,13 +721,14 @@ function lireControles(ctx, aujourdhui) {
     bon = ctx.champ(c, 'le', ou, estDate, 'une date AAAA-MM-JJ') && bon;
     bon = ctx.champ(c, 'journalOfficielJusquAu', ou, estDate, 'une date AAAA-MM-JJ') && bon;
     bon = ctx.texte(c, 'resultat', ou) && bon;
+    bon = ctx.champ(c, 'baseAJour', ou, (v) => typeof v === 'boolean', 'true ou false') && bon;
     if (estDate(c.le) && c.le > aujourdhui) bon = ctx.refus(ou, `le ${c.le} est après aujourd'hui (${aujourdhui}) : un contrôle ne se date pas d'avance`);
     if (estDate(c.le) && estDate(c.journalOfficielJusquAu) && c.journalOfficielJusquAu > c.le) {
       bon = ctx.refus(ou, `journalOfficielJusquAu (${c.journalOfficielJusquAu}) après le jour du contrôle (${c.le}) : le Journal officiel ne se lit pas d'avance`);
     }
     if (estDate(c.le) && precedent !== null && c.le < precedent) bon = ctx.refus(ou, `hors de l'ordre chronologique (il suit le contrôle du ${precedent})`);
     if (estDate(c.le)) precedent = precedent === null || c.le > precedent ? c.le : precedent;
-    if (bon) dates.push(c.le);
+    if (bon && c.baseAJour === true) dates.push(c.le);
   });
   return dates;
 }

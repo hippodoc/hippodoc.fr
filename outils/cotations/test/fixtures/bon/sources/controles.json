@@ -2,11 +2,13 @@
   {
     "le": "2026-12-05",
     "journalOfficielJusquAu": "2026-12-04",
-    "resultat": "rien de nouveau"
+    "resultat": "rien de nouveau",
+    "baseAJour": true
   },
   {
     "le": "2026-12-10",
     "journalOfficielJusquAu": "2026-12-10",
-    "resultat": "rien de nouveau"
+    "resultat": "rien de nouveau",
+    "baseAJour": true
   }
 ]
