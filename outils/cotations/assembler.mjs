@@ -1190,14 +1190,7 @@ function construireBase(ctx, { questions, codes }, reglesValides, controles = []
  */
 function lireCas(ctx, questions, codesDeclares) {
   const nouveau = ctx.vus('cas');
-  const ecole = lireDossierDeCas(ctx, 'cas', questions, codesDeclares, nouveau, (c, ou) => {
-    let bon = ctx.inconnus(c, CLES.cas, ou);
-    bon = ctx.texte(c, 'titre', ou) && bon;
-    for (const k of ['courant', 'negatif']) bon = ctx.champ(c, k, ou, (v) => typeof v === 'boolean', 'oui ou non (true, false)') && bon;
-    bon = ctx.champ(c, 'valideParMedecin', ou, (v) => v === null || (estObjet(v) && Object.keys(v).join() === 'le' && estDate(v.le)), 'null ou { le: AAAA-MM-JJ }') && bon;
-    if (sourcesDe(ctx, c, ou, { requises: true, rang4: true }) === null) bon = false;
-    return bon;
-  });
+  const ecole = lireCasDEcole(ctx, questions, codesDeclares, nouveau);
   const chemin = lireDossierDeCas(ctx, 'cas-chemin', questions, codesDeclares, nouveau, (c, ou) => {
     let bon = ctx.inconnus(c, CLES.casChemin, ou);
     bon = ctx.texte(c, 'regle', ou) && bon;
@@ -1206,6 +1199,18 @@ function lireCas(ctx, questions, codesDeclares) {
     return bon;
   });
   return { noms: ecole.noms, cas: ecole.cas, chemin: chemin.cas };
+}
+
+/** Les cas d'école (`cas/`) : leur forme, leurs réponses, leur attendu, leurs sources (voir `lireCas`). */
+function lireCasDEcole(ctx, questions, codesDeclares, nouveau = ctx.vus('cas')) {
+  return lireDossierDeCas(ctx, 'cas', questions, codesDeclares, nouveau, (c, ou) => {
+    let bon = ctx.inconnus(c, CLES.cas, ou);
+    bon = ctx.texte(c, 'titre', ou) && bon;
+    for (const k of ['courant', 'negatif']) bon = ctx.champ(c, k, ou, (v) => typeof v === 'boolean', 'oui ou non (true, false)') && bon;
+    bon = ctx.champ(c, 'valideParMedecin', ou, (v) => v === null || (estObjet(v) && Object.keys(v).join() === 'le' && estDate(v.le)), 'null ou { le: AAAA-MM-JJ }') && bon;
+    if (sourcesDe(ctx, c, ou, { requises: true, rang4: true }) === null) bon = false;
+    return bon;
+  });
 }
 
 /** Les cas d'un dossier (`cas/` ou `cas-chemin/`) : `propres` contrôle les champs qui leur sont propres. */
@@ -1279,6 +1284,10 @@ function attenduBon(ctx, c, ouAttendu, ou, codesDeclares) {
   bon = alternativesBonnes && bon;
   if (alternativesBonnes && Object.hasOwn(a, 'alternatives')) {
     if (a.alternatives.length < 2) bon = ctx.refus(ouAttendu, "alternatives : au moins deux cotations (une seule, c'est le résultat lui-même)");
+    // Plan 2, tâche 1 (consigne-cas.md, « Un cas ») : le moteur écarte une alternative où tout a été retiré.
+    a.alternatives.forEach((x, i) => {
+      if (x.lignes.length === 0) bon = ctx.refus(ouAttendu, `alternatives : la cotation ${i + 1} n'a aucune ligne (une alternative vidée n'est pas une cotation possible)`);
+    });
     if (a.statut !== 'non-couvert' || (a.lignes ?? []).length > 0) {
       bon = ctx.refus(ouAttendu, `alternatives : le statut est ${g('non-couvert')} (deux cotations possibles, aucune ligne en propre)`);
     }
@@ -1326,7 +1335,7 @@ function verifierCouverture(ctx, base, cas, fichierDeRegle) {
     const lues = questionsLues(r.si);
     const quantite = r.type === 'ajout' ? r.quantite : undefined;
     let positif = false;
-    let negatif = !quantite && lues.length === 0 && lignesLues(r.si).length === 0;
+    let negatif = sansNegatifRequis(r);
     for (const joue of joues) {
       const sens = exercice(r, joue);
       if (sens === 'positif') positif = true;
@@ -1343,6 +1352,14 @@ function verifierCouverture(ctx, base, cas, fichierDeRegle) {
       ctx.refus(ou, `aucun cas ne la laisse sans ligne (cas négatif) : ${fausse}${nulle}`);
     }
   }
+}
+
+/**
+ * Une règle qui ne demande pas de cas négatif : sa condition ne lit ni question ni ligne (« toujours »), et elle ne compte pas de
+ * quantité (une règle à quantité demande toujours un cas où sa ligne ne sort pas). Le générateur des cas de chemin l'importe.
+ */
+export function sansNegatifRequis(r) {
+  return !(r.type === 'ajout' && r.quantite) && questionsLues(r.si).length === 0 && lignesLues(r.si).length === 0;
 }
 
 /**
@@ -1382,12 +1399,13 @@ export function exercice(r, { c, effectives, lignes }) {
 /**
  * Assemble le dossier `dossier` (qui contient `sources/index.json`, `releves/`, `fiches/` et `cas/`).
  * `sortie` : le fichier à écrire (`null` : ne rien écrire, c'est `--sec`) ; `sansCas` : ne pas lire
- * les cas, ni contrôler que chaque règle est exercée ; `aujourdhui` (AAAA-MM-JJ, défaut : la date du
+ * les cas, ni contrôler que chaque règle est exercée ; `casDEcole` (avec `sansCas`) : lire et contrôler quand même les cas
+ * d'école seuls, rendus dans `ecole` (le générateur des cas de chemin part d'eux, contrôlés) ; `aujourdhui` (AAAA-MM-JJ, défaut : la date du
  * jour à Paris) : un contrôle du journal daté après lui est refusé. Rend les refus (`erreurs`, messages préfixés
  * « cotations : »), la base quand il n'y en a aucun, et un résumé (nombres de fiches, de questions,
  * de codes, de règles et de cas). Rien n'est écrit quand il y a un refus.
  */
-export function assembler({ dossier, sortie = null, sansCas = false, aujourdhui = aujourdhuiAParis() }) {
+export function assembler({ dossier, sortie = null, sansCas = false, casDEcole = false, aujourdhui = aujourdhuiAParis() }) {
   const ctx = nouveauContexte(dossier);
   lireRegistre(ctx);
   lireReleves(ctx);
@@ -1412,6 +1430,11 @@ export function assembler({ dossier, sortie = null, sansCas = false, aujourdhui 
   verifierPlusEleve(ctx, reglesValides, new Map(fiches.codes.filter((x) => x.valide).map((x) => [x.valeur.code, x.valeur])));
   const base = construireBase(ctx, fiches, reglesValides, controles);
 
+  let ecole;
+  if (sansCas && casDEcole) {
+    ecole = lireCasDEcole(ctx, questions, codesDeclares).cas;
+    resume.cas = ecole.length;
+  }
   if (!sansCas) {
     const { noms, cas, chemin } = lireCas(ctx, questions, codesDeclares);
     resume.cas = cas.length;
@@ -1429,7 +1452,7 @@ export function assembler({ dossier, sortie = null, sansCas = false, aujourdhui 
     mkdirSync(dirname(sortie), { recursive: true });
     writeFileSync(sortie, ecrireBase(base));
   }
-  return { erreurs: ctx.erreurs, base, resume };
+  return { erreurs: ctx.erreurs, base, resume, ...(ecole ? { ecole } : {}) };
 }
 
 /** Le fichier TypeScript de la base : un en-tête, le type, les données. Sans date d'assemblage. */

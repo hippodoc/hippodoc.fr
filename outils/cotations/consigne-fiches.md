@@ -356,6 +356,7 @@ node outils/cotations/assembler.mjs --sans-cas --sec   # contrôle, sans les cas
 node outils/cotations/assembler.mjs --sans-cas         # tâche 5 : écrit la base avant les cas
 node outils/cotations/assembler.mjs                    # dès la tâche 7 : cas d'école et cas de chemin compris
 node outils/cotations/cas-chemin.mjs                   # tâche 7 : réécrit cas-chemin/ (après un changement de fiche)
+node outils/cotations/cas-chemin.mjs --sec             # n'écrit rien ; sortie 1 si cas-chemin/ n'est pas ce qu'il écrirait
 npm run test:cotations                                 # moteur, assembleur, générateur, cas rejoués, contrôles (échantillon)
 npm run test:cotations:lourd                           # les mêmes contrôles en grand (22 minutes sur 4 processeurs)
 node outils/cotations/controle-sources.mjs             # tâche 8 : le contrôle mensuel local (controle-mensuel.md)
@@ -399,7 +400,7 @@ produit ce refus et lui seul (`test/assembler.test.mjs`).
 | Trop de décimales | `montant 47,735 : plus de deux décimales` ; `taux 0,3333333 : plus de six décimales` | `mauvais-decimales-montant`, `mauvais-decimales-taux` |
 | Tarifs qui se chevauchent | `deux tarifs « tous » en vigueur se chevauchent (…)` | `mauvais-tarifs-chevauches` |
 | Code inconnu (règle ; lignes et « Ne pas ajouter » d'un cas, de ses alternatives) | `code inconnu « Q9 » (code)` ; `code inconnu « Q9 » (lignes)` ; `code inconnu « Q9 » (alternatives)` | `mauvais-code-inconnu`, `mauvais-cas-code-inconnu`, `mauvais-cas-alternative-code-inconnu` |
-| Alternatives d'un cas mal écrites | `alternatives doit être une liste de { lignes, total, nePasAjouter, aVerifier } (lignes et total exigés)` ; `alternatives : au moins deux cotations (une seule, c'est le résultat lui-même)` ; `alternatives : le statut est « non-couvert » (deux cotations possibles, aucune ligne en propre)` (endroit : `cas « … », attendu`) | `mauvais-cas-alternative-mal-ecrite`, `mauvais-cas-alternative-une-seule`, `mauvais-cas-alternatives-statut-ok` (et `bon-alternatives`, accepté) |
+| Alternatives d'un cas mal écrites | `alternatives doit être une liste de { lignes, total, nePasAjouter, aVerifier } (lignes et total exigés)` ; `alternatives : au moins deux cotations (une seule, c'est le résultat lui-même)` ; `alternatives : le statut est « non-couvert » (deux cotations possibles, aucune ligne en propre)` ; `alternatives : la cotation 2 n'a aucune ligne (une alternative vidée n'est pas une cotation possible)` (endroit : `cas « … », attendu`) | `mauvais-cas-alternative-mal-ecrite`, `mauvais-cas-alternative-une-seule`, `mauvais-cas-alternatives-statut-ok`, `mauvais-cas-alternative-vide` (et `bon-alternatives`, accepté) |
 | Question non déclarée | `question non déclarée « urgence »` | `mauvais-question-non-declaree` |
 | Condition mal écrite | `condition mal écrite : {…}` | `mauvais-condition` |
 | Valeur impossible (condition, réponse d'un cas) | `valeur impossible pour la question « lieu » : {…}` ; `… : "domicil"` ; `… « distance » : 301` | `mauvais-valeur-condition`, `mauvais-cas-valeur-impossible`, `mauvais-cas-nombre-hors-bornes` |

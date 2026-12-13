@@ -9483,7 +9483,7 @@
           },
           {
             "q": "tcRegulee",
-            "egal": false
+            "egal": "non"
           }
         ]
       },
@@ -9496,6 +9496,68 @@
         "jo-convention-2024-06-04-p-80-art-50-2-mhp",
         "jo-convention-2024-06-04-p-78-art-50-1-pdsa",
         "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "verification-precise-tc-regulee-soir",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "egal": "20-21"
+              }
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "tcRegulee",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "priorite": 10,
+      "raison": "Précise si la téléconsultation est faite à la demande du régulateur (15, SAS ou régulation de la garde) : la MHP ne vaut que pour les consultations « non régulées », aux horaires de la permanence des soins (NGAP, article 22-4).",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
       ]
     },
     {
@@ -9547,7 +9609,7 @@
           },
           {
             "q": "tcRegulee",
-            "egal": true
+            "egal": "oui"
           }
         ]
       },
@@ -9628,7 +9690,7 @@
           },
           {
             "q": "tcRegulee",
-            "egal": false
+            "egal": "non"
           }
         ]
       },
@@ -9641,6 +9703,87 @@
         "jo-convention-2024-06-04-p-80-art-50-2-mhp",
         "jo-convention-2024-06-04-p-78-art-50-1-pdsa",
         "ameli-ngap-p-35-art-14-9-3-a-majorations"
+      ]
+    },
+    {
+      "id": "verification-precise-tc-regulee",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "teleconsultation"
+              },
+              {
+                "un": [
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "q": "tcParcours",
+                    "dans": [
+                      "oriente",
+                      "exception"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "0-6",
+                      "6-8"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "tous": [
+                        {
+                          "q": "jour",
+                          "dans": [
+                            "ouvre",
+                            "samedi-matin"
+                          ]
+                        },
+                        {
+                          "q": "heure",
+                          "egal": "20-21"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "jour",
+                "egal": "dimanche-ferie"
+              }
+            ]
+          },
+          {
+            "q": "tcRegulee",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "priorite": 10,
+      "raison": "Précise si la téléconsultation est faite à la demande du régulateur (15, SAS ou régulation de la garde) : la MHP ne vaut que pour les consultations « non régulées », aux horaires de la permanence des soins (NGAP, article 22-4).",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-80-art-50-2-mhp"
       ]
     },
     {
@@ -9711,7 +9854,7 @@
           },
           {
             "q": "tcRegulee",
-            "egal": true
+            "egal": "oui"
           }
         ]
       },

@@ -9,12 +9,14 @@
  * compte des négatifs, et n'est jamais « courant » (`consigne-cas.md`, « Les cas de chemin »).
  *
  *   node outils/cotations/cas-chemin.mjs          # cherche, écrit cas-chemin/, et dit ce qu'il a écrit
- *   node outils/cotations/cas-chemin.mjs --sec    # cherche et dit, n'écrit rien
+ *   node outils/cotations/cas-chemin.mjs --sec    # cherche et dit, n'écrit rien ; dit si cas-chemin/ est à jour
  *
  * Sortie : 0 quand chaque règle est exercée (cas d'école et cas de chemin) ; 1 sinon, avec chaque règle
  * restée sans cas : une règle qu'aucun jeu de réponses ne rend vraie est morte, une règle qu'aucun ne rend
  * fausse en répondant à ce qu'elle lit ne l'est pas : l'une comme l'autre se corrige dans sa fiche (page à
- * l'appui) ou se retire, jamais en la cachant ; 2 pour une option inconnue.
+ * l'appui) ou se retire, jamais en la cachant ; 1 aussi, avec --sec, quand cas-chemin/ n'est pas ce que le générateur
+ * écrirait (fichier absent, différent, en trop : relancer sans --sec et lire le diff) ; 1 enfin quand l'assembleur refuse
+ * la base ou un cas d'école (le générateur ne part que de cas contrôlés) ; 2 pour une option inconnue.
  *
  * La recherche, déterministe (aucun hasard, aucune horloge : relancé sans changement, il réécrit les mêmes
  * fichiers à l'octet près) :
@@ -31,28 +33,96 @@
  * - un cas trouvé pour une règle exerce souvent d'autres règles : elles ne demandent plus le leur (les
  *   règles sont prises dans l'ordre de la base, par identifiant).
  * Le jour de l'acte suit la réponse `jour` (lundi 2 mars 2026, samedi 7 mars, dimanche 8 mars, vendredi
- * 15 mai, pont de l'Ascension ; d'autres dates de 2026 quand la règle n'est pas encore en vigueur).
+ * 15 mai, pont de l'Ascension ; d'autres dates de 2026 quand la règle n'est pas encore en vigueur) ; pour une règle
+ * qu'aucune d'elles ne date, le premier jour qui convient à partir de chaque borne des périodes de la base
+ * (`periodesDeLaBase`, plan 2, tâche 1 : un tarif ou une règle de 2027 a ses cas en 2027).
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assembler, casJoue, exercice } from './assembler.mjs';
-import { questionsLues, lignesLues } from '../../src/lib/cotations/conditions.ts';
+import { assembler, casJoue, exercice, sansNegatifRequis } from './assembler.mjs';
+import { questionsLues } from '../../src/lib/cotations/conditions.ts';
 import { coter, enVigueur, reponsesEffectives } from '../../src/lib/cotations/moteur.ts';
+import { decaler, periodesDeLaBase } from '../../src/lib/cotations/test/controles.ts';
 
 /**
- * Le jour de l'acte selon la réponse `jour` (le jour de la semaine et la réponse concordent, comme dans les cas d'école) : le
- * premier de la liste qui tombe dans la période de la règle.
+ * Les dates d'abord essayées pour chaque réponse `jour` (le jour de la semaine et la réponse concordent, comme dans les cas
+ * d'école) : des jours ordinaires de 2026, ceux des cas de chemin écrits jusqu'ici.
  */
-const DATES_DU_JOUR = {
+const DATES_PREFEREES = {
   ouvre: ['2026-03-02', '2026-07-06', '2026-12-14'],
   'samedi-matin': ['2026-03-07', '2026-07-04', '2026-12-12'],
   'samedi-aprem': ['2026-03-07', '2026-07-04', '2026-12-12'],
   'dimanche-ferie': ['2026-03-08', '2026-07-05', '2026-12-13'],
   pont: ['2026-05-15', '2026-07-13'],
 };
-const dateDu = (jour, regle) => {
-  const dates = DATES_DU_JOUR[jour] ?? DATES_DU_JOUR.ouvre;
+
+/** Le dimanche de Pâques de l'année (calendrier grégorien, méthode de Meeus, Jones et Butcher). */
+function paques(annee) {
+  const a = annee % 19;
+  const b = Math.floor(annee / 100);
+  const c = annee % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const mois = Math.floor((h + l - 7 * m + 114) / 31);
+  const jour = ((h + l - 7 * m + 114) % 31) + 1;
+  return `${annee}-${String(mois).padStart(2, '0')}-${String(jour).padStart(2, '0')}`;
+}
+/** Les onze jours fériés de la métropole (code du travail, L3133-1) ; l'Alsace-Moselle en a deux de plus, que la réponse dit. */
+const FERIES = new Map();
+function estFerie(iso) {
+  const annee = Number(iso.slice(0, 4));
+  if (!FERIES.has(annee)) {
+    const p = paques(annee);
+    FERIES.set(annee, new Set([...['01-01', '05-01', '05-08', '07-14', '08-15', '11-01', '11-11', '12-25'].map((x) => `${annee}-${x}`), decaler(p, 1), decaler(p, 39), decaler(p, 50)]));
+  }
+  return FERIES.get(annee).has(iso);
+}
+/** La réponse `jour` qui convient à la date : son jour de la semaine, férié ou pont (lundi veille, vendredi lendemain d'un férié). */
+export function convient(jour, iso) {
+  const semaine = new Date(`${iso}T00:00:00Z`).getUTCDay();
+  const ferie = estFerie(iso);
+  const pont = !ferie && ((semaine === 1 && estFerie(decaler(iso, 1))) || (semaine === 5 && estFerie(decaler(iso, -1))));
+  if (jour === 'dimanche-ferie') return semaine === 0 || ferie;
+  if (jour === 'samedi-matin' || jour === 'samedi-aprem') return semaine === 6 && !ferie;
+  if (jour === 'pont') return pont;
+  return semaine >= 1 && semaine <= 5 && !ferie && !pont;
+}
+
+const DATES = new WeakMap();
+/**
+ * Pour chaque réponse `jour`, les dates à essayer : les dates préférées, puis, à partir de chaque borne des périodes de la base,
+ * le premier jour qui lui convient (au plus un an plus loin) ; ainsi chaque période a ses dates, même hors de 2026.
+ */
+function datesDuJour(base) {
+  if (!DATES.has(base)) {
+    const bornes = periodesDeLaBase(base);
+    DATES.set(
+      base,
+      Object.fromEntries(
+        Object.entries(DATES_PREFEREES).map(([jour, preferees]) => {
+          const tirees = bornes.flatMap((b) => {
+            for (let i = 0; i < 366; i++) if (convient(jour, decaler(b, i))) return [decaler(b, i)];
+            return [];
+          });
+          return [jour, [...preferees, ...[...new Set(tirees)].filter((d) => !preferees.includes(d)).sort()]];
+        }),
+      ),
+    );
+  }
+  return DATES.get(base);
+}
+/** Le jour de l'acte selon la réponse `jour` : la première des dates à essayer qui tombe dans la période de la règle. */
+const dateDu = (base, jour, regle) => {
+  const tout = datesDuJour(base);
+  const dates = tout[jour] ?? tout.ouvre;
   return dates.find((d) => enVigueur(regle, d)) ?? dates[0];
 };
 const TERMES_AU_PLUS = 400;
@@ -207,7 +277,7 @@ const reunir = (terme, autre, questions) => contraintes([...terme, ...autre], qu
 // ——— Jouer un jeu de réponses ———
 
 function jouer(base, reponses, regle) {
-  const dateActe = reponses.dateActe ?? dateDu(reponsesEffectives(base, { ...reponses, dateActe: dateDu('ouvre', regle) }).jour, regle);
+  const dateActe = reponses.dateActe ?? dateDu(base, reponsesEffectives(base, { ...reponses, dateActe: dateDu(base, 'ouvre', regle) }).jour, regle);
   // Les réponses dans l'ordre des questions, la date d'abord.
   const r = { dateActe, ...Object.fromEntries(base.questions.filter((q) => q.id !== 'dateActe' && q.id in reponses).map((q) => [q.id, reponses[q.id]])) };
   const attendu = instantane(coter(base, r));
@@ -314,7 +384,7 @@ function autresValeurs(q, regle, actuelle) {
 
 /** Les réponses d'un cas, chaque question que la règle lit répondue telle que le moteur la lit (et la quantité). */
 function explicite(base, regle, reponses) {
-  const eff = reponsesEffectives(base, 'dateActe' in reponses ? reponses : { ...reponses, dateActe: dateDu('ouvre', regle) });
+  const eff = reponsesEffectives(base, 'dateActe' in reponses ? reponses : { ...reponses, dateActe: dateDu(base, 'ouvre', regle) });
   const r = { ...reponses };
   for (const q of [...questionsLues(regle.si), ...(regle.quantite ? [regle.quantite.q] : [])]) r[q] = eff[q];
   return r;
@@ -363,23 +433,21 @@ function chercherNegatif(base, regle, questions, positifs, autres, essais) {
  * `sansNegatif` : aucun négatif), et le nombre de jeux essayés.
  */
 export function chercherCasDeChemin({ dossier }) {
-  const { erreurs, base } = assembler({ dossier, sansCas: true });
-  if (erreurs.length > 0) throw new Error(`l'assembleur refuse la base (node outils/cotations/assembler.mjs --sans-cas) :\n${erreurs.join('\n')}`);
+  // Les cas d'école, contrôlés par l'assembleur (forme, réponses, attendu) avant d'être lus : sans quoi un cas mal écrit ferait
+  // une erreur sans message, ou exercerait des règles de travers.
+  const { erreurs, base, ecole } = assembler({ dossier, sansCas: true, casDEcole: true });
+  if (erreurs.length > 0) throw new Error(`l'assembleur refuse la base ou un cas d'école (node outils/cotations/assembler.mjs --sans-cas) :\n${erreurs.join('\n')}`);
   const questions = new Map(base.questions.map((q) => [q.id, q]));
   const ficheDe = new Map();
   for (const f of readdirSync(join(dossier, 'fiches')).filter((x) => x.endsWith('.json')).sort()) {
     for (const r of JSON.parse(readFileSync(join(dossier, 'fiches', f), 'utf8')).regles ?? []) ficheDe.set(r.id, f.replace(/\.json$/, ''));
   }
-  const ecole = existsSync(join(dossier, 'cas'))
-    ? readdirSync(join(dossier, 'cas')).filter((f) => f.endsWith('.json')).sort().flatMap((f) => JSON.parse(readFileSync(join(dossier, 'cas', f), 'utf8')))
-    : [];
   const regles = base.regles.filter((r) => r.statut === 'en-vigueur');
   const poseurs = new Map();
   for (const r of regles) if ((r.type === 'base' || r.type === 'ajout') && r.code) poseurs.set(r.code, [...(poseurs.get(r.code) ?? []), r]);
   // Ce que chaque cas exerce ; une règle qui ne lit rien ne demande pas de négatif.
   const pos = new Map(regles.map((r) => [r.id, []]));
   const neg = new Map(regles.map((r) => [r.id, []]));
-  const sansNegatifRequis = (r) => !(r.type === 'ajout' && r.quantite) && questionsLues(r.si).length === 0 && lignesLues(r.si).length === 0;
   const marquer = (cas) => {
     const joue = casJoue(base, cas);
     for (const r of regles) {
@@ -418,16 +486,35 @@ export function chercherCasDeChemin({ dossier }) {
   return { base, parFiche, regles: regles.length, ecole: ecole.length, parEcole, mortes, sansNegatif, essais: essais.n, trouves: trouves.length };
 }
 
+/** Les fichiers de `cas-chemin/` tels que le générateur les écrit : nom → contenu, un par fiche. */
+export function fichiersCasDeChemin(parFiche) {
+  return new Map([...parFiche].sort().map(([fiche, liste]) => [`${fiche}.json`, `${JSON.stringify(liste.map(ordonner), null, 2)}\n`]));
+}
+
 /** Écrit `cas-chemin/` : un fichier par fiche, et retire ceux qui n'ont plus de cas. */
 export function ecrireCasDeChemin(dossier, parFiche) {
   const d = join(dossier, 'cas-chemin');
   mkdirSync(d, { recursive: true });
-  const ecrits = new Set();
-  for (const [fiche, liste] of [...parFiche].sort()) {
-    writeFileSync(join(d, `${fiche}.json`), `${JSON.stringify(liste.map(ordonner), null, 2)}\n`);
-    ecrits.add(`${fiche}.json`);
+  const fichiers = fichiersCasDeChemin(parFiche);
+  for (const [nom, texte] of fichiers) writeFileSync(join(d, nom), texte);
+  for (const f of readdirSync(d)) if (f.endsWith('.json') && !fichiers.has(f)) rmSync(join(d, f));
+}
+
+/**
+ * Ce qui sépare `cas-chemin/` de ce que le générateur y écrirait (plan 2, tâche 1) : un fichier absent, différent (à l'octet
+ * près) ou en trop, par nom. Vide : les cas de chemin du dépôt sont ceux d'aujourd'hui. `npm run test:cotations:lourd` le vérifie.
+ */
+export function ecartsCasDeChemin(dossier, parFiche) {
+  const d = join(dossier, 'cas-chemin');
+  const attendus = fichiersCasDeChemin(parFiche);
+  const presents = existsSync(d) ? readdirSync(d).filter((f) => f.endsWith('.json')) : [];
+  const ecarts = [];
+  for (const nom of [...new Set([...attendus.keys(), ...presents])].sort()) {
+    if (!presents.includes(nom)) ecarts.push(`${nom} : absent`);
+    else if (!attendus.has(nom)) ecarts.push(`${nom} : en trop`);
+    else if (readFileSync(join(d, nom), 'utf8') !== attendus.get(nom)) ecarts.push(`${nom} : différent`);
   }
-  for (const f of readdirSync(d)) if (f.endsWith('.json') && !ecrits.has(f)) rmSync(join(d, f));
+  return ecarts;
 }
 
 /** Un cas de chemin, ses champs dans l'ordre (les réponses dans l'ordre des questions, la date d'abord). */
@@ -451,9 +538,15 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     `cotations : ${res.regles} règles en vigueur ; les ${res.ecole} cas d'école en exercent ${res.parEcole.positif} en positif et ${res.parEcole.negatif} en négatif ; ` +
       `${res.trouves} cas de chemin (${positifs} positifs, ${res.trouves - positifs} négatifs), ${res.essais} jeux essayés`,
   );
+  let perime = false;
   if (!options.includes('--sec')) {
     ecrireCasDeChemin(dossier, res.parFiche);
     console.log(`✓ écrit : outils/cotations/cas-chemin/ (${[...res.parFiche.keys()].sort().map((f) => `${f}.json`).join(', ')})`);
+  } else {
+    const ecarts = ecartsCasDeChemin(dossier, res.parFiche);
+    perime = ecarts.length > 0;
+    if (perime) console.error(`✗ cas-chemin/ n'est pas ce que le générateur écrirait (relancer sans --sec, puis lire le diff) :\n- ${ecarts.join('\n- ')}`);
+    else console.log('✓ cas-chemin/ à jour');
   }
   if (res.mortes.length + res.sansNegatif.length > 0) {
     console.error(`✗ règles sans cas : ${res.mortes.length} sans positif (morte : aucun jeu de réponses ne la rend vraie), ${res.sansNegatif.length} sans négatif`);
@@ -462,4 +555,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     process.exit(1);
   }
   console.log('✓ chaque règle est exercée, en positif et en négatif');
+  if (perime) process.exit(1);
 }

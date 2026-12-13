@@ -205,8 +205,22 @@
     {
       "id": "tcRegulee",
       "libelle": "À la demande du régulateur (15, SAS ou régulation de la garde) ?",
-      "type": "oui-non",
-      "defaut": false,
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "oui",
+          "libelle": "oui"
+        },
+        {
+          "valeur": "non",
+          "libelle": "non"
+        }
+      ],
+      "defaut": "a-preciser",
       "sources": [
         "ameli-ngap-p-91-art-22-4",
         "jo-convention-2024-06-04-p-80-art-50-2-mhp",

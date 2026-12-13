@@ -156,6 +156,8 @@ const REFUS = {
   'mauvais-cas-alternative-une-seule': [{ sansCas: false }, `cotations : cas « cas-une-alternative », attendu (${CZ}) : alternatives : au moins deux cotations (une seule, c'est le résultat lui-même)`],
   'mauvais-cas-alternatives-statut-ok': [{ sansCas: false }, `cotations : cas « cas-alternatives-statut-ok », attendu (${CZ}) : alternatives : le statut est « non-couvert » (deux cotations possibles, aucune ligne en propre)`],
   'mauvais-cas-alternative-mal-ecrite': [{ sansCas: false }, `cotations : cas « cas-alternative-mal-ecrite », attendu (${CZ}) : alternatives doit être une liste de { lignes, total, nePasAjouter, aVerifier } (lignes et total exigés)`],
+  // Plan 2, tâche 1 : une alternative vidée n'est pas une cotation possible (consigne-cas.md, « Un cas »).
+  'mauvais-cas-alternative-vide': [{ sansCas: false }, `cotations : cas « cas-alternative-vide », attendu (${CZ}) : alternatives : la cotation 2 n'a aucune ligne (une alternative vidée n'est pas une cotation possible)`],
   // Tâche 7 : les cas de chemin (`cas-chemin/`), instantanés du moteur pour les règles que les cas d'école n'exercent pas.
   'mauvais-cas-chemin-regle-inconnue': [{ sansCas: false }, `cotations : cas de chemin « p-verification-inconnue » (${CC}) : règle inconnue « verification-inconnue » (relancer node outils/cotations/cas-chemin.mjs)`],
   'mauvais-cas-chemin-n-exerce-pas': [{ sansCas: false }, `cotations : cas de chemin « p-verification-age-2026-07-01 » (${CC}) : n'exerce pas sa règle « verification-age-2026-07-01 » en positif (relancer node outils/cotations/cas-chemin.mjs)`],
