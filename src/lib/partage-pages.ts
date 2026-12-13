@@ -43,6 +43,9 @@ export interface PartagePage {
   garde?: number;
   /** Texte alternatif, quand « titre (pastille, Hippodoc) » se lit mal. */
   alt?: string;
+  /** L'application sur un Mac et un iPhone à la place de la mascotte (§ 9.iu) : pour une page qui parle du
+      produit lui-même (son prix, son essai, sa comparaison), jamais pour un outil gratuit ou un article. */
+  appareils?: boolean;
 }
 
 /** L'image de l'accueil (gabarit « bannière » de la DA, rendu une fois : § 9.ha). */
@@ -70,14 +73,14 @@ const POSE_THEME: Record<string, Pick<PartagePage, 'pose' | 'garde'>> = {
 /** Chemin de la page (comme la prop `path` de BaseLayout) → ce que montre son image. */
 export const PARTAGE_PAGES: Record<string, PartagePage> = {
   '/simulateur': { libelle: 'Simulateur gratuit', titre: 'Super-Net : ton revenu net de médecin', fond: 'eau', pose: 'f-pouce' },
-  '/tarifs': { libelle: 'Tarifs', titre: 'Un outil pro, à un prix humain', fond: 'ciel', pose: 'f-presente', ...EN_PIED },
+  '/tarifs': { libelle: 'Tarifs', titre: 'Un outil pro, à un prix humain', fond: 'ciel', pose: 'f-presente', ...EN_PIED , appareils: true },
   '/faq': { libelle: 'FAQ', titre: 'Toutes tes questions sur Hippodoc', fond: 'sable', pose: 'f-reflexion' },
   '/qui-sommes-nous': { libelle: 'Qui sommes-nous', titre: "Hippodoc est né d'une question : « combien je gagne vraiment ? »", fond: 'ciel', pose: 'bras-croises' },
   // Le <h1> en deux : sa première phrase en pastille (en titre, il coupait « c'est / bien »).
-  '/essai': { libelle: "Remplacer, c'est bien.", titre: "Savoir ce que ça te rapporte vraiment, c'est mieux.", fond: 'ciel', pose: 'salut', alt: "Remplacer, c'est bien. Savoir ce que ça te rapporte vraiment, c'est mieux. 30 jours gratuits sur Hippodoc" },
+  '/essai': { libelle: "Remplacer, c'est bien.", titre: "Savoir ce que ça te rapporte vraiment, c'est mieux.", fond: 'ciel', pose: 'salut', alt: "Remplacer, c'est bien. Savoir ce que ça te rapporte vraiment, c'est mieux. 30 jours gratuits sur Hippodoc" , appareils: true },
   // Le lien de la bio Instagram : on le partage en message aussi (« tout est là »).
-  '/ig': { libelle: 'Hippodoc', titre: 'Sors la tête de l’eau : tous nos liens', fond: 'ciel', pose: 'f-selfie', ...EN_PIED },
-  '/comparatif': { libelle: 'Comparatif des logiciels', titre: 'Indy, Pennylane, Hiway Care ou Hippodoc ?', fond: 'sable', pose: 'reflexion' },
+  '/ig': { libelle: 'Hippodoc', titre: 'Sors la tête de l’eau : tous nos liens', fond: 'ciel', pose: 'f-selfie', ...EN_PIED , appareils: true },
+  '/comparatif': { libelle: 'Comparatif des logiciels', titre: 'Indy, Pennylane, Hiway Care ou Hippodoc ?', fond: 'sable', pose: 'reflexion' , appareils: true },
   '/guide': { libelle: `PDF gratuit · Édition ${GUIDE_REMPLACANT.edition}`, titre: 'Le guide du médecin remplaçant', fond: 'sable', pose: 'f-checklist' },
   '/guide-declarations': { libelle: DECLARATIONS, titre: 'Tes déclarations fiscales et sociales, enfin claires', fond: 'sable', pose: 'checklist' },
   '/guide-declarations/medecin-remplacant': { libelle: DECLARATIONS, titre: 'Déclarations du médecin remplaçant', fond: 'sable', pose: 'f-marche', ...EN_PIED },
