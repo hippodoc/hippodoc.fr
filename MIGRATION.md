@@ -17347,6 +17347,94 @@ dans un lot à part.
   (116 pages, 113 dans le sitemap) et `verify-site.mjs` passent, avec les douze avertissements de `main`.
 - **Restent sans `lastmod`** (hors de ce lot, à dater si voulu) : `/qui-sommes-nous` et les quatre pages légales.
 
+### 9.io Contenu modifié : la checklist administrative devient « Premier remplacement : les démarches de l'interne remplaçant » (9 décembre 2026)
+
+Le propriétaire a fourni l'épisode 2 de sa série « Les bases du rempla » (kit de fiche), pour remplacer
+« Checklist administrative du remplaçant ». **Même adresse** (`/blog/checklist-administrative-medecin-remplacant`,
+prévue par son texte), comme la licence en § 9.hy : l'adresse garde son indexation et ses liens entrants
+(licence, « Trouver un remplacement »). `pubDate` inchangée (6 octobre 2025), `updatedDate` au 9 décembre 2026
+(frontmatter et `blog-meta.json`). Thème (`debuter-organiser`), série et numéro de fiche (#3) inchangés ; la une
+ne change pas.
+
+- **Texte** : celui du propriétaire, au format du blog. Titre et description : les siens (60 et 154 signes ; le
+  `<title>` est le titre seul). Ligne « À jour au… · épisode 2 sur 6… » retirée (la page a sa date) ; sommaire
+  écrit à la main et ancres retirées (le gabarit le fait) ; « Tes 6 démarches, en 5 étapes » en intertitre gras
+  (comme les 5 étapes de la licence) ; les 18 questions en `faq` (rendues sous l'article et dans le `FAQPage`),
+  la fin de la dernière réponse (« : [Impôts des internes qui remplacent](…) ») retirée, la FAQ ne rendant pas
+  les liens ; liens absolus rendus relatifs ; sources sous le titre maison.
+- **Ajouts** : « L'essentiel » (six puces, phrases de l'article) ; accroche `cta` « Démarches faites ? Hippodoc
+  prend la suite de ton rempla » ; encadrés : « Attention » sur la carte du titulaire et sur la dispense CARMF,
+  « Conseil » sur la nouveauté de novembre 2026 et sur le paragraphe Hippodoc de fin ; sept paragraphes de plus
+  de 110 mots coupés à une phrase. Gras : 16,7 pour 1 000 mots.
+- **Guide PDF pas encore en ligne** (demande du propriétaire) : retirés en attendant, à remettre avec le PDF
+  (`/guides/demarches-premier-remplacement.pdf`, champ `guide`) : la partie « Le guide à garder » (« Le guide
+  de 4 pages reprend le tableau des 6 démarches, le pas-à-pas, les deux messages prêts à envoyer (à ton
+  titulaire, à ta CPAM) et les cas particuliers : télécharger le guide (PDF). ») ; « Le message du guide
+  (page 3) te donne une trace écrite. » (CPAM) ; « Le message à ta CPAM est prêt dans le guide, page 3. »
+  (astuces) ; « Envoie le message du guide aujourd'hui. » devenu « Écris-lui aujourd'hui. » (« Déjà trop
+  tard ? »).
+- **Affiche** : dessinée dans la DA (gabarit « contenu » du skill hippodoc-da, fond sable, mascotte elle
+  « checklist ») : « Premier rempla : tes 6 démarches, dans l'ordre », trois temps (« Avant le jour J »,
+  « Sous 8 jours », « Dans le mois »). 1 080 × 1 350, WebP, `checklist-administrative-medecin-remplacant-cover.webp` ;
+  l'ancienne (`checklist-administrative-cover.png`) retirée.
+- **Laissés au propriétaire** : les renvois datés aux épisodes à venir (3 : 16 décembre ; 4 : 23 décembre ;
+  5 : 30 décembre ; 6 : 6 janvier 2027) restent dans le texte, à changer en liens à leur parution ;
+  « Premier remplacement médical : la checklist du jour J » et « Trouver un remplacement médical » gardent
+  leur adresse (le texte de l'épisode reprend leur partie « démarches », pas le reste) ; « Trouver un
+  remplacement » parle encore du « portail des médecins remplaçants » de l'URSSAF (passé sur urssaf.fr en
+  novembre 2026) et met l'URSSAF « après ton premier rempla » ; l'introduction du thème « Débuter et
+  s'organiser » dit « l'URSSAF et la CARMF dans les semaines qui suivent ».
+- `PLANCHER_FAQ` : 101 pages, 618 questions.
+- Preuve : contre `main`, seules changent l'article, `/blog`, le thème `debuter-organiser`, la recherche, le
+  flux RSS, `llms.txt`, le sitemap et les six articles qui le citent en `relatedArticles` (titre et affiche de
+  la carte) ; feuille commune inchangée. Texte rendu comparé mot à mot au texte fourni : seuls manquent les
+  passages retirés ci-dessus. Lighthouse mobile : 100, 100, 100, 100, CLS 0.
+
+### 9.ip Les deux articles refaits prennent la date de leur réécriture (9 décembre 2026)
+
+Remarque du propriétaire : la licence (§ 9.hy) et les démarches du premier remplacement (§ 9.io) sont des
+articles entièrement nouveaux, mais gardaient la `pubDate` de l'ancien article (6 octobre 2025) ; `/blog` les
+classait donc en bas, datés de 2025. Décision : la date de publication devient celle de la réécriture.
+
+- `obtenir-sa-licence-de-remplacement` : `pubDate` 2 décembre 2026 (`updatedDate` 3 décembre inchangée) ;
+  `checklist-administrative-medecin-remplacant` : `pubDate` 9 décembre 2026 (= `updatedDate`). Frontmatter et
+  `blog-meta.json`. Adresses inchangées.
+- SEO : `dateModified` et le `lastmod` du sitemap disaient déjà la bonne date ; seul `datePublished` change, ce
+  qui est légitime pour un texte réécrit en entier (pas un simple rafraîchissement). Le `lastmod` de `/blog` et
+  des thèmes `debuter-organiser` et `statut-contrats-revenus` suit (date la plus récente de leurs articles).
+- Effets : les deux articles passent en tête de `/blog` (sous la une, inchangée : le logement) et de leur
+  thème ; RSS, `llms.txt`, recherche et `/ig` suivent l'ordre. Le rang dans le thème change pour les articles
+  plus récents que le 6 octobre 2025 de ces deux thèmes : 22 images de partage changent d'adresse (et de pose).
+  Les aperçus déjà partagés gardent l'ancienne image quelques jours ; aucune adresse de page ne change.
+- Preuve : feuille commune inchangée, `verify-site.mjs` passe.
+
+### 9.iq Le parcours « Les bases du rempla » (9 décembre 2026)
+
+Demande du propriétaire : la licence (épisode 1) et les démarches (épisode 2) ouvrent une série de six
+épisodes, un par mercredi (calendrier du propriétaire : 2, 9, 16, 23, 30 décembre 2026, 6 janvier 2027),
+qui remplace les premières fiches pratiques. Les séries restent invisibles en tête d'article (§ 9.fq) ; la
+série a son propre parcours.
+
+- **Liste** : `src/data/basesDuRempla.ts`. Adresses : 1 `obtenir-sa-licence-de-remplacement`, 2
+  `checklist-administrative-medecin-remplacant` (parus) ; proposées pour les suivants, à confirmer par le
+  propriétaire : 3 `signer-contrat-remplacement`, 4 `checklist-premier-jour-remplacement`, 5
+  `generer-facture-remplacement`, 6 `rspm-exemples-concrets`. Un épisode est « paru » quand l'article à son
+  adresse a une `pubDate` égale ou postérieure à la date de l'épisode (§ 9.ip) : avant, l'ancien article est
+  toujours en ligne et le parcours n'y renvoie pas.
+- **En fin d'épisode** (après le texte, avant les questions) : « Les bases du rempla », « Six épisodes pour
+  bien démarrer tes remplas, dans l'ordre. », les six épisodes (numéro, titre court, « Tu lis cet épisode »,
+  « Paru le … » en lien, « À paraître le … »). Rangée 8 de la grille, avec les planches dans `.apres-texte`.
+- **En tête du thème « Débuter et s'organiser »**, avant ses lignes : « Tu débutes ? Commence par les
+  bases », « Les bases du rempla : six épisodes pour bien démarrer tes remplas, dans l'ordre. », les six
+  épisodes (deux colonnes à partir de 700 px). Textes écrits ici, à relire par le propriétaire.
+- Titres courts des épisodes : ceux du calendrier du propriétaire, raccourcis (« Les démarches avant ton
+  1er rempla », « Ton premier jour au cabinet », « La facture et la rétro »…).
+- Mesure : `data-ph="blog_bases_episode"`, rang = numéro de l'épisode.
+- Preuve : contre `main`, les deux épisodes et la page du thème changent dans leur HTML ; tous les autres
+  articles et les pages de liste seulement par le nom de leur feuille (`blog-article.css`,
+  `blog-liste.css`) ; feuille commune inchangée ; `verify-site.mjs` passe. Procédure tenue à jour
+  (`nouvel-article`, « Un épisode des Bases du rempla ») et CLAUDE.md.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

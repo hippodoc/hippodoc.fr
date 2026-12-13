@@ -1,7 +1,7 @@
 ---
 title: "Licence de remplacement : internes et docteurs juniors"
 description: "Licence de remplacement interne ou docteur junior : semestres DES par DES, dossier, délai, piège du 30 novembre, renouvellement. À jour décembre 2026."
-pubDate: "2025-10-06"
+pubDate: "2026-12-02"
 updatedDate: "2026-12-03"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"

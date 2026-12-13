@@ -28,6 +28,8 @@ import { BLOG_THEMES, themePath } from '@/lib/blog-themes';
 import { resolveCovers } from '@/lib/blog-covers';
 import { byNewest } from '@/lib/blog-sort';
 import { nouer, echapper } from '@/lib/typo';
+import BasesDuRempla from '@/components/BasesDuRempla.astro';
+import { BASES_DU_REMPLA, episodesBases } from '@/data/basesDuRempla';
 
 export async function getStaticPaths() {
   return BLOG_THEMES.map((theme) => ({ params: { theme: theme.slug }, props: { theme } }));
@@ -39,6 +41,9 @@ const { theme } = Astro.props;
 const posts = (await getCollection('blog')).filter((p) => p.data.theme === theme.slug).sort(byNewest);
 
 const covers = await resolveCovers(posts);
+/* « Les bases du rempla » (§ 9.iq) : en tête du thème de la série, dès qu'un épisode est paru. */
+const bases = theme.slug === BASES_DU_REMPLA.theme ? episodesBases(await getCollection('blog')) : [];
+const montrerBases = bases.some((e) => e.paru);
 
 const path = themePath(theme.slug);
 const { titre: title, description } = theme;
@@ -133,6 +138,11 @@ const breadcrumbSchema = {
         {/* Aucune affiche chargée en priorité (§ 9.fp, corrections) : la première n'est pas
             l'élément LCP (c'est l'introduction du thème, un texte), et au téléphone elle est
             sous le premier écran ; elle partait avec la police et la feuille, sans rien gagner. */}
+        {montrerBases && (
+          <div class="bl-bases">
+            <BasesDuRempla episodes={bases} titre="Tu débutes ? Commence par les bases" chapo="Les bases du rempla : six épisodes pour bien démarrer tes remplas, dans l’ordre." />
+          </div>
+        )}
         <div class="bl-grille">
           {posts.map((post) => (
             <BlogCard

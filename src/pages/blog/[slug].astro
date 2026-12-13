@@ -18,6 +18,8 @@ import { entreesSommaire } from '@/lib/article-sommaire';
 import { EMO_SRC } from '@/lib/article-emojis.mjs';
 import { donneesPartage, nomImagePartage } from '@/lib/image-partage.mjs';
 import portraitRyan from '@/assets/founders/ryan-goburdhun.jpeg';
+import BasesDuRempla from '@/components/BasesDuRempla.astro';
+import { episodesBases } from '@/data/basesDuRempla';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -211,6 +213,10 @@ const resolvedSlides = slides
   : null;
 
 /* Articles connexes */
+/* « Les bases du rempla » (§ 9.iq) : le parcours, en fin d'article, sur un épisode paru seulement. */
+const bases = episodesBases(posts);
+const estEpisode = bases.some((e) => e.slug === post.id && e.paru);
+
 const related = (relatedArticles ?? [])
   .map((rslug) => posts.find((p) => p.id === rslug))
   .filter((p) => p !== undefined)
@@ -545,7 +551,16 @@ const croix =
 
       {/* Le carrousel de planches (4 articles) : après le texte (§ 9.fj). Avant, il
           repoussait le début du texte à 1,4 écran sur téléphone. */}
-      {resolvedSlides && (
+      {estEpisode ? (
+        <div class="apres-texte">
+          {resolvedSlides && (
+            <div class="planches">
+              <BlogSlides slides={resolvedSlides} client:visible />
+            </div>
+          )}
+          <BasesDuRempla episodes={bases} courant={post.id} titre="Les bases du rempla" chapo="Six épisodes pour bien démarrer tes remplas, dans l’ordre." />
+        </div>
+      ) : resolvedSlides && (
         <div class="planches">
           <BlogSlides slides={resolvedSlides} client:visible />
         </div>

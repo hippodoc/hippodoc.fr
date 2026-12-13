@@ -1,0 +1,48 @@
+---
+/**
+ * Le parcours « Les bases du rempla » (§ 9.iq) : les six épisodes dans l'ordre. Un épisode paru
+ * est un lien ; un épisode à venir dit sa date. Sur un épisode, celui qu'on lit est marqué
+ * (`aria-current`). Aucun style ici : `.bases` est habillé par blog-article.css (fin d'article)
+ * et blog-liste.css (page du thème), pour ne pas ajouter de feuille aux pages.
+ */
+import { BASES_DU_REMPLA, type EpisodeBases } from '@/data/basesDuRempla';
+import { nouer, echapper } from '@/lib/typo';
+
+interface Props {
+  episodes: EpisodeBases[];
+  courant?: string;
+  titre: string;
+  chapo: string;
+}
+const { episodes, courant, titre, chapo } = Astro.props;
+const jour = (iso: string) =>
+  new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'));
+---
+<section class="bases" aria-labelledby="bases-titre" data-blog-zone="bases">
+  <h2 id="bases-titre" set:html={nouer(echapper(titre))} />
+  <p class="bases-chapo" set:html={nouer(echapper(chapo))} />
+  <ol class="bases-liste" role="list">
+    {episodes.map((e) => {
+      const ici = e.slug === courant && e.paru;
+      const etat = ici ? 'Tu lis cet épisode' : e.paru ? `Paru le ${jour(e.date)}` : `À paraître le ${jour(e.date)}`;
+      const contenu = (
+        <>
+          <span class="bases-n" aria-hidden="true">{e.n}</span>
+          <span class="bases-txt">
+            <span class="bases-t"><span class="sr">Épisode {e.n} : </span><Fragment set:html={nouer(echapper(e.titre))} /></span>
+            <span class="bases-etat">{etat}</span>
+          </span>
+        </>
+      );
+      return (
+        <li class:list={[ici && 'ici', !e.paru && 'a-venir']} aria-current={ici ? 'page' : undefined}>
+          {e.paru && !ici ? (
+            <a href={`/blog/${e.slug}`} data-ph="blog_bases_episode" data-ph-rank={e.n}>{contenu}</a>
+          ) : (
+            <div>{contenu}</div>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</section>

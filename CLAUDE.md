@@ -758,6 +758,13 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   ⚠️ Toute retouche de `src/lib/page-analytics.ts` renomme le script d'entrée de PostHog, donc
   change la balise `<script>` de toutes les pages (§ 9.fp) : prouver « pages inchangées » à ce
   nom près.
+- **« Les bases du rempla »** (§ 9.iq) : série du mercredi en six épisodes, liste dans
+  `src/data/basesDuRempla.ts`. Un épisode remplace l'ancien article à l'adresse de la liste, avec une
+  `pubDate` égale à sa date (procédure : `nouvel-article`, « Un épisode des Bases du rempla ») ; il est
+  « paru » quand la `pubDate` de l'article à son adresse atteint cette date. Rendu par
+  `BasesDuRempla.astro` (sans style : `.bases` dans `blog-article.css` et `blog-liste.css`), en fin
+  d'épisode (rangée 8, `.apres-texte` avec les planches) et en tête du thème `debuter-organiser` dès qu'un
+  épisode est paru. Rien dans la tête d'article (contrôle « 4 septdecies »). Mesure : `blog_bases_episode`.
 - **Guide PDF d'un article** (§ 9.ht) : champ facultatif `guide` (`pdf`, `nom`, `aJour`) ; fichier dans
   `public/guides/`, remplacé au même chemin, jamais renommé. Boutons haut et bas rendus par le gabarit ;
   événement `telechargement_guide`, pixel Meta `Lead` seulement après consentement. `guide.outil` (`href`, `texte`) : un second
