@@ -29,8 +29,9 @@ export const DOSSIER_DES_CAS = join(process.cwd(), 'outils/cotations/cas');
  * La date de publication des cotations (« AAAA-MM-JJ »), que le propriétaire pose quand les 56 cas courants
  * sont validés et qu'il a relu la liste de § 9.iv (CLAUDE.md, « Les cotations ») ; `null` : pas de
  * publication. Une date à venir garde les pages fermées jusqu'à ce jour-là (date de la construction).
+ * Posée le 13 décembre 2026, décision du propriétaire (MIGRATION.md § 9.iv).
  */
-export const PUBLICATION_COTATIONS: string | null = null;
+export const PUBLICATION_COTATIONS: string | null = '2026-12-13';
 
 /**
  * La date de la construction (« AAAA-MM-JJ », UTC), lue une fois : celle que montrent les pages des

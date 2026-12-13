@@ -395,7 +395,7 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   schéma ; un second bloc `FAQPage` dans la page, une question deux fois dans le schéma,
   un `FAQPage` ailleurs qu'à la racine d'un JSON-LD (`@graph`, tableau) ou illisible ; un
   compte de pages ou de questions sous `PLANCHER_FAQ` (102 pages, 624 questions au
-  13 décembre 2026 : une page
+  13 décembre 2026, plus 7 pages et 28 questions des cotations, publiées : 109 et 652 : une page
   qui perd son schéma, une rubrique retirée du schéma et restée à l'écran). Ce plancher
   se relève à chaque article ou question ajoutés (un avertissement le demande) et ne
   s'abaisse que si la disparition est voulue.
@@ -555,7 +555,10 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   calculette fiscale, et ceux qui arrivent » : ce que la liste ne montre pas) ; le `title`,
   la description et le chapô de /outils ; la deuxième réponse de sa FAQ (les outils qui
   disent leur date de vérification) ; la ligne de /outils dans `src/pages/llms.txt.ts`. Le
-  `<h1>` reste sans « Tous » tant que la page compte cinq outils. Repli du simulateur dans
+  `title` ne nomme aucun outil qui a sa propre requête (ni le simulateur, ni les cotations : la page
+  range et relie, § 9.iv). Le `<h1>` reste sans « Tous » : six outils en ligne au 13 décembre 2026
+  (cotations comprises), d'autres en préparation ; « Tous » se décide vers dix outils en ligne, avec
+  le filtre « Je suis » (§ 9.iv). Repli du simulateur dans
   la barre : voir « Un seul en-tête, un seul pied ».
 - `OUTILS_LAST_UPDATED_ISO` (`src/lib/pages-lastmod.ts` : `lastmod` du sitemap et
   `dateModified` du `CollectionPage`) : date du dernier changement de la liste ou du texte de
@@ -567,16 +570,17 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
 L'outil de cotations de médecine générale (conception : `docs/superpowers/specs/2026-12-07-cotations-design.md`).
 Plan 1 (§ 9.ir, `docs/superpowers/plans/2026-12-07-cotations-base.md`) : la base sourcée et le moteur. Plan 2
 (§ 9.iv, `docs/superpowers/plans/2026-12-13-cotations-assistant.md`) : l'assistant « Ma consultation », le
-moyeu `/outils/cotations` et six pages d'actes, construits mais pas publiés. Plan 3 : menu (pas avant le
+moyeu `/outils/cotations` et six pages d'actes. **Publiés le 13 décembre 2026** (MIGRATION.md § 9.iv : les
+56 cas courants validés le 13 décembre 2026, feuille remplie à la demande du propriétaire, qui l'a relue et
+accepté d'être nommé en « Relu par » ; `PUBLICATION_COTATIONS = '2026-12-13'`). Plan 3 : menu (pas avant le
 6 janvier 2027), fils d'Ariane des outils existants (une semaine après le lancement), liens des articles.
-**Aucune page publiée n'importe ni n'affiche `src/data/cotations/` avant que le propriétaire ait validé les
-56 cas courants (arrêt B, feuille `docs/cotations/validation-cas-courants.html`) et que MIGRATION.md § 9.iv le
-note** (sa liste « Ce qui reste au propriétaire » se fait avant). La garde (plan 2, tâche 2 ; relecture
+Avant cette date, aucune page publiée n'importait ni n'affichait `src/data/cotations/` ; la garde reste en
+place (un cas courant ajouté sans validation, ou la date retirée, referme tout). La garde (plan 2, tâche 2 ; relecture
 finale, I4) : `etatDePublication()` (`src/lib/cotations/publication.ts`) rend `fermee`, `apercu` ou `publiee`.
 Deux conditions distinctes pour publier : la VALIDATION (chaque cas `courant` de `outils/cotations/cas/` a
 `valideParMedecin.le` en `AAAA-MM-JJ`, et il y a au moins `COURANTS_MINIMUM` (56) cas courants : on en
 ajoute, on n'en retire jamais ; le nombre ne se baisse pas, et se relève à la main) et la PUBLICATION
-(`PUBLICATION_COTATIONS`, une date `AAAA-MM-JJ`, `null` aujourd'hui, atteinte le jour du build,
+(`PUBLICATION_COTATIONS`, une date `AAAA-MM-JJ`, `'2026-12-13'` depuis la publication, atteinte le jour du build,
 `DATE_DU_RENDU`). `cotationsPubliees()` : les pages se construisent (aperçu ou publiées) ;
 `cotationsIndexees()` : elles sont publiées (sitemap, `/outils` en ligne, `llms.txt`, indexables). Seul le
 build les appelle (`getStaticPaths` des pages, `astro.config.mjs`, `outils.ts`, `partage-pages.ts`,
@@ -636,8 +640,8 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
   `dateActe`) ; l'assembleur l'importe pour lire conditions et dates comme lui.
 - **Les cas** : cas d'école (`outils/cotations/cas/`, `consigne-cas.md`) écrits d'après la carte et les
   textes, **jamais recopiés du moteur** (un écart se règle sur le texte) ; `courant` pour ceux que le
-  propriétaire valide (56, feuille `docs/cotations/validation-cas-courants.html`, validation en
-  attente) ; au moins 40 % de négatifs. Cas de chemin (`cas-chemin/`) : la sortie du moteur pour les
+  propriétaire valide (56, feuille `docs/cotations/validation-cas-courants.html`, validés le 13 décembre
+  2026, § 9.iv) ; au moins 40 % de négatifs. Cas de chemin (`cas-chemin/`) : la sortie du moteur pour les
   règles que les cas d'école n'exercent pas ; les régénérer, c'est relire leur diff. L'assembleur refuse
   une règle qu'aucun cas n'exerce en positif et en négatif.
 - **`LECTURES_RELUES`** (`src/lib/cotations/test/controles.ts`) : les codes qu'un « ? » à deux lectures
@@ -688,7 +692,9 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
 - **Le moyeu** : `src/pages/outils/[cotations].astro` (ce nom pour que sa feuille sorte en
   `_cotations_.*.css`), textes `src/data/cotations/moyeu.ts` (`TABLEAU` : 81 conditions, chacune avec ses
   relevés ; `refusDuMoyeu` arrête la construction si un code n'a pas sa ligne ou un relevé manque ;
-  `PAGES_D_ACTES`, `RELU_PAR` = `null` jusqu'à l'accord écrit du propriétaire), fonctions
+  `PAGES_D_ACTES`, `RELU_PAR` = Dr. Ryan Goburdhun, le 13 décembre 2026, avec son accord écrit : son nom,
+  clé de `AUTEURS` de `src/lib/site.ts`, mène à sa fiche de /qui-sommes-nous, `relecteur()` sinon arrête
+  la construction), fonctions
   `src/lib/cotations/moyeu.ts`. Relevés servis par `src/pages/outils/cotations/[releves].json.ts` (une route
   à paramètre, pour ne se construire que garde ouverte). Tableau : `content-visibility: auto` par groupe,
   rendu entier dès qu'une ancre est visée (`.co-page:has(:target) .co-groupe`) et à l'impression ; ne pas
@@ -701,8 +707,9 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
   réponses, date et secteur compris) ; exemples datés du jour de la construction. `lastmod` :
   `lastmodDeLaPage`.
 - **Contrôles de `verify-site.mjs`** : « cotations : publication » (plus haut) ; garde ouverte, ceux du
-  moyeu et des pages (construites, `lastmod` et `dateModified`, `lastReviewed` = `verifieLe`, pas de
-  `reviewedBy`, chaque code en `DefinedTerm`, ni note, ni `Product` ou `Offer`, pas de `btn-brand` dans le
+  moyeu et des pages (construites, `lastmod` et `dateModified`, `lastReviewed` = `verifieLe`, `reviewedBy`
+  du WebPage = la Person de `RELU_PAR` une fois publiées et jamais en aperçu, « Relu par » du moyeu lié à
+  sa fiche, chaque code en `DefinedTerm`, ni note, ni `Product` ou `Offer`, pas de `btn-brand` dans le
   `<main>`, une ligne dans `llms.txt`) et « cotations : exemples » (`refusDesExemples` : chaque montant
   recoté par le moteur au centime, secteur affiché = secteur des réponses, aucun montant sans attribut).
   `PLANCHER_FAQ` monte du moyeu et des pages garde ouverte. Vérifier les deux : build et `verify-site.mjs`
@@ -1304,7 +1311,7 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
 
 ## Vérification avant push
 
-1. `npm run build` (117 pages au 13 décembre 2026, dont 114 dans le sitemap : une de plus par
+1. `npm run build` (124 pages au 13 décembre 2026, dont 121 dans le sitemap : une de plus par
    nouvel article) puis `node scripts/verify-site.mjs`.
 2. Si les îlots ont changé : test navigateur (le pattern Playwright est dans l'historique
    de session ; Chromium : `/opt/pw-browsers/chromium`).

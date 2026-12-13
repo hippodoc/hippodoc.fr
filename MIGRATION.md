@@ -17709,22 +17709,82 @@ Suite de § 9.it, demande du propriétaire (« pareil pour les autres pages, si 
   change une fois (pages et articles) ; hors des quatre pages, leurs pixels ne changent pas.
 - Vérifié : `verify-site.mjs` (114 pages, chacune son image, 1 200 × 630, moins de 300 Ko).
 
-### 9.iv Cotations : l'assistant « Ma consultation », le moyeu et six pages d'actes, construits mais pas en ligne (13 décembre 2026)
+### 9.iv Cotations : l'assistant « Ma consultation », le moyeu et six pages d'actes, construits puis publiés (13 décembre 2026)
 
 Deuxième des trois plans de l'outil de cotations de médecine générale (le premier : § 9.ir ; conception :
 `docs/superpowers/specs/2026-12-07-cotations-design.md`, plan : `docs/superpowers/plans/2026-12-13-cotations-assistant.md`).
 Ce plan met devant le médecin ce que le plan 1 a construit : l'assistant « Ma consultation », la page
 `/outils/cotations` (le « moyeu » : l'assistant, puis le tableau des 81 codes) et six pages d'actes
 (`/outils/cotations/ecg`, `/consultation-longue`, `/frottis`, `/visite-longue`, `/dossier-mdph`,
-`/visite-a-domicile`). **Rien n'est en ligne** : voir « La garde », plus bas. Décisions du contrôleur, recopiées
+`/visite-a-domicile`). **Publiés le 13 décembre 2026** : voir « Validation et publication », plus bas (jusque-là,
+rien n'était en ligne : « La garde »). Décisions du contrôleur, recopiées
 de son journal : `docs/cotations/decisions-plan-2.md` (celles du plan 1 : `decisions-plan-1.md`) ; les
 mesures sont résumées plus bas ; aperçus : `docs/cotations/apercu/`.
 
-**La garde de publication (pourquoi rien n'est en ligne).** Aucune page ne montre la base tant que le
+**Validation et publication (13 décembre 2026).** Décision écrite du propriétaire (Dr. Ryan Goburdhun,
+fondateur), adressée au contrôleur du plan le 13 décembre 2026 :
+
+- **La validation des 56 cas courants** : le propriétaire a délégué le remplissage de la feuille
+  (`docs/cotations/validation-cas-courants.html`). Elle a été remplie par Claude, à sa demande, d'après les
+  relectures automatiques : une relecture indépendante de facturation (une session de Claude spécialisée) avait
+  jugé les 56 cotations justes, et aucune correction faite depuis ne les a changées. Les 56 sont marqués
+  justes, sans remarque. Le propriétaire déclare avoir relu la feuille. Aucun médecin autre que lui ne l'a
+  relue. Trace dans les données : `valideParMedecin: { "le": "2026-12-13" }` sur chacun des 56 cas
+  `courant: true` de `outils/cotations/cas/*.json` (posé par script, rien d'autre ne change ; la base
+  réassemblée, `base.ts`, `moteur.json` et `releves.json`, est identique). La feuille HTML elle-même garde
+  ses cases à cocher vides (elle note dans le `localStorage` du navigateur, pas dans le dépôt).
+- **P22 reste tel quel** : le remplaçant et les codes du médecin traitant, ouverts pour les patients du
+  remplacé, avec un « ? ».
+- **« Relu par »** : le propriétaire accepte d'y être nommé. `RELU_PAR = { nom: 'Dr. Ryan Goburdhun', le:
+  '2026-12-13' }` (`src/data/cotations/moyeu.ts`). Le moyeu affiche « Cas courants relus et validés par
+  Dr. Ryan Goburdhun, le 13 décembre 2026. », le nom lié à sa fiche (`/qui-sommes-nous#ryan-goburdhun`,
+  table `AUTEURS` de `src/lib/site.ts`, `data-ph="cotations_relu_par"`). `reviewedBy` (Person, même `@id` que
+  sa fiche, comme l'auteur d'un article) entre dans le JSON-LD : sur le WebPage de chaque page d'acte, et sur
+  un WebPage ajouté au moyeu (`#page`, `mainEntity` : le WebApplication ; `reviewedBy` n'est pas une
+  propriété d'un WebApplication), seulement les pages publiées. `verify-site.mjs` exige ce `reviewedBy`, égal
+  à la Person de `RELU_PAR`, une fois les pages publiées, et le refuse toujours en aperçu (essayé dans les
+  deux sens sur un build).
+- **Publication** : `PUBLICATION_COTATIONS = '2026-12-13'` (`src/lib/cotations/publication.ts`). Au build
+  du 13 décembre 2026, sans variable : 124 pages (7 de plus), 121 au sitemap ; le moyeu, les six pages
+  d'actes et `releves.json` construits ; « Cotations » en ligne dans `/outils` (groupe « Coter et
+  facturer ») ; `llms.txt` cite le moyeu et les six pages.
+- **Laissé pour plus tard** : l'essai de « Copier » dans trois logiciels de facturation (point 3 de la liste,
+  non fait) ; l'export de la Search Console (point 5, non fait : l'essai de Supermetrics a expiré ; Google
+  garde 16 mois, la base de comparaison se relèvera après le lancement, sur les 28 jours d'avant le
+  13 décembre 2026).
+- **Ce qui nomme les outils à la main** (CLAUDE.md, « Le menu »), relu le même jour : la description de
+  `/outils` commence par « Cotations, » ; son chapô, par « Cotations, cotisations, impôts… » ; la deuxième
+  réponse de sa FAQ ajoute « Assurance Maladie » aux sources et « les cotations » aux outils qui disent leur
+  date de vérification (FAQ = FAQPage, même tableau) ; la ligne de `/outils` dans `llms.txt` ajoute
+  « cotations ». Les quatre suivent la garde (`cotationsIndexees()`) : refermée, ils reviennent au texte
+  d'avant. Inchangés, par décision : le `title` de `/outils` (il ne nomme aucun outil qui a sa propre
+  requête, comme il ne nomme pas le simulateur) ; le `<h1>` sans « Tous » (six outils en ligne, d'autres
+  en préparation ; « Tous » se décide vers dix, avec le filtre « Je suis ») ; l'explication de « Tous les
+  outils » de l'en-tête, « La calculette fiscale, et ceux qui arrivent » (toujours vraie ; elle ne nomme pas
+  les cotations, que la liste ne montre pas non plus jusqu'au plan 3 : la relire alors ; l'en-tête n'est pas
+  touché, pas de mesure aux sept largeurs). `OUTILS_LAST_UPDATED_ISO` passe au 2026-12-13 ;
+  `COTATIONS_LAST_UPDATED_ISO` (2026-12-13) et le `lastmod` des pages d'actes (`lastmodDeLaPage`,
+  2026-12-13) sont justes.
+- **Vérifié le 13 décembre 2026** : `npm run test:cotations` (409 tests) ; build sans variable et
+  `verify-site.mjs` sans erreur (« cotations : publication » publiée, 56/56 ; « cotations : exemples »,
+  69 montants ; « 4 septies », plancher de `PLANCHER_FAQ` monté des 7 pages et 28 questions des cotations,
+  sans avertissement ; « 4 octodecies », 121 images de partage ; « 4 novodecies », 6 outils en ligne, 1 en
+  préparation). Par rapport au build garde fermée de `d904301` : seuls `/outils`, `sitemap-0.xml` et
+  `llms.txt` changent, plus les 7 pages, `releves.json`, leurs 7 images de partage, le morceau de l'îlot et
+  la feuille des cotations ; la feuille commune garde son nom. Lighthouse (téléphone, `npx serve`) : moyeu
+  94 au premier passage à froid, puis 98, 98, 98, 98, 99 / 100 / 100 / 100 ; page ECG 100 / 100 / 100 / 100
+  (3 passages) ; `/outils` 100 partout. Premiers écrans à 390 × 844, bannière affichée : `/outils`
+  inchangé (bouton du simulateur 636 à 690 px, bannière à 704 ; chapô sur les mêmes lignes, 285 à 390 px) ;
+  moyeu, première fiche de l'assistant à 225 px. Assistant au doigt (390 px, Chromium) : enfant de moins
+  de 6 ans G + MEG 35,00 € ; 21 h-minuit G + MHP 35,00 € ; ECG en secteur 1 G + DEQP003 44,77 € (carte § 5,
+  n° 2, 4 et 6). WebKit non repassé (une seule règle ajoutée à `cotations.css`, le soulignement du lien
+  « Relu par »).
+
+**La garde de publication (pourquoi rien n'était en ligne avant le 13 décembre 2026).** Aucune page ne montre la base tant que le
 propriétaire n'a pas validé les 56 cas courants (arrêt B, § 9.ir) ET posé la date de publication. Une seule
 fonction décide, `etatDePublication()` (`src/lib/cotations/publication.ts`, relecture finale, I4) : « publiee »
 seulement si chaque cas `courant` a `valideParMedecin.le` en `AAAA-MM-JJ`, qu'il y a au moins 56 cas courants,
-et que `PUBLICATION_COTATIONS` (`null` aujourd'hui) porte une date atteinte le jour du build ; « apercu » avec
+et que `PUBLICATION_COTATIONS` (`null` jusqu'au 13 décembre 2026, puis `'2026-12-13'`) porte une date atteinte le jour du build ; « apercu » avec
 `COTATIONS_APERCU=1` (ignoré quand `VERCEL_ENV` vaut `production`) : pages construites, en `noindex`, hors
 sitemap, « en préparation » dans `/outils`, absentes de `llms.txt` ; « fermee » sinon. La validation seule
 n'ouvre donc plus rien. Fermée, les pages ne se construisent pas, le
@@ -17949,24 +18009,28 @@ ancres) ; la bulle de chat passe sur le bord droit du tableau des associations �
 défilement ; dans « Ne pas ajouter », une MHP « due dans aucune lecture » peut passer avant une majoration de
 nuit ; les contrôles du silence, de l'ordre et des paires restent datés du 2 mars 2026.
 
-**Ce qui reste au propriétaire avant la publication** (dans cet ordre) :
+**Ce qui reste au propriétaire avant la publication** (dans cet ordre ; état au 13 décembre 2026 : « Validation et
+publication », plus haut) :
 
-1. **Valider les 56 cas courants** (feuille `docs/cotations/validation-cas-courants.html`, arrêt B) et
+1. ~~**Valider les 56 cas courants**~~ **Fait le 13 décembre 2026** (feuille remplie à sa demande, relue par
+   lui ; P22 gardé tel quel). **Valider les 56 cas courants** (feuille `docs/cotations/validation-cas-courants.html`, arrêt B) et
    **trancher P22** (le remplaçant et les codes du médecin traitant : aujourd'hui ouverts pour les patients du
    remplacé, avec un « ? »). Un désaccord se règle sur le texte, puis fiches, cas, `npm run test:cotations`
    et `test:cotations:lourd`. La validation (`valideParMedecin.le` de chaque cas courant, en `AAAA-MM-JJ`)
    n'ouvre rien seule ; noter ici la date.
-2. **Regarder l'aperçu** : les captures de `docs/cotations/apercu/` (assistant au téléphone et sur
+2. ~~**Regarder l'aperçu**~~ **Fait** (le propriétaire déclare avoir relu ; la publication est sa décision) : les captures de `docs/cotations/apercu/` (assistant au téléphone et sur
    ordinateur, haut du moyeu, page ECG, à 390 et 1 180 px ; non servies par le site), puis l'aperçu local
    (`COTATIONS_APERCU=1 npm run build`, puis `npx serve dist -l 4321`) : le moyeu, les six pages, l'assistant
    au téléphone ; relire les textes listés plus haut, les 81 conditions en premier.
-3. **Essayer « Copier » dans trois logiciels de facturation** : coller le texte copié, et vérifier comment
+3. **Non fait, laissé pour plus tard** (décision du 13 décembre 2026). **Essayer « Copier » dans trois logiciels de facturation** : coller le texte copié, et vérifier comment
    chacun lit « modificateur M » sur la ligne de l'acte et la ligne « M, modificateur de … ». Si l'un d'eux
    le lit mal, la forme se change dans `presentation.ts`.
-4. **Accepter (ou non) son nom en « Relu par »** sur le moyeu (`RELU_PAR` de `src/data/cotations/moyeu.ts`,
+4. ~~**Accepter (ou non) son nom en « Relu par »**~~ **Accepté le 13 décembre 2026** (`RELU_PAR` posé ;
+   `reviewedBy` dans le JSON-LD, exigé publié par `verify-site.mjs`). Avant : sur le moyeu (`RELU_PAR` de `src/data/cotations/moyeu.ts`,
    `null` aujourd'hui ; accord écrit) : il ne s'affiche qu'une fois les 56 cas validés, et ne passe pas dans
    le JSON-LD (`reviewedBy` refusé par `verify-site.mjs` jusque-là).
-5. **Exporter la Search Console sur 28 jours** (requêtes « cotation », « NGAP », « CCAM »…) avant la mise en
+5. **Non fait** (l'essai de Supermetrics a expiré) : la Search Console garde 16 mois, la base de comparaison
+   (28 jours avant le 13 décembre 2026) se relève après le lancement. **Exporter la Search Console sur 28 jours** (requêtes « cotation », « NGAP », « CCAM »…) avant la mise en
    ligne, pour mesurer ensuite.
 6. GA4, « mesure améliorée » (changements d'historique) : plus rien à vérifier, gtag.js ne se charge pas sur
    ces pages.
@@ -17990,7 +18054,8 @@ nuit ; les contrôles du silence, de l'ordre et des paires restent datés du 2 m
    tête repéré comme automate : essai avec `--disable-blink-features=AutomationControlled` et un agent
    ordinaire). Pages existantes identiques au build de `main`, au bloc `scrub()` du script des tiers près et
    au nom du module de PostHog (qui embarque `caviardage-url.ts`) et de `analytics-init` qui l'importe.
-7. **Publier** (relecture finale, I4) : une fois les points 1 à 6 bis faits, poser la date de mise en ligne dans
+7. ~~**Publier**~~ **Fait : `PUBLICATION_COTATIONS = '2026-12-13'`**, textes de `/outils` et de `llms.txt` relus,
+   `OUTILS_LAST_UPDATED_ISO` relevé (« Validation et publication », plus haut). **Publier** (relecture finale, I4) : une fois les points 1 à 6 bis faits, poser la date de mise en ligne dans
    `PUBLICATION_COTATIONS` (`src/lib/cotations/publication.ts`, `AAAA-MM-JJ`) et la noter ici ; les pages se
    publient au premier build de ce jour-là ou après. Le même jour : relire ce qui nomme les outils à la main (CLAUDE.md, « Le menu ») — le
    `title`, la description et le chapô de `/outils`, la deuxième réponse de sa FAQ (les outils qui disent leur

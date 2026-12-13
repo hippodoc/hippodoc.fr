@@ -90,12 +90,11 @@ test('valideParMedecin.le doit être une date AAAA-MM-JJ qui existe', () => {
 
 // ——— Validation et publication : deux conditions (relecture finale, I4) ———
 
-test('la date de publication n\'est pas posée aujourd\'hui (null) : rien ne se publie, même validé', () => {
-  assert.equal(PUBLICATION_COTATIONS, null);
+test('sans date de publication (null) : rien ne se publie, même validé', () => {
   const valides = dossier(courants(56, '2026-12-20'));
-  assert.equal(etatDePublication({}, valides), 'fermee');
+  assert.equal(etatDePublication({}, valides, { publication: null }), 'fermee');
   assert.equal(etatDePublication({}, valides, { publication: null, aujourdhui: '2027-06-01' }), 'fermee');
-  assert.equal(cotationsPubliees({}, valides), false);
+  assert.equal(cotationsPubliees({}, valides, { publication: null }), false);
 });
 
 test('validé, date posée : publié le jour même et après, pas avant', () => {
@@ -143,11 +142,14 @@ test('un fichier de cas qui n\'est pas un tableau : erreur, pas un « non » sil
   assert.throws(() => cotationsPubliees({}, d), /^Error: cotations : .*a\.json/);
 });
 
-test('le dossier des cas du dépôt : 56 cas courants, la garde est fermée tant qu\'ils ne sont pas validés', () => {
+test('le dépôt : 56 cas courants validés le 13 décembre 2026, publication posée le même jour (MIGRATION.md § 9.iv)', () => {
   const { courants, valides } = etatDesCas();
   assert.equal(courants, 56);
-  assert.equal(cotationsIndexees({}), valides === courants && PUBLICATION_COTATIONS !== null);
-  assert.equal(etatDePublication({}), 'fermee', 'ni validation ni date de publication aujourd\'hui');
+  assert.equal(valides, 56);
+  assert.equal(PUBLICATION_COTATIONS, '2026-12-13');
+  assert.equal(etatDePublication({}, undefined, { aujourdhui: '2026-12-12' }), 'fermee', 'la veille');
+  assert.equal(etatDePublication({}, undefined, { aujourdhui: '2026-12-13' }), 'publiee', 'le jour même');
+  assert.equal(cotationsIndexees({}), DATE_DU_RENDU >= '2026-12-13');
 });
 
 // ——— Le contrôle de verify-site.mjs ———

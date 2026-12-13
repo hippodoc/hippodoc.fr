@@ -71,7 +71,7 @@ export const SIMULATEUR_LAST_UPDATED_ISO = '2026-11-22';
 /** /outils (les outils gratuits, rangés par besoin : MIGRATION.md § 9.il) : date du dernier
  *  changement de la liste des outils (registre `src/data/outils.ts`) ou du texte de la page,
  *  jamais celle d'une construction. Page créée le 7 décembre 2026. */
-export const OUTILS_LAST_UPDATED_ISO = '2026-12-07';
+export const OUTILS_LAST_UPDATED_ISO = '2026-12-13';
 
 /** /outils/cotations, le moyeu des cotations (plan 2, tâche 6) : date du dernier changement d'une valeur
  *  de la base qu'il affiche (tarif, libellé, règle) ou de son texte, jamais celle d'un contrôle mensuel sans
