@@ -18226,7 +18226,7 @@ rapprochée de la page des tarifs d'ameli. Cette tâche fait ce rapprochement et
   « rendez-vous »… et « co-parent », « futur parent »… (les codes RDV et EPG se trouvent par la base) ; les huit
   pastilles ne changent pas. Deux nouveaux préfixes de présentation : `verification-epg-assurance` (rappel),
   `hors-champ-rdv-un-seul-` (« coche l'un ou l'autre »).
-- Cas : 18 cas d'école nouveaux dans `a-cabinet.json` (5 EPG, 13 RDV ; 12 négatifs ; 53 % de négatifs sur les 350 cas), **aucun courant** (un cas
+- Cas : 18 cas d'école nouveaux dans `a-cabinet.json` (5 EPG, 13 RDV ; 12 négatifs ; 53 % de négatifs sur les 350 cas ; 20 et 352 après la ronde 1), **aucun courant** (un cas
   courant sans validation refermerait la garde de publication). Feuille à faire valider :
   `docs/cotations/validation-cas-complement.html` (7 cas).
 - Oracle : sur les 2 363 jeux de l'oracle d'avant (cas d'école, cas de chemin, jeux tirés), la nouvelle base rend
@@ -18247,6 +18247,37 @@ consultations complexes à construire sur le modèle de la CCP, ou conditions qu
 médicamenteuse en ville (IC, ICS, JC, JCS, IPE, FHV, FMV, IVE) est hors champ (« dans le cadre d'une convention passée
 avec un établissement de santé », tarif non conventionnel) ; C, V, TC, COV, COA, hors du périmètre du tarif opposable ;
 les autres, réservés à une autre spécialité (la phrase est dans `couverture.md`).
+
+**Ronde 1 de relecture** (facturation et code, 13 décembre 2026).
+
+- Critique : avec la tranche du RDV laissée « à préciser », G gardait ses majorations (dimanche de garde régulée en S1 :
+  G + CRD = 56,50 € ; adressé par son médecin traitant un dimanche : G + MCG + MHP = 40 €), alors que dans une tranche
+  l'arrêté ne permet que le RDV seul : un défaut ajoutait de l'argent. Désormais, tranche à préciser, 21 exclusions
+  (G retire chaque majoration, « Non ajoutée : voir « À vérifier » », M12) : la ligne est G 30 €, et le « ? » de la
+  tranche le dit. Cas `a27-rdv-garde-age-a-preciser`.
+- L'âge et la tranche qui se contredisent (tranche 18-25 sans `age` 16-25 ; 45-50, 60-65, 70-75 sans `age` 26-79) :
+  « corrige l'un des deux » (`hors-champ-rdv-age-tranche`, classe « coche-un-seul »). Les options d'une question ne
+  se filtrent pas d'après une autre réponse ; écrire la contradiction est plus net que de laisser l'une gagner. Cas
+  `a28-rdv-age-et-tranche`.
+- « Un autre acte » avec le RDV : dans une tranche, « coche l'un ou l'autre » ; hors tranche, c'est une consultation,
+  et les règles habituelles s'appliquent ; tranche à préciser, « précise l'âge du patient »
+  (`hors-champ-rdv-tranche-a-preciser-autre-acte`) : sans elle, G et l'acte sortaient avec, la nuit ou le
+  dimanche, le « ? » de la MHP de P27 alors que G ne la portait plus (trois fautes des contrôles lourds, nées de la
+  première version de cette ronde).
+- Frottis ou ECG avec le RDV : « ? » « dans le cas où un besoin est identifié » ; la question `frottisDepistage` ne
+  se pose plus quand le RDV est dans une tranche (`rdvTranche` et `rdvConsultation` montent juste sous les actes).
+- Le § III des deux arrêtés (« Ces tarifs ne sont facturables que par les professionnels de santé mentionnés à
+  l'article … et ayant adhéré aux conventions nationales… ») est relevé et cité (tarif et ajout du RDV).
+- `couverture.md` : la ligne de V cite sa propre ligne ; STH et K « hors champ, à décider », HS par la carte ; la
+  règle des 4 mois (avant et après) et les exceptions au non-cumul de l'APC ; RDV gardé en `NGAP` (le type n'admet
+  que NGAP ou CCAM), dit dans sa remarque.
+- `controle-mensuel.md` § 5 : la NGAP au-delà de la page des tarifs, à la main ; `controle-sources.mjs` avertit
+  quand la page des tarifs du registre a plus de 90 jours (essai).
+- Oracle : les jeux tirés sont les mêmes (aucune question de plus) ; 6 résumés changent, tous avec `rdv` coché :
+  un jeu dont l'âge contredit la tranche (RDV + ECG devient « corrige l'un des deux ») et un jeu à tranche « autre »
+  avec d'autres actes (hors champ devient G + MEG + MHP, la cotation du même jeu sans `rdv`), à trois dates
+  chacun ; 86 empreintes changent par les textes du RDV et l'ordre de ses questions. Deux cas de chemin s'ajoutent
+  (`n-exclusion-g-jkhd001`, son négatif lisant maintenant `rdvTranche` ; `p-hors-champ-rdv-tranche-a-preciser-autre-acte`). 20 cas d'école nouveaux en tout (14 négatifs), 352 cas, 54 % de négatifs.
 
 **Ce qui reste au propriétaire.**
 

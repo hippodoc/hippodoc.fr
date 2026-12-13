@@ -89,6 +89,8 @@ export const PREFIXES_COCHE_UN_SEUL: readonly string[] = [
   'hors-champ-te2-et-rqd',
   'hors-champ-vl-et-vsp',
   'hors-champ-rdv-un-seul-', // rendez-vous prévention : un seul complément, ou l'autre acte
+  'hors-champ-rdv-age-tranche', // l'âge et la tranche d'âge du rendez-vous ne vont pas ensemble
+  'hors-champ-rdv-tranche-a-preciser', // rendez-vous et un autre acte : précise la tranche d'âge
   'hors-champ-sans-patient-sans-acte', // coche la téléexpertise donnée ou la demande
   'hors-champ-samedi-', // samedi matin le soir, samedi après-midi avant 8 h : choisis l'autre tranche
   // ECG et un second acte à décrire (« précise l'acte ») ; pas `hors-champ-ecg-`, qui vise aussi des cas

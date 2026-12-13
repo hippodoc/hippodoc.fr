@@ -363,6 +363,26 @@
     }
   },
   {
+    "id": "p-hors-champ-rdv-tranche-a-preciser-autre-acte",
+    "regle": "hors-champ-rdv-tranche-a-preciser-autre-acte",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "articulaire",
+        "rdv"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "p-ne-pas-ajouter-imt-teleconsultation",
     "regle": "ne-pas-ajouter-imt-teleconsultation",
     "sens": "positif",

@@ -405,6 +405,8 @@ test('ce que chaque préfixe attrape, règle par règle : une règle nouvelle so
     'hors-champ-te2-et-rqd': ['hors-champ-te2-et-rqd'],
     'hors-champ-vl-et-vsp': ['hors-champ-vl-et-vsp'],
     'hors-champ-rdv-un-seul-': ['hors-champ-rdv-un-seul-autre-acte', 'hors-champ-rdv-un-seul-complement'],
+    'hors-champ-rdv-age-tranche': ['hors-champ-rdv-age-tranche'],
+    'hors-champ-rdv-tranche-a-preciser': ['hors-champ-rdv-tranche-a-preciser-autre-acte'],
     'hors-champ-sans-patient-sans-acte': ['hors-champ-sans-patient-sans-acte'],
     'hors-champ-samedi-': ['hors-champ-samedi-apres-midi-matin', 'hors-champ-samedi-matin-soir'],
     'hors-champ-ecg-articulaire-a-preciser': ['hors-champ-ecg-articulaire-a-preciser'],

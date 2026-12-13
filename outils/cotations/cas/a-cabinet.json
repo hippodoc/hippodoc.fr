@@ -1535,7 +1535,7 @@
       "nePasAjouter": [
         "G"
       ],
-      "aVerifier": 1
+      "aVerifier": 2
     },
     "sources": [
       "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
@@ -1583,7 +1583,7 @@
       "nePasAjouter": [
         "G"
       ],
-      "aVerifier": 1
+      "aVerifier": 2
     },
     "sources": [
       "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
@@ -1879,6 +1879,75 @@
     "sources": [
       "jo-arrete-2024-05-28-rdv-prevention-art-2",
       "jo-arrete-2024-05-28-rdv-prevention-art-4-i"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a27-rdv-garde-age-a-preciser",
+    "titre": "Rendez-vous prévention un dimanche de garde régulée, âge du rendez-vous pas encore précisé : la consultation seule, sans majoration",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "cabinet",
+      "jour": "dimanche-ferie",
+      "heure": "jour",
+      "garde": true,
+      "age": "26-79",
+      "actes": [
+        "rdv"
+      ],
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "CRD",
+        "F",
+        "MHP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+      "jo-arrete-2024-05-28-rdv-prevention-art-2",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a28-rdv-age-et-tranche",
+    "titre": "Rendez-vous prévention, tranche de 18 à 25 ans, mais patient indiqué de 26 à 79 ans : corrige l’un des deux",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "actes": [
+        "rdv"
+      ],
+      "rdvTranche": "18-25"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-arrete-2024-05-28-rdv-prevention-art-2"
     ],
     "valideParMedecin": null
   }

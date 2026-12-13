@@ -229,6 +229,12 @@ Quand les documents arrivent :
 
 1. le registre (`sources/index.json` : version, empreinte, `present`), les relevés (`releves/`,
    `consigne-releve.md`), les fiches (`fiches/`, `consigne-fiches.md`) ;
+1 bis. **une nouvelle NGAP : les codes qui ne sont pas sur la page des tarifs** (à la main ; aucun essai ne le
+   garde, `couverture.md`, « La NGAP au-delà de la page des tarifs ») : parcourir l'annexe 2 (lettres clés et codes
+   prestations, p. 226 et suivantes) et le sommaire des articles modifiés par la décision de l'UNCAM ; pour chaque
+   code qui n'est ni dans `couverture-codes.json` ni dans la base, chercher dans le texte qui peut le coter ; un code
+   qu'un généraliste cote s'écrit dans la section « La NGAP au-delà de la page des tarifs » de `couverture.md`, avec
+   la phrase qui le dit et sa page, et se signale au propriétaire (à ajouter, ou hors champ, avec la raison) ;
 2. `node outils/cotations/assembler.mjs` ;
 3. `node outils/cotations/cas-chemin.mjs`, puis **lire le diff de `cas-chemin/`** : un cas de chemin fige
    la sortie du moteur ; le régénérer sans le lire, c'est accepter un défaut ;

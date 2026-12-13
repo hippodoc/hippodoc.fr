@@ -32,6 +32,8 @@ import { estDate } from '../../src/lib/cotations/moteur.ts';
 
 /** Au-delà, le contrôle mensuel (le 3 de chaque mois) a manqué un passage. */
 const JOURS_MAX = 35;
+/** Au-delà, la page des tarifs du registre est vieille : on en demande une nouvelle au propriétaire (avertissement). */
+export const JOURS_PAGE_DES_TARIFS = 90;
 
 const g = (x) => `« ${x} »`;
 const jours = (de, a) => Math.round((Date.parse(`${a}T00:00:00Z`) - Date.parse(`${de}T00:00:00Z`)) / 86400000);
@@ -104,6 +106,12 @@ export async function controler({ dossier, base, le }) {
   // 3 bis. La couverture (plan 3, tâche 2) : la liste des codes de la page des tarifs est celle du PDF du
   // registre, et chaque code a un verdict dans couverture.md. Une nouvelle page des tarifs rangée au registre
   // change l'empreinte : relancer couverture-codes.mjs, puis donner un verdict à chaque code nouveau.
+  const pageDesTarifs = registre.find((d) => d.id === PAGE_DES_TARIFS);
+  if (pageDesTarifs && estDate(pageDesTarifs.version) && jours(pageDesTarifs.version, le) > JOURS_PAGE_DES_TARIFS) {
+    infos.push(
+      `page des tarifs du ${pageDesTarifs.version}, il y a ${jours(pageDesTarifs.version, le)} jours (plus de ${JOURS_PAGE_DES_TARIFS}) : demander au propriétaire la page du jour sur ameli, pour la comparer (controle-mensuel.md, § 3 ter)`,
+    );
+  }
   const cheminCodes = join(dossier, 'couverture-codes.json');
   const cheminCouverture = join(dossier, 'couverture.md');
   if (existsSync(cheminCodes) && existsSync(cheminCouverture)) {

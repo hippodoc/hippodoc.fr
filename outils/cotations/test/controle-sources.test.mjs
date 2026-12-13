@@ -171,3 +171,14 @@ test('couverture (plan 3, tâche 2) : une liste tirée d’une autre page des ta
   assert.equal(ecarts.length, 1, ecarts.join('\n'));
   assert.match(ecarts[0], /^couverture : la liste des codes \(couverture-codes\.json\) n'est pas tirée de la page des tarifs du registre/);
 });
+
+test('page des tarifs de plus de 90 jours : un avertissement (pas un écart) pour en demander une nouvelle', async () => {
+  const d = sain();
+  modifier(d, 'sources/index.json', (r) => r.push({ ...r.find((x) => x.id === 'exemple-nomenclature'), id: 'ameli-tarifs-mg', version: '2026-09-14' }));
+  const page = (i) => i.startsWith('page des tarifs du 2026-09-14');
+  // Le 13 décembre 2026 : 90 jours tout juste, rien ; le 14 : 91 jours, l'avertissement.
+  assert.ok(!(await controle(d)).infos.some(page));
+  const { ecarts, infos } = await controle(d, '2026-12-14');
+  assert.deepEqual(ecarts, []);
+  assert.ok(infos.includes('page des tarifs du 2026-09-14, il y a 91 jours (plus de 90) : demander au propriétaire la page du jour sur ameli, pour la comparer (controle-mensuel.md, § 3 ter)'), infos.join('\n'));
+});

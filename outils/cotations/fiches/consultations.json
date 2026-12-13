@@ -285,7 +285,9 @@
           "sources": [
             "jo-arrete-2024-05-28-rdv-prevention-art-4-i",
             "jo-arrete-2026-07-28-rdv-prevention-art-5-i",
-            "ameli-tarifs-mg-p-11-rdv"
+            "ameli-tarifs-mg-p-11-rdv",
+            "jo-arrete-2024-05-28-rdv-prevention-art-4-iii",
+            "jo-arrete-2026-07-28-rdv-prevention-art-5-iii"
           ]
         }
       ],
@@ -4204,7 +4206,9 @@
         "jo-arrete-2024-05-28-rdv-prevention-art-2",
         "jo-arrete-2026-07-28-rdv-prevention-art-3",
         "jo-arrete-2024-05-28-rdv-prevention-art-4-i",
-        "jo-arrete-2026-07-28-rdv-prevention-art-5-i"
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-i",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iii",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iii"
       ]
     },
     {
@@ -4294,12 +4298,14 @@
           }
         ]
       },
-      "raison": "Précise l’âge du patient : le rendez-vous prévention se facture de 18 à 25 ans, de 45 à 50 ans, de 60 à 65 ans et de 70 à 75 ans (bornes incluses).",
+      "raison": "Précise l’âge du patient : le rendez-vous prévention se facture de 18 à 25 ans, de 45 à 50 ans, de 60 à 65 ans et de 70 à 75 ans (bornes incluses), seul, sans majoration (« Aucune majoration ne peut être facturée en sus de ces tarifs ») ; hors de ces âges, c’est une consultation. D’ici là, l’outil n’ajoute aucune majoration.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "jo-arrete-2024-05-28-rdv-prevention-art-2",
-        "jo-arrete-2026-07-28-rdv-prevention-art-3"
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
       ]
     },
     {
@@ -4471,6 +4477,15 @@
             "contient": "rdv"
           },
           {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
             "un": [
               {
                 "q": "actes",
@@ -4562,6 +4577,204 @@
         "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
         "jo-arrete-2026-07-28-rdv-prevention-art-6",
         "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "verification-rdv-complement-besoin",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "ligne": "RDV"
+          },
+          {
+            "un": [
+              {
+                "ligne": "JKHD001"
+              },
+              {
+                "ligne": "DEQP003"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Frottis ou électrocardiogramme avec le rendez-vous prévention : seulement « dans le cas où un besoin est identifié lors du déroulement de l'entretien de prévention » (arrêté).",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "hors-champ-rdv-age-tranche",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "rdvTranche",
+                    "egal": "18-25"
+                  },
+                  {
+                    "non": {
+                      "q": "age",
+                      "egal": "16-25"
+                    }
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "rdvTranche",
+                    "dans": [
+                      "45-50",
+                      "60-65",
+                      "70-75"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "q": "age",
+                      "egal": "26-79"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "L’âge du patient et la tranche d’âge du rendez-vous prévention ne vont pas ensemble : corrige l’un des deux.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3"
+      ]
+    },
+    {
+      "id": "hors-champ-rdv-tranche-a-preciser-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-donnee"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "epg"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Rendez-vous prévention et un autre acte : précise l’âge du patient. Dans une tranche de l’arrêté, l’autre acte ne s’ajoute pas au rendez-vous (« n'est pas cumulable ») ; hors des tranches, c’est une consultation, avec ses règles.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-v",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-v",
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3"
       ]
     }
   ]

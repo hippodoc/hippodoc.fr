@@ -510,6 +510,58 @@ export const BASE: Base = {
       "sources": []
     },
     {
+      "id": "rdvTranche",
+      "libelle": "Âge du patient pour le rendez-vous prévention",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "18-25",
+          "libelle": "de 18 à 25 ans"
+        },
+        {
+          "valeur": "45-50",
+          "libelle": "de 45 à 50 ans"
+        },
+        {
+          "valeur": "60-65",
+          "libelle": "de 60 à 65 ans"
+        },
+        {
+          "valeur": "70-75",
+          "libelle": "de 70 à 75 ans"
+        },
+        {
+          "valeur": "autre",
+          "libelle": "un autre âge"
+        }
+      ],
+      "defaut": "a-preciser",
+      "aide": "Les tranches d'âge de l'arrêté, bornes incluses.",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3"
+      ]
+    },
+    {
+      "id": "rdvConsultation",
+      "libelle": "Un besoin repéré pendant l'entretien t'a fait faire aussi une consultation ?",
+      "type": "oui-non",
+      "defaut": false,
+      "aide": "L'arrêté permet d'ajouter au rendez-vous une seule consultation, un frottis ou un électrocardiogramme, quand un besoin est repéré pendant l'entretien.",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-un-seul",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-un-seul"
+      ]
+    },
+    {
       "id": "frottisDepistage",
       "libelle": "Frottis de dépistage du cancer du col, selon les recommandations de la HAS ?",
       "type": "oui-non",
@@ -958,58 +1010,6 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "rdvTranche",
-      "libelle": "Âge du patient pour le rendez-vous prévention",
-      "type": "choix",
-      "options": [
-        {
-          "valeur": "a-preciser",
-          "libelle": "à préciser"
-        },
-        {
-          "valeur": "18-25",
-          "libelle": "de 18 à 25 ans"
-        },
-        {
-          "valeur": "45-50",
-          "libelle": "de 45 à 50 ans"
-        },
-        {
-          "valeur": "60-65",
-          "libelle": "de 60 à 65 ans"
-        },
-        {
-          "valeur": "70-75",
-          "libelle": "de 70 à 75 ans"
-        },
-        {
-          "valeur": "autre",
-          "libelle": "un autre âge"
-        }
-      ],
-      "defaut": "a-preciser",
-      "aide": "Les tranches d'âge de l'arrêté, bornes incluses.",
-      "sources": [
-        "jo-arrete-2024-05-28-rdv-prevention-art-2",
-        "jo-arrete-2026-07-28-rdv-prevention-art-3"
-      ]
-    },
-    {
-      "id": "rdvConsultation",
-      "libelle": "Un besoin repéré pendant l'entretien t'a fait faire aussi une consultation ?",
-      "type": "oui-non",
-      "defaut": false,
-      "aide": "L'arrêté permet d'ajouter au rendez-vous une seule consultation, un frottis ou un électrocardiogramme, quand un besoin est repéré pendant l'entretien.",
-      "sources": [
-        "jo-arrete-2024-05-28-rdv-prevention-art-5",
-        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
-        "jo-arrete-2026-07-28-rdv-prevention-art-6",
-        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins",
-        "jo-arrete-2024-05-28-rdv-prevention-art-5-un-seul",
-        "jo-arrete-2026-07-28-rdv-prevention-art-6-un-seul"
-      ]
-    },
-    {
       "id": "choixMajoration",
       "libelle": "Deux majorations sont possibles et ne se cumulent pas : laquelle factures-tu ?",
       "type": "choix",
@@ -1360,7 +1360,9 @@ export const BASE: Base = {
           "sources": [
             "jo-arrete-2024-05-28-rdv-prevention-art-4-i",
             "jo-arrete-2026-07-28-rdv-prevention-art-5-i",
-            "ameli-tarifs-mg-p-11-rdv"
+            "ameli-tarifs-mg-p-11-rdv",
+            "jo-arrete-2024-05-28-rdv-prevention-art-4-iii",
+            "jo-arrete-2026-07-28-rdv-prevention-art-5-iii"
           ]
         }
       ],
@@ -15741,7 +15743,9 @@ export const BASE: Base = {
         "jo-arrete-2024-05-28-rdv-prevention-art-2",
         "jo-arrete-2026-07-28-rdv-prevention-art-3",
         "jo-arrete-2024-05-28-rdv-prevention-art-4-i",
-        "jo-arrete-2026-07-28-rdv-prevention-art-5-i"
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-i",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iii",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iii"
       ]
     },
     {
@@ -23275,6 +23279,161 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-g-crd-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "CRD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-g-crm-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "CRM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-g-crn-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "CRN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-g-crs-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "CRS",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-g-f-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "F",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
       "id": "exclusion-g-jkhd001",
       "type": "exclusion",
       "si": {
@@ -23296,6 +23455,25 @@ export const BASE: Base = {
               "q": "actes",
               "contient": "ecg"
             }
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "rdv"
+                },
+                {
+                  "q": "rdvTranche",
+                  "dans": [
+                    "18-25",
+                    "45-50",
+                    "60-65",
+                    "70-75"
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -23311,6 +23489,285 @@ export const BASE: Base = {
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-16491",
         "ameli-ccam-annexe-24-p-160-jkhd001"
+      ]
+    },
+    {
+      "id": "exclusion-g-mcg-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "MCG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-g-mcu-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "MCU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-g-meg-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "MEG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-g-mhp-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-g-mic-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "MIC",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-g-mis-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "MIS",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-g-mm-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "MM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-g-mn-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "MN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-g-mop-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
       ]
     },
     {
@@ -23376,6 +23833,161 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-48-art-15-2-5"
+      ]
+    },
+    {
+      "id": "exclusion-g-mrt-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "MRT",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-g-msh-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "MSH",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-g-mu-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "MU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-g-mut-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "MUT",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-g-piv-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "PIV",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
       ]
     },
     {
@@ -23469,6 +24081,37 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-g-she-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
       "id": "exclusion-g-she-une-lecture",
       "type": "exclusion",
       "si": {
@@ -23501,6 +24144,37 @@ export const BASE: Base = {
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
         "jo-convention-2024-06-04-p-18-19-art-18-3",
         "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "exclusion-g-snp-rdv-a-preciser",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
       ]
     },
     {
@@ -104557,6 +105231,65 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "hors-champ-rdv-age-tranche",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "rdvTranche",
+                    "egal": "18-25"
+                  },
+                  {
+                    "non": {
+                      "q": "age",
+                      "egal": "16-25"
+                    }
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "rdvTranche",
+                    "dans": [
+                      "45-50",
+                      "60-65",
+                      "70-75"
+                    ]
+                  },
+                  {
+                    "non": {
+                      "q": "age",
+                      "egal": "26-79"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "L’âge du patient et la tranche d’âge du rendez-vous prévention ne vont pas ensemble : corrige l’un des deux.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3"
+      ]
+    },
+    {
       "id": "hors-champ-rdv-domicile",
       "type": "hors-champ",
       "si": {
@@ -104605,6 +105338,115 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "hors-champ-rdv-tranche-a-preciser-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-donnee"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "epg"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Rendez-vous prévention et un autre acte : précise l’âge du patient. Dans une tranche de l’arrêté, l’autre acte ne s’ajoute pas au rendez-vous (« n'est pas cumulable ») ; hors des tranches, c’est une consultation, avec ses règles.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-v",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-v",
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3"
+      ]
+    },
+    {
       "id": "hors-champ-rdv-un-seul-autre-acte",
       "type": "hors-champ",
       "si": {
@@ -104616,6 +105458,15 @@ export const BASE: Base = {
           {
             "q": "actes",
             "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
           },
           {
             "un": [
@@ -117813,6 +118664,25 @@ export const BASE: Base = {
                 "egal": false
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "rdv"
+                },
+                {
+                  "q": "rdvTranche",
+                  "dans": [
+                    "18-25",
+                    "45-50",
+                    "60-65",
+                    "70-75"
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -118065,6 +118935,25 @@ export const BASE: Base = {
           },
           {
             "ligne": "JKHD001"
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "rdv"
+                },
+                {
+                  "q": "rdvTranche",
+                  "dans": [
+                    "18-25",
+                    "45-50",
+                    "60-65",
+                    "70-75"
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -126429,6 +127318,36 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-rdv-complement-besoin",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "ligne": "RDV"
+          },
+          {
+            "un": [
+              {
+                "ligne": "JKHD001"
+              },
+              {
+                "ligne": "DEQP003"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Frottis ou électrocardiogramme avec le rendez-vous prévention : seulement « dans le cas où un besoin est identifié lors du déroulement de l'entretien de prévention » (arrêté).",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
       "id": "verification-rdv-majorations-consultation",
       "type": "verification",
       "si": {
@@ -126472,12 +127391,14 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Précise l’âge du patient : le rendez-vous prévention se facture de 18 à 25 ans, de 45 à 50 ans, de 60 à 65 ans et de 70 à 75 ans (bornes incluses).",
+      "raison": "Précise l’âge du patient : le rendez-vous prévention se facture de 18 à 25 ans, de 45 à 50 ans, de 60 à 65 ans et de 70 à 75 ans (bornes incluses), seul, sans majoration (« Aucune majoration ne peut être facturée en sus de ces tarifs ») ; hors de ces âges, c’est une consultation. D’ici là, l’outil n’ajoute aucune majoration.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "jo-arrete-2024-05-28-rdv-prevention-art-2",
-        "jo-arrete-2026-07-28-rdv-prevention-art-3"
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
       ]
     },
     {
@@ -130593,6 +131514,14 @@ export const BASE: Base = {
       "extrait": "Médecins, sages-femmes | RDV",
       "version": "2024-05-28"
     },
+    "jo-arrete-2024-05-28-rdv-prevention-art-4-iii": {
+      "document": "jo-arrete-2024-05-28-rdv-prevention",
+      "titreDocument": "Arrêté du 28 mai 2024 relatif aux effecteurs, au contenu et aux modalités de tarification des rendez-vous de prévention",
+      "localisation": "Article 4, III",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049607684",
+      "extrait": "III. - Ces tarifs ne sont facturables que par les professionnels de santé mentionnés à l'article 3 et ayant adhéré aux conventions nationales prévues par les articles L. 162-5, L. 162-9 et L. 162-16-1 du code de la sécurité sociale ou par les centres de santé mentionnés à l'article L. 6323-1 du code de la santé publique ayant adhéré à l'accord mentionné à l'article L. 162-32-1 du code de la sécurité sociale lorsque l'entretien est réalisé par un professionnel de santé mentionné à l'article 3.",
+      "version": "2024-05-28"
+    },
     "jo-arrete-2024-05-28-rdv-prevention-art-4-iv": {
       "document": "jo-arrete-2024-05-28-rdv-prevention",
       "titreDocument": "Arrêté du 28 mai 2024 relatif aux effecteurs, au contenu et aux modalités de tarification des rendez-vous de prévention",
@@ -130663,6 +131592,14 @@ export const BASE: Base = {
       "localisation": "Article 5, I, tableau, colonnes (professionnel) | Code prestation pour les entretiens de prévention, ligne des médecins",
       "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054596430",
       "extrait": "Médecins, sage-femmes | RDV",
+      "version": "2026-07-28"
+    },
+    "jo-arrete-2026-07-28-rdv-prevention-art-5-iii": {
+      "document": "jo-arrete-2026-07-28-rdv-prevention",
+      "titreDocument": "Arrêté du 28 juillet 2026 relatif aux effecteurs, au contenu et aux modalités de tarification des rendez-vous de prévention",
+      "localisation": "Article 5, III",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054596430",
+      "extrait": "III. - Ces tarifs ne sont facturables que par les professionnels de santé mentionnés à l'article 4 et ayant adhéré aux conventions nationales prévues par les articles L. 162-5, L. 162-9 et L. 162-16-1 du code de la sécurité sociale ou par les centres de santé mentionnés à l'article L. 6323-1 du code de la santé publique ayant adhéré à l'accord mentionné à l'article L. 162-32-1 du code de la sécurité sociale lorsque l'entretien est réalisé par un professionnel de santé mentionné à l'article 4.",
       "version": "2026-07-28"
     },
     "jo-arrete-2026-07-28-rdv-prevention-art-5-iv": {
