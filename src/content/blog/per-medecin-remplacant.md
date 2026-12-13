@@ -9,6 +9,7 @@ seriesId: "divers"
 theme: "budget-patrimoine"
 readTime: "12 min"
 cover: "/blog/per-medecin-remplacant-cover.webp"
+featured: true
 tags:
   - "Guide et Conseil"
 cta: "Teste ton versement PER dans le simulateur"

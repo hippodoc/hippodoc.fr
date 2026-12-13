@@ -17666,7 +17666,9 @@ propriétaire.
   son bouton), intérêts composés, base financière.
 - **À suivre** : le barème des revenus 2026 vient du projet de loi de finances pour 2027 (+ 2,1 %, « en
   discussion au 12 décembre 2026 ») : à relire au vote définitif. L'article est daté par nature (31 décembre).
-- `PLANCHER_FAQ` : 102 pages, 624 questions. La une ne change pas.
+- `PLANCHER_FAQ` : 102 pages, 624 questions.
+- **À la une** (décision du propriétaire) : `featured: true` passe du logement à cet article, jusqu'au
+  31 décembre ; `/ig` suit. Après cette date, le rendre au logement.
 - Preuve : contre `main`, seuls changent `/blog`, le thème, `/ig`, `/qui-sommes-nous`, les trois articles du
   maillage, la recherche, RSS, `llms.txt` et le sitemap ; feuille commune inchangée ; texte comparé mot à mot ;
   Lighthouse mobile 100 partout, CLS 0.
