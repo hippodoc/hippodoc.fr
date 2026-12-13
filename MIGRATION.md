@@ -18113,6 +18113,77 @@ Demande du propriétaire : à la place de la case du guide des déclarations, un
   l'essai prend la dernière rangée entière à partir de 700 px.
 - Preuve : build (124 pages) et `verify-site.mjs` passent ; seule `/ig` change.
 
+### 9.iy Cotations : les finitions renvoyées au plan 3 (13 décembre 2026)
+
+Plan 3 des cotations, tâche 1 (`docs/superpowers/plans/2026-12-13-cotations-plan-3.md`) : les mineurs de § 9.iv
+(« Mineurs connus, reportés »). Aucun montant d'une cotation ne change (vérifié : 2 412 jeux de l'oracle, les 862 cas
+et 15 000 jeux tirés, ancienne base contre nouvelle, aucune ligne ni aucun total différents).
+
+**Ce que voit le médecin (changements visibles).**
+
+- **Le tableau du moyeu se replie par groupe au téléphone** : un pli (`<details>`) par groupe, fermé sous 640 px
+  (fiche blanche, titre et « + », qui tourne à l'ouverture ; pas de jaune), montré ouvert à partir de 640 px sans que
+  le pli s'ouvre (`::details-content`, Chromium 131, Safari 18.4, Firefox 143 ; sans lui, le pli s'ouvre d'un appui).
+  Une ancre vers une ligne (`#code-g`) ou un groupe (`#groupe-…`, posée désormais sur le contenu du pli, le titre
+  prend `#groupe-…-titre`) ouvre son pli sans script (vérifié dans Chromium et WebKitGTK 2.52). Hauteur de la page
+  à 390 px : 16 623 → 7 179 px ; à partir de 640 px, inchangée. Tout le texte reste dans le HTML : texte visible et
+  JSON-LD du moyeu et des six pages identiques au build d'avant (spans mis à part). Nouvelle série PostHog :
+  `cotations_tableau_pli` (le titre d'un pli).
+- **La barre du téléphone dit les quantités** : « VG + MDM + IKM × 12 », comme la ligne.
+- **Une heure de nuit répondue ne tient que six heures** : au retour sur l'onglet, plus de six heures après la
+  réponse, pour un acte daté d'aujourd'hui, le jour et l'heure reviennent à leur défaut avec le message de la
+  nouvelle journée (« Nouvelle journée : jour et heure remis à zéro. »).
+- **Les coupures** : dans l'îlot, un nombre et son unité (« 6 h », « 23 h 40 », « 48 heures », « 81 ans »,
+  « 53,00 € ») et un mot et le « ? », « : »… qui le suivent ne se séparent plus en fin de ligne (`TexteNoue` :
+  `nouerUnites`, nouvelle fonction de `src/lib/typo.ts`, puis `nouer`) ; aucun caractère des données ne change.
+- **« Ne pas ajouter »** : après les actes, un code « dû dans aucune lecture » passe après ceux qu'une lecture
+  facture (« Non ajoutée : voir « À vérifier » ») : la MHP que la MN exclut ne passe plus devant la MN de nuit.
+  Interprétation de « l'ordre suit la priorité de la base » du plan : la priorité des règles mettait justement la
+  MHP devant ; à confirmer par le propriétaire.
+- **La zone de montagne** (base, relecture de facturation à faire) :
+  - la question se pose après la relation et les actes (fiche « Les actes », juste avant le contexte de la visite
+    longue ; plus bas, elle faisait paraître ce contexte pour des soins palliatifs) : elle ne paraît plus quand un
+    acte met le cas hors champ, ni pour une visite adressée par le SAS hors patient du médecin, ni en garde sans
+    visite justifiée ; elle paraît où elle change la ligne (MDM, IKM) ; quand une visite de nuit en montagne est hors
+    champ (P8), l'âge, la relation et les actes se demandent avant ce hors champ ;
+  - garde sans visite justifiée : « Ne pas ajouter » nomme les IK (plus l'IKM), dès 1 km au-delà de l'agglomération
+    (avant : 2 km en plaine, 1 km en montagne), et le « ? » des IK ajoute « (IKM quand ton cabinet et le domicile du
+    patient sont tous deux en zone de montagne) » ; la règle `ne-pas-ajouter-ikm-garde-non-justifiee` est retirée
+    (identifiant à ne pas réutiliser) ; le « ? » de l'IKM sur un trajet mixte en garde ne vaut plus que pour une
+    visite justifiée (il disait « la ligne porte les IK de plaine » là où elles ne sont pas ajoutées) ;
+  - le « ? » de la MD des visites adressées par le SAS (sous 24 heures, et après 24 heures hors patient du
+    médecin) nomme la MDM : « la MD (la MDM en zone de montagne) se lit de deux façons », « L'outil n'ajoute pas la
+    MD ou la MDM, ni les IK qu'elle ouvrirait. » (relevé NGAP p. 29, art. 14.2, 5 ajouté à leurs sources) ;
+  - la règle `exclusion-mzjb001-md-aucune-mdm-premier-vl-domicile`, devenue impossible (elle ne valait qu'avec
+    un cas déjà hors champ), est retirée ;
+  - trouvé par les contrôles redatés : le « ? » de la SNP (patient adressé par le SAS, associé ou qui te choisit)
+    sortait avec une consultation complexe sur la ligne (CCP avec RQD), alors que la SNP ne s'y cumule pas : les dix
+    règles `verification-snp-associe*` et `verification-snp-choisit*` ne valent plus avec CCP, COE, MPH, IMT, VL ou VSP
+    sur la ligne.
+
+**Contrôles.** `periodesDeLaBase` prend aussi le dernier jour d'une période qui se ferme ; le silence, l'ordre, les
+paires et M12 cotent aux dates des tirages (`dateDuJeu`) ; essais : une base décalée en 2027, l'ancien tarif dans la
+nouvelle période, « pas un samedi » un jour férié, ce que chaque préfixe de classe attrape. Le contrôle M12 à domicile
+ne compte plus la raison de la bande quand, sans le geste, le cas reste hors champ (un dossier à domicile, par
+exemple : la cotation n'en dépend pas ; écart déjà présent, révélé par les nouveaux tirages). L'oracle du moteur tire
+ses jeux dans l'ordre des identifiants (un déplacement de question ne les retire plus tous) et a été réécrit :
+1 641 empreintes sur 2 412 changent : 1 387 par le nouveau tirage seul (même sortie des deux bases sur ces jeux),
+232 par l'ordre des questions, 13 par la zone qui ne se pose plus, 3 par des questions de plus avant un hors champ
+de montagne, 6 par un texte de « ? » changé (4 d'entre elles sans la question de la zone) ; aucune par une ligne ;
+deux cas de chemin retirés avec leurs règles. `verify-site.mjs` avertit quand le moyeu
+montre un tarif en vigueur depuis une date d'après `COTATIONS_LAST_UPDATED_ISO`. L'essai du dernier build dit quoi
+faire quand son `dist/` vient d'un aperçu.
+
+**Mesures** (13 décembre 2026) : CLS 0 de 320 à 1 440 px (chargement et défilement du moyeu) ; Lighthouse
+téléphone, moyeu 95 à 98, page ECG 100, accessibilité, bonnes pratiques et SEO 100 ; la règle `content-visibility`
+est sur le pli (sur son contenu seul, le tableau plié se mettait en forme à la première mesure : 94). Loupe de mise
+en page : 0 écart. Feuille commune inchangée (`_astro_assets.BW61kIOb.css`) ; seules les sept pages des cotations
+changent dans le build.
+
+**À relire par le propriétaire** : la relecture de facturation des changements de la base (liste ci-dessus, et le
+rapport de la tâche) ; l'ordre de « Ne pas ajouter » ; faut-il une ligne dans « Ce qui a changé » du moyeu pour ces
+règles (non ajoutée : aucune cotation ne change).
+
 
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
