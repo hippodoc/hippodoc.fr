@@ -328,7 +328,7 @@ export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux,
           )}
           <button type="button" className="co-btn" onClick={patientSuivant} data-ph="cotations_patient_suivant">Patient suivant</button>
           {copierLien && (
-            <button type="button" className="co-btn" onClick={copierLien} data-ph="cotations_copie_lien">
+            <button type="button" className="co-btn co-btn-discret" onClick={copierLien} data-ph="cotations_copie_lien">
               {copiee === 'lien' ? 'Lien copié' : 'Copier le lien du cas'}
             </button>
           )}

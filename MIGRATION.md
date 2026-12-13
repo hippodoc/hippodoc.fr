@@ -17998,6 +17998,22 @@ cas »). Sous `/outils/cotations`, rien de cela ne part :
   test:cotations` ; il se réécrit sciemment (`node src/lib/cotations/test/oracle.ts --ecrire`, puis lire le
   diff).
 
+**Loupe de mise en page** (13 décembre 2026, après publication ; retour du propriétaire sur le moyeu en ligne :
+« pas harmonieux, pas stylé », des éléments qui se touchent). Mise en page seule, aucun mot changé. Mesuré par
+script (Chromium, 320 à 1 440 px, moyeu en sept états dont la vue du propriétaire, et les six pages d'actes ;
+WebKitGTK de 320 à 1 180 px) sur l'échelle de CLAUDE.md « Les cotations » : 2 724 écarts avant (23 sortes ;
+257 dans WebKit), 0 après. Causes principales : la remise à zéro `.co :is(p, ul…) { margin: 0 }` pesait plus
+que les classes et annulait leurs marges (ligne d'honnêteté collée aux boutons, précision et signal collés aux
+options) ; les pastilles « aujourd'hui » / « il est … » à cheval sur le bord des options (remplacées par un
+liseré de l'option et une clé au bout de la ligne de la question) ; trois boutons en rangée boiteuse (grille :
+« Copier » et « Patient suivant » à parts égales, « Copier le lien du cas » discret dessous, l'un sous l'autre
+au téléphone) ; un rythme inégal dans la fiche du résultat (13 à 41 px, désormais 27 à 30 px entre parties) ;
+la fiche collée à 16 px de la bulle (32 px), la barre du téléphone touchant la bulle (16 px) ; la raison d'une
+ligne coupée au milieu d'un mot au téléphone (sous le jeton désormais) ; deux cotations possibles côte à côte
+dans une fiche de 400 px (à partir de 560 px seulement). CLS 0 (hydratation, clés de suggestion) ; Lighthouse
+téléphone : moyeu 97–98, ECG 100 ; feuille commune inchangée (`_astro_assets.BW61kIOb.css`), autres pages
+identiques au build de `main`.
+
 **Mineurs connus, reportés** (aucun ne fait payer plus) : la question de la zone de montagne paraît encore
 sur des visites où elle ne change rien (garde, MU, SAS : à régler dans les fiches) ; « km » écrit en dur ; la
 barre du téléphone ne montre pas les quantités (« × 10 ») ; la ligne d'honnêteté peut se recouper d'une
@@ -18008,6 +18024,13 @@ environ 10 000 px au téléphone (pastilles de groupe pour s'y déplacer ; le re
 ancres) ; la bulle de chat passe sur le bord droit du tableau des associations à 1 180 px pendant le
 défilement ; dans « Ne pas ajouter », une MHP « due dans aucune lecture » peut passer avant une majoration de
 nuit ; les contrôles du silence, de l'ordre et des paires restent datés du 2 mars 2026.
+
+**Contenu ajouté : protection de la base (13 décembre 2026).** Le dépôt GitHub est passé en privé par le
+propriétaire le 13 décembre 2026. Une phrase s'ajoute en fin de « Comment on vérifie » sur `/outils/cotations`
+(`TEXTES.protection` de `src/data/cotations/moyeu.ts`) et une phrase à l'article 10 des conditions d'utilisation
+(`src/pages/conditions-utilisations.astro`) : la base de l'outil de cotations est protégée au titre du droit des
+producteurs de bases de données (CPI, L341-1 et suivants), extraction ou réutilisation substantielle interdite sans
+accord écrit. Le moteur et la base restent lisibles dans le navigateur (calcul local) : la protection est juridique.
 
 **Ce qui reste au propriétaire avant la publication** (dans cet ordre ; état au 13 décembre 2026 : « Validation et
 publication », plus haut) :

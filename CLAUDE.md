@@ -683,12 +683,19 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
   et `src/lib/cotations/test/**`). Rendu du build : réponses par défaut à `dateDuRendu` (G) ; au montage la
   date du jour, le secteur retenu, l'adresse (moyeu seulement ; une page d'acte passe `preRempli` et
   `pageActe`). Jamais de majoration tirée de l'horloge : `jour` n'est tiré de la date que si le médecin
-  (ou le lien) l'a donnée ; jour et nuit d'aujourd'hui sont des pastilles hors du flux posées sur l'option
-  (CLS 0). Calcul derrière `useDeferredValue`. Zone du résultat `ph-sensitive`, choix `ph-no-capture`,
+  (ou le lien) l'a donnée ; jour et nuit d'aujourd'hui : un liseré de l'option (ombre) et une clé au bout
+  de la ligne de la question (`.co-cle`, hors du flux ; CLS 0). Calcul derrière `useDeferredValue`. Zone du résultat `ph-sensitive`, choix `ph-no-capture`,
   aucun montant dans un attribut, aucun âge ni relation ni montant dans un événement ; chaque contrôle a un
   `data-ph="cotations_*"`. Pas de jaune. À partir de 960 px, résultat collé à `top: 100px`,
-  `max-height: calc(100vh - 188px)` (88 px pour la bulle) ; au téléphone, barre fixe à 72 px du bord droit,
-  cachée sous la bannière, le tiroir et un champ qui a le focus. Bloc `ssr` comme les autres outils.
+  `max-height: calc(100vh - 204px)` (32 px au-dessus de la bulle) ; au téléphone, barre fixe à 88 px du bord
+  droit (16 px de la bulle), cachée sous la bannière, le tiroir et un champ qui a le focus. Bloc `ssr` comme
+  les autres outils.
+- **Espacements** (loupe, § 9.iv ; mesurés de 320 à 1 440 px, Chromium et WebKit) : 4 px entre deux textes
+  d'un bloc ; 8 px entre voisins d'une ligne, contrôles d'un même groupe, un texte et son contrôle, un texte et
+  un filet, et de remplissage horizontal de toute boîte peinte ; 12 px entre contrôles de groupes différents ou
+  un contrôle et un bloc ; 16 px entre blocs ; 28 px (± 2) d'encre à encre entre les parties de la fiche du
+  résultat. Les boutons en grille, jamais en rangée qui boite. Une marge sur un `p` ou un `ul` de l'îlot ne
+  vaut que parce que la remise à zéro est `.co :where(…)` : ne pas la rendre plus lourde.
 - **Le moyeu** : `src/pages/outils/[cotations].astro` (ce nom pour que sa feuille sorte en
   `_cotations_.*.css`), textes `src/data/cotations/moyeu.ts` (`TABLEAU` : 81 conditions, chacune avec ses
   relevés ; `refusDuMoyeu` arrête la construction si un code n'a pas sa ligne ou un relevé manque ;

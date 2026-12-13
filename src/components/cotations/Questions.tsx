@@ -78,8 +78,9 @@ function Nombre({ q, valeur, repondre }: { q: Q; valeur: Valeur | undefined; rep
 export function Question({ q, reponses, nom, manque, repondre, suggestion, children }: {
   q: Q;
   /**
-   * L'option qu'aujourd'hui ou l'heure suggèrent (jour, nuit) : une pastille posée sur son bord, hors du flux
-   * (rien ne bouge quand elle paraît au montage), et la phrase entière pour les lecteurs d'écran. Un appui
+   * L'option qu'aujourd'hui ou l'heure suggèrent (jour, nuit) : un liseré sur l'option et une clé au bout de la
+   * ligne de la question, hors du flux (rien ne bouge quand ils paraissent au montage), et la phrase entière
+   * pour les lecteurs d'écran. Un appui
    * sur l'option la répond ; rien n'est répondu sans lui.
    */
   suggestion?: { valeur: Valeur; badge: string; texte: string };
@@ -115,6 +116,9 @@ export function Question({ q, reponses, nom, manque, repondre, suggestion, child
           .filter((o) => !(o.valeur === 'a-preciser' && o.libelle === 'à préciser'))
           .map((o) => ({ valeur: o.valeur, libelle: courts?.[o.valeur] ?? o.libelle, complet: courts ? o.libelle : undefined }));
   const choisie = options.find((o) => o.valeur === valeur);
+  // La suggestion ne se montre que tant que l'option n'est pas cochée : un liseré sur l'option, une clé au bout
+  // de la ligne de la question (hors du flux, comme le liseré : rien ne bouge quand ils paraissent au montage).
+  const suggeree = suggestion !== undefined && valeur !== suggestion.valeur && options.some((o) => o.valeur === suggestion.valeur) ? suggestion : null;
   // Sous un contrôle segmenté, le libellé entier de la base quand il précise quelque chose.
   const precision = choisie?.complet && /\(|,/.test(choisie.complet) ? choisie.complet : null;
 
@@ -127,17 +131,13 @@ export function Question({ q, reponses, nom, manque, repondre, suggestion, child
         {manque && <span className="co-a-preciser"> à préciser</span>}
       </legend>
       {q.aide && <Aide texte={q.aide} sujet={q.libelle} />}
+      {suggeree && <span className="co-cle" aria-hidden="true">{suggeree.badge}</span>}
       <div className="co-options">
         {options.map((o) => (
-          <label className="co-option" key={String(o.valeur)}>
+          <label className={suggeree && suggeree.valeur === o.valeur ? 'co-option co-suggeree' : 'co-option'} key={String(o.valeur)}>
             <input type="radio" name={`${nom}-${q.id}`} checked={valeur === o.valeur} onChange={() => repondre(q.id, o.valeur)} data-ph={`cotations_${q.id}`} />
             <span>{o.libelle}</span>
-            {suggestion && suggestion.valeur === o.valeur && valeur !== o.valeur && (
-              <>
-                <span className="co-badge" aria-hidden="true">{suggestion.badge}</span>
-                <span className="co-sr"> : {suggestion.texte}</span>
-              </>
-            )}
+            {suggeree && suggeree.valeur === o.valeur && <span className="co-sr"> : {suggeree.texte}</span>}
           </label>
         ))}
       </div>

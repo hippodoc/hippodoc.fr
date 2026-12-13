@@ -174,18 +174,18 @@
 .co-reponse .co-reponse-btn { margin-top: 14px; min-height: 48px; font-size: 1rem; }
 @media (max-width: 559px) {
   .co-acte .co-tete { padding-top: 96px; }
-  .co-acte .co-h1 { margin: 6px 0 14px; }
+  .co-acte .co-h1 { margin: 10px 0 16px; }
   .co-reponse { padding: 14px 16px 16px; }
   .co-reponse .co-reponse-btn { width: 100%; }
 }
 .co-assoc { margin-top: 40px; }
-.co-acte .co-assoc-titre { --corps: clamp(1.375rem, 3vw, 1.75rem); margin-bottom: 14px; }
+.co-acte .co-assoc-titre { --corps: clamp(1.375rem, 3vw, 1.75rem); margin-bottom: 16px; }
 .co-assoc-table { table-layout: auto; }
 .co-assoc-table .co-a-situation { font-weight: var(--tb); }
 .co-a-lignes { display: block; font-weight: var(--tb); }
 .co-a-sans { display: block; margin-top: 2px; font-size: 0.8125rem; color: var(--ink-2); }
 .co-t-ou { margin-right: 4px; font-size: 0.8125rem; color: var(--ink-2); }
-.co-assoc-note { margin-top: 10px; font-size: 0.875rem; color: var(--ink-2); }
+.co-assoc-note { margin-top: 12px; font-size: 0.875rem; color: var(--ink-2); }
 @media (min-width: 640px) {
   .co-assoc-table .co-t-tarif { width: 9.5rem; }
   /* Les colonnes nomment le secteur : pas de S1 ni de S2 devant chaque montant. */
@@ -207,11 +207,11 @@
 .co-regle li:first-child { border-top: 0; padding-top: 0; }
 .co-regle li::before { content: ""; position: absolute; top: calc(12px + 0.7em); left: 4px; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
 .co-regle li:first-child::before { top: 0.7em; }
-.co-ref { display: inline-grid; place-items: center; min-width: 26px; height: 26px; margin: -4px 0; padding: 0 6px; border-radius: var(--r-pill); background: var(--paper); box-shadow: var(--clay-sm); font-size: 0.8125rem; font-weight: var(--tb); color: var(--ink); text-decoration: none; vertical-align: 1px; }
+.co-ref { display: inline-grid; place-items: center; min-width: 24px; height: 22px; margin: -2px 2px; padding: 0 8px; border-radius: var(--r-pill); background: var(--paper); box-shadow: var(--clay-sm); font-size: 0.8125rem; font-weight: var(--tb); color: var(--ink); text-decoration: none; vertical-align: 1px; }
 .co-ref:hover { background: var(--sky-soft); }
 /* Une cible de 44 px autour du numéro, sans changer la ligne. */
 .co-ref { position: relative; }
-.co-ref::after { content: ""; position: absolute; inset: -9px 0; }
+.co-ref::after { content: ""; position: absolute; inset: -11px 0; }
 @media (min-width: 1024px) {
   .co-regles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
   .co-page .co-regle > h2 { --corps: clamp(1.5rem, 2.2vw, 1.875rem); }
@@ -252,11 +252,11 @@
 
 /* ───────── L'îlot ───────── */
 .co-ile { position: relative; font-size: 1rem; line-height: 1.5; color: var(--ink); }
-.co :is(p, ul, ol, blockquote) { margin: 0; }
-.co :is(ul, ol) { padding: 0; list-style: none; }
+.co :where(p, ul, ol, blockquote) { margin: 0; }
+.co :where(ul, ol) { padding: 0; list-style: none; }
 .co-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.co-grille { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-.co-questions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.co-grille { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.co-questions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 
 /* Lien d'évitement : hors de l'écran tant qu'il n'a pas le focus (aucun décalage quand il le prend). */
 .co-evite { position: absolute; z-index: 3; top: 8px; left: 8px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: var(--r-pill); background: var(--ink); color: #fff; font-weight: var(--tb); text-decoration: none; }
@@ -264,13 +264,17 @@
 
 /* Les fiches des questions */
 .co-fiche { position: relative; padding: 18px 18px 6px; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--clay); container: co-fiche / inline-size; }
+/* Sous 360 px, 14 px de bord : « Téléconsultation », coché (gras), garde 8 px d'air dans sa demi-largeur. */
+@media (max-width: 359px) {
+  .co-fiche { padding-inline: 14px; }
+}
 .co .co-fiche-titre { margin: 0 0 2px; font-family: var(--text); font-size: 0.8125rem; font-weight: var(--tb); letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; color: var(--ink-3); }
 
 /* Une question. La légende flotte : elle se range comme un bloc ordinaire dans le fieldset. */
 .co-q { position: relative; min-width: 0; margin: 0; padding: 14px 0 16px; border: 0; border-top: 1px solid var(--line); }
 .co-fiche-titre + .co-q { border-top: 0; padding-top: 10px; }
 .co-legende { display: block; font-size: 0.96875rem; font-weight: var(--tb); line-height: 1.35; color: var(--ink); text-wrap-style: pretty; }
-.co-choix > legend { float: left; width: 100%; margin: 0 0 10px; padding: 0; }
+.co-choix > legend { float: left; width: 100%; margin: 0 0 12px; padding: 0; }
 .co-choix:has(> .co-aide) > legend { padding-right: 40px; }
 .co-options { clear: both; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .co-option { position: relative; display: flex; align-items: center; min-height: 44px; padding: 9px 14px; border-radius: 14px; background: var(--sky-soft); box-shadow: inset 0 0 0 1px var(--line); font-size: 0.9375rem; line-height: 1.3; color: var(--ink); cursor: pointer; transition: background-color 120ms var(--ease), color 120ms var(--ease); }
@@ -279,24 +283,28 @@
 .co-option:hover { background: #E2EBFD; }
 .co-option:has(input:checked) { background: var(--brand); box-shadow: none; font-weight: var(--tb); color: #fff; }
 .co-option:has(input:focus-visible), .co-pastille:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
-.co-precision { clear: both; margin-top: 8px; font-size: 0.875rem; line-height: 1.45; color: var(--ink-2); }
+.co-precision { clear: both; margin-top: 10px; font-size: 0.875rem; line-height: 1.45; color: var(--ink-2); }
 .co-q[data-manque] > legend { color: var(--wait); }
 .co-a-preciser { display: inline-block; margin-left: 4px; padding: 0 8px; border-radius: var(--r-pill); background: var(--wait-bg); font-size: 0.75rem; font-weight: var(--tb); line-height: 1.6; color: var(--wait); vertical-align: 1px; }
 
 /* Contrôles segmentés et grilles (les colonnes suivent la largeur de la fiche, pas de la fenêtre). */
-.co-seg .co-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.co-seg .co-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .co-seg .co-option { justify-content: center; padding-inline: 8px; text-align: center; }
 .co-grille-2 .co-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .co-grille-3 .co-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @container co-fiche (min-width: 440px) {
   .co-grille-3 .co-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* Fiche très étroite (320 px, page d'acte) : « Téléconsultation » ne tient pas dans une demi-largeur à 15 px. */
+@container co-fiche (max-width: 279px) {
+  .co-seg .co-option { padding-inline: 8px; font-size: 0.8125rem; }
+}
 @container co-fiche (min-width: 520px) {
   .co-seg-4 .co-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* L'aide d'une question : un bouton nommé à côté de la légende (CLAUDE.md, « Poser une aide »). */
-.co-aide { position: absolute; top: 4px; right: -10px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-3); cursor: pointer; }
+.co-aide { position: absolute; top: 2px; right: -10px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-3); cursor: pointer; }
 .co-aide:hover { color: var(--ink); background: var(--sky-soft); }
 .co-q-date .co-aide, .co-q-nombre .co-aide { top: 12px; }
 .co.co-bulle { max-width: min(340px, 86vw); max-height: var(--radix-tooltip-content-available-height, 100vh); overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px; border: 0; border-radius: 20px; background: var(--paper); box-shadow: 0 0 0 1px var(--line), 0 18px 40px -16px rgba(13, 40, 105, 0.5); font-family: var(--text); font-size: 0.875rem; font-weight: var(--tw); line-height: 1.5; color: var(--ink-2); }
@@ -311,16 +319,21 @@
 .co-date input:focus-visible, .co-nombre input:focus-visible, .co-recherche input[type="search"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* Ce que la date dit du jour. */
-.co-signal { clear: both; margin-top: 10px; padding: 8px 12px; border-radius: 12px; background: var(--wait-bg); font-size: 0.875rem; line-height: 1.45; color: var(--wait); }
-/* Les suggestions du jour et de la nuit : une pastille sur le bord haut de l'option suggérée, hors du flux
-   (elle paraît au montage : rien ne bouge). L'espace entre les rangées des deux grilles lui laisse la place. */
-.co-grille-2 .co-options { row-gap: 14px; }
-.co-badge { position: absolute; top: -10px; right: 10px; z-index: 1; height: 20px; padding: 0 9px; border-radius: var(--r-pill); background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--brand); font-size: 0.75rem; font-weight: var(--tb); line-height: 20px; white-space: nowrap; color: var(--brand); pointer-events: none; }
+.co-signal { clear: both; margin-top: 12px; padding: 8px 12px; border-radius: 12px; background: var(--wait-bg); font-size: 0.875rem; line-height: 1.45; color: var(--wait); }
+/* Les suggestions du jour et de la nuit (loupe, § 9.iv) : l'option suggérée prend un liseré de marque, et une
+   clé au bout de la ligne de la question le dit (« ▭ aujourd'hui », « ▭ il est 23 h 40 »). Tout est hors du
+   flux ou dessiné par une ombre (ils paraissent au montage : rien ne bouge), et rien ne déborde de son hôte
+   (l'ancienne pastille, posée à cheval sur le bord haut de l'option, touchait son texte). Les questions du
+   jour et de l'heure n'ont pas d'aide : le bout de leur ligne est libre (mesuré de 320 à 1 440 px). */
+.co-option.co-suggeree { box-shadow: inset 0 0 0 1.5px var(--brand); }
+.co-cle { position: absolute; top: 14px; right: 0; display: flex; align-items: center; gap: 6px; height: 1.3rem; font-size: 0.75rem; font-weight: var(--tb); line-height: 1; white-space: nowrap; color: var(--brand); pointer-events: none; }
+.co-cle::before { content: ""; flex: none; width: 14px; height: 10px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--brand); }
+.co-fiche-titre + .co-q > .co-cle { top: 10px; }
 
 /* Les actes : pastilles, puis la recherche. */
 .co-q-actes > legend { float: left; width: 100%; margin: 0 0 10px; padding: 0; }
 .co-pastilles { clear: both; display: flex; flex-wrap: wrap; gap: 8px; }
-.co-pastille { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--r-pill); background: var(--sky-soft); box-shadow: inset 0 0 0 1px var(--line); font-size: 0.9375rem; line-height: 1.25; color: var(--ink); cursor: pointer; }
+.co-pastille { position: relative; display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 8px 16px; border-radius: var(--r-pill); background: var(--sky-soft); box-shadow: inset 0 0 0 1px var(--line); font-size: 0.9375rem; line-height: 1.25; color: var(--ink); cursor: pointer; }
 .co-pastille:hover { background: #E2EBFD; }
 .co-pastille:has(input:checked) { background: var(--brand); box-shadow: none; font-weight: var(--tb); color: #fff; }
 .co-recherche { margin-top: 14px; }
@@ -335,19 +348,27 @@
 
 /* ───────── Le résultat ───────── */
 .co-res { position: relative; padding: 20px 20px 16px; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--clay); container: co-res / inline-size; }
-.co .co-res-titre { margin: 0 0 10px; font-family: var(--display); font-size: 1.375rem; font-weight: var(--dw); letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); scroll-margin-top: 96px; }
+.co .co-res-titre { margin: 0 0 12px; font-family: var(--display); font-size: 1.375rem; font-weight: var(--dw); letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); scroll-margin-top: 96px; }
 .co-res-titre:focus { outline: none; }
 .co-res-titre:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .co-lecture { display: none; }
 .co .co-sous-titre { margin: 0 0 4px; font-family: var(--text); font-size: 0.8125rem; font-weight: var(--tb); letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; color: var(--ink-3); }
 
-.co-signaux { margin-top: 8px; }
-.co-signaux li { margin-top: 6px; padding: 8px 12px; border-radius: 12px; background: var(--wait-bg); font-size: 0.875rem; line-height: 1.45; color: var(--wait); }
+.co-signaux { margin: 16px 0 4px; }
+.co-signaux li + li { margin-top: 8px; }
+.co-signaux li { padding: 8px 12px; border-radius: 12px; background: var(--wait-bg); font-size: 0.875rem; line-height: 1.45; color: var(--wait); }
 
 /* Une ligne par code : le jeton, la raison, le montant ; la source et la copie dessous. */
 .co-ligne { padding: 10px 0 4px; border-top: 1px solid var(--line); }
 .co-ligne:first-child { border-top: 0; }
 .co-ligne-tete { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; column-gap: 12px; }
+/* Fiche étroite (téléphone) : le jeton et le montant sur la première ligne, la raison dessous, sur toute la
+   largeur (dans une colonne de 120 px, « Électrocardiogramme » se coupait au milieu du mot). */
+@container co-res (max-width: 379px) {
+  .co-ligne-tete { grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; }
+  .co-ligne-tete > .co-montant { grid-column: 2; grid-row: 1; justify-self: end; }
+  .co-ligne-tete > .co-raison { grid-column: 1 / -1; grid-row: 2; }
+}
 .co-jeton { display: inline-block; padding: 2px 8px; border-radius: 8px; background: var(--sky-soft); font-size: 0.9375rem; font-weight: var(--tb); letter-spacing: 0.02em; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); }
 .co-raison { font-size: 0.9375rem; line-height: 1.35; color: var(--ink-2); }
 .co-montant { font-weight: var(--tb); letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); }
@@ -357,14 +378,17 @@
 .co-rattachee::before { content: ""; position: absolute; top: 6px; left: 8px; width: 9px; height: 14px; border-bottom: 1.5px solid var(--ink-3); border-left: 1.5px solid var(--ink-3); border-bottom-left-radius: 4px; }
 .co-copier-code { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -4px -10px -4px 0; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--ink-3); cursor: pointer; }
 .co-copier-code:hover { background: var(--sky-soft); color: var(--ink); }
-.co-total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 4px; padding-top: 12px; border-top: 2px solid var(--ink); font-size: 1.25rem; font-weight: var(--dw); color: var(--ink); }
+.co-total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 8px; padding-top: 12px; border-top: 2px solid var(--ink); font-size: 1.25rem; font-weight: var(--dw); color: var(--ink); }
 
 /* Les sources : un pli par ligne, l'extrait chargé à l'ouverture. */
 .co-src { min-width: 0; }
 .co-src > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 2px; border-radius: 8px; font-size: 0.8125rem; color: var(--ink-2); text-decoration: underline; text-decoration-color: rgba(58, 75, 120, 0.4); text-underline-offset: 3px; cursor: pointer; list-style: none; }
 .co-src > summary::-webkit-details-marker { display: none; }
+/* Fermé, le bas de sa cible (36 px) déborde sur l'air qui suit au lieu de l'allonger : la phrase suivante, ou
+   le titre du bloc suivant, est à la même distance de « Sources » que de n'importe quel texte. */
+.co-bloc li .co-src:not([open]) > summary, .co-raisons li .co-src:not([open]) > summary { margin-bottom: -8px; }
 .co-src > summary:hover { color: var(--ink); text-decoration-color: currentColor; }
-.co-src-corps { margin: 2px 0 10px; padding: 12px 14px; border-radius: 14px; background: var(--sand); font-size: 0.875rem; line-height: 1.5; color: var(--ink-2); }
+.co-src-corps { margin: 4px 0 10px; padding: 12px 14px; border-radius: 14px; background: var(--sand); font-size: 0.875rem; line-height: 1.5; color: var(--ink-2); }
 .co-src-corps li + li { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .co-src-doc { font-weight: var(--tb); color: var(--ink); }
 .co-src-extrait { margin: 6px 0; padding-left: 10px; border-left: 3px solid rgba(20, 37, 79, 0.18); white-space: pre-line; }
@@ -373,13 +397,13 @@
 .co-src-note { font-size: 0.875rem; color: var(--ink-2); }
 
 /* Ne pas ajouter, rappels, à vérifier */
-.co-bloc { margin-top: 18px; }
+.co-bloc { margin-top: 24px; }
 .co-bloc li { padding: 8px 0 2px; border-top: 1px solid var(--line); }
 .co-bloc li > p, .co-raisons li > p { font-size: 0.9375rem; line-height: 1.45; color: var(--ink-2); }
 .co-barre-jeton { margin-right: 4px; text-decoration-thickness: 2px; color: var(--ink-2); }
 
 /* Ce qu'on saisit */
-.co-saisie { margin-top: 16px; border-top: 1px solid var(--line); }
+.co-saisie { margin-top: 24px; border-top: 1px solid var(--line); }
 .co-saisie > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; }
 .co-saisie > summary::-webkit-details-marker { display: none; }
 .co-saisie > summary::after { content: ""; width: 8px; height: 8px; margin-left: 10px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); rotate: 45deg; translate: 0 -2px; }
@@ -389,53 +413,71 @@
 
 /* Les états qui ne sont pas une cotation : une phrase, jamais une zone vide. */
 .co-etat { font-size: 1.125rem; font-weight: var(--tb); line-height: 1.3; color: var(--ink); }
-.co-etat-texte { margin-top: 4px; font-size: 0.9375rem; line-height: 1.45; color: var(--ink-2); }
+.co-etat-texte { margin-top: 6px; font-size: 0.9375rem; line-height: 1.45; color: var(--ink-2); }
 .co-raisons { margin-top: 6px; }
 .co-raisons li { padding: 8px 0 2px; border-top: 1px solid var(--line); }
 .co-raisons li:first-child { border-top: 0; }
 
-/* Deux cotations côte à côte, sans en choisir une : même dessin, aucune couleur pour l'une. */
-.co-alternatives { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 14px; }
+/* Deux cotations, sans en choisir une : même dessin, aucune couleur pour l'une. Côte à côte à partir de 560 px de
+   fiche seulement (tablette) : dans la fiche de 400 px de l'ordinateur, deux colonnes de 190 px serraient le texte. */
+.co-alternatives { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
 .co-alternative { padding: 14px 14px 12px; border-radius: 18px; box-shadow: inset 0 0 0 1.5px rgba(20, 37, 79, 0.16); }
 .co-alternative .co-bloc { margin-top: 12px; }
 .co-alternative .co-btn { margin-top: 12px; }
-@container co-res (min-width: 400px) {
+@container co-res (min-width: 560px) {
   .co-alternatives { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .co-alternative .co-ligne-tete { grid-template-columns: auto minmax(0, 1fr); }
   .co-alternative .co-raison { grid-column: 1 / -1; grid-row: 2; margin-top: 4px; }
   .co-alternative .co-montant { justify-self: end; }
 }
 
-/* Les boutons (aucun jaune) */
-.co-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+/* Les boutons (aucun jaune). Une grille, jamais une rangée qui boite (loupe, § 9.iv) : au téléphone, l'un
+   sous l'autre sur toute la largeur ; à partir de 340 px de fiche, « Copier » et « Patient suivant » côte à
+   côte, à parts égales ; « Copier le lien du cas », discret, sur toute la largeur dessous. */
+.co-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 10px; margin-top: 24px; }
+.co-actions > .co-btn { width: 100%; box-sizing: border-box; }
+@container co-res (min-width: 340px) {
+  .co-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .co-actions > .co-btn-discret, .co-actions > .co-btn:first-child:nth-last-child(2):not(.co-btn-plein) { grid-column: 1 / -1; }
+}
+.co-alternative .co-btn { width: 100%; box-sizing: border-box; }
+/* Le rythme de la fiche (loupe, § 9.iv) : 28 px d'encre à encre entre deux parties. Le pli « À saisir » finit
+   sur 12 px d'air (sa cible de 44 px) : les boutons qui le suivent n'en ajoutent que 16 ; un bloc qui suit les
+   deux cotations, bordées, prend 28 px entiers. */
+.co-saisie + .co-actions { margin-top: 16px; }
+.co-alternatives + .co-bloc, .co-alternatives + .co-actions { margin-top: 28px; }
 .co-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 0; border-radius: var(--r-pill); background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--edge), 0 4px 0 var(--edge); font: inherit; font-size: 0.9375rem; font-weight: var(--tb); line-height: 1.2; color: var(--ink); cursor: pointer; touch-action: manipulation; }
 .co-btn:hover { background: var(--sky-soft); }
 .co-btn-plein { background: var(--ink); box-shadow: 0 4px 0 #0A1636; color: #fff; }
 .co-btn-plein:hover { background: #1E3366; }
 .co-btn-petit { min-height: 44px; padding: 0 16px; font-size: 0.875rem; }
-.co-honnete { margin-top: 20px; font-size: 0.8125rem; line-height: 1.5; color: var(--ink-2); text-wrap-style: pretty; }
-.co-signaler { margin-top: 2px; font-size: 0.875rem; }
+.co-btn-discret { min-height: 44px; background: none; box-shadow: none; font-weight: var(--tw); color: var(--ink-2); text-decoration: underline; text-decoration-color: rgba(58, 75, 120, 0.4); text-underline-offset: 3px; }
+.co-btn-discret:hover { background: var(--sky-soft); color: var(--ink); text-decoration-color: currentColor; }
+.co-honnete { margin-top: 12px; font-size: 0.8125rem; line-height: 1.5; color: var(--ink-2); text-wrap-style: pretty; }
+.co-signaler { margin-top: 4px; font-size: 0.875rem; }
 .co-lien { display: inline-flex; align-items: center; min-height: 44px; border-radius: 6px; color: var(--ink); text-decoration: underline; text-decoration-color: rgba(20, 37, 79, 0.4); text-underline-offset: 3px; }
 .co-lien:hover { text-decoration-color: currentColor; }
 
 /* ───────── Ordinateur : deux colonnes, le résultat collé à droite ─────────
    `top` de 100 px, plus bas que le `scroll-padding-top` de la page (84 px) : aucun contrôle du résultat
-   n'est dans cette bande (CLAUDE.md, barres collantes). Son bas reste à 88 px au moins du bas de la fenêtre
+   n'est dans cette bande (CLAUDE.md, barres collantes). Son bas reste à 104 px au moins du bas de la fenêtre
    (la bulle de chat, 72 px du bas) : plus haut que la place, il défile en lui-même. */
 @media (min-width: 960px) {
   .co-grille { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); align-items: start; gap: 24px; }
   .co-col-res { position: sticky; top: 100px; }
-  .co-res { max-height: calc(100vh - 188px); overflow-y: auto; overscroll-behavior: contain; }
+  /* Son bas à 104 px du bas de la fenêtre : 32 px d'air au-dessus de la bulle (72 px du bas). Une barre de
+     défilement fine, sans rail : elle ne double plus le bord arrondi de la fiche. */
+  .co-res { max-height: calc(100vh - 204px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(20, 37, 79, 0.24) transparent; }
 }
 @media (min-width: 1180px) {
   .co-grille { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 28px; }
 }
 
 /* ───────── Téléphone : la barre du résultat ─────────
-   Collée en bas tant que le résultat est hors de l'écran ; à 72 px du bord droit (la bulle de chat), au
+   Collée en bas tant que le résultat est hors de l'écran ; à 88 px du bord droit (16 px de la bulle de chat, loupe § 9.iv), au
    bord droit de la barre de défilement retirée (CLAUDE.md, § 9.ex). Cachée sur la bannière cookies, le
    tiroir du menu, et quand un champ de texte a le focus (le clavier). */
-.co-barre { position: fixed; z-index: 40; left: max(12px, env(safe-area-inset-left, 0px)); right: calc(72px + var(--removed-body-scroll-bar-size, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 6px 6px 18px; border-radius: var(--r-pill); background: var(--ink); box-shadow: 0 18px 36px -14px rgba(9, 20, 52, 0.6); color: #fff; }
+.co-barre { position: fixed; z-index: 40; left: max(12px, env(safe-area-inset-left, 0px)); right: calc(88px + var(--removed-body-scroll-bar-size, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 6px 6px 18px; border-radius: var(--r-pill); background: var(--ink); box-shadow: 0 18px 36px -14px rgba(9, 20, 52, 0.6); color: #fff; }
 .co-barre[hidden] { display: none; }
 .co-barre-texte { display: flex; flex: 1; align-items: baseline; gap: 10px; min-width: 0; overflow: hidden; }
 .co-barre-codes { overflow: hidden; font-size: 0.9375rem; font-weight: var(--tb); text-overflow: ellipsis; white-space: nowrap; }
@@ -482,7 +524,9 @@ astro-island[ssr] .co-fiche:first-child::before { content: ""; position: absolut
 /* Contrastes forcés (Windows) : sans fond ni ombre, un contour rend leur forme aux fiches et aux
    boutons ; les boutons radio et les cases natifs reparaissent (le fond coché ne se voit plus). */
 @media (forced-colors: active) {
-  .co-fiche, .co-res, .co-option, .co-pastille, .co-btn, .co-alternative, .co-barre, .co-jeton, .co.co-bulle, .co-signal, .co-signaux li, .co-badge { border: 1px solid CanvasText; }
+  .co-fiche, .co-res, .co-option, .co-pastille, .co-btn:not(.co-btn-discret), .co-alternative, .co-barre, .co-jeton, .co.co-bulle, .co-signal, .co-signaux li { border: 1px solid CanvasText; }
+  .co-option.co-suggeree { outline: 2px dashed CanvasText; outline-offset: -4px; }
+  .co-cle::before { border: 1px solid CanvasText; }
   .co-option input, .co-pastille input { position: static; flex: none; width: 18px; height: 18px; margin: 0 10px 0 0; opacity: 1; }
   .co-seg .co-option { justify-content: flex-start; text-align: left; }
   .co-option:has(input:checked), .co-pastille:has(input:checked) { outline: 2px solid Highlight; outline-offset: 1px; }
