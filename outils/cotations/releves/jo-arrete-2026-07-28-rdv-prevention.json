@@ -1,0 +1,123 @@
+{
+  "document": "jo-arrete-2026-07-28-rdv-prevention",
+  "releveLe": "2026-12-13",
+  "releves": [
+    {
+      "id": "jo-arrete-2026-07-28-rdv-prevention-art-1",
+      "document": "jo-arrete-2026-07-28-rdv-prevention",
+      "localisation": "Article 1er",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054596422",
+      "extrait": "L'arrêté du 28 mai 2024 relatif aux effecteurs, au contenu et aux modalités de tarification des rendez-vous de prévention est abrogé.",
+      "version": "2026-07-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2026-07-28-rdv-prevention-art-3",
+      "document": "jo-arrete-2026-07-28-rdv-prevention",
+      "localisation": "Article 3",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054596427",
+      "extrait": "Les entretiens de prévention sont proposés aux tranches d'âge suivantes : 1° Entre 18 et 25 ans inclus ; 2° Entre 45 et 50 ans inclus ; 3° Entre 60 et 65 ans inclus ; 4° Entre 70 et 75 ans inclus.",
+      "version": "2026-07-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2026-07-28-rdv-prevention-art-4",
+      "document": "jo-arrete-2026-07-28-rdv-prevention",
+      "localisation": "Article 4, premier alinéa",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054596428",
+      "extrait": "Les médecins, les sages-femmes, les infirmiers, les pharmaciens et les masseurs-kinésithérapeutes peuvent réaliser les entretiens de prévention mentionnés à l'article 2.",
+      "version": "2026-07-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2026-07-28-rdv-prevention-art-5-i",
+      "document": "jo-arrete-2026-07-28-rdv-prevention",
+      "localisation": "Article 5, I, phrase avant le tableau",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054596430",
+      "extrait": "I. - Le montant du tarif de l'entretien de prévention prévu à l'article L. 1411-6-2 du code de la santé publique assurant la rémunération du professionnel réalisant l'entretien et pris en charge ou remboursé par l'assurance maladie est fixé à 30 € en métropole et 31,50 € dans les départements et régions d'outre-mer, facturable avec les codes prestations suivants :",
+      "version": "2026-07-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2026-07-28-rdv-prevention-art-5-i-tableau-medecins",
+      "document": "jo-arrete-2026-07-28-rdv-prevention",
+      "localisation": "Article 5, I, tableau, colonnes (professionnel) | Code prestation pour les entretiens de prévention, ligne des médecins",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054596430",
+      "extrait": "Médecins, sage-femmes | RDV",
+      "version": "2026-07-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2026-07-28-rdv-prevention-art-5-ii",
+      "document": "jo-arrete-2026-07-28-rdv-prevention",
+      "localisation": "Article 5, II",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054596430",
+      "extrait": "II. - Les tarifs mentionnés au I ne peuvent faire l'objet d'aucun dépassement d'honoraire.",
+      "version": "2026-07-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+      "document": "jo-arrete-2026-07-28-rdv-prevention",
+      "localisation": "Article 5, IV",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054596430",
+      "extrait": "IV. - Aucune majoration ne peut être facturée en sus de ces tarifs. Dans le cas où l'entretien de prévention est réalisé à domicile, des frais de déplacement sont facturables dans les conditions prévues par les conventions nationales prévues par les articles L. 162-5 et L. 162-9 du code de la sécurité sociale.",
+      "version": "2026-07-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2026-07-28-rdv-prevention-art-5-v",
+      "document": "jo-arrete-2026-07-28-rdv-prevention",
+      "localisation": "Article 5, V",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054596430",
+      "extrait": "V. - La facturation d'un entretien de prévention n'est pas cumulable avec la facturation d'un autre acte inscrit sur les listes prévues à l'article L. 162-1-7 du code de la sécurité sociale, sauf exceptions mentionnées à l'article 6 du présent arrêté.",
+      "version": "2026-07-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2026-07-28-rdv-prevention-art-5-vi",
+      "document": "jo-arrete-2026-07-28-rdv-prevention",
+      "localisation": "Article 5, VI",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054596430",
+      "extrait": "VI. - L'entretien de prévention ne peut être facturé qu'une fois par individu et par tranche d'âge, quel que soit le professionnel effecteur.",
+      "version": "2026-07-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2026-07-28-rdv-prevention-art-6",
+      "document": "jo-arrete-2026-07-28-rdv-prevention",
+      "localisation": "Article 6, premier alinéa",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054596440",
+      "extrait": "Dans le cas où un besoin est identifié lors du déroulement de l'entretien de prévention, peut s'ajouter à la facturation du tarif mentionné à l'article 5, la facturation d'une consultation de base ou d'un des actes techniques suivants :",
+      "version": "2026-07-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins",
+      "document": "jo-arrete-2026-07-28-rdv-prevention",
+      "localisation": "Article 6, tableau, colonnes Professionnel effecteur | Consultation | Acte technique ou prestation, ligne des médecins",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054596440",
+      "extrait": "Médecins | Consultation de base | Frottis cervico-utérin (JKHD001) Electrocardiogramme (DEQP003)",
+      "version": "2026-07-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2026-07-28-rdv-prevention-art-6-un-seul",
+      "document": "jo-arrete-2026-07-28-rdv-prevention",
+      "localisation": "Article 6, dernier alinéa",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054596440",
+      "extrait": "Une seule consultation, acte technique ou prestation est facturable en complément du tarif mentionné à l'article 5 par entretien de prévention.",
+      "version": "2026-07-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2026-07-28-rdv-prevention-art-7",
+      "document": "jo-arrete-2026-07-28-rdv-prevention",
+      "localisation": "Article 7",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054596441",
+      "extrait": "Le présent arrêté entre en vigueur le premier jour du deuxième mois suivant sa parution au Journal officiel de la République française.",
+      "version": "2026-07-28",
+      "releveLe": "2026-12-13"
+    }
+  ]
+}

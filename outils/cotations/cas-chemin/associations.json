@@ -131,25 +131,23 @@
       "heure": "jour",
       "age": "26-79",
       "actes": [
-        "spirometrie"
+        "rdv"
       ],
-      "spiroBpco": true,
-      "secteur": "s1"
+      "spiroBpco": false,
+      "rdvTranche": "45-50"
     },
     "attendu": {
       "statut": "ok",
       "lignes": [
         {
-          "code": "G",
+          "code": "RDV",
           "montant": 30
-        },
-        {
-          "code": "GLQP012",
-          "montant": 41.87
         }
       ],
-      "total": 71.87,
-      "nePasAjouter": [],
+      "total": 30,
+      "nePasAjouter": [
+        "G"
+      ],
       "aVerifier": 1
     }
   },

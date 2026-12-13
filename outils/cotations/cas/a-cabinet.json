@@ -1203,5 +1203,683 @@
       "jo-convention-2024-06-04-p-78-art-49-4-mut"
     ],
     "valideParMedecin": null
+  },
+  {
+    "id": "a24-epg",
+    "titre": "Examen médical du futur coparent, au cabinet, en semaine",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "actes": [
+        "epg"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "EPG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-123-titre-xi-ch-2-epg",
+      "ameli-ngap-p-123-titre-xi-ch-2-epg-reference",
+      "ameli-tarifs-mg-p-11-epg"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a24-epg-adresse-par-son-medecin-traitant",
+    "titre": "Examen du futur coparent, adressé par son médecin traitant avec un retour écrit : pas de MCG",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "relation": "autre-mt",
+      "adresseParMt": true,
+      "actes": [
+        "epg"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "EPG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "G",
+        "MCG"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul",
+      "ameli-ngap-p-123-titre-xi-ch-2-epg",
+      "ameli-ngap-p-123-titre-xi-ch-2-epg-reference",
+      "ameli-tarifs-mg-p-11-epg"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a24-epg-dimanche",
+    "titre": "Examen du futur coparent un dimanche, au cabinet, hors garde : pas de MHP",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "cabinet",
+      "jour": "dimanche-ferie",
+      "heure": "jour",
+      "garde": false,
+      "urgence": false,
+      "age": "26-79",
+      "actes": [
+        "epg"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "EPG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "G",
+        "MHP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul",
+      "ameli-ngap-p-123-titre-xi-ch-2-epg",
+      "ameli-ngap-p-123-titre-xi-ch-2-epg-reference",
+      "ameli-tarifs-mg-p-11-epg"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a25-epg-domicile",
+    "titre": "Examen du futur coparent à domicile : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "actes": [
+        "epg"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-123-titre-xi-ch-2-epg"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a25-epg-et-ecg",
+    "titre": "Examen du futur coparent et électrocardiogramme : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "actes": [
+        "epg",
+        "ecg"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-123-titre-xi-ch-2-epg-reference",
+      "ameli-ngap-p-15-art-11-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a26-rdv-45-ans",
+    "titre": "Rendez-vous prévention d’un patient de 47 ans, au cabinet, en semaine",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "actes": [
+        "rdv"
+      ],
+      "rdvTranche": "45-50",
+      "rdvConsultation": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "RDV",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-arrete-2024-05-28-rdv-prevention-art-5",
+      "jo-arrete-2024-05-28-rdv-prevention-art-4-i",
+      "jo-arrete-2024-05-28-rdv-prevention-art-2",
+      "ameli-tarifs-mg-p-11-rdv"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a26-rdv-octobre",
+    "titre": "Rendez-vous prévention d’un patient de 62 ans, au cabinet, en semaine, en octobre (arrêté du 28 juillet 2026)",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-10-05",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "actes": [
+        "rdv"
+      ],
+      "rdvTranche": "60-65",
+      "rdvConsultation": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "RDV",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-arrete-2026-07-28-rdv-prevention-art-6",
+      "jo-arrete-2026-07-28-rdv-prevention-art-5-i",
+      "jo-arrete-2026-07-28-rdv-prevention-art-3",
+      "ameli-tarifs-mg-p-11-rdv"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a26-rdv-et-consultation",
+    "titre": "Rendez-vous prévention à 72 ans, et une consultation pour un besoin repéré pendant l’entretien",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "actes": [
+        "rdv"
+      ],
+      "rdvTranche": "70-75",
+      "rdvConsultation": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "RDV",
+          "montant": 30
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    },
+    "sources": [
+      "jo-arrete-2024-05-28-rdv-prevention-art-5",
+      "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+      "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-arrete-2024-05-28-rdv-prevention-art-4-i",
+      "jo-arrete-2024-05-28-rdv-prevention-art-2",
+      "ameli-tarifs-mg-p-11-rdv"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a26-rdv-et-frottis",
+    "titre": "Rendez-vous prévention à 24 ans et frottis de dépistage, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "16-25",
+      "actes": [
+        "rdv",
+        "frottis"
+      ],
+      "frottisDepistage": true,
+      "rdvTranche": "18-25",
+      "rdvConsultation": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "RDV",
+          "montant": 30
+        },
+        {
+          "code": "JKHD001",
+          "montant": 13
+        }
+      ],
+      "total": 43,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+      "jo-arrete-2024-05-28-rdv-prevention-art-5",
+      "ameli-ccam-annexe-24-p-160-jkhd001",
+      "ameli-ccam-complete-l-16491",
+      "jo-arrete-2024-05-28-rdv-prevention-art-4-i",
+      "jo-arrete-2024-05-28-rdv-prevention-art-2",
+      "ameli-tarifs-mg-p-11-rdv"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a26-rdv-et-ecg",
+    "titre": "Rendez-vous prévention à 64 ans et électrocardiogramme, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "actes": [
+        "rdv",
+        "ecg"
+      ],
+      "rdvTranche": "60-65",
+      "rdvConsultation": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "RDV",
+          "montant": 30
+        },
+        {
+          "code": "DEQP003",
+          "montant": 14.77
+        }
+      ],
+      "total": 44.77,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+      "jo-arrete-2024-05-28-rdv-prevention-art-5",
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983",
+      "jo-arrete-2024-05-28-rdv-prevention-art-4-i",
+      "jo-arrete-2024-05-28-rdv-prevention-art-2",
+      "ameli-tarifs-mg-p-11-rdv"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a27-rdv-hors-tranche",
+    "titre": "Bilan de prévention demandé par un patient de 35 ans : pas de rendez-vous prévention, une consultation",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "actes": [
+        "rdv"
+      ],
+      "rdvTranche": "autre"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "RDV"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "jo-arrete-2024-05-28-rdv-prevention-art-2",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a27-rdv-dimanche",
+    "titre": "Rendez-vous prévention un dimanche, au cabinet, hors garde : pas de MHP",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "cabinet",
+      "jour": "dimanche-ferie",
+      "heure": "jour",
+      "garde": false,
+      "urgence": false,
+      "age": "26-79",
+      "actes": [
+        "rdv"
+      ],
+      "rdvTranche": "45-50",
+      "rdvConsultation": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "RDV",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "G",
+        "MHP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+      "jo-arrete-2024-05-28-rdv-prevention-art-4-i",
+      "jo-arrete-2024-05-28-rdv-prevention-art-2",
+      "ameli-tarifs-mg-p-11-rdv"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a27-rdv-adresse-par-son-medecin-traitant",
+    "titre": "Rendez-vous prévention d’un patient adressé par son médecin traitant avec un retour écrit : pas de MCG",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "relation": "autre-mt",
+      "adresseParMt": true,
+      "actes": [
+        "rdv"
+      ],
+      "rdvTranche": "45-50",
+      "rdvConsultation": false
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "RDV",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "G",
+        "MCG"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+      "jo-arrete-2024-05-28-rdv-prevention-art-4-i",
+      "jo-arrete-2024-05-28-rdv-prevention-art-2",
+      "ameli-tarifs-mg-p-11-rdv"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a27-rdv-consultation-majoration",
+    "titre": "Rendez-vous prévention et consultation, patient adressé par son médecin traitant : MCG non ajoutée, deux lectures",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "relation": "autre-mt",
+      "adresseParMt": true,
+      "actes": [
+        "rdv"
+      ],
+      "rdvTranche": "45-50",
+      "rdvConsultation": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "RDV",
+          "montant": 30
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "MCG"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+      "jo-arrete-2024-05-28-rdv-prevention-art-5",
+      "ameli-tarifs-mg-p-2-g",
+      "jo-arrete-2024-05-28-rdv-prevention-art-4-i",
+      "jo-arrete-2024-05-28-rdv-prevention-art-2",
+      "ameli-tarifs-mg-p-11-rdv"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a28-rdv-frottis-et-ecg",
+    "titre": "Rendez-vous prévention avec frottis et électrocardiogramme : un seul complément",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "16-25",
+      "actes": [
+        "rdv",
+        "frottis",
+        "ecg"
+      ],
+      "frottisDepistage": true,
+      "rdvTranche": "18-25"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-arrete-2024-05-28-rdv-prevention-art-5-un-seul"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a28-rdv-et-spirometrie",
+    "titre": "Rendez-vous prévention et spirométrie : pas de cumul",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "actes": [
+        "rdv",
+        "spirometrie"
+      ],
+      "rdvTranche": "45-50"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-arrete-2024-05-28-rdv-prevention-art-4-v",
+      "jo-arrete-2024-05-28-rdv-prevention-art-5"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a28-rdv-domicile",
+    "titre": "Rendez-vous prévention à domicile : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "age": "26-79",
+      "actes": [
+        "rdv"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-arrete-2024-05-28-rdv-prevention-art-4-iv"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a28-rdv-teleconsultation",
+    "titre": "Rendez-vous prévention en téléconsultation : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "teleconsultation",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "mt",
+      "age": "26-79",
+      "actes": [
+        "rdv"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-arrete-2024-05-28-rdv-prevention-art-2",
+      "jo-arrete-2024-05-28-rdv-prevention-art-4-i"
+    ],
+    "valideParMedecin": null
   }
 ]

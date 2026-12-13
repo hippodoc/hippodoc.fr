@@ -6552,6 +6552,14 @@
                 {
                   "q": "actes",
                   "contient": "adressage-4j"
+                },
+                {
+                  "q": "actes",
+                  "contient": "epg"
+                },
+                {
+                  "q": "actes",
+                  "contient": "rdv"
                 }
               ]
             }
@@ -6647,6 +6655,14 @@
               {
                 "q": "actes",
                 "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "epg"
+              },
+              {
+                "q": "actes",
+                "contient": "rdv"
               }
             ]
           }
@@ -6695,6 +6711,2001 @@
       "sources": [
         "ameli-ngap-p-39-40-art-14-9-6-limite",
         "ameli-ngap-p-39-art-14-9-6-dossier"
+      ]
+    },
+    {
+      "id": "exclusion-epg-crd",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "CRD",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-crm",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "CRM",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-crn",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "CRN",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-crs",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "CRS",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-f",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "F",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-mcg",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "MCG",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-mcu",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "MCU",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-meg",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "MEG",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-mhp",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "MHP",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-mic",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "MIC",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-mis",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "MIS",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-mm",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "MM",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-mn",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "MN",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-mop",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "MOP",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-mrt",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "MRT",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-msh",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "MSH",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-mu",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "MU",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-mut",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "MUT",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-piv",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "PIV",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-she",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "SHE",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-epg-snp",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "SNP",
+      "raison": "L'EPG ne se cumule avec aucune majoration",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-crd",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "CRD",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-crd-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "CRD",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-crm",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "CRM",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-crm-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "CRM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-crn",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "CRN",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-crn-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "CRN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-crs",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "CRS",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-crs-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "CRS",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-f",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "F",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-f-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "F",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mcg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MCG",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mcg-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MCG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mcu",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MCU",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mcu-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MCU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-meg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MEG",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-meg-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MEG",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mhp",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MHP",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mhp-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MHP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mic",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MIC",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mic-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MIC",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mis",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MIS",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mis-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MIS",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mm",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MM",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mm-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MM",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mn",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MN",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mn-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MN",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mop",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MOP",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mop-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MOP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mrt",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MRT",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mrt-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MRT",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-msh",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MSH",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-msh-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MSH",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mu",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MU",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mu-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MU",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mut",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MUT",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-mut-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "MUT",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-piv",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "PIV",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-piv-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "PIV",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-she",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "SHE",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-she-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "SHE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-snp",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "SNP",
+      "raison": "Aucune majoration avec le rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-snp-consultation",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": true
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "SNP",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
       ]
     }
   ]

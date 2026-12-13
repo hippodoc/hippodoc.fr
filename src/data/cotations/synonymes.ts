@@ -25,4 +25,6 @@ export const SYNONYMES: Record<string, string[]> = {
   'adressage-4j': ['adressage', 'correspondant', 'spécialiste', 'rendez-vous rapide'],
   'teleexpertise-donnee': ['téléexpertise', 'avis', 'donner un avis'],
   'teleexpertise-demandee': ['téléexpertise', 'demande d\'avis'],
+  epg: ['co-parent', 'futur parent', 'second parent', 'grossesse', 'préparation à la naissance'],
+  rdv: ['bilan prévention', 'Mon bilan prévention', 'prévention', 'rendez-vous', 'entretien de prévention', 'bilan de santé'],
 };

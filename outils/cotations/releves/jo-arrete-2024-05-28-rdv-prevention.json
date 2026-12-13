@@ -1,0 +1,105 @@
+{
+  "document": "jo-arrete-2024-05-28-rdv-prevention",
+  "releveLe": "2026-12-13",
+  "releves": [
+    {
+      "id": "jo-arrete-2024-05-28-rdv-prevention-art-2",
+      "document": "jo-arrete-2024-05-28-rdv-prevention",
+      "localisation": "Article 2",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049607681",
+      "extrait": "Les entretiens de prévention sont proposés aux tranches d'âge suivantes : 1° Entre 18 et 25 ans inclus ; 2° Entre 45 et 50 ans inclus ; 3° Entre 60 et 65 ans inclus ; 4° Entre 70 et 75 ans inclus.",
+      "version": "2024-05-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2024-05-28-rdv-prevention-art-3",
+      "document": "jo-arrete-2024-05-28-rdv-prevention",
+      "localisation": "Article 3, premier alinéa",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049607682",
+      "extrait": "Les médecins, les sages-femmes, les infirmiers et les pharmaciens peuvent réaliser les entretiens de prévention mentionnés à l'article 1er.",
+      "version": "2024-05-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2024-05-28-rdv-prevention-art-4-i",
+      "document": "jo-arrete-2024-05-28-rdv-prevention",
+      "localisation": "Article 4, I, phrase avant le tableau",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049607684",
+      "extrait": "I. - Le montant du tarif de l'entretien de prévention prévu à l'article L. 1411-6-2 du code de la santé publique assurant la rémunération du professionnel réalisant l'entretien et pris en charge ou remboursé par l'assurance maladie est fixé à 30 € en métropole et 31,50 € dans les départements et régions d'outre-mer, facturable avec les codes prestations suivants :",
+      "version": "2024-05-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2024-05-28-rdv-prevention-art-4-i-tableau-medecins",
+      "document": "jo-arrete-2024-05-28-rdv-prevention",
+      "localisation": "Article 4, I, tableau, colonnes (professionnel) | Code prestation pour les entretiens de prévention, ligne des médecins",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049607684",
+      "extrait": "Médecins, sages-femmes | RDV",
+      "version": "2024-05-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2024-05-28-rdv-prevention-art-4-ii",
+      "document": "jo-arrete-2024-05-28-rdv-prevention",
+      "localisation": "Article 4, II",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049607684",
+      "extrait": "II. - Les tarifs mentionnés au I ne peuvent faire l'objet d'aucun dépassement d'honoraire.",
+      "version": "2024-05-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+      "document": "jo-arrete-2024-05-28-rdv-prevention",
+      "localisation": "Article 4, IV",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049607684",
+      "extrait": "IV. - Aucune majoration ne peut être facturée en sus de ces tarifs. Dans le cas où l'entretien de prévention est réalisé à domicile, des frais de déplacement sont facturables dans les conditions prévues par les conventions nationales prévues par les articles L. 162-5 et L. 162-9 du code de la sécurité sociale.",
+      "version": "2024-05-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2024-05-28-rdv-prevention-art-4-v",
+      "document": "jo-arrete-2024-05-28-rdv-prevention",
+      "localisation": "Article 4, V",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049607684",
+      "extrait": "V. - La facturation d'un entretien de prévention n'est pas cumulable avec la facturation d'un autre acte inscrit sur les listes prévues à l'article L. 162-1-7 du code de la sécurité sociale, sauf exceptions mentionnées à l'article 5 du présent arrêté.",
+      "version": "2024-05-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2024-05-28-rdv-prevention-art-4-vi",
+      "document": "jo-arrete-2024-05-28-rdv-prevention",
+      "localisation": "Article 4, VI",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049607684",
+      "extrait": "VI. - L'entretien de prévention ne peut être facturé qu'une fois par individu et par tranche d'âge, quel que soit le professionnel effecteur.",
+      "version": "2024-05-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2024-05-28-rdv-prevention-art-5",
+      "document": "jo-arrete-2024-05-28-rdv-prevention",
+      "localisation": "Article 5, premier alinéa",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049607694",
+      "extrait": "Dans le cas où un besoin est identifié lors du déroulement de l'entretien de prévention, peut s'ajouter à la facturation du tarif mentionné à l'article 4, la facturation d'une consultation de base ou d'un des actes techniques suivants :",
+      "version": "2024-05-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+      "document": "jo-arrete-2024-05-28-rdv-prevention",
+      "localisation": "Article 5, tableau, colonnes Professionnel effecteur | Consultation | Acte technique ou prestation, ligne des médecins",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049607694",
+      "extrait": "Médecins | Consultation de base | Frottis cervico-utérin (JKHD001) Electrocardiogramme (DEQP003)",
+      "version": "2024-05-28",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "jo-arrete-2024-05-28-rdv-prevention-art-5-un-seul",
+      "document": "jo-arrete-2024-05-28-rdv-prevention",
+      "localisation": "Article 5, dernier alinéa",
+      "adresse": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049607694",
+      "extrait": "Une seule consultation, acte technique ou prestation est facturable en complément du tarif mentionné à l'article 4 par entretien de prévention.",
+      "version": "2024-05-28",
+      "releveLe": "2026-12-13"
+    }
+  ]
+}

@@ -1027,6 +1027,42 @@
       "extrait": "L'indemnité horokilométrique s'ajoute à la valeur de l'acte ; s'il s'agit d'une visite, cette indemnité s'ajoute au prix de la visite et non à celui de la consultation. Pour les actes en K, Z, SP, SF, SFI, AMI, AIS*, DI, AMX, BSA, BSB, BSC, TLL, TLD, TLS, PAI, AMP, POD, AMO, AMY de la NGAP et ceux pratiqués par les masseurs-kinésithérapeutes ou les actes équivalents inscrits à la CCAM, l'indemnité horokilométrique se cumule avec les indemnités forfaitaires prévues aux paragraphes A et D.",
       "version": "2026-11-16",
       "releveLe": "2026-12-08"
+    },
+    {
+      "id": "ameli-ngap-p-123-titre-xi-ch-2-epg",
+      "document": "ameli-ngap",
+      "localisation": "Deuxième partie, titre XI, chapitre II, section 1, 1° (Préparation à la naissance et à la parentalité), premier alinéa, p. 123",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=123",
+      "extrait": "L'examen médical du futur co-parent réalisé au cabinet défini à l'article L. 2122-3 du code de Santé publique, est facturé par le médecin avec le code prestation EPG.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-123-titre-xi-ch-2-epg-reference",
+      "document": "ameli-ngap",
+      "localisation": "Deuxième partie, titre XI, chapitre II, section 1, 1°, deuxième alinéa, p. 123",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=123",
+      "extrait": "L'examen est valorisé comme une consultation de référence à tarif opposable. Il est pris en charge à 100% sur le risque maternité.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul",
+      "document": "ameli-ngap",
+      "localisation": "Deuxième partie, titre XI, chapitre II, section 1, 1°, troisième alinéa, p. 123",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=123",
+      "extrait": "Le code EPG ne se cumule avec aucune majoration conventionnelle ou définie en NGAP.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-228-annexe-2-epg",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne EPG, p. 228",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=228",
+      "extrait": "EPG – Examen médical du futur co-parent réalisé au cabinet",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
     }
   ]
 }

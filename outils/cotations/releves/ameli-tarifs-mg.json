@@ -415,6 +415,24 @@
       "extrait": "VRS : majoration spécifique de permanence des soins de samedi, lundi veille de jour férié et vendredi lendemain de jour férié en cas de visite dans le cadre de la régulation | 36,50 | 36,50 | 36,50 | (3)",
       "version": "2026-12-03",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-11-epg",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 11, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=11",
+      "extrait": "EPG : examen médical du futur coparent réalisé au cabinet défini à l'article L. 2122-3 du code de santé publique réalisé par le médecin généraliste | 30,00 | 36,00 | 36,00 | 36,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-11-rdv",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 11, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=11",
+      "extrait": "RDV : rendez-vous prévention (tarif par arrêté) | 30,00 | 31,50 | 31,50 | 31,50",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-13"
     }
   ]
 }

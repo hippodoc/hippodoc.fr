@@ -70,6 +70,8 @@ export const TABLEAU: GroupeDuTableau[] = [
       L('IMT', 'Le patient en ALD te déclare médecin traitant ; une seule fois par patient, à tarif opposable', 'ameli-ngap-p-83-art-18-2'),
       L('MPH', 'Premier certificat complet de la MDPH, passage de dossier d’un handicap sévère, ou dossier d’APA', 'ameli-ngap-p-68-art-15-9-a-mph-1', 'ameli-ngap-p-69-art-15-9-a-mph-2', 'jo-convention-2024-06-04-p-126-art-78-1-mph-apa'),
       L('CCP', 'Santé sexuelle, contraception et prévention, patient de moins de 26 ans ; une fois par patient', 'ameli-ngap-p-31-art-14-8', 'ameli-ngap-p-31-art-14-8-une-fois'),
+      L('RDV', 'Rendez-vous prévention, de 18 à 25, 45 à 50, 60 à 65 ou 70 à 75 ans ; une fois par tranche d’âge ; sans majoration ; en plus, une seule consultation, un frottis ou un ECG, pour un besoin repéré', 'jo-arrete-2026-07-28-rdv-prevention-art-3', 'jo-arrete-2026-07-28-rdv-prevention-art-5-vi', 'jo-arrete-2026-07-28-rdv-prevention-art-5-iv', 'jo-arrete-2026-07-28-rdv-prevention-art-6', 'jo-arrete-2026-07-28-rdv-prevention-art-6-un-seul'),
+      L('EPG', 'Examen médical du futur coparent, au cabinet, comme une consultation de référence à tarif opposable ; aucune majoration', 'ameli-ngap-p-123-titre-xi-ch-2-epg', 'ameli-ngap-p-123-titre-xi-ch-2-epg-reference', 'ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul'),
       L('COD', 'Examen obligatoire de l’enfant de moins de 6 ans, hors examens du nourrisson (COE)', 'jo-decision-uncam-2024-10-29-art-7-vii-b'),
       L('COB', 'Examen obligatoire de l’enfant à partir de 6 ans', 'jo-decision-uncam-2024-10-29-art-7-vii-b'),
       L('COE', 'Examen obligatoire du nourrisson : 8 premiers jours, entre 8 et 10 mois, entre 23 et 25 mois', 'ameli-ngap-p-32-art-14-9-coe'),
@@ -186,6 +188,12 @@ export interface Changement { le: Iso; texte: string; releves?: string[] }
 
 /** « Ce qui a changé » : les changements de tarifs ou de règles, le plus récent d'abord. */
 export const CHANGEMENTS: Changement[] = [
+  // Plan 3, tâche 2 : la page des tarifs rapprochée de la base, code par code (outils/cotations/couverture.md).
+  {
+    le: '2026-12-13',
+    texte: typographier('Deux codes ajoutés : le rendez-vous prévention (RDV, arrêtés du 28 mai 2024 et du 28 juillet 2026) et l’examen médical du futur coparent (EPG).'),
+    releves: ['jo-arrete-2026-07-28-rdv-prevention-art-5-i', 'ameli-ngap-p-123-titre-xi-ch-2-epg'],
+  },
   // La base du plan 1, achevée le 13 décembre 2026 (MIGRATION.md § 9.ir).
   { le: '2026-12-13', texte: typographier('Première version : NGAP et CCAM en vigueur au 1er janvier 2026.') },
 ];

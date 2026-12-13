@@ -485,6 +485,14 @@
         {
           "valeur": "teleexpertise-demandee",
           "libelle": "Demande de téléexpertise à un médecin ou à une sage-femme"
+        },
+        {
+          "valeur": "epg",
+          "libelle": "Examen médical du futur coparent (au cabinet)"
+        },
+        {
+          "valeur": "rdv",
+          "libelle": "Rendez-vous prévention (Mon bilan prévention)"
         }
       ],
       "defaut": [],
@@ -936,6 +944,58 @@
       "sources": [
         "ameli-ngap-p-74-art-15-9-b-mis",
         "ameli-ngap-p-75-art-15-9-b-piv"
+      ]
+    },
+    {
+      "id": "rdvTranche",
+      "libelle": "Âge du patient pour le rendez-vous prévention",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "18-25",
+          "libelle": "de 18 à 25 ans"
+        },
+        {
+          "valeur": "45-50",
+          "libelle": "de 45 à 50 ans"
+        },
+        {
+          "valeur": "60-65",
+          "libelle": "de 60 à 65 ans"
+        },
+        {
+          "valeur": "70-75",
+          "libelle": "de 70 à 75 ans"
+        },
+        {
+          "valeur": "autre",
+          "libelle": "un autre âge"
+        }
+      ],
+      "defaut": "a-preciser",
+      "aide": "Les tranches d'âge de l'arrêté, bornes incluses.",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3"
+      ]
+    },
+    {
+      "id": "rdvConsultation",
+      "libelle": "Un besoin repéré pendant l'entretien t'a fait faire aussi une consultation ?",
+      "type": "oui-non",
+      "defaut": false,
+      "aide": "L'arrêté permet d'ajouter au rendez-vous une seule consultation, un frottis ou un électrocardiogramme, quand un besoin est repéré pendant l'entretien.",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-un-seul",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-un-seul"
       ]
     },
     {

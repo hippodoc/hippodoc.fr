@@ -70,6 +70,7 @@ export const PREFIXES_RAPPEL: readonly string[] = [
   'verification-ik-distance', // comment se compte la distance des IK
   'verification-garde-regulee', // dispense d'avance de frais, pas de forfait de régulation
   'verification-coe-maternite', // prise en charge au titre de l'assurance maternité
+  'verification-epg-assurance', // examen du futur coparent : pris en charge à 100 % sur le risque maternité
   'verification-mph-deux-medecins-traitants', // l'ancien et le nouveau médecin traitant facturent chacun
   'verification-ccp-anonymat', // NIR anonyme si le patient le demande
   'verification-arrondi-demi-tarif', // l'arrondi du demi-tarif, à recouper avec le logiciel
@@ -87,6 +88,7 @@ export const PREFIXES_COCHE_UN_SEUL: readonly string[] = [
   'hors-champ-imt-et-mph',
   'hors-champ-te2-et-rqd',
   'hors-champ-vl-et-vsp',
+  'hors-champ-rdv-un-seul-', // rendez-vous prévention : un seul complément, ou l'autre acte
   'hors-champ-sans-patient-sans-acte', // coche la téléexpertise donnée ou la demande
   'hors-champ-samedi-', // samedi matin le soir, samedi après-midi avant 8 h : choisis l'autre tranche
   // ECG et un second acte à décrire (« précise l'acte ») ; pas `hors-champ-ecg-`, qui vise aussi des cas
