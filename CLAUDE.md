@@ -555,13 +555,20 @@ La base sourcée et le moteur de l'outil de cotations de médecine générale (p
 Aucune page ne l'importe encore (le plan 2 fera l'assistant, `/outils/cotations` et les pages d'actes).
 **Aucune page n'importe ni n'affiche `src/data/cotations/` avant que le propriétaire ait validé les 56 cas
 courants (arrêt B, feuille `docs/cotations/validation-cas-courants.html`) et que MIGRATION.md § 9.ir le
-note** ; le plan 2 ajoute à `verify-site.mjs` une garde qui échoue si une page construite porte la base
-alors qu'un cas courant a `valideParMedecin` vide.
+note**. La garde (plan 2, tâche 2) : `cotationsPubliees()` (`src/lib/cotations/publication.ts`) vaut
+`false` tant qu'un cas `courant` de `outils/cotations/cas/` n'a pas `valideParMedecin.le` (et quand il n'y
+en a aucun) ; seules les pages l'appellent, au build (`getStaticPaths`), jamais l'îlot. `COTATIONS_APERCU=1`
+dans l'environnement du build l'ouvre pour une page de travail (`COTATIONS_APERCU=1 npm run build`, puis
+`COTATIONS_APERCU=1 node scripts/verify-site.mjs`) ; jamais sur Vercel. Le contrôle « cotations :
+publication » de `verify-site.mjs` (`refusDePublication`, essayé dans
+`src/lib/cotations/test/publication.test.ts`) échoue si, garde fermée, une adresse qui commence par
+`/outils/cotations` est au sitemap ou un fichier dans `dist/` (relevés à la demande compris) ; garde
+ouverte, si une page construite sous `/outils/cotations` n'est pas au sitemap.
 
 ```bash
 npm run test:cotations                      # moteur, assembleur, cas rejoués, contrôles (échantillon) : à chaque changement ; Node ≥ 22.18 (lit le TypeScript par effacement des types)
 npm run test:cotations:lourd                # les contrôles en grand (22 min) : quand les fiches changent
-node outils/cotations/assembler.mjs         # écrit src/data/cotations/base.ts (--sec : contrôle seulement)
+node outils/cotations/assembler.mjs         # écrit src/data/cotations/base.ts, moteur.json et releves.json (--sec : contrôle seulement)
 node outils/cotations/cas-chemin.mjs        # réécrit cas-chemin/ après un changement de fiche : LIRE LE DIFF
 node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le AAAA-MM-JJ)
 ```
@@ -570,7 +577,11 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
   version, empreinte, état `present`, `texte-en-ligne` ou `a-fournir`) → relevés mot pour mot
   (`releves/`, `consigne-releve.md`) → fiches (`fiches/`, `consigne-fiches.md`) → assembleur →
   `src/data/cotations/base.ts` (généré, jamais retouché ; exclu du `content` de Tailwind, qui y lirait
-  `h-0`) → moteur (`src/lib/cotations/`). Situations, codes, points contestés : `outils/cotations/carte.md`.
+  `h-0`) → moteur (`src/lib/cotations/`). L'assembleur écrit à côté la même base coupée en deux pour
+  l'îlot, minifiée : `moteur.json` (questions, codes, règles, `verifieLe` ; type `Omit<Base, 'releves'>`)
+  et `releves.json` (les relevés, par identifiant, chargés à la demande) ; `{ ...moteur, releves }`
+  redonne `BASE` (test de l'assembleur, sur les fixtures et sur les fichiers du dépôt). `base.ts` reste
+  pour les tests et les pages. Situations, codes, points contestés : `outils/cotations/carte.md`.
 - **Règles de la base** : aucune valeur sans relevé d'un document du registre (un montant écrit dans
   l'extrait, jamais calculé d'un coefficient ; un libellé aussi) ; rang 1 Journal officiel, 2 NGAP et
   CCAM d'ameli, 3 tableaux et mémos, 4 recoupement jamais seul ; une valeur porte `depuis` (au plus tôt
@@ -602,7 +613,8 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
   un écart) ne bouge pas la date et ne demande pas de réassembler, et tant qu'elle est en attente les
   entrées suivantes restent à `false` ; `controle-sources.mjs` échoue au-delà de 35 jours. Du nouveau : rien n'est changé
   seul, le propriétaire fournit les documents d'ameli (ameli refuse les téléchargements automatiques).
-- **Poids** : `base.ts` fait 3,7 Mo (164 Ko compressé) ; le plan 2 mesure l'îlot avant de la charger.
+- **Poids** : `base.ts` fait 3,7 Mo (164 Ko compressé) ; `moteur.json` 1,4 Mo (72 Ko en gzip -9),
+  `releves.json` 371 Ko (41 Ko), au 13 décembre 2026 ; le plan 2 mesure l'îlot avant de la charger.
 
 ## Blog
 

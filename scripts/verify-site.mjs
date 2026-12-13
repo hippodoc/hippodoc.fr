@@ -17,6 +17,7 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cotationsPubliees, etatDesCas, refusDePublication } from '../src/lib/cotations/publication.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
@@ -2107,6 +2108,28 @@ for (const url of urls) {
     if (errors.length === avant) console.log(`Outils : ${enLigne.length} en ligne, ${enPreparation} en préparation, mêmes adresses dans la page, le JSON-LD et le menu`);
   }
 }
+/* Cotations : publication (MIGRATION.md § 9.ir ; plan 2 des cotations, tâche 2). Arrêt B : aucune
+   page des cotations ne se publie avant que le propriétaire ait validé les cas courants
+   (outils/cotations/cas/*.json, `valideParMedecin.le`), sauf `COTATIONS_APERCU=1` dans
+   l'environnement (page de travail). La garde est `cotationsPubliees()` de
+   src/lib/cotations/publication.ts, la même que celle des pages ; le contrôle (`refusDePublication`,
+   essayé dans src/lib/cotations/test/publication.test.ts) échoue (message « cotations : … ») si :
+     - la garde est fermée et une adresse qui commence par /outils/cotations est au sitemap, ou un
+       fichier dans dist/ (page ou relevés à la demande) ;
+     - la garde est ouverte et une page construite sous /outils/cotations n'est pas au sitemap. */
+{
+  const dossierDesCas = resolve(root, 'outils/cotations/cas');
+  const publiees = cotationsPubliees(process.env, dossierDesCas);
+  const { courants, valides } = etatDesCas(dossierDesCas);
+  const refus = refusDePublication({ publiees, sitemap: cheminsSitemap, fichiers: fichiersDist });
+  refus.forEach(fail);
+  if (refus.length === 0) {
+    const pages = [...cheminsSitemap].filter((c) => c.startsWith('/outils/cotations')).length;
+    const raison = process.env.COTATIONS_APERCU === '1' ? 'aperçu (COTATIONS_APERCU=1)' : publiees ? 'cas courants validés' : 'fermée';
+    console.log(`Cotations : publication ${raison}, ${valides}/${courants} cas courants validés, ${pages} page(s) au sitemap`);
+  }
+}
+
 /* 4 octodecies. Images de partage (MIGRATION.md § 9.ha) : chaque page du sitemap a la sienne
    (l'accueil, l'image de l'accueil ; un article, la sienne, § 9.fl ; toute autre page, celle de
    `PARTAGE_PAGES`, src/lib/partage-pages.ts), à une adresse à empreinte sous /partage/ ou

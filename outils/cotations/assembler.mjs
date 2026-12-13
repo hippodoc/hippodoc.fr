@@ -5,7 +5,9 @@
  * les cas d'école (`cas/*.json`) et les cas de chemin (`cas-chemin/*.json`, écrits par `cas-chemin.mjs`),
  * lit le journal des contrôles mensuels (`sources/controles.json`),
  * refuse tout ce qui ne se rattache pas à un document officiel
- * lu, puis écrit `src/data/cotations/base.ts`, que lit le moteur (`src/lib/cotations/moteur.ts`).
+ * lu, puis écrit `src/data/cotations/base.ts`, que lit le moteur (`src/lib/cotations/moteur.ts`), et
+ * la même base coupée en deux pour l'îlot (plan 2, tâche 2) : `moteur.json` (questions, codes, règles,
+ * `verifieLe`) et `releves.json` (les relevés, par identifiant), minifiés, dans le même dossier.
  * Même principe que la licence (`outils/licence-conseils/assembler.mjs`) : rien de ce que l'outil
  * affiche ne doit venir d'ailleurs que d'un document officiel lu.
  * Conception : docs/superpowers/specs/2026-12-07-cotations-design.md (§ 5) ; plan :
@@ -1398,7 +1400,8 @@ export function exercice(r, { c, effectives, lignes }) {
 
 /**
  * Assemble le dossier `dossier` (qui contient `sources/index.json`, `releves/`, `fiches/` et `cas/`).
- * `sortie` : le fichier à écrire (`null` : ne rien écrire, c'est `--sec`) ; `sansCas` : ne pas lire
+ * `sortie` : le fichier à écrire (`null` : ne rien écrire, c'est `--sec`), `moteur.json` et `releves.json` à
+ * côté de lui ; `sansCas` : ne pas lire
  * les cas, ni contrôler que chaque règle est exercée ; `casDEcole` (avec `sansCas`) : lire et contrôler quand même les cas
  * d'école seuls, rendus dans `ecole` (le générateur des cas de chemin part d'eux, contrôlés) ; `aujourdhui` (AAAA-MM-JJ, défaut : la date du
  * jour à Paris) : un contrôle du journal daté après lui est refusé. Rend les refus (`erreurs`, messages préfixés
@@ -1451,6 +1454,12 @@ export function assembler({ dossier, sortie = null, sansCas = false, casDEcole =
   if (sortie) {
     mkdirSync(dirname(sortie), { recursive: true });
     writeFileSync(sortie, ecrireBase(base));
+    // Plan 2, tâche 2 : la même base coupée en deux pour l'îlot, à côté de base.ts (qui reste pour les
+    // tests et les pages) : le moteur sans les relevés, et les relevés par identifiant, chargés à la
+    // demande. JSON minifié, une fin de ligne ; `{ ...moteur, releves }` redonne la base.
+    const { releves, ...moteur } = base;
+    writeFileSync(join(dirname(sortie), 'moteur.json'), `${JSON.stringify(moteur)}\n`);
+    writeFileSync(join(dirname(sortie), 'releves.json'), `${JSON.stringify(releves)}\n`);
   }
   return { erreurs: ctx.erreurs, base, resume, ...(ecole ? { ecole } : {}) };
 }
@@ -1494,5 +1503,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     process.exit(1);
   }
   console.log(`✓ base valide (vérifiée le ${base.verifieLe})${sansCas ? '' : ', chaque règle exercée par les cas (d\'école et de chemin)'}`);
-  if (!sec) console.log('✓ écrit : src/data/cotations/base.ts');
+  if (!sec) console.log('✓ écrit : src/data/cotations/base.ts, moteur.json et releves.json');
 }
