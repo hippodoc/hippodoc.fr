@@ -16,7 +16,9 @@
  * - la base écrite qui n'est plus celle que donnent les fiches (l'assembleur, appelé sans rien écrire,
  *   la refait et on compare les octets), ou des fiches que l'assembleur refuse.
  * Informations (sans échec) : les documents à fournir et ceux lus en ligne, le dernier contrôle du
- * journal (`sources/controles.json`) et, en mai et en juin, le rappel du comité d'alerte.
+ * journal (`sources/controles.json`, base à jour ou non), une entrée à `baseAJour: false` en attente et,
+ * en mai et en juin, le rappel du comité d'alerte. Chaque écart renvoie au § 3 bis de
+ * `controle-mensuel.md` : la session ne corrige rien seule.
  * Sortie 2 : option inconnue ou date mal écrite.
  */
 import { createHash } from 'node:crypto';
@@ -51,13 +53,13 @@ export async function controler({ dossier, base, le }) {
       const relatif = `sources/${doc.fichier}`;
       const chemin = join(dossier, 'sources', doc.fichier);
       if (!existsSync(chemin)) {
-        ecarts.push(`document ${g(doc.id)} : fichier ${relatif} absent`);
+        ecarts.push(`document ${g(doc.id)} : fichier ${relatif} absent : ne rien remettre seul (controle-mensuel.md, § 3 bis)`);
         continue;
       }
       const empreinte = createHash('sha256').update(readFileSync(chemin)).digest('hex');
       if (empreinte !== doc.empreinte) {
         ecarts.push(
-          `document ${g(doc.id)} : l'empreinte de ${relatif} n'est plus celle du registre (registre ${String(doc.empreinte).slice(0, 12)}…, fichier ${empreinte.slice(0, 12)}…) : le document a changé, le relire`,
+          `document ${g(doc.id)} : l'empreinte de ${relatif} n'est plus celle du registre (registre ${String(doc.empreinte).slice(0, 12)}…, fichier ${empreinte.slice(0, 12)}…) : ne jamais recalculer l'empreinte seul ; le propriétaire dit si le document a changé (controle-mensuel.md, § 3 bis)`,
         );
       }
     } else if (doc.statut === 'a-fournir') infos.push(`à fournir : ${g(doc.id)} (${doc.titre})`);
@@ -90,9 +92,9 @@ export async function controler({ dossier, base, le }) {
     const sortie = join(tmp, 'base.ts');
     const { erreurs } = assembler({ dossier, sortie, aujourdhui: le });
     if (erreurs.length > 0) {
-      ecarts.push(`l'assembleur refuse les fiches (${erreurs.length} refus) : node outils/cotations/assembler.mjs --sec pour les lire\n- ${erreurs.join('\n- ')}`);
+      ecarts.push(`l'assembleur refuse les fiches (${erreurs.length} refus) : ne rien corriger seul (controle-mensuel.md, § 3 bis)\n- ${erreurs.join('\n- ')}`);
     } else if (ecrite !== null && Buffer.compare(readFileSync(sortie), readFileSync(base)) !== 0) {
-      ecarts.push("la base écrite n'est plus celle que donnent les fiches : relancer node outils/cotations/assembler.mjs, puis npm run test:cotations");
+      ecarts.push("la base écrite n'est plus celle que donnent les fiches : quelqu'un a changé la base ou les fiches à la main ; ne rien réassembler seul (controle-mensuel.md, § 3 bis)");
     }
   } finally {
     rmSync(tmp, { recursive: true, force: true });
@@ -104,9 +106,14 @@ export async function controler({ dossier, base, le }) {
   const dernier = Array.isArray(journal) ? journal.at(-1) : undefined;
   infos.push(
     dernier
-      ? `dernier contrôle : le ${dernier.le}, Journal officiel lu jusqu'au ${dernier.journalOfficielJusquAu} : ${dernier.resultat}`
+      ? `dernier contrôle : le ${dernier.le}, Journal officiel lu jusqu'au ${dernier.journalOfficielJusquAu}, ${dernier.baseAJour === true ? 'base à jour' : 'du nouveau, base inchangée'} : ${dernier.resultat}`
       : 'dernier contrôle : aucun au journal (sources/controles.json)',
   );
+  if (dernier && dernier.baseAJour !== true) {
+    infos.push(
+      `en attente : le contrôle du ${dernier.le} a trouvé du nouveau, que la base ne reflète pas encore ; toute nouvelle entrée reste à baseAJour false tant que les documents ne sont pas relevés et la base réassemblée (controle-mensuel.md, § 3 bis)`,
+    );
+  }
   const mois = le.slice(5, 7);
   if (mois === '05' || mois === '06') {
     infos.push(

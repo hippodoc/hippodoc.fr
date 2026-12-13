@@ -54,18 +54,19 @@ test('dossier sain : aucun écart ; les informations disent les documents à fou
   assert.deepEqual(ecarts, []);
   assert.ok(infos.some((i) => i === 'à fournir : « exemple-a-fournir » (Circulaire fictive, pas encore fournie (essai de l\'assembleur))'), infos.join('\n'));
   assert.ok(infos.some((i) => i.startsWith('texte en ligne : « exemple-texte-officiel »')), infos.join('\n'));
-  assert.ok(infos.includes('dernier contrôle : le 2026-12-10, Journal officiel lu jusqu\'au 2026-12-10 : rien de nouveau'), infos.join('\n'));
+  assert.ok(infos.includes('dernier contrôle : le 2026-12-10, Journal officiel lu jusqu\'au 2026-12-10, base à jour : rien de nouveau'), infos.join('\n'));
+  assert.ok(!infos.some((i) => i.startsWith('en attente :')), 'aucune entrée à baseAJour false en attente');
   assert.ok(!infos.some((i) => i.includes("comité d'alerte")), 'pas de rappel du comité en décembre');
 });
 
 test('document présent : fichier absent, ou empreinte différente', async () => {
   const d = sain();
   rmSync(join(d, 'sources', 'documents', 'exemple-nomenclature.pdf'));
-  assert.deepEqual((await controle(d)).ecarts, ['document « exemple-nomenclature » : fichier sources/documents/exemple-nomenclature.pdf absent']);
+  assert.deepEqual((await controle(d)).ecarts, ['document « exemple-nomenclature » : fichier sources/documents/exemple-nomenclature.pdf absent : ne rien remettre seul (controle-mensuel.md, § 3 bis)']);
   writeFileSync(join(d, 'sources', 'documents', 'exemple-nomenclature.pdf'), 'autre contenu\n');
   const { ecarts } = await controle(d);
   assert.equal(ecarts.length, 1, ecarts.join('\n'));
-  assert.match(ecarts[0], /^document « exemple-nomenclature » : l'empreinte de sources\/documents\/exemple-nomenclature\.pdf n'est plus celle du registre \(registre [0-9a-f]{12}…, fichier [0-9a-f]{12}…\) : le document a changé, le relire$/);
+  assert.match(ecarts[0], /^document « exemple-nomenclature » : l'empreinte de sources\/documents\/exemple-nomenclature\.pdf n'est plus celle du registre \(registre [0-9a-f]{12}…, fichier [0-9a-f]{12}…\) : ne jamais recalculer l'empreinte seul ; le propriétaire dit si le document a changé \(controle-mensuel\.md, § 3 bis\)$/);
 });
 
 test('valeur prévue dont la date est passée : signalée, sans inviter à changer la fiche seul (tarif et règle)', async () => {
@@ -94,12 +95,12 @@ test('base vérifiée il y a plus de 35 jours : signalée ; 35 jours tout juste 
 test("base écrite qui n'est plus celle que donnent les fiches, ou fiches refusées par l'assembleur", async () => {
   const d = sain();
   writeFileSync(join(d, 'base.ts'), readFileSync(join(d, 'base.ts'), 'utf8').replace('"montant": 30,', '"montant": 31,'));
-  assert.deepEqual((await controle(d)).ecarts, ["la base écrite n'est plus celle que donnent les fiches : relancer node outils/cotations/assembler.mjs, puis npm run test:cotations"]);
+  assert.deepEqual((await controle(d)).ecarts, ["la base écrite n'est plus celle que donnent les fiches : quelqu'un a changé la base ou les fiches à la main ; ne rien réassembler seul (controle-mensuel.md, § 3 bis)"]);
   const e = sain();
   modifier(e, 'fiches/consultations.json', (f) => (f.codes[0].sources = ['exemple-inconnu']));
   const { ecarts } = await controle(e);
   assert.equal(ecarts.length, 1, ecarts.join('\n'));
-  assert.match(ecarts[0], /^l'assembleur refuse les fiches \(1 refus\) : node outils\/cotations\/assembler\.mjs --sec pour les lire\n- cotations : code « A1 » \(fiches\/consultations\.json\) : source inconnue « exemple-inconnu »$/);
+  assert.match(ecarts[0], /^l'assembleur refuse les fiches \(1 refus\) : ne rien corriger seul \(controle-mensuel\.md, § 3 bis\)\n- cotations : code « A1 » \(fiches\/consultations\.json\) : source inconnue « exemple-inconnu »$/);
 });
 
 test('base absente : signalée', async () => {
@@ -133,4 +134,21 @@ test('la commande : code de sortie 1 sur un écart, 0 sinon ; --le mal écrite r
   assert.equal(tard.status, 1);
   assert.match(tard.stderr, /tarif prévu de « A1 »/);
   assert.equal(lancer('--le', '13/12/2026').status, 2);
+});
+
+test("une entrée à baseAJour false en attente : dite au « dernier contrôle » et signalée, sans échouer", async () => {
+  const d = sain();
+  modifier(d, 'sources/controles.json', (j) =>
+    j.push({ le: '2026-12-12', journalOfficielJusquAu: '2026-12-12', resultat: "une décision de l'UNCAM : documents demandés", baseAJour: false }),
+  );
+  // La date ne bouge pas : la base écrite reste celle des fiches.
+  const { ecarts, infos } = await controle(d);
+  assert.deepEqual(ecarts, []);
+  assert.ok(infos.includes("dernier contrôle : le 2026-12-12, Journal officiel lu jusqu'au 2026-12-12, du nouveau, base inchangée : une décision de l'UNCAM : documents demandés"), infos.join('\n'));
+  assert.ok(
+    infos.includes(
+      'en attente : le contrôle du 2026-12-12 a trouvé du nouveau, que la base ne reflète pas encore ; toute nouvelle entrée reste à baseAJour false tant que les documents ne sont pas relevés et la base réassemblée (controle-mensuel.md, § 3 bis)',
+    ),
+    infos.join('\n'),
+  );
 });

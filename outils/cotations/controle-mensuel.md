@@ -148,20 +148,45 @@ compte rendu au propriétaire :
 - **la base écrite n'est plus celle des fiches, ou l'assembleur refuse les fiches** : quelqu'un a changé
   la base ou les fiches à la main ; le dire, ne rien réassembler ;
 - **« plus de 35 jours » seul** (un contrôle manqué) : continuer au § 4 (entrée au journal à
-  `"baseAJour": true`, réassembler),
-  puis relancer `controle-sources.mjs`, qui doit alors passer ; s'il signale encore quelque chose, c'est
-  l'un des cas ci-dessus.
+  `"baseAJour": true`, réassembler), puis relancer `controle-sources.mjs`, qui doit alors passer ; s'il
+  signale encore quelque chose, c'est l'un des cas ci-dessus. Il n'est pas « seul » quand la dernière
+  entrée du journal est à `"baseAJour": false` (le script l'affiche : « en attente : … ») : voir plus bas.
+
+**Une entrée à `"baseAJour": false` en attente.** Tant que la dernière entrée à `false` n'est pas résolue
+(documents relevés, base réassemblée, § 5), **toute nouvelle entrée est à `false`**, même un mois sans
+rien de nouveau au Journal officiel : sinon un mois calme ferait avancer la date de vérification au-delà
+d'une nouveauté que la base n'applique pas encore. Le compte rendu rappelle ce qui reste en attente.
+Seule l'entrée qui accompagne la résolution (§ 5, point 7) repasse à `true`.
 
 ## 4. Rien de nouveau
 
+0. **La branche** : partir de `main` à jour. Si une pull request « Cotations : contrôle du … » est encore
+   ouverte, partir de sa branche (le travail du mois précédent n'est pas encore sur `main`) et le dire dans
+   le compte rendu :
+
+   ```bash
+   gh api 'repos/hippodoc/hippodoc.fr/pulls?state=open' --jq '.[] | select(.title | startswith("Cotations : contrôle du")) | "\(.number) \(.head.ref) \(.base.ref)"'
+   ```
+
+   Si cette procédure (`outils/cotations/controle-mensuel.md`) n'est pas encore sur `main`, partir de
+   `claude/zealous-gates-bvac0b` : la pull request vise alors cette branche, **jamais `main`**.
 1. Une entrée au journal : `le` = la date du jour, `journalOfficielJusquAu` = la plus haute date de
    publication (`DATE_PUBLI`) lue (pas plus tard que `le`), `resultat` = « rien de nouveau : » puis ce qui a été lu (les archives, du
-   … au …), et les textes du champ vus et écartés, `baseAJour` = `true`.
+   … au …), et les textes du champ vus et écartés, `baseAJour` = `true` (`false` si une entrée à `false`
+   est encore en attente, § 3 bis : dans ce cas, ne pas réassembler, la date ne bouge pas).
 2. `node outils/cotations/assembler.mjs` (la date de vérification suit ; sans ce passage, la base écrite
    ne serait plus celle que donne le journal, et le contrôle du mois suivant le signalerait) puis
    `node outils/cotations/controle-sources.mjs` et `npm run test:cotations`.
-3. Commit sur une branche `claude/…` (les deux lignes de fin de session), pull request vers `main` au titre
-   « Cotations : contrôle du <date> ». Le propriétaire la fusionne.
+3. Commit sur une branche `claude/…` (les deux lignes de fin de session), poussée, puis la pull request au
+   titre « Cotations : contrôle du <date> », vers la branche de départ du point 0 (`main`, ou
+   `claude/zealous-gates-bvac0b` tant que la procédure n'est pas sur `main`) :
+
+   ```bash
+   gh api repos/hippodoc/hippodoc.fr/pulls -f title='Cotations : contrôle du <date>' \
+     -f head='claude/<branche>' -f base='main' -f body='<le compte rendu>'
+   ```
+
+   Le propriétaire la fusionne.
 4. Le compte rendu au propriétaire, en deux lignes : « Contrôle des cotations du <date> : rien de nouveau
    au Journal officiel du … au …. Pull request : <lien>. »
 
@@ -173,7 +198,8 @@ propriétaire (ameli refuse les téléchargements automatiques : c'est lui qui l
 NGAP et la « CCAM à imprimer » à jour, la page des tarifs, un mémo de facturation). Une entrée au journal
 dit ce qui a été trouvé et ce qui en a été fait (« demandé au propriétaire le … »), avec
 `"baseAJour": false` : la base n'est pas réassemblée, sa date ne bouge pas (elle ne reflète pas encore ce
-texte). Commit et pull request comme au § 4.
+texte). Toute entrée suivante reste à `false` jusqu'à la résolution (§ 3 bis). Branche, commit et pull
+request comme au § 4 (points 0 et 3).
 
 Quand les documents arrivent :
 
@@ -186,8 +212,8 @@ Quand les documents arrivent :
    recopiant le moteur dans le cas ;
 5. `npm run test:cotations:lourd` (22 minutes) ;
 6. relire `LECTURES_RELUES` (`src/lib/cotations/test/controles.ts`) : chaque entrée vaut-elle encore ?
-7. l'entrée au journal (`"baseAJour": true` : la base reflète maintenant les textes lus), réassembler, puis
-   la pull request, comme au § 4.
+7. l'entrée au journal (`"baseAJour": true` : la base reflète maintenant les textes lus ; c'est elle qui
+   résout l'attente), réassembler, puis la pull request, comme au § 4.
 
 ## 6. Ce que la session n'a pas le droit de faire
 

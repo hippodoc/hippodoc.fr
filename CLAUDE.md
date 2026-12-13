@@ -553,6 +553,10 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
 La base sourcée et le moteur de l'outil de cotations de médecine générale (plan 1 de trois ; conception :
 `docs/superpowers/specs/2026-12-07-cotations-design.md`, plan : `docs/superpowers/plans/2026-12-07-cotations-base.md`).
 Aucune page ne l'importe encore (le plan 2 fera l'assistant, `/outils/cotations` et les pages d'actes).
+**Aucune page n'importe ni n'affiche `src/data/cotations/` avant que le propriétaire ait validé les 56 cas
+courants (arrêt B, feuille `docs/cotations/validation-cas-courants.html`) et que MIGRATION.md § 9.ir le
+note** ; le plan 2 ajoute à `verify-site.mjs` une garde qui échoue si une page construite porte la base
+alors qu'un cas courant a `valideParMedecin` vide.
 
 ```bash
 npm run test:cotations                      # moteur, assembleur, cas rejoués, contrôles (échantillon) : à chaque changement
@@ -595,7 +599,8 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
   `outils/cotations/sources/controles.json` (`le`, `journalOfficielJusquAu`, `resultat`, `baseAJour`), pull request
   « Cotations : contrôle du <date> ». `verifieLe` de la base = la plus récente des dates des relevés et
   des contrôles à `baseAJour: true` (sans nouvelle, base réassemblée) ; une entrée à `false` (du nouveau,
-  un écart) ne bouge pas la date et ne demande pas de réassembler ; `controle-sources.mjs` échoue au-delà de 35 jours. Du nouveau : rien n'est changé
+  un écart) ne bouge pas la date et ne demande pas de réassembler, et tant qu'elle est en attente les
+  entrées suivantes restent à `false` ; `controle-sources.mjs` échoue au-delà de 35 jours. Du nouveau : rien n'est changé
   seul, le propriétaire fournit les documents d'ameli (ameli refuse les téléchargements automatiques).
 - **Poids** : `base.ts` fait 3,7 Mo (164 Ko compressé) ; le plan 2 mesure l'îlot avant de la charger.
 

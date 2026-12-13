@@ -17489,7 +17489,7 @@ d'honoraires du secteur 2, les actes d'avant 2026, un même code deux fois, le c
 colposcopie et les autres candidats listés dans la carte (§ 7).
 
 **Les chiffres** : 42 questions, 81 codes, 1 833 règles, 420 relevés (402 cités par la base) ; 331 cas
-d'école (174 négatifs, 53 % ; 56 « courants ») et 530 cas de chemin ; 259 tests (`npm run test:cotations`,
+d'école (174 négatifs, 53 % ; 56 « courants ») et 530 cas de chemin ; 264 tests (`npm run test:cotations`,
 une trentaine de secondes) et les contrôles en grand (`npm run test:cotations:lourd`, 22 minutes). La base
 pèse 3,7 Mo en clair, 164 Ko compressée : le plan 2 mesurera ce que coûte l'îlot qui la charge.
 
@@ -17552,8 +17552,10 @@ lectures au lieu de trancher :
 - **P27, « seul l'acte le plus élevé »** : tranché pour les majorations de la NGAP (on compare la
   consultation seule ; par analogie, à confirmer, pour CRx, VRx, MHP, MUT, MCU) ; contesté pour les
   modificateurs de la CCAM (QZJA002 + M, non couvert).
-- **À confirmer** (le texte répond, un document ou le propriétaire doit le confirmer) : P15 (l'arrondi d'un acte à
-  50 %, au centime, demi vers le haut ; à recouper avec un logiciel) ; P16 (la date des tarifs CCAM de
+- **P15, l'arrondi d'un acte à 50 %** (texte muet) : aucun texte ne le décide ; le moteur arrondit au
+  centime, demi vers le haut (21,43 € × 50 % = 10,72 €) : un choix de l'outil, à recouper avec un logiciel
+  de facturation.
+- **À confirmer** (le texte répond, un document ou le propriétaire doit le confirmer) : P16 (la date des tarifs CCAM de
   2026 ; la circulaire CIR-14/2025 le dira) ; P18 (pas d'indemnité forfaitaire de déplacement avec VG) ;
   P22 (le remplaçant et les codes du médecin traitant : ouverts pour les patients du remplacé, avec un
   « ? »).
@@ -17573,7 +17575,8 @@ fiches ; en mai et juin, le rappel du comité d'alerte), et inscrit son passage 
 quoi et quels documents d'ameli télécharger. Chaque entrée dit si la base est à jour (`baseAJour`) : la date de
 vérification de la base est la plus récente des dates des relevés et des contrôles sans nouvelle (base
 réassemblée) ; un mois sans nouvelle la relève, un contrôle qui trouve du nouveau ou un écart ne la bouge
-pas, puisque la base ne reflète pas encore ce qu'il a vu. Premier contrôle, le 13 décembre
+pas, puisque la base ne reflète pas encore ce qu'il a vu ; tant qu'une telle entrée est en attente (documents
+pas encore relevés), les suivantes restent « base inchangée », même un mois calme. Premier contrôle, le 13 décembre
 2026 : Journal officiel lu du 7 au 13 décembre, rien de nouveau ; base vérifiée le 13 décembre 2026.
 
 **Les contrôles** : `npm run test:cotations` (à chaque changement), `npm run test:cotations:lourd` (quand
@@ -17595,7 +17598,28 @@ les fiches changent), `node outils/cotations/assembler.mjs --sec`, `node outils/
   de la NGAP (codes uniques) ; le contrôle « vraies ensemble » de l'assembleur ignore le statut « prévu » ;
   la question de la zone de montagne s'affiche sur des visites où elle ne change rien (garde, MU, SAS
   après 24 h hors médecin traitant) ; COB de 16 à 25 ans avec un acte, en deux cotations possibles ; les
-  mineurs de la relecture du code de la tâche 7, triés à la relecture finale de la branche.
+  mineurs de la relecture du code de la tâche 7, triés à la relecture finale de la branche ;
+- aucune page n'importe ni n'affiche la base avant que le propriétaire ait validé les 56 cas courants
+  (arrêt B) et que cette section le note ; le plan 2 ajoute à `verify-site.mjs` une garde qui échoue si une
+  page construite porte la base alors qu'un cas courant a `valideParMedecin` vide ;
+- `tcRegulee` (téléconsultation à la demande du régulateur) sans réponse présélectionnée : son défaut
+  « non » paie plus (TCG + MHP la nuit) ;
+- sept textes de règles écrivent un montant en toutes lettres, sans lien avec les tarifs de la base : un tarif
+  qui change ne les change pas ; les lier, ou les relire à chaque changement ;
+- un acte daté d'avant 2026 rend « non couvert » sans message (J2) : l'assistant le dit ;
+- avant toute valeur datée ou prévue nouvelle : tirer les dates des essais des périodes de la base, et
+  lire les montants attendus des contrôles par `tarifDe` (aujourd'hui des tarifs écrits dans les
+  contrôles) ;
+- un signal à l'écran quand la date de l'acte dépasse la date de vérification, ou qu'une valeur prévue a
+  passé sa date ;
+- mesurer sur téléphone la réactivité (INP) d'un calcul du moteur ;
+- P22 (le remplaçant et les codes du médecin traitant) à trancher par le propriétaire avec la validation
+  des cas (arrêt B) ;
+- les documents lourds dans le dépôt : les fichiers d'ameli et le Journal officiel authentifié y sont
+  (`outils/cotations/sources/documents/`, 21 Mo, le plus lourd 5,3 Mo) ; décider s'ils y restent à chaque
+  nouvelle version, ou si l'on ne garde que l'adresse et l'empreinte ;
+- `engines` (Node 22.18 ou plus) dans `package.json` : l'assembleur et les tests importent des `.ts` sans
+  outil.
 
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 

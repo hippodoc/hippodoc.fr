@@ -689,3 +689,44 @@ export function controlerP27(base: Base, f: Fautes): number {
   }
   return n;
 }
+
+/**
+ * Les réglages par défaut n'ajoutent jamais d'argent (relecture finale) : avec seulement `lieu` et `actes` répondus (le
+ * reste à son défaut, le secteur à son défaut puis à `s1`), aucune ligne d'une autre nature que « acte » ne sort, ni
+ * dans le résultat ni dans ses alternatives. Chaque lieu × aucun acte puis chaque acte × deux secteurs, puis chaque paire
+ * d'actes × chaque lieu (secteur par défaut). Date de l'acte : un jour ouvré de mars 2026. Rend les jeux joués et les
+ * fautes (« lieu acte secteur : CODE (nature) »).
+ */
+export function controlerDefauts(base: Base): { joues: { seuls: number; paires: number }; fautes: string[] } {
+  const nature = new Map(base.codes.map((c) => [c.code, c.nature]));
+  const options = (id: string) => base.questions.find((q) => q.id === id)?.options?.map((o) => o.valeur) ?? [];
+  const lieux = options('lieu');
+  const actes = options('actes');
+  const sortie: string[] = [];
+  const voir = (nom: string, r: Reponses) => {
+    const x = coter(base, r);
+    for (const res of [x, ...x.alternatives]) {
+      const autres = res.lignes.filter((l) => nature.get(l.code) !== 'acte');
+      if (autres.length > 0) sortie.push(`${nom} : ${autres.map((l) => `${l.code} (${nature.get(l.code)})`).join(', ')}`);
+    }
+  };
+  let seuls = 0;
+  let paires = 0;
+  for (const lieu of lieux) {
+    for (const a of [null, ...actes]) {
+      for (const secteur of [undefined, 's1']) {
+        const r: Reponses = { dateActe: '2026-03-02', lieu, actes: a ? [a] : [] };
+        if (secteur) r.secteur = secteur;
+        voir(`${lieu} ${a ?? '-'} ${secteur ?? 'défaut'}`, r);
+        seuls++;
+      }
+    }
+    for (let i = 0; i < actes.length; i++) {
+      for (let j = i + 1; j < actes.length; j++) {
+        voir(`${lieu} ${actes[i]}+${actes[j]} défaut`, { dateActe: '2026-03-02', lieu, actes: [actes[i], actes[j]] });
+        paires++;
+      }
+    }
+  }
+  return { joues: { seuls, paires }, fautes: sortie };
+}

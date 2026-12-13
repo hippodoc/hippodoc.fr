@@ -13,9 +13,12 @@ documents (sources/)  →  relevés mot pour mot (releves/)  →  fiches (fiches
 ```
 
 1. **Les documents** : `sources/index.json` est le registre de tous les documents dont la base peut
-   se servir, avec leur rang, leur adresse, leur version et leur empreinte. Un document trop lourd
-   (ou qu'on n'a pas le droit de recopier) n'est pas rangé dans le dépôt : il reste représenté par
-   son adresse, sa date et son empreinte.
+   se servir, avec leur rang, leur adresse, leur version et leur empreinte. Les documents fournis (PDF et
+   Excel d'ameli, Journal officiel authentifié) sont rangés dans le dépôt, sous `sources/documents/`
+   (`present` : 12 fichiers, 21 Mo au 13 décembre 2026, le plus lourd 5,3 Mo), avec leur empreinte ;
+   les textes lus en ligne (Journal officiel par les archives de la DILA, sites) restent représentés par
+   leur adresse et leur version (`texte-en-ligne`). Faut-il garder les fichiers lourds à chaque nouvelle
+   version : à décider (MIGRATION.md § 9.ir, « Pour le plan 2 »).
 2. **Les relevés** : `releves/<document>.json`, un relevé par passage utile (un tarif, une
    condition, un cumul, une date) : `{ id, document, localisation, adresse, extrait, version,
    releveLe }`, soit l'extrait mot pour mot, l'endroit exact en mots (article, annexe, page),
