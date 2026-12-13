@@ -1,5 +1,5 @@
 /**
- * Cotations (MIGRATION.md § 9.io) : le moteur. Des réponses du médecin et d'une base déclarative
+ * Cotations (MIGRATION.md § 9.ir) : le moteur. Des réponses du médecin et d'une base déclarative
  * (questions, codes aux tarifs datés, règles datées), il déduit la ligne de facturation : les codes,
  * leur montant, la raison de chacun, ce qu'il ne faut pas ajouter, ce qu'il faut vérifier.
  * Conception : docs/superpowers/specs/2026-12-07-cotations-design.md (§ 5 la base, § 6 l'assistant) ;

@@ -1,5 +1,5 @@
 /**
- * Cotations (MIGRATION.md § 9.io) : les tests du moteur, sur la base d'exemple fictive
+ * Cotations (MIGRATION.md § 9.ir) : les tests du moteur, sur la base d'exemple fictive
  * (`base-exemple.ts`), indépendants de tout contenu médical. `npm run test:cotations`.
  * Plan : docs/superpowers/plans/2026-12-07-cotations-base.md (tâche 2 et « Review Focus » 1 à 4).
  */

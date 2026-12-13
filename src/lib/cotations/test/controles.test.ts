@@ -1,5 +1,5 @@
 /**
- * Cotations (MIGRATION.md § 9.io) : les contrôles permanents du silence, de l'ordre, de M12 et de P27, sur la vraie base
+ * Cotations (MIGRATION.md § 9.ir) : les contrôles permanents du silence, de l'ordre, de M12 et de P27, sur la vraie base
  * (tâche 7). Un échantillon reproductible (graines fixes) ; le grand passage : `npm run test:cotations:lourd`. Les contrôles
  * eux-mêmes : `controles.ts`.
  */

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Cotations (MIGRATION.md § 9.io) : l'assembleur. Il lit le registre des documents
+ * Cotations (MIGRATION.md § 9.ir) : l'assembleur. Il lit le registre des documents
  * (`sources/index.json`), les relevés mot pour mot (`releves/*.json`), les fiches (`fiches/*.json`),
  * les cas d'école (`cas/*.json`) et les cas de chemin (`cas-chemin/*.json`, écrits par `cas-chemin.mjs`),
  * refuse tout ce qui ne se rattache pas à un document officiel
@@ -1379,7 +1379,7 @@ export function assembler({ dossier, sortie = null, sansCas = false }) {
 /** Le fichier TypeScript de la base : un en-tête, le type, les données. Sans date d'assemblage. */
 function ecrireBase(base) {
   return `/**
- * Cotations (MIGRATION.md § 9.io) : la base que lit le moteur (src/lib/cotations/moteur.ts).
+ * Cotations (MIGRATION.md § 9.ir) : la base que lit le moteur (src/lib/cotations/moteur.ts).
  * fichier généré par outils/cotations/assembler.mjs — ne pas modifier à la main.
  * Ses questions, codes, tarifs et règles viennent des fiches (outils/cotations/fiches/), dont chaque
  * valeur cite un relevé mot pour mot (outils/cotations/releves/) d'un document du registre

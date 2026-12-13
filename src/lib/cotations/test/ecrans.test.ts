@@ -1,5 +1,5 @@
 /**
- * Cotations (MIGRATION.md § 9.io) : les contrôles permanents des écrans et des lignes, sur la vraie base (tâche 7). Un
+ * Cotations (MIGRATION.md § 9.ir) : les contrôles permanents des écrans et des lignes, sur la vraie base (tâche 7). Un
  * échantillon reproductible (graines fixes) ; le grand passage (120 000 jeux) : `npm run test:cotations:lourd`. Les contrôles
  * eux-mêmes : `controles.ts`.
  */

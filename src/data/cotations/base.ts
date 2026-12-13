@@ -1,5 +1,5 @@
 /**
- * Cotations (MIGRATION.md § 9.io) : la base que lit le moteur (src/lib/cotations/moteur.ts).
+ * Cotations (MIGRATION.md § 9.ir) : la base que lit le moteur (src/lib/cotations/moteur.ts).
  * fichier généré par outils/cotations/assembler.mjs — ne pas modifier à la main.
  * Ses questions, codes, tarifs et règles viennent des fiches (outils/cotations/fiches/), dont chaque
  * valeur cite un relevé mot pour mot (outils/cotations/releves/) d'un document du registre

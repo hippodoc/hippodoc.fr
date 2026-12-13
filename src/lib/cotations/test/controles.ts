@@ -1,5 +1,5 @@
 /**
- * Cotations (MIGRATION.md § 9.io) : les contrôles permanents de la vraie base (tâche 7). Chacun tire des
+ * Cotations (MIGRATION.md § 9.ir) : les contrôles permanents de la vraie base (tâche 7). Chacun tire des
  * jeux de réponses (graine fixe, sans horloge : mêmes tirages à chaque passage) ou parcourt une grille, cote,
  * et rend ce qu'il trouve de faux, rangé par sorte (`Fautes` : la sorte, combien de fois, un exemple de
  * réponses). Ils viennent des contrôles des familles 3 à 6 et de la tâche 6 (scratchpad), mis au dépôt :

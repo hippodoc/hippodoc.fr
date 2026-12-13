@@ -1,5 +1,5 @@
 /**
- * Cotations (MIGRATION.md § 9.io) : les conditions des règles. Sans dépendance : l'assembleur
+ * Cotations (MIGRATION.md § 9.ir) : les conditions des règles. Sans dépendance : l'assembleur
  * (`outils/cotations/assembler.mjs`) importe aussi `vraie`, `questionsLues`, `lignesLues` et `egales`
  * (node efface les types).
  * Conception : docs/superpowers/specs/2026-12-07-cotations-design.md (§ 6 l'assistant) ; plan :

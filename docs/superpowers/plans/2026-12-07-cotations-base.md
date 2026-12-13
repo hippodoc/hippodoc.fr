@@ -30,7 +30,7 @@ d'Ariane, liens d'articles), écrits quand celui-ci est terminé.
 - Mots interdits dans tout texte de la base : « optimiser », « optimisation », « manque à gagner », « pense à ajouter », toute promesse de gain.
 - Moteur : TypeScript pur, imports relatifs avec l'extension `.ts`, `import type` pour les types, aucun `@/`, aucun accès au DOM, au réseau, à l'horloge (la date de l'acte est une entrée).
 - Aucune dépendance npm nouvelle ; les tests : `node --test` ; commande `npm run test:cotations`.
-- Tout texte nouveau se signale dans MIGRATION.md, § 9.io ; commits sur `claude/zealous-gates-bvac0b`, avec les deux lignes de fin de session.
+- Tout texte nouveau se signale dans MIGRATION.md, § 9.ir ; commits sur `claude/zealous-gates-bvac0b`, avec les deux lignes de fin de session.
 
 ## Review Focus
 
@@ -59,7 +59,7 @@ d'Ariane, liens d'articles), écrits quand celui-ci est terminé.
 | `outils/cotations/cas/*.json`, `docs/cotations/validation-cas-courants.html` | cas d'école ; feuille de validation | 6 |
 | `src/lib/cotations/test/cas.test.ts` | les cas rejoués sur la vraie base, invariants | 7 |
 | `outils/cotations/controle-sources.mjs`, `outils/cotations/controle-mensuel.md` | contrôle local ; procédure mensuelle | 8 |
-| `package.json` (script `test:cotations`), `MIGRATION.md` § 9.io, `CLAUDE.md` | | 2, 8 |
+| `package.json` (script `test:cotations`), `MIGRATION.md` § 9.ir, `CLAUDE.md` | | 2, 8 |
 
 Deux arrêts pour le propriétaire : **A** après la tâche 1 (documents d'ameli à fournir), **B** après
 la tâche 6 (cas à valider). Pendant l'attente de A, les tâches 2, 3 et 4 avancent.
@@ -337,12 +337,12 @@ Livrable : la vraie base passe ses cas d'école (environ 200) et ses cas de chem
 Livrable : contrôle local des sources, procédure mensuelle, et documentation.
 
 **Files :** Create `outils/cotations/controle-sources.mjs`, `outils/cotations/controle-mensuel.md` ;
-Modify `MIGRATION.md` (§ 9.io après la dernière section 9), `CLAUDE.md` (section « Les cotations »,
+Modify `MIGRATION.md` (§ 9.ir après la dernière section 9), `CLAUDE.md` (section « Les cotations »,
 après « Les outils gratuits »).
 
 - [ ] **Step 1 : `controle-sources.mjs`** : empreinte de chaque document `present` égale au registre ; chaque valeur `prevue` dont `depuis` est passé est signalée (à confirmer au Journal officiel) ; `verifieLe` de la base de plus de 35 jours signalé ; sortie non nulle si un écart ; aucun effet sur la construction du site.
 - [ ] **Step 2 : `controle-mensuel.md`** : la procédure d'une session de contrôle (interroger le Journal officiel avec l'outil Légifrance depuis la dernière date pour les décisions UNCAM, avenants et arrêtés touchant la médecine générale ; le comité d'alerte en juin ; lancer `controle-sources.mjs` ; si du nouveau : demander au propriétaire les documents d'ameli concernés, relever, réassembler, rejouer les cas, relever `verifieLe`).
-- [ ] **Step 3 : trace** : MIGRATION.md § 9.io « Cotations : la base sourcée, le moteur et les cas d'école » (méthode, sources, documents fournis, cas validés, points contestés et leurs lectures) ; CLAUDE.md, section « Les cotations » (commandes, règles de la base, du moteur et des cas, contrôle mensuel).
+- [ ] **Step 3 : trace** : MIGRATION.md § 9.ir « Cotations : la base sourcée, le moteur et les cas d'école » (méthode, sources, documents fournis, cas validés, points contestés et leurs lectures) ; CLAUDE.md, section « Les cotations » (commandes, règles de la base, du moteur et des cas, contrôle mensuel).
 - [ ] **Step 4 : vérifier** — Run : `npm run test:cotations && node outils/cotations/assembler.mjs --sec && node outils/cotations/controle-sources.mjs && npm run build && node scripts/verify-site.mjs` ; Expected : tout vert, la construction du site inchangée (aucune page nouvelle).
-- [ ] **Step 5 : commit et push** `Cotations : contrôle mensuel et trace § 9.io`.
+- [ ] **Step 5 : commit et push** `Cotations : contrôle mensuel et trace § 9.ir`.
 - [ ] **Step 6 (contrôleur)** : programmer la tâche mensuelle (le 3 de chaque mois) qui suit `controle-mensuel.md` et rend compte au propriétaire.

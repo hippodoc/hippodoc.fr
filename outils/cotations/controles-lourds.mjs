@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Cotations (MIGRATION.md § 9.io) : les contrôles permanents en grand (tâche 7), `npm run test:cotations:lourd`. Les mêmes
+ * Cotations (MIGRATION.md § 9.ir) : les contrôles permanents en grand (tâche 7), `npm run test:cotations:lourd`. Les mêmes
  * contrôles que `npm run test:cotations` (`src/lib/cotations/test/controles.ts`), sur bien plus de jeux : 120 000 écrans
  * contre « Apparaît quand » avec les invariants des familles, du plan et les lectures (graines et répartition de la
  * famille 5), le silence à 300 jeux par acte et par lieu, l'ordre sur 8 000 paires, M12 sur 20 000 jeux (geste à domicile,

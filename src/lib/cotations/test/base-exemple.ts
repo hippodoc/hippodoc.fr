@@ -1,5 +1,5 @@
 /**
- * Cotations (MIGRATION.md § 9.io) : une base d'EXEMPLE, fictive, pour tester le moteur sans contenu
+ * Cotations (MIGRATION.md § 9.ir) : une base d'EXEMPLE, fictive, pour tester le moteur sans contenu
  * médical. Aucun de ces codes, tarifs ni règles n'existe : ils ne servent qu'à mettre le moteur à
  * l'épreuve (changement de tarif daté, règle prévue, hors champ, deux bases vraies à la fois,
  * exclusions en chaîne, association à 50 %, question qui n'apparaît qu'à domicile).

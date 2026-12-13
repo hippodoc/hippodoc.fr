@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Cotations (MIGRATION.md § 9.io) : les cas de chemin (tâche 7). Pour chaque règle en vigueur que les cas
+ * Cotations (MIGRATION.md § 9.ir) : les cas de chemin (tâche 7). Pour chaque règle en vigueur que les cas
  * d'école (`cas/*.json`) n'exercent pas, au sens de l'assembleur (un cas positif, un cas négatif :
  * `consigne-fiches.md`, « Les cas, et la règle exercée »), il cherche par programme le cas qui manque, et
  * l'écrit dans `cas-chemin/<fiche de la règle>.json`, avec la sortie du moteur pour attendu (un instantané,

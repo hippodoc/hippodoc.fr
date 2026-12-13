@@ -1,5 +1,5 @@
 /**
- * Cotations (MIGRATION.md § 9.io) : les types de la base et du moteur.
+ * Cotations (MIGRATION.md § 9.ir) : les types de la base et du moteur.
  * Conception : docs/superpowers/specs/2026-12-07-cotations-design.md (§ 5 la base, § 6 l'assistant) ;
  * plan : docs/superpowers/plans/2026-12-07-cotations-base.md (tâche 2).
  *

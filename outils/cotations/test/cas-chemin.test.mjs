@@ -1,5 +1,5 @@
 /**
- * Cotations (MIGRATION.md § 9.io) : les tests du générateur des cas de chemin (`outils/cotations/cas-chemin.mjs`, tâche 7),
+ * Cotations (MIGRATION.md § 9.ir) : les tests du générateur des cas de chemin (`outils/cotations/cas-chemin.mjs`, tâche 7),
  * sur les dossiers d'essai de l'assembleur (`fixtures/`, tout y est fictif). `npm run test:cotations`.
  */
 import { after, test } from 'node:test';

@@ -1,5 +1,5 @@
 /**
- * Cotations (MIGRATION.md § 9.io) : chaque cas de `outils/cotations/cas/` (cas d'école, écrits d'après la carte et les
+ * Cotations (MIGRATION.md § 9.ir) : chaque cas de `outils/cotations/cas/` (cas d'école, écrits d'après la carte et les
  * textes) et de `outils/cotations/cas-chemin/` (cas de chemin, instantanés du moteur) rejoué contre la vraie base `BASE`.
  * `npm run test:cotations`. Plan : docs/superpowers/plans/2026-12-07-cotations-base.md (tâche 7).
  *

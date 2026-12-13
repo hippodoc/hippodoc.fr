@@ -1,5 +1,5 @@
 /**
- * Cotations (MIGRATION.md § 9.io) : les tests de l'assembleur (`outils/cotations/assembler.mjs`).
+ * Cotations (MIGRATION.md § 9.ir) : les tests de l'assembleur (`outils/cotations/assembler.mjs`).
  * `npm run test:cotations`. Plan : docs/superpowers/plans/2026-12-07-cotations-base.md (tâche 3).
  *
  * Les dossiers d'essai sont dans `fixtures/`, et tout y est fictif (documents, codes, tarifs) :

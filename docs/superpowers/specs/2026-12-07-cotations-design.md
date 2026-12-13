@@ -89,7 +89,7 @@ le boss ». Les décisions de ce document sont donc les miennes ; elles sont lis
 - Contrat SEO, `PARTAGE_PAGES`, `STATIC_LASTMOD`, FAQ = `FAQPage`, `verify-site.mjs`, Lighthouse ≥ 95.
 - Vie privée (§ 9.im) : `ph-sensitive` sur la racine de l'îlot ; aucun montant ni attribut patient
   dans un événement ou un attribut.
-- Textes nouveaux signalés dans MIGRATION.md (§ 9.io et suivantes) ; registre `src/data/outils.ts`.
+- Textes nouveaux signalés dans MIGRATION.md (§ 9.ir et suivantes) ; registre `src/data/outils.ts`.
 - WebKit ; tactile (Chromium `hasTouch`) ; bulle de chat et bannière cookies (premier écran, barre
   collante).
 
