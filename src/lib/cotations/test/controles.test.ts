@@ -9,7 +9,7 @@ import { BASE } from '../../../data/cotations/base.ts';
 import { coter } from '../moteur.ts';
 import type { Base, Regle, Reponses, Resultat } from '../types.ts';
 import {
-  controlerEcran, controlerInvariants, controlerM12Domicile, controlerM12Quatrevingts, controlerOrdre, controlerP27, controlerSilence, fautes, hasard, lire, nommeLActe,
+  acteMuet, controlerEcran, controlerInvariants, controlerM12Domicile, controlerM12Quatrevingts, controlerOrdre, controlerP27, controlerSilence, fautes, hasard, lire, nommeLActe,
   periodesDeLaBase, tirer,
 } from './controles.ts';
 
@@ -203,4 +203,18 @@ test('téléconsultation la nuit, régulée « à préciser » : la TCG seule, u
     controlerEcran({ ...BASE, regles }, { ...r, tcRegulee }, g);
     assert.ok(g.has('MHP en téléconsultation sans « non » à tcRegulee'), [...g.keys()].join('\n'));
   }
+});
+
+test('le silence : un « Précise » sans rapport n’excuse pas un acte de la NGAP qui disparaît (MUT, téléconsultation la nuit, tcRegulee à préciser)', () => {
+  // Sans ses règles, l'adressage sous 4 jours ne laisse rien ; le seul « Précise » est celui de tcRegulee, sans rapport.
+  const sansMut: Base = { ...BASE, regles: BASE.regles.filter((g) => ![g.code, g.garde, g.retire].includes('MUT') && !/MUT/.test(g.raison) && !JSON.stringify(g.si).includes('"adressage-4j"')) };
+  const r: Reponses = { dateActe: '2026-03-03', territoire: 'metropole', lieu: 'teleconsultation', jour: 'ouvre', heure: '21-24', relation: 'mt', actes: ['adressage-4j'] };
+  const x = coter(sansMut, r);
+  assert.ok(x.aVerifier.some((v) => /^Précise si la téléconsultation/.test(v.question)), JSON.stringify(x.aVerifier));
+  assert.equal(acteMuet(sansMut, r, 'adressage-4j', x), true);
+  // Dans la vraie base, la MUT est nommée ; et un « Précise » qui la concerne l'excuse : la relation à préciser, qui la fait sortir.
+  assert.equal(acteMuet(BASE, r, 'adressage-4j', coter(BASE, r)), false);
+  const r2: Reponses = { dateActe: '2026-03-02', territoire: 'metropole', lieu: 'cabinet', jour: 'ouvre', heure: 'jour', actes: ['adressage-4j'] };
+  const x2 = coter(BASE, r2);
+  if (!nommeLActe('adressage-4j', x2)) assert.equal(acteMuet(BASE, r2, 'adressage-4j', x2), false);
 });

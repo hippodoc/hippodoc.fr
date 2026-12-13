@@ -521,9 +521,25 @@ export function nommeLActe(acte: string, x: Resultat): boolean {
 /**
  * Chaque acte de la liste × chaque lieu, `n` jeux de réponses tirés (l'acte seul coché quatre fois sur cinq,
  * sinon avec un second) : un résultat est muet pour l'acte s'il n'est ni hors champ, ni « manque », ni à deux
- * cotations, et que ni ses lignes, ni « Ne pas ajouter », ni « À vérifier » ne nomment l'acte (`nommeLActe` : codes en mots
- * entiers ; un « Précise » suffit pour un acte de la NGAP). Contrôle de la famille 6 (« rien ne reste » compris).
+ * cotations, et que ni ses lignes, ni « Ne pas ajouter », ni « À vérifier » ne nomment l'acte (`acteMuet`). Contrôle de la
+ * famille 6 (« rien ne reste » compris).
  */
+/**
+ * L'acte coché disparaît sans un mot du résultat `x` des réponses `r` : ni hors champ, ni « manque », ni deux cotations, et
+ * `nommeLActe` faux. Un « Précise » n'excuse un acte de la NGAP que s'il le concerne (plan 2, tâche 1, ronde 1) : répondre à
+ * l'une des questions encore « à préciser » (réponse effective) le fait paraître (une autre option, et le résultat est hors
+ * champ, à deux cotations, ou nomme l'acte). Sans quoi n'importe quel « Précise » (celui de `tcRegulee`, la nuit en
+ * téléconsultation) excusait n'importe quel acte disparu.
+ */
+export function acteMuet(base: Base, r: Reponses, acte: string, x: Resultat): boolean {
+  const parle = (y: Resultat) => y.statut === 'hors-champ' || y.alternatives.length > 0 || nommeLActe(acte, y);
+  if (parle(x) || x.manque.length > 0) return false;
+  if (ACTES_CCAM.includes(acte) || !x.aVerifier.some((v) => /^Précise/.test(v.question))) return true;
+  const e = reponsesEffectives(base, r);
+  const ouvertes = base.questions.filter((q) => e[q.id] === 'a-preciser');
+  return !ouvertes.some((q) => optionsDe(base, q.id).some((o) => o !== 'a-preciser' && parle(coter(base, { ...r, [q.id]: o }))));
+}
+
 export function controlerSilence(base: Base, n: number, graine: number, f: Fautes): number {
   const h = hasard(graine);
   const lieux = optionsDe(base, 'lieu');
@@ -545,10 +561,7 @@ export function controlerSilence(base: Base, n: number, graine: number, f: Faute
         }
         joues++;
         const x = coter(base, r);
-        if (x.statut === 'hors-champ' || x.manque.length > 0 || x.alternatives.length > 0) continue;
-        if (nommeLActe(acte, x)) continue;
-        if (!ACTES_CCAM.includes(acte) && x.aVerifier.some((v) => /^Précise/.test(v.question))) continue;
-        noter(f, `${acte} × ${lieu} (${x.statut}) : l'acte disparaît sans un mot`, r);
+        if (acteMuet(base, r, acte, x)) noter(f, `${acte} × ${lieu} (${x.statut}) : l'acte disparaît sans un mot`, r);
       }
     }
   }

@@ -559,7 +559,7 @@ note** ; le plan 2 ajoute à `verify-site.mjs` une garde qui échoue si une page
 alors qu'un cas courant a `valideParMedecin` vide.
 
 ```bash
-npm run test:cotations                      # moteur, assembleur, cas rejoués, contrôles (échantillon) : à chaque changement
+npm run test:cotations                      # moteur, assembleur, cas rejoués, contrôles (échantillon) : à chaque changement ; Node ≥ 22.18 (lit le TypeScript par effacement des types)
 npm run test:cotations:lourd                # les contrôles en grand (22 min) : quand les fiches changent
 node outils/cotations/assembler.mjs         # écrit src/data/cotations/base.ts (--sec : contrôle seulement)
 node outils/cotations/cas-chemin.mjs        # réécrit cas-chemin/ après un changement de fiche : LIRE LE DIFF
