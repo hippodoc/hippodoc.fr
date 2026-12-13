@@ -26,6 +26,7 @@ faq:
     answer: "Le Livret A est utile pour ton **épargne de précaution** (3 à 6 mois de dépenses). Mais comme placement long terme, il est pénalisant : à **1,7 % depuis le 1er août 2026** avec une inflation autour de 2-3 %, ton capital perd silencieusement du pouvoir d'achat. Avec la **règle des 72**, il faut **42 ans** pour doubler ton capital sur Livret A, contre **~10 ans** sur un ETF Monde. Sur 30 ans, c'est un résultat **plus de ×4**."
 relatedArticles:
   - "enveloppes-investissement-pea-assurance-vie-per-cto"
+  - "per-medecin-remplacant"
   - "base-financiere-rempla"
   - "super-net-budget"
   - "simulateur-super-net-combien-reste"

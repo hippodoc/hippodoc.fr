@@ -390,8 +390,8 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   autre `<details>`, que le schéma n'a pas, dans l'élément qui contient les plis du
   schéma ; un second bloc `FAQPage` dans la page, une question deux fois dans le schéma,
   un `FAQPage` ailleurs qu'à la racine d'un JSON-LD (`@graph`, tableau) ou illisible ; un
-  compte de pages ou de questions sous `PLANCHER_FAQ` (101 pages, 604 questions au
-  7 décembre 2026 : une page
+  compte de pages ou de questions sous `PLANCHER_FAQ` (102 pages, 624 questions au
+  13 décembre 2026 : une page
   qui perd son schéma, une rubrique retirée du schéma et restée à l'écran). Ce plancher
   se relève à chaque article ou question ajoutés (un avertissement le demande) et ne
   s'abaisse que si la disparition est voulue.
@@ -612,7 +612,7 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
 
 ## Blog
 
-- **La source de vérité est CE dépôt** : `src/content/blog/*.md` (56 articles au 6 décembre 2026), schéma dans
+- **La source de vérité est CE dépôt** : `src/content/blog/*.md` (57 articles au 13 décembre 2026), schéma dans
   `src/content.config.ts`. Nouvel article = nouveau `.md` (nom de fichier = slug d'URL), avec
   son `theme` (obligatoire : sans lui, ou avec un thème inconnu, la construction s'arrête ;
   voir « Thèmes », plus bas). Un article qui porte une `faq` fait monter le compte des questions : `verify-site.mjs`
@@ -1193,7 +1193,7 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
 
 ## Vérification avant push
 
-1. `npm run build` (116 pages au 7 décembre 2026, dont 113 dans le sitemap : une de plus par
+1. `npm run build` (117 pages au 13 décembre 2026, dont 114 dans le sitemap : une de plus par
    nouvel article) puis `node scripts/verify-site.mjs`.
 2. Si les îlots ont changé : test navigateur (le pattern Playwright est dans l'historique
    de session ; Chromium : `/opt/pw-browsers/chromium`).

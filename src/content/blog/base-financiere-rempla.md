@@ -29,6 +29,7 @@ relatedArticles:
   - "salariat-vs-liberal"
   - "choix-mode-exercice"
   - "pieges-debut-carriere-remplacant"
+  - "per-medecin-remplacant"
 ---
 
 :::essentiel
