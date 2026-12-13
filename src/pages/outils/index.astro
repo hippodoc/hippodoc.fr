@@ -37,9 +37,15 @@ import {
 } from '@/data/outils';
 
 const path = '/outils';
+/* Les cotations en ligne (garde de publication, CLAUDE.md « Les cotations ») : la description, le chapô et
+   la deuxième question les nomment (13 décembre 2026, MIGRATION.md § 9.iv). Le `title` ne les nomme pas,
+   pour la même raison qu'il ne nomme pas le simulateur : la page range et relie, elle ne dispute pas la
+   requête de /outils/cotations. */
+const cotationsEnLigne = OUTILS_EN_LIGNE.some((o) => o.id === 'cotations');
 const title = 'Outils gratuits du médecin\u00a0: impôts, cotisations, licence';
-const description =
-  'Simulateur Super-Net, calculette 2035, guide des déclarations, licence de remplacement fac par fac\u00a0: les outils gratuits d’Hippodoc, sans compte.';
+const description = cotationsEnLigne
+  ? 'Cotations, simulateur Super-Net, calculette 2035, guide des déclarations, licence de remplacement fac par fac\u00a0: les outils gratuits d’Hippodoc, sans compte.'
+  : 'Simulateur Super-Net, calculette 2035, guide des déclarations, licence de remplacement fac par fac\u00a0: les outils gratuits d’Hippodoc, sans compte.';
 
 const groupes = GROUPES.map((g) => ({ ...g, outils: outilsDuGroupe(g.id) })).filter((g) => g.outils.length > 0);
 
@@ -61,7 +67,9 @@ const faq: { question: string; lien?: { href: string; ph: string; texte: string 
   {
     question: 'D’où viennent les chiffres\u00a0?',
     suite:
-      'Des sources officielles\u00a0: URSSAF, CARMF, impots.gouv.fr, BOFiP, Légifrance et les conseils de l’Ordre. Le simulateur, le guide des déclarations, les fiches de licence et le guide du remplaçant disent quand ils ont été vérifiés pour la dernière fois.',
+      cotationsEnLigne
+        ? 'Des sources officielles\u00a0: URSSAF, CARMF, Assurance Maladie, impots.gouv.fr, BOFiP, Légifrance et les conseils de l’Ordre. Le simulateur, le guide des déclarations, les cotations, les fiches de licence et le guide du remplaçant disent quand ils ont été vérifiés pour la dernière fois.'
+        : 'Des sources officielles\u00a0: URSSAF, CARMF, impots.gouv.fr, BOFiP, Légifrance et les conseils de l’Ordre. Le simulateur, le guide des déclarations, les fiches de licence et le guide du remplaçant disent quand ils ont été vérifiés pour la dernière fois.',
   },
   {
     question: 'Qui fait ces outils\u00a0?',
@@ -190,7 +198,7 @@ const [mascotteAvif, mascotteWebp] = await Promise.all(
           <p class="ou-pastille"><span class="nb">Gratuits ·</span> <span class="nb">sans compte ·</span> <span class="nb">sources officielles</span></p>
           <h1 class="aff">Tes outils <span class="ou-h1-de">de médecin,</span> gratuits et au même endroit</h1>
           <p class="lead">
-            Cotisations, impôts, déclarations, licence de remplacement&nbsp;: des outils conçus par un médecin, pour les internes, les
+            {cotationsEnLigne ? 'Cotations, cotisations' : 'Cotisations'}, impôts, déclarations, licence de remplacement&nbsp;: des outils conçus par un médecin, pour les internes, les
             remplaçants et les installés.
           </p>
         </div>

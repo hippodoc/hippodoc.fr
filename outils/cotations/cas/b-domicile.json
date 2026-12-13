@@ -65,7 +65,9 @@
       "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
       "ameli-tarifs-mg-p-2-vg"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "b3-visite-justifiee",
@@ -106,7 +108,9 @@
       "ameli-memo-visites-longues-vsp-p-2-note",
       "ameli-ngap-p-28-art-14-2-motif"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "b3-visite-justifiee-ik-7-km",
@@ -159,7 +163,9 @@
       "ameli-tarifs-mg-p-23-ik",
       "ameli-ngap-p-28-art-14-2"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "b3-ik-2-km-sans-ligne",
@@ -715,7 +721,9 @@
       "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "b8-famille-4e-patient",
@@ -741,7 +749,9 @@
     "sources": [
       "ameli-ngap-p-77-art-16"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "b9-etablissement-2e-justifiee",
@@ -1010,7 +1020,9 @@
       "jo-convention-2024-06-04-p-9-art-10-4",
       "ameli-ngap-p-44-art-15-2-3-coordination"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "b14-vl-80-ald",
@@ -1476,7 +1488,9 @@
       "jo-convention-2024-06-04-p-81-art-50-3",
       "ameli-tarifs-mg-p-22-mdd"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "b21-pont-justifiee",

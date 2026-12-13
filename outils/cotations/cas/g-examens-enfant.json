@@ -36,7 +36,9 @@
       "ameli-ngap-p-32-art-14-9-certificat",
       "ameli-ngap-p-33-art-14-9-meg"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "g1-coe-8-premiers-jours",
@@ -152,7 +154,9 @@
       "ameli-tarifs-mg-p-4-cod",
       "ameli-ngap-p-33-art-14-9-meg"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "g3-cob",
@@ -189,7 +193,9 @@
       "ameli-memo-facturation-mg-p-1-cob",
       "ameli-tarifs-mg-p-4-cob"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "g4-cob-ou-g-16-25",

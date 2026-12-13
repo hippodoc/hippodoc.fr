@@ -9,7 +9,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { caviarderEvenement, caviarderUrl } from '../../caviardage-url.ts';
+import { caviarderEvenement, caviarderUrl, PARAMETRES_DE_CAMPAGNE } from '../../caviardage-url.ts';
 
 /** `scrub()` tel qu'il est écrit dans le script en ligne de ThirdPartyScripts.astro. */
 function scrubDuScript(): (raw: string) => string {
@@ -25,7 +25,15 @@ const CAS: [string, string][] = [
   // L'assistant : ni requête ni fragment, sur le moyeu comme sur une page d'acte.
   ['https://www.hippodoc.fr/outils/cotations?dateActe=2026-12-14&age=81-plus&relation=sans-mt&actes=ecg', 'https://www.hippodoc.fr/outils/cotations'],
   ['https://www.hippodoc.fr/outils/cotations?age=0-5#co-resultat', 'https://www.hippodoc.fr/outils/cotations'],
-  ['https://www.hippodoc.fr/outils/cotations/ecg?age=16-25&utm_source=x', 'https://www.hippodoc.fr/outils/cotations/ecg'],
+  // Les paramètres de campagne restent (N1 de la seconde relecture finale, § 9.iv point 6 bis), dans leur ordre
+  // et leur écriture ; les réponses et le fragment partent.
+  ['https://www.hippodoc.fr/outils/cotations/ecg?age=16-25&utm_source=x', 'https://www.hippodoc.fr/outils/cotations/ecg?utm_source=x'],
+  ['https://www.hippodoc.fr/outils/cotations?utm_source=instagram&utm_campaign=x&age=0-5', 'https://www.hippodoc.fr/outils/cotations?utm_source=instagram&utm_campaign=x'],
+  ['https://www.hippodoc.fr/outils/cotations?age=0-5&utm_medium=email&relation=mt&utm_term=t&utm_content=c%20d&fbclid=F1&gclid=G1&actes=ecg#co-resultat',
+    'https://www.hippodoc.fr/outils/cotations?utm_medium=email&utm_term=t&utm_content=c%20d&fbclid=F1&gclid=G1'],
+  ['https://www.hippodoc.fr/outils/cotations?utm_source=x#co-resultat', 'https://www.hippodoc.fr/outils/cotations?utm_source=x'],
+  ['https://www.hippodoc.fr/outils/cotations?utm_sourcex=1&xutm_source=2&UTM_SOURCE=3&gad_source=4', 'https://www.hippodoc.fr/outils/cotations'],
+  ['https://www.hippodoc.fr/outils/cotations?utm_source=newsletter&utm_medium=email', 'https://www.hippodoc.fr/outils/cotations?utm_source=newsletter&utm_medium=email'],
   ['http://localhost:4321/outils/cotations?relation=mt', 'http://localhost:4321/outils/cotations'],
   ['https://www.hippodoc.fr/outils/cotations', 'https://www.hippodoc.fr/outils/cotations'],
   // Ailleurs, rien ne change : seuls les jetons de connexion sont caviardés.
@@ -41,7 +49,7 @@ const CAS: [string, string][] = [
   ['', ''],
 ];
 
-test('caviarderUrl : sous /outils/cotations, ni requête ni fragment', () => {
+test('caviarderUrl : sous /outils/cotations, ni fragment ni requête hors des paramètres de campagne', () => {
   for (const [brute, attendue] of CAS) assert.equal(caviarderUrl(brute), attendue, brute);
 });
 
@@ -49,7 +57,9 @@ test('scrub() du script en ligne rend la même chose que caviarderUrl', () => {
   for (const [brute, attendue] of CAS) assert.equal(scrub(brute), attendue, brute);
 });
 
-test('un événement PostHog parti de l\'assistant ne porte aucune réponse', () => {
+test('un événement PostHog parti de l\'assistant ne porte aucune réponse, mais garde sa campagne', () => {
+  const avecCampagne = caviarderEvenement({ properties: { $current_url: 'https://www.hippodoc.fr/outils/cotations?utm_source=instagram&age=0-5' } });
+  assert.equal((avecCampagne.properties as Record<string, unknown>).$current_url, 'https://www.hippodoc.fr/outils/cotations?utm_source=instagram');
   const lien = 'https://www.hippodoc.fr/outils/cotations?age=81-plus&relation=sans-mt';
   const e = caviarderEvenement({
     properties: { $current_url: lien, $referrer: lien, $initial_current_url: lien, $set_once: { $initial_current_url: lien } },
@@ -115,6 +125,7 @@ test('une adresse sans rien à retirer reste telle quelle (aucune série PostHog
     'https://calendly.com/hippodoc/decouverte-d-hippodoc',
     'https://www.hippodoc.fr/blog?utm_source=newsletter&utm_medium=email',
     'https://www.hippodoc.fr/outils/cotations',
+    'https://www.hippodoc.fr/outils/cotations/ecg?utm_source=instagram&utm_campaign=x',
     'https://exemple.fr/chemin avec espace?q=é',
   ]) {
     assert.equal(caviarderUrl(brute), brute, brute);
@@ -125,4 +136,21 @@ test('une adresse sans rien à retirer reste telle quelle (aucune série PostHog
   assert.equal(caviarderUrl('https://www.hippodoc.fr/outils/cotations?age=0-5'), 'https://www.hippodoc.fr/outils/cotations');
   assert.equal(caviarderUrl('https://www.hippodoc.fr/outils/cotations#co-resultat'), 'https://www.hippodoc.fr/outils/cotations');
   assert.equal(caviarderUrl('https://www.hippodoc.fr/simulateur?code=abc'), 'https://www.hippodoc.fr/simulateur?code=%3Credacted%3E');
+});
+
+test('la liste des paramètres de campagne est celle que lit l\'attribution du site, et la même partout (§ 9.iv, 6 bis)', () => {
+  const liste = [...PARAMETRES_DE_CAMPAGNE].sort();
+  // Ce que lit l'attribution : `parametresUtm` (analytics-commun.ts) et `enregistrerPremierContact` (PostHog.astro).
+  const commun = readFileSync('src/lib/analytics-commun.ts', 'utf8');
+  const bloc = commun.slice(commun.indexOf('function parametresUtm()'), commun.indexOf('function referrerSource('));
+  const lues = new Set([...bloc.matchAll(/'([a-z_]+)'/g)].map((m) => m[1]));
+  const posthog = readFileSync('src/components/PostHog.astro', 'utf8');
+  const premier = posthog.slice(posthog.indexOf('function enregistrerPremierContact()'), posthog.indexOf('enregistrerPremierContact();'));
+  for (const m of premier.matchAll(/(?:lire|params\.get)\('([a-z_]+)'\)/g)) lues.add(m[1]);
+  assert.deepEqual([...lues].sort(), liste);
+  // `scrub()` du script en ligne écrit la même liste.
+  const tiers = readFileSync('src/components/ThirdPartyScripts.astro', 'utf8');
+  const m = tiers.match(/var campagne = \[([^\]]*)\]/);
+  assert.ok(m, 'liste de campagne introuvable dans scrub()');
+  assert.deepEqual([...m[1].matchAll(/'([a-z_]+)'/g)].map((x) => x[1]).sort(), liste);
 });

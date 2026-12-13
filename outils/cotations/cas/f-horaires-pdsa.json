@@ -37,7 +37,9 @@
       "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
       "ameli-tarifs-mg-p-14-mhp"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "f1-cabinet-20-21",
@@ -113,7 +115,9 @@
       "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "f1-cabinet-6-8",
@@ -267,7 +271,9 @@
       "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
       "ameli-tarifs-mg-p-14-mhp"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "f3-cabinet-urgence-21-24",
@@ -311,7 +317,9 @@
       "ameli-tarifs-mg-p-22-mn",
       "jo-convention-2024-06-04-p-80-art-50-2-urgence"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "f4-cabinet-urgence-0-6",
@@ -500,7 +508,9 @@
       "ameli-ngap-p-91-art-22-4",
       "jo-convention-2024-06-04-p-80-art-50-2-mhp"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "f8-visite-justifiee-0-6",
@@ -634,7 +644,9 @@
       "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
       "ameli-tarifs-mg-p-14-mhp"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "f11-justifiee-urgente-choix-urgence",
@@ -823,7 +835,9 @@
       "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
       "ameli-tarifs-mg-p-2-vg"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "f13-cabinet-samedi-apres-midi",

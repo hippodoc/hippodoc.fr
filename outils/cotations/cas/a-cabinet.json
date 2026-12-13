@@ -29,7 +29,9 @@
       "ameli-tarifs-mg-p-2-g",
       "jo-convention-2024-06-04-p-122-art-74-reference"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "a2-enfant-moins-6-ans",
@@ -68,7 +70,9 @@
       "ameli-tarifs-mg-p-14-meg",
       "ameli-memo-facturation-mg-p-1-meg"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "a3-enfant-6-15-sans-meg",
@@ -100,7 +104,9 @@
       "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "a4-81-ans-sans-mt-s1",
@@ -141,7 +147,9 @@
       "ameli-tarifs-mg-p-14-15-mop",
       "ameli-tarifs-mg-p-24-note-6"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "a5-80-ans-sans-mt-mop-a-verifier",
@@ -177,7 +185,9 @@
       "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "a6-81-ans-autre-mt-mop-a-verifier",
@@ -356,7 +366,9 @@
       "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "a8-81-ans-mt-remplacant-s2",
@@ -499,7 +511,9 @@
       "jo-convention-2024-06-04-p-173-annexe-1-art-1-mcg",
       "ameli-tarifs-mg-p-15-mcg"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "a11-mcg-enfant",
@@ -700,7 +714,9 @@
       "ameli-tarifs-mg-p-15-mut",
       "jo-convention-2024-06-04-p-9-art-10-4"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "a14-mut-autre-mt",
@@ -1149,7 +1165,9 @@
       "ameli-tarifs-mg-p-14-meg",
       "ameli-memo-facturation-mg-p-1-meg"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "a23-mut-relation-a-preciser",

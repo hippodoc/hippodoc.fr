@@ -50,7 +50,7 @@ Contact : contact@hippodoc.fr
 - [Déclaration médecin remplaçant : cases et pièges](https://www.hippodoc.fr/guide-declarations/medecin-remplacant): Micro-BNC ou réel, 5HQ ou 5QC, DSCS et DSAV côté URSSAF : les cases que remplit un médecin remplaçant, et les erreurs qui reviennent chaque année.
 - [Guide du médecin remplaçant 2026-2027 (PDF gratuit)](https://www.hippodoc.fr/guide): Guide offert de ${GUIDE_REMPLACANT.pages} pages pour internes et jeunes remplaçants : licence, contrat, rétrocession, RSPM ou PAMC, CARMF, micro-BNC, acomptes d'impôt, Super-Net.
 - [Licence de remplacement, fac par fac](https://www.hippodoc.fr/licence-remplacement): Pour chaque faculté de médecine, le conseil de l'Ordre qui délivre la licence de remplacement, son canal, les pièces qu'il demande et un message prêt à envoyer.
-- [Outils gratuits](https://www.hippodoc.fr/outils): Les outils gratuits d'Hippodoc pour les médecins, rangés par besoin : simulateur Super-Net, calculette fiscale, guide des déclarations, licence de remplacement, guide du remplaçant.${LIGNE_COTATIONS}
+- [Outils gratuits](https://www.hippodoc.fr/outils): Les outils gratuits d'Hippodoc pour les médecins, rangés par besoin : ${cotationsIndexees() ? 'cotations, ' : ''}simulateur Super-Net, calculette fiscale, guide des déclarations, licence de remplacement, guide du remplaçant.${LIGNE_COTATIONS}
 - [Tarifs](https://www.hippodoc.fr/tarifs): Mensuel 29 €/mois ou annuel 19 €/mois, essai gratuit 30 jours, résiliation à tout moment.
 - [Blog](https://www.hippodoc.fr/blog): Fiches pratiques fiscalité, cotisations, contrats et conseils pour médecins remplaçants.
 - [FAQ](https://www.hippodoc.fr/faq): Questions fréquentes sur l'usage d'Hippodoc.

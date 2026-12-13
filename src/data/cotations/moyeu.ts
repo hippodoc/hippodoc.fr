@@ -194,8 +194,12 @@ export const CHANGEMENTS: Changement[] = [
 export const texteDuControle = (journalOfficielJusquAu: string) =>
   typographier(`Journal officiel relu jusqu’au ${journalOfficielJusquAu} : rien de nouveau sur ces codes.`);
 
-/** Le médecin qui a relu et validé les cas courants, avec son accord écrit ; `null` d'ici là. */
-export const RELU_PAR: { nom: string; le: Iso } | null = null;
+/**
+ * Le médecin qui a relu et validé les cas courants, avec son accord écrit (13 décembre 2026, MIGRATION.md
+ * § 9.iv) ; `null` d'ici là. Le nom est une clé de `AUTEURS` (src/lib/site.ts) : la page le lie à sa fiche
+ * de /qui-sommes-nous, et le JSON-LD le porte en `reviewedBy`.
+ */
+export const RELU_PAR: { nom: string; le: Iso } | null = { nom: 'Dr. Ryan Goburdhun', le: '2026-12-13' };
 
 // ——— Les textes de la page ———
 
@@ -238,7 +242,9 @@ export const TEXTES = {
     'Les actes datés d’avant le 1er janvier 2026.',
     'La CCAM entière : seulement les actes techniques fréquents en médecine générale, ceux du tableau.',
   ].map(typographier),
-  reluPar: (nom: string, le: string) => `Cas courants relus et validés par ${nom}, le ${le}.`,
+  /** « Relu par » en deux morceaux : le nom, entre les deux, est un lien vers sa fiche. */
+  reluParAvant: 'Cas courants relus et validés par ',
+  reluParApres: (le: string) => `, le ${le}.`,
   faqTitre: 'Questions fréquentes',
 };
 

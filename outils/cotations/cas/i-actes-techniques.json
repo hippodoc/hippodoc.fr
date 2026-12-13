@@ -38,7 +38,9 @@
       "ameli-ccam-annexe-24-p-44-deqp003",
       "ameli-ccam-complete-l-3983"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "i1-ecg-s2",
@@ -162,7 +164,9 @@
       "ameli-ccam-annexe-24-p-160-jkhd001",
       "ameli-ccam-complete-l-16491"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "i3-frottis-hors-depistage",
@@ -204,7 +208,9 @@
       "ameli-ccam-annexe-24-p-160-jkhd001",
       "ameli-ccam-complete-l-16491"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "i4-biopsie-s1",
@@ -542,7 +548,9 @@
       "ameli-ccam-annexe-24-p-232-nzlb001",
       "ameli-ccam-complete-l-26245"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "i11-infiltration-rachis",
@@ -689,7 +697,9 @@
       "ameli-ccam-annexe-24-p-160-jkld001",
       "ameli-ccam-complete-l-18825"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "i14-changement-sterilet",
@@ -1268,7 +1278,9 @@
       "jo-convention-2024-06-04-p-172-annexe-1-art-1-rqd",
       "ameli-tarifs-mg-p-7-rqd"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "i26-rqd-sans-patient",
@@ -1450,7 +1462,9 @@
       "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "i29-suture-3-10-s1",
@@ -1494,7 +1508,9 @@
       "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "i29-suture-3-10-s2",
@@ -2740,7 +2756,9 @@
       "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "i46-implant-retrait",
@@ -2781,7 +2799,9 @@
       "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "i47-implant-ccp",
@@ -2938,7 +2958,9 @@
       "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "i49-ablation-simple-ecg",

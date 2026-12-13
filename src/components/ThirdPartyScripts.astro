@@ -137,10 +137,13 @@
       try {
         var sensitive = ['access_token','refresh_token','provider_token','provider_refresh_token','id_token','code','token','token_hash','confirmation_token','recovery_token','invite_token'];
         var u = new URL(raw), touche = false;
-        /* Sous /outils/cotations, ni requête ni fragment (un lien de l'assistant porte des réponses). */
+        /* Sous /outils/cotations, ni fragment ni requête (un lien de l'assistant porte des réponses), sauf les
+           paramètres de campagne, tels qu'ils sont écrits (PARAMETRES_DE_CAMPAGNE, § 9.iv point 6 bis). */
         if (/^\/outils\/cotations(\/|$)/.test(u.pathname)) {
-          if (u.search === '' && u.hash === '') return raw;
-          u.search = ''; u.hash = ''; return u.toString();
+          var campagne = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid','gclid'];
+          var gardee = u.search.replace(/^\?/, '').split('&').filter(function (m) { return campagne.indexOf(m.split('=')[0]) >= 0; }).join('&');
+          if (u.search === (gardee ? '?' + gardee : '') && u.hash === '') return raw;
+          u.search = gardee; u.hash = ''; return u.toString();
         }
         for (var i = 0; i < sensitive.length; i++) if (u.searchParams.has(sensitive[i])) { u.searchParams.set(sensitive[i], '<redacted>'); touche = true; }
         if (u.hash.length > 1) {
