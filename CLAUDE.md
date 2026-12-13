@@ -451,7 +451,9 @@ chaque page a son entrée dans `PARTAGE_PAGES` (`src/lib/partage-pages.ts` : pas
 de la page, fond selon le propos, pose qui le dit, jamais retournée), image fabriquée à la
 construction par le générateur des articles ; l'accueil a un fichier rendu avec le gabarit
 « bannière » du skill de la DA (`public/partage/accueil-<empreinte>.jpg`). Une nouvelle page s'y
-ajoute : `verify-site.mjs` (« 4 octodecies ») échoue sinon. Planche à regarder avant de pousser :
+ajoute : `verify-site.mjs` (« 4 octodecies ») échoue sinon. Une page qui parle du produit lui-même (`/tarifs`, `/essai`, `/ig`, `/comparatif`)
+porte `appareils: true` : le Mac et l'iPhone de l'application à la place de la mascotte (§ 9.iu) ; jamais
+un outil gratuit ni un article. Retoucher `image-partage.mjs` change l'adresse de toutes les images. Planche à regarder avant de pousser :
 `node scripts/apercu-partage.mjs`. Constantes partagées (URLs, tarifs, schémas Organization/SoftwareApplication,
 PRODUCT_DEFINITION réutilisée mot pour mot) : `src/lib/site.ts`.
 **Fil d'Ariane** (§ 9.in) : dans tout `BreadcrumbList`, « Accueil » est `SITE_URL`, la canonique de

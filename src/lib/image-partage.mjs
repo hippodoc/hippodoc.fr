@@ -256,9 +256,32 @@ async function mascotte(pose, hauteur, largeurMax) {
   return { buf, w: m.width, h: m.height };
 }
 
+/** Le Mac et l'iPhone de l'application (§ 9.iu), à la place de la mascotte, pour les pages qui parlent du produit.
+    Les fichiers de l'accueil (`src/assets/accueil/appareil-*.png`, lus par chemin) portent leur ombre dans des
+    marges transparentes : `boite` est l'appareil seul dans le fichier (x, y, largeur, hauteur). */
+const APPAREILS = [
+  { fichier: 'appareil-mac-accueil.png', boite: [120, 90, 2194, 1326], largeur: 0.43, gauche: 0.5, bas: 0.9 },
+  { fichier: 'appareil-iphone-cotisations.png', boite: [200, 140, 1029, 2126], largeur: 0.13, droite: 0.04, bas: 0.955 },
+];
+async function appareils(W, H) {
+  const out = [];
+  for (const a of APPAREILS) {
+    const f = path.join(RACINE, 'src/assets/accueil', a.fichier);
+    const { width } = await sharp(f).metadata();
+    const [bx, by, bw, bh] = a.boite;
+    const k = (W * a.largeur) / bw;
+    const buf = await sharp(f).resize({ width: Math.round(width * k) }).toBuffer();
+    const gauche = a.gauche !== undefined ? W * a.gauche : W * (1 - a.droite) - bw * k;
+    const haut = H * a.bas - bh * k;
+    out.push({ buf, left: Math.round(gauche - bx * k), top: Math.round(haut - by * k), boite: { x: gauche, y: haut, w: bw * k, h: bh * k } });
+  }
+  return out;
+}
+
 /**
- * @param {{ titre: string, libelle: string, fond: string, rang?: number, pose?: string, hauteur?: number, garde?: number }} a
- *   un article (voir `donneesPartage`), ou une page (`src/lib/partage-pages.mjs` : `pose` nomme la mascotte).
+ * @param {{ titre: string, libelle: string, fond: string, rang?: number, pose?: string, hauteur?: number, garde?: number, appareils?: boolean }} a
+ *   un article (voir `donneesPartage`), ou une page (`src/lib/partage-pages.mjs` : `pose` nomme la mascotte ; `appareils`
+ *   montre l'application sur un Mac et un iPhone à sa place, § 9.iu).
  * @returns {Promise<Buffer>} le JPEG.
  */
 /* Garde : la police est bien celle du site. Si Pango ne la lisait pas (fontconfig absent, fichier illisible), il
@@ -286,12 +309,16 @@ export async function imagePartage(a) {
   const marge = Math.round(W * 0.06);
   // La mascotte entière : 76 % de la hauteur (82 % en pied), les pieds posés sur la
   // première vague (au-dessus des deux vagues de devant), à 3,5 % du bord droit.
-  const mas = await mascotte(pose, Math.round(H * pose.hauteur), Math.round(W * 0.4));
+  const app = a.appareils ? await appareils(W, H) : null;
+  const mas = app ? null : await mascotte(pose, Math.round(H * pose.hauteur), Math.round(W * 0.4));
   const pied = Math.round(H * (pose.pied ?? 0.875));
-  const my = pied - mas.h;
-  const mx = W - mas.w - Math.round(W * 0.035);
+  const my = app ? 0 : pied - mas.h;
+  const mx = app ? Math.round(app[0].boite.x) : W - mas.w - Math.round(W * 0.035);
   const col = Math.min(mx - marge - Math.round(W * 0.025), Math.round(W * 0.6));
-  const cx = mx + mas.w / 2, cy = my + mas.h * 0.36, r = Math.max(mas.w * 0.62, H * 0.36);
+  // Le halo : derrière la mascotte, ou derrière le haut des deux écrans.
+  const cx = app ? (app[0].boite.x + W * (1 - APPAREILS[1].droite)) / 2 : mx + mas.w / 2;
+  const cy = app ? app[0].boite.y + app[0].boite.h * 0.3 : my + mas.h * 0.36;
+  const r = app ? H * 0.36 : Math.max(mas.w * 0.62, H * 0.36);
 
   const pt = await texte(`<span foreground="${th.pastilleTexte}">${esc(typo(a.libelle))}</span>`, 560, Math.round(H * 0.05), col);
   const ppx = Math.round(H * 0.034), ppy = Math.round(H * 0.018);
@@ -316,7 +343,7 @@ ${vague(H - H * 0.13, H * 0.03, th.vagues[0], W, 0)}
   const devant = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${vague(H - H * 0.085, H * 0.028, th.vagues[1], W, W * 0.11)}${vague(H - H * 0.04, H * 0.022, th.vagues[2], W, W * 0.2)}</svg>`;
   return sharp(Buffer.from(fond))
     .composite([
-      { input: mas.buf, left: mx, top: my },
+      ...(app ? app.map((x) => ({ input: x.buf, left: x.left, top: x.top })) : [{ input: mas.buf, left: mx, top: my }]),
       { input: Buffer.from(devant), left: 0, top: 0 },
       { input: pt.buf, left: marge + ppx, top: yP + ppy },
       { input: tt.img.buf, left: marge, top: yT },
