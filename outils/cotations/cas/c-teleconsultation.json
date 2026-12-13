@@ -32,7 +32,9 @@
       "jo-convention-2024-06-04-p-134-art-87-3-2",
       "ameli-ngap-p-34-art-14-9-3-a-territorialite"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "c2-tc-oriente",
@@ -68,7 +70,9 @@
       "ameli-ngap-p-34-art-14-9-3-a-territorialite",
       "jo-convention-2024-06-04-p-135-136-art-87-7"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "c2-tc-exception",
@@ -129,7 +133,9 @@
     "sources": [
       "jo-convention-2024-06-04-p-134-art-87-3"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "c4-tc-parcours-a-preciser",
@@ -197,7 +203,9 @@
       "jo-convention-2024-06-04-p-134-art-87-3-2",
       "ameli-ngap-p-34-art-14-9-3-a-territorialite"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "c6-tc-mop",
@@ -589,7 +597,9 @@
       "ameli-memo-telemedecine-p-1-urgence",
       "ameli-ngap-p-34-art-14-9-3-a-territorialite"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "c10-tc-dimanche",

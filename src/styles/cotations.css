@@ -116,6 +116,8 @@
 .co-hors li { position: relative; padding: 4px 0 4px 20px; }
 .co-hors li::before { content: ""; position: absolute; top: 0.95em; left: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
 .co-relu { font-weight: var(--tb); color: var(--ink); }
+.co-relu a { color: inherit; text-decoration: underline; text-decoration-color: rgba(58, 75, 120, 0.4); text-underline-offset: 3px; }
+.co-relu a:hover { text-decoration-color: currentColor; }
 @media (min-width: 900px) {
   .co-deux { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; }
 }

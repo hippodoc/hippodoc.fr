@@ -20,7 +20,8 @@ import { fileURLToPath } from 'node:url';
 import { etatDePublication, etatDesCas, marqueursDeLaBase, refusDeTraces, refusDePublication, refusDuCompte, textesDeDist } from '../src/lib/cotations/publication.ts';
 import { lastmodDeLaPage, refusDesExemples } from '../src/lib/cotations/pages.ts';
 import { PAGES_ACTES, cheminDeLaPage } from '../src/data/cotations/pages.ts';
-import { FAQ_MOYEU } from '../src/data/cotations/moyeu.ts';
+import { FAQ_MOYEU, RELU_PAR } from '../src/data/cotations/moyeu.ts';
+import { relecteur, relecture } from '../src/lib/cotations/moyeu.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /* La garde de publication des cotations (bloc « cotations », plus bas) : le plancher des FAQ et le
@@ -2170,6 +2171,22 @@ for (const url of urls) {
     if (!/<meta name="referrer" content="origin"/.test(html)) r.push(`cotations : ${chemin} sans <meta name="referrer" content="origin">`);
     return r;
   };
+  /* Le relecteur (§ 9.iv) : publiées, et les cas courants validés, `reviewedBy` du WebPage (moyeu et pages
+     d'actes) est la Person de `RELU_PAR`, liée à sa fiche de /qui-sommes-nous (`relecteur`, table AUTEURS),
+     et aucun autre bloc ne le porte ; en aperçu, ou sans relecteur nommé, aucun bloc ne le porte. */
+  const reluAttendu = indexees ? relecture(RELU_PAR, { courants, valides }) : null;
+  const personneAttendue = reluAttendu ? relecteur(reluAttendu.nom).personne : null;
+  const refusDuRelecteur = (chemin, blocs) => {
+    const avec = blocs.filter((b) => b.reviewedBy !== undefined);
+    if (!personneAttendue) {
+      return avec.length > 0 ? [`cotations : ${chemin} porte reviewedBy ${indexees ? 'sans relecteur nommé (RELU_PAR)' : 'en aperçu (seulement une fois les pages publiées)'}`] : [];
+    }
+    const wp = blocs.find((b) => b['@type'] === 'WebPage');
+    const r = [];
+    if (JSON.stringify(wp?.reviewedBy) !== JSON.stringify(personneAttendue)) r.push(`cotations : reviewedBy du WebPage de ${chemin} ${JSON.stringify(wp?.reviewedBy) ?? 'absent'}, attendu ${JSON.stringify(personneAttendue)} (RELU_PAR)`);
+    if (avec.some((b) => b !== wp)) r.push(`cotations : ${chemin} porte reviewedBy ailleurs que sur son WebPage`);
+    return r;
+  };
   /* Le moyeu, quand il est construit (tâche 6) : `lastmod` du sitemap et `dateModified` de son
      WebApplication = COTATIONS_LAST_UPDATED_ISO (src/lib/pages-lastmod.ts, lue par expression
      régulière, comme la table des pages statiques) ; aucun bouton jaune dans son <main>. */
@@ -2184,14 +2201,18 @@ for (const url of urls) {
       const app = ldDe(html).find((b) => b['@type'] === 'WebApplication');
       if (!app || app.dateModified !== attendu) refus.push(`cotations : dateModified du WebApplication de /outils/cotations ${app?.dateModified ?? 'absent'}, attendu ${attendu}`);
       if (app?.aggregateRating) refus.push('cotations : le WebApplication de /outils/cotations porte une note');
+      refus.push(...refusDuRelecteur('/outils/cotations', ldDe(html)));
+      const lienRelu = personneAttendue && `<a href="${relecteur(reluAttendu.nom).lien}" data-ph="cotations_relu_par">${reluAttendu.nom}</a>`;
+      if (lienRelu && !html.includes(lienRelu)) refus.push(`cotations : « Relu par » de /outils/cotations ne nomme pas ${reluAttendu.nom} avec le lien de sa fiche`);
+      if (indexees && !personneAttendue && /class="co-relu"/.test(html)) refus.push('cotations : /outils/cotations affiche « Relu par » sans relecteur nommé');
       if (ldDe(html).some((b) => ['Product', 'Offer'].includes(b['@type']))) refus.push('cotations : /outils/cotations porte un Product ou un Offer à la racine (jamais pour un tarif)');
       const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
       if (/\bclass="[^"]*\bbtn-brand\b/.test(main)) refus.push('cotations : un bouton jaune (btn-brand) dans le <main> de /outils/cotations');
     }
     /* Les pages d'actes (tâche 7). Chacune construite et au sitemap ; `lastmod` et `dateModified` de son
        WebPage = `lastmodDeLaPage` (dates d'effet de ses codes, date de son texte) ; `lastReviewed` = la date
-       de vérification de la base ; pas de `reviewedBy` tant que les cas courants ne sont pas validés et
-       nommés (`RELU_PAR`) ; ni Product ni Offer ; aucun bouton jaune ; une ligne dans llms.txt.
+       de vérification de la base ; `reviewedBy` = la Person de `RELU_PAR` une fois publiées, aucun en
+       aperçu (`refusDuRelecteur`) ; ni Product ni Offer ; aucun bouton jaune ; une ligne dans llms.txt.
        « cotations : exemples » (`refusDesExemples`, essayé dans src/lib/cotations/test/pages.test.ts) :
        chaque montant affiché porte ses réponses (`data-cotations-exemple`, l'adresse que `versAdresse`
        écrit), que le moteur recote au centime ; une page sans exemple, un attribut qui porte autre chose
@@ -2212,10 +2233,10 @@ for (const url of urls) {
       else {
         if (wp.dateModified !== attendu) refus.push(`cotations : dateModified du WebPage de ${chemin} ${wp.dateModified}, attendu ${attendu}`);
         if (wp.lastReviewed !== moteurCotations.verifieLe) refus.push(`cotations : lastReviewed de ${chemin} ${wp.lastReviewed}, la base est vérifiée le ${moteurCotations.verifieLe}`);
-        if (wp.reviewedBy) refus.push(`cotations : ${chemin} porte reviewedBy avant la validation nommée des cas courants`);
         const termes = [wp.about].flat().filter((t) => t?.['@type'] === 'DefinedTerm').map((t) => t.termCode);
         if (p.codes.some((c) => !termes.includes(c))) refus.push(`cotations : le WebPage de ${chemin} n'a pas chacun de ses codes en DefinedTerm`);
       }
+      refus.push(...refusDuRelecteur(chemin, ldDe(page)));
       if (ldDe(page).some((b) => ['Product', 'Offer'].includes(b['@type']))) refus.push(`cotations : ${chemin} porte un Product ou un Offer à la racine (jamais pour un tarif)`);
       const main = page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
       if (/\bclass="[^"]*\bbtn-brand\b/.test(main)) refus.push(`cotations : un bouton jaune (btn-brand) dans le <main> de ${chemin}`);

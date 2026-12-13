@@ -37,7 +37,9 @@
       "ameli-tarifs-mg-p-23-snp",
       "ameli-ngap-p-26-art-14-1-3-limite"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "d2-sas-19-20",
@@ -89,7 +91,9 @@
       "jo-convention-2024-06-04-p-80-art-50-2-mhp",
       "jo-convention-2024-06-04-p-78-art-50-1-pdsa"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "d2-sas-20-21",
@@ -217,7 +221,9 @@
       "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "d4-sas-associe",
@@ -1558,7 +1564,9 @@
       "ameli-ngap-p-90-art-22-2-non-cumul",
       "jo-convention-2024-06-04-p-9-art-10-4"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "d7-15-mt-20-21",

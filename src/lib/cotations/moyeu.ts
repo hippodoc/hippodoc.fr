@@ -5,6 +5,7 @@
  * par la page (la date de la construction, comme celle de l'îlot).
  */
 import { COURANTS_MINIMUM } from './publication.ts';
+import { AUTEURS, SITE_URL } from '../site.ts';
 import { enVigueur, tarifDe } from './moteur.ts';
 import type { Code, Iso, Tarif } from './types.ts';
 
@@ -113,6 +114,20 @@ export function journalDesChangements(changements: { le: Iso; texte: string; rel
 /** « Relu par » : le médecin nommé, seulement si tous les cas courants (au moins le minimum) sont validés. */
 export function relecture<T>(reluPar: T | null, etat: { courants: number; valides: number }): T | null {
   return reluPar !== null && etat.courants >= COURANTS_MINIMUM && etat.valides === etat.courants ? reluPar : null;
+}
+
+/**
+ * Le relecteur nommé (`RELU_PAR`) : sa fiche de /qui-sommes-nous (table `AUTEURS` de src/lib/site.ts, comme
+ * l'auteur d'un article, § 9.fj) et la Person du JSON-LD (`reviewedBy` du moyeu et des pages d'actes, même
+ * `@id` que la fiche). Un nom absent de la table arrête la construction : il serait nommé sans fiche.
+ */
+export function relecteur(nom: string): { lien: string; personne: { '@type': 'Person'; '@id': string; name: string; url: string } } {
+  const fiche = AUTEURS[nom];
+  if (!fiche) throw new Error(`cotations : RELU_PAR.nom (« ${nom} ») n'est pas dans AUTEURS (src/lib/site.ts) : la relecture se nomme avec une fiche`);
+  return {
+    lien: fiche.ancre,
+    personne: { '@type': 'Person', '@id': `${SITE_URL}${fiche.ancre}`, name: nom, url: `${SITE_URL}${fiche.ancre.split('#')[0]}` },
+  };
 }
 
 /** L'année des données, pour le titre : celle de la dernière vérification de la base. */
