@@ -652,6 +652,12 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
   un écart) ne bouge pas la date et ne demande pas de réassembler, et tant qu'elle est en attente les
   entrées suivantes restent à `false` ; `controle-sources.mjs` échoue au-delà de 35 jours. Du nouveau : rien n'est changé
   seul, le propriétaire fournit les documents d'ameli (ameli refuse les téléchargements automatiques).
+- **Le lien reçu** (§ 9.iv) : le script de tête des pages des cotations (`SCRIPT_DU_LIEN`) garde la requête
+  dans `window.__cotationsLien` (l'îlot y lit les réponses) et ne laisse dans l'adresse que
+  `PARAMETRES_DE_CAMPAGNE` (`src/lib/caviardage-url.ts` : `utm_*`, `fbclid`, `gclid`, ce que lit
+  l'attribution du site) ; `caviarderUrl` et `scrub()` (`ThirdPartyScripts.astro`, liste recopiée) font de
+  même. Un paramètre que l'attribution se met à lire entre dans cette liste et dans `scrub()` (un essai le
+  vérifie) ; jamais un paramètre de réponse.
 - **Poids** : `base.ts` fait 3,7 Mo (164 Ko compressé) ; `moteur.json` 1,4 Mo (72 Ko en gzip -9, plafond
   100 Ko), `releves.json` 371 Ko (41 Ko), au 13 décembre 2026. Îlot : 84 Ko compressé, 233 Ko pour la page.
 - **Couche sans écran** (TypeScript pur, `node --test`) : `etat.ts` (réponses ↔ adresse : seulement les

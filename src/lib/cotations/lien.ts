@@ -10,6 +10,16 @@
  * `document.referrer`), ni le cookie de premier contact de PostHog (`$initial_person_info`, domaine
  * .hippodoc.fr, lu par app.hippodoc.fr), ni rien de ce qui lit l'adresse après lui ne voient les réponses.
  * Les pages portent en plus `<meta name="referrer" content="origin">`.
+ *
+ * Les paramètres de campagne (`PARAMETRES_DE_CAMPAGNE`, src/lib/caviardage-url.ts) restent dans l'adresse,
+ * tels qu'ils sont écrits et dans leur ordre (MIGRATION.md § 9.iv, point 6 bis) : PostHog y lit la source
+ * d'un lien d'Instagram ou d'une lettre. `__cotationsLien` garde la requête entière. Une adresse qui n'a que
+ * des paramètres de campagne n'est pas réécrite.
  */
+import { PARAMETRES_DE_CAMPAGNE } from '../caviardage-url.ts';
+
 export const SCRIPT_DU_LIEN =
-  "(function(){try{var s=location.search;window.__cotationsLien=s;if(s)history.replaceState(history.state,'',location.pathname+location.hash);}catch(e){}})();";
+  "(function(){try{var s=location.search;window.__cotationsLien=s;" +
+  `var c=${JSON.stringify(PARAMETRES_DE_CAMPAGNE)};` +
+  "var g=s.replace(/^\\?/,'').split('&').filter(function(m){return c.indexOf(m.split('=')[0])>=0;}).join('&');" +
+  "if(s!==(g?'?'+g:''))history.replaceState(history.state,'',location.pathname+(g?'?'+g:'')+location.hash);}catch(e){}})();";

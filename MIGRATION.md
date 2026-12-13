@@ -17895,13 +17895,14 @@ cas »). Sous `/outils/cotations`, rien de cela ne part :
 
 - **Le lien reçu** (relecture finale, I1) : le script en ligne de tête des pages (`SCRIPT_DU_LIEN`,
   `src/lib/cotations/lien.ts`, après celui de Supabase, avant le module de PostHog) garde la requête dans
-  `window.__cotationsLien`, que l'îlot lit, et remet l'adresse nue avant toute mesure. Avant, deux chemins
+  `window.__cotationsLien`, que l'îlot lit, et remet l'adresse nue avant toute mesure, paramètres de campagne
+  mis à part (point 6 bis, plus bas). Avant, deux chemins
   n'étaient pas couverts : le référent de la page suivante (le pixel Meta sur `/tarifs` lisait
   `document.referrer` avec les réponses) et le cookie de premier contact de PostHog (`$initial_person_info`,
   domaine `.hippodoc.fr`, lu par app.hippodoc.fr). Les pages portent en plus `<meta name="referrer"
   content="origin">` : une page suivante, du site ou d'ailleurs, ne reçoit que l'origine.
-- PostHog : toute propriété d'un événement dont la valeur est une adresse est coupée de sa requête et de son
-  fragment (`caviarderUrl`, `src/lib/caviardage-url.ts`), y compris celles que posthog-js ajoute
+- PostHog : toute propriété d'un événement dont la valeur est une adresse est coupée de sa requête (sauf les
+  paramètres de campagne) et de son fragment (`caviarderUrl`, `src/lib/caviardage-url.ts`), y compris celles que posthog-js ajoute
   (`$session_entry_url`…) ; une adresse qui n'a rien à retirer reste identique au caractère près (séries
   continues, `$external_click_url` compris). Les événements de l'îlot ne portent ni âge, ni relation, ni
   montant (`cotations_contexte` {lieu, jour, heure, garde}, `cotations_acte`, `cotations_copie`,
@@ -17969,10 +17970,26 @@ nuit ; les contrôles du silence, de l'ordre et des paires restent datés du 2 m
    ligne, pour mesurer ensuite.
 6. GA4, « mesure améliorée » (changements d'historique) : plus rien à vérifier, gtag.js ne se charge pas sur
    ces pages.
-6 bis. **Correction de code à faire avant de publier** (seconde relecture finale, N1) : le script de tête des
-   pages des cotations retire toute la requête de l'adresse, paramètres de campagne compris (`utm_*`, `fbclid`,
-   `gclid`) : un lien d'Instagram ou d'une lettre vers ces pages perd sa source dans PostHog. Garder ces
-   paramètres dans l'adresse (liste blanche), avec un essai.
+6 bis. ~~**Correction de code à faire avant de publier**~~ **Fait le 13 décembre 2026** (seconde relecture
+   finale, N1) : le script de tête des pages des cotations retirait toute la requête de l'adresse, paramètres
+   de campagne compris : un lien d'Instagram ou d'une lettre vers ces pages perdait sa source dans PostHog.
+   L'adresse garde désormais une liste blanche, `PARAMETRES_DE_CAMPAGNE` (`src/lib/caviardage-url.ts`) :
+   `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `fbclid`, `gclid`, soit exactement
+   ce que lit l'attribution du site (`enregistrerPremierContact` de `PostHog.astro`, `hd_premiere_*` ;
+   `parametresUtm` de `analytics-commun.ts`), tels qu'ils sont écrits et dans leur ordre ; tout autre
+   paramètre (les réponses, `gad_source`…) et le fragment n'y restent pas. `__cotationsLien` garde la requête
+   entière (l'îlot y lit les réponses) ; une adresse qui n'a que des paramètres de campagne n'est pas
+   réécrite. `SCRIPT_DU_LIEN` reçoit la liste de `caviardage-url.ts` ; `caviarderUrl` et `scrub()` de
+   `ThirdPartyScripts.astro` (liste recopiée à la main) gardent les mêmes paramètres sous /outils/cotations.
+   Essais : `lien.test.ts` (le script joué sur une fenêtre d'essai), `caviardage-url.test.ts` (mêmes adresses
+   pour `caviarderUrl` et `scrub()`, et la liste comparée à celles de l'attribution et de `scrub()`).
+   Navigateur (aperçu `COTATIONS_APERCU=1`, Chromium) : `/outils/cotations?utm_source=instagram&utm_campaign=x&age=0-5`
+   devient `?utm_source=instagram&utm_campaign=x`, l'îlot coche « moins de 6 ans », les événements `/e/`
+   portent `$current_url` avec la campagne et `hd_premiere_source: instagram`, et ni un envoi ni le stockage
+   (localStorage, sessionStorage, cookies) ne contient l'âge (posthog-js n'envoie rien d'un Chromium sans
+   tête repéré comme automate : essai avec `--disable-blink-features=AutomationControlled` et un agent
+   ordinaire). Pages existantes identiques au build de `main`, au bloc `scrub()` du script des tiers près et
+   au nom du module de PostHog (qui embarque `caviardage-url.ts`) et de `analytics-init` qui l'importe.
 7. **Publier** (relecture finale, I4) : une fois les points 1 à 6 bis faits, poser la date de mise en ligne dans
    `PUBLICATION_COTATIONS` (`src/lib/cotations/publication.ts`, `AAAA-MM-JJ`) et la noter ici ; les pages se
    publient au premier build de ce jour-là ou après. Le même jour : relire ce qui nomme les outils à la main (CLAUDE.md, « Le menu ») — le
@@ -17985,7 +18002,7 @@ nuit ; les contrôles du silence, de l'ordre et des paires restent datés du 2 m
    le 6 janvier 2027 ; le fil d'Ariane Accueil › Outils gratuits › outil sur les outils existants, une semaine
    après le lancement ; les liens des articles du blog vers les pages d'actes ; les pages restantes.
 
-**Les contrôles** : `npm run test:cotations` (407 tests, dont un qui demande un build), `npm run test:cotations:lourd`, `node
+**Les contrôles** : `npm run test:cotations` (409 tests, dont un qui demande un build), `npm run test:cotations:lourd`, `node
 outils/cotations/assembler.mjs --sec` ; `verify-site.mjs`, garde fermée (« cotations : publication » : base
 absente du build) et en aperçu (« cotations : publication », les contrôles du moyeu et des pages d'actes,
 « cotations : exemples »).
