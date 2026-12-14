@@ -2260,7 +2260,7 @@ const ADRESSES_DES_OUTILS = [];
          (`tarifsPlusRecentsQueLaPage`) : la page a changé sans le dire. Avertissement. */
       const moteurDuMoyeu = JSON.parse(readFileSync(resolve(root, 'src/data/cotations/moteur.json'), 'utf8'));
       for (const { depuis, codes } of attendu ? tarifsPlusRecentsQueLaPage(moteurDuMoyeu, attendu, DATE_DU_BUILD.date) : []) {
-        warn(`cotations : /outils/cotations montre le tarif de ${codes.join(', ')} en vigueur depuis le ${depuis}, après COTATIONS_LAST_UPDATED_ISO (${attendu}) : relever COTATIONS_LAST_UPDATED_ISO (src/lib/pages-lastmod.ts) et écrire le changement dans « Ce qui a changé » (CHANGEMENTS, src/data/cotations/moyeu.ts)`);
+        warn(`cotations : /outils/cotations montre le tarif de ${codes.join(', ')} en vigueur depuis le ${depuis}, après COTATIONS_LAST_UPDATED_ISO (${attendu}) : relever COTATIONS_LAST_UPDATED_ISO (src/lib/pages-lastmod.ts) et écrire le changement dans l'historique du moyeu (« Voir l'historique », CHANGEMENTS, src/data/cotations/moyeu.ts)`);
       }
       if (app?.aggregateRating) refus.push('cotations : le WebApplication de /outils/cotations porte une note');
       refus.push(...refusDuRelecteur('/outils/cotations', ldDe(html)));

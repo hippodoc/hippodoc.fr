@@ -138,6 +138,18 @@
 .co-encart > h2 + * { margin-top: 22px; }
 .co-encart > h3 { margin-top: 28px; }
 .co-encart p, .co-encart li { font-size: 1rem; line-height: 1.55; color: var(--ink-2); text-wrap-style: pretty; }
+/* La ligne « Base vérifiée le … » (`verifieLe`), puis l'historique dans un pli fermé, « Voir l'historique »
+   (retouche du 14 décembre 2026, MIGRATION.md § 9.iy). Le texte reste dans le HTML. Pas de jaune. */
+.co-encart .co-verifiee { font-size: 1.0625rem; font-weight: var(--tb); line-height: 1.45; color: var(--ink); }
+.co-encart > .co-historique { margin-top: 4px; }
+.co-historique > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-left: -8px; padding: 0 8px; border-radius: 12px; font-size: 1rem; font-weight: var(--tb); color: var(--ink); text-decoration: underline; text-decoration-color: rgba(58, 75, 120, 0.4); text-underline-offset: 3px; cursor: pointer; list-style: none; }
+.co-historique > summary::-webkit-details-marker { display: none; }
+.co-historique > summary:hover { text-decoration-color: currentColor; }
+.co-historique > summary:focus-visible { outline-offset: -3px; }
+.co-historique > summary > svg { flex: none; transition: rotate 0.2s var(--ease); }
+.co-historique[open] > summary > svg { rotate: 45deg; }
+@media (prefers-reduced-motion: reduce) { .co-historique > summary > svg { transition: none; } }
+.co-historique > .co-journal { margin-top: 8px; padding: 16px 18px; border-radius: 20px; background: var(--paper); box-shadow: var(--clay-sm); }
 .co-journal { margin: 0; padding: 0; list-style: none; }
 .co-journal li { padding: 14px 0; border-top: 1px solid rgba(20, 37, 79, 0.14); }
 .co-journal li:first-child { padding-top: 0; border-top: 0; }

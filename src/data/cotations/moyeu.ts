@@ -9,7 +9,8 @@
  *   refuse de se construire si un code de la base manque ici, si un code d'ici n'est pas dans la base, ou
  *   si un relevé cité n'existe pas (`refusDuMoyeu`, src/lib/cotations/moyeu.ts) ; les essais
  *   (src/lib/cotations/test/moyeu.test.ts) refusent aussi les mots interdits de l'assembleur.
- * - `CHANGEMENTS` : « Ce qui a changé », les changements de tarifs ou de règles, datés, écrits à la main
+ * - `CHANGEMENTS` : l'historique (« Voir l'historique », sous la ligne « Base vérifiée le … »), les seuls changements
+ *   qui touchent la facturation (un tarif, une règle, un code), datés, écrits à la main
  *   (avec leurs relevés) ; la page y ajoute les contrôles du journal `outils/cotations/sources/controles.json`
  *   à `baseAJour: true`.
  * - `RELU_PAR` : le médecin qui a validé les cas courants, nommé avec son accord écrit (§ 10 de la
@@ -192,7 +193,11 @@ export const PAGES_D_ACTES: Record<string, { href: string; texte: string }> = Ob
 
 export interface Changement { le: Iso; texte: string; releves?: string[] }
 
-/** « Ce qui a changé » : les changements de tarifs ou de règles, le plus récent d'abord. */
+/**
+ * L'historique : les changements qui touchent la facturation (un tarif, une règle, un code), le plus récent d'abord.
+ * Les contrôles mensuels sans nouvelle n'y entrent pas : ils avancent seulement la date de « Base vérifiée le … »
+ * (`verifieLe` de la base). Retouche du 14 décembre 2026 (MIGRATION.md § 9.iy).
+ */
 export const CHANGEMENTS: Changement[] = [
   // Plan 3, tâche 2b : les codes « à ajouter » de la couverture.
   {
@@ -206,13 +211,9 @@ export const CHANGEMENTS: Changement[] = [
     texte: typographier('Deux codes ajoutés : le rendez-vous prévention (RDV, arrêtés du 28 mai 2024 et du 28 juillet 2026) et l’examen médical du futur coparent (EPG).'),
     releves: ['jo-arrete-2026-07-28-rdv-prevention-art-5-i', 'ameli-ngap-p-123-titre-xi-ch-2-epg'],
   },
-  // La base du plan 1, achevée le 13 décembre 2026 (MIGRATION.md § 9.ir).
-  { le: '2026-12-13', texte: typographier('Première version : NGAP et CCAM en vigueur au 1er janvier 2026.') },
+  // Le point de départ : la base du plan 1 (MIGRATION.md § 9.ir) part des tarifs en vigueur au 1er janvier 2026.
+  { le: '2026-01-01', texte: typographier('Point de départ : les tarifs de la NGAP et de la CCAM en vigueur à cette date.') },
 ];
-
-/** Un contrôle du journal sans rien de nouveau (`baseAJour: true`). */
-export const texteDuControle = (journalOfficielJusquAu: string) =>
-  typographier(`Journal officiel relu jusqu’au ${journalOfficielJusquAu} : rien de nouveau sur ces codes.`);
 
 /**
  * Le médecin qui a relu et validé les cas courants, avec son accord écrit (13 décembre 2026, MIGRATION.md
@@ -240,7 +241,9 @@ export const TEXTES = {
   depuis: (date: string) => `depuis le ${date}`,
   prevu: (montant: string, date: string) => `prévu\u00a0: ${montant} au ${date}`,
   suivant: (montant: string, date: string) => `${montant} à partir du ${date}`,
-  changementsTitre: 'Ce qui a changé',
+  /** La ligne en tête de la feuille (retouche du 14 décembre 2026) : `verifieLe` en clair, jamais l'horloge. */
+  baseVerifiee: (verifieLe: string) => typographier(`Base vérifiée le ${verifieLe} sur le Journal officiel, la NGAP et la CCAM`),
+  historique: 'Voir l’historique',
   verificationTitre: 'Comment on vérifie',
   verificationChapo: (n: number) =>
     typographier(
