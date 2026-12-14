@@ -50,6 +50,8 @@ import { Actes } from './Actes';
 import { Resultat, useCopie } from './Resultat';
 import { BarreResultat } from './BarreResultat';
 import { Situations } from './Situations';
+import { RechercheRapide } from './RechercheRapide';
+import type { Trouve } from '@/lib/cotations/recherche';
 import { SITUATIONS, type Situation } from '@/data/cotations/situations';
 import { avecLaSituation, questionDeLaSituation, sautApresReponse, situationsDeLaBase } from '@/lib/cotations/situations';
 import { TexteNoue } from './TexteNoue';
@@ -265,16 +267,34 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
 
   // Un appui sur une situation : ses réponses s'ajoutent à celles du médecin (rien ne se décoche), puis, le calcul fait,
   // la question suivante ou le résultat (effet plus bas).
-  const choisirSituation = (s: Situation) => {
+  const choisirSituation = (s: Situation, estUneSituation = true) => {
     premierAppui();
     const avant = relireHorloge();
     const apres = avecLaSituation(avant, s);
     setReponses(apres);
     situationChoisie.current = sautApresReponse(s, 'situation');
-    trackEvent('cotations_situation', { situation: s.id });
+    if (estUneSituation) trackEvent('cotations_situation', { situation: s.id });
     // L'acte coché par la situation compte comme celui coché à la main (série `cotations_acte`).
     const deja = Array.isArray(avant.actes) ? avant.actes : [];
     for (const acte of Array.isArray(apres.actes) ? apres.actes : []) if (!deja.includes(acte)) trackEvent('cotations_acte', { acte });
+  };
+
+  // La recherche rapide (plan 3, tâche 4) : une situation ou un acte pré-remplit comme une situation (mêmes
+  // événements) ; une ligne du tableau mène à son ancre, dont le pli s'ouvre seul (navigation native).
+  const choisirTrouve = (t: Trouve) => {
+    if (t.sorte === 'situation') {
+      const s = situations.find((x) => x.id === t.id);
+      if (s) choisirSituation(s);
+    } else if (t.sorte === 'acte') {
+      choisirSituation({ id: t.id, libelle: t.libelle, reponses: { actes: [t.id] }, codes: [] }, false);
+    } else if (t.ancre) {
+      // Une autre ancre : la navigation ouvre le pli. La même : on l'ouvre et on y retourne.
+      const ligne = document.getElementById(t.ancre);
+      if (window.location.hash === `#${t.ancre}` && ligne) {
+        ligne.closest('details')?.setAttribute('open', '');
+        ligne.scrollIntoView({ block: 'start' });
+      } else window.location.hash = t.ancre;
+    }
   };
 
   const copier: typeof copierTexte = (texte, cle, portee) => {
@@ -368,6 +388,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     <TooltipProvider delayDuration={200}>
       <div className="co co-ile ph-sensitive" ref={racine}>
         <a className="co-evite" href="#co-resultat" data-ph="cotations_evitement">Aller au résultat</a>
+        {pageActe === undefined && BASE.codes.length > 0 && <RechercheRapide base={BASE} situations={situations} choisir={choisirTrouve} />}
         <Situations situations={situations} choisir={choisirSituation} titreId={`${nom}-situations`} T={T} />
         <div className="co-grille">
           <div className="co-questions">

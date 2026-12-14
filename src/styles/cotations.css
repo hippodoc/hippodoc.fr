@@ -292,6 +292,25 @@
 .co-grille { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .co-questions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 
+/* La recherche rapide (plan 3, tâche 4) : en tête de l'assistant du moyeu, au-dessus des situations. Un champ de
+   48 px ; la liste se déroule dans le flux sous lui (un appui du médecin l'ouvre : aucun décalage subi). Sans script,
+   rien ne se montre. Pas de jaune. */
+.co-rapide { margin-bottom: 12px; }
+.co-rapide-champ { box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid rgba(20, 37, 79, 0.22); border-radius: var(--r-sm); background: var(--paper); box-shadow: var(--clay-sm); font: inherit; font-size: 1rem; color: var(--ink); }
+.co-rapide-champ::placeholder { color: var(--ink-3); opacity: 1; }
+.co-rapide-champ:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.co .co-rapide-liste { margin-top: 8px; overflow: hidden; border-radius: var(--r-sm); background: var(--paper); box-shadow: var(--clay-sm); }
+.co-rapide-liste[hidden] { display: none; }
+.co-rapide-option { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 16px; font-size: 0.9375rem; line-height: 1.35; color: var(--ink); cursor: pointer; }
+.co-rapide-option + .co-rapide-option { border-top: 1px solid var(--line); }
+.co-rapide-option:hover, .co-rapide-active { background: var(--sky-soft); }
+.co-rapide-active { box-shadow: inset 3px 0 0 var(--brand); }
+.co-rapide-sorte { flex: none; min-width: 5.5rem; font-size: 0.75rem; font-weight: var(--tb); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+.co-rapide-sorte .co-jeton { text-transform: none; letter-spacing: 0; }
+.co-rapide-libelle { min-width: 0; }
+.co-rapide-rien { padding: 12px 16px; font-size: 0.9375rem; color: var(--ink-2); }
+@media (scripting: none) { .co-rapide { display: none; } }
+
 /* Les situations à repérer (plan 3, tâche 3) : en tête de l'assistant. Au téléphone, un pli fermé (« Voir les N
    situations ») : l'assistant reste dans le premier écran. À partir de 960 px, le titre et la liste ouverte, le
    `<summary>` caché sous `@supports selector(::details-content)` (sans lui, le pli reste et s'ouvre d'un appui).
@@ -583,7 +602,7 @@ astro-island[ssr] .co-fiche:first-child::before { content: ""; position: absolut
 /* Contrastes forcés (Windows) : sans fond ni ombre, un contour rend leur forme aux fiches et aux
    boutons ; les boutons radio et les cases natifs reparaissent (le fond coché ne se voit plus). */
 @media (forced-colors: active) {
-  .co-fiche, .co-res, .co-option, .co-pastille, .co-situation, .co-situations-pli > summary, .co-btn:not(.co-btn-discret), .co-alternative, .co-barre, .co-jeton, .co.co-bulle, .co-signal, .co-signaux li { border: 1px solid CanvasText; }
+  .co-fiche, .co-res, .co-option, .co-pastille, .co-rapide-champ, .co-rapide-liste, .co-situation, .co-situations-pli > summary, .co-btn:not(.co-btn-discret), .co-alternative, .co-barre, .co-jeton, .co.co-bulle, .co-signal, .co-signaux li { border: 1px solid CanvasText; }
   .co-option.co-suggeree { outline: 2px dashed CanvasText; outline-offset: -4px; }
   .co-cle::before { border: 1px solid CanvasText; }
   .co-option input, .co-pastille input { position: static; flex: none; width: 18px; height: 18px; margin: 0 10px 0 0; opacity: 1; }

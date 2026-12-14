@@ -12,8 +12,7 @@
 import { estDate, Q_SECTEUR, reponseValide } from './moteur.ts';
 import { depuisAdresse } from './etat.ts';
 import { jourDeLaDate, natureDu } from './dates.ts';
-import { SYNONYMES } from '../../data/cotations/synonymes.ts';
-import type { Base, Condition, Iso, Question, Reponses, Valeur } from './types.ts';
+import type { Base, Iso, Question, Reponses, Valeur } from './types.ts';
 
 type BaseIlot = Omit<Base, 'releves'>;
 
@@ -173,53 +172,9 @@ export function suggestionDuJour(base: Pick<BaseIlot, 'questions'>, maintenant: 
   return { reponse, badge: "aujourd'hui", texte: `Nous sommes ${nom} : ${libelle} ?` };
 }
 
-/** Les actes qu'une condition demande d'avoir cochés (pas ceux qu'elle exclut). */
-function actesCoches(c: Condition, nie = false, vus: string[] = []): string[] {
-  if ('contient' in c && c.q === 'actes' && !nie) vus.push(c.contient);
-  else if ('tous' in c) c.tous.forEach((x) => actesCoches(x, nie, vus));
-  else if ('un' in c) c.un.forEach((x) => actesCoches(x, nie, vus));
-  else if ('non' in c) actesCoches(c.non, !nie, vus);
-  return vus;
-}
-
-/**
- * Les codes que chaque acte peut mettre sur la ligne, tirés des règles de base et d'ajout ; sans les
- * majorations ni les indemnités (MD, IK, M ne désignent pas un acte), dans l'ordre alphabétique.
- */
-export function codesDesActes(base: Pick<BaseIlot, 'regles' | 'codes'>): Record<string, string[]> {
-  const nature = new Map(base.codes.map((c) => [c.code, c.nature]));
-  const parActe: Record<string, Set<string>> = {};
-  for (const r of base.regles) {
-    if ((r.type !== 'base' && r.type !== 'ajout') || r.code === undefined) continue;
-    const n = nature.get(r.code);
-    if (n === 'majoration' || n === 'indemnite') continue;
-    for (const a of actesCoches(r.si)) (parActe[a] ??= new Set()).add(r.code);
-  }
-  return Object.fromEntries(Object.entries(parActe).map(([a, s]) => [a, [...s].sort()]));
-}
-
-/** Minuscules, sans accents ni apostrophe typographique. */
-const normaliser = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ').toLowerCase();
-const mots = (t: string) => normaliser(t).split(/[^a-z0-9]+/).filter((m) => m !== '');
-
-const index = new WeakMap<object, { valeur: string; mots: string[] }[]>();
-
-/**
- * Les actes de la base que trouve une recherche : chaque mot cherché commence un mot du libellé, d'un
- * synonyme (`SYNONYMES`) ou d'un code de l'acte. Dans l'ordre de la base ; rien pour une recherche vide.
- */
-export function chercherActes(base: Pick<BaseIlot, 'questions' | 'regles' | 'codes'>, texte: string): string[] {
-  const cherches = mots(texte);
-  if (cherches.length === 0) return [];
-  let entrees = index.get(base.questions);
-  if (!entrees) {
-    const codes = codesDesActes(base);
-    const options = base.questions.find((q) => q.type === 'actes')?.options ?? [];
-    entrees = options.map((o) => ({ valeur: o.valeur, mots: mots([o.libelle, ...(SYNONYMES[o.valeur] ?? []), ...(codes[o.valeur] ?? [])].join(' ')) }));
-    index.set(base.questions, entrees);
-  }
-  return entrees.filter((e) => cherches.every((c) => e.mots.some((m) => m.startsWith(c)))).map((e) => e.valeur);
-}
+/* La recherche d'un acte (« Un autre acte ») et ses mots vivent dans recherche.ts (plan 3, tâche 4) : une seule façon
+   de chercher, partagée avec la recherche rapide du moyeu. */
+export { chercherActes, codesDesActes } from './recherche.ts';
 
 /**
  * Les questions affichées en trois groupes, sans changer leur ordre (celui de la base, qui garantit que rien

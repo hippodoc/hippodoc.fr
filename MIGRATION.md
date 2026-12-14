@@ -18443,6 +18443,42 @@ consultations prévues plutôt qu'oubliées : le propriétaire peut échanger l'
   d'avant la ronde 1, mesurée en alternance, 89 à 96 : même bruit), ECG 100. Mesures refaites sur le build de la
   ronde 1 : chaque bouton rend son libellé, espaces comprises, chaque `.nb` d'une seule boîte, de 320 à 1 440 px.
 
+#### 9.iy, tâche 4 : la recherche rapide du moyeu (14 décembre 2026)
+
+Demande du propriétaire : « un moteur de recherche rapide ». En tête de l'assistant du moyeu, au-dessus des
+situations, un champ : un code (« MSH »), un mot (« sortie », « bilan prévention »), une situation (« SAS ») donnent
+en direct, dans cet ordre, les situations (tâche 3), les actes, puis les lignes du tableau (quatre au plus de chaque
+sorte). **Texte nouveau, à relire** : l'étiquette (lue des lecteurs d'écran) « Recherche rapide : un code, un acte ou
+une situation », l'indication « Un code ou un mot : MSH, sortie, SAS… », les étiquettes « Situation », « Acte » (une
+ligne du tableau montre son code), « Rien dans l'outil pour « {texte} ». » et les annonces « {n} résultats. »,
+« 1 résultat. », « Aucun résultat. ».
+
+- **Une seule façon de chercher** : la normalisation et la règle de « Un autre acte » sont sorties dans
+  `src/lib/cotations/recherche.ts` (sans accents ni casse, « œ » = « oe », chaque mot tapé commence un mot du
+  libellé, d'un synonyme ou d'un code) ; `chercherActes` et la recherche rapide les partagent. « Un autre acte » reste
+  dans la fiche des actes : c'est là qu'un acte se coche et se décoche, sur le moyeu comme sur les pages d'actes ; la
+  recherche rapide est l'entrée « où est… ? » de la page. Ni l'une ni l'autre ne porte de montant.
+- **Un appui** : une situation pré-remplit comme en tâche 3 (événement `cotations_situation`) ; un acte se coche
+  comme d'un appui sur sa case (`cotations_acte`) et amène à sa première question ; une ligne mène à son ancre
+  (`#code-…`), et le pli de son groupe s'ouvre seul (tâche 1). Le champ se vide.
+- **Clavier et lecteurs d'écran** : champ étiqueté en liste de choix (combobox, `aria-activedescendant`), flèches,
+  Entrée, Échap qui efface ; nombre de résultats annoncé poliment.
+- **Mesure** : `cotations_recherche_rapide` n'emporte que `{ resultats: n }` (après 1,2 s sans frappe), jamais le
+  texte tapé ; le bloc est `ph-no-capture` (ni le texte ni le résultat choisi par l'autocapture).
+- **Pas sur les pages d'actes** : l'assistant y est réglé pour un acte, et le tableau n'y est pas ; « Un autre
+  acte » y suffit.
+- **Données** : aucune de plus dans l'îlot ; les lignes du tableau se cherchent dans les codes de la base qu'il
+  porte déjà (code et libellé ; l'ancre se déduit du code). Poids, mesuré avant et après sur le build (gzip) :
+  îlot 96,1 → 97,2 Ko, îlot et ses modules 242,0 → 243,1 Ko, page 295,9 → 297,3 Ko (+1,4 Ko). Les chiffres de
+  CLAUDE.md (84 et 233 Ko) datent d'avant les codes de la tâche 2.
+- **Sans script** : le champ ne se montre pas (`scripting: none`), tableau et situations restent tels quels.
+- **Premier écran** (390 × 844, bannière affichée) : la première fiche descend de 60 px (293 → 353), bannière à 704.
+- **Vérifié** (build fini à 02:16:09 UTC le 14 décembre 2026, mesures et captures après) : `npm run test:cotations`
+  (dont `recherche.test.ts`) ; build et `verify-site.mjs` ; seules les sept pages des cotations et leurs morceaux
+  changent, feuille commune inchangée ; CLS 0 de 320 à 1 440 px, aucun débordement, liste ouverte comprise ; loupe
+  0 écart ; WebKitGTK de 320 à 1 440 px (saisie, Entrée) ; Lighthouse téléphone du moyeu en alternance avec 8ef187b :
+  avant 92, 92, 97, 97, 95 ; après 95, 98, 98, 96, 96 ; page ECG 100 des deux côtés.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
