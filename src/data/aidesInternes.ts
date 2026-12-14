@@ -10,8 +10,8 @@
  *   l'un d'eux est réuni. Les
  *   règles CSS du questionnaire se tirent d'ici (`reglesDuQuestionnaire`) : données et affichage ne
  *   peuvent pas diverger.
- * - `mensuel` : la part fixe en euros bruts par mois, entière, comptée dans le total (compteur CSS) ;
- *   absente quand le montant dépend de la situation (abonnement, gardes, CAF).
+ * - Le total (îlot `TotalAides.tsx`, `src/lib/aides-internes/total.ts`) : `mensuel` (part fixe,
+ *   euros bruts par mois), `fourchette` (part variable, bas et haut), `parGarde`, `caf`.
  * - Textes : tutoiement, apostrophe typographique ; espaces insécables posées par `fr()`.
  * - Fichier exclu du `content` de Tailwind (tailwind.config.ts) : un mot de ces textes ne peut pas
  *   devenir une règle de la feuille commune.
@@ -78,8 +78,14 @@ export interface Aide {
   titre: string;
   /** Le montant, tel qu'il s'affiche. */
   montant: string;
-  /** Part fixe, en euros bruts par mois, comptée dans le total. */
+  /** Part fixe, en euros bruts par mois, comptée dans le total (src/lib/aides-internes/total.ts). */
   mensuel?: number;
+  /** Part variable : bas et haut, en euros bruts par mois. */
+  fourchette?: [number, number];
+  /** Montant d'une garde en plus, multiplié par le nombre de gardes coché. */
+  parGarde?: number;
+  /** Une aide de la CAF : non chiffrée, signalée sous le total. */
+  caf?: true;
   si: Record<string, boolean>;
   /** Exclusions : l'aide disparaît dès qu'un de ces ensembles de réponses est réuni. */
   saufSi?: Record<string, boolean>[];
@@ -187,6 +193,8 @@ export const AIDES: Aide[] = [
     id: 'abonnement',
     titre: 'Remboursement de ton abonnement',
     montant: '75 % de ton abonnement',
+    // 0 à 104 € par mois : le plafond (104,04 €, service-public.fr, fiche F12163).
+    fourchette: [0, 104],
     si: { tc: true },
     saufSi: [{ ambu: true, km15: true }],
     demarche: 'Donne ton titre d’abonnement, à ton nom, au service des affaires médicales : le remboursement arrive chaque mois sur ta paie.',
@@ -200,6 +208,8 @@ export const AIDES: Aide[] = [
     id: 'mobilite',
     titre: 'Forfait mobilités durables',
     montant: '100 à 300 € par an',
+    // 100 à 300 € par an, ramenés au mois (arrondis).
+    fourchette: [8, 25],
     si: { velo: true },
     demarche: 'Déclaration sur l’honneur à ton hôpital employeur, avant le 31 décembre ; il est versé l’année suivante.',
     piege: 'Le nombre de jours que tu déclares engage ta parole : l’hôpital peut contrôler et demander des justificatifs.',
@@ -212,6 +222,7 @@ export const AIDES: Aide[] = [
     id: 'gardes',
     titre: 'Gardes en plus du service normal',
     montant: '256,86 € brut la garde',
+    parGarde: 256.86,
     si: { gardes: true },
     demarche: 'Chaque garde en plus doit apparaître sur ta fiche de paie à ce montant.',
     piege: 'Un échange de garde non déclaré peut te faire perdre ce montant : fais passer chaque échange par le planning officiel.',
@@ -222,6 +233,7 @@ export const AIDES: Aide[] = [
   },
   {
     id: 'apl',
+    caf: true,
     titre: 'APL ou ALS au forfait étudiant',
     montant: 'Selon ton loyer et ta ville',
     si: { loyer: true, age: true },
@@ -234,6 +246,7 @@ export const AIDES: Aide[] = [
   },
   {
     id: 'apl-28',
+    caf: true,
     titre: 'APL ou ALS',
     montant: 'Souvent faible',
     si: { loyer: true, age: false },
@@ -246,6 +259,7 @@ export const AIDES: Aide[] = [
   },
   {
     id: 'prime-activite',
+    caf: true,
     titre: 'Prime d’activité',
     montant: 'Selon ton foyer',
     si: {},
@@ -364,55 +378,13 @@ const reponses = (r: Record<string, boolean>) =>
     .join('');
 
 /**
- * Les règles du questionnaire, tirées des données : une aide s'affiche quand ses réponses sont
- * réunies, et pose alors un (`--ai-n-<id>`) et sa part mensuelle sur `.ai` ; le total et le nombre
- * d'aides (barre du téléphone) sont la somme de ces parts, lue par un compteur (`counter-reset` en
- * `calc()`). Pas de `counter-increment` sur les aides affichées : le moteur de Safari ne recompte
- * pas quand `:has()` en affiche ou en masque une (essayé le 13 décembre 2026 : « 0 € »).
- * Milliers : un compteur n'écrit pas « 1 084 ». Une aide de 1 000 € ou plus pose ses milliers à part
- * (`--ai-k-<id>`) et son reste dans la somme ; quand elle est affichée, le total s'écrit milliers,
- * espace insécable, puis le reste en trois chiffres (centaines, dizaines, unités, par `mod()`). La
- * construction vérifie que les aides qui peuvent s'afficher avec elle font moins de 1 000 € à elles
- * toutes (sinon le reste aurait quatre chiffres). Sans `:has()`, toutes les aides restent affichées
- * et le total est masqué (règles de `aides-internes.css`).
+ * Les règles du questionnaire, tirées des données : une carte s'affiche quand ses réponses sont réunies
+ * et qu'aucune de ses exclusions ne l'est. Le total, lui, se calcule dans l'îlot `TotalAides.tsx`, avec
+ * les mêmes règles (`src/lib/aides-internes/total.ts`, `estAffichee`) : une aide compte si et seulement
+ * si sa carte est affichée (essai `total.test.ts`). Sans `:has()`, toutes les cartes restent affichées.
  */
-const MILLE = 1000;
-const quandAffichee = (a: Aide) => `.ai${reponses(a.si)}${(a.saufSi ?? []).map((x) => `:not(${reponses(x)})`).join('')}`;
-/** `b` peut-elle s'afficher en même temps que `a` ? (prudent : « oui » sauf contradiction certaine) */
-const compatibles = (a: Aide, b: Aide) => {
-  const r = { ...a.si };
-  for (const [q, v] of Object.entries(b.si)) if (q in r && r[q] !== v) return false;
-  Object.assign(r, b.si);
-  const exclue = (x: Aide) => (x.saufSi ?? []).some((e) => Object.entries(e).every(([q, v]) => r[q] === v));
-  return !exclue(a) && !exclue(b);
-};
-const grandes = AIDES.filter((a) => (a.mensuel ?? 0) >= MILLE);
-for (const g of grandes) {
-  const reste = AIDES.filter((a) => a !== g && a.mensuel && compatibles(g, a)).reduce((n, a) => n + a.mensuel!, 0) + (g.mensuel! % MILLE);
-  if (reste >= MILLE) throw new Error(`aidesInternes.ts : avec « ${g.id} », le reste du total peut atteindre ${reste} € : le total s'écrirait mal`);
-  for (const h of grandes) if (h !== g && compatibles(g, h)) throw new Error(`aidesInternes.ts : « ${g.id} » et « ${h.id} » (1 000 € ou plus) peuvent s'afficher ensemble`);
-}
-
 export function reglesDuQuestionnaire(): string {
-  const regles = AIDES.flatMap((a) => {
-    const m = a.mensuel ?? 0;
-    const parts = [`--ai-n-${a.id}: 1;`];
-    if (m % MILLE) parts.push(`--ai-m-${a.id}: ${m % MILLE};`);
-    if (m >= MILLE) parts.push(`--ai-k-${a.id}: ${Math.floor(m / MILLE)};`);
-    return [`${quandAffichee(a)} .ai-aide[data-aide="${a.id}"] { display: flex; }`, `${quandAffichee(a)} { ${parts.join(' ')} }`];
-  });
-  const S = AIDES.filter((a) => (a.mensuel ?? 0) % MILLE).map((a) => `var(--ai-m-${a.id}, 0)`).join(' + ');
-  const K = grandes.map((a) => `var(--ai-k-${a.id}, 0)`).join(' + ') || '0';
-  const N = AIDES.map((a) => `var(--ai-n-${a.id}, 0)`).join(' + ');
-  const cibles = ':is(.ai-total-n, .ai-recap-n)::before';
-  const total = [
-    `.ai { --ai-s: calc(${S}); }`,
-    // Les chiffres des milliers sur le parent : sans mod() (navigateurs d'avant 2024), seule cette
-    // règle tombe, et le total ordinaire s'écrit encore.
-    `.ai :is(.ai-total, .ai-recap) { counter-reset: ai-k calc(${K}) ai-c calc((var(--ai-s) - mod(var(--ai-s), 100)) / 100) ai-d calc((mod(var(--ai-s), 100) - mod(var(--ai-s), 10)) / 10) ai-u calc(mod(var(--ai-s), 10)); }`,
-    `.ai ${cibles} { counter-reset: ai-total var(--ai-s); content: counter(ai-total) "\\00a0€"; }`,
-    ...grandes.map((g) => `${quandAffichee(g)} ${cibles} { content: counter(ai-k) "\\00a0" counter(ai-c) counter(ai-d) counter(ai-u) "\\00a0€"; }`),
-  ];
-  const compte = `.ai .ai-recap-c::before { counter-reset: ai-nb calc(${N}); content: "(" counter(ai-nb) ")"; }`;
-  return `@supports selector(:has(*)) {\n.ai .ai-aide { display: none; }\n${regles.join('\n')}\n${total.join('\n')}\n${compte}\n}`;
+  const quand = (a: Aide) => `.ai${reponses(a.si)}${(a.saufSi ?? []).map((x) => `:not(${reponses(x)})`).join('')}`;
+  const regles = AIDES.map((a) => `${quand(a)} .ai-aide[data-aide="${a.id}"] { display: flex; }`);
+  return `@supports selector(:has(*)) {\n.ai .ai-aide { display: none; }\n${regles.join('\n')}\n}`;
 }

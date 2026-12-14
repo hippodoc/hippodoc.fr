@@ -39,7 +39,7 @@ brut, JSON-LD parsable. Le lancer avant tout commit qui touche aux pages.
   § 9.t), le script inline de tête de `BaseLayout.astro` (jetons de connexion Supabase
   renvoyés vers l'app — MIGRATION.md § 9.ea ; à garder en premier dans `<head>`), l'îlot
   des cotations (sans la base : il demande chaque calcul à la fonction `/api/cotations/coter`,
-  § 9.iy), l'îlot des demandes des aides de l'interne (`DemandesAides.tsx`, § 9.jb), le script inline du moyeu `/outils/cotations` (après l'îlot : pose `data-lien`
+  § 9.iy), les îlots des aides de l'interne (`DemandesAides.tsx`, § 9.jb ; `TotalAides.tsx`, § 9.jd), le script inline du moyeu `/outils/cotations` (après l'îlot : pose `data-lien`
   sur `#co-hote` quand le lien reçu porte une réponse, retiré par l'îlot au premier calcul, ou
   après 8 s — MIGRATION.md § 9.iv, § 9.iy) et
   le script inline de tête des pages des cotations (`SCRIPT_DU_LIEN`, créneau « head », après celui
@@ -633,7 +633,10 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
 
 ## Les aides de l'interne (§ 9.iz, § 9.jb)
 
-`/outils/aides-internes` : un questionnaire à cocher, sans JS, une fiche par aide, et « Tes demandes,
+`/outils/aides-internes` : un questionnaire à cocher, sans JS (les cartes s'affichent par `:has()`),
+un total en fourchette mensuelle (îlot `TotalAides.tsx`, logique `src/lib/aides-internes/total.ts` :
+une aide compte si et seulement si sa carte est affichée, mêmes `si` et `saufSi` ; § 9.jd), une fiche
+par aide, et « Tes demandes,
 prêtes à envoyer » (§ 9.jb), un îlot React (`src/components/aides-internes/DemandesAides.tsx`, logique
 `src/lib/aides-internes/demandes.ts`, `npm run test:aides-internes`) : un modèle officiel se recopie mot
 pour mot dans `outils/aides-internes/modeles/` et le test le compare ; rien de saisi ne part (champs,

@@ -54,20 +54,31 @@
 @supports selector(:has(*)) {
   .ai .ai-recap { position: sticky; bottom: 12px; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 4px 56px 0 0; padding: 10px 16px; border-radius: 20px; background: var(--ink); color: var(--paper); box-shadow: var(--clay); }
 }
-.ai-recap-n::before { font-family: var(--display); font-size: 1.375rem; font-weight: var(--dw); line-height: 1.1; letter-spacing: -0.01em; }
+.ai-recap-n { font-family: var(--display); font-size: 1.375rem; font-weight: var(--dw); line-height: 1.1; letter-spacing: -0.01em; }
 .ai-recap-p { font-size: 0.9375rem; }
 .ai-recap-lien { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -10px 0 -10px auto; font-size: 0.9375rem; font-weight: var(--tb); color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
 
-/* Le résultat : une fiche blanche ; le total s'affiche en tête (son nombre : la somme écrite par
-   `reglesDuQuestionnaire`, dans <head>). */
-.ai-res { display: flex; flex-direction: column; align-self: start; padding: 22px 20px 18px; border-radius: 28px; background: var(--paper); box-shadow: var(--clay); }
-.ai .ai-res .ai-res-t { order: -2; margin: 0; font-family: var(--display); font-size: 1.5rem; font-weight: var(--dw); line-height: 1.2; letter-spacing: -0.012em; }
-.ai-total { display: none; order: -1; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 10px 0 4px; padding: 14px 16px; border-radius: 18px; background: var(--sky); }
-.ai-total-n::before { font-family: var(--display); font-size: 2rem; font-weight: var(--dw); line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
-.ai-total-p { font-size: 0.9375rem; line-height: 1.45; color: var(--ink-2); }
+/* « Combien de gardes en plus » : sous la case des gardes, quand elle est cochée. */
+.ai-gardes-n { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 0; padding: 0 0 12px 38px; border: 0; }
+.ai-gardes-n legend { float: left; width: 100%; padding: 0 0 6px; font-size: 0.9375rem; font-weight: 560; color: var(--ink-2); }
+.ai-gn { position: relative; }
+.ai-gn input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ai-gn span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 20px; background: var(--paper); font-size: 0.9375rem; font-weight: 560; color: var(--ink); }
+.ai-gn input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.ai-gn input:focus-visible + span { outline: 3px solid var(--brand); outline-offset: 2px; }
 @supports selector(:has(*)) {
-  .ai-total { display: flex; }
+  .ai-gardes-n { display: none; }
+  .ai:has(#q-gardes:checked) .ai-gardes-n { display: flex; }
 }
+
+/* Le résultat : une fiche blanche ; le total (îlot TotalAides.tsx) sous le titre. */
+.ai-res { display: flex; flex-direction: column; align-self: start; padding: 22px 20px 18px; border-radius: 28px; background: var(--paper); box-shadow: var(--clay); }
+.ai .ai-res .ai-res-t { margin: 0; font-family: var(--display); font-size: 1.5rem; font-weight: var(--dw); line-height: 1.2; letter-spacing: -0.012em; }
+.ai-total { margin: 10px 0 4px; padding: 14px 16px; border-radius: 18px; background: var(--sky); }
+.ai-total > p { margin: 0; }
+.ai .ai-total .ai-total-n { font-family: var(--display); font-size: 2rem; font-weight: var(--dw); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
+.ai .ai-total .ai-total-p { margin-top: 4px; font-size: 0.9375rem; line-height: 1.45; color: var(--ink-2); }
+.ai .ai-total .ai-total-caf { margin-top: 6px; font-size: 0.9375rem; line-height: 1.45; color: var(--ink); }
 
 .ai-liste { margin: 0; padding: 0; list-style: none; }
 .ai-aide { display: flex; flex-direction: column; gap: 6px; padding: 14px 0; border-top: 1px solid var(--line); }
@@ -196,7 +207,7 @@ astro-island[ssr] .ai-dem-ile :is(button, input, select, textarea, label, [tabin
   .ai-case { transition: none; }
 }
 @media (forced-colors: active) {
-  .ai-groupe, .ai-res, .ai-suite, .ai-appel, .ai-pastille, .ai-total, .ai-recap, .ai-table, .ai-dem-fiche, .ai-dem-moi, .ai-dem-pastille { border: 1px solid CanvasText; }
+  .ai-groupe, .ai-res, .ai-suite, .ai-appel, .ai-pastille, .ai-total, .ai-recap, .ai-table, .ai-gn span, .ai-dem-fiche, .ai-dem-moi, .ai-dem-pastille { border: 1px solid CanvasText; }
   .ai-dem-pastille[aria-pressed="true"] { outline: 3px solid Highlight; }
   .ai-dem-vide { background: Mark; color: MarkText; }
   .ai-case { forced-color-adjust: none; border-color: CanvasText; background: Canvas; }

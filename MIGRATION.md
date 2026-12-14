@@ -19644,6 +19644,27 @@ et cohérent ? Qu'on dit pas de bêtises ? » Corrigé :
 - `AIDES_INTERNES_LAST_UPDATED_ISO` et `OUTILS_LAST_UPDATED_ISO` au 14 décembre 2026 (textes relus).
 - Vérifié dans Chromium : six combinaisons, totaux 84, 514, 56, 1 084, 458 et 84 €.
 
+### 9.jd Les aides de l'interne : un total en fourchette, qui compte tout (14 décembre 2026)
+
+Remarque du propriétaire : « ça additionne pas tout ; ou alors faut mettre des fourchettes ». Le total
+ne comptait que les aides à montant fixe : cocher l'abonnement, le vélo ou les gardes ne le changeait pas.
+
+- **Fourchette mensuelle** (`src/lib/aides-internes/total.ts`, `estAffichee` et `calculer`) : montants
+  fixes, plus l'abonnement (0 à 104 €, le plafond), le forfait mobilités durables (100 à 300 € par an,
+  8 à 25 € par mois), les gardes en plus (256,86 € × le nombre coché). « 84 à 213 € », « au moins
+  1 111 € » avec « 4 gardes ou plus ». Sous le total : « Et peut-être la CAF (APL, prime d'activité) :
+  seule ta demande le dira » quand une de ces aides est affichée.
+- **« Combien de gardes en plus, par mois ? »** (1, 2, 3, 4 ou plus) sous la case des gardes, affichée
+  quand elle est cochée (`:has()`).
+- **Le total passe dans un îlot** (`src/components/aides-internes/TotalAides.tsx`, `client:visible`,
+  rendu deux fois : la carte et la barre du téléphone) qui lit les cases ; les compteurs CSS (et leur
+  écriture des milliers par `mod()`) sont retirés, `reglesDuQuestionnaire` ne pose plus que l'affichage
+  des cartes. Le total est maintenant lu par les lecteurs d'écran (`aria-live`), ce qui levait la limite
+  connue. Données : `fourchette`, `parGarde`, `caf` dans `AIDES`.
+- Essais : `test/total.test.ts` (5) ; Chromium et WebKit : 84, 92 à 213, 598, au moins 1 111, 458,
+  1 084 € ; au téléphone, 606 à 727 € avec abonnement, vélo et 2 gardes. Lighthouse local 100 / 100 /
+  100 / 100 (l'opacité d'attente posée avant l'hydratation baissait le contraste : retirée).
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

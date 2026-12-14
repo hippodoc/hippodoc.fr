@@ -5,8 +5,9 @@
  * outils/aides-internes/sources.md ; données : src/data/aidesInternes.ts).
  *
  * Un questionnaire en cases à cocher, sans JS : les règles qui affichent chaque aide se tirent des
- * données (`reglesDuQuestionnaire`, dans `<head>`), le total mensuel est un compteur CSS. Sans
- * `:has()`, toutes les aides s'affichent et le total est masqué. Puis « Tes demandes, prêtes à
+ * données (`reglesDuQuestionnaire`, dans `<head>`) ; le total, une fourchette mensuelle, est un petit
+ * îlot (`TotalAides.tsx`, carte et barre du téléphone) qui lit les cases. Sans `:has()`, toutes les
+ * aides s'affichent. Puis « Tes demandes, prêtes à
  * envoyer », le seul îlot de la page (`DemandesAides.tsx`, `client:visible` ; conception :
  * docs/superpowers/specs/2026-12-14-demandes-aides-internes-design.md), le salaire, une fiche
  * dépliable par aide (FAQPage, le texte qui porte la page), ce à quoi l'interne n'a pas droit, la fin.
@@ -25,6 +26,7 @@ import '@/styles/aides-internes.css';
 import { APP_URL, SITE_URL } from '@/lib/site';
 import { dateLongue } from '@/lib/licence-conseils';
 import DemandesAides from '@/components/aides-internes/DemandesAides';
+import TotalAides from '@/components/aides-internes/TotalAides';
 import { DEMANDES, demandeDeLAide } from '@/lib/aides-internes/demandes';
 import { AIDES, AIDES_INTERNES_LAST_UPDATED_ISO, AUTRES_AIDES, GROUPES, NON_AIDES, SALAIRE, euros, fr, reglesDuQuestionnaire } from '@/data/aidesInternes';
 
@@ -140,28 +142,38 @@ const plus =
               <fieldset class="ai-groupe">
                 <legend class="ai-groupe-t">{g.titre}</legend>
                 {g.questions.map((q) => (
-                  <label class="ai-q" for={`q-${q.id}`}>
-                    <input type="checkbox" id={`q-${q.id}`} />
-                    <span class="ai-case" aria-hidden="true"></span>
-                    <span class="ai-q-txt">
-                      <span class="ai-q-t">{fr(q.libelle)}</span>
-                      {q.aide && <span class="ai-q-p">{fr(q.aide)}</span>}
-                    </span>
-                  </label>
+                  <>
+                    <label class="ai-q" for={`q-${q.id}`}>
+                      <input type="checkbox" id={`q-${q.id}`} />
+                      <span class="ai-case" aria-hidden="true"></span>
+                      <span class="ai-q-txt">
+                        <span class="ai-q-t">{fr(q.libelle)}</span>
+                        {q.aide && <span class="ai-q-p">{fr(q.aide)}</span>}
+                      </span>
+                    </label>
+                    {q.id === 'gardes' && (
+                      <fieldset class="ai-gardes-n">
+                        <legend>Combien de gardes en plus, par mois ?</legend>
+                        {['1', '2', '3', '4'].map((n) => (
+                          <label class="ai-gn">
+                            <input type="radio" name="gardes-n" value={n} checked={n === '1'} />
+                            <span>{n === '4' ? '4 ou plus' : n}</span>
+                          </label>
+                        ))}
+                      </fieldset>
+                    )}
+                  </>
                 ))}
               </fieldset>
             ))}
             {/* Au téléphone, le résultat est sous les questions : cette barre suit les cases et dit
                 le total au fil des réponses (masquée sans :has() et à partir de 900 px). */}
-            <p class="ai-recap" aria-hidden="true">
-              <span class="ai-recap-n"></span>
-              <span class="ai-recap-p">brut par mois</span>
-              <a href="#ai-res-t" class="ai-recap-lien" tabindex="-1" data-ph="aides_internes_recap">Voir mes aides <span class="ai-recap-c"></span></a>
-            </p>
+            <TotalAides forme="barre" client:visible />
           </div>
 
           <section class="ai-res" aria-labelledby="ai-res-t">
             <h2 id="ai-res-t" class="ai-res-t">Ce que tu peux toucher</h2>
+            <TotalAides forme="carte" client:visible />
             <ul class="ai-liste" role="list">
               {AIDES.map((a) => (
                 <li class="ai-aide" data-aide={a.id}>
@@ -180,10 +192,6 @@ const plus =
                 </li>
               ))}
             </ul>
-            <p class="ai-total" aria-hidden="true">
-              <span class="ai-total-n"></span>
-              <span class="ai-total-p">{fr('brut par mois au moins, en plus de ton salaire. Le reste dépend de ton abonnement, de tes gardes et de la CAF.')}</span>
-            </p>
           </section>
         </div>
       </div>
