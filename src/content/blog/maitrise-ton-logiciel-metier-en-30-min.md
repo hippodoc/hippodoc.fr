@@ -2,7 +2,7 @@
 title: "Maîtrise ton logiciel médical en 30 min"
 description: "Nouveau cabinet, nouveau logiciel ? La checklist pour être opérationnel en 30 minutes : patients, ordonnances, arrêts de travail, facturation avec ta carte CPS."
 pubDate: "2025-10-06"
-updatedDate: "2026-09-25"
+updatedDate: "2026-12-14"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Fiche Pratique"
@@ -79,7 +79,7 @@ Tu t'apprêtes à débuter ton [premier remplacement](/blog/realites-remplacemen
 ## 💳 Facturation rapide et sans erreur
 
 ✅ Découvre les différentes méthodes de paiement : espèces, carte bancaire, chèques, virements.\
-✅ Repère rapidement les cases clés de la facturation (Urgences, ALD, Médecin traitant) et les cotations les plus fréquentes.\
+✅ Repère rapidement les cases clés de la facturation (Urgences, ALD, Médecin traitant) et les cotations les plus fréquentes. Pour les autres, [l'outil de cotations de médecine générale](/outils/cotations) te donne la cotation, avec le texte qui la fonde.\
 ✅ Maîtrise la télétransmission des factures à la fin de chaque journée pour gagner en efficacité.
 
 ## 📹 Téléconsultation maîtrisée

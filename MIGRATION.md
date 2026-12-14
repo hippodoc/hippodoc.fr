@@ -18479,6 +18479,53 @@ ligne du tableau montre son code), « Rien dans l'outil pour « {texte} ». » e
   0 écart ; WebKitGTK de 320 à 1 440 px (saisie, Entrée) ; Lighthouse téléphone du moyeu en alternance avec 8ef187b :
   avant 92, 92, 97, 97, 95 ; après 95, 98, 98, 96, 96 ; page ECG 100 des deux côtés.
 
+#### 9.iy, tâche 5 : les liens des articles vers les cotations (14 décembre 2026)
+
+Conception § 8 : quatre articles reçoivent chacun une phrase, avec un lien vers le moyeu `/outils/cotations`. Aucun
+n'est consacré à un seul acte : le moyeu sert mieux qu'une page d'acte. Ancre la même partout, « l’outil de
+cotations de médecine générale » (l'outil ne couvre que la médecine générale). Ni montant, ni promesse d'argent, ni
+mot de `MOTS_INTERDITS` ; les codes CR et VR seulement dans l'article de la PDSA, qui les nomme déjà.
+
+**Contenu modifié** (texte nouveau, verbatim ; le reste des articles est inchangé) :
+- `checklist-ultime-medecin-remplacant`, « 🩺 Pendant les consultations », à la fin de la ligne « 🧾 **Facturation
+  efficace** », après « … [le détail dans la checklist du jour J](/blog/checklist-premier-jour-remplacement). » :
+  « Pour un acte que tu ne sais pas coter, [l'outil de cotations de médecine générale](/outils/cotations) te donne
+  la cotation, le texte qui la fonde et ce qu'il ne faut pas ajouter. »
+- `pdsa-exoneration-gardes-regulees`, fin de « 3️⃣ Ce qui n'est PAS exonéré », un paragraphe après les deux
+  exemples (« → G + F → rien n'est exonéré au titre de la PDSA ») et avant « 4️⃣ Les conditions » : « Pour coter
+  l'acte de garde lui-même, majoration CR ou VR comprise, [l'outil de cotations de médecine
+  générale](/outils/cotations) te donne la ligne, le texte qui la fonde et ce qu'il ne faut pas ajouter. »
+- `maitrise-ton-logiciel-metier-en-30-min`, « 💳 Facturation rapide et sans erreur », à la fin de la ligne
+  « Repère rapidement les cases clés de la facturation (Urgences, ALD, Médecin traitant) et les cotations les plus
+  fréquentes. » : « Pour les autres, [l'outil de cotations de médecine générale](/outils/cotations) te donne la
+  cotation, avec le texte qui la fonde. »
+- `outils-numeriques-indispensables-cabinet`, à la fin du paragraphe « Pour la gestion de ton activité
+  (cotisations, impôts, licence de remplacement), retrouve [les outils gratuits d’Hippodoc](/outils). » (§ 9.il ; le
+  lien vers `/outils`, que `verify-site.mjs` exige, reste) : « Pour coter une consultation, [l'outil de cotations de
+  médecine générale](/outils/cotations) te donne la cotation, le texte qui la fonde et ce qu'il ne faut pas
+  ajouter. »
+
+**Dates** : `updatedDate` au 14 décembre 2026 sur les quatre articles, reportée dans `blog-meta.json` (`lastmod` du
+sitemap, `dateModified` du JSON-LD, « Mis à jour le » à l'écran). Une phrase nouvelle est un changement du texte, pas
+un lien posé sur des mots déjà là : la procédure `nouvel-article` (« Modifier un article déjà en ligne », « lien
+ajouté compris », précédent § 9.as) demande la date du jour. § 9.il avait laissé la date de
+`outils-numeriques-indispensables-cabinet` inchangée pour sa phrase vers `/outils` (règle plus ancienne de la
+ligne « Dates » du maillage de septembre) : les deux règles se contredisent encore, à trancher par le propriétaire ;
+ici, la procédure écrite.
+
+**Registre** : `articlesVoisins` de `cotations` (`src/data/outils.ts`) : `pdsa-exoneration-gardes-regulees`,
+`maitrise-ton-logiciel-metier-en-30-min`, `checklist-ultime-medecin-remplacant`, les trois qui parlent de
+cotation (requête « cotation médecine générale ») ; `outils-numeriques-indispensables-cabinet` parle des outils de
+soin, pas de la requête. Le champ n'est pas rendu : `/outils` ne change pas.
+
+**Relu, non changé** : l'explication de « Tous les outils » de l'en-tête (« La calculette fiscale, et ceux qui
+arrivent ») ne nomme pas les cotations, en ligne depuis le 13 décembre 2026 mais hors de la liste jusqu'à la tâche
+du menu (pas avant le 6 janvier 2027) : à relire à cette tâche (cotations dans la liste, l'explication peut rester).
+Le `title`, la description, le chapô et la FAQ de `/outils`, et `llms.txt`, nomment déjà les cotations (plan 2).
+
+**Vérifié** : build (124 pages) et `verify-site.mjs` ; `npm run test:cotations` (458) ; seuls changent dans `dist/`
+les quatre articles (la phrase, `dateModified`, « Mis à jour le ») et quatre `lastmod` de `sitemap-0.xml`.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
