@@ -22,6 +22,8 @@ import Footer from '@/components/Footer.astro';
 import '@/styles/aides-internes.css';
 import { APP_URL, SITE_URL } from '@/lib/site';
 import { dateLongue } from '@/lib/licence-conseils';
+import DemandesAides from '@/components/aides-internes/DemandesAides';
+import { DEMANDES, demandeDeLAide } from '@/lib/aides-internes/demandes';
 import { AIDES, AIDES_INTERNES_LAST_UPDATED_ISO, AUTRES_AIDES, GROUPES, NON_AIDES, SALAIRE, euros, fr, reglesDuQuestionnaire } from '@/data/aidesInternes';
 
 const path = '/outils/aides-internes';
@@ -30,6 +32,11 @@ const description = fr(
   'Hébergement, transport, gardes, APL, CESP, et le salaire année par année : coche ta situation et vois les aides d’interne auxquelles tu as droit, et à qui les demander.',
 );
 const verifie = dateLongue(AIDES_INTERNES_LAST_UPDATED_ISO);
+
+/* Chaque demande part d'une aide de la page (le lien de sa carte) : sinon, elle ne se trouverait pas. */
+for (const d of DEMANDES) for (const id of d.aides) {
+  if (!AIDES.some((a) => a.id === id)) throw new Error(`/outils/aides-internes : la demande « ${d.id} » cite l'aide inconnue « ${id} »`);
+}
 
 /* Les plis : une aide ou une non-aide par pli ; le schéma dit exactement le texte du pli. */
 const plis = (liste: { id: string; question: string; reponse: string; source: { texte: string; url: string } }[]) =>
@@ -162,7 +169,12 @@ const plus =
                   </p>
                   <p class="ai-aide-p">{fr(a.demarche)}</p>
                   {a.piege && <p class="ai-aide-piege"><strong>Le piège.</strong> {fr(a.piege)}</p>}
-                  <a href={`#aide-${a.id}`} class="ai-aide-lien" data-ph={`aides_internes_detail_${a.id}`}>Le détail et la source</a>
+                  <p class="ai-aide-liens">
+                    {demandeDeLAide(a.id) && (
+                      <a href={`#demande-${demandeDeLAide(a.id)!.id}`} class="ai-aide-dem" data-ph={`aides_internes_preparer_${a.id}`}>Préparer ma demande</a>
+                    )}
+                    <a href={`#aide-${a.id}`} class="ai-aide-lien" data-ph={`aides_internes_detail_${a.id}`}>Le détail et la source</a>
+                  </p>
                 </li>
               ))}
             </ul>
@@ -175,7 +187,17 @@ const plus =
       </div>
     </section>
 
-    <section class="band da-bloc" aria-labelledby="salaire">
+    <section class="band ai-demandes da-bloc" aria-labelledby="demandes">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 id="demandes">Tes demandes, prêtes à envoyer</h2>
+          <p class="lead">{fr('Choisis ta demande, remplis ce qui manque : le texte se complète tout seul. Copie-le, ouvre-le dans ta messagerie ou imprime-le pour le signer, avec la liste des pièces à joindre.')}</p>
+        </div>
+        <DemandesAides client:visible />
+      </div>
+    </section>
+
+    <section class="band ai-ciel da-bloc" aria-labelledby="salaire">
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="salaire">Ton salaire d’interne, année par année</h2>
@@ -220,7 +242,7 @@ const plus =
       </div>
     </section>
 
-    <section class="band ai-ciel da-bloc" aria-labelledby="detail">
+    <section class="band da-bloc" aria-labelledby="detail">
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="detail">Chaque aide, en détail</h2>
@@ -243,7 +265,7 @@ const plus =
       </div>
     </section>
 
-    <section class="band da-bloc" aria-labelledby="pas-droit">
+    <section class="band ai-ciel da-bloc" aria-labelledby="pas-droit">
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="pas-droit">{fr('Ce à quoi tu n’as pas droit')}</h2>
@@ -266,7 +288,7 @@ const plus =
       </div>
     </section>
 
-    <section class="band ai-ciel ai-fin da-bloc" aria-labelledby="ensuite">
+    <section class="band ai-fin da-bloc" aria-labelledby="ensuite">
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="ensuite">Pour aller plus loin</h2>

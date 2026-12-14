@@ -77,7 +77,9 @@
 .ai-aide-m { font-weight: var(--tb); line-height: 1.3; color: var(--brand); white-space: nowrap; }
 .ai .ai-aide .ai-aide-p { font-size: 0.96875rem; line-height: 1.5; color: var(--ink-2); }
 .ai .ai-aide .ai-aide-piege { padding: 10px 12px; border-radius: 14px; background: var(--sand); font-size: 0.9375rem; line-height: 1.5; color: var(--ink); }
-.ai-aide-lien { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin: -6px 0 -10px; font-size: 0.9375rem; font-weight: var(--tb); color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.ai .ai-aide .ai-aide-liens { display: flex; flex-wrap: wrap; gap: 0 18px; margin: -6px 0 -10px; }
+.ai-aide-lien, .ai-aide-dem { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; font-weight: var(--tb); color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.ai-aide-dem { color: var(--ink); text-decoration-color: var(--brand); text-decoration-thickness: 2px; }
 
 /* Deux colonnes à partir de 900 px : le titre de la feuille à gauche, le contenu à droite. */
 .ai-deux { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -97,6 +99,65 @@
 .ai-plus { display: block; margin-top: 2px; font-size: 0.875rem; color: var(--ink-2); white-space: normal; }
 .ai-faq-seule { margin-top: 14px; }
 .ai .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Les demandes prêtes à envoyer (îlot DemandesAides.tsx). */
+.ai-dem-ile { display: grid; gap: 16px; }
+.ai-dem-choix { display: flex; flex-wrap: wrap; gap: 8px; }
+.ai-dem-pastille { min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--line); border-radius: 22px; background: var(--paper); font: inherit; font-size: 0.9375rem; font-weight: 560; line-height: 1.3; color: var(--ink); cursor: pointer; scroll-margin-top: 120px; }
+.ai-dem-pastille:hover { border-color: var(--brand); }
+.ai-dem-pastille[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.ai-dem-fiche { display: grid; gap: 16px; padding: 22px 20px; border-radius: 28px; background: var(--paper); box-shadow: var(--clay); }
+.ai-dem-fiche p { margin: 0; }
+.ai .ai-dem-fiche .ai-dem-t { margin: 0; font-family: var(--display); font-size: 1.375rem; font-weight: var(--dw); line-height: 1.2; }
+.ai .ai-dem-fiche .ai-dem-quand { margin-top: 4px; font-size: 0.96875rem; line-height: 1.5; color: var(--ink-2); }
+.ai .ai-dem-fiche .ai-dem-officiel { margin-top: 8px; display: inline-block; padding: 6px 12px; border-radius: 14px; background: var(--sky); font-size: 0.875rem; line-height: 1.45; color: var(--ink); }
+.ai-dem-officiel a, .ai-dem-source a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.ai-dem-moi { padding: 14px 16px; border-radius: 20px; background: var(--sand); }
+.ai .ai-dem-moi .ai-dem-moi-t { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; font-weight: var(--tb); color: var(--ink); }
+.ai-dem-moi-t span { font-size: 0.875rem; font-weight: 400; color: var(--ink-2); }
+.ai-dem-champs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+.ai-dem-champ { display: grid; gap: 4px; font-size: 0.875rem; font-weight: 560; color: var(--ink-2); }
+.ai-dem-champ :is(input, select) { box-sizing: border-box; width: 100%; min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); font: inherit; font-size: 1rem; font-weight: 400; color: var(--ink); }
+.ai-dem-champ :is(input, select):focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+.ai-dem-champ input::placeholder { color: var(--ink-3); }
+.ai-dem-effacer { min-height: 44px; margin: 6px 0 -8px; padding: 0; border: 0; background: none; font: inherit; font-size: 0.875rem; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ai-dem-lettre { padding: 18px 18px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); font-size: 0.96875rem; line-height: 1.6; color: var(--ink); }
+.ai .ai-dem-lettre .ai-dem-ligne { margin-bottom: 4px; }
+.ai-dem-ligne > span:first-child { display: inline-block; min-width: 3.2em; font-weight: var(--tb); color: var(--ink-2); }
+.ai-dem-corps { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ai-dem-val { font-weight: 560; }
+.ai-dem-vide { padding: 0 2px; border-radius: 4px; background: #FFF1B8; color: var(--ink); }
+.ai .ai-dem-fiche .ai-dem-manque { font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); }
+.ai .ai-dem-pieces .ai-dem-pieces-t { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.ai-dem-pieces ul { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.ai-dem-pieces li { position: relative; padding-left: 22px; line-height: 1.5; color: var(--ink); }
+.ai-dem-pieces li::before { content: ""; position: absolute; top: 0.6em; left: 4px; width: 8px; height: 8px; border-radius: 2px; background: var(--brand); }
+.ai-dem-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.ai-dem-actions .btn { min-height: 48px; padding: 6px 22px; font-size: 1rem; text-align: center; }
+.ai-dem-imprimer { min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-weight: var(--tb); color: var(--brand); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ai-dem-etapes { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.ai-dem-etapes li { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); line-height: 1.55; color: var(--ink); }
+.ai-dem-etapes li:first-child { border-top: 0; }
+.ai-dem-n { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 0.875rem; font-weight: var(--tb); }
+.ai .ai-dem-fiche .ai-dem-source { font-size: 0.875rem; color: var(--ink-2); }
+.ai-dem-annonce { min-height: 1.5em; margin: 0; font-size: 0.9375rem; font-weight: var(--tb); color: var(--ink); }
+@media (min-width: 640px) {
+  .ai-dem-champs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ai-dem-fiche { padding: 26px 28px; }
+}
+
+/* Tant que l'îlot n'est pas hydraté, ses contrôles ne répondent pas : la page le dit (CLAUDE.md,
+   « Un îlot ne répond qu'une fois hydraté » ; jamais `inert`). */
+astro-island[ssr] .ai-dem-ile { cursor: progress; }
+astro-island[ssr] .ai-dem-ile :is(button, input, select, textarea, label, [tabindex]:not([tabindex="-1"])) { pointer-events: none; }
+
+/* « Imprimer pour signer » : la lettre seule (classe posée par l'îlot le temps de l'impression). */
+@media print {
+  html.ai-impression body * { visibility: hidden; }
+  html.ai-impression .ai-dem-lettre, html.ai-impression .ai-dem-lettre * { visibility: visible; }
+  html.ai-impression .ai-dem-lettre { position: absolute; top: 0; left: 0; right: 0; border: 0; padding: 0; font-size: 12pt; }
+  html.ai-impression .ai-dem-vide { background: none; }
+}
 
 /* La suite : des lignes fléchées. */
 .ai-suite { display: grid; margin: 0; padding: 4px 20px; border-radius: 26px; background: var(--paper); box-shadow: var(--clay-sm); }
@@ -135,7 +196,9 @@
   .ai-case { transition: none; }
 }
 @media (forced-colors: active) {
-  .ai-groupe, .ai-res, .ai-suite, .ai-appel, .ai-pastille, .ai-total, .ai-recap, .ai-table { border: 1px solid CanvasText; }
+  .ai-groupe, .ai-res, .ai-suite, .ai-appel, .ai-pastille, .ai-total, .ai-recap, .ai-table, .ai-dem-fiche, .ai-dem-moi, .ai-dem-pastille { border: 1px solid CanvasText; }
+  .ai-dem-pastille[aria-pressed="true"] { outline: 3px solid Highlight; }
+  .ai-dem-vide { background: Mark; color: MarkText; }
   .ai-case { forced-color-adjust: none; border-color: CanvasText; background: Canvas; }
   .ai-q input:checked + .ai-case { background: Highlight; border-color: Highlight; }
   .ai-case::after { border-color: Canvas; }

@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "test:cotations": "node --test \"src/lib/cotations/test/*.test.ts\" \"outils/cotations/test/*.test.mjs\"",
+    "test:aides-internes": "node --test \"src/lib/aides-internes/test/*.test.ts\"",
     "test:cotations:lourd": "node outils/cotations/controles-lourds.mjs"
   },
   "dependencies": {

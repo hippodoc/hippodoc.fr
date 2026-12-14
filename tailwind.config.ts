@@ -40,7 +40,7 @@ export default {
 		   ses fichiers ne sont pas lus non plus (un mot de ses textes ne peut pas devenir une règle). Le
 		   moyeu est `src/pages/outils/[cotations].astro` (« ? » : un crochet dans un motif est une classe de
 		   caractères). */
-		files: ["./src/**/*.{astro,ts,tsx,md,mdx}", "!./src/data/cotations/**", "!./src/lib/cotations/test/**", "!./src/components/cotations/**", "!./src/pages/outils/cotations/**", "!./src/pages/outils/?cotations?.astro", "!./src/data/aidesInternes.ts", "!./src/pages/outils/aides-internes.astro"],
+		files: ["./src/**/*.{astro,ts,tsx,md,mdx}", "!./src/data/cotations/**", "!./src/lib/cotations/test/**", "!./src/components/cotations/**", "!./src/pages/outils/cotations/**", "!./src/pages/outils/?cotations?.astro", "!./src/data/aidesInternes.ts", "!./src/pages/outils/aides-internes.astro", "!./src/components/aides-internes/**", "!./src/lib/aides-internes/**"],
 		/* Retire du texte que lit Tailwind tout mot qui contient le préfixe
 		   « dark » suivi de deux-points. Le fichier, lui, n'est pas modifié. */
 		transform: (contenu: string) => contenu.replace(/[^\s"'`]*\bdark:[^\s"'`]*/g, ''),
