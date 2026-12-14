@@ -1514,7 +1514,7 @@
         "rdv",
         "frottis"
       ],
-      "frottisDepistage": true,
+      "frottisDepistage": "oui",
       "rdvTranche": "18-25",
       "rdvConsultation": false,
       "secteur": "s1"
@@ -1780,7 +1780,7 @@
         "frottis",
         "ecg"
       ],
-      "frottisDepistage": true,
+      "frottisDepistage": "oui",
       "rdvTranche": "18-25"
     },
     "attendu": {

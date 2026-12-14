@@ -169,9 +169,10 @@
     },
     {
       "id": "garde",
-      "libelle": "Tu interviens à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins (tu es de garde, ou tu remplaces le médecin de garde indisponible) ?",
+      "libelle": "Tu interviens à la demande de la régulation de la garde (permanence des soins) ?",
       "type": "oui-non",
       "defaut": false,
+      "aide": "En entier : tu interviens à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins (tu es de garde, ou tu remplaces le médecin de garde indisponible) ?",
       "sources": [
         "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
         "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite"
@@ -188,11 +189,13 @@
         },
         {
           "valeur": "sas",
-          "libelle": "le SAS (service d'accès aux soins), pour une prise en charge sous 48 heures"
+          "libelle": "le SAS, pour une prise en charge sous 48 heures",
+          "precision": "le SAS (service d'accès aux soins), pour une prise en charge sous 48 heures"
         },
         {
           "valeur": "15",
-          "libelle": "le 15 (régulation médicale de l'aide médicale urgente)"
+          "libelle": "le 15",
+          "precision": "le 15 (régulation médicale de l'aide médicale urgente)"
         }
       ],
       "defaut": "non",
@@ -331,11 +334,13 @@
         },
         {
           "valeur": "associe",
-          "libelle": "celui d'un associé (même cabinet ou maison de santé)"
+          "libelle": "celui d'un associé",
+          "precision": "celui d'un associé (même cabinet ou maison de santé)"
         },
         {
           "valeur": "autre-mt",
-          "libelle": "celui d'un autre médecin traitant (de passage)"
+          "libelle": "celui d'un autre médecin traitant",
+          "precision": "celui d'un autre médecin traitant (de passage)"
         },
         {
           "valeur": "sans-mt",
@@ -343,7 +348,8 @@
         },
         {
           "valeur": "choisit",
-          "libelle": "il me choisit aujourd'hui comme médecin traitant (ou le médecin que je remplace)"
+          "libelle": "il me choisit aujourd'hui comme médecin traitant",
+          "precision": "il me choisit aujourd'hui comme médecin traitant (ou le médecin que je remplace)"
         }
       ],
       "defaut": "a-preciser",
@@ -375,7 +381,7 @@
     },
     {
       "id": "tcParcours",
-      "libelle": "Le patient t'est-il orienté par son médecin traitant, ou relève-t-il d'une exception au parcours de soins, organisée dans un cadre territorial ?",
+      "libelle": "Orienté par son médecin traitant, ou exception au parcours de soins ?",
       "type": "choix",
       "options": [
         {
@@ -388,7 +394,8 @@
         },
         {
           "valeur": "exception",
-          "libelle": "exception organisée dans un cadre territorial (moins de 16 ans ; pas de médecin traitant désigné, ou médecin traitant pas disponible dans le délai compatible avec son état ; urgence ; établissement pour personnes âgées dépendantes ou pour adultes handicapés ; personne écrouée)"
+          "libelle": "exception organisée dans un cadre territorial",
+          "precision": "exception organisée dans un cadre territorial (moins de 16 ans ; pas de médecin traitant désigné, ou médecin traitant pas disponible dans le délai compatible avec son état ; urgence ; établissement pour personnes âgées dépendantes ou pour adultes handicapés ; personne écrouée)"
         },
         {
           "valeur": "non",
@@ -396,6 +403,7 @@
         }
       ],
       "defaut": "a-preciser",
+      "aide": "En entier : le patient t'est-il orienté par son médecin traitant, ou relève-t-il d'une exception au parcours de soins, organisée dans un cadre territorial ?",
       "sources": [
         "jo-convention-2024-06-04-p-134-art-87-3",
         "jo-convention-2024-06-04-p-134-135-art-87-4"
@@ -646,8 +654,22 @@
     {
       "id": "frottisDepistage",
       "libelle": "Frottis de dépistage du cancer du col, selon les recommandations de la HAS ?",
-      "type": "oui-non",
-      "defaut": false,
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "oui",
+          "libelle": "oui"
+        },
+        {
+          "valeur": "non",
+          "libelle": "non"
+        }
+      ],
+      "defaut": "a-preciser",
       "sources": [
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5"
       ]
@@ -1108,11 +1130,13 @@
         },
         {
           "valeur": "insuffisance-cardiaque",
-          "libelle": "insuffisant cardiaque polypathologique et polymédicamenté, hospitalisé en unité de court séjour pour un épisode de décompensation de sa pathologie (consultation en présence des aidants habituels)"
+          "libelle": "insuffisant cardiaque, hospitalisé pour une décompensation",
+          "precision": "insuffisant cardiaque polypathologique et polymédicamenté, hospitalisé en unité de court séjour pour un épisode de décompensation de sa pathologie (consultation en présence des aidants habituels)"
         },
         {
           "valeur": "severe",
-          "libelle": "patient polypathologique, présentant une altération de l'autonomie nécessitant un suivi médical rapproché spécifique et la coordination avec au moins un intervenant paramédical, après un séjour en court séjour ou en psychiatrie avec intervention chirurgicale, ou pendant lequel a été diagnostiquée une pathologie chronique grave ou la décompensation d'une pathologie chronique grave préexistante"
+          "libelle": "polypathologique, autonomie altérée, après une chirurgie ou une pathologie chronique grave",
+          "precision": "patient polypathologique, présentant une altération de l'autonomie nécessitant un suivi médical rapproché spécifique et la coordination avec au moins un intervenant paramédical, après un séjour en court séjour ou en psychiatrie avec intervention chirurgicale, ou pendant lequel a été diagnostiquée une pathologie chronique grave ou la décompensation d'une pathologie chronique grave préexistante"
         },
         {
           "valeur": "autre",
@@ -1315,11 +1339,11 @@
       "libelle": "Ton cabinet et la résidence du patient sont-ils dans la même agglomération, ou à moins de 2 km (1 km en montagne) ?",
       "type": "oui-non",
       "defaut": true,
+      "aide": "Remplaçant : le texte compte depuis le « domicile professionnel » ; celui du médecin que tu remplaces, ou le tien : il se lit des deux façons. Réponds pour le plus proche des deux du patient.",
       "sources": [
         "ameli-ngap-p-19-art-13-c",
         "jo-convention-2024-06-04-p-9-art-10-4"
-      ],
-      "aide": "Remplaçant : le texte compte depuis le « domicile professionnel » ; celui du médecin que tu remplaces, ou le tien : il se lit des deux façons. Réponds pour le plus proche des deux du patient."
+      ]
     },
     {
       "id": "distanceAller",

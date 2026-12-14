@@ -173,7 +173,7 @@ de plus à chaque patient du remplaçant.
 | # | id | Question | Options | Défaut | Apparaît quand | Source |
 |---|---|---|---|---|---|---|
 | 19 | `actes` | Qu'as-tu fait en plus ? (pastilles, puis recherche) | voir la liste ci-dessous | aucun | toujours | — |
-| 20 | `frottisDepistage` | Frottis de dépistage du cancer du col, selon les recommandations de la HAS ? | oui / non | non | acte `frottis` | LAP p. 20, art. III-3 A 5 |
+| 20 | `frottisDepistage` | Frottis de dépistage du cancer du col, selon les recommandations de la HAS ? | à préciser / oui / non | à préciser (comme non : seul l'acte le plus élevé, et « ? » ; § 9.iy, l'assistant en consultation) | acte `frottis` | LAP p. 20, art. III-3 A 5 |
 | 21 | `articulaireGeste` | Quel geste ? | `a-preciser` : à préciser ; `ponction` : ponction ou cytoponction ; `evacuation` : évacuation de collection ; `injection` : injection ou infiltration | `a-preciser` | acte `articulaire` | LAP p. 21, art. III-3 A 9 |
 | 22 | `articulaireSiege` | Où ? | `a-preciser` ; `membre-superieur` : articulation ou bourse du membre supérieur ; `membre-inferieur` : articulation ou bourse du membre inférieur ; `rachis` : articulation vertébrale postérieure (infiltration) | `a-preciser` | acte `articulaire` | idem |
 | 23 | `diuGeste` | Quel geste ? | `a-preciser` ; `pose` : pose ; `changement` : changement ; `ablation-prehension` : ablation par un matériel intra-utérin de préhension ; `ablation-simple` : ablation sans matériel de préhension | `a-preciser` | acte `diu` | LAP p. 21, art. III-3 A 10 ; V85 l. 18823-18839 (subdivision « Pose et ablation de dispositif intra-utérin [D.I.U.] [stérilet] » : JKLD001, JKGD004 « Ablation d'un dispositif intra-utérin, par voie vaginale », JKGD001, JKKD001) |

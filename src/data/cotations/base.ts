@@ -180,9 +180,10 @@ export const BASE: Base = {
     },
     {
       "id": "garde",
-      "libelle": "Tu interviens à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins (tu es de garde, ou tu remplaces le médecin de garde indisponible) ?",
+      "libelle": "Tu interviens à la demande de la régulation de la garde (permanence des soins) ?",
       "type": "oui-non",
       "defaut": false,
+      "aide": "En entier : tu interviens à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins (tu es de garde, ou tu remplaces le médecin de garde indisponible) ?",
       "sources": [
         "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
         "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite"
@@ -199,11 +200,13 @@ export const BASE: Base = {
         },
         {
           "valeur": "sas",
-          "libelle": "le SAS (service d'accès aux soins), pour une prise en charge sous 48 heures"
+          "libelle": "le SAS, pour une prise en charge sous 48 heures",
+          "precision": "le SAS (service d'accès aux soins), pour une prise en charge sous 48 heures"
         },
         {
           "valeur": "15",
-          "libelle": "le 15 (régulation médicale de l'aide médicale urgente)"
+          "libelle": "le 15",
+          "precision": "le 15 (régulation médicale de l'aide médicale urgente)"
         }
       ],
       "defaut": "non",
@@ -342,11 +345,13 @@ export const BASE: Base = {
         },
         {
           "valeur": "associe",
-          "libelle": "celui d'un associé (même cabinet ou maison de santé)"
+          "libelle": "celui d'un associé",
+          "precision": "celui d'un associé (même cabinet ou maison de santé)"
         },
         {
           "valeur": "autre-mt",
-          "libelle": "celui d'un autre médecin traitant (de passage)"
+          "libelle": "celui d'un autre médecin traitant",
+          "precision": "celui d'un autre médecin traitant (de passage)"
         },
         {
           "valeur": "sans-mt",
@@ -354,7 +359,8 @@ export const BASE: Base = {
         },
         {
           "valeur": "choisit",
-          "libelle": "il me choisit aujourd'hui comme médecin traitant (ou le médecin que je remplace)"
+          "libelle": "il me choisit aujourd'hui comme médecin traitant",
+          "precision": "il me choisit aujourd'hui comme médecin traitant (ou le médecin que je remplace)"
         }
       ],
       "defaut": "a-preciser",
@@ -386,7 +392,7 @@ export const BASE: Base = {
     },
     {
       "id": "tcParcours",
-      "libelle": "Le patient t'est-il orienté par son médecin traitant, ou relève-t-il d'une exception au parcours de soins, organisée dans un cadre territorial ?",
+      "libelle": "Orienté par son médecin traitant, ou exception au parcours de soins ?",
       "type": "choix",
       "options": [
         {
@@ -399,7 +405,8 @@ export const BASE: Base = {
         },
         {
           "valeur": "exception",
-          "libelle": "exception organisée dans un cadre territorial (moins de 16 ans ; pas de médecin traitant désigné, ou médecin traitant pas disponible dans le délai compatible avec son état ; urgence ; établissement pour personnes âgées dépendantes ou pour adultes handicapés ; personne écrouée)"
+          "libelle": "exception organisée dans un cadre territorial",
+          "precision": "exception organisée dans un cadre territorial (moins de 16 ans ; pas de médecin traitant désigné, ou médecin traitant pas disponible dans le délai compatible avec son état ; urgence ; établissement pour personnes âgées dépendantes ou pour adultes handicapés ; personne écrouée)"
         },
         {
           "valeur": "non",
@@ -407,6 +414,7 @@ export const BASE: Base = {
         }
       ],
       "defaut": "a-preciser",
+      "aide": "En entier : le patient t'est-il orienté par son médecin traitant, ou relève-t-il d'une exception au parcours de soins, organisée dans un cadre territorial ?",
       "sources": [
         "jo-convention-2024-06-04-p-134-art-87-3",
         "jo-convention-2024-06-04-p-134-135-art-87-4"
@@ -657,8 +665,22 @@ export const BASE: Base = {
     {
       "id": "frottisDepistage",
       "libelle": "Frottis de dépistage du cancer du col, selon les recommandations de la HAS ?",
-      "type": "oui-non",
-      "defaut": false,
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "oui",
+          "libelle": "oui"
+        },
+        {
+          "valeur": "non",
+          "libelle": "non"
+        }
+      ],
+      "defaut": "a-preciser",
       "sources": [
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5"
       ]
@@ -1119,11 +1141,13 @@ export const BASE: Base = {
         },
         {
           "valeur": "insuffisance-cardiaque",
-          "libelle": "insuffisant cardiaque polypathologique et polymédicamenté, hospitalisé en unité de court séjour pour un épisode de décompensation de sa pathologie (consultation en présence des aidants habituels)"
+          "libelle": "insuffisant cardiaque, hospitalisé pour une décompensation",
+          "precision": "insuffisant cardiaque polypathologique et polymédicamenté, hospitalisé en unité de court séjour pour un épisode de décompensation de sa pathologie (consultation en présence des aidants habituels)"
         },
         {
           "valeur": "severe",
-          "libelle": "patient polypathologique, présentant une altération de l'autonomie nécessitant un suivi médical rapproché spécifique et la coordination avec au moins un intervenant paramédical, après un séjour en court séjour ou en psychiatrie avec intervention chirurgicale, ou pendant lequel a été diagnostiquée une pathologie chronique grave ou la décompensation d'une pathologie chronique grave préexistante"
+          "libelle": "polypathologique, autonomie altérée, après une chirurgie ou une pathologie chronique grave",
+          "precision": "patient polypathologique, présentant une altération de l'autonomie nécessitant un suivi médical rapproché spécifique et la coordination avec au moins un intervenant paramédical, après un séjour en court séjour ou en psychiatrie avec intervention chirurgicale, ou pendant lequel a été diagnostiquée une pathologie chronique grave ou la décompensation d'une pathologie chronique grave préexistante"
         },
         {
           "valeur": "autre",
@@ -28351,7 +28375,10 @@ export const BASE: Base = {
           },
           {
             "q": "frottisDepistage",
-            "egal": false
+            "dans": [
+              "a-preciser",
+              "non"
+            ]
           },
           {
             "non": {
@@ -135894,7 +135921,10 @@ export const BASE: Base = {
               },
               {
                 "q": "frottisDepistage",
-                "egal": false
+                "dans": [
+                  "a-preciser",
+                  "non"
+                ]
               }
             ]
           },
@@ -136164,7 +136194,7 @@ export const BASE: Base = {
           },
           {
             "q": "frottisDepistage",
-            "egal": true
+            "egal": "oui"
           },
           {
             "ligne": "JKHD001"
@@ -136417,6 +136447,28 @@ export const BASE: Base = {
         ]
       },
       "raison": "Frottis avec la consultation : seulement « dans le cadre du dépistage du cancer du col utérin selon les recommandations de la HAS en vigueur ».",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5"
+      ]
+    },
+    {
+      "id": "verification-frottis-depistage-a-preciser",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "frottis"
+          },
+          {
+            "q": "frottisDepistage",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Précise si le frottis est fait dans le cadre du dépistage du cancer du col utérin selon les recommandations de la HAS : il se cumule alors à 100 % avec la consultation (CCAM, livre III, article III-3, A, 5). D’ici là, l’outil ne l’ajoute pas.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [

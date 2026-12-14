@@ -120,39 +120,6 @@
     }
   },
   {
-    "id": "n-exclusion-g-jkhd001",
-    "regle": "exclusion-g-jkhd001",
-    "sens": "negatif",
-    "attenduDe": "moteur",
-    "reponses": {
-      "dateActe": "2026-03-02",
-      "lieu": "cabinet",
-      "jour": "ouvre",
-      "heure": "jour",
-      "age": "81-plus",
-      "relation": "mt",
-      "actes": [
-        "deprescription"
-      ],
-      "rdvTranche": "a-preciser",
-      "frottisDepistage": false
-    },
-    "attendu": {
-      "statut": "ok",
-      "lignes": [
-        {
-          "code": "GL2",
-          "montant": 60
-        }
-      ],
-      "total": 60,
-      "nePasAjouter": [
-        "G"
-      ],
-      "aVerifier": 4
-    }
-  },
-  {
     "id": "n-exclusion-glqp012-crd",
     "regle": "exclusion-glqp012-crd",
     "sens": "negatif",

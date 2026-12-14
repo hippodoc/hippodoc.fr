@@ -15,7 +15,10 @@
           },
           {
             "q": "frottisDepistage",
-            "egal": false
+            "dans": [
+              "a-preciser",
+              "non"
+            ]
           },
           {
             "non": {
@@ -56,6 +59,28 @@
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "ameli-ccam-complete-l-16491",
         "ameli-ccam-annexe-24-p-160-jkhd001"
+      ]
+    },
+    {
+      "id": "verification-frottis-depistage-a-preciser",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "actes",
+            "contient": "frottis"
+          },
+          {
+            "q": "frottisDepistage",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Précise si le frottis est fait dans le cadre du dépistage du cancer du col utérin selon les recommandations de la HAS : il se cumule alors à 100 % avec la consultation (CCAM, livre III, article III-3, A, 5). D’ici là, l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5"
       ]
     },
     {
@@ -72911,7 +72936,10 @@
               },
               {
                 "q": "frottisDepistage",
-                "egal": false
+                "dans": [
+                  "a-preciser",
+                  "non"
+                ]
               }
             ]
           },
@@ -73185,7 +73213,7 @@
           },
           {
             "q": "frottisDepistage",
-            "egal": true
+            "egal": "oui"
           },
           {
             "ligne": "JKHD001"
