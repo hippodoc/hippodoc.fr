@@ -19711,6 +19711,24 @@ change ; le `lastmod` des fiches reste la date de leur relevé (le lien n'en est
 Non faits, et pourquoi : l'accueil (un texte ajouté y est une décision d'épure, § 9.eu) et `/tarifs`
 (premier écran mesuré au pixel, § 9.gs) ; `/guide` n'a pas de liste de liens où l'ajouter.
 
+### 9.jh Aides de l'interne : relecture signée, tarifs des gardes, lien depuis l'accueil (14 décembre 2026)
+
+Accord du propriétaire (« Oui pour tout ») sur les points restants de l'audit SEO (§ 9.jf).
+
+- **Relecture signée** : la pastille de `/outils/aides-internes` dit « Montants vérifiés le …, relus par
+  Dr Ryan Goburdhun, médecin » (lien vers sa fiche de `/qui-sommes-nous`, `data-ph="aides_internes_relecteur"`) ;
+  `reviewedBy` du `WebPage` : la `Person` du guide des déclarations, avec l'`@id` de sa fiche.
+- **Tarifs des gardes** sous le tableau des salaires : 234,80 € brut la nuit de semaine, 256,86 € la nuit du
+  samedi, le dimanche, le jour férié et la garde en plus ; demi-garde 117,39 € et 128,43 € (arrêté du
+  20 mai 2016, déjà relevé ; `SALAIRE.gardes`).
+- **Accueil** : la feuille « Guides et simulateurs » gagne un quatrième outil, « Aides de l'interne —
+  Primes, indemnités, salaire : ce que tu peux toucher » (`landing_guide_aides_internes`, série nouvelle) ;
+  quatre rangées à partir de 900 px, la case en bas à droite reste vide. `verify-site.mjs` attend
+  désormais sept liens dans ce bloc. `ACCUEIL_LAST_UPDATED_ISO` au 14 décembre 2026. Lighthouse de
+  l'accueil 100 / 100 / 100 / 100 ; WebKit : même hauteur que Chromium.
+- **Non fait, par choix** : un lien depuis `/tarifs` (page de conversion : un outil gratuit y détournerait du
+  bouton de l'offre). Le salaire net : aucune source officielle ne le donne.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

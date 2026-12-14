@@ -25,6 +25,9 @@
  *   disait déjà ; les trois outils gardent la leur. À partir de 900 px, deux
  *   colonnes dans la feuille : les outils à gauche, les articles à droite
  *   (l'ordre du HTML ne change pas, la grille se remplit par colonne).
+ * - Les aides de l'interne entrent en quatrième outil (§ 9.jh, accord du
+ *   propriétaire du 14 décembre 2026 ; `landing_guide_aides_internes`, série
+ *   nouvelle) : quatre rangées, la case en bas à droite reste vide.
  */
 import '@/styles/da.css';
 
@@ -34,6 +37,7 @@ const guides: { ph: string; href: string; titre: string; texte?: string }[] = [
   { ph: 'simulateur', href: '/simulateur', titre: 'Simulateur Super-Net', texte: 'Ton revenu après URSSAF, CARMF et impôts' },
   { ph: 'declarations', href: '/guide-declarations', titre: 'Guide des déclarations', texte: '2035, 2042-C PRO, DSFU\u00a0: quoi remplir, et où' },
   { ph: 'remplacant', href: '/guide', titre: 'Guide du remplaçant', texte: 'Le PDF 2026-2027' },
+  { ph: 'aides_internes', href: '/outils/aides-internes', titre: 'Aides de l’interne', texte: 'Primes, indemnités, salaire\u00a0: ce que tu peux toucher' },
   { ph: 'requalification', href: '/blog/remplacement-regulier-requalification', titre: 'Remplacement régulier\u00a0: le risque de requalification' },
   { ph: 'carmf', href: '/blog/tout-comprendre-carmf', titre: 'CARMF\u00a0: cotisations 2026 du médecin remplaçant' },
   { ph: 'impots_internes', href: '/blog/guide-impots-internes-remplacants', titre: 'Impôts 2026 des internes qui remplacent' },
@@ -104,7 +108,7 @@ const guides: { ph: string; href: string; titre: string; texte?: string }[] = [
      deux colonnes, et plus de filet au-dessus de la première ligne de la
      seconde. Les lignes d'une même rangée ont la même hauteur. */
   @media (min-width: 900px) {
-    .guides { --marge: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; border-radius: 30px; background-image: linear-gradient(var(--line), var(--line)); background-repeat: no-repeat; background-position: 50% 50%; background-size: 1px calc(100% - 48px); }
+    .guides { --marge: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; border-radius: 30px; background-image: linear-gradient(var(--line), var(--line)); background-repeat: no-repeat; background-position: 50% 50%; background-size: 1px calc(100% - 48px); }
     .guides li:nth-child(4) { border-top: 0; }
     .guide { min-height: 84px; padding-block: 16px; }
     .guide b { font-size: 18px; }

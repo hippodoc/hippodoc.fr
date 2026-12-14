@@ -90,6 +90,14 @@ const breadcrumbSchema = {
     { '@type': 'ListItem', position: 3, name: 'Aides de l’interne', item: `${SITE_URL}${path}` },
   ],
 };
+/* Relecture signée (accord du propriétaire, 14 décembre 2026, § 9.jh) : la même personne que le guide des
+   déclarations, avec l'@id de sa fiche de /qui-sommes-nous. */
+const relecteur = {
+  '@type': 'Person',
+  '@id': `${SITE_URL}/qui-sommes-nous#ryan-goburdhun`,
+  name: 'Dr. Ryan Goburdhun',
+  jobTitle: "Médecin remplaçant & fondateur d'Hippodoc",
+};
 const pageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -99,6 +107,7 @@ const pageSchema = {
   inLanguage: 'fr-FR',
   dateModified: AIDES_INTERNES_LAST_UPDATED_ISO,
   lastReviewed: AIDES_INTERNES_LAST_UPDATED_ISO,
+  reviewedBy: relecteur,
   audience: { '@type': 'Audience', audienceType: 'Internes en médecine' },
   isPartOf: { '@id': `${SITE_URL}/#website` },
 };
@@ -131,7 +140,7 @@ const plus =
           </ol>
         </nav>
         <div class="ai-intro">
-          <p class="ai-pastille">Montants vérifiés le {verifie}</p>
+          <p class="ai-pastille">Montants vérifiés le {verifie}, relus par <a href="/qui-sommes-nous#ryan-goburdhun" data-ph="aides_internes_relecteur">Dr Ryan Goburdhun</a>, médecin</p>
           <h1 class="aff">{fr('Aides, primes et salaire de l’interne : à quoi as-tu droit ?')}</h1>
           <p class="lead">
             {fr('Coche ce qui te ressemble ce semestre, laisse vide le reste. La liste de tes aides se fait sous tes yeux : le montant, à qui la demander et le piège à éviter.')}
@@ -238,6 +247,9 @@ const plus =
               </tbody>
             </table>
           </div>
+          <p class="ai-gardes-tarifs">
+            {fr(`Une garde de nuit : ${euros(SALAIRE.gardes.semaine)} brut en semaine, ${euros(SALAIRE.gardes.dimanche)} la nuit du samedi, un dimanche ou un jour férié, et pour toute garde en plus du service normal. La demi-garde : ${euros(SALAIRE.gardes.demiSemaine)} et ${euros(SALAIRE.gardes.demiDimanche)}.`)}
+          </p>
           <div class="ai-faq ai-faq-seule">
             <details class="qa">
               <summary>

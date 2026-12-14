@@ -109,6 +109,8 @@
 .ai-table td { white-space: nowrap; }
 .ai-plus { display: block; margin-top: 2px; font-size: 0.875rem; color: var(--ink-2); white-space: normal; }
 .ai-faq-seule { margin-top: 14px; }
+.ai .ai-gardes-tarifs { margin: 14px 0 0; font-size: 0.96875rem; line-height: 1.55; color: var(--ink-2); }
+.ai-pastille a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .ai .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Les demandes prêtes à envoyer (îlot DemandesAides.tsx). */
