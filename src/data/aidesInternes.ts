@@ -303,6 +303,11 @@ export const SALAIRE = {
   sujetion: 435.18,
   /** Prime de responsabilité, brut par an. */
   responsabilite: { '4e année': 2154.1, '5e année': 4273.93 } as Record<string, number>,
+  /** Retenues salariales 2026 d'un interne (agent contractuel de droit public, régime général et IRCANTEC),
+      pour le net avant impôt (outils/aides-internes/sources.md) : vieillesse 6,90 % plafonnée et 0,40 %
+      déplafonnée (tout salaire d'interne est sous le plafond de 4 005 € par mois), IRCANTEC tranche A
+      2,84 % (taux d'appel 2026), CSG 9,2 % et CRDS 0,5 % sur 98,25 % du brut. Ni maladie, ni chômage. */
+  retenues: { vieillesse: 0.073, ircantec: 0.0284, csgCrds: 0.097, assietteCsg: 0.9825 },
   /** Gardes (arrêté du 20 mai 2016, art. 1 et 2, montants du 1er janvier 2024) : brut par garde. */
   gardes: { semaine: 234.8, demiSemaine: 117.39, dimanche: 256.86, demiDimanche: 128.43 },
   /** Docteur junior, toutes spécialités, médecine générale comprise : annexe XI du même arrêté (année de
@@ -310,6 +315,12 @@ export const SALAIRE = {
       du 21 mai 2026 donne 2 375 € par mois pour la médecine générale, l'arrondi de ce montant. */
   docteurJunior: { annuel: 28495.49, primeAutonomie: 5000, primeAutonomie2: 6000 },
 };
+
+/** Le net mensuel avant impôt d'un brut mensuel, aux retenues de `SALAIRE.retenues`. */
+export function netAvantImpot(brut: number): number {
+  const r = SALAIRE.retenues;
+  return brut * (1 - r.vieillesse - r.ircantec - r.csgCrds * r.assietteCsg);
+}
 
 /** Un montant en euros à la française : « 1 617,20 € » (espaces insécables). */
 export const euros = (n: number, decimales = 2): string =>

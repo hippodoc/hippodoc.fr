@@ -208,3 +208,19 @@ montant brut de la prime de responsabilité prévue au 4° de l'article R. 6153-
 de médecine générale pendant leur stage autonome en soins primaires ambulatoires supervisé est fixé à
 125 € par mois. » L'annexe X de l'arrêté du 8 juillet 2022 (version du 29 juin 2023) n'a pas de ligne
 pour le SASPAS : rien ne remplace ce montant. Légifrance consolidé non joignable ce jour-là.
+
+## Salaire net (14 décembre 2026, nuit)
+
+Retenues salariales 2026 d'un agent contractuel de droit public (régime général et IRCANTEC), note
+« Cotisations et contributions 2026 » du centre de gestion de la Gironde (5 juin 2026, section V),
+https://www.cdg33.fr/wp-content/uploads/ressources/20260605_NIF_cotisationscontributions2026.pdf :
+vieillesse plafonnée 6,90 % (PMSS 2026 : 4 005 €, arrêté du 22 décembre 2025), déplafonnée 0,40 % ;
+IRCANTEC tranche A 2,84 % (« À compter du 1er janvier 2026, les taux d'appel des cotisations IRCANTEC
+augmentent […] 2,84 % (contre 2,80 % jusqu'à présent) ») ; maladie, allocations familiales : pas de part
+salariale. CSG et CRDS : service-public.fr F2971 (vérifiée le 1er décembre 2026) : CSG « 9,2 % », dont
+« 6,8 % » déductible, CRDS « 0,5 % », assiette « 98,25 % du revenu brut ».
+Le net de la page est calculé (`netAvantImpot`), « environ », avant impôt. Recoupement : 1re année,
+2 052,38 € brut (sujétions comprises) → 1 649 € ; Thotis « environ 1 650 euros par mois hors gardes »,
+Lonasanté « ≈ 1 620 € » (retenues incomplètes, de son propre aveu « environ 21 % »).
+Urssaf, IRCANTEC et Légifrance non joignables ce jour-là : taux à recouper sur le BOSS à la prochaine
+vérification.
