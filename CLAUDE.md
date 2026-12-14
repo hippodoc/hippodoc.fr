@@ -725,8 +725,11 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   `lastmodDeLaPage`.
 - **Les situations à repérer** (§ 9.iy, tâche 3) : `src/data/cotations/situations.ts` (ordre, libellés, réponses
   pré-remplies, question où amener), fonctions `src/lib/cotations/situations.ts`, essai `situations.test.ts` (codes
-  dans la base, `MOTS_INTERDITS`, jamais un contexte de majoration ni un hors champ) ; un `id` ne change pas et ne se
-  réutilise pas (`data-ph="cotations_situation_<id>"`) ; une situation qui dit l'âge porte `sansMesure`.
+  dans la base, `MOTS_INTERDITS`, jamais un contexte de majoration ni un hors champ) ; un `id` neutre (valeur de l'acte
+  ou code, `age-80` ; aucun mot clinique), qui ne change pas et ne se réutilise pas : `data-ph="cotations_situation_<id>"`
+  et l'événement `cotations_situation` ({ situation: id }), plus `cotations_acte` pour l'acte coché ; une situation qui
+  dit l'âge porte `sansMesure` (`ph-no-capture`). Le libellé se rend dans une seule enveloppe (`TexteNoue`) : le
+  bouton est en `flex`.
 - **Contrôles de `verify-site.mjs`** : « cotations : publication » (plus haut) ; garde ouverte, ceux du
   moyeu et des pages (construites, `lastmod` et `dateModified`, `lastReviewed` = `verifieLe`, `reviewedBy`
   du WebPage = la Person de `RELU_PAR` une fois publiées et jamais en aperçu, « Relu par » du moyeu lié à

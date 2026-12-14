@@ -7,4 +7,12 @@
  */
 import { echapper, nouer, nouerUnites } from '../typo.ts';
 
-export const texteNoue = (texte: string): string => nouer(nouerUnites(echapper(texte)));
+/**
+ * `nouer` ne passe pas dans un `.nb` déjà noué (« 26 ans : » reste un seul `<span>`, d'une seule boîte : plan 3,
+ * tâche 3, ronde 1).
+ */
+export const texteNoue = (texte: string): string =>
+  nouerUnites(echapper(texte))
+    .split(/(<span class="nb">[^<]*<\/span>)/)
+    .map((morceau) => (morceau.startsWith('<span class="nb">') ? morceau : nouer(morceau)))
+    .join('');

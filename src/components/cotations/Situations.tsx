@@ -6,14 +6,14 @@
  * Au téléphone, un pli fermé (« Voir les N situations ») : la liste ne repousse pas l'assistant hors du premier écran.
  * À partir de 960 px, le titre et la liste se montrent ouverts, le `<summary>` caché (`::details-content`, sous
  * `@supports` : sans lui, le pli reste). Tout le texte est dans le HTML du build.
- * Mesure : `data-ph="cotations_situation_<id>"` par l'autocapture (la racine `ph-sensitive` n'envoie aucun texte) ;
- * la situation qui dit l'âge du patient (80 ans et plus) porte `ph-no-capture` : aucun âge ne part.
+ * Le libellé passe par `TexteNoue` dans une seule enveloppe : le bouton est en `flex`, et des nœuds de texte et des
+ * `.nb` posés à même le bouton y devenaient des colonnes, espaces perdues (« 80 anset plus »).
+ * Mesure : `data-ph="cotations_situation_<id>"` par l'autocapture (la racine `ph-sensitive` n'envoie aucun texte) et
+ * l'événement `cotations_situation` (Assistant.tsx) ; `id` neutre (valeur de l'acte ou code). La situation qui dit
+ * l'âge du patient (`age-80`) porte `ph-no-capture`.
  */
 import type { Situation } from '@/data/cotations/situations';
-
-/** Le libellé, une tranche d'âge (« 45-50 ») et un nombre et son unité tenus sur une ligne (`.nb`, cotations.css). */
-const libelleNoue = (t: string) =>
-  t.split(/(\d+-\d+|\d+ ans)/).map((m, i) => (i % 2 === 1 ? <span className="nb" key={i}>{m}</span> : m));
+import { TexteNoue } from './TexteNoue';
 
 export function Situations({ situations, choisir, titreId, T }: {
   situations: Situation[];
@@ -34,7 +34,7 @@ export function Situations({ situations, choisir, titreId, T }: {
           {situations.map((s) => (
             <li key={s.id}>
               <button type="button" className={s.sansMesure ? 'co-situation ph-no-capture' : 'co-situation'} onClick={() => choisir(s)} data-ph={`cotations_situation_${s.id}`}>
-                {libelleNoue(s.libelle)}
+                <span><TexteNoue t={s.libelle} /></span>
               </button>
             </li>
           ))}

@@ -10,7 +10,8 @@
  *   urgence (aucun contexte de majoration), jamais le secteur.
  * - `question` : la question où amener le médecin quand la situation ne tranche rien (l'adresse, l'âge) ; sinon, la
  *   première question utile, sans réponse, que l'acte fait paraître, ou le résultat.
- * - `id` : fait le `data-ph` (`cotations_situation_<id>`) ; il ne change pas, et un `id` retiré ne se réutilise pas.
+ * - `id` : fait le `data-ph` (`cotations_situation_<id>`) et l'événement `cotations_situation` ; neutre (la valeur de
+ *   l'acte, un code ou `age-80`), jamais un mot clinique ; il ne change pas, et un `id` retiré ne se réutilise pas.
  */
 import type { Reponses } from '../../lib/cotations/types.ts';
 
@@ -26,16 +27,16 @@ export interface Situation {
 }
 
 export const SITUATIONS: Situation[] = [
-  { id: 'sortie-hopital', libelle: 'Sorti de l’hôpital il y a moins de deux mois', reponses: { actes: ['apres-hospit'] }, codes: ['GL1', 'MSH', 'MIC'] },
-  { id: 'sas-15', libelle: 'Adressé par le SAS ou le 15', reponses: {}, codes: ['SNP', 'MRT'], question: 'adresse' },
-  { id: 'quatre-vingts-ans', libelle: '80 ans et plus', reponses: {}, codes: ['MOP', 'GL1', 'GL2', 'GL3'], question: 'age', sansMesure: true },
-  { id: 'contraception', libelle: 'Moins de 26 ans : contraception, santé sexuelle ou prévention', reponses: { actes: ['ccp'] }, codes: ['CCP'], question: 'age' },
-  { id: 'rdv-prevention', libelle: 'L’âge d’un rendez-vous prévention : 18-25, 45-50, 60-65 ou 70-75 ans', reponses: { actes: ['rdv'] }, codes: ['RDV'] },
+  { id: 'apres-hospit', libelle: 'Sorti de l’hôpital il y a moins de deux mois', reponses: { actes: ['apres-hospit'] }, codes: ['GL1', 'MSH', 'MIC'] },
+  { id: 'sas', libelle: 'Adressé par le SAS ou le 15', reponses: {}, codes: ['SNP', 'MRT'], question: 'adresse' },
+  { id: 'age-80', libelle: '80 ans et plus', reponses: {}, codes: ['MOP', 'GL1', 'GL2', 'GL3'], question: 'age', sansMesure: true },
+  { id: 'ccp', libelle: 'Moins de 26 ans : contraception, santé sexuelle ou prévention', reponses: { actes: ['ccp'] }, codes: ['CCP'], question: 'age' },
+  { id: 'rdv', libelle: 'L’âge d’un rendez-vous prévention : 18-25, 45-50, 60-65 ou 70-75 ans', reponses: { actes: ['rdv'] }, codes: ['RDV'] },
   { id: 'imt', libelle: 'Première fois médecin traitant d’un patient en ALD', reponses: { actes: ['imt'] }, codes: ['IMT'], question: 'relation' },
   { id: 'dossier', libelle: 'Dossier MDPH ou APA', reponses: { actes: ['dossier'] }, codes: ['MPH', 'GL3'] },
-  { id: 'avis-ponctuel', libelle: 'Un médecin traitant te demande un avis ponctuel', reponses: { actes: ['avis-consultant'] }, codes: ['APC'], question: 'relation' },
-  { id: 'surpoids-enfant', libelle: 'Enfant de 3 à 12 ans en surpoids ou obèse', reponses: { actes: ['cso'], enfant3a12: 'oui' }, codes: ['CSO'], question: 'age' },
-  { id: 'reperage-tnd', libelle: 'Repérage d’un trouble du neuro-développement chez un enfant', reponses: { actes: ['cte'] }, codes: ['CTE'], question: 'age' },
-  { id: 'enfant-autiste', libelle: 'Consultation annuelle de suivi d’un enfant autiste', reponses: { actes: ['cse'] }, codes: ['CSE'], question: 'age' },
-  { id: 'futur-coparent', libelle: 'Examen médical d’un futur coparent', reponses: { actes: ['epg'] }, codes: ['EPG'] },
+  { id: 'apc', libelle: 'Un médecin traitant te demande un avis ponctuel', reponses: { actes: ['avis-consultant'] }, codes: ['APC'], question: 'relation' },
+  { id: 'cso', libelle: 'Enfant de 3 à 12 ans en surpoids ou obèse', reponses: { actes: ['cso'], enfant3a12: 'oui' }, codes: ['CSO'], question: 'age' },
+  { id: 'cte', libelle: 'Repérage d’un trouble du neuro-développement chez un enfant', reponses: { actes: ['cte'] }, codes: ['CTE'], question: 'age' },
+  { id: 'cse', libelle: 'Consultation annuelle de suivi d’un enfant autiste', reponses: { actes: ['cse'] }, codes: ['CSE'], question: 'age' },
+  { id: 'epg', libelle: 'Examen médical d’un futur coparent', reponses: { actes: ['epg'] }, codes: ['EPG'] },
 ];

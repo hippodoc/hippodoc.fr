@@ -17,8 +17,9 @@ export function situationsDeLaBase<S extends Situation>(base: Pick<BaseIlot, 'co
 }
 
 /**
- * Les réponses après un appui : celles du médecin gardées, les actes de la situation ajoutés à ceux cochés (rien ne
- * se décoche), ses autres réponses posées. Les réponses d'avant ne sont pas modifiées.
+ * Les réponses après un appui : les actes de la situation ajoutés à ceux cochés (rien ne se décoche) ; ses autres
+ * réponses posées, et elles remplacent celle que le médecin aurait déjà donnée à la même question (« de 3 à 12 ans »
+ * de la CSO) ; toutes les autres réponses du médecin gardées. Les réponses d'avant ne sont pas modifiées.
  */
 export function avecLaSituation(reponses: Reponses, s: Pick<Situation, 'reponses'>): Reponses {
   const r: Reponses = { ...reponses };
@@ -65,4 +66,12 @@ export function questionDeLaSituation(base: BaseIlot, reponses: Reponses, s: Pic
     const i = ordre.indexOf(id);
     return i > debut && (fin < 0 || i < fin) && reponses[id] === undefined;
   }) ?? null;
+}
+
+/**
+ * Le saut en attente (une situation choisie, qui attend le calcul pour amener le médecin à sa question) après un
+ * événement de l'îlot : une réponse du médecin l'annule (le focus ne saute jamais en retard), une situation le pose.
+ */
+export function sautApresReponse<T>(enAttente: T | null, evenement: 'reponse' | 'situation'): T | null {
+  return evenement === 'reponse' ? null : enAttente;
 }

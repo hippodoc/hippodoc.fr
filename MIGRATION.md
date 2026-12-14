@@ -18410,8 +18410,10 @@ titre « Les situations à repérer », pli « Voir les {n} situations », et do
 11. « Consultation annuelle de suivi d'un enfant autiste » (coche la CSE ; amène à l'âge) ;
 12. « Examen médical d'un futur coparent » (coche l'EPG ; amène au résultat).
 
-Écartée pour tenir à douze : l'ASE (bilan à l'entrée d'un mineur dans la protection de l'enfance, une consultation
-prévue, pas oubliée ; elle reste dans « Un autre acte »). L'adressage par le SAS et par le 15 ne font qu'une entrée.
+**Décision du propriétaire, en attente** : l'ASE (bilan à l'entrée d'un mineur dans la protection de l'enfance) n'est
+pas dans la liste, seulement pour tenir à douze entrées. L'EPG (futur coparent) et l'ASE sont toutes deux des
+consultations prévues plutôt qu'oubliées : le propriétaire peut échanger l'une contre l'autre (une ligne de
+`situations.ts`). L'ASE reste dans « Un autre acte ». L'adressage par le SAS et par le 15 ne font qu'une entrée.
 
 - **Règles** (`src/lib/cotations/situations.ts`, essai `situations.test.ts`) : une situation ne s'affiche que si ses
   codes sont dans la base ; ses libellés passent `MOTS_INTERDITS` ; un appui garde les réponses du médecin, ajoute
@@ -18424,8 +18426,17 @@ prévue, pas oubliée ; elle reste dans « Un autre acte »). L'adressage par le
   à 390 × 844, bannière à 704) ; à partir de 960 px, le titre et la grille ouverte (`::details-content`, sous
   `@supports` ; sans lui, le pli reste). Boutons en grille à parts égales (1 à 4 colonnes), espacements de la loupe,
   pas de jaune. Tout le texte est dans le HTML du build.
-- **Mesure** : `data-ph="cotations_situation_<id>"` (autocapture, sans texte : racine `ph-sensitive`) et
-  `cotations_situations_pli` ; « 80 ans et plus » porte `ph-no-capture` : son appui dirait l'âge du patient.
+- **Mesure** (ronde 1) : identifiants neutres, la valeur de l'acte ou un code, aucun mot clinique : `apres-hospit`,
+  `sas`, `age-80`, `ccp`, `rdv`, `imt`, `dossier`, `apc`, `cso`, `cte`, `cse`, `epg`. Séries : `data-ph` par
+  situation (`cotations_situation_<id>`, autocapture sans texte : racine `ph-sensitive`), `cotations_situations_pli`,
+  l'événement `cotations_situation` ({ situation: id }) à chaque appui, et `cotations_acte` ({ acte }) pour l'acte que
+  la situation coche, comme une case cochée à la main (la série des actes ne sous-compte pas). `age-80` porte
+  `ph-no-capture` (son appui dirait l'âge ; son événement ne porte que l'identifiant).
+- **Ronde 1 de relecture** : les libellés perdaient leurs espaces (« 80 anset plus ») : texte et `.nb` posés à même le
+  bouton `flex` y faisaient des colonnes ; le libellé passe par `TexteNoue`, dans une seule enveloppe. `nouerUnites`
+  tient désormais une tranche (« 18-25 », « 70-75 ans ») sur une ligne, ici et dans les textes de la base. Un appui
+  remplace, pour les questions qu'il fixe, la réponse déjà donnée (« de 3 à 12 ans ») ; une réponse du médecin annule un
+  saut de focus encore en attente.
 - **Vérifié** : `npm run test:cotations` ; build et `verify-site.mjs` ; seules les sept pages des cotations et leur
   feuille changent, feuille commune inchangée ; CLS 0 de 320 à 1 440 px (Chromium) ; loupe 0 écart (boutons et
   pli mesurés) ; WebKitGTK de 320 à 1 600 px ; Lighthouse téléphone moyeu 97–98, ECG 100.

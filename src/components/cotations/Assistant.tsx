@@ -51,7 +51,7 @@ import { Resultat, useCopie } from './Resultat';
 import { BarreResultat } from './BarreResultat';
 import { Situations } from './Situations';
 import { SITUATIONS, type Situation } from '@/data/cotations/situations';
-import { avecLaSituation, questionDeLaSituation, situationsDeLaBase } from '@/lib/cotations/situations';
+import { avecLaSituation, questionDeLaSituation, sautApresReponse, situationsDeLaBase } from '@/lib/cotations/situations';
 import { TexteNoue } from './TexteNoue';
 
 /** La base de l'îlot (sans les relevés, chargés à la demande). Le moteur ne lit jamais `releves`. */
@@ -228,6 +228,8 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     premierAppui();
     // Un onglet resté ouvert : l'horloge se relit avant la réponse (plan 3, tâche 1).
     const reponses = relireHorloge();
+    // Une réponse annule le saut d'une situation encore en attente : le focus ne saute jamais en retard.
+    situationChoisie.current = sautApresReponse(situationChoisie.current, 'reponse');
     if (id === 'jour') jourDonne.current = true;
     if (id === 'heure') heureRepondueA.current = v === undefined ? null : Date.now();
     // Le jour (ou la date) répondu ici n'est plus celui du lien.
@@ -265,8 +267,14 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   // la question suivante ou le résultat (effet plus bas).
   const choisirSituation = (s: Situation) => {
     premierAppui();
-    setReponses(avecLaSituation(relireHorloge(), s));
-    situationChoisie.current = s;
+    const avant = relireHorloge();
+    const apres = avecLaSituation(avant, s);
+    setReponses(apres);
+    situationChoisie.current = sautApresReponse(s, 'situation');
+    trackEvent('cotations_situation', { situation: s.id });
+    // L'acte coché par la situation compte comme celui coché à la main (série `cotations_acte`).
+    const deja = Array.isArray(avant.actes) ? avant.actes : [];
+    for (const acte of Array.isArray(apres.actes) ? apres.actes : []) if (!deja.includes(acte)) trackEvent('cotations_acte', { acte });
   };
 
   const copier: typeof copierTexte = (texte, cle, portee) => {

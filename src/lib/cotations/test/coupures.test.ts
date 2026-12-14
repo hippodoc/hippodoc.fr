@@ -21,6 +21,8 @@ test('nouerUnites : un nombre et son unité, un « ? » qui suit l’unité, dan
   assert.equal(nouerUnites('dans les 48 heures, 81 ans, 3 cm, 53,00 €, 100 %, le 1er janvier'),
     'dans les <span class="nb">48 heures</span>, <span class="nb">81 ans</span>, <span class="nb">3 cm</span>, <span class="nb">53,00 €</span>, <span class="nb">100 %</span>, le <span class="nb">1er janvier</span>');
   assert.equal(nouerUnites('2 hommes, 10 ha, G2 h'), '2 hommes, 10 ha, G2 h', 'un mot qui commence par une unité, un code');
+  // Une tranche ne se coupe pas au trait d'union, avec ou sans « ans » (plan 3, tâche 3, ronde 1).
+  assert.equal(nouerUnites('18-25, 45-50 ou 70-75 ans'), '<span class="nb">18-25</span>, <span class="nb">45-50</span> ou <span class="nb">70-75 ans</span>');
   assert.equal(nouerUnites('<a title="6 h">6 h</a>'), '<a title="6 h"><span class="nb">6 h</span></a>', 'les balises restent telles quelles');
 });
 
@@ -39,4 +41,9 @@ test('texteNoue : sur chaque texte de la base que l’îlot affiche, aucun carac
     if (html !== t) noues++;
   }
   assert.ok(noues > 300, `${noues} textes noués`);
+});
+
+test('texteNoue : un `.nb` n’en contient pas d’autre (« 26 ans : » d’un seul tenant)', () => {
+  assert.equal(texteNoue('Moins de 26 ans : contraception'), 'Moins de <span class="nb">26 ans :</span> contraception');
+  for (const t of MOTEUR.regles.map((r) => r.raison)) assert.ok(!/<span class="nb">[^<]*<span/.test(texteNoue(t)), t);
 });

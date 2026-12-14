@@ -9,7 +9,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { SITUATIONS } from '../../../data/cotations/situations.ts';
 import { PAGES_ACTES } from '../../../data/cotations/pages.ts';
-import { avecLaSituation, questionDeLaSituation, situationsDeLaBase, situationsPourLaPage } from '../situations.ts';
+import { avecLaSituation, questionDeLaSituation, sautApresReponse, situationsDeLaBase, situationsPourLaPage } from '../situations.ts';
+import { texteNoue } from '../coupures.ts';
 import { coter, questionsUtiles } from '../moteur.ts';
 import { presenter } from '../presentation.ts';
 import { datesDesTirages } from './controles.ts';
@@ -18,11 +19,13 @@ import type { Base, Reponses } from '../types.ts';
 
 const MOTEUR: Base = JSON.parse(readFileSync('src/data/cotations/moteur.json', 'utf8'));
 const DATES = [...datesDesTirages(MOTEUR).dates, '2026-12-14', '2027-03-01'];
-const CONTEXTE_DE_MAJORATION = ['lieu', 'rangDomicile', 'jour', 'heure', 'garde', 'adresse', 'tcRegulee', 'sas24h', 'urgence', 'justifiee', 'mu', 'appel19h7h',
+const CONTEXTE_DE_MAJORATION = ['age', 'relation', 'lieu', 'rangDomicile', 'jour', 'heure', 'garde', 'adresse', 'tcRegulee', 'sas24h', 'urgence', 'justifiee', 'mu', 'appel19h7h',
   'choixMajoration', 'secteur', 'territoire', 'dateActe', 'zoneMontagne', 'memeAgglomeration', 'distanceAller'];
 
-test('les situations : de 8 à 12, identifiants uniques, libellés courts, aucun mot interdit, aucun montant', () => {
+test('les situations : de 8 à 12, identifiants uniques et neutres (valeur de l’acte ou code), libellés courts, aucun mot interdit, aucun montant', () => {
   assert.ok(SITUATIONS.length >= 8 && SITUATIONS.length <= 12, String(SITUATIONS.length));
+  // Les identifiants font le data-ph et l'événement : aucun mot clinique, seulement la valeur de l'acte ou un code.
+  assert.deepEqual(SITUATIONS.map((s) => s.id), ['apres-hospit', 'sas', 'age-80', 'ccp', 'rdv', 'imt', 'dossier', 'apc', 'cso', 'cte', 'cse', 'epg']);
   assert.equal(new Set(SITUATIONS.map((s) => s.id)).size, SITUATIONS.length);
   for (const s of SITUATIONS) {
     assert.match(s.id, /^[a-z0-9-]+$/);
@@ -43,7 +46,7 @@ test('tirées de la base : toutes leurs réponses et leurs codes y sont ; une si
     if (s.question) assert.ok(MOTEUR.questions.some((q) => q.id === s.question), `${s.id} : ${s.question}`);
   }
   const sansCso: Base = { ...MOTEUR, codes: MOTEUR.codes.filter((c) => c.code !== 'CSO') };
-  assert.ok(!situationsDeLaBase(sansCso, SITUATIONS).some((s) => s.id === 'surpoids-enfant'));
+  assert.ok(!situationsDeLaBase(sansCso, SITUATIONS).some((s) => s.id === 'cso'));
   assert.deepEqual(situationsDeLaBase({ ...MOTEUR, codes: [] }, SITUATIONS), []);
 });
 
@@ -53,10 +56,10 @@ test('un appui ne fixe aucun contexte de majoration : ni lieu, ni jour, ni heure
 
 test('un appui garde les réponses du médecin et ajoute l’acte sans retirer les autres', () => {
   const avant: Reponses = { dateActe: '2026-12-14', lieu: 'cabinet', age: '0-5', actes: ['ecg'] };
-  const apres = avecLaSituation(avant, SITUATIONS.find((s) => s.id === 'surpoids-enfant')!);
+  const apres = avecLaSituation(avant, SITUATIONS.find((s) => s.id === 'cso')!);
   assert.deepEqual(apres, { dateActe: '2026-12-14', lieu: 'cabinet', age: '0-5', actes: ['ecg', 'cso'], enfant3a12: 'oui' });
   assert.deepEqual(avant.actes, ['ecg']);
-  assert.deepEqual(avecLaSituation({ actes: ['cso'] }, SITUATIONS.find((s) => s.id === 'surpoids-enfant')!).actes, ['cso']);
+  assert.deepEqual(avecLaSituation({ actes: ['cso'] }, SITUATIONS.find((s) => s.id === 'cso')!).actes, ['cso']);
 });
 
 test('chaque situation, sur le moyeu, à chaque date des périodes de la base : une cotation ou une réponse à compléter, jamais un hors champ', () => {
@@ -81,19 +84,19 @@ test('les pages d’actes ne montrent que les situations qui vont avec leur acte
     for (const s of montrees) assert.ok(Object.keys(s.reponses).length === 0 || !Object.entries(s.reponses).every(([k, v]) => JSON.stringify([v].flat().filter((x) => ![p.preRempli[k]].flat().includes(x))) === '[]'), `${p.slug} ${s.id}`);
   }
   const domicile = situationsPourLaPage(MOTEUR, SITUATIONS, { lieu: 'domicile' }, '2026-12-14').map((s) => s.id);
-  for (const id of ['rdv-prevention', 'futur-coparent', 'surpoids-enfant', 'avis-ponctuel']) assert.ok(!domicile.includes(id), id);
-  assert.ok(domicile.includes('sortie-hopital'));
+  for (const id of ['rdv', 'epg', 'cso', 'apc']) assert.ok(!domicile.includes(id), id);
+  assert.ok(domicile.includes('apres-hospit'));
   assert.deepEqual(situationsPourLaPage(MOTEUR, SITUATIONS, undefined, '2026-12-14').map((s) => s.id), SITUATIONS.map((s) => s.id));
 });
 
 test('après un appui, la question où amener le médecin : celle de la situation, sinon la première que l’acte fait paraître sans réponse, sinon le résultat', () => {
   const q = (id: string) => questionDeLaSituation(MOTEUR, avecLaSituation({ dateActe: '2026-12-14' }, SITUATIONS.find((s) => s.id === id)!), SITUATIONS.find((s) => s.id === id)!);
-  assert.equal(q('sas-15'), 'adresse');
-  assert.equal(q('quatre-vingts-ans'), 'age');
-  assert.equal(q('sortie-hopital'), 'hospitDelai');
-  assert.equal(q('rdv-prevention'), 'rdvTranche');
+  assert.equal(q('sas'), 'adresse');
+  assert.equal(q('age-80'), 'age');
+  assert.equal(q('apres-hospit'), 'hospitDelai');
+  assert.equal(q('rdv'), 'rdvTranche');
   assert.equal(q('dossier'), 'dossier');
-  assert.equal(q('avis-ponctuel'), 'relation');
+  assert.equal(q('apc'), 'relation');
   for (const s of SITUATIONS) {
     const r = avecLaSituation({ dateActe: '2026-12-14' }, s);
     const cible = questionDeLaSituation(MOTEUR, r, s);
@@ -109,5 +112,21 @@ test('le HTML du build porte la liste (texte lu des robots, pli fermé compris) 
     assert.ok(html.includes(`data-ph="cotations_situation_${s.id}"`), s.id);
   }
   // L'âge ne part pas : la situation qui le dit est hors de l'autocapture.
-  assert.match(html, /class="co-situation ph-no-capture"[^>]*data-ph="cotations_situation_quatre-vingts-ans"/);
+  assert.match(html, /class="co-situation ph-no-capture"[^>]*data-ph="cotations_situation_age-80"/);
+});
+
+test('les libellés noués au rendu : une tranche (« 18-25 », « 70-75 ans ») et un nombre et son unité ne se coupent pas, sans un caractère changé', () => {
+  for (const t of SITUATIONS.map((x) => x.libelle)) {
+    const html = texteNoue(t);
+    assert.equal(html.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), t);
+    const hors = html.replace(/<span class="(?:nb|num)">[^<]*<\/span>/g, '§');
+    assert.ok(!/\d+-\d+|\d+ ans/.test(hors), `${t}\n${hors}`);
+  }
+  assert.match(texteNoue(SITUATIONS.find((x) => x.id === 'rdv')!.libelle), /<span class="nb">18-25,?<\/span>.*<span class="nb">70-75 ans<\/span>/);
+});
+
+test('l’horloge de l’îlot et la situation choisie : toute réponse annule le saut en attente', () => {
+  assert.equal(sautApresReponse({ id: 'rdv' }, 'reponse'), null);
+  assert.deepEqual(sautApresReponse({ id: 'rdv' }, 'situation'), { id: 'rdv' });
+  assert.equal(sautApresReponse(null, 'situation'), null);
 });

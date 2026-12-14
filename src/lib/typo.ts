@@ -55,7 +55,7 @@ export const echapper = (texte: string) =>
  * balises sont laissées telles quelles. À appliquer à du texte échappé, avant `nouer`.
  */
 const UNITES =
-  /(?<![\p{L}\p{N}])(?:\d+(?:,\d+)?|1er) (?:h(?: \d{2}(?![\p{L}\p{N}]))?|heures?|ans?|jours?|mois|semaines?|minutes?|min|km|cm|lignes|paquets|%|€|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)(?![\p{L}\p{N}])(?: [?!:;»](?=\s|$))?/gu;
+  /(?<![\p{L}\p{N}])(?:\d+-\d+(?: ans)?|(?:\d+(?:,\d+)?|1er) (?:h(?: \d{2}(?![\p{L}\p{N}]))?|heures?|ans?|jours?|mois|semaines?|minutes?|min|km|cm|lignes|paquets|%|€|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre))(?![\p{L}\p{N}])(?: [?!:;»](?=\s|$))?/gu;
 export const nouerUnites = (html: string) =>
   html
     .split(/(<[^>]+>)/)
