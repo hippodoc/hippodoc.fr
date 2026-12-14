@@ -3,9 +3,18 @@
  * Conception : docs/superpowers/specs/2026-12-07-cotations-design.md (§ 6, « L'assistant ») ; plan :
  * docs/superpowers/plans/2026-12-13-cotations-assistant.md (tâche 5).
  *
- * L'îlot ne fait que dessiner et écouter : le moteur (`coter`, `questionsUtiles`) cote, `presenter` dit
- * quoi afficher, `etat.ts`, `dates.ts` et `assistant.ts` font le reste, sans DOM ni horloge. Ici seulement :
- * l'heure et la date du jour, le lien reçu, `localStorage`, le presse-papiers, PostHog.
+ * L'îlot ne fait que dessiner et écouter. Depuis le 14 décembre 2026 (MIGRATION.md § 9.iy, « le calcul passe au
+ * serveur »), le moteur ne tourne plus dans le navigateur : la base sourcée (règles, conditions, relevés) ne se
+ * télécharge plus. L'îlot reçoit de la base ses questions, ses codes et leurs libellés (`virtual:cotations/ilot`,
+ * src/lib/cotations/ilot.ts) ; le calcul (questions à afficher, résultat prêt à afficher, question où amener le médecin
+ * après une situation) vient de la fonction `/api/cotations/coter` (src/lib/cotations/serveur.ts), 150 ms après le
+ * dernier appui, la demande d'avant annulée ; le premier, celui des réponses du build, est fait au rendu du build
+ * (`virtual:cotations/premier-calcul`, sur la base côté serveur) et écrit dans un <script type="application/json"> de
+ * l'îlot, que l'hydratation relit (jamais dans les propriétés : un attribut, où l'autocapture lirait ses montants) ;
+ * rien ne bouge à l'hydratation. Entre deux, l'ancien résultat reste, marqué « mise à jour… »
+ * (rien ne bouge non plus) ; sans le serveur, la zone du résultat le dit et propose de réessayer, jamais un calcul local.
+ * `etat.ts`, `dates.ts` et `assistant.ts` font le reste, sans DOM ni horloge. Ici seulement : l'heure et la date du jour,
+ * le lien reçu, `localStorage`, le presse-papiers, le réseau, PostHog.
  *
  * - Rendu du build : la date de la page (`dateDuRendu`), les réponses par défaut (ou celles de la page
  *   d'acte), donc G et son montant ; au montage, la date du jour, le jour tiré de la date, le secteur
@@ -40,28 +49,32 @@
  *   racine porte `ph-sensitive` (aucun texte de l'îlot ne part par l'autocapture), les choix
  *   `ph-no-capture` (Questions.tsx).
  */
-import { useCallback, useDeferredValue, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import moteurJson from '@/data/cotations/moteur.json';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import ILOT from 'virtual:cotations/ilot';
+import premierCalcul from 'virtual:cotations/premier-calcul';
+import aideMemoire from 'virtual:cotations/aide-memoire';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { coter, questionsUtiles, Q_SECTEUR } from '@/lib/cotations/moteur';
-import { presenter } from '@/lib/cotations/presentation';
+import { Q_SECTEUR } from '@/lib/cotations/moteur';
+import type { Calcul } from '@/lib/cotations/calcul';
+import { cleDesReponses, DELAI_DU_CALCUL, demanderLeCalcul, PanneDuCalcul, MESSAGES_DE_PANNE } from '@/lib/cotations/client';
 import { lienDuCas, patientSuivant, SECTEUR_RETENU } from '@/lib/cotations/etat';
 import { natureDu, signalDuJour, signalDuJourDuLien, signauxDeDate } from '@/lib/cotations/dates';
 import {
-  avecDate, contexteMesure, groupesDeQuestions, horlogeRelue, lienSansDate, NOUVELLE_JOURNEE, reponsesAuMontage, suggestionDeNuit, suggestionDuJour,
+  avecDate, contexteMesure, groupesDeQuestions, horlogeRelue, lienSansDate, NOUVELLE_JOURNEE, reponsesAuMontage, reponsesDuRendu, suggestionDeNuit, suggestionDuJour,
 } from '@/lib/cotations/assistant';
 import { trackEvent } from '@/lib/analytics';
-import type { Base, Question as Q, Reponses, Valeur } from '@/lib/cotations/types';
+import type { Question as Q, Reponses, Valeur } from '@/lib/cotations/types';
 import { Question } from './Questions';
 import { Actes } from './Actes';
 import { Resultat, useCopie } from './Resultat';
 import { BarreResultat } from './BarreResultat';
-import { Situations } from './Situations';
+import { AideMemoire } from './AideMemoire';
 import { RechercheRapide } from './RechercheRapide';
 import type { Trouve } from '@/lib/cotations/recherche';
 import { SITUATIONS, type Situation } from '@/data/cotations/situations';
-import { avecLaSituation, evenementsDeLaSituation, questionDeLaSituation, sautApresReponse, situationsDeLaBase } from '@/lib/cotations/situations';
-import { codesDesActes } from '@/lib/cotations/recherche';
+import { avecLaSituation, evenementsDeLaSituation, sautApresReponse, situationsDeLaBase } from '@/lib/cotations/situations';
+import { avecLaLigne, evenementsDeLaLigne, sansLaLigne, type AideMemoire as DonneesDeLAideMemoire, type LigneIlot } from '@/lib/cotations/aide-memoire';
+import { TEXTES_AIDE_MEMOIRE } from '@/data/cotations/aide-memoire';
 import {
   avecLeCas, avecLesReponsesDonnees, CAS_FREQUENTS, casDe, libelleDuCas, lireLesCas, premiereEffaceeDuContexte, QUESTIONS_REPLIEES, reponsesDuCas, resumeDuContexte, secteurEnClair,
   type CasFrequent,
@@ -71,8 +84,49 @@ import { TexteNoue } from './TexteNoue';
 import { LigneDuContexte, type SuggestionDeLaLigne } from './Contexte';
 import { CasFrequents } from './CasFrequents';
 
-/** La base de l'îlot (sans les relevés, chargés à la demande). Le moteur ne lit jamais `releves`. */
-const BASE = moteurJson as unknown as Base;
+/** Ce que l'îlot a de la base : questions, codes et libellés, codes de chaque acte, dates des valeurs annoncées. */
+const BASE = ILOT;
+
+/** Un calcul reçu (ou celui du build), avec les réponses et la situation pour lesquelles il a été fait. */
+interface CalculRecu extends Calcul {
+  pour: Reponses;
+  cle: string;
+  situation: Situation | null;
+  /** La ligne de l'aide-mémoire dont le calcul a dit la question qui reste. */
+  memo: LigneIlot | null;
+}
+
+/** Le calcul du build, tel que l'hydratation le relit dans la page ; à défaut (page sans lui), un calcul à refaire. */
+function calculDuBuild(id: string): Calcul | null {
+  const el = typeof document === 'undefined' ? null : document.getElementById(id);
+  if (!el?.textContent) return null;
+  try {
+    return JSON.parse(el.textContent) as Calcul;
+  } catch {
+    return null;
+  }
+}
+
+/** Un calcul en JSON, prêt à poser dans un <script> : `<` échappé (jamais une balise fermante dans le texte). */
+const enJson = (c: unknown) => JSON.stringify(c).replace(/</g, '\\u003c');
+
+/** L'aide-mémoire du build, relu dans la page à l'hydratation (le module ne le donne qu'au rendu du build). */
+function aideMemoireDuBuild(id: string): DonneesDeLAideMemoire {
+  const el = typeof document === 'undefined' ? null : document.getElementById(id);
+  if (!el?.textContent) return [];
+  try {
+    return JSON.parse(el.textContent) as DonneesDeLAideMemoire;
+  } catch {
+    return [];
+  }
+}
+
+/** Ce que la demande dit d'une situation : où amener le médecin ensuite (le serveur le calcule avec les règles). */
+const situationDemandee = (s: Situation) => ({
+  codes: s.codes,
+  ...(s.question ? { question: s.question } : {}),
+  ...(Array.isArray(s.reponses.actes) ? { actes: s.reponses.actes } : {}),
+});
 
 const CONTEXTE_MESURE = ['lieu', 'jour', 'heure', 'garde'];
 
@@ -95,13 +149,6 @@ const premierControle = (el: HTMLElement) => el.querySelector<HTMLElement>('inpu
 /** La date locale du jour, « AAAA-MM-JJ ». */
 const isoLocal = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-/** Les réponses du rendu du build : celles de la page d'acte et la date de la page ; rien de l'horloge. */
-function reponsesDuRendu(preRempli: Reponses | undefined, dateDuRendu: string): Reponses {
-  const r: Reponses = { ...(preRempli ?? {}) };
-  if (typeof r.dateActe !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(r.dateActe)) r.dateActe = dateDuRendu;
-  return r;
-}
-
 export interface PropsAssistant {
   /** Les réponses d'une page d'acte, appliquées avant le premier rendu. */
   preRempli?: Reponses;
@@ -111,17 +158,47 @@ export interface PropsAssistant {
   pageActe?: string;
   /** La date de la construction de la page (« AAAA-MM-JJ ») : celle du rendu du build. */
   dateDuRendu: string;
-  /**
-   * Les situations à repérer de la page (identifiants), choisies au build par `situationsPourLaPage` (page d'acte) ;
-   * absent : toutes celles de la base (le moyeu).
-   */
-  situations?: string[];
+  /** La date de la dernière vérification de la base (« AAAA-MM-JJ »). */
+  verifieLe: string;
 }
 
-export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDuRendu, situations: situationsDeLaPage }: PropsAssistant) {
+export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDuRendu, verifieLe }: PropsAssistant) {
   const nom = useId();
   const idTitre = `${nom}-resultat`;
+  const idDuCalcul = `${nom}-calcul`;
+  const idDeLAideMemoire = `${nom}-memo-donnees`;
   const [reponses, setReponses] = useState<Reponses>(() => reponsesDuRendu(preRempli, dateDuRendu));
+  // Le premier calcul : fait au rendu du build (côté serveur), relu dans la page à l'hydratation ; il reste écrit tel
+  // quel dans le <script> de l'îlot (rien ne change dans le HTML hydraté).
+  const [duBuild] = useState<{ calcul: Calcul | null; json: string }>(() => {
+    const c = (premierCalcul(reponsesDuRendu(preRempli, dateDuRendu)) as Calcul | null) ?? calculDuBuild(idDuCalcul);
+    return { calcul: c, json: c ? enJson(c) : '' };
+  });
+  const [calcul, setCalcul] = useState<CalculRecu>(() => {
+    const pour = reponsesDuRendu(preRempli, dateDuRendu);
+    // Sans calcul du build (la page ne l'a pas), un calcul vide qui se refait aussitôt (clé qui ne va à rien).
+    const c = duBuild.calcul ?? { utiles: [], affichage: { etat: 'a-completer', lignes: [], total: 0, nePasAjouter: [], rappels: [], questions: [], alternatives: [], manque: [], annonce: '', texteCopie: '' } };
+    return { ...c, pour, cle: duBuild.calcul ? cleDesReponses(pour) : '', situation: null, memo: null };
+  });
+  // L'aide-mémoire (§ 9.iy) : calculé au rendu du build (côté serveur), écrit dans la page, relu à l'hydratation.
+  const [memoDuBuild] = useState<{ donnees: DonneesDeLAideMemoire; json: string }>(() => {
+    const d = aideMemoire(dateDuRendu, preRempli) ?? aideMemoireDuBuild(idDeLAideMemoire);
+    return { donnees: d, json: d.length > 0 ? enJson(d) : '' };
+  });
+  /** La dernière ligne ajoutée depuis l'aide-mémoire : chaque calcul dit la question qui lui reste (`restes`). */
+  const [memo, setMemo] = useState<LigneIlot | null>(null);
+  const [restes, setRestes] = useState<Record<string, string | null>>({});
+  /** La situation choisie (situation, acte cherché, cas fréquent), en attente du calcul qui dit où amener le médecin. */
+  const [situationEnAttente, setSituationEnAttente] = useState<Situation | null>(null);
+  /** Le calcul ne vient pas (réseau, serveur, limite) : le message, dit dans la zone du résultat. */
+  const [panne, setPanne] = useState<string | null>(null);
+  /** « Réessayer » : un nouvel essai, mêmes réponses. */
+  const [essai, setEssai] = useState(0);
+  /**
+   * Le lien reçu attend son premier calcul : l'hôte garde `data-lien` (posé par le script de la page), qui masque
+   * questions et résultat sous « Lecture de ton lien… » (cotations.css) ; retiré quand le calcul arrive ou ne vient pas.
+   */
+  const [lectureDuLien, setLectureDuLien] = useState(false);
   const [monte, setMonte] = useState(false);
   const [aujourdhui, setAujourdhui] = useState(dateDuRendu);
   const [maintenant, setMaintenant] = useState({ heures: 12, minutes: 0 });
@@ -147,13 +224,8 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   const avantAnnonce = useRef('');
   const colonneResultat = useRef<HTMLDivElement>(null);
   const racine = useRef<HTMLDivElement>(null);
-  /** La situation choisie, en attente du calcul pour amener le médecin à la question suivante ou au résultat. */
-  const situationChoisie = useRef<Situation | null>(null);
-  // Les situations à repérer (plan 3, tâche 3) : celles de la base, et sur une page d'acte celles que le build a gardées.
-  const situations = useMemo(() => {
-    const deLaBase = situationsDeLaBase(BASE, SITUATIONS);
-    return situationsDeLaPage ? deLaBase.filter((s) => situationsDeLaPage.includes(s.id)) : deLaBase;
-  }, [situationsDeLaPage]);
+  // Les situations (plan 3, tâche 3) : celles de la base, pour la recherche rapide du moyeu.
+  const situations = useMemo(() => situationsDeLaBase(BASE, SITUATIONS), []);
 
   // Le montage : l'horloge, l'appareil et l'adresse entrent ici, jamais au rendu.
   useEffect(() => {
@@ -170,6 +242,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     jourDonne.current = m.jourDonne;
     heureRepondueA.current = m.reponses.heure === undefined ? null : d.getTime();
     setLienSansSaDate(lienSansDate(BASE, lien));
+    if (lien && cleDesReponses(m.reponses) !== cleDesReponses(reponsesDuRendu(preRempli, dateDuRendu))) setLectureDuLien(true);
     setReponses(m.reponses);
     aujourdhuiLu.current = isoLocal(d);
     setAujourdhui(isoLocal(d));
@@ -189,14 +262,73 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Le calcul suit les réponses d'un temps (`useDeferredValue`) : l'appui se dessine d'abord (le choix
-  // coché), le moteur ensuite (questions utiles, cotation). Un appui reste sous 200 ms au doigt sur un
-  // téléphone lent (mesure de la tâche 5) ; les contrôles lisent `reponses`, le reste `calculees`.
-  const calculees = useDeferredValue(reponses);
+  // Le calcul suit les réponses (§ 9.iy) : l'appui se dessine d'abord (le choix coché), le calcul vient du serveur
+  // ensuite (questions utiles, cotation). Les contrôles lisent `reponses`, le reste le dernier calcul reçu (`calculees` :
+  // les réponses pour lesquelles il a été fait).
   const reponsesActuelles = useRef(reponses);
   reponsesActuelles.current = reponses;
-  const utiles = useMemo(() => questionsUtiles(BASE, calculees), [calculees]);
-  const affichage = useMemo(() => presenter(BASE, coter(BASE, calculees)), [calculees]);
+  const cle = useMemo(() => cleDesReponses(reponses), [reponses]);
+  const calculees = calcul.pour;
+  const aJour = calcul.cle === cle && (situationEnAttente === null || calcul.situation === situationEnAttente) && calcul.memo === memo;
+  const enCours = !aJour;
+  const parId = useMemo(() => new Map(BASE.questions.map((q) => [q.id, q])), []);
+  const utiles = useMemo(() => calcul.utiles.map((id) => parId.get(id)).filter((q): q is Q => q !== undefined), [calcul.utiles, parId]);
+  const affichage = calcul.affichage;
+
+  // La demande au serveur : 150 ms après le dernier appui, la précédente annulée ; un essai de plus après une panne du
+  // réseau (client.ts). Jamais de calcul local : sans réponse, la zone du résultat le dit (`panne`).
+  useEffect(() => {
+    if (aJour) return;
+    const pour = reponsesActuelles.current;
+    const cleDemandee = cleDesReponses(pour);
+    const situation = situationEnAttente;
+    // La ligne de l'aide-mémoire, tant qu'elle est la dernière ajoutée : le serveur dit la question qui lui reste.
+    const ligne = memo;
+    const demande = situation ? situationDemandee(situation) : ligne ? ligne.demande : null;
+    const ctrl = new AbortController();
+    const t = window.setTimeout(() => {
+      demanderLeCalcul({ reponses: pour, ...(demande ? { situation: demande } : {}) }, ctrl.signal).then(
+        (c) => {
+          if (ctrl.signal.aborted) return;
+          setCalcul({
+            utiles: c.utiles,
+            affichage: c.affichage,
+            ...(c.questionVisee === undefined ? {} : { questionVisee: c.questionVisee }),
+            ...(c.aVerifierOuvert ? { aVerifierOuvert: c.aVerifierOuvert } : {}),
+            pour,
+            cle: cleDemandee,
+            situation,
+            memo: ligne,
+          });
+          if (ligne && !situation) setRestes((r) => ({ ...r, [ligne.id]: c.questionVisee ?? null }));
+          setPanne(null);
+          setLectureDuLien(false);
+        },
+        (e: unknown) => {
+          if (ctrl.signal.aborted) return;
+          const cause = e instanceof PanneDuCalcul ? e.motif : 'reseau';
+          setPanne(MESSAGES_DE_PANNE[cause]);
+          setLectureDuLien(false);
+          annoncer(MESSAGES_DE_PANNE[cause]);
+          trackEvent('cotations_calcul_indisponible', { cause });
+        },
+      );
+    }, DELAI_DU_CALCUL);
+    return () => {
+      window.clearTimeout(t);
+      ctrl.abort();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cle, situationEnAttente, memo, aJour, essai]);
+  // Le lien lu (ou rien à lire) : l'hôte n'a plus à masquer questions et résultat.
+  useEffect(() => {
+    if (monte && !lectureDuLien) racine.current?.closest('[data-lien]')?.removeAttribute('data-lien');
+  }, [monte, lectureDuLien]);
+  const relancer = useCallback(() => {
+    setPanne(null);
+    setEssai((n) => n + 1);
+  }, []);
+
   const groupes = useMemo(() => groupesDeQuestions(utiles), [utiles]);
   const manque = useMemo(() => new Set(affichage.manque), [affichage]);
   const dateActe = typeof reponses.dateActe === 'string' ? reponses.dateActe : '';
@@ -246,15 +378,16 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     };
   }, [monte, relireHorloge]);
 
-  // L'annonce, 600 ms après le dernier appui : la zone `role="status"` lit la cotation, pas toute la zone.
+  // L'annonce, 600 ms après le dernier appui, une fois le calcul reçu : la zone `role="status"` lit la cotation, pas
+  // toute la zone.
   useEffect(() => {
-    if (!interagi.current) return;
+    if (!interagi.current || !aJour) return;
     const t = setTimeout(() => {
       setAnnonce(avantAnnonce.current ? `${avantAnnonce.current} ${affichage.annonce}` : affichage.annonce);
       avantAnnonce.current = '';
     }, 600);
     return () => clearTimeout(t);
-  }, [affichage, reponses]);
+  }, [affichage, reponses, aJour]);
 
   // La barre du téléphone : tant que le total (ou la phrase de l'état) n'est pas entier à l'écran, sous l'en-tête et
   // au-dessus de la barre elle-même (audit d'usage, R3 : elle partait dès que le titre « Ta cotation » paraissait).
@@ -264,7 +397,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     const o = new IntersectionObserver(([e]) => setResultatEnVue(e.isIntersecting && e.intersectionRatio > 0.99), { threshold: [0, 1], rootMargin: '-72px 0px -84px 0px' });
     o.observe(el);
     return () => o.disconnect();
-  }, [affichage.etat]);
+  }, [affichage.etat, panne]);
 
   // La bannière cookies (première visite) : la barre passe au-dessus d'elle au lieu de se cacher (R3). Sa hauteur, lue
   // ici, va dans une propriété de <html> (`--co-banniere`), que lisent la barre et le `scroll-padding-bottom` ; rien d'autre.
@@ -307,7 +440,9 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     // Un onglet resté ouvert : l'horloge se relit avant la réponse (plan 3, tâche 1).
     const reponses = relireHorloge();
     // Une réponse annule le saut d'une situation encore en attente : le focus ne saute jamais en retard.
-    situationChoisie.current = sautApresReponse(situationChoisie.current, 'reponse');
+    setSituationEnAttente((s) => sautApresReponse(s, 'reponse'));
+    // De même pour le saut de « Patient suivant » : il attendait la réponse du serveur, une réponse donnée entre-temps l'annule.
+    versLePatient.current = null;
     if (id === 'jour') jourDonne.current = true;
     if (id === 'heure') heureRepondueA.current = v === undefined ? null : Date.now();
     // Le jour (ou la date) répondu ici n'est plus celui du lien.
@@ -340,7 +475,8 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   // « Mes cas fréquents » : le cas coté (ses actes et son lieu) est gardé sur l'appareil à la copie et au patient suivant ;
   // la liste affichée ne change qu'au patient suivant (et au prochain chargement) : rien ne bouge sous les yeux.
   const garderLeCas = (afficher: boolean) => {
-    if (affichage.etat !== 'cotation') return;
+    // Seulement une cotation reçue pour ces réponses (pas l'ancienne, pendant la mise à jour).
+    if (affichage.etat !== 'cotation' || calcul.cle !== cleDesReponses(reponsesActuelles.current)) return;
     const c = casDe(BASE, reponsesActuelles.current);
     if (!c) return;
     let liste: CasFrequent[] = cas;
@@ -373,6 +509,8 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     const avant = relireHorloge();
     const apres = patientSuivant(avant);
     versLePatient.current = { question: premiereEffaceeDuContexte(BASE, avant, apres) };
+    setMemo(null);
+    setRestes({});
     setReponses(apres);
     trackEvent('cotations_patient_suivant');
   };
@@ -384,7 +522,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     const avant = relireHorloge();
     const apres = avecLaSituation(avant, s);
     setReponses(apres);
-    situationChoisie.current = sautApresReponse(s, 'situation');
+    setSituationEnAttente(sautApresReponse(s, 'situation'));
     // `cotations_situation`, puis l'acte coché par la situation comme celui coché à la main (série `cotations_acte`) ;
     // rien pour une situation `sansMesure` (elle dit l'âge du patient) : evenementsDeLaSituation, essayée.
     for (const [nom, proprietes] of evenementsDeLaSituation(avant, apres, s, estUneSituation)) trackEvent(nom, proprietes);
@@ -397,7 +535,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
       const s = situations.find((x) => x.id === t.id);
       if (s) choisirSituation(s);
     } else if (t.sorte === 'acte') {
-      choisirSituation({ id: t.id, libelle: t.libelle, reponses: { actes: [t.id] }, codes: codesDesActes(BASE)[t.id] ?? [] }, false);
+      choisirSituation({ id: t.id, libelle: t.libelle, reponses: { actes: [t.id] }, codes: BASE.codesDesActes[t.id] ?? [] }, false);
     } else if (t.sorte === 'question') {
       // Une question du contexte (« garde », « nuit », « VG ») : le focus sur elle, ouverte s'il le faut ; jamais une
       // réponse (aucune majoration ne se répond à la place du médecin).
@@ -428,10 +566,43 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   const choisirCas = (i: number) => {
     const c = cas[i];
     if (!c) return;
-    const codes = codesDesActes(BASE);
-    choisirSituation({ id: 'cas', libelle: '', reponses: reponsesDuCas(c), codes: c.actes.flatMap((a) => codes[a] ?? []) }, false);
+    choisirSituation({ id: 'cas', libelle: '', reponses: reponsesDuCas(c), codes: c.actes.flatMap((a) => BASE.codesDesActes[a] ?? []) }, false);
     trackEvent('cotations_cas_frequent', { index: i });
   };
+
+  // L'aide-mémoire (§ 9.iy) : « Ajouter » coche l'acte de la ligne (comme une situation, mêmes événements), sans mener
+  // ailleurs : la ligne passe à « Ajouté », le résultat suit, et la ligne dit la question qui reste (« Répondre »).
+  const ajouterLigne = (l: LigneIlot) => {
+    premierAppui();
+    const avant = relireHorloge();
+    const apres = avecLaLigne(avant, l);
+    setSituationEnAttente((x) => sautApresReponse(x, 'reponse'));
+    versLePatient.current = null;
+    setReponses(apres);
+    setMemo(l);
+    setRestes((r) => {
+      const { [l.id]: _, ...autres } = r;
+      return autres;
+    });
+    avantAnnonce.current = `${TEXTES_AIDE_MEMOIRE.ajoute} : ${l.libelle}.`;
+    for (const [nom, proprietes] of evenementsDeLaLigne(avant, apres, l)) trackEvent(nom, proprietes);
+  };
+  const annulerLigne = (l: LigneIlot) => {
+    premierAppui();
+    const avant = relireHorloge();
+    setSituationEnAttente((x) => sautApresReponse(x, 'reponse'));
+    versLePatient.current = null;
+    setReponses(sansLaLigne(avant, l));
+    if (memo?.id === l.id) setMemo(null);
+    avantAnnonce.current = `Retiré : ${l.libelle}.`;
+  };
+  // « Répondre » : le panneau est fermé (AideMemoire.tsx) ; le focus va à la question, jamais une réponse. Une ligne qui
+  // mène à une question émet son événement (pas « Il reste à répondre », qui suit un ajout déjà mesuré).
+  const repondreLigne = (l: LigneIlot | null, question: string) => {
+    if (l) for (const [nom, proprietes] of evenementsDeLaLigne(reponsesActuelles.current, reponsesActuelles.current, l)) trackEvent(nom, proprietes);
+    allerALaQuestion(question);
+  };
+  const memoOuvert = useCallback(() => trackEvent('cotations_memo_ouvert'), []);
 
   /** Le focus sur une question (ouverte dans le panneau du contexte s'il le faut), la page amenée jusqu'à elle. */
   const allerALaQuestion = (id: string) => {
@@ -472,23 +643,23 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   };
 
   // Après une situation, quand le calcul a suivi : la question où l'amener (focus, la page défile jusqu'à elle), ou le
-  // résultat (« Détail »).
+  // résultat (« Détail »). La question vient du serveur (`questionVisee` : il lit les règles des codes de la situation).
   useEffect(() => {
-    const s = situationChoisie.current;
-    if (!s || calculees !== reponsesActuelles.current) return;
-    situationChoisie.current = null;
-    const cible = questionDeLaSituation(BASE, calculees, s);
+    const s = situationEnAttente;
+    if (!s || calcul.situation !== s || calcul.cle !== cleDesReponses(reponsesActuelles.current)) return;
+    setSituationEnAttente(null);
+    const cible = calcul.questionVisee;
     if (!cible || !racine.current?.querySelector(`[data-q="${cible}"]`)) return detail();
     allerALaQuestion(cible);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [calculees]);
+  }, [calcul]);
 
   // « Patient suivant » (R5) : la première question effacée de « La consultation » (l'adresse du SAS), focus sur elle ;
   // sinon le haut de la fiche « Le patient » (ou, sans elle, celle des actes), et le focus sur elle ; avant l'affichage,
   // pour que la page ne saute pas ailleurs entre-temps.
   useLayoutEffect(() => {
     const vise = versLePatient.current;
-    if (!vise || calculees !== reponsesActuelles.current) return;
+    if (!vise || calcul.cle !== cleDesReponses(reponsesActuelles.current)) return;
     versLePatient.current = null;
     const question = vise.question ? racine.current?.querySelector<HTMLElement>(`[data-q="${vise.question}"]`) : null;
     if (question) {
@@ -500,7 +671,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     if (!fiche) return;
     fiche.scrollIntoView({ block: 'start' });
     fiche.focus({ preventScroll: true });
-  }, [calculees]);
+  }, [calcul, reponses]);
 
   const T = `h${titreNiveau}` as 'h2' | 'h3';
   const heureUtile = utiles.some((q) => q.id === 'heure');
@@ -509,7 +680,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   const jourDuJour = monte ? suggestionDuJour(BASE, maintenant, reponses, aujourdhui, jourUtile) : null;
   const signalJour = monte ? signalDuJour(dateActe, reponses.jour) ?? (lienSansSaDate ? signalDuJourDuLien(dateActe, reponses.jour) : null) : null;
   const dateCalculee = typeof calculees.dateActe === 'string' ? calculees.dateActe : '';
-  const signaux = monte ? signauxDeDate(BASE, dateCalculee, aujourdhui) : [];
+  const signaux = monte ? signauxDeDate({ verifieLe, datesPrevues: BASE.datesPrevues }, dateCalculee, aujourdhui) : [];
 
   const utilesIds = useMemo(() => [...utiles.map((q) => q.id), Q_SECTEUR], [utiles]);
   const qSecteur = BASE.questions.find((q) => q.id === Q_SECTEUR);
@@ -551,19 +722,23 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
         affichage={affichage}
         titreNiveau={titreNiveau}
         dateActe={dateCalculee}
-        verifieLe={BASE.verifieLe}
+        verifieLe={verifieLe}
         signaux={signaux}
         copiee={copiee}
         copier={copier}
         patientSuivant={suivant}
         copierLien={copierLien}
         idTitre={idTitre}
+        aVerifierOuvert={calcul.aVerifierOuvert === true}
         secteur={secteurDuResultat}
         reperesOutreMer={reperesOutreMer}
+        enCours={enCours}
+        panne={panne}
+        relancer={relancer}
       />
     ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [affichage, titreNiveau, dateCalculee, cleSignaux, copiee, idTitre, secteurDuResultat, reperesOutreMer],
+    [affichage, titreNiveau, dateCalculee, cleSignaux, copiee, idTitre, secteurDuResultat, reperesOutreMer, enCours, panne, calcul.aVerifierOuvert],
   );
 
   const fiche = (titre: string, questions: Q[], classe: string, avant?: ReactNode) =>
@@ -602,10 +777,31 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   return (
     <TooltipProvider delayDuration={200}>
       <div className="co co-ile ph-sensitive" ref={racine}>
+        {duBuild.json && <script type="application/json" id={idDuCalcul} dangerouslySetInnerHTML={{ __html: duBuild.json }} />}
+        {memoDuBuild.json && <script type="application/json" id={idDeLAideMemoire} dangerouslySetInnerHTML={{ __html: memoDuBuild.json }} />}
         <a className="co-evite" href="#co-resultat" data-ph="cotations_evitement">Aller au résultat</a>
         {pageActe === undefined && BASE.codes.length > 0 && <RechercheRapide base={BASE} situations={situations} choisir={choisirTrouve} utiles={utilesIds} />}
         <CasFrequents cas={monte ? casAffiches : []} choisir={choisirCas} effacer={effacerLesCas} />
-        <Situations situations={situations} choisir={choisirSituation} titreId={`${nom}-situations`} T={T} />
+        <AideMemoire
+          donnees={memoDuBuild.donnees}
+          nom={nom}
+          Titre={T}
+          reponses={reponses}
+          secteur={qSecteur ? valeurAffichee(qSecteur, reponses) : undefined}
+          secteurEnClair={`Montants : ${secteurEnClair(qSecteur ? valeurAffichee(qSecteur, reponses) : undefined)}`}
+          utiles={utilesIds}
+          questions={parId}
+          restes={restes}
+          affichage={affichage}
+          enCours={enCours}
+          panne={panne}
+          ajouter={ajouterLigne}
+          annuler={annulerLigne}
+          repondre={repondreLigne}
+          voir={detail}
+          ouvert={memoOuvert}
+        />
+        <p className="co-lecture-lien">Lecture de ton lien…</p>
         <div className="co-grille">
           <div className="co-questions">
             {fiche('La consultation', sansRepliees(groupes.contexte), 'co-fiche-contexte', ligne)}
@@ -614,7 +810,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
           </div>
           <div className="co-col-res" ref={colonneResultat}>{resultat}</div>
         </div>
-        <BarreResultat affichage={affichage} visible={monte && !resultatEnVue} detail={detail} />
+        <BarreResultat affichage={affichage} visible={monte && !resultatEnVue} detail={detail} enCours={enCours} panne={panne} />
         <p className="co-sr" role="status">{annonce}</p>
       </div>
     </TooltipProvider>

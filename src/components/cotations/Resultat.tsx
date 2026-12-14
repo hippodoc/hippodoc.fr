@@ -2,9 +2,13 @@
  * Cotations (plan 2, tâche 5) : le résultat de l'assistant, dessin de l'`Affichage` de
  * src/lib/cotations/presentation.ts (aucun calcul ici). Une ligne par code (jeton qui ne se coupe pas,
  * raison, montant ; la ligne M sous son acte), le total à l'encre, « Ne pas ajouter » barré avec sa règle,
- * les rappels puis « À vérifier », deux cotations côte à côte sans en choisir une, une phrase propre à
+ * « À vérifier » puis les rappels, pliés (leur compte dans le titre), deux cotations côte à côte sans en choisir une, une phrase propre à
  * chaque état qui n'est pas une cotation. Sous chaque ligne, ses sources : un appui ouvre l'extrait, chargé
- * à la demande (`/outils/cotations/releves.json`).
+ * à la demande, relevé par relevé (`/api/cotations/releve?id=…`, MIGRATION.md § 9.iy).
+ *
+ * Le calcul vient du serveur (§ 9.iy) : pendant qu'il arrive, l'ancien résultat reste, voilé, avec « mise à jour… »
+ * hors du flux (`aria-busy`, rien ne bouge) et les boutons de copie inactifs (jamais une ancienne cotation copiée) ;
+ * sans réponse du serveur, la zone le dit et propose « Réessayer » (`panne`).
  *
  * Les montants ne sont que du texte, dans la racine `ph-sensitive` de l'îlot : jamais dans un attribut
  * (`aria-label`, `title`, `data-*`, `style`). Un bouton de copie par code est nommé par le code épelé.
@@ -12,6 +16,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { dateEnClair, type SignalDeDate } from '@/lib/cotations/dates';
 import { nombreCotation } from '@/lib/cotations/nombres';
+import { chargerReleves } from '@/lib/cotations/client';
 import type { Affichage, LigneAffichee } from '@/lib/cotations/presentation';
 import type { Releve } from '@/lib/cotations/types';
 import { TexteNoue } from './TexteNoue';
@@ -20,24 +25,9 @@ export const euros = (montant: number) => `${nombreCotation(montant)} €`;
 
 type Titre = 'h2' | 'h3' | 'h4';
 
-// ——— Les relevés, chargés une fois, à la première source ouverte ———
-let releves: Promise<Record<string, Releve>> | null = null;
-function chargerReleves(): Promise<Record<string, Releve>> {
-  if (!releves) {
-    releves = fetch('/outils/cotations/releves.json')
-      .then((r) => {
-        if (!r.ok) throw new Error(String(r.status));
-        return r.json() as Promise<Record<string, Releve>>;
-      })
-      .catch((e) => {
-        releves = null; // un nouvel essai à la prochaine source ouverte
-        throw e;
-      });
-  }
-  return releves;
-}
+// ——— Les relevés, chargés à la première ouverture de leur source, un par un (client.ts) ———
 
-function Sources({ ids }: { ids: string[] }) {
+export function Sources({ ids }: { ids: string[] }) {
   const [ouvert, setOuvert] = useState(false);
   const [lus, setLus] = useState<Record<string, Releve> | null>(null);
   const [echec, setEchec] = useState(false);
@@ -45,10 +35,11 @@ function Sources({ ids }: { ids: string[] }) {
     if (!ouvert || lus) return;
     let vivant = true;
     setEchec(false);
-    chargerReleves().then((r) => vivant && setLus(r), () => vivant && setEchec(true));
+    chargerReleves(ids).then((r) => vivant && setLus(r), () => vivant && setEchec(true));
     return () => {
       vivant = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ouvert, lus]);
   if (ids.length === 0) return null;
   return (
@@ -145,7 +136,7 @@ export function useCopie(annoncer: (t: string) => void): { copiee: string | null
 }
 
 // ——— Les morceaux ———
-function Lignes({ a, copiee, copier, cle }: { a: Affichage; copiee: string | null; copier: Copier; cle: string }) {
+function Lignes({ a, copiee, copier, cle, bloque }: { a: Affichage; copiee: string | null; copier: Copier; cle: string; bloque: boolean }) {
   return (
     <>
       <ul className="co-lignes" role="list">
@@ -164,7 +155,7 @@ function Lignes({ a, copiee, copier, cle }: { a: Affichage; copiee: string | nul
               </div>
               <div className="co-ligne-pied">
                 <Sources ids={l.sources} />
-                <button type="button" className="co-copier-code" aria-label={`Copier ${l.nomAccessible}`} onClick={() => copier(l.saisie, k, 'code')} data-ph="cotations_copie_code">
+                <button type="button" className="co-copier-code" aria-label={`Copier ${l.nomAccessible}`} disabled={bloque} onClick={() => copier(l.saisie, k, 'code')} data-ph="cotations_copie_code">
                   {copiee === k ? <Coche /> : <Copie />}
                 </button>
               </div>
@@ -207,6 +198,37 @@ function Liste({ titre, items, T, classe }: { titre: string; items: { texte: str
   );
 }
 
+/**
+ * Un bloc secondaire, plié (retour du propriétaire du 14 décembre 2026, MIGRATION.md § 9.iy) : « À vérifier » et
+ * « Rappels » ne s'ouvrent qu'à la demande. Le titre dit qu'il existe et combien de points il porte : un point qui peut
+ * changer la facture (« À vérifier ») reste visible par son compte, sur une pastille. Rien n'est perdu à la copie :
+ * « Copier » ne copie que les lignes (`texteCopie`), plié ou non.
+ */
+export function compteDePoints(n: number): string {
+  return n > 1 ? `${n} points` : '1 point';
+}
+function ListePliee({ titre, items, T, classe, ph, signale = false, ouvert = false }: { titre: string; items: { texte: string; sources: string[] }[]; T: Titre; classe: string; ph: string; signale?: boolean; ouvert?: boolean }) {
+  if (items.length === 0) return null;
+  // Ouvert de lui-même quand un point tient à une question affichée et encore sans réponse, qui change le code (la tranche
+  // d'âge du rendez-vous prévention : G ou RDV) ; la clé le rouvre à chaque calcul qui le demande, même refermé à la main.
+  return (
+    <details className={`co-bloc co-pli-res ${classe}`} open={ouvert} key={ouvert ? 'ouvert' : 'plie'}>
+      <summary data-ph={ph}>
+        <T className="co-sous-titre">{titre}</T>
+        <span className={signale ? 'co-pli-compte co-pli-signale' : 'co-pli-compte'}><span className="co-sr"> : </span>{compteDePoints(items.length)}</span>
+      </summary>
+      <ul role="list">
+        {items.map((x) => (
+          <li key={x.texte}>
+            <p><TexteNoue t={x.texte} /></p>
+            <Sources ids={x.sources} />
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 function NePasAjouter({ a, T }: { a: Affichage; T: Titre }) {
   if (a.nePasAjouter.length === 0) return null;
   return (
@@ -239,15 +261,15 @@ export function titreDEtat(a: Affichage): string | null {
   return ETATS[a.etat];
 }
 
-function Corps({ a, T, copiee, copier, reperesOutreMer }: { a: Affichage; T: Titre; copiee: string | null; copier: Copier; reperesOutreMer?: string }) {
+function Corps({ a, T, copiee, copier, reperesOutreMer, bloque, aVerifierOuvert }: { a: Affichage; T: Titre; copiee: string | null; copier: Copier; reperesOutreMer?: string; bloque: boolean; aVerifierOuvert: boolean }) {
   const etat = titreDEtat(a);
   if (a.etat === 'cotation') {
     return (
       <>
-        <Lignes a={a} copiee={copiee} copier={copier} cle="tout" />
+        <Lignes a={a} copiee={copiee} copier={copier} cle="tout" bloque={bloque} />
         <NePasAjouter a={a} T={T} />
-        <Liste titre="Rappels" items={a.rappels} T={T} classe="co-rappels" />
-        <Liste titre="À vérifier" items={a.questions} T={T} classe="co-questions-ouvertes" />
+        <ListePliee titre="À vérifier" items={a.questions} T={T} classe="co-questions-ouvertes" ph="cotations_a_verifier" signale ouvert={aVerifierOuvert} />
+        <ListePliee titre="Rappels" items={a.rappels} T={T} classe="co-rappels" ph="cotations_rappels" />
         <Saisie a={a} T={T} />
       </>
     );
@@ -261,13 +283,13 @@ function Corps({ a, T, copiee, copier, reperesOutreMer }: { a: Affichage; T: Tit
           {a.alternatives.map((x, i) => (
             <div className="co-alternative" key={i}>
               <T className="co-sous-titre">Cotation {i + 1}</T>
-              <Lignes a={x} copiee={copiee} copier={copier} cle={`alt${i}`} />
+              <Lignes a={x} copiee={copiee} copier={copier} cle={`alt${i}`} bloque={bloque} />
               <Liste titre="Conditions" items={x.questions} T={T} classe="co-questions-ouvertes" />
               {/* Chaque cotation possible a son propre « Ne pas ajouter » (relecture finale, I2). */}
               <NePasAjouter a={x} T={T} />
               <Liste titre="Rappels" items={x.rappels} T={T} classe="co-rappels" />
               {x.texteCopie && (
-                <button type="button" className="co-btn co-btn-petit" onClick={() => copier(x.texteCopie, `alt${i}`, 'alternative')} data-ph="cotations_copie_alternative">
+                <button type="button" className="co-btn co-btn-petit" disabled={bloque} onClick={() => copier(x.texteCopie, `alt${i}`, 'alternative')} data-ph="cotations_copie_alternative">
                   {copiee === `alt${i}` ? 'Copié' : `Copier la cotation ${i + 1}`}
                 </button>
               )}
@@ -275,7 +297,7 @@ function Corps({ a, T, copiee, copier, reperesOutreMer }: { a: Affichage; T: Tit
           ))}
         </div>
         <NePasAjouter a={a} T={T} />
-        <Liste titre="À vérifier" items={a.questions} T={T} classe="co-questions-ouvertes" />
+        <ListePliee titre="À vérifier" items={a.questions} T={T} classe="co-questions-ouvertes" ph="cotations_a_verifier" signale ouvert={aVerifierOuvert} />
       </>
     );
   }
@@ -302,8 +324,10 @@ function Corps({ a, T, copiee, copier, reperesOutreMer }: { a: Affichage; T: Tit
   );
 }
 
-export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux, copiee, copier, patientSuivant, copierLien, idTitre, avant, secteur, reperesOutreMer }: {
+export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux, copiee, copier, patientSuivant, copierLien, idTitre, avant, secteur, reperesOutreMer, enCours = false, panne = null, relancer, aVerifierOuvert = false }: {
   affichage: Affichage;
+  /** Un point de « À vérifier » tient à une question encore sans réponse qui change le code : le pli s'ouvre (calcul.ts). */
+  aVerifierOuvert?: boolean;
   titreNiveau: 2 | 3;
   dateActe: string;
   verifieLe: string;
@@ -319,21 +343,36 @@ export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux,
   secteur?: string;
   /** L'adresse des repères outre-mer du moyeu, quand le médecin exerce outre-mer (le cas n'est pas coté). */
   reperesOutreMer?: string;
+  /** Le calcul des dernières réponses est en route : l'ancien résultat reste, voilé, « mise à jour… ». */
+  enCours?: boolean;
+  /** Le calcul ne vient pas : le message, à la place du résultat, avec « Réessayer ». */
+  panne?: string | null;
+  relancer?: () => void;
 }) {
   const H = `h${titreNiveau}` as Titre;
   const T = `h${titreNiveau + 1}` as Titre;
   const dateLisible = /^\d{4}-\d{2}-\d{2}$/.test(dateActe);
   return (
-    <section className="co-res" id="co-resultat" aria-labelledby={idTitre}>
+    <section className="co-res" id="co-resultat" aria-labelledby={idTitre} aria-busy={enCours}>
       <H className="co-res-titre" id={idTitre} tabIndex={-1}>Ta cotation</H>
+      <p className="co-maj" aria-hidden="true">mise à jour…</p>
       {secteur && <p className="co-res-secteur">{secteur}</p>}
       {avant}
-      <p className="co-lecture">Lecture de ton lien…</p>
       <div className="co-res-corps">
-        <Corps a={affichage} T={T} copiee={copiee} copier={copier} reperesOutreMer={reperesOutreMer} />
+        {panne ? (
+          <div className="co-panne" role="alert">
+            <p className="co-etat" data-co-repere>{panne}</p>
+            <p className="co-etat-texte">Aucune cotation n'est affichée tant que le calcul ne répond pas.</p>
+            {relancer && (
+              <button type="button" className="co-btn co-btn-petit" onClick={relancer} data-ph="cotations_reessayer">Réessayer</button>
+            )}
+          </div>
+        ) : (
+          <Corps a={affichage} T={T} copiee={copiee} copier={copier} reperesOutreMer={reperesOutreMer} bloque={enCours} aVerifierOuvert={aVerifierOuvert} />
+        )}
         <div className="co-actions">
-          {affichage.texteCopie && (
-            <button type="button" className="co-btn co-btn-plein" onClick={() => copier(affichage.texteCopie, 'tout', 'tout')} data-ph="cotations_copie">
+          {affichage.texteCopie && !panne && (
+            <button type="button" className="co-btn co-btn-plein" disabled={enCours} onClick={() => copier(affichage.texteCopie, 'tout', 'tout')} data-ph="cotations_copie">
               {copiee === 'tout' ? <Coche /> : <Copie />}
               <span>{copiee === 'tout' ? 'Copié' : 'Copier'}</span>
             </button>
@@ -348,6 +387,8 @@ export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux,
         {dateLisible && (
           <p className="co-honnete">
             Établi d'après la NGAP et la CCAM en vigueur le {dateEnClair(dateActe)}, vérifiées le {dateEnClair(verifieLe)}. Les textes font foi{' '}; chaque ligne renvoie au sien.
+            {/* § 9.iy, « le calcul passe au serveur » : la fonction ne garde ni n'écrit les réponses (serveur.ts). */}
+            {' '}Tes réponses sont envoyées pour le calcul, sans être gardées.
           </p>
         )}
         <p className="co-signaler">

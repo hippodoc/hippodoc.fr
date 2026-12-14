@@ -23,6 +23,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { extname, join, relative, sep } from 'node:path';
 import { DATE_DU_RENDU, estDateIso } from '../date-du-rendu.ts';
+import { ILOT_VIDE, pourLIlot, type Ilot } from './ilot.ts';
 
 export const DOSSIER_DES_CAS = join(process.cwd(), 'outils/cotations/cas');
 
@@ -154,25 +155,87 @@ export function refusDePublication({ publiees, indexees = publiees, sitemap, fic
   return horsPlan.length > 0 ? [`cotations : page(s) construite(s) absente(s) du sitemap : ${horsPlan.join(', ')}`] : [];
 }
 
-// ——— La base ne sort pas dans le build tant que la garde est fermée ———
+// ——— La base ne sort jamais dans le navigateur, et pas du tout tant que la garde est fermée ———
+
+/** Le module de l'îlot : ce qu'il reçoit de la base (src/lib/cotations/ilot.ts), calculé à la construction. */
+export const ILOT_VIRTUEL = 'virtual:cotations/ilot';
+const ILOT_RESOLU = `\0${ILOT_VIRTUEL}`;
+/**
+ * Le premier calcul de l'îlot (celui des réponses du build) : côté serveur, `calculer` sur la base entière ; dans le
+ * navigateur, une fonction qui rend `null` (l'îlot relit alors le calcul que le rendu du build a écrit dans la page,
+ * dans un <script type="application/json"> : jamais dans un attribut, où l'autocapture lirait ses montants).
+ */
+export const PREMIER_CALCUL_VIRTUEL = 'virtual:cotations/premier-calcul';
+const PREMIER_CALCUL_RESOLU = `\0${PREMIER_CALCUL_VIRTUEL}`;
+/**
+ * L'aide-mémoire de l'îlot (MIGRATION.md § 9.iy, « l'aide-mémoire ») : côté serveur, `aideMemoireDeLaBase` sur la base
+ * entière (montants du jour de la construction, conditions du tableau du moyeu et leurs relevés) ; dans le navigateur, une
+ * fonction qui rend `null` (l'îlot relit l'aide-mémoire que le rendu du build a écrit dans la page, dans un
+ * <script type="application/json"> : il cite des relevés, qui ne partent jamais dans un morceau JS, et des montants, jamais
+ * dans un attribut). Garde fermée, la base vide n'en donne aucune ligne.
+ */
+export const AIDE_MEMOIRE_VIRTUEL = 'virtual:cotations/aide-memoire';
+const AIDE_MEMOIRE_RESOLU = `\0${AIDE_MEMOIRE_VIRTUEL}`;
+const depuisLaRacine = (chemin: string) => JSON.stringify(join(process.cwd(), chemin).split(sep).join('/'));
+
+/** L'îlot d'après `moteur.json`, lu dans le dépôt (répertoire de travail, comme `DOSSIER_DES_CAS`). */
+const ilotDuDepot = (): Ilot => pourLIlot(JSON.parse(readFileSync(join(process.cwd(), 'src/data/cotations/moteur.json'), 'utf8')));
 
 /**
- * Le greffon de Vite de `astro.config.mjs` (tâche 5). Astro met en paquet l'îlot d'une page même quand
- * cette page ne se construit pas (`getStaticPaths` vide : garde fermée) : sans lui, `moteur.json` sortait
- * dans `dist/_astro/` (constaté sur un essai, refusé par `refusDeTraces`). Garde fermée, l'import des deux
- * fichiers de la base coupée en deux (`src/data/cotations/moteur.json`, `releves.json`) reçoit une base
- * vide, qu'aucune page construite ne rend ; garde ouverte, rien ne change.
+ * Le greffon de Vite de `astro.config.mjs` (tâche 5 ; § 9.iy, « le calcul passe au serveur »). Trois gardes :
+ * - `virtual:cotations/ilot` : ce que l'îlot reçoit de la base (questions, codes et libellés, codes de chaque acte,
+ *   dates des valeurs annoncées : `pourLIlot`), calculé ici depuis `moteur.json` ; garde fermée, `ILOT_VIDE` ;
+ *   `virtual:cotations/premier-calcul` : le calcul des réponses du build, sur la base côté serveur, `null` dans le
+ *   navigateur ;
+ * - la base elle-même (`src/data/cotations/moteur.json`, `releves.json`) ne se lit que côté serveur (pages au build,
+ *   fonctions de Vercel) : importée par un module du navigateur, la construction s'arrête, garde ouverte ou non
+ *   (`options.ssr === false`) ;
+ * - garde fermée, côté serveur aussi, une base vide (Astro met en paquet l'îlot et les routes même quand aucune page
+ *   ne se construit : sans elle, `moteur.json` sortait dans `dist/_astro/`, constaté sur un essai et refusé par
+ *   `refusDeTraces`) ; les routes de `/api/cotations/` répondent alors 404. Garde ouverte, rien ne change.
  */
-export function gardeDeLaBase(publiees: boolean): { name: string; enforce: 'pre'; load: (id: string) => string | null } {
+export function gardeDeLaBase(
+  publiees: boolean,
+  ilot: () => Ilot = ilotDuDepot,
+): { name: string; enforce: 'pre'; resolveId: (id: string) => string | null; load: (id: string, options?: { ssr?: boolean }) => string | null } {
   return {
     name: 'cotations-garde-de-la-base',
     enforce: 'pre',
-    load(id: string) {
-      if (publiees) return null;
+    resolveId(id: string) {
+      return id === ILOT_VIRTUEL ? ILOT_RESOLU : id === PREMIER_CALCUL_VIRTUEL ? PREMIER_CALCUL_RESOLU : id === AIDE_MEMOIRE_VIRTUEL ? AIDE_MEMOIRE_RESOLU : null;
+    },
+    load(id: string, options?: { ssr?: boolean }) {
+      if (id === ILOT_RESOLU) return `export default ${JSON.stringify(publiees ? ilot() : ILOT_VIDE)};`;
+      if (id === PREMIER_CALCUL_RESOLU) {
+        if (options?.ssr === false) return 'export default function premierCalcul() { return null; }';
+        return [
+          `import moteur from ${depuisLaRacine('src/data/cotations/moteur.json')};`,
+          `import { calculer } from ${depuisLaRacine('src/lib/cotations/calcul.ts')};`,
+          'export default function premierCalcul(reponses) { return calculer(moteur, { reponses }); }',
+        ].join('\n');
+      }
+      if (id === AIDE_MEMOIRE_RESOLU) {
+        if (options?.ssr === false) return 'export default function aideMemoire() { return null; }';
+        return [
+          `import moteur from ${depuisLaRacine('src/data/cotations/moteur.json')};`,
+          `import { aideMemoireDeLaBase } from ${depuisLaRacine('src/lib/cotations/aide-memoire-construction.ts')};`,
+          `import { AIDE_MEMOIRE } from ${depuisLaRacine('src/data/cotations/aide-memoire.ts')};`,
+          `import { TABLEAU, UNITES } from ${depuisLaRacine('src/data/cotations/moyeu.ts')};`,
+          `import { SITUATIONS } from ${depuisLaRacine('src/data/cotations/situations.ts')};`,
+          'export default function aideMemoire(date, preRempli) {',
+          '  return aideMemoireDeLaBase(moteur, { tableau: TABLEAU, situations: SITUATIONS, groupes: AIDE_MEMOIRE, unites: UNITES, date, preRempli });',
+          '}',
+        ].join('\n');
+      }
       const chemin = id.split('?')[0].split('\\').join('/');
-      if (chemin.endsWith('/src/data/cotations/moteur.json')) return JSON.stringify({ verifieLe: '', questions: [], codes: [], regles: [] });
-      if (chemin.endsWith('/src/data/cotations/releves.json')) return '{}';
-      return null;
+      const moteur = chemin.endsWith('/src/data/cotations/moteur.json');
+      const releves = chemin.endsWith('/src/data/cotations/releves.json');
+      if (!moteur && !releves) return null;
+      if (options?.ssr === false) {
+        throw new Error(`cotations : ${moteur ? 'moteur.json' : 'releves.json'} importé par un module du navigateur : la base ne part jamais au client (l'îlot lit ${ILOT_VIRTUEL}, src/lib/cotations/ilot.ts ; MIGRATION.md § 9.iy)`);
+      }
+      if (publiees) return null;
+      return moteur ? JSON.stringify({ verifieLe: '', questions: [], codes: [], regles: [] }) : '{}';
     },
   };
 }
@@ -224,4 +287,34 @@ export function refusDeTraces({ publiees, fichiers, marqueurs }: { publiees: boo
     .map(([chemin]) => chemin)
     .sort()
     .map((chemin) => `cotations : la base est dans ${chemin} alors que la publication est fermée`);
+}
+
+/**
+ * La forme d'une condition de règle (`si: { q: …`, `si: { tous: …`), clé citée ou non, guillemets échappés ou non :
+ * aucun autre texte du site ne l'écrit. Elle s'ajoute aux marqueurs de `marqueursDeLaBase` pour `refusDuClient`.
+ */
+export const MARQUEUR_DES_CONDITIONS: Marqueur = {
+  nom: 'condition de règle',
+  motif: new RegExp(`(?:${Q})?\\bsi(?:${Q})?\\s*:\\s*\\{\\s*(?:${Q})?(?:q|tous|un|non|toujours|ligne)(?:${Q})?\\s*:`),
+};
+
+/** Ce qui part au navigateur sans être une page : morceaux JS (et leurs cartes), JSON. */
+const versLeNavigateur = (chemin: string) => /\.(?:m?js|cjs|map|json|webmanifest)$/i.test(chemin);
+
+/**
+ * Le contrôle « cotations : rien de la base au navigateur » de `verify-site.mjs` (§ 9.iy, « le calcul passe au
+ * serveur ») : garde ouverte ou fermée, un morceau JS ou un JSON de `dist/` qui porte un marqueur de la base (date de
+ * vérification, identifiants de règle et de relevé, forme d'une condition) est refusé. Les pages (HTML) n'entrent pas
+ * ici : le résultat du build y est écrit, avec les identifiants des relevés de ses sources ; elles ne portent ni règle
+ * ni condition (et, garde fermée, `refusDeTraces` les lit toutes).
+ */
+export function refusDuClient({ fichiers, marqueurs }: { fichiers: Iterable<[string, string]>; marqueurs: Marqueur[] }): string[] {
+  const tous = [...marqueurs, MARQUEUR_DES_CONDITIONS];
+  return [...fichiers]
+    .filter(([chemin]) => versLeNavigateur(chemin))
+    .flatMap(([chemin, texte]) => {
+      const vus = tous.filter((m) => m.motif.test(texte)).map((m) => m.nom);
+      return vus.length > 0 ? [`cotations : ${chemin} porte la base (${vus.join(', ')}) : le navigateur ne reçoit jamais la base (MIGRATION.md § 9.iy)`] : [];
+    })
+    .sort();
 }

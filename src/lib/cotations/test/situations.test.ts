@@ -120,15 +120,15 @@ test('après un appui, la question où amener le médecin : celle de la situatio
   }
 });
 
-test('le HTML du build porte la liste (texte lu des robots, pli fermé compris) et un data-ph par situation', { skip: !existsSync('dist/outils/cotations/index.html') && 'pas de build' }, () => {
+test('le HTML du build porte chaque situation, dans l’aide-mémoire (texte lu des robots, panneau fermé compris), et un data-ph par situation', { skip: !existsSync('dist/outils/cotations/index.html') && 'pas de build' }, () => {
   const html = readFileSync('dist/outils/cotations/index.html', 'utf8');
   const texte = html.replace(/<\/?span[^>]*>/g, '').replace(/&#x27;/g, "'");
   for (const s of SITUATIONS) {
     assert.ok(texte.includes(s.libelle), s.libelle);
     assert.ok(html.includes(`data-ph="cotations_situation_${s.id}"`), s.id);
   }
-  // L'âge ne part pas : la situation qui le dit est hors de l'autocapture.
-  assert.match(html, /class="co-situation ph-no-capture"[^>]*data-ph="cotations_situation_age-80"/);
+  // L'âge ne part pas : la situation qui le dit est hors de l'autocapture (MIGRATION.md § 9.iy, « l'aide-mémoire »).
+  assert.match(html, /class="co-memo-bouton co-memo-repondre ph-no-capture"[^>]*data-ph="cotations_situation_age-80"/);
 });
 
 test('les libellés noués au rendu : une tranche (« 18-25 », « 70-75 ans ») et un nombre et son unité ne se coupent pas, sans un caractère changé', () => {

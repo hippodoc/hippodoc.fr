@@ -65,6 +65,17 @@ export function reponsesAuMontage({ base, aujourdhui, preRempli, adresse, secteu
 }
 
 /**
+ * Les réponses du rendu du build : celles de la page d'acte et la date de la page (`dateDuRendu`) ; rien de l'horloge.
+ * La page calcule le premier résultat sur elles (src/lib/cotations/calcul.ts), et l'îlot part d'elles : les deux se
+ * rejoignent à l'hydratation.
+ */
+export function reponsesDuRendu(preRempli: Reponses | undefined, dateDuRendu: Iso): Reponses {
+  const r: Reponses = { ...(preRempli ?? {}) };
+  if (typeof r.dateActe !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(r.dateActe)) r.dateActe = dateDuRendu;
+  return r;
+}
+
+/**
  * Le lien du moyeu ne porte pas de date mais porte un `jour` (relecture finale, I5) : la date retenue est
  * celle du jour, et le jour reçu peut ne pas lui aller (`signalDuJourDuLien`).
  */

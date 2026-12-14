@@ -24,3 +24,6 @@ pnpm-debug.log*
 # fichiers de travail de Claude (rapports, exports) et réglages locaux
 Claude outputs/
 .claude/settings.local.json
+
+# code des fonctions de Vercel au build (cotations, MIGRATION.md § 9.iy)
+.astro-serveur/

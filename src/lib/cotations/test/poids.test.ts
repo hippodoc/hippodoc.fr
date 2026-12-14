@@ -1,7 +1,9 @@
 /**
- * Cotations (plaquettes de MG France, ronde 1, 14 décembre 2026) : le poids de la base de l'îlot. `moteur.json`
+ * Cotations (plaquettes de MG France, ronde 1, 14 décembre 2026) : le poids de la base du moteur. `moteur.json`
  * compressé (gzip -9) ne dépasse pas 100 000 octets (plafond de la conception, CLAUDE.md « Poids ») ; au-delà de
- * 95 000, un avertissement : compacter avant le prochain lot.
+ * 95 000, un avertissement : compacter avant le prochain lot. Depuis le 14 décembre 2026 (MIGRATION.md § 9.iy, « le
+ * calcul passe au serveur »), la base ne part plus au navigateur : elle se charge au démarrage de la fonction de
+ * Vercel, et le plafond garde ce démarrage court. Ce que l'îlot reçoit est pesé dans ilot.test.ts.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

@@ -19194,6 +19194,308 @@ moteur est identique).
   locales) reste un lot à part.
 
 
+#### 9.iy, le calcul passe au serveur (14 décembre 2026)
+
+Décision du propriétaire (médecin généraliste, fondateur) : « oui, l'option serveur ; Vercel, je te laisse choisir ».
+Jusqu'ici l'îlot importait `moteur.json` (questions, codes, règles, environ 90 Ko compressés) et cotait dans le
+navigateur ; `releves.json` était servi en fichier statique : n'importe qui téléchargeait la base sourcée entière. Le
+moteur cote désormais dans une fonction de Vercel de ce dépôt (le dépôt de l'application n'est pas touché). Le moteur
+ne change pas : l'oracle (`oracle-moteur.json`) est identique, et `moteur.ts`, `presentation.ts`, `conditions.ts` et
+la base n'ont pas une ligne de changée.
+
+- **Deux routes rendues à la demande** (`prerender = false` ; le reste du site reste statique) :
+  `src/pages/api/cotations/coter.ts` (POST, `{ reponses, situation? }` en JSON, 8 Kio au plus ; réponse
+  `{ utiles, affichage, questionVisee? }` : les questions à afficher dans l'ordre de la base, le résultat prêt à
+  afficher de `presenter`, et après une situation la question où amener le médecin, `questionDeLaSituation`, qui lit
+  les règles) et `src/pages/api/cotations/releve.ts` (GET `?id=`, un relevé ; remplace
+  `/outils/cotations/releves.json`, retiré, qui les donnait tous). Toute la logique est dans
+  `src/lib/cotations/serveur.ts` et `calcul.ts` : réponses relues comme `etat.ts` relit une adresse (une réponse
+  invalide tombe, une demande mal formée est refusée : 400, 413, 415) ; aucune règle, aucun identifiant de règle ni
+  condition dans une réponse (les relevés seulement par leur identifiant, comme l'îlot les affichait déjà) ;
+  `Cache-Control: private, no-store` ; garde fermée, 404 (le greffon donne aux routes une base vide) ; une autre
+  origine (en-tête `Origin`), 403.
+- **Ce que le navigateur reçoit** : `virtual:cotations/ilot` (`pourLIlot`, `src/lib/cotations/ilot.ts`, calculé au
+  build par le greffon `gardeDeLaBase` depuis `moteur.json`) : les questions (libellés, options, aides, précisions,
+  défauts, bornes) sans leurs relevés, les codes et leurs libellés, les codes de chaque acte (la recherche : « ECG »
+  trouve DEQP003) et les dates des valeurs annoncées (signal « une valeur annoncée est entrée en vigueur »). 9 Ko
+  compressés. Ni règle, ni condition, ni relevé. Le greffon arrête la construction si un module du navigateur importe
+  `moteur.json` ou `releves.json`. `verify-site.mjs` échoue, publication ouverte ou fermée, si un morceau JS ou un JSON
+  de `dist/` porte un marqueur de la base (`refusDuClient` : la date de vérification, trois identifiants de règle et
+  trois de relevé de `marqueursDeLaBase`, et la forme d'une condition, `si: { q: …`). Le build de `main` du matin y
+  échouait (le morceau de l'îlot et `releves.json`) ; celui-ci passe.
+- **Premier affichage inchangé** : le premier calcul (réponses du build) est fait au rendu, sur la base, par
+  `virtual:cotations/premier-calcul` (le moteur côté serveur, `null` dans le navigateur), et écrit dans un
+  `<script type="application/json">` de l'îlot que l'hydratation relit. Pas dans les propriétés de l'îlot : un attribut,
+  où l'autocapture de PostHog lirait ses montants (« cotations : exemples » le refuse). Les exemples des pages d'actes
+  sont calculés au build, comme avant.
+- **L'attente** (`src/lib/cotations/client.ts`) : la demande part 150 ms après le dernier appui, la précédente annulée
+  (`AbortController`), un second essai après une panne du réseau ou une réponse 502, 503, 504. Pendant l'attente, la
+  zone du résultat porte `aria-busy`, l'ancien résultat reste à sa place, voilé, avec « mise à jour… » à droite du
+  titre, hors du flux (après 250 ms : une réponse rapide ne fait rien clignoter), et les boutons de copie sont
+  inactifs (jamais une ancienne cotation copiée). Sans réponse : le message à la place du résultat et « Réessayer » ;
+  jamais un calcul local. Un lien reçu : questions et résultat masqués (`visibility`, leur place gardée) sous
+  « Lecture de ton lien… » jusqu'à son premier calcul ; l'îlot retire `data-lien`, le script de la page après 8 s au
+  plus. « Copier », « Patient suivant », « Mes cas fréquents », les situations et la recherche rapide marchent comme
+  avant (mêmes résultats, mêmes questions, même focus : voir les mesures).
+- **Données du médecin** : les réponses (âge, relation, actes…) partent maintenant au serveur, dans le corps d'un POST
+  de même origine, jamais dans l'adresse. La fonction ne garde rien et n'écrit aucun corps de demande dans un journal
+  (une panne du moteur n'y écrit que sa nature : essayé) ; aucune mesure côté serveur. Le caviardage de PostHog est
+  inchangé et suffit : les adresses des deux routes ne portent aucune réponse (celle d'un relevé porte son seul
+  identifiant), PostHog ne voit pas les requêtes (autocapture des clics seulement, enregistrement de session coupé).
+  Pas de CSP dans `vercel.json` ni dans les pages ; la page demande un référent réduit à l'origine, sans effet sur un
+  appel de même origine.
+- **Abus** : un seau de jetons par adresse IP et par instance de la fonction (60 calculs, 120 relevés par minute ;
+  429 et « Trop de calculs à la suite : patiente une minute, puis réessaie. »). En mémoire, donc par instance : une
+  vraie limite demande le pare-feu de Vercel (au propriétaire, plus bas). Les réponses du moteur restent observables :
+  qui interroge la route assez longtemps peut en déduire des règles ; la limite le ralentit, rien ne l'empêche.
+- **Build** : avec une route rendue à la demande, Astro range d'ordinaire les pages dans `dist/client/` : `build.client`
+  les garde dans `dist/` (verify-site, comparer-builds, `npx serve dist` inchangés) et `build.server` met le code des
+  fonctions, qui porte la base, hors de `dist/` (`.astro-serveur/`, ignoré par git). L'adaptateur en fait
+  `.vercel/output/functions/_render.func` (4,3 Mo, Node 22) et route `/api/cotations/coter` et `/api/cotations/releve`
+  vers elle. Astro y ajoutait `/_image` (un transformateur d'images que n'importe qui pouvait faire tourner, et 38 Mo
+  de `sharp`) : remplacé à la construction par une route qui répond 404 (`src/lib/image-sans-service.ts`), le serveur
+  de développement garde le sien.
+- **Essai local de la fonction** : pas de réseau vers Vercel ici, et `astro preview` ne sert pas l'adaptateur. La
+  fonction construite s'importe telle quelle : `.vercel/output/functions/_render.func/.astro-serveur/entry.mjs`
+  exporte `default.fetch(Request)`. Un serveur Node de trente lignes (dans le bloc-notes de la session,
+  `srv/serveur-local.mjs`) sert `dist/` et passe `/api/*` à ce `fetch` (avec un délai réglable) : tous les essais
+  navigateur ci-dessous tournent dessus. Les routes s'essaient aussi par `node --test` (`serveur.test.ts` importe
+  `POST` et `GET` des fichiers de routes). Un défaut trouvé ainsi : lire `clientAddress` en tête de route lève une
+  erreur quand la demande n'a pas `x-forwarded-for` (corrigé : lue tard, `adresseDuClient`, essayé).
+- **Mesures** :
+  - Temps jusqu'au résultat (de l'appui à la fin de `aria-busy`), 8 scénarios de l'audit (s1 « le mien », s2 à s8 ;
+    `latence.js`), 24 appuis par profil, Chromium, réseau bridé par CDP après le chargement (4G : 150 ms, 1,6 Mbit/s ;
+    3G : 562,5 ms, 1,44 Mbit/s ; processeur ×4 au téléphone), fonction locale :
+
+    | Profil | Téléphone p50 | Téléphone p95 | Ordinateur p50 | Ordinateur p95 |
+    |---|---|---|---|---|
+    | 4G | 384 ms | 420 ms | 332 ms | 340 ms |
+    | 3G | 802 ms | 834 ms | 746 ms | 755 ms |
+
+    Dont 150 ms d'attente voulue après l'appui. Côté fonction (locale) : 12 ms au p50, 18 ms au p95 pour un calcul
+    chaud ; démarrage à froid 65 ms (chargement du module et de la base) puis 110 ms pour le premier calcul. Sur
+    Vercel s'ajoutent l'aller-retour vers la région de la fonction et ses démarrages à froid (au propriétaire, plus
+    bas). Avant : le calcul était local, sans attente réseau.
+  - Poids (gzip -9) : morceau de l'îlot `Assistant.*.js` 28 Ko, contre 111 Ko le matin même (moteur et base compris ;
+    95 Ko avant les actes de MG France) ; avec ses modules (React compris) 177 Ko contre 260 Ko. HTML du moyeu :
+    +0,4 Ko (le calcul du build écrit dans la page).
+  - Mêmes résultats : les 16 scénarios de `scen.js`, au téléphone et à l'ordinateur, rendent le même résultat, les
+    mêmes questions, la même barre et le même nombre d'appuis que le build de `main` ; « Patient suivant » (saut et
+    focus) et les pages d'actes (`extra.js`) aussi.
+  - CLS 0 au chargement de 320 à 1 440 px (dix largeurs), moyeu et page de l'ECG, avec et sans « Mes cas fréquents ».
+    Un lien reçu (`?territoire=drom`, `?lieu=domicile&actes=ecg`…), réponse du serveur à 0, 250 ou 800 ms : 0 (au
+    plus 0,0001) à 390 et 1 280 px ; avant, au téléphone, un lien qui change les questions décalait le résultat de
+    0,33 quand le calcul arrivait plus d'une demi-seconde après le chargement (questions désormais masquées pendant
+    la lecture du lien), et `main` décalait de 0,007 à l'ordinateur. Limite : un résultat qui arrive plus de 500 ms
+    après l'appui (3G) compte dans le CLS de terrain s'il change la hauteur du résultat (0,007 mesuré à l'ordinateur
+    avec un serveur à 1,2 s) ; en 4G il arrive avant.
+  - La loupe (`loupe2.mjs`, de 320 à 1 440 px, tous ses scénarios) : 0 défaut, avant et après. WebKitGTK : l'attente
+    (« mise à jour… », voile, copie inactive) et le résultat reçu, à 1 280 px, comme Chromium. À 320 px, « mise à
+    jour… » commence 50 px après la fin du titre.
+  - Lighthouse téléphone sur le moyeu (`npx serve`, trois passes) : 98 à 100 en performance (96 à 99 avant ; temps
+    de blocage 8 à 51 ms contre 108 à 175 ms), 100 en accessibilité, bonnes pratiques et SEO.
+  - `comparer-builds.mjs` contre `main` : seuls diffèrent les sept pages des cotations, le morceau de l'îlot et la
+    feuille des cotations (`lien.*.css`) ; `/outils/cotations/releves.json` retiré ; la feuille commune ne change pas.
+  - `npm run test:cotations` (515 essais, dont 23 nouveaux : `serveur.test.ts`, `client.test.ts`, `ilot.test.ts`),
+    `assembler.mjs --sec`, build et `verify-site.mjs` sans variable, avec `COTATIONS_APERCU=1`, et à une date d'avant la
+    publication (`DATE_DU_RENDU=2026-12-12`, garde fermée : routes en 404, fonction sans la base ; aperçu) : tout passe
+    (garde fermée, le seul refus est le lien des articles vers `/outils/cotations`, attendu à cette date).
+- **Contenu ajouté (à relire par le propriétaire)** : sous le résultat, à la suite de « … chaque ligne renvoie au
+  sien. », la phrase « Tes réponses sont envoyées pour le calcul, sans être gardées. » ; « mise à jour… » ; sans
+  réponse du serveur, « Le calcul ne répond pas : vérifie ta connexion. » (réseau), « Le calcul ne répond pas pour le
+  moment : réessaie dans un instant. » (serveur), « Trop de calculs à la suite : patiente une minute, puis
+  réessaie. » (limite), suivis de « Aucune cotation n'est affichée tant que le calcul ne répond pas. » et du bouton
+  « Réessayer » ; dans la barre du téléphone, « Calcul indisponible ». « Lecture de ton lien… » ne change pas de mot,
+  seulement de place (en haut de la grille).
+- **Mesure** : `data-ph="cotations_reessayer"` ; événement `cotations_calcul_indisponible` ({ cause : `reseau`,
+  `limite` ou `serveur` }, rien d'autre), pour voir si le serveur manque à des médecins.
+- **Ce qui reste au propriétaire** :
+  1. Pare-feu de Vercel (tableau de bord, projet, Firewall, « Custom Rules », règle « Rate Limit ») : si le chemin
+     commence par `/api/cotations/`, limite à 120 demandes par fenêtre fixe de 60 s et par adresse IP, action « Too Many
+     Requests » (429). Le seau en mémoire n'est qu'un plafond par instance de la fonction ; le pare-feu tient sur toutes.
+     Le nombre de règles de limite dépend du plan.
+  2. Région de la fonction : Paris (`cdg1`) dans Settings, Functions, « Function Region » (Washington, `iad1`, par
+     défaut : environ 80 ms de plus par calcul depuis la France). À vérifier sur le premier aperçu.
+  3. Quotas du plan : chaque appui qui change une réponse est une invocation (de une à cinq par consultation dans les scénarios de l'audit, plus le premier calcul d'un lien) ; voir
+     Usage sur le tableau de bord après une semaine. Le démarrage à froid se voit au premier calcul d'une visite.
+  4. Sur l'aperçu Vercel de la pull request, avant de fusionner : un calcul, une source ouverte, un lien reçu, et
+     `/_image` en 404.
+
+#### 9.iy, la fiche du résultat : boutons toujours visibles, plis, le rendez-vous prévention (14 décembre 2026)
+
+Retour du propriétaire, sur le moyeu à l'ordinateur, G + RDV cochés : (1) dans une fiche longue, « Copier » et
+« Patient suivant » ne s'atteignaient qu'en faisant défiler la fiche elle-même ; (2) trop de texte secondaire ;
+(3) « on ne facture pas G + RDV sur une même facture : on facture la G, puis une facture à part pour le RDV ».
+
+- **Les boutons** (`cotations.css`, à partir de 960 px) : la rangée des actions (« Copier », « Patient suivant »,
+  « Copier le lien du cas ») est collée au bas de la fiche (`position: sticky`, `bottom: -16px`, le remplissage bas de
+  la fiche), sur un fond de papier jusqu'au bord, un fondu de 12 px au-dessus. Le contenu défile derrière elle ; à sa
+  place dans le flux (fiche courte, ou fin du défilement), rien ne change (son remplissage bas de 12 px remplace la marge
+  de la phrase des dates qui la suit). `scroll-padding-bottom: 96px` sur la fiche : un contrôle qui prend le focus au
+  clavier ne passe pas sous elle. `top: 100px`, `max-height: calc(100vh - 204px)` et les 32 px au-dessus de la bulle
+  sont inchangés. Limite : tant que la page n'a pas défilé jusqu'à coller la colonne (fiche à 416 px du haut à
+  1 440 × 900), le bas de la fiche, donc la rangée, peut être sous le bord de la fenêtre : un défilement de la page
+  l'amène, comme avant. Téléphone : rien ne change (la fiche ne défile pas en elle-même ; la barre fixe reste).
+- **Les plis** (`Resultat.tsx`, `ListePliee`) : « À vérifier » puis « Rappels » (dans cet ordre, « À vérifier »
+  d'abord : il peut changer la facture) sont des `<details>` fermés, comme « À saisir dans ton logiciel », sur la même
+  feuille à lignes (un filet entre deux plis, 28 px d'encre à encre avec la partie d'avant). Le titre dit le compte :
+  « À vérifier » et « 2 points » (« 1 point ») sur la pastille de « à préciser » (`--wait-bg`, visible plié) ;
+  « Rappels » et son compte en encre. Lecteur d'écran : « À vérifier : 2 points ». Les lignes, le total et « Ne pas
+  ajouter » restent dépliés (« Ne pas ajouter » évite une erreur de facture, et il est coupé à trois codes) ; les
+  états « À compléter », « Une réponse à corriger », « Rien de plus à facturer » et « Cas non couvert » gardent leurs
+  raisons dépliées (essai `resultat.test.ts`) ; les « Conditions » de chaque cotation possible aussi (c'est le choix
+  entre elles) ; seul le « À vérifier » commun des cotations possibles se plie. « Copier » ne copie que les lignes
+  (`texteCopie`), plié ou non : rien ne se perd. Mesure : `data-ph="cotations_a_verifier"`, `cotations_rappels`
+  (l'autocapture n'emporte que le titre et le compte, dans la zone `ph-sensitive`).
+- **Le rendez-vous prévention (RDV) avec une consultation : rien de changé dans la base**, faute de texte. Ce que
+  disent les sources du registre :
+  - arrêté du 28 juillet 2026, art. 5, V (et arrêté du 28 mai 2024, art. 4, V) : « La facturation d'un entretien de
+    prévention n'est pas cumulable avec la facturation d'un autre acte inscrit sur les listes prévues à l'article
+    L. 162-1-7 du code de la sécurité sociale, sauf exceptions mentionnées à l'article 6 du présent arrêté. » ;
+  - art. 6 (art. 5 en 2024) : « Dans le cas où un besoin est identifié lors du déroulement de l'entretien de
+    prévention, peut s'ajouter à la facturation du tarif mentionné à l'article 5, la facturation d'une consultation de
+    base ou d'un des actes techniques suivants : » ; « Une seule consultation, acte technique ou prestation est
+    facturable en complément du tarif mentionné à l'article 5 par entretien de prévention. »
+  Les arrêtés permettent donc la consultation EN PLUS du RDV (d'où G + RDV = 60,00 €) ; aucun ne dit qu'elle se
+  facture sur une feuille de soins à part. Ni la NGAP, ni les mémos d'ameli du registre, ni les plaquettes de MG
+  France ne parlent du RDV avec un autre acte. Hors du registre : la fiche SESAM-Vitale n° 260v3 (« Création du code
+  prestation RDV », sesam-vitale.fr) classe le RDV « Acte exclu du PDS » (parcours de soins) et remboursé à 100 %,
+  ce qui rend plausible une facture à part (une feuille de soins porte une seule situation de parcours), sans le dire ;
+  d'après un moteur de recherche, la page d'ameli « Mon bilan prévention par les médecins »
+  (ameli.fr/medecin/sante-prevention/bilan-prevention-ages-cles) dirait que l'acte en sus demande une feuille de soins
+  (FSE ou FSP) spécifique, qui suit des règles du parcours de soins distinctes de celles du code RDV (La Revue du
+  Praticien l'écrit aussi, sans source) ; ameli refuse la lecture automatique (403) et la circulaire CIR-14/2025
+  (registre, `a-fournir`) ne répondait pas (503) : aucune phrase n'a pu être relevée mot pour mot. Aucune règle n'est
+  donc écrite. Aucun autre code de la base n'a, dans ses relevés, de règle « se facture seul » ou « sur une feuille à
+  part » (recherche dans tous les relevés : « isolément », « seul », « feuille de soins », « séparément »… ; les
+  seuls « feuille de soins » sont le code à transmettre de MPH, CSO et CSE, pas une facture à part).
+  Le mécanisme prévu, quand le texte sera là : une règle de la base qui marque deux codes « sur des factures
+  distinctes » (relevé à l'appui), et un état du résultat qui rend une facture par groupe (« Facture 1 : G … »,
+  « Facture 2 : RDV … »), un total par facture, la copie par facture, sans total commun ; les cas d'école positifs et
+  négatifs et l'oracle à relire, comme toute règle.
+- **Contenu ajouté (à relire par le propriétaire)** : les titres de plis « À vérifier » et « Rappels » avec « 1 point »
+  ou « N points ». Aucun autre mot.
+- **Ce qui reste au propriétaire** :
+  1. Fournir en PDF (comme la page des tarifs) la page d'ameli « Mon bilan prévention par les médecins, un temps
+     d'échange dédié à la prévention » (espace médecin), et la circulaire CIR-14/2025 si elle traite du RDV : si l'une
+     dit que l'acte en sus se facture sur une feuille de soins à part, elle se relève, puis la règle et l'affichage en
+     deux factures se construisent par la chaîne (relevé, fiche, cas, oracle). Sans texte, la fiche garde G + RDV =
+     60,00 € (ce que permettent les arrêtés).
+  2. Décider si « À vérifier » doit rester plié quand il porte une question qui change le code (tranche d'âge du RDV
+     « à préciser » : G, ou RDV) ; aujourd'hui, seul le compte le signale.
+
+#### 9.iy, l'aide-mémoire à la place des « situations à repérer » (14 décembre 2026)
+
+Retour du propriétaire, sur la rangée « Les situations à repérer » du moyeu : « J'ai du mal à comprendre l'utilité
+d'appuyer sur les situations à repérer, ça semble renvoyer au formulaire mais je crois ça fait rien, ou alors je pensais
+ça expliquait les conditions de ces situations, mais en fait non. Pourquoi celles-là et pas les autres, celles qui sont
+sur MG France ? À la base je voyais plus un onglet ou endroit où tu mettais toutes les situations à penser, avec les plus
+courantes ou utilisées au début. » Convenu avec lui : un vrai aide-mémoire.
+
+- **Le bouton et le panneau** (`src/components/cotations/AideMemoire.tsx`, classes `co-memo-*` de `cotations.css`) : en
+  tête de l'assistant, à la place de la rangée (`Situations.tsx` retiré), « Aide-mémoire · 47 cotations à penser » (le
+  nombre est celui des lignes). Il ouvre un `popover="auto"` natif, `role="dialog"`, nommé par son titre : à partir de
+  960 px, un panneau à gauche (480 px, 44 % de la fenêtre au plus), posé sur les questions, le résultat restant visible
+  à droite (à 960 px : panneau jusqu'à 422 px, résultat à partir de 522 px) ; au téléphone, une feuille plein écran, la
+  page dessous en `visibility: hidden` et `overflow: hidden` (clavier et lecteur d'écran restent dans la feuille, comme
+  l'affiche des articles). Échap, « Fermer » et un appui à côté ferment ; le focus va à « Fermer » à l'ouverture et
+  revient au bouton à la fermeture (Échap, « Fermer »). Sans script, le bouton l'ouvre et « Fermer » le ferme (attributs
+  `popovertarget`), le texte est lu, « Ajouter », le pied et les sources sont masqués (`scripting: none`). Sans
+  `popover` natif (Safari avant 17), le script l'ouvre par une classe. Le contenu est dans le HTML du build.
+- **Le contenu** (`src/data/cotations/aide-memoire.ts`) : les douze situations, les 33 actes de la base (MG France
+  compris) et les questions du contexte qui ajoutent un code, en 47 lignes et sept groupes, par moment de la
+  consultation : « Selon le patient », « Un enfant », « Selon d'où il vient », « Un geste en plus », « Un dossier ou une
+  consultation longue », « Hors du cabinet », « Le soir, le week-end, la garde ». Chaque ligne, sans rien ouvrir : ses
+  codes, leur montant dans le secteur du médecin (dit en tête : « Montants : Secteur 2 sans OPTAM · tarif opposable »),
+  la condition de chaque code, « Sources » (les relevés, chargés un par un par `/api/cotations/releve`). Au-delà de
+  quatre codes (suture : 13, contentions : 9, articulations : 7), une ligne « N codes · de … à … », la liste des codes et
+  la condition commune (suture, articulations) ou « Conditions : voir les sources » (contentions : leurs conditions
+  diffèrent d'un code à l'autre).
+- **Aucune condition nouvelle.** La condition de chaque code est mot pour mot sa ligne du tableau du moyeu (`TABLEAU`,
+  déjà publiée, relue, chacune avec ses relevés) ; jamais un résumé écrit à la main, qui aurait pu perdre ce qui décide de
+  l'argent (secteur, délai, « une fois par… »). Garde de la construction `refusDeLAideMemoire`
+  (src/lib/cotations/aide-memoire-construction.ts, appelée par le moyeu et les pages d'actes) : code hors de la base ou
+  sans ligne au tableau, relevé cité absent, acte, situation ou question inconnus, identifiant en double ou non neutre,
+  ligne de situation qui ne porte pas l'identifiant de sa situation ; **et tout acte de la base ou toute situation sans
+  ligne** (un acte ajouté plus tard arrête la construction tant qu'il n'a pas sa ligne).
+- **« Ajouter »** (lignes de situation et d'acte) : coche l'acte (et ce que la situation tranche : « de 3 à 12 ans » de la
+  CSO), comme un appui sur une situation ; la ligne passe à « Ajouté » (pastille verte, ligne teintée) avec « Annuler »
+  (qui retire l'acte, et une réponse posée par la ligne si le médecin ne l'a pas changée) ; le calcul part au serveur et
+  le résultat change (à droite à l'ordinateur ; dans le pied du panneau partout : « Ta cotation · G + DEQP003 · 43,81 € »,
+  « Voir ma cotation »). Tant que la ligne est la dernière ajoutée, chaque demande au serveur porte sa situation : la
+  ligne dit « Il reste à répondre : <question> » (la question de `questionDeLaSituation`, la même logique qu'avant) et
+  « Répondre » ferme le panneau et y met le focus. Rien ne saute tout seul pendant que le panneau est ouvert.
+- **« Répondre »** (lignes sans acte : `sas`, `age-80`, le lieu, les horaires, la garde, l'adressage) : ferme le panneau
+  et mène à la question (ou à sa question de repli tant qu'elle ne se pose pas ; sinon le bouton est inactif et la ligne
+  le dit) ; jamais une réponse (aucune majoration ne se répond à la place du médecin).
+- **Données jusqu'à l'îlot** : `virtual:cotations/aide-memoire` (greffon `gardeDeLaBase`) calcule l'aide-mémoire côté
+  serveur au rendu du build (montants du jour de la construction) et rend `null` dans le navigateur ; l'îlot l'écrit dans
+  un `<script type="application/json">` qu'il relit à l'hydratation (comme le premier calcul) : relevés et montants ne
+  sont ni dans un morceau JS (« rien de la base au navigateur » passe) ni dans un attribut. Poids : moyeu 35,3 → 47,9 Ko
+  en gzip (le JSON et son rendu) ; page ECG 28,0 → 36,5 Ko ; morceau `Assistant` 31 Ko en gzip.
+- **Pages d'actes** : le même aide-mémoire, limité aux lignes qui, ajoutées à l'acte de la page, donnent une cotation ou
+  une réponse à compléter et ajoutent quelque chose ; les lignes « Répondre » restent toutes.
+- **Mesure** (`evenementsDeLaLigne`, essayée) : une ligne de situation garde ses séries (`data-ph="cotations_situation_<id>"`,
+  `cotations_situation`) ; les autres lignes : `data-ph="cotations_memo_<id>"` et l'événement `cotations_memo`
+  ({ ligne: id }) ; `cotations_acte` pour chaque acte qu'un ajout coche ; `cotations_memo_ouvert` à l'ouverture ; boutons
+  `cotations_memo`, `cotations_memo_fermer`, `cotations_memo_annuler`, `cotations_memo_question`, `cotations_memo_voir`.
+  `age-80` et `meg` (elles disent l'âge) : `ph-no-capture`, aucun événement. Séries arrêtées : `cotations_situations_pli`,
+  `cotations_situations_voir`. Identifiants nouveaux (ne changent pas, ne se réutilisent pas) : les valeurs d'actes
+  (`ecg`, `suture`…), `meg`, `mcg`, `mcu`, `visite`, `visite-nuit`, `ik`, `teleconsultation`, `mu`, `garde`,
+  `garde-visite`, `urgence`, `mhp`.
+- **L'ordre, à revoir sur la mesure.** Premier jugement : gestes dans l'ordre des plaquettes de MG France (ECG, frottis,
+  suture, infiltration…), ailleurs la fréquence en médecine générale. Requête PostHog (HogQL), sur 30 jours, à rejouer
+  vers le 15 janvier 2027 :
+
+  ```sql
+  SELECT coalesce(properties.acte, properties.ligne, properties.situation) AS ligne, event, count() AS n
+  FROM events
+  WHERE event IN ('cotations_acte', 'cotations_memo', 'cotations_situation')
+    AND timestamp > now() - INTERVAL 30 DAY
+  GROUP BY ligne, event
+  ORDER BY n DESC
+  ```
+  Réordonner les lignes de chaque groupe dans `AIDE_MEMOIRE` d'après le total par ligne (`cotations_acte` dit l'usage
+  réel, d'où que vienne la case ; `cotations_memo` et `cotations_situation`, ce que l'aide-mémoire apporte).
+- **Le pli « À vérifier » qui change le code** (décision demandée en « Ce qui reste au propriétaire », 2, plus haut) :
+  quand un point de « À vérifier » vient d'une règle de vérification qui lit une question affichée, « à préciser » par
+  défaut et encore sans réponse (la tranche d'âge du rendez-vous prévention, qui décide de G ou du RDV ; aussi le motif
+  et le délai d'une sortie d'hôpital, le frottis de dépistage, le rang du patient à domicile), le calcul porte
+  `aVerifierOuvert` (`aVerifierQuiDecide`, src/lib/cotations/calcul.ts, côté serveur) et le pli s'ouvre de lui-même.
+  Sinon il reste plié, comme avant.
+- **Texte nouveau, à relire par le propriétaire** (`src/data/cotations/aide-memoire.ts`) : « Aide-mémoire », « N
+  cotations à penser », « Les cotations à penser pendant la consultation, rangées par moment, les plus courantes
+  d'abord. », « Montants : » (devant le secteur), « Fermer », « Ajouter », « Ajouté », « Annuler », « Répondre », « Il
+  reste à répondre : », « La question paraît seulement quand elle change la cotation. », « Conditions : voir les
+  sources. », « N codes », « de … à … », « Aucun tarif », « Aucun tarif en secteur 2 », « Ta cotation », « Voir ma
+  cotation » ; les sept titres de groupes ; les libellés des lignes qui ne sont pas des situations : « Enfant de moins de
+  6 ans », « Examen obligatoire de l'enfant », « Bilan à l'entrée d'un mineur dans la protection de l'enfance »,
+  « Dépistage de la surdité ou examen de la vision binoculaire », « Adressé par son médecin traitant, avec un retour vers
+  lui », « Sollicité par son médecin traitant, un urgentiste ou le 15 », « Tu adresses ton patient à un autre
+  spécialiste, sous 4 jours ouvrés », « Téléexpertise donnée, sans le patient », « Demande de téléexpertise »,
+  « Électrocardiogramme », « Frottis », « Suture d'une plaie », « Ponction, évacuation ou infiltration d'une
+  articulation », « Bouchon d'oreille », « Contention, attelle ou réduction », « Stérilet : pose, changement ou
+  retrait », « Implant contraceptif », « Spirométrie », « Biopsie de peau », « Panaris, thrombose hémorroïdaire, corps
+  étranger, tamponnement nasal », « Infiltration du canal carpien », « Test d'évaluation d'une dépression ou d'un déficit
+  cognitif », « Consultation longue de déprescription », « Après la consultation d'annonce d'une maladie grave ou d'un
+  VIH », « Visite à domicile », « Visite longue à domicile », « Visite de soins palliatifs », « Visite justifiée la nuit,
+  le dimanche ou un jour férié », « Indemnités kilométriques », « Téléconsultation », « Consultations interrompues pour
+  partir sur-le-champ », « Garde régulée, au cabinet », « Garde régulée, en visite », « Urgence la nuit, le dimanche ou
+  un jour férié », « Hors garde, aux horaires de la permanence des soins ». Les situations gardent leur libellé.
+- **Ce qui reste au propriétaire** : relire les textes ci-dessus et l'ordre des lignes ; dire si l'EHPAD mérite une
+  ligne (la base n'a pas de code propre à l'EHPAD : seul le rang du patient à domicile, `rangDomicile`, en parle) ; dire
+  si l'ASE peut maintenant rester où elle est (elle a sa ligne, la question des douze situations ne se pose plus).
+- **Vérifié** : `npm run test:cotations` (530, dont `aide-memoire.test.ts` : garde, données, logique d'une ligne,
+  mesure, pli ouvert, dessin rendu par React) ; `assembler.mjs --sec` ; build et `verify-site.mjs`, aussi avec
+  `COTATIONS_APERCU=1` ; `comparer-builds` : seules les sept pages des cotations, le morceau `Assistant` et la feuille
+  `lien.*.css` changent. Fonction construite essayée en local (Chromium) : ouverture au clavier (Entrée), focus sur
+  « Fermer », Échap rend le focus au bouton ; « Ajouter » l'ECG : « Ajouté », G + DEQP003 à 43,81 € (S2) à droite et au
+  pied ; « Annuler » le retire ; suture : « Il reste à répondre : Quelle plaie ? », « Répondre » ferme et met le focus
+  dans la question ; RDV : « À vérifier » ouvert ; CLS 0 à 320, 390, 960 et 1 440 px ; rien ne déborde du panneau ;
+  Lighthouse (moyeu, téléphone) : accessibilité 100, bonnes pratiques 100, SEO 100, performance 90 (machine chargée ;
+  même bruit qu'en § 9.iy, tâche 3). WebKitGTK : ouverture, ajout et calcul à 1 440 px, feuille plein écran et page
+  masquée à 390 px.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

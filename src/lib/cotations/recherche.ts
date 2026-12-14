@@ -3,13 +3,26 @@
  * accents, sans casse, l'apostrophe vaut une espace) et la règle (chaque mot cherché commence un mot de l'entrée, dans
  * n'importe quel ordre) servent à « Un autre acte » (`chercherActes`, la case à cocher) et à la recherche rapide du
  * moyeu (`rechercheRapide`). Une entrée lit son libellé, les mots du médecin (`SYNONYMES`, jamais affichés) et ses
- * codes. TypeScript pur, sans DOM : l'îlot n'embarque aucune donnée de plus que la base qu'il a déjà.
+ * codes. TypeScript pur, sans DOM : l'îlot n'embarque aucune donnée de plus que ce qu'il a déjà (src/lib/cotations/ilot.ts : questions,
+ * codes et libellés, codes de chaque acte ; aucune règle).
  */
 import { MOTS_DES_QUESTIONS, SYNONYMES } from '../../data/cotations/synonymes.ts';
 import type { Situation } from '../../data/cotations/situations.ts';
-import type { Base, Condition } from './types.ts';
+import type { Base, Code, Condition, Question, Regle } from './types.ts';
 
 type BaseIlot = Omit<Base, 'releves'>;
+
+/**
+ * Ce que la recherche lit : les questions, les codes et leurs libellés, et pour chaque acte ses codes. Côté
+ * construction (et dans les essais), la base entière, dont les règles donnent les codes de chaque acte ; dans l'îlot
+ * (src/lib/cotations/ilot.ts), ces codes déjà calculés (`codesDesActes`), sans aucune règle (§ 9.iy, « le calcul passe
+ * au serveur »).
+ */
+export type BaseDeRecherche = { questions: Question[]; codes: Pick<Code, 'code' | 'libelle'>[] } &
+  ({ regles: Regle[]; codes: Pick<Code, 'code' | 'libelle' | 'nature'>[] } | { codesDesActes: Record<string, string[]> });
+
+const codesParActe = (base: BaseDeRecherche): Record<string, string[]> =>
+  'codesDesActes' in base ? base.codesDesActes : codesDesActes(base as Pick<BaseIlot, 'regles' | 'codes'>);
 
 /** Minuscules, sans accents ni apostrophe typographique ; « œ » et « æ » s'écrivent en deux lettres (« coeur »). */
 export const normaliser = (t: string) =>
@@ -33,7 +46,7 @@ function actesCoches(c: Condition, nie = false, vus: string[] = []): string[] {
  * Les codes que chaque acte peut mettre sur la ligne, tirés des règles de base et d'ajout ; sans les
  * majorations ni les indemnités (MD, IK, M ne désignent pas un acte), dans l'ordre alphabétique.
  */
-export function codesDesActes(base: Pick<BaseIlot, 'regles' | 'codes'>): Record<string, string[]> {
+export function codesDesActes(base: { regles: Regle[]; codes: Pick<Code, 'code' | 'nature'>[] }): Record<string, string[]> {
   const nature = new Map(base.codes.map((c) => [c.code, c.nature]));
   const parActe: Record<string, Set<string>> = {};
   for (const r of base.regles) {
@@ -49,10 +62,10 @@ interface Entree { id: string; libelle: string; mots: string[] }
 const index = new WeakMap<object, Entree[]>();
 
 /** Les actes de la base, chacun avec son libellé, ses synonymes et ses codes (gardés par base). */
-function entreesDesActes(base: Pick<BaseIlot, 'questions' | 'regles' | 'codes'>): Entree[] {
+function entreesDesActes(base: BaseDeRecherche): Entree[] {
   let entrees = index.get(base.questions);
   if (!entrees) {
-    const codes = codesDesActes(base);
+    const codes = codesParActe(base);
     const options = base.questions.find((q) => q.type === 'actes')?.options ?? [];
     entrees = options.map((o) => ({ id: o.valeur, libelle: o.libelle, mots: mots([o.libelle, ...(SYNONYMES[o.valeur] ?? []), ...(codes[o.valeur] ?? [])].join(' ')) }));
     index.set(base.questions, entrees);
@@ -64,7 +77,7 @@ function entreesDesActes(base: Pick<BaseIlot, 'questions' | 'regles' | 'codes'>)
  * Les actes de la base que trouve une recherche : chaque mot cherché commence un mot du libellé, d'un
  * synonyme (`SYNONYMES`) ou d'un code de l'acte. Dans l'ordre de la base ; rien pour une recherche vide.
  */
-export function chercherActes(base: Pick<BaseIlot, 'questions' | 'regles' | 'codes'>, texte: string): string[] {
+export function chercherActes(base: BaseDeRecherche, texte: string): string[] {
   const cherches = mots(texte);
   return entreesDesActes(base).filter((e) => chercher(cherches, e.mots)).map((e) => e.id);
 }
@@ -119,7 +132,7 @@ export function questionsEnAttente(base: Pick<BaseIlot, 'questions'>, texte: str
  * ligne mène au tableau, plus bas dans la page, seulement si le médecin la choisit. Une base vide (garde fermée) ne
  * trouve rien ; une situation dont un code manque à la base non plus. `utiles` : les questions affichées.
  */
-export function rechercheRapide(base: BaseIlot, situations: Situation[], texte: string, utiles?: readonly string[]): Trouve[] {
+export function rechercheRapide(base: BaseDeRecherche, situations: Situation[], texte: string, utiles?: readonly string[]): Trouve[] {
   const cherches = mots(texte);
   if (cherches.length === 0 || base.codes.length === 0) return [];
   const actes = entreesDesActes(base);
