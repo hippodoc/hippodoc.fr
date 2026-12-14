@@ -19683,6 +19683,24 @@ année ») mêlait les deux ; la « correction factuelle » de § 9.ja avait ret
   comptée dans le total), pli de la FAQ, phrase sous le tableau des salaires. 12 aides dans la preuve de
   `/outils`.
 
+### 9.jf Les aides de l'interne : trois corrections de l'audit SEO (14 décembre 2026)
+
+Audit SEO de la page (demandé par le propriétaire) ; il a validé « les 3 points SEO ».
+
+- **Titres** : `<title>` « Aides, primes et salaire de l'interne en médecine (2026) », l'année tirée de
+  `AIDES_INTERNES_LAST_UPDATED_ISO` (elle ne se périme pas sans la date de vérification) ; `<h1>`
+  « Aides, primes et salaire de l'interne : à quoi as-tu droit ? » ; `<h2>` « Salaire de l'interne en
+  médecine, année par année », « Demandes d'indemnité : tes modèles prêts à envoyer », « Primes et
+  indemnités de l'interne, une par une ». Image de partage : le nouveau `<h1>` (nouvelle adresse).
+- **Description** ramenée à 140 signes (elle en faisait 168, coupée par Google).
+- **Les 8 modèles dans le HTML** : l'îlot `DemandesAides.tsx` rend toutes les demandes (au build aussi),
+  seule la choisie s'affiche (`hidden`) ; les requêtes « modèle demande indemnité … interne » trouvent
+  leur texte. Champs partagés entre les demandes, comme avant.
+- Laissés au propriétaire (audit) : liens entrants depuis `/licence-remplacement`, `/guide`, l'accueil
+  et `/tarifs` ; relecture signée (« Relu par … », `reviewedBy`) ; ligne des gardes dans le tableau ;
+  salaire net ; mesure des requêtes à 4 semaines (Search Console).
+- Lighthouse local 99 / 100 / 100 / 100, CLS 0.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

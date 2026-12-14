@@ -640,7 +640,7 @@ par aide, et « Tes demandes,
 prêtes à envoyer » (§ 9.jb), un îlot React (`src/components/aides-internes/DemandesAides.tsx`, logique
 `src/lib/aides-internes/demandes.ts`, `npm run test:aides-internes`) : un modèle officiel se recopie mot
 pour mot dans `outils/aides-internes/modeles/` et le test le compare ; rien de saisi ne part (champs,
-lettre et lien `mailto:` en `ph-no-capture`) ; aucun `<details>` dans l'îlot (contrôle FAQ). Données
+lettre et lien `mailto:` en `ph-no-capture`) ; aucun `<details>` dans l'îlot (contrôle FAQ). Toutes les demandes sont rendues dans le HTML (seule la choisie s'affiche : `hidden`). L'année du `<title>` se tire de `AIDES_INTERNES_LAST_UPDATED_ISO` (§ 9.jf). Données
 `src/data/aidesInternes.ts` (les règles CSS du questionnaire s'en tirent : `reglesDuQuestionnaire`),
 page et feuille `aides-internes.*`, exclues du `content` de Tailwind. Chaque montant vient d'un texte
 cité mot pour mot dans `outils/aides-internes/sources.md` ; le tableur du syndicat qui en est le point

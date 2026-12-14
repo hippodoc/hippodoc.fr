@@ -31,9 +31,11 @@ import { DEMANDES, demandeDeLAide } from '@/lib/aides-internes/demandes';
 import { AIDES, AIDES_INTERNES_LAST_UPDATED_ISO, AUTRES_AIDES, GROUPES, NON_AIDES, SALAIRE, euros, fr, reglesDuQuestionnaire } from '@/data/aidesInternes';
 
 const path = '/outils/aides-internes';
-const title = 'Aides, primes et salaire de l’interne en médecine';
+/* L'année du titre est celle de la dernière vérification des montants : elle ne se périme pas sans que
+   la date de vérification, affichée sur la page, ne le fasse aussi. */
+const title = `Aides, primes et salaire de l’interne en médecine (${AIDES_INTERNES_LAST_UPDATED_ISO.slice(0, 4)})`;
 const description = fr(
-  'Hébergement, transport, gardes, APL, CESP, et le salaire année par année : coche ta situation et vois les aides d’interne auxquelles tu as droit, et à qui les demander.',
+  'Salaire, primes, hébergement, transport, gardes, APL : coche ta situation, vois ce que tu peux toucher et envoie ta demande, prête à signer.',
 );
 const verifie = dateLongue(AIDES_INTERNES_LAST_UPDATED_ISO);
 
@@ -130,7 +132,7 @@ const plus =
         </nav>
         <div class="ai-intro">
           <p class="ai-pastille">Montants vérifiés le {verifie}</p>
-          <h1 class="aff">{fr('Tes aides d’interne : à quoi as-tu droit ?')}</h1>
+          <h1 class="aff">{fr('Aides, primes et salaire de l’interne : à quoi as-tu droit ?')}</h1>
           <p class="lead">
             {fr('Coche ce qui te ressemble ce semestre, laisse vide le reste. La liste de tes aides se fait sous tes yeux : le montant, à qui la demander et le piège à éviter.')}
           </p>
@@ -200,7 +202,7 @@ const plus =
     <section class="band ai-demandes da-bloc" aria-labelledby="demandes">
       <div class="wrap">
         <div class="band-head">
-          <h2 id="demandes">Tes demandes, prêtes à envoyer</h2>
+          <h2 id="demandes">{fr('Demandes d’indemnité : tes modèles prêts à envoyer')}</h2>
           <p class="lead">{fr('Choisis ta demande, remplis ce qui manque : le texte se complète tout seul. Copie-le, ouvre-le dans ta messagerie ou imprime-le pour le signer, avec la liste des pièces à joindre.')}</p>
         </div>
         <DemandesAides client:visible />
@@ -210,7 +212,7 @@ const plus =
     <section class="band ai-ciel da-bloc" aria-labelledby="salaire">
       <div class="wrap ai-deux">
         <div class="band-head">
-          <h2 id="salaire">Ton salaire d’interne, année par année</h2>
+          <h2 id="salaire">{fr('Salaire de l’interne en médecine, année par année')}</h2>
           <p class="lead">{fr('Le brut fixé par l’arrêté des émoluments, avant cotisations, sans les gardes ni les aides. En phase 3, la ligne du docteur junior remplace celle de ton année. En SASPAS, une prime de responsabilité de 125 € brut par mois s’y ajoute.')}</p>
         </div>
         <div>
@@ -255,7 +257,7 @@ const plus =
     <section class="band da-bloc" aria-labelledby="detail">
       <div class="wrap ai-deux">
         <div class="band-head">
-          <h2 id="detail">Chaque aide, en détail</h2>
+          <h2 id="detail">{fr('Primes et indemnités de l’interne, une par une')}</h2>
           <p class="lead">{fr('Ce que dit le texte, le montant et la condition. Chaque fiche donne sa source.')}</p>
         </div>
         <div class="ai-faq">

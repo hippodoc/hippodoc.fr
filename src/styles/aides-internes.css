@@ -117,6 +117,7 @@
 .ai-dem-pastille { min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--line); border-radius: 22px; background: var(--paper); font: inherit; font-size: 0.9375rem; font-weight: 560; line-height: 1.3; color: var(--ink); cursor: pointer; scroll-margin-top: 120px; }
 .ai-dem-pastille:hover { border-color: var(--brand); }
 .ai-dem-pastille[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.ai-dem-fiche[hidden] { display: none; }
 .ai-dem-fiche { display: grid; gap: 16px; padding: 22px 20px; border-radius: 28px; background: var(--paper); box-shadow: var(--clay); }
 .ai-dem-fiche p { margin: 0; }
 .ai .ai-dem-fiche .ai-dem-t { margin: 0; font-family: var(--display); font-size: 1.375rem; font-weight: var(--dw); line-height: 1.2; }
