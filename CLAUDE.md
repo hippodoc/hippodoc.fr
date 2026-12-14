@@ -790,7 +790,14 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   `calc(50vh - 120px)` d'air, sans quoi la colonne butait sur le bas de la grille et passait sous l'en-tête ; au
   téléphone, barre fixe à 88 px du bord droit (16 px de la bulle), tant que le total (`[data-co-repere]`) n'est
   pas entier à l'écran, au-dessus de la bannière cookies (`--co-banniere`, sa hauteur lue par l'îlot), cachée
-  sous le tiroir et quand un champ a le focus. Bloc `ssr` comme les autres outils.
+  sous le tiroir et quand un champ a le focus. Bloc `ssr` comme les autres outils. **Fiche du résultat** (retour du
+  propriétaire du 14 décembre 2026, MIGRATION.md § 9.iy, « la fiche du résultat ») : à partir de 960 px, la rangée
+  des actions (« Copier », « Patient suivant ») est collée au bas de la fiche qui défile (`sticky`, `bottom: -16px`,
+  fond de papier, `scroll-padding-bottom` de la fiche) : toujours visible sans défiler la fiche ; « À vérifier » et
+  « Rappels » sont des plis fermés (`ListePliee`, `cotations_a_verifier`, `cotations_rappels`), leur compte dans le
+  titre (« À vérifier » sur la pastille de « à préciser ») ; lignes, total, « Ne pas ajouter » et les raisons des
+  états qui ne sont pas une cotation ne se plient jamais. Le RDV avec une consultation : les arrêtés permettent G +
+  RDV ; aucune source relevée ne dit « facture à part » (en attente d'un document d'ameli, § 9.iy).
 - **Espacements** (loupe, § 9.iv ; mesurés de 320 à 1 440 px, Chromium et WebKit) : 4 px entre deux textes
   d'un bloc ; 8 px entre voisins d'une ligne, contrôles d'un même groupe, un texte et son contrôle, un texte et
   un filet, et de remplissage horizontal de toute boîte peinte ; 12 px entre contrôles de groupes différents ou

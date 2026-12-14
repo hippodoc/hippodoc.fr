@@ -19321,6 +19321,69 @@ la base n'ont pas une ligne de changée.
   4. Sur l'aperçu Vercel de la pull request, avant de fusionner : un calcul, une source ouverte, un lien reçu, et
      `/_image` en 404.
 
+#### 9.iy, la fiche du résultat : boutons toujours visibles, plis, le rendez-vous prévention (14 décembre 2026)
+
+Retour du propriétaire, sur le moyeu à l'ordinateur, G + RDV cochés : (1) dans une fiche longue, « Copier » et
+« Patient suivant » ne s'atteignaient qu'en faisant défiler la fiche elle-même ; (2) trop de texte secondaire ;
+(3) « on ne facture pas G + RDV sur une même facture : on facture la G, puis une facture à part pour le RDV ».
+
+- **Les boutons** (`cotations.css`, à partir de 960 px) : la rangée des actions (« Copier », « Patient suivant »,
+  « Copier le lien du cas ») est collée au bas de la fiche (`position: sticky`, `bottom: -16px`, le remplissage bas de
+  la fiche), sur un fond de papier jusqu'au bord, un fondu de 12 px au-dessus. Le contenu défile derrière elle ; à sa
+  place dans le flux (fiche courte, ou fin du défilement), rien ne change (son remplissage bas de 12 px remplace la marge
+  de la phrase des dates qui la suit). `scroll-padding-bottom: 96px` sur la fiche : un contrôle qui prend le focus au
+  clavier ne passe pas sous elle. `top: 100px`, `max-height: calc(100vh - 204px)` et les 32 px au-dessus de la bulle
+  sont inchangés. Limite : tant que la page n'a pas défilé jusqu'à coller la colonne (fiche à 416 px du haut à
+  1 440 × 900), le bas de la fiche, donc la rangée, peut être sous le bord de la fenêtre : un défilement de la page
+  l'amène, comme avant. Téléphone : rien ne change (la fiche ne défile pas en elle-même ; la barre fixe reste).
+- **Les plis** (`Resultat.tsx`, `ListePliee`) : « À vérifier » puis « Rappels » (dans cet ordre, « À vérifier »
+  d'abord : il peut changer la facture) sont des `<details>` fermés, comme « À saisir dans ton logiciel », sur la même
+  feuille à lignes (un filet entre deux plis, 28 px d'encre à encre avec la partie d'avant). Le titre dit le compte :
+  « À vérifier » et « 2 points » (« 1 point ») sur la pastille de « à préciser » (`--wait-bg`, visible plié) ;
+  « Rappels » et son compte en encre. Lecteur d'écran : « À vérifier : 2 points ». Les lignes, le total et « Ne pas
+  ajouter » restent dépliés (« Ne pas ajouter » évite une erreur de facture, et il est coupé à trois codes) ; les
+  états « À compléter », « Une réponse à corriger », « Rien de plus à facturer » et « Cas non couvert » gardent leurs
+  raisons dépliées (essai `resultat.test.ts`) ; les « Conditions » de chaque cotation possible aussi (c'est le choix
+  entre elles) ; seul le « À vérifier » commun des cotations possibles se plie. « Copier » ne copie que les lignes
+  (`texteCopie`), plié ou non : rien ne se perd. Mesure : `data-ph="cotations_a_verifier"`, `cotations_rappels`
+  (l'autocapture n'emporte que le titre et le compte, dans la zone `ph-sensitive`).
+- **Le rendez-vous prévention (RDV) avec une consultation : rien de changé dans la base**, faute de texte. Ce que
+  disent les sources du registre :
+  - arrêté du 28 juillet 2026, art. 5, V (et arrêté du 28 mai 2024, art. 4, V) : « La facturation d'un entretien de
+    prévention n'est pas cumulable avec la facturation d'un autre acte inscrit sur les listes prévues à l'article
+    L. 162-1-7 du code de la sécurité sociale, sauf exceptions mentionnées à l'article 6 du présent arrêté. » ;
+  - art. 6 (art. 5 en 2024) : « Dans le cas où un besoin est identifié lors du déroulement de l'entretien de
+    prévention, peut s'ajouter à la facturation du tarif mentionné à l'article 5, la facturation d'une consultation de
+    base ou d'un des actes techniques suivants : » ; « Une seule consultation, acte technique ou prestation est
+    facturable en complément du tarif mentionné à l'article 5 par entretien de prévention. »
+  Les arrêtés permettent donc la consultation EN PLUS du RDV (d'où G + RDV = 60,00 €) ; aucun ne dit qu'elle se
+  facture sur une feuille de soins à part. Ni la NGAP, ni les mémos d'ameli du registre, ni les plaquettes de MG
+  France ne parlent du RDV avec un autre acte. Hors du registre : la fiche SESAM-Vitale n° 260v3 (« Création du code
+  prestation RDV », sesam-vitale.fr) classe le RDV « Acte exclu du PDS » (parcours de soins) et remboursé à 100 %,
+  ce qui rend plausible une facture à part (une feuille de soins porte une seule situation de parcours), sans le dire ;
+  d'après un moteur de recherche, la page d'ameli « Mon bilan prévention par les médecins »
+  (ameli.fr/medecin/sante-prevention/bilan-prevention-ages-cles) dirait que l'acte en sus demande une feuille de soins
+  (FSE ou FSP) spécifique, qui suit des règles du parcours de soins distinctes de celles du code RDV (La Revue du
+  Praticien l'écrit aussi, sans source) ; ameli refuse la lecture automatique (403) et la circulaire CIR-14/2025
+  (registre, `a-fournir`) ne répondait pas (503) : aucune phrase n'a pu être relevée mot pour mot. Aucune règle n'est
+  donc écrite. Aucun autre code de la base n'a, dans ses relevés, de règle « se facture seul » ou « sur une feuille à
+  part » (recherche dans tous les relevés : « isolément », « seul », « feuille de soins », « séparément »… ; les
+  seuls « feuille de soins » sont le code à transmettre de MPH, CSO et CSE, pas une facture à part).
+  Le mécanisme prévu, quand le texte sera là : une règle de la base qui marque deux codes « sur des factures
+  distinctes » (relevé à l'appui), et un état du résultat qui rend une facture par groupe (« Facture 1 : G … »,
+  « Facture 2 : RDV … »), un total par facture, la copie par facture, sans total commun ; les cas d'école positifs et
+  négatifs et l'oracle à relire, comme toute règle.
+- **Contenu ajouté (à relire par le propriétaire)** : les titres de plis « À vérifier » et « Rappels » avec « 1 point »
+  ou « N points ». Aucun autre mot.
+- **Ce qui reste au propriétaire** :
+  1. Fournir en PDF (comme la page des tarifs) la page d'ameli « Mon bilan prévention par les médecins, un temps
+     d'échange dédié à la prévention » (espace médecin), et la circulaire CIR-14/2025 si elle traite du RDV : si l'une
+     dit que l'acte en sus se facture sur une feuille de soins à part, elle se relève, puis la règle et l'affichage en
+     deux factures se construisent par la chaîne (relevé, fiche, cas, oracle). Sans texte, la fiche garde G + RDV =
+     60,00 € (ce que permettent les arrêtés).
+  2. Décider si « À vérifier » doit rester plié quand il porte une question qui change le code (tranche d'âge du RDV
+     « à préciser » : G, ou RDV) ; aujourd'hui, seul le compte le signale.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
