@@ -63,7 +63,7 @@ const pliSalaire = {
   id: 'salaire',
   question: fr('Combien gagne un interne en médecine ?'),
   reponse: fr(
-    `${a1} brut par an en 1re année, soit environ ${euros(SALAIRE.annees[0].annuel / 12)} par mois, ${a2} en 2e année, ${a3} en 3e, ${a4} en 4e et ${a5} en 5e année. Les quatre premiers semestres, s’y ajoute une indemnité de sujétions de ${euros(SALAIRE.sujetion)} brut par mois ; en 4e et 5e année, une prime de responsabilité de ${euros(SALAIRE.responsabilite['4e année'])} et ${euros(SALAIRE.responsabilite['5e année'])} brut par an. Le docteur junior de médecine générale touche ${euros(SALAIRE.docteurJuniorMG.mensuel, 0)} brut par mois et une prime d’autonomie supervisée de ${euros(SALAIRE.docteurJuniorMG.primeAutonomie, 0)} brut par an. Les gardes et les aides de cette page viennent en plus.`,
+    `${a1} brut par an en 1re année, soit environ ${euros(SALAIRE.annees[0].annuel / 12)} par mois, ${a2} en 2e année, ${a3} en 3e, ${a4} en 4e et ${a5} en 5e année. Les quatre premiers semestres, s’y ajoute une indemnité de sujétions de ${euros(SALAIRE.sujetion)} brut par mois ; en 4e et 5e année, une prime de responsabilité de ${euros(SALAIRE.responsabilite['4e année'])} et ${euros(SALAIRE.responsabilite['5e année'])} brut par an. En phase 3, le docteur junior, de médecine générale comme des autres spécialités, touche ${euros(SALAIRE.docteurJunior.annuel)} brut par an et une prime d’autonomie supervisée de ${euros(SALAIRE.docteurJunior.primeAutonomie, 0)} brut par an (${euros(SALAIRE.docteurJunior.primeAutonomie2, 0)} la seconde année de phase 3). Les gardes et les aides de cette page viennent en plus.`,
   ),
   source: { texte: fr(SALAIRE.source.texte), url: SALAIRE.source.url },
 };
@@ -161,7 +161,7 @@ const plus =
           </div>
 
           <section class="ai-res" aria-labelledby="ai-res-t">
-            <h2 id="ai-res-t" class="ai-res-t">Tu y as droit</h2>
+            <h2 id="ai-res-t" class="ai-res-t">Ce que tu peux toucher</h2>
             <ul class="ai-liste" role="list">
               {AIDES.map((a) => (
                 <li class="ai-aide" data-aide={a.id}>
@@ -203,7 +203,7 @@ const plus =
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="salaire">Ton salaire d’interne, année par année</h2>
-          <p class="lead">{fr('Le brut fixé par l’arrêté des émoluments, avant cotisations, sans les gardes ni les aides.')}</p>
+          <p class="lead">{fr('Le brut fixé par l’arrêté des émoluments, avant cotisations, sans les gardes ni les aides. En phase 3, la ligne du docteur junior remplace celle de ton année.')}</p>
         </div>
         <div>
           <div class="ai-table">
@@ -221,9 +221,9 @@ const plus =
                   </tr>
                 ))}
                 <tr>
-                  <th scope="row">Docteur junior de médecine générale</th>
-                  <td>environ {euros(SALAIRE.docteurJuniorMG.mensuel * 12, 0)}</td>
-                  <td>{euros(SALAIRE.docteurJuniorMG.mensuel, 0)}<span class="ai-plus">+ {euros(SALAIRE.docteurJuniorMG.primeAutonomie, 0)} de prime par an</span></td>
+                  <th scope="row">Docteur junior (phase 3), médecine générale comprise</th>
+                  <td>{euros(SALAIRE.docteurJunior.annuel)}</td>
+                  <td>{euros(SALAIRE.docteurJunior.annuel / 12)}<span class="ai-plus">+ {euros(SALAIRE.docteurJunior.primeAutonomie, 0)} de prime par an ({euros(SALAIRE.docteurJunior.primeAutonomie2, 0)} la 2e année)</span></td>
                 </tr>
               </tbody>
             </table>

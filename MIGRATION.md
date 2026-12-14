@@ -19623,6 +19623,27 @@ les aides » ; « Go, je te fais full confiance, t'es le boss, pense à tout ».
 - Limites : les écrans de caf.fr n'ont pas pu être lus (anti-robot) ; le pas-à-pas suit service-public.fr.
   Les pièces « souvent demandées par les CHU » ne sont pas dans les textes et le disent.
 
+### 9.jc Les aides de l'interne : relecture « dit-on des bêtises ? » (14 décembre 2026)
+
+Question du propriétaire : « T'es sûr que tout est parfait, à jour, complet, pertinent, intuitif, épuré
+et cohérent ? Qu'on dit pas de bêtises ? » Corrigé :
+
+- **Docteurs juniors** : le tableau des salaires et sa question ne parlaient que de la médecine générale.
+  La phase 3 existe dans presque toutes les spécialités : une ligne « Docteur junior (phase 3), médecine
+  générale comprise », 28 495,49 € brut par an (annexe XI) et la prime d'autonomie supervisée de 5 000 €
+  (6 000 € la seconde année de phase 3, arrêté du 11 février 2020) ; « En phase 3, la ligne du docteur
+  junior remplace celle de ton année ». L'« environ 28 500 € » calculé disparaît.
+- **Hébergement** : la case « L'hôpital te loge » retire l'indemnité de 300 € (établissement public,
+  D6153-10-1, 8°). `saufSi` devient une liste d'exclusions (une aide disparaît dès que l'une est réunie).
+- **« Tu y as droit » devient « Ce que tu peux toucher »** : la prime d'activité et l'APL y figurent comme
+  possibles, pas comme dues.
+- **CAF** : « Si la CAF te reconnaît étudiant, avant 28 ans elle compte un forfait » (au conditionnel :
+  aucun texte ne dit que l'interne en DES est classé étudiant).
+- **Abonnement** : le décret demande « les justificatifs de transport » et un titre nominatif, pas un
+  justificatif de paiement (carte, lettre et pièces corrigées).
+- `AIDES_INTERNES_LAST_UPDATED_ISO` et `OUTILS_LAST_UPDATED_ISO` au 14 décembre 2026 (textes relus).
+- Vérifié dans Chromium : six combinaisons, totaux 84, 514, 56, 1 084, 458 et 84 €.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

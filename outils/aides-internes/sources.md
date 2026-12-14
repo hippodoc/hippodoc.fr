@@ -185,3 +185,15 @@ jour-là) et sur codes.droit.org (CSP, mise à jour du 11 décembre 2026).
   1er décembre 2026) ; intitulés des téléservices : « Demande d'aide personnelle au logement (APL, ALF,
   ALS) », « Vérifier vos droits à la prime d'activité », « Demande de prime d'activité ». Les écrans de
   caf.fr n'ont pas pu être lus (anti-robot) : la page ne dit pas où se trouve chaque case.
+
+## Relecture du 14 décembre 2026 (« dit-on des bêtises ? »)
+
+- **Docteurs juniors de toutes les spécialités** : annexe XI de l'arrêté du 8 juillet 2022 (montants au
+  1er juillet 2023), « Année de phase 3 28 495,49 »
+  (https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000047779517) ; prime d'autonomie
+  supervisée, arrêté du 11 février 2020, art. 2 : « 1° Pour l'année de phase 3 : 5 000 € ; 2° Pour la
+  seconde année de phase 3, lorsqu'elle est prévue par la maquette de formation : 6 000 €. »
+  (https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000041582655). Le salaire de la seconde année
+  de phase 3 n'a pas été relevé : la page donne celui de l'année de phase 3.
+- **Hébergement** : l'interne logé par l'hôpital (établissement public) en est exclu (D6153-10-1, 8°) :
+  la case « L'hôpital te loge » la retire.

@@ -146,10 +146,10 @@ export const DEMANDES: Demande[] = [
     destinataire: 'Direction des affaires médicales – CHU de {chu}',
     objet: 'Prise en charge partielle de mon abonnement de transport',
     modele:
-      'Madame, Monsieur,\n\nJe suis interne en {specialite} ({annee}), avec pour CHU de rattachement celui de {chu}. J’utilise les transports en commun pour me rendre sur mon lieu de travail, {stageLieu}.\n\nJe vous prie de bien vouloir mettre en place la prise en charge partielle de mon abonnement, à hauteur de 75 % de son prix, prévue par le décret n° 2010-676 du 21 juin 2010.\n\nVous trouverez ci-joint mon titre d’abonnement nominatif et le justificatif de son paiement.' +
+      'Madame, Monsieur,\n\nJe suis interne en {specialite} ({annee}), avec pour CHU de rattachement celui de {chu}. J’utilise les transports en commun pour me rendre sur mon lieu de travail, {stageLieu}.\n\nJe vous prie de bien vouloir mettre en place la prise en charge partielle de mon abonnement, à hauteur de 75 % de son prix, prévue par le décret n° 2010-676 du 21 juin 2010.\n\nVous trouverez ci-joint mon titre d’abonnement, établi à mon nom.' +
       FORMULE +
       SIGNATURE,
-    pieces: ['Ton titre d’abonnement, à ton nom', 'Le justificatif de paiement (facture ou relevé de l’opérateur)'],
+    pieces: ['Ton titre d’abonnement, à ton nom (le décret exige un titre nominatif)', 'Si ton CHU le demande : l’attestation de paiement de l’opérateur'],
     source: { texte: 'Décret n° 2010-676 du 21 juin 2010', url: `${LEGI}LEGIARTI000047987737` },
   },
   {
@@ -225,7 +225,7 @@ export const DEMANDES: Demande[] = [
     etapes: [
       'Si tu n’es pas encore allocataire, crée ton compte sur caf.fr.',
       'Fais une vraie demande, pas seulement une simulation : « Demande d’aide personnelle au logement (APL, ALF, ALS) ». La simulation n’est qu’une estimation ; seule la demande ouvre un droit.',
-      'Déclare-toi étudiant (inscrit en DES) et donne les ressources demandées. Avant 28 ans, la CAF compte un forfait étudiant au lieu de ton salaire.',
+      'Déclare-toi étudiant (inscrit en DES) et donne les ressources demandées. Si la CAF te reconnaît étudiant, avant 28 ans elle compte un forfait à la place de ton salaire.',
       'Une seule demande sert aux deux aides : APL pour un logement conventionné, ALS sinon.',
       'À chaque changement de stage et de logement, déclare ta nouvelle adresse à la CAF : l’aide se recalcule.',
     ],

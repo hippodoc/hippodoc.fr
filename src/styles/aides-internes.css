@@ -1,5 +1,5 @@
 /* Les aides de l'interne (/outils/aides-internes). Tout sous `.ai` (le <main>). Un ciel (fil
-   d'Ariane, titre, le questionnaire et « Tu y as droit »), une feuille sable (les aides en
+   d'Ariane, titre, le questionnaire et « Ce que tu peux toucher »), une feuille sable (les aides en
    détail), une feuille ciel (ce à quoi l'interne n'a pas droit), la fin. Aucune classe
    utilitaire. Les règles qui affichent chaque aide sont écrites depuis les données
    (`reglesDuQuestionnaire`, src/data/aidesInternes.ts), dans <head>. */
