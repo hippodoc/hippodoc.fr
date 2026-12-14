@@ -28,6 +28,7 @@ import { caseopedia, questionsFAQ } from '@/data/boussoleData';
 import { CALCULETTE_EXAMPLES } from '@/components/calculette/calculetteExamples';
 import { cotationsIndexees } from '@/lib/cotations/publication';
 import moteurCotations from '@/data/cotations/moteur.json';
+import { AIDES_INTERNES_LAST_UPDATED_ISO, NB_AIDES } from '@/data/aidesInternes';
 
 export { OUTILS_LAST_UPDATED_ISO };
 
@@ -156,6 +157,18 @@ export const OUTILS: Outil[] = [
     requete: 'cotation médecine générale',
     articlesVoisins: ['pdsa-exoneration-gardes-regulees', 'maitrise-ton-logiciel-metier-en-30-min', 'checklist-ultime-medecin-remplacant'],
     ...(COTATIONS_EN_LIGNE ? cotationsEnLigne() : {}),
+  },
+  {
+    id: 'aides-internes',
+    titre: 'Aides de l’interne',
+    phrase: 'Hébergement, transport, gardes, APL, salaire\u00a0: coche ta situation, vois ce que tu touches et à qui le demander.',
+    groupe: 'carriere',
+    etat: 'en-ligne',
+    href: '/outils/aides-internes',
+    profils: ['interne'],
+    requete: 'prime interne médecine',
+    articlesVoisins: ['frais-pros-medecins-salaries-internes-2026', 'guide-impots-internes-remplacants'],
+    preuve: `${NB_AIDES} aides · vérifiées le ${dateLongue(AIDES_INTERNES_LAST_UPDATED_ISO)}`,
   },
   {
     id: 'contrat',

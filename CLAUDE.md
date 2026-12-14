@@ -631,6 +631,15 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   la page, jamais celle d'un build ; le changement de l'en-tête ne touche le `lastmod` d'aucune
   page.
 
+## Les aides de l'interne (§ 9.iz)
+
+`/outils/aides-internes` : un questionnaire à cocher, sans JS, et une fiche par aide. Données
+`src/data/aidesInternes.ts` (les règles CSS du questionnaire s'en tirent : `reglesDuQuestionnaire`),
+page et feuille `aides-internes.*`, exclues du `content` de Tailwind. Chaque montant vient d'un texte
+cité mot pour mot dans `outils/aides-internes/sources.md` ; le tableur du syndicat qui en est le point
+de départ n'est jamais recopié. `AIDES_INTERNES_LAST_UPDATED_ISO` ne se relève qu'après avoir relu
+les textes (gardes, émoluments, APL, prime d'activité : chaque revalorisation et chaque rentrée).
+
 ## Les cotations (§ 9.ir, § 9.iv)
 
 L'outil de cotations de médecine générale (conception : `docs/superpowers/specs/2026-12-07-cotations-design.md`).

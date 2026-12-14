@@ -19495,6 +19495,99 @@ courantes ou utilisées au début. » Convenu avec lui : un vrai aide-mémoire.
   Lighthouse (moyeu, téléphone) : accessibilité 100, bonnes pratiques 100, SEO 100, performance 90 (machine chargée ;
   même bruit qu'en § 9.iy, tâche 3). WebKitGTK : ouverture, ajout et calcul à 1 440 px, feuille plein écran et page
   masquée à 390 px.
+### 9.iz Les aides de l'interne : un nouvel outil gratuit, /outils/aides-internes (13 décembre 2026)
+
+**Demande du propriétaire** (13 décembre 2026) : tirer du tableur « Aides, primes et salaires de
+l'interne » d'un syndicat d'internes un outil de `/outils`, utile aux internes et porteur de SEO.
+Conception : `docs/superpowers/specs/2026-12-13-aides-internes-design.md` (« ok go » du propriétaire).
+
+**Contenu ajouté** (nouveau texte, à relire par le propriétaire) : la page `/outils/aides-internes`
+(`src/pages/outils/aides-internes.astro`, feuille `src/styles/aides-internes.css`, données
+`src/data/aidesInternes.ts`). Le tableur n'est pas recopié : chaque règle et chaque montant ont été
+relus sur le texte officiel, cités mot pour mot dans `outils/aides-internes/sources.md`, qui liste
+aussi ce que le tableur disait de faux ou de périmé (abonnement à 50 % au lieu de 75 %, indemnité
+de transport ouverte à tout stage hors CHU au lieu du seul stage ambulatoire, avantages en nature
+inversés, APL « jusqu'à 30 ans » au lieu de 28, prime d'activité « trois premiers mois »). Le
+conseil du tableur sur le nombre de jours « déclaratif » du forfait mobilités durables est écarté.
+
+- **Questionnaire sans JS** : dix cases à cocher (`ph-no-capture`) ; les règles qui affichent chaque
+  aide sont écrites depuis les données (`reglesDuQuestionnaire`, une balise `<style>` dans `<head>`),
+  le total « au moins N € brut par mois » est la somme des parts posées par les mêmes règles
+  (`--ai-m-<id>`), lue par un compteur en `calc()`. Un `counter-increment` sur les aides affichées,
+  essayé d'abord, restait à « 0 € » dans WebKit (pas de recomptage quand `:has()` change) ; vérifié
+  dans Chromium et WebKit : 84 € sans réponse, 458 € avec ambulatoire, ZIP, 15 km et « nourri ».
+  Sans `:has()`, toutes les aides s'affichent et le total est masqué. Le total est en `aria-hidden`.
+  Lighthouse (local) : 99, 100, 100, 100.
+- **SEO** : 13 plis (`<details class="qa">`, `FAQPage` égal à l'écran, source comprise), `WebPage`
+  avec `lastReviewed`, fil d'Ariane Accueil › Outils gratuits › Aides de l'interne (règle de la
+  conception de `/outils`, § 7) ; image de partage (`PARTAGE_PAGES`, sable, « checklist ») ; ligne
+  dans `llms.txt` ; `lastmod` `AIDES_INTERNES_LAST_UPDATED_ISO`.
+- **Registre `/outils`** : entrée `aides-internes` (groupe « Revenus et carrière », qui s'affiche
+  pour la première fois), icône d'une pièce ; preuve « 8 aides · vérifiées le … » (`NB_AIDES`) ;
+  deuxième réponse de la FAQ de `/outils` complétée (« les aides de l'interne ») ;
+  `OUTILS_LAST_UPDATED_ISO` au 13 décembre 2026. Ni l'en-tête ni le pied ne changent.
+- `PLANCHER_FAQ` relevé à 103 pages et 637 questions. Fichiers exclus du `content` de Tailwind
+  (`tailwind.config.ts`) ; la feuille commune garde son nom (`_astro_assets.BW61kIOb.css`).
+- **Preuve « pages inchangées »** : construit contre `main` (après sa fusion du 14 décembre 2026,
+  cotations publiées), seuls diffèrent `/outils`, `/ig` (son module des outils, tiré du registre :
+  « 7 outils », « Aides de l'interne » en plus, regardé à 360 px), `llms.txt`, le sitemap et les deux
+  articles de § 9.ja ; s'ajoutent la page, sa feuille et son image de partage. Feuille commune
+  inchangée (`_astro_assets.BW61kIOb.css`).
+
+**Relecture du 14 décembre 2026** (question du propriétaire : « complet, à jour, intuitif, fluide,
+stylé, pertinent et cohérent ? ») :
+- Au téléphone, le résultat était sous dix cases : une barre collée au bas des questions dit le total et
+  le nombre d'aides au fil des réponses et mène au résultat (72 px libres à droite pour la bulle).
+- Section « Ton salaire d'interne, année par année » (tableau de la 1re à la 5e année, docteur junior
+  de médecine générale, sujétions et primes de responsabilité) et sa question « Combien gagne un
+  interne en médecine ? ». Titre de la page : « Aides, primes et salaire de l'interne en médecine ».
+- Question « Tu es docteur junior de médecine générale » : prime de 1 000 € par mois en ZIP, qui
+  remplace les indemnités de transport et d'hébergement (elles ne s'affichent plus avec elle).
+- Plis CESP (1 200 € par mois, arrêté du 16 octobre 2026) et aides des collectivités (L1511-8 CGCT),
+  fiche « APL ou ALS » à 28 ans ou plus ; « laisse vide le reste » dans le chapô.
+- Le total passe 1 000 € : milliers écrits à part (compteurs et `mod()`), vérifié dans Chromium et
+  WebKit (84, 514, 1 084, 1 028, 486 €). Preuve de /outils : « 11 aides ». `PLANCHER_FAQ` : 642.
+
+**Ce qui reste au propriétaire**
+1. Le nom du syndicat, et s'il faut le citer (« d'après le tableur de … ») : la page ne le cite pas.
+2. Le fil d'Ariane des outils existants (Accueil › Outils gratuits › outil, conception de `/outils`,
+   § 7) : laissé au plan 3 des cotations, publiées entre-temps sur `main` (§ 9.iv), qui le prévoit.
+   Cette page a déjà ce fil.
+3. Points sans texte clair, dits comme tels sur la page : l'interne au forfait étudiant de la CAF
+   (déduit de son inscription en DES), la date de la limite de 28 ans, le cumul du forfait mobilités
+   durables avec l'indemnité de transport de 130 € (la page ne l'affirme pas).
+4. Étape 2 possible : une page par grosse aide (le salaire est sur la page depuis le 14 décembre).
+6. Liens depuis les articles `frais-pros-medecins-salaries-internes-2026` et
+   `guide-impots-internes-remplacants` vers la page : contenu d'article modifié, à décider.
+5. L'entrée dans la liste « Outils gratuits » de l'en-tête ou le pied : non faite (mesure aux sept
+   largeurs exigée) ; le `<h1>` de `/outils` reste sans « Tous » (six outils désormais : à décider).
+
+### 9.ja Contenu modifié : deux articles des internes mènent aux aides de l'interne (14 décembre 2026)
+
+Accord du propriétaire (« fais les choses bien, je te fais confiance », 14 décembre 2026). Procédure
+`nouvel-article`, « Modifier un article déjà en ligne » : un lien posé sur des mots déjà présents, aucun
+mot ajouté, `updatedDate` au 14 décembre 2026 (frontmatter et `src/generated/blog-meta.json`).
+
+- `frais-pros-medecins-salaries-internes-2026`, partie « Spécial internes » : « demande au CHU **les
+  indemnités auxquelles tu as droit** » → `/outils/aides-internes`.
+- `guide-impots-internes-remplacants`, partie sur la déclaration : « ton **salaire d'interne** » →
+  `/outils/aides-internes#salaire`.
+
+**Correction factuelle** (accord du propriétaire, 14 décembre 2026 : « corrige la prime de
+responsabilité ») : dans `frais-pros-medecins-salaries-internes-2026`, « **Prime de responsabilité
+SASPAS** : 125 €/mois brut en médecine générale, à partir de la 4e année. » devient « **Prime de
+responsabilité** : 2 154,10 €/an brut en 4e année (environ 180 €/mois), 4 273,93 €/an en 5e année. »
+Source : annexe X de l'arrêté du 8 juillet 2022, montants au 1er juillet 2023 (« V-Montant brut annuel
+de la prime de responsabilité / internes en médecine de 5e année 4 273,93 / internes en médecine et en
+pharmacie de 4e année 2 154,10 » ; outils/aides-internes/sources.md). 125 € par mois, soit 1 500 € par
+an, était le montant d'avant cette revalorisation ; la prime vaut pour tous les internes de 4e et
+5e année, pas pour le seul SASPAS. **Reste au propriétaire** : l'image 15 du diaporama
+(`frais-pros-medecins-salaries-internes-2026-slide-15.png`) montre encore « Prime de responsabilité
+SASPAS · 125 € brut / mois » ; une image ne se retouche pas ici, elle se refait avec le kit de fiche.
+
+**Signalé, non corrigé** : « avec logement à titre onéreux » (indemnité d'hébergement) n'est
+pas dans le texte relu (D6153-10-1, 8° ; arrêté du 3 juillet 2018) : condition peut-être tirée du
+formulaire de demande, non vérifiée. La page des aides ne la mentionne pas.
 
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 

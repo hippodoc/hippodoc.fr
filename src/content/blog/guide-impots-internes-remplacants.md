@@ -2,7 +2,7 @@
 title: "Impôts 2026 des internes qui remplacent"
 description: "Interne ayant fait des remplas en 2025 ? Salaire CHU + rétrocessions BNC : tout déclarer en 2026, étape par étape, sans confusion."
 pubDate: "2026-05-01"
-updatedDate: "2026-11-15"
+updatedDate: "2026-12-14"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Fiche Fiscalité"
@@ -79,7 +79,7 @@ slides:
 Tu es interne en CHU.\
 En 2025, tu as fait des remplacements libéraux pendant tes vacances, tes week-ends, tes gardes ou tes périodes off — sous couvert de ta [licence de remplacement](/blog/obtenir-sa-licence-de-remplacement).
 
-En 2026, tu ne vas donc pas déclarer uniquement ton salaire d'interne. Tu vas déclarer **deux types de revenus** sur la même déclaration :
+En 2026, tu ne vas donc pas déclarer uniquement ton [salaire d'interne](/outils/aides-internes#salaire). Tu vas déclarer **deux types de revenus** sur la même déclaration :
 
 • ton salaire CHU, en **traitements et salaires** ;\
 • tes [rétrocessions](/blog/retrocession-honoraires-medecin-remplacant) de remplacement, en **BNC**.

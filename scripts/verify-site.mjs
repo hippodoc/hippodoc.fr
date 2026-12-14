@@ -1169,10 +1169,10 @@ const estRepereFaq = (signes, chiffresAdmis) =>
    baissent pas sans qu'on le décide. Le reste du contrôle part du schéma : une page qui
    perd tout son FAQPage, ou un bloc entier de questions retiré du schéma et resté à
    l'écran (une rubrique de `/faq`, un groupe du guide), n'y laisse rien à comparer.
-   Compte du 13 novembre 2026. Au-dessus (nouvel article, nouvelle question) : un
+   Compte du 13 novembre 2026, relevé le 13 décembre 2026 (aides de l’interne). Au-dessus (nouvel article, nouvelle question) : un
    avertissement, relever le plancher. En dessous : une erreur, ne l'abaisser que si la
    disparition est voulue. */
-const PLANCHER_FAQ = { pages: 102, questions: 624 };
+const PLANCHER_FAQ = { pages: 103, questions: 642 };
 /* Le moyeu des cotations (`/outils/cotations`, quatre questions) et les six pages d'actes (trois à cinq
    questions chacune, `src/data/cotations/pages.ts`) ne se construisent que si la garde de publication est
    ouverte : ils comptent alors en plus. */

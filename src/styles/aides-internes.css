@@ -1,0 +1,142 @@
+/* Les aides de l'interne (/outils/aides-internes). Tout sous `.ai` (le <main>). Un ciel (fil
+   d'Ariane, titre, le questionnaire et « Tu y as droit »), une feuille sable (les aides en
+   détail), une feuille ciel (ce à quoi l'interne n'a pas droit), la fin. Aucune classe
+   utilitaire. Les règles qui affichent chaque aide sont écrites depuis les données
+   (`reglesDuQuestionnaire`, src/data/aidesInternes.ts), dans <head>. */
+
+.ai { overflow-wrap: break-word; }
+/* Ce qui tient ensemble (un mot à traits d’union d’une question) : `<span class="nb">`. */
+.ai .nb { white-space: nowrap; }
+/* Corps de texte en rem (la feuille de la DA les pose en px). */
+.ai .da-bloc { font-size: 1.0625rem; }
+.ai .lead { font-size: 1.125rem; line-height: 1.55; }
+.ai h2 { --corps: clamp(min(1.875rem, 9vw), 4vw, 3rem); }
+
+/* Le ciel : il passe sous la pastille de l'en-tête et lui réserve le haut. */
+.ai .ai-tete { position: relative; padding: 100px 0 92px; background: linear-gradient(var(--sky-1) 0, var(--sky) 460px); }
+.ai-fil { font-size: 0.90625rem; color: var(--ink-2); }
+.ai-fil ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin: 0; padding: 0; list-style: none; }
+.ai-fil a { display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0; border-radius: 6px; color: inherit; text-decoration: underline; text-decoration-color: rgba(58, 75, 120, 0.4); text-underline-offset: 4px; }
+.ai-fil a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.ai-fil [aria-current] { font-weight: var(--tb); color: var(--ink); }
+
+.ai-intro { margin-top: 18px; max-width: 46rem; }
+.ai-intro > * { margin: 0; }
+.ai .ai-intro .ai-pastille { display: inline-block; margin-bottom: 14px; padding: 5px 14px; border-radius: 18px; background: var(--paper); box-shadow: var(--clay-sm); font-size: 0.84375rem; font-weight: var(--tb); line-height: 1.5; color: var(--ink); }
+.ai .ai-intro h1 { --corps: var(--h1-page); text-wrap-style: balance; }
+.ai .ai-intro .lead { margin-top: 14px; }
+
+/* L'outil : les questions, puis le résultat ; côte à côte à partir de 900 px. */
+.ai-outil { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 30px; }
+
+/* Les questions : une fiche par groupe, une case par ligne. */
+.ai-questions { display: grid; gap: 14px; }
+.ai-groupe { min-width: 0; margin: 0; padding: 14px 18px 6px; border: 0; border-radius: 24px; background: var(--paper); box-shadow: var(--clay-sm); }
+.ai .ai-groupe .ai-groupe-t { padding: 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; color: var(--ink-3); }
+.ai-q { position: relative; display: flex; gap: 12px; align-items: flex-start; min-height: 52px; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.ai-groupe-t + .ai-q { border-top: 0; }
+/* La vraie case reste dans la page (clavier, lecteur d'écran), sous son dessin. */
+.ai-q input { position: absolute; top: 12px; left: 0; width: 26px; height: 26px; margin: 0; opacity: 0; cursor: pointer; }
+.ai-case { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 26px; height: 26px; border: 2px solid var(--ink-3); border-radius: 8px; background: var(--paper); transition: background-color 0.15s, border-color 0.15s; }
+.ai-case::after { content: ""; width: 12px; height: 7px; margin-top: -3px; border: solid var(--paper); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); opacity: 0; }
+.ai-q input:checked + .ai-case { border-color: var(--brand); background: var(--brand); }
+.ai-q input:checked + .ai-case::after { opacity: 1; }
+.ai-q input:focus-visible + .ai-case { outline: 3px solid var(--brand); outline-offset: 2px; }
+.ai-q:hover .ai-case { border-color: var(--brand); }
+.ai-q-txt { display: grid; gap: 2px; padding-top: 1px; }
+.ai-q-t { font-weight: 560; line-height: 1.4; color: var(--ink); }
+.ai-q-p { font-size: 0.9375rem; line-height: 1.45; color: var(--ink-2); }
+
+/* La barre du téléphone : collée au bas de l'écran tant que les questions défilent ; 72 px libres
+   à droite pour la bulle de chat (CLAUDE.md, « Bulle de chat sur téléphone »). Masquée sans
+   :has() (le total n'y serait pas) et à partir de 900 px (le résultat est à côté). */
+.ai-recap { display: none; }
+@supports selector(:has(*)) {
+  .ai .ai-recap { position: sticky; bottom: 12px; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 4px 56px 0 0; padding: 10px 16px; border-radius: 20px; background: var(--ink); color: var(--paper); box-shadow: var(--clay); }
+}
+.ai-recap-n::before { font-family: var(--display); font-size: 1.375rem; font-weight: var(--dw); line-height: 1.1; letter-spacing: -0.01em; }
+.ai-recap-p { font-size: 0.9375rem; }
+.ai-recap-lien { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -10px 0 -10px auto; font-size: 0.9375rem; font-weight: var(--tb); color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Le résultat : une fiche blanche ; le total s'affiche en tête (son nombre : la somme écrite par
+   `reglesDuQuestionnaire`, dans <head>). */
+.ai-res { display: flex; flex-direction: column; align-self: start; padding: 22px 20px 18px; border-radius: 28px; background: var(--paper); box-shadow: var(--clay); }
+.ai .ai-res .ai-res-t { order: -2; margin: 0; font-family: var(--display); font-size: 1.5rem; font-weight: var(--dw); line-height: 1.2; letter-spacing: -0.012em; }
+.ai-total { display: none; order: -1; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 10px 0 4px; padding: 14px 16px; border-radius: 18px; background: var(--sky); }
+.ai-total-n::before { font-family: var(--display); font-size: 2rem; font-weight: var(--dw); line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+.ai-total-p { font-size: 0.9375rem; line-height: 1.45; color: var(--ink-2); }
+@supports selector(:has(*)) {
+  .ai-total { display: flex; }
+}
+
+.ai-liste { margin: 0; padding: 0; list-style: none; }
+.ai-aide { display: flex; flex-direction: column; gap: 6px; padding: 14px 0; border-top: 1px solid var(--line); }
+.ai-aide > p { margin: 0; }
+.ai .ai-aide .ai-aide-haut { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+.ai-aide-t { font-weight: var(--tb); font-size: 1.0625rem; line-height: 1.3; color: var(--ink); }
+.ai-aide-m { font-weight: var(--tb); line-height: 1.3; color: var(--brand); white-space: nowrap; }
+.ai .ai-aide .ai-aide-p { font-size: 0.96875rem; line-height: 1.5; color: var(--ink-2); }
+.ai .ai-aide .ai-aide-piege { padding: 10px 12px; border-radius: 14px; background: var(--sand); font-size: 0.9375rem; line-height: 1.5; color: var(--ink); }
+.ai-aide-lien { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin: -6px 0 -10px; font-size: 0.9375rem; font-weight: var(--tb); color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Deux colonnes à partir de 900 px : le titre de la feuille à gauche, le contenu à droite. */
+.ai-deux { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.ai .ai-deux .band-head { margin-bottom: 22px; }
+.ai-ciel { background: var(--sky-soft, #EEF4FF); }
+.ai-faq .qa-in p { max-width: none; }
+.ai .ai-faq .ai-src { margin-top: 10px; font-size: 0.9375rem; color: var(--ink-2); }
+.ai-src a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Le salaire : un tableau sur une fiche blanche, qui défile de côté s'il manque de place. */
+.ai-table { overflow-x: auto; border-radius: 26px; background: var(--paper); box-shadow: var(--clay-sm); }
+.ai-table table { width: 100%; border-collapse: collapse; font-size: 0.96875rem; line-height: 1.4; }
+.ai-table th, .ai-table td { padding: 12px 14px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--ink); }
+.ai-table thead th { border-top: 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.ai-table tbody th { font-weight: var(--tb); }
+.ai-table td { white-space: nowrap; }
+.ai-plus { display: block; margin-top: 2px; font-size: 0.875rem; color: var(--ink-2); white-space: normal; }
+.ai-faq-seule { margin-top: 14px; }
+.ai .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* La suite : des lignes fléchées. */
+.ai-suite { display: grid; margin: 0; padding: 4px 20px; border-radius: 26px; background: var(--paper); box-shadow: var(--clay-sm); }
+.ai-lien { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 0; border-top: 1px solid var(--line); font-weight: 560; line-height: 1.4; color: var(--ink); text-decoration: none; }
+.ai-lien:first-child { border-top: 0; }
+.ai-lien:hover { color: var(--brand); }
+.ai-lien svg { flex: none; color: var(--brand); }
+.ai .ai-mention { margin: 18px 0 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-2); }
+.ai-cta { margin-top: 22px; }
+
+/* L'appel : une fiche blanche, l'offre internes et l'essai. */
+.ai-appel { display: flex; flex-direction: column; gap: 18px; padding: 24px 22px 26px; border-radius: 28px; background: var(--paper); box-shadow: var(--clay); }
+.ai-appel p { margin: 0; }
+.ai-appel-t { font-size: 1.1875rem; font-weight: var(--tb); line-height: 1.3; color: var(--ink); }
+.ai .ai-appel .ai-appel-p { margin-top: 4px; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+.ai-appel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding-bottom: 5px; }
+.ai-appel .btn { min-height: 48px; padding: 6px 22px; font-size: 1rem; text-align: center; }
+.ai-appel-lien { display: inline-flex; align-items: center; min-height: 44px; font-weight: var(--tb); color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+
+/* La fin rejoint le pied de page sans filet clair. */
+.ai .ai-fin { margin-bottom: -1px; }
+
+@media (max-width: 559px) {
+  .ai .ai-tete { padding-bottom: 76px; }
+  .ai-res, .ai-groupe { padding-inline: 16px; }
+}
+@media (min-width: 900px) {
+  .ai .ai-tete { padding: 148px 0 124px; }
+  .ai .ai-recap { display: none; }
+  .ai-outil { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .ai-deux { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 28px 56px; align-items: start; }
+  .ai-deux > .band-head { position: sticky; top: 104px; }
+  .ai-deux > .ai-mention, .ai-deux > .ai-cta { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-case { transition: none; }
+}
+@media (forced-colors: active) {
+  .ai-groupe, .ai-res, .ai-suite, .ai-appel, .ai-pastille, .ai-total, .ai-recap, .ai-table { border: 1px solid CanvasText; }
+  .ai-case { forced-color-adjust: none; border-color: CanvasText; background: Canvas; }
+  .ai-q input:checked + .ai-case { background: Highlight; border-color: Highlight; }
+  .ai-case::after { border-color: Canvas; }
+}

@@ -70,8 +70,14 @@ export const SIMULATEUR_LAST_UPDATED_ISO = '2026-11-22';
 
 /** /outils (les outils gratuits, rangés par besoin : MIGRATION.md § 9.il) : date du dernier
  *  changement de la liste des outils (registre `src/data/outils.ts`) ou du texte de la page,
- *  jamais celle d'une construction. Page créée le 7 décembre 2026. */
+ *  jamais celle d'une construction. Page créée le 7 décembre 2026 ; les aides de l'interne y
+ *  entrent le 13 décembre 2026. */
 export const OUTILS_LAST_UPDATED_ISO = '2026-12-13';
+
+/** /outils/aides-internes : date de la dernière vérification des montants et des règles sur les
+ *  textes officiels (outils/aides-internes/sources.md), affichée sur la page ; `lastmod` du sitemap
+ *  et `dateModified` du JSON-LD. Jamais la date d'un simple habillage. */
+export const AIDES_INTERNES_LAST_UPDATED_ISO = '2026-12-13';
 
 /** /outils/cotations, le moyeu des cotations (plan 2, tâche 6) : date du dernier changement d'une valeur
  *  de la base qu'il affiche (tarif, libellé, règle) ou de son texte, jamais celle d'un contrôle mensuel sans
@@ -97,4 +103,5 @@ export const STATIC_LASTMOD: Record<string, string> = {
   '/tarifs': TARIFS_LAST_UPDATED_ISO,
   '/simulateur': SIMULATEUR_LAST_UPDATED_ISO,
   '/outils': OUTILS_LAST_UPDATED_ISO,
+  '/outils/aides-internes': AIDES_INTERNES_LAST_UPDATED_ISO,
 };

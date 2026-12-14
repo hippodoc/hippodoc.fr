@@ -2,7 +2,7 @@
 title: "Frais pros du médecin salarié 2026"
 description: "Frais réels ou forfait 10 % : ≈ 765 € d'impôt en moins pour un interne à 30 000 €. Guide 2026 des frais pros du médecin salarié."
 pubDate: "2026-05-09"
-updatedDate: "2026-11-25"
+updatedDate: "2026-12-14"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Guide et Conseil"
@@ -230,14 +230,14 @@ Le **bureau à domicile** ne se justifie que si télétravail formalisé OU abse
 
 ## 🎓 Spécial internes — Les 5 indemnités à demander AVANT
 
-Avant de penser frais réels, **demande au CHU les indemnités auxquelles tu as droit**. Elles sont versées en complément de la rémunération, exonérées de double déduction (ce qui est couvert par l'indemnité ne se redéduit pas en frais réels).
+Avant de penser frais réels, **demande au CHU [les indemnités auxquelles tu as droit](/outils/aides-internes)**. Elles sont versées en complément de la rémunération, exonérées de double déduction (ce qui est couvert par l'indemnité ne se redéduit pas en frais réels).
 
 ## ✅ Les 5 indemnités
 
 **Indemnité de sujétion** : 435 €/mois brut pour les internes de 1ère et 2e année (jusqu'au 4e semestre validé).\
 **Indemnité d'hébergement zone sous-dense** : 300 €/mois brut pour stage ambulatoire en zone définie à l'article L1434-4 du Code de la santé publique, avec logement à titre onéreux.\
 **Indemnité forfaitaire de transport** : 130 €/mois brut pour stage ambulatoire à plus de 15 km du CHU et du domicile.\
-**Prime de responsabilité SASPAS** : 125 €/mois brut en médecine générale, à partir de la 4e année.\
+**Prime de responsabilité** : 2 154,10 €/an brut en 4e année (environ 180 €/mois), 4 273,93 €/an en 5e année.\
 **[DOM/COM](/blog/medecin-outre-mer-avantages-fiscaux)** : indemnité spéciale de **+40 % des émoluments** pour stage agréé en Guadeloupe, Guyane, Martinique, La Réunion, Mayotte, Saint-Barthélemy, Saint-Martin, Saint-Pierre-et-Miquelon.
 
 ## 🏠 Cas particuliers : double résidence et déménagement
