@@ -845,6 +845,16 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   qu'il coche (la même série qu'une case cochée à la main : des actes seulement), les pastilles
   `ph-no-capture`. Rien au rendu du build : `SCRIPT_DU_LIEN` pose `data-co-cas` sur <html> quand la clé existe, et la
   feuille réserve 72 px (une rangée qui défile de côté) : CLS 0.
+- **Les repères outre-mer** (MIGRATION.md § 9.iy, « repères outre-mer ») : l'outil ne cote pas les DROM ; le moyeu montre,
+  en lecture seule, sous le tableau des codes (`#reperes-outre-mer`), les tarifs de référence d'ameli pour l'outre-mer
+  (page `ameli-tarifs-mg`, colonnes Guadeloupe Martinique, Guyane Réunion, Mayotte) des codes NGAP de la base, et le
+  résultat « Cas non couvert » d'un médecin en outre-mer y mène (`cotations_reperes_outre_mer`). Données :
+  `src/data/cotations/drom.ts`, chaque montant avec le relevé de sa ligne ; `refusDesReperes` (`src/lib/cotations/drom.ts`)
+  arrête la construction si un montant n'est pas celui du relevé, si la colonne Métropole n'est pas le tarif de la base, ou
+  si un code NGAP de la base n'a pas sa ligne : un code NGAP ajouté à la base reçoit son repère (relevé des colonnes
+  outre-mer). Aucun acte de la CCAM (l'annexe 24 ne donne qu'un coefficient : jamais de montant calculé). Ni le moteur ni
+  l'îlot ne lisent ce fichier ; la couverture des DROM par l'assistant reste un lot à part. Une nouvelle page des tarifs
+  d'ameli : relever ses lignes, puis les montants d'ici.
 - **Contrôles de `verify-site.mjs`** : « cotations : publication » (plus haut) ; garde ouverte, ceux du
   moyeu et des pages (construites, `lastmod` et `dateModified`, `lastReviewed` = `verifieLe`, `reviewedBy`
   du WebPage = la Person de `RELU_PAR` une fois publiées et jamais en aperçu, « Relu par » du moyeu lié à

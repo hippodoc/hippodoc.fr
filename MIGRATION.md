@@ -19128,6 +19128,72 @@ aperçu Vercel), page de l'ECG 99 avant et après ; accessibilité, bonnes prati
 (106,4 avant).
 
 
+#### 9.iy, repères outre-mer (14 décembre 2026)
+
+L'outil ne cote que la métropole : « Outre-mer » rend « Cas non couvert » (règle `hors-champ-drom`). Le propriétaire :
+« ptet au moins leurs mettre ça le temps qu'on se décide à le faire bien ». En attendant de couvrir les DROM, le moyeu
+montre leurs tarifs de référence, en lecture seule : ni le moteur, ni l'assistant, ni la base ne changent (l'oracle du
+moteur est identique).
+
+- **Source** : la page « Tarifs conventionnels des médecins généralistes et spécialistes » d'ameli (`ameli-tarifs-mg`,
+  rang 3, datée du 3 décembre 2026), colonnes « Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte ». Ses relevés
+  écrivaient déjà les quatre colonnes ; huit relevés ajoutés (le 14 décembre 2026, non cités par la base, donc sans effet
+  sur `verifieLe`) : CCP (p. 7), COE (p. 5), IMT et GL1 (p. 8), GL2, GL3 et MPH (p. 9), la note (3) « Le dispositif de
+  permanence des soins ambulatoire conventionnel n'est pas appliqué à Mayotte » (p. 24) ; et la note (1) de l'annexe 24
+  de la CCAM, p. 260 (`ameli-ccam-annexe-24-p-260-note-1`).
+- **Les 58 codes NGAP de la base**, tous ; aucun acte de la CCAM : l'annexe 24 ne donne pour l'outre-mer qu'un
+  « Coef DROM » (au 01/01/26 : 1.04 pour les actes du tableau, 1 pour YYYY490 ; JKGD004 n'est pas dans l'annexe), « applicables aux tarifs de remboursement
+  « métropole » », et la CCAM version 85 n'a pas de colonne outre-mer ; la base n'écrit pas un montant tiré d'un
+  coefficient (consigne de relevé, règle 2). Le bloc le dit. Montants qui diffèrent de la métropole : G, VG, COB, EPG
+  36 € ; COD 41 € ; TCG 29,60 € ; TE2, MSH, MIC 27,60 € ; CCP, CSO, CSE, ASE 57 € ; GL1-3, VL, VSP, IMT, MPH, APC, APV,
+  CTE 72 € ; COE 72 € (74 € à Mayotte) ; RDV 31,50 € ; RQD 12 € ; MU 22,91 € (Antilles), 23,26 € (Guyane, Réunion,
+  Mayotte) ; ID 3,85 / 4,20 € ; IK 0,75 / 0,80 € ; IKM 1,20 / 1,30 €. Garde régulée (CRN … VRS) : « (3) » à Mayotte,
+  « — » au tableau. Les autres majorations valent comme en métropole.
+- **Données** : `src/data/cotations/drom.ts` (`REPERES_OUTRE_MER` : code, trois montants, relevés ; libellé pris dans la
+  base, ordre du tableau du moyeu). `refusDesReperes` (`src/lib/cotations/drom.ts`) arrête la construction du moyeu si un
+  relevé manque ou est d'un autre document, ne nomme pas le code, si sa colonne Métropole n'est pas le tarif de la base, si
+  un montant n'est pas celui de sa colonne (un « — » face à un montant, ou l'inverse), si un code NGAP de la base n'a pas
+  sa ligne, ou si un acte de la CCAM en a une. Essai : `src/lib/cotations/test/drom.test.ts`. La page lit les relevés
+  dans `outils/cotations/releves/` (les huit ajoutés ne sont pas dans `releves.json`, qui ne porte que les relevés cités).
+- **Le bloc** : dans la feuille sable du tableau des codes, après le groupe de la CCAM (« Repères outre-mer », `h2`,
+  `#reperes-outre-mer`), une pastille de plus sous le chapô du tableau, la phrase d'honnêteté (tarifs de référence d'ameli
+  à cette date ; l'assistant ne cote pas l'outre-mer : il ne calcule ni les règles de cumul ni les déplacements pour ces territoires (texte corrigé : « majorations locales » retiré, aucun relevé ne les nomme) ; « Vérifie auprès de ta
+  CPAM »), le lien « la plaquette DROM de MG France », le pli des 58 codes (comme ceux des groupes : fermé au téléphone,
+  montré ouvert à partir de 640 px ; ouvert par `:target` à toute largeur), les deux notes (« — », CCAM), la ligne de
+  source. Cinq colonnes à partir de 760 px ; en dessous, une fiche par code, les trois montants côte à côte sous le nom
+  de leur territoire (`aria-hidden`), alignés en bas. Le résultat « Cas non couvert » d'un médecin en outre-mer porte
+  « Voir les repères outre-mer » (`data-ph="cotations_reperes_outre_mer"` ; `#reperes-outre-mer` sur le moyeu,
+  `/outils/cotations#reperes-outre-mer` sur une page d'acte). « Ce que l'outil ne couvre pas » y renvoie ; une entrée
+  à l'historique. Aucun mot de plus dans `title`, `description` ni le JSON-LD (le moyeu n'a pas de `DefinedTerm` par
+  ligne de tableau à reprendre). `COTATIONS_LAST_UPDATED_ISO` était déjà au 14 décembre 2026.
+- **Ameli contre MG France** (plaquette DROM, rang 4, recoupement ; ameli l'emporte, à dire au propriétaire). D'accord
+  sur G/VG 36, CCP, CSO, CSE 57, APC, GL1-3, IMT, MPH, VL, CTE 72, COE 72 / Mayotte 74, COD 41, COB 36, MCG, MUT, MOP,
+  MEG, MHP, SHE 5, MRT, SNP 15, MVR 10, MSH, MIC 27,60, MIS, PIV 30, MN 35, MM 40, F 19,06, MD 10, MDI 50, MDD 29,10,
+  MDM 15, MU 22,91 / 23,26, CRS, CRD 26,50, CRN 42,50, CRM 51,50, VRS, VRD 36,50, VRN 52,50, VRM 66, RQD 12, TE2 27,60.
+  Le mémo d'ameli « exemples courants DROM » (`ameli-exemples-courants-drom`) dit aussi G 36 et MEG 5. **Écarts** :
+  1. TCG : 25 € dans la plaquette, 29,60 € chez ameli (25 € est le tarif de métropole) ;
+  2. IK, IKM : 0,61 et 1,00 € dans la plaquette (tarifs de métropole), 0,75 / 0,80 et 1,20 / 1,30 € chez ameli ;
+  3. ID : « 3,50 € » dans les règles CCAM de la plaquette (métropole), 3,85 / 4,20 € chez ameli ;
+  4. MDN : 35 € dans « Visite aux horaires de la PDSA » (« VG + MDN 36 + 35 = 71 »), 45 € dans « Visite de nuit » de la
+     même plaquette et chez ameli ;
+  5. « Visite de nuit profonde (0-6h) » : « VG + MDI 42,50 + 50 = 92,50 » (VG à 42,50 €) dans la plaquette ; VG 36 € chez
+     ameli (ce n'est pas le montant d'un code, mais l'exemple est faux) ;
+  6. ECG (CCAM, hors du tableau) : 15,36 € puis 15,21 € dans la même plaquette ; et la spirométrie y est additionnée à
+     « G 30 ». La plaquette donne IKS 5,49 € (Guyane, Réunion, Mayotte chez ameli ; 5,03 € aux Antilles) : IKS n'est
+     pas dans la base.
+- **Mesures** : la loupe (`loupe2.mjs` étendue au bloc, `loupe-drom.mjs` du scratchpad, avec un scénario outre-mer ; un rond tourné de 45° mesuré sans sa
+  rotation) : 0 défaut de 320 à 1 440 px dans Chromium ; WebKitGTK : 0 défaut, pas de débordement, montants alignés, de
+  320 à 1 440 px, et l'ancre ouvre le pli à 390 px. CLS 0 de 320 à 1 440 px (dix largeurs), page entière défilée, et à
+  l'arrivée par `#reperes-outre-mer`. (Un lien reçu qui porte `territoire=drom` décale le résultat à l'hydratation, sous
+  960 px : 0,33 à 0,41, identique avant ce changement ; à reprendre avec la lecture des liens.) Lighthouse téléphone sur le
+  moyeu, trois passes : 92 à 98 après, 91 à 97 avant ; accessibilité, bonnes pratiques et SEO à 100. Feuille commune
+  inchangée ; `comparer-builds.mjs --renommes` : seul `/outils/cotations` diffère, la feuille des cotations et le morceau
+  de l'îlot changent de nom (pages d'actes : ces noms seuls).
+- **Ce qui reste au propriétaire** : relire les écarts avec MG France (et leur signaler, s'il le veut) ; décider si la
+  table longue au téléphone (58 fiches, pli fermé) lui convient ; la couverture complète des DROM (cumuls, IK, majorations
+  locales) reste un lot à part.
+
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

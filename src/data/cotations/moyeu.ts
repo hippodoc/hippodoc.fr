@@ -220,6 +220,12 @@ export interface Changement { le: Iso; texte: string; releves?: string[] }
  * (`verifieLe` de la base). Retouche du 14 décembre 2026 (MIGRATION.md § 9.iy).
  */
 export const CHANGEMENTS: Changement[] = [
+  // Les repères outre-mer (MIGRATION.md § 9.iy, « Repères outre-mer ») : lecture seule, l'assistant n'en sait rien.
+  {
+    le: '2026-12-14',
+    texte: typographier('Repères outre-mer : les tarifs de référence de l’Assurance Maladie en Guadeloupe, en Martinique, en Guyane, à La Réunion et à Mayotte, pour les 58 codes NGAP du tableau, sous le tableau des codes. L’assistant ne cote pas encore l’outre-mer.'),
+    releves: ['ameli-tarifs-mg-p-2-g', 'ameli-tarifs-mg-p-5-coe', 'ameli-tarifs-mg-p-24-note-3'],
+  },
   // Les actes des plaquettes de MG France (MIGRATION.md § 9.iy, « actes ajoutés d'après les plaquettes de MG France »).
   {
     le: '2026-12-14',
@@ -286,12 +292,38 @@ export const TEXTES = {
     typographier(`Base vérifiée le ${verifieLe} sur le Journal officiel, la NGAP et la CCAM. Le Journal officiel est relu chaque mois ; dernier contrôle : textes parus jusqu’au ${jusquAu}.`),
   nonCouvertTitre: 'Ce que l’outil ne couvre pas',
   nonCouvert: [
-    'Les départements et régions d’outre-mer.',
     'Les dépassements d’honoraires : en secteur 2, l’outil donne le tarif opposable.',
     'Les autres spécialités que la médecine générale.',
     'Les actes datés d’avant le 1er janvier 2026.',
     'La CCAM entière : seulement les actes techniques fréquents en médecine générale, ceux du tableau.',
   ].map(typographier),
+  /** La première ligne de « Ce que l'outil ne couvre pas » : le lien (`#reperes-outre-mer`) entre les deux morceaux. */
+  nonCouvertOutreMer: {
+    avant: typographier('Les départements et régions d’outre-mer : l’assistant ne les cote pas. Leurs tarifs de référence sont dans les '),
+    lien: 'repères outre-mer',
+    apres: ', plus haut.',
+  },
+  /** Les repères outre-mer (src/data/cotations/drom.ts), sous le tableau des codes. */
+  reperes: {
+    titre: 'Repères outre-mer',
+    saut: 'Repères outre-mer',
+    /** `date` : la date de la page d'ameli, en clair. */
+    chapo: (date: string) =>
+      typographier(
+        `Les tarifs de référence de l’Assurance Maladie en Guadeloupe, en Martinique, en Guyane, à La Réunion et à Mayotte, au tarif opposable, recopiés de sa page des tarifs conventionnels datée du ${date}. L’assistant ne cote pas encore l’outre-mer : il ne calcule ni les règles de cumul ni les déplacements pour ces territoires. Vérifie auprès de ta CPAM.`,
+      ),
+    mgFranceAvant: typographier('Des exemples de cotations courantes en outre-mer : '),
+    mgFrance: 'la plaquette DROM de MG France',
+    pli: (n: number) => `Les ${n} codes`,
+    colonnes: { code: 'Code', acte: 'Acte' },
+    sansMontant: '—',
+    /** Sous le tableau : le tiret, et la note (3) de la page. */
+    noteTiret: typographier('— : la page n’écrit pas de montant. La permanence des soins ambulatoire conventionnelle ne s’applique pas à Mayotte (note de la page).'),
+    noteCcam: typographier('Les actes techniques de la CCAM n’y sont pas : pour l’outre-mer, l’annexe 24 de la CCAM donne un coefficient de majoration du tarif de métropole, pas un montant, et l’outil n’écrit que des montants recopiés.'),
+    sourceAvant: typographier('Source : Assurance Maladie, '),
+    sourceLien: typographier('« Tarifs conventionnels des médecins généralistes et spécialistes »'),
+    sourceApres: (date: string) => typographier(`, page datée du ${date}, tableaux « Actes/consultations » et « Majorations/indemnités ». Montants recoupés avec la plaquette DROM de MG France ; en cas d’écart, l’Assurance Maladie l’emporte.`),
+  },
   /** « Relu par » en deux morceaux : le nom, entre les deux, est un lien vers sa fiche. */
   protection:
     'Cette base (règles, conditions, cas et sources rassemblés par Hippodoc) est protégée au titre du droit des producteurs de bases de données (code de la propriété intellectuelle, articles L341-1 et suivants) : toute extraction ou réutilisation d\u2019une partie substantielle est interdite sans accord écrit.',

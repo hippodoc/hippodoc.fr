@@ -191,6 +191,75 @@
   .co-table tr:target > *, .co-table tr:target { outline: 2px solid Highlight; outline-offset: -2px; }
 }
 
+/* ───────── Les repères outre-mer (MIGRATION.md § 9.iy) ─────────
+   Sous le tableau des codes, dans la même feuille sable : les tarifs de référence d'ameli pour l'outre-mer, en
+   lecture seule (src/data/cotations/drom.ts). Le pli suit ceux des groupes (fermé au téléphone, montré ouvert à
+   partir de 640 px) ; visé par `#reperes-outre-mer` (le lien du résultat « Cas non couvert »), il se montre
+   ouvert à toute largeur. Cinq colonnes à partir de 760 px ; en dessous, une fiche par code : le code et le
+   libellé, puis les trois montants côte à côte, chacun sous le nom de son territoire (`.co-d-zone`, caché au
+   lecteur d'écran, qui a l'en-tête de colonne). Pas de jaune. */
+.co-drom { margin-top: 28px; }
+.co-page .band .co-drom-titre { --corps: clamp(1.5rem, 3vw, 2rem); margin: 0; }
+.co-drom .co-chapo { margin-top: 12px; }
+.co-drom-mgf, .co-drom-note, .co-drom-source { max-width: 44rem; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-2); text-wrap-style: pretty; }
+.co-drom-mgf { margin-top: 8px; }
+.co-drom .co-drom-pli { margin-top: 16px; }
+.co-drom-corps { padding-top: 12px; }
+.co-drom-note { margin-top: 12px; }
+.co-drom-note + .co-drom-note { margin-top: 4px; }
+.co-drom-source { margin-top: 8px; }
+.co-lien-texte, .co-drom-mgf a, .co-drom-source a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(20, 37, 79, 0.4); text-underline-offset: 3px; }
+.co-lien-texte:hover, .co-drom-mgf a:hover, .co-drom-source a:hover { text-decoration-color: currentColor; }
+.co-drom-table { width: 100%; table-layout: fixed; border-collapse: collapse; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--clay-sm); font-size: 0.9375rem; line-height: 1.45; color: var(--ink); }
+.co-drom-table thead th { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); font-size: 0.8125rem; font-weight: var(--tb); line-height: 1.35; text-align: left; vertical-align: bottom; color: var(--ink-2); }
+.co-drom-table tbody :is(th, td) { padding: 12px 16px; vertical-align: top; text-align: left; font-weight: inherit; }
+.co-drom-table tbody tr + tr > *, .co-drom-table tbody + tbody .co-d-groupe > * { border-top: 1px solid var(--line); }
+.co-drom-table .co-d-groupe > th { padding: 16px 16px 8px; font-size: 0.8125rem; font-weight: var(--tb); color: var(--ink-2); }
+.co-drom-table .co-d-code { width: 5.5rem; }
+.co-drom-table .co-d-montant { width: 7.5rem; text-align: right; }
+.co-drom-table .co-jeton { font-size: 0.875rem; }
+.co-d-acte::first-letter { text-transform: uppercase; }
+.co-d-zone { display: none; }
+.co-d-euros { font-weight: var(--tb); letter-spacing: 0; white-space: nowrap; }
+.co-d-unite { font-size: 0.8125rem; font-weight: normal; color: var(--ink-2); }
+.co-drom-table tbody:last-child tr:last-child > :first-child { border-bottom-left-radius: var(--r-lg); }
+.co-drom-table tbody:last-child tr:last-child > :last-child { border-bottom-right-radius: var(--r-lg); }
+@media (min-width: 640px) {
+  .co-drom { margin-top: 40px; }
+  .co-drom-corps { padding-top: 14px; }
+}
+@supports selector(::details-content) {
+  @media (min-width: 640px) {
+    .co-drom .co-drom-pli { margin-top: 0; }
+  }
+  .co-drom:target .co-drom-pli { margin-top: 0; }
+  .co-drom:target .co-drom-pli::details-content { content-visibility: visible; display: block; }
+  .co-drom:target .co-drom-pli > summary { display: none; }
+}
+@media (max-width: 759px) {
+  .co-drom-table, .co-drom-table tbody { display: block; }
+  .co-drom-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .co-drom-table tbody tr { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; padding: 12px 16px; }
+  .co-drom-table tbody tr + tr, .co-drom-table tbody + tbody .co-d-groupe { border-top: 1px solid var(--line); }
+  .co-drom-table tbody tr + tr > *, .co-drom-table tbody + tbody .co-d-groupe > * { border-top: 0; }
+  .co-drom-table tbody :is(th, td) { padding: 0; }
+  .co-drom-table .co-d-groupe { display: block; padding: 16px 16px 0; }
+  .co-drom-table .co-d-groupe > th { display: block; padding: 0; }
+  .co-drom-table tbody .co-d-code { grid-column: 1 / span 3; width: auto; }
+  .co-drom-table tbody .co-d-acte { grid-column: 4 / -1; }
+  .co-drom-table tbody .co-d-montant { display: flex; flex-direction: column; justify-content: space-between; grid-column: span 4; width: auto; text-align: left; }
+  .co-d-zone { display: block; font-size: 0.75rem; line-height: 1.3; color: var(--ink-2); }
+  .co-d-euros { display: block; margin-top: 4px; white-space: normal; }
+  .co-drom-table tbody:last-child tr:last-child > * { border-radius: 0; }
+}
+@media (forced-colors: active) {
+  .co-drom-table { border: 1px solid CanvasText; }
+}
+@media print {
+  .co-drom-pli::details-content { content-visibility: visible; display: block; }
+  .co-drom-pli > summary { display: none; }
+}
+
 /* ───────── Les pages d'actes (tâche 7) ─────────
    `/outils/cotations/<slug>` : la phrase-réponse dans le premier écran du téléphone (390 × 844, bannière
    cookies affichée), puis le petit tableau des associations, sur le ciel. Pas de jaune : le bouton vers
@@ -596,6 +665,8 @@ html[data-co-cas] .co-cas { display: block; height: 72px; margin-bottom: 12px; }
 .co-btn-discret:hover { background: var(--sky-soft); color: var(--ink); text-decoration-color: currentColor; }
 .co-honnete { margin-top: 12px; font-size: 0.8125rem; line-height: 1.5; color: var(--ink-2); text-wrap-style: pretty; }
 .co-signaler { margin-top: 4px; font-size: 0.875rem; }
+/* Outre-mer, « Cas non couvert » : le lien vers les repères du moyeu (§ 9.iy), sous la raison. */
+.co-reperes { margin-top: 4px; font-size: 0.9375rem; }
 .co-lien { display: inline-flex; align-items: center; min-height: 44px; border-radius: 6px; color: var(--ink); text-decoration: underline; text-decoration-color: rgba(20, 37, 79, 0.4); text-underline-offset: 3px; }
 .co-lien:hover { text-decoration-color: currentColor; }
 
