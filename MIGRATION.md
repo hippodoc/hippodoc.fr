@@ -19194,6 +19194,133 @@ moteur est identique).
   locales) reste un lot à part.
 
 
+#### 9.iy, le calcul passe au serveur (14 décembre 2026)
+
+Décision du propriétaire (médecin généraliste, fondateur) : « oui, l'option serveur ; Vercel, je te laisse choisir ».
+Jusqu'ici l'îlot importait `moteur.json` (questions, codes, règles, environ 90 Ko compressés) et cotait dans le
+navigateur ; `releves.json` était servi en fichier statique : n'importe qui téléchargeait la base sourcée entière. Le
+moteur cote désormais dans une fonction de Vercel de ce dépôt (le dépôt de l'application n'est pas touché). Le moteur
+ne change pas : l'oracle (`oracle-moteur.json`) est identique, et `moteur.ts`, `presentation.ts`, `conditions.ts` et
+la base n'ont pas une ligne de changée.
+
+- **Deux routes rendues à la demande** (`prerender = false` ; le reste du site reste statique) :
+  `src/pages/api/cotations/coter.ts` (POST, `{ reponses, situation? }` en JSON, 8 Kio au plus ; réponse
+  `{ utiles, affichage, questionVisee? }` : les questions à afficher dans l'ordre de la base, le résultat prêt à
+  afficher de `presenter`, et après une situation la question où amener le médecin, `questionDeLaSituation`, qui lit
+  les règles) et `src/pages/api/cotations/releve.ts` (GET `?id=`, un relevé ; remplace
+  `/outils/cotations/releves.json`, retiré, qui les donnait tous). Toute la logique est dans
+  `src/lib/cotations/serveur.ts` et `calcul.ts` : réponses relues comme `etat.ts` relit une adresse (une réponse
+  invalide tombe, une demande mal formée est refusée : 400, 413, 415) ; aucune règle, aucun identifiant de règle ni
+  condition dans une réponse (les relevés seulement par leur identifiant, comme l'îlot les affichait déjà) ;
+  `Cache-Control: private, no-store` ; garde fermée, 404 (le greffon donne aux routes une base vide) ; une autre
+  origine (en-tête `Origin`), 403.
+- **Ce que le navigateur reçoit** : `virtual:cotations/ilot` (`pourLIlot`, `src/lib/cotations/ilot.ts`, calculé au
+  build par le greffon `gardeDeLaBase` depuis `moteur.json`) : les questions (libellés, options, aides, précisions,
+  défauts, bornes) sans leurs relevés, les codes et leurs libellés, les codes de chaque acte (la recherche : « ECG »
+  trouve DEQP003) et les dates des valeurs annoncées (signal « une valeur annoncée est entrée en vigueur »). 9 Ko
+  compressés. Ni règle, ni condition, ni relevé. Le greffon arrête la construction si un module du navigateur importe
+  `moteur.json` ou `releves.json`. `verify-site.mjs` échoue, publication ouverte ou fermée, si un morceau JS ou un JSON
+  de `dist/` porte un marqueur de la base (`refusDuClient` : la date de vérification, trois identifiants de règle et
+  trois de relevé de `marqueursDeLaBase`, et la forme d'une condition, `si: { q: …`). Le build de `main` du matin y
+  échouait (le morceau de l'îlot et `releves.json`) ; celui-ci passe.
+- **Premier affichage inchangé** : le premier calcul (réponses du build) est fait au rendu, sur la base, par
+  `virtual:cotations/premier-calcul` (le moteur côté serveur, `null` dans le navigateur), et écrit dans un
+  `<script type="application/json">` de l'îlot que l'hydratation relit. Pas dans les propriétés de l'îlot : un attribut,
+  où l'autocapture de PostHog lirait ses montants (« cotations : exemples » le refuse). Les exemples des pages d'actes
+  sont calculés au build, comme avant.
+- **L'attente** (`src/lib/cotations/client.ts`) : la demande part 150 ms après le dernier appui, la précédente annulée
+  (`AbortController`), un second essai après une panne du réseau ou une réponse 502, 503, 504. Pendant l'attente, la
+  zone du résultat porte `aria-busy`, l'ancien résultat reste à sa place, voilé, avec « mise à jour… » à droite du
+  titre, hors du flux (après 250 ms : une réponse rapide ne fait rien clignoter), et les boutons de copie sont
+  inactifs (jamais une ancienne cotation copiée). Sans réponse : le message à la place du résultat et « Réessayer » ;
+  jamais un calcul local. Un lien reçu : questions et résultat masqués (`visibility`, leur place gardée) sous
+  « Lecture de ton lien… » jusqu'à son premier calcul ; l'îlot retire `data-lien`, le script de la page après 8 s au
+  plus. « Copier », « Patient suivant », « Mes cas fréquents », les situations et la recherche rapide marchent comme
+  avant (mêmes résultats, mêmes questions, même focus : voir les mesures).
+- **Données du médecin** : les réponses (âge, relation, actes…) partent maintenant au serveur, dans le corps d'un POST
+  de même origine, jamais dans l'adresse. La fonction ne garde rien et n'écrit aucun corps de demande dans un journal
+  (une panne du moteur n'y écrit que sa nature : essayé) ; aucune mesure côté serveur. Le caviardage de PostHog est
+  inchangé et suffit : les adresses des deux routes ne portent aucune réponse (celle d'un relevé porte son seul
+  identifiant), PostHog ne voit pas les requêtes (autocapture des clics seulement, enregistrement de session coupé).
+  Pas de CSP dans `vercel.json` ni dans les pages ; la page demande un référent réduit à l'origine, sans effet sur un
+  appel de même origine.
+- **Abus** : un seau de jetons par adresse IP et par instance de la fonction (60 calculs, 120 relevés par minute ;
+  429 et « Trop de calculs à la suite : patiente une minute, puis réessaie. »). En mémoire, donc par instance : une
+  vraie limite demande le pare-feu de Vercel (au propriétaire, plus bas). Les réponses du moteur restent observables :
+  qui interroge la route assez longtemps peut en déduire des règles ; la limite le ralentit, rien ne l'empêche.
+- **Build** : avec une route rendue à la demande, Astro range d'ordinaire les pages dans `dist/client/` : `build.client`
+  les garde dans `dist/` (verify-site, comparer-builds, `npx serve dist` inchangés) et `build.server` met le code des
+  fonctions, qui porte la base, hors de `dist/` (`.astro-serveur/`, ignoré par git). L'adaptateur en fait
+  `.vercel/output/functions/_render.func` (4,3 Mo, Node 22) et route `/api/cotations/coter` et `/api/cotations/releve`
+  vers elle. Astro y ajoutait `/_image` (un transformateur d'images que n'importe qui pouvait faire tourner, et 38 Mo
+  de `sharp`) : remplacé à la construction par une route qui répond 404 (`src/lib/image-sans-service.ts`), le serveur
+  de développement garde le sien.
+- **Essai local de la fonction** : pas de réseau vers Vercel ici, et `astro preview` ne sert pas l'adaptateur. La
+  fonction construite s'importe telle quelle : `.vercel/output/functions/_render.func/.astro-serveur/entry.mjs`
+  exporte `default.fetch(Request)`. Un serveur Node de trente lignes (dans le bloc-notes de la session,
+  `srv/serveur-local.mjs`) sert `dist/` et passe `/api/*` à ce `fetch` (avec un délai réglable) : tous les essais
+  navigateur ci-dessous tournent dessus. Les routes s'essaient aussi par `node --test` (`serveur.test.ts` importe
+  `POST` et `GET` des fichiers de routes). Un défaut trouvé ainsi : lire `clientAddress` en tête de route lève une
+  erreur quand la demande n'a pas `x-forwarded-for` (corrigé : lue tard, `adresseDuClient`, essayé).
+- **Mesures** :
+  - Temps jusqu'au résultat (de l'appui à la fin de `aria-busy`), 8 scénarios de l'audit (s1 « le mien », s2 à s8 ;
+    `latence.js`), 24 appuis par profil, Chromium, réseau bridé par CDP après le chargement (4G : 150 ms, 1,6 Mbit/s ;
+    3G : 562,5 ms, 1,44 Mbit/s ; processeur ×4 au téléphone), fonction locale :
+
+    | Profil | Téléphone p50 | Téléphone p95 | Ordinateur p50 | Ordinateur p95 |
+    |---|---|---|---|---|
+    | 4G | 384 ms | 420 ms | 332 ms | 340 ms |
+    | 3G | 802 ms | 834 ms | 746 ms | 755 ms |
+
+    Dont 150 ms d'attente voulue après l'appui. Côté fonction (locale) : 12 ms au p50, 18 ms au p95 pour un calcul
+    chaud ; démarrage à froid 65 ms (chargement du module et de la base) puis 110 ms pour le premier calcul. Sur
+    Vercel s'ajoutent l'aller-retour vers la région de la fonction et ses démarrages à froid (au propriétaire, plus
+    bas). Avant : le calcul était local, sans attente réseau.
+  - Poids (gzip -9) : morceau de l'îlot `Assistant.*.js` 28 Ko, contre 111 Ko le matin même (moteur et base compris ;
+    95 Ko avant les actes de MG France) ; avec ses modules (React compris) 177 Ko contre 260 Ko. HTML du moyeu :
+    +0,4 Ko (le calcul du build écrit dans la page).
+  - Mêmes résultats : les 16 scénarios de `scen.js`, au téléphone et à l'ordinateur, rendent le même résultat, les
+    mêmes questions, la même barre et le même nombre d'appuis que le build de `main` ; « Patient suivant » (saut et
+    focus) et les pages d'actes (`extra.js`) aussi.
+  - CLS 0 au chargement de 320 à 1 440 px (dix largeurs), moyeu et page de l'ECG, avec et sans « Mes cas fréquents ».
+    Un lien reçu (`?territoire=drom`, `?lieu=domicile&actes=ecg`…), réponse du serveur à 0, 250 ou 800 ms : 0 (au
+    plus 0,0001) à 390 et 1 280 px ; avant, au téléphone, un lien qui change les questions décalait le résultat de
+    0,33 quand le calcul arrivait plus d'une demi-seconde après le chargement (questions désormais masquées pendant
+    la lecture du lien), et `main` décalait de 0,007 à l'ordinateur. Limite : un résultat qui arrive plus de 500 ms
+    après l'appui (3G) compte dans le CLS de terrain s'il change la hauteur du résultat (0,007 mesuré à l'ordinateur
+    avec un serveur à 1,2 s) ; en 4G il arrive avant.
+  - La loupe (`loupe2.mjs`, de 320 à 1 440 px, tous ses scénarios) : 0 défaut, avant et après. WebKitGTK : l'attente
+    (« mise à jour… », voile, copie inactive) et le résultat reçu, à 1 280 px, comme Chromium. À 320 px, « mise à
+    jour… » commence 50 px après la fin du titre.
+  - Lighthouse téléphone sur le moyeu (`npx serve`, trois passes) : 98 à 100 en performance (96 à 99 avant ; temps
+    de blocage 8 à 51 ms contre 108 à 175 ms), 100 en accessibilité, bonnes pratiques et SEO.
+  - `comparer-builds.mjs` contre `main` : seuls diffèrent les sept pages des cotations, le morceau de l'îlot et la
+    feuille des cotations (`lien.*.css`) ; `/outils/cotations/releves.json` retiré ; la feuille commune ne change pas.
+  - `npm run test:cotations` (515 essais, dont 23 nouveaux : `serveur.test.ts`, `client.test.ts`, `ilot.test.ts`),
+    `assembler.mjs --sec`, build et `verify-site.mjs` sans variable, avec `COTATIONS_APERCU=1`, et à une date d'avant la
+    publication (`DATE_DU_RENDU=2026-12-12`, garde fermée : routes en 404, fonction sans la base ; aperçu) : tout passe
+    (garde fermée, le seul refus est le lien des articles vers `/outils/cotations`, attendu à cette date).
+- **Contenu ajouté (à relire par le propriétaire)** : sous le résultat, à la suite de « … chaque ligne renvoie au
+  sien. », la phrase « Tes réponses sont envoyées pour le calcul, sans être gardées. » ; « mise à jour… » ; sans
+  réponse du serveur, « Le calcul ne répond pas : vérifie ta connexion. » (réseau), « Le calcul ne répond pas pour le
+  moment : réessaie dans un instant. » (serveur), « Trop de calculs à la suite : patiente une minute, puis
+  réessaie. » (limite), suivis de « Aucune cotation n'est affichée tant que le calcul ne répond pas. » et du bouton
+  « Réessayer » ; dans la barre du téléphone, « Calcul indisponible ». « Lecture de ton lien… » ne change pas de mot,
+  seulement de place (en haut de la grille).
+- **Mesure** : `data-ph="cotations_reessayer"` ; événement `cotations_calcul_indisponible` ({ cause : `reseau`,
+  `limite` ou `serveur` }, rien d'autre), pour voir si le serveur manque à des médecins.
+- **Ce qui reste au propriétaire** :
+  1. Pare-feu de Vercel (tableau de bord, projet, Firewall, « Custom Rules », règle « Rate Limit ») : si le chemin
+     commence par `/api/cotations/`, limite à 120 demandes par fenêtre fixe de 60 s et par adresse IP, action « Too Many
+     Requests » (429). Le seau en mémoire n'est qu'un plafond par instance de la fonction ; le pare-feu tient sur toutes.
+     Le nombre de règles de limite dépend du plan.
+  2. Région de la fonction : Paris (`cdg1`) dans Settings, Functions, « Function Region » (Washington, `iad1`, par
+     défaut : environ 80 ms de plus par calcul depuis la France). À vérifier sur le premier aperçu.
+  3. Quotas du plan : chaque appui qui change une réponse est une invocation (de une à cinq par consultation dans les scénarios de l'audit, plus le premier calcul d'un lien) ; voir
+     Usage sur le tableau de bord après une semaine. Le démarrage à froid se voit au premier calcul d'une visite.
+  4. Sur l'aperçu Vercel de la pull request, avant de fusionner : un calcul, une source ouverte, un lien reçu, et
+     `/_image` en 404.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

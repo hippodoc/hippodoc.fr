@@ -10,7 +10,7 @@ migration, table des redirections et TODO(owner) : voir **MIGRATION.md**.
 
 ```bash
 npm run dev                      # dev server http://localhost:4321
-npm run build                    # build statique → dist/ (+ .vercel/output)
+npm run build                    # build statique → dist/ (+ .vercel/output, et la fonction des cotations, § 9.iy)
 npm run preview                  # sert le build
 node scripts/verify-site.mjs     # APRÈS build : crawl du sitemap, assertions SEO par page
 ```
@@ -38,8 +38,10 @@ brut, JSON-LD parsable. Le lancer avant tout commit qui touche aux pages.
   l'accueil (`src/components/accueil/Fondateur.astro`, bouton de lecture — MIGRATION.md
   § 9.t), le script inline de tête de `BaseLayout.astro` (jetons de connexion Supabase
   renvoyés vers l'app — MIGRATION.md § 9.ea ; à garder en premier dans `<head>`), l'îlot
-  des cotations, le script inline du moyeu `/outils/cotations` (après l'îlot : pose `data-lien`
-  sur `#co-hote` quand le lien reçu porte une réponse, retiré après 8 s — MIGRATION.md § 9.iv) et
+  des cotations (sans la base : il demande chaque calcul à la fonction `/api/cotations/coter`,
+  § 9.iy), le script inline du moyeu `/outils/cotations` (après l'îlot : pose `data-lien`
+  sur `#co-hote` quand le lien reçu porte une réponse, retiré par l'îlot au premier calcul, ou
+  après 8 s — MIGRATION.md § 9.iv, § 9.iy) et
   le script inline de tête des pages des cotations (`SCRIPT_DU_LIEN`, créneau « head », après celui
   de Supabase : garde la requête dans `window.__cotationsLien` et remet l'adresse nue ; pose `data-co-cas`
   sur `<html>` quand l'appareil garde « Mes cas fréquents », § 9.iy), et la
@@ -653,14 +655,16 @@ courants (feuille, `valideParMedecin.le`) ; 2. il relit la liste « Ce qui reste
 MIGRATION.md § 9.iv ; 3. il pose la date dans `PUBLICATION_COTATIONS` (le jour de la mise en ligne ; une
 date à venir garde tout fermé jusqu'au premier build de ce jour-là) et la note en § 9.iv. Astro met l'îlot en
 paquet même quand aucune page ne se construit : garde fermée, le greffon de Vite `gardeDeLaBase(publiees)`
-(`astro.config.mjs`, `vite.plugins`) sert à l'import de `moteur.json` une base vide et de `releves.json` `{}` ;
+(`astro.config.mjs`, `vite.plugins`) sert à l'import de `moteur.json` une base vide et de `releves.json` `{}`
+(côté serveur : les fonctions de `/api/cotations/` répondent alors 404), et à l'îlot un `virtual:cotations/ilot`
+vide ; garde ouverte ou non, il arrête la construction si un module du navigateur importe la base (§ 9.iy) ;
 il en sort une feuille orpheline sans donnée, attendue (`lien.*.css` depuis la relecture finale : Vite la nomme d'après un module partagé des deux pages ; `Assistant.*.css` avant). `COTATIONS_APERCU=1`
 dans l'environnement du build construit un aperçu (`COTATIONS_APERCU=1 npm run build`, puis
 `COTATIONS_APERCU=1 node scripts/verify-site.mjs`) : pages en `noindex`, hors sitemap, « en préparation »
 dans `/outils`, absentes de `llms.txt` ; ignoré quand `VERCEL_ENV` vaut `production`. Le contrôle
 « cotations : publication » de `verify-site.mjs` (`refusDePublication`, essayé dans
 `src/lib/cotations/test/publication.test.ts`) échoue si, garde fermée, une adresse qui commence par
-`/outils/cotations` est au sitemap ou un fichier dans `dist/` (relevés à la demande compris) ; en aperçu, si
+`/outils/cotations` est au sitemap ou un fichier dans `dist/` ; en aperçu, si
 l'une est au sitemap ou n'est pas `noindex` ; publiées, si une page construite sous `/outils/cotations`
 n'est pas au sitemap ou est `noindex` ; construites, si une page n'a pas `<meta name="referrer"
 content="origin">` ; dans tous les cas, s'il y a moins de 56 cas courants ; et, garde fermée, si un fichier
@@ -695,8 +699,8 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   (`releves/`, `consigne-releve.md`) → fiches (`fiches/`, `consigne-fiches.md`) → assembleur →
   `src/data/cotations/base.ts` (généré, jamais retouché ; exclu du `content` de Tailwind, qui y lirait
   `h-0`) → moteur (`src/lib/cotations/`). L'assembleur écrit à côté la même base coupée en deux pour
-  l'îlot, minifiée : `moteur.json` (questions, codes, règles, `verifieLe` ; type `Omit<Base, 'releves'>`)
-  et `releves.json` (les relevés, par identifiant, chargés à la demande) ; `{ ...moteur, releves }`
+  les fonctions de Vercel et le build (le navigateur n'en reçoit rien, § 9.iy), minifiée : `moteur.json` (questions, codes, règles, `verifieLe` ; type `Omit<Base, 'releves'>`)
+  et `releves.json` (les relevés, par identifiant, que la fonction `/api/cotations/releve` sert un par un) ; `{ ...moteur, releves }`
   redonne `BASE` (test de l'assembleur, sur les fixtures et sur les fichiers du dépôt). `base.ts` reste
   pour les tests et les pages. Situations, codes, points contestés : `outils/cotations/carte.md`.
 - **Règles de la base** : aucune valeur sans relevé d'un document du registre (un montant écrit dans
@@ -737,9 +741,11 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   même. Un paramètre que l'attribution se met à lire entre dans cette liste et dans `scrub()` (un essai le
   vérifie) ; jamais un paramètre de réponse.
 - **Poids** (gzip -9 du build et des fichiers, au 14 décembre 2026, après les codes de la tâche 2 et la recherche
-  rapide) : `base.ts` 4,1 Mo (166 Ko) ; `moteur.json` 1,6 Mo (80 Ko, plafond 100 Ko), `releves.json` 412 Ko (45 Ko).
-  Îlot (morceau `Assistant.*.js`, moteur compris) : 95 Ko ; îlot et ses modules : 241 Ko ; le moyeu entier (HTML,
-  JS, CSS) : 295 Ko. Au 13 décembre 2026 : 72 Ko, 84 Ko et 233 Ko.
+  rapide) : `base.ts` 4,1 Mo (166 Ko) ; `moteur.json` 1,6 Mo (80 Ko, plafond 100 Ko : il ne part plus au navigateur,
+  il garde court le démarrage de la fonction), `releves.json` 412 Ko (45 Ko). Depuis le calcul sur le serveur
+  (§ 9.iy) : îlot (morceau `Assistant.*.js`, sans moteur ni base) 28 Ko, contre 111 Ko le matin même (moteur et base
+  compris ; 95 Ko avant les actes de MG France) ; îlot et ses modules : 177 Ko, contre 260 Ko ; ce que l'îlot reçoit
+  de la base (`virtual:cotations/ilot`) : 9 Ko, plafond de 20 Ko (ilot.test.ts). Fonction de Vercel : 4,3 Mo.
 - **Couche sans écran** (TypeScript pur, `node --test`) : `etat.ts` (réponses ↔ adresse : seulement les
   réponses valides qui diffèrent du défaut ; une clé inconnue, une option renommée, une date fausse
   s'ignorent ; la date du jour ne s'écrit pas ; `jour` s'écrit quand le lien a sa date et un autre jour que
@@ -777,7 +783,7 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   (`CONDITIONS_VISIBLES`) ; une question au libellé court, dans son `aide`. Un libellé court ne perd jamais une
   condition qui change le choix d'une option qui ajoute de l'argent (le remplaçant, la garde, les exceptions au
   parcours, l'associé : relecture du 14 décembre 2026). Les quatre questions repliées sont dans le HTML du build, dans
-  un `div` `hidden`. Calcul derrière `useDeferredValue`. Zone du résultat `ph-sensitive`, choix `ph-no-capture`,
+  un `div` `hidden`. Calcul sur le serveur (« Le calcul sur le serveur », plus bas ; avant le 14 décembre 2026, derrière `useDeferredValue`). Zone du résultat `ph-sensitive`, choix `ph-no-capture`,
   aucun montant dans un attribut, aucun âge ni relation ni montant dans un événement ; chaque contrôle a un
   `data-ph="cotations_*"`. Pas de jaune. À partir de 960 px, résultat collé à `top: 100px`,
   `max-height: calc(100vh - 204px)` (32 px au-dessus de la bulle), et sous la dernière fiche
@@ -798,8 +804,8 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   `PAGES_D_ACTES`, `RELU_PAR` = Dr. Ryan Goburdhun, le 13 décembre 2026, avec son accord écrit : son nom,
   clé de `AUTEURS` de `src/lib/site.ts`, mène à sa fiche de /qui-sommes-nous, `relecteur()` sinon arrête
   la construction), fonctions
-  `src/lib/cotations/moyeu.ts`. Relevés servis par `src/pages/outils/cotations/[releves].json.ts` (une route
-  à paramètre, pour ne se construire que garde ouverte). Tableau : `content-visibility: auto` par groupe,
+  `src/lib/cotations/moyeu.ts`. Relevés servis un par un par la fonction `/api/cotations/releve?id=…` (§ 9.iy ;
+  `/outils/cotations/releves.json`, qui les donnait tous, est retiré). Tableau : `content-visibility: auto` par groupe,
   rendu entier dès qu'une ancre est visée (`.co-page:has(:target) .co-groupe`) et à l'impression ; ne pas
   retirer l'un sans l'autre (`#code-deqp003` arrivait 3 000 px trop haut). Feuille ciel (retouche du 14 décembre
   2026), une seule colonne (44rem, la largeur du chapô) : « Comment on vérifie », dont la ligne « Base vérifiée le
@@ -861,8 +867,39 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   sa fiche, chaque code en `DefinedTerm`, ni note, ni `Product` ou `Offer`, pas de `btn-brand` dans le
   `<main>`, une ligne dans `llms.txt`) et « cotations : exemples » (`refusDesExemples` : chaque montant
   recoté par le moteur au centime, secteur affiché = secteur des réponses, aucun montant sans attribut).
-  `PLANCHER_FAQ` monte du moyeu et des pages garde ouverte. Vérifier les deux : build et `verify-site.mjs`
+  `PLANCHER_FAQ` monte du moyeu et des pages garde ouverte. Et, garde ouverte ou non, « rien de la base au
+  navigateur » (`refusDuClient` de `publication.ts`, § 9.iy) : un morceau JS ou un JSON de `dist/` qui porte un
+  marqueur de la base (`marqueursDeLaBase`, et la forme d'une condition de règle, `MARQUEUR_DES_CONDITIONS`) fait
+  échouer ; les pages n'y entrent pas (le résultat du build y est écrit). Vérifier les deux : build et `verify-site.mjs`
   sans la variable, puis avec `COTATIONS_APERCU=1` (laisser `dist/` sans).
+- **Le calcul sur le serveur** (MIGRATION.md § 9.iy, « le calcul passe au serveur », 14 décembre 2026 ; décision du
+  propriétaire : « oui, l'option serveur ; Vercel, je te laisse choisir »). La base sourcée ne se télécharge plus :
+  le moteur cote dans une fonction de Vercel de ce dépôt. Deux routes rendues à la demande (`prerender = false`), le
+  reste du site statique : `src/pages/api/cotations/coter.ts` (POST, `{ reponses, situation? }` en JSON, 8 Kio au
+  plus ; réponse `{ utiles, affichage, questionVisee? }`) et `releve.ts` (GET `?id=`). Toute la logique est dans
+  `src/lib/cotations/serveur.ts` (réponses relues comme `etat.ts` les relit, par `lireLaDemande` de `calcul.ts` ;
+  `Cache-Control: private, no-store` ; 404 garde fermée ; 403 pour une autre origine ; 413, 415, 400 ; un seau de
+  jetons par adresse et par instance, 60 calculs et 120 relevés par minute, 429 avec `Retry-After` ; aucun corps de
+  demande dans un journal, rien de gardé, aucune mesure). `calculer` (`calcul.ts`) sert aussi au build : le premier
+  calcul de l'îlot (`virtual:cotations/premier-calcul`, le moteur côté serveur, `null` dans le navigateur) est écrit
+  dans un `<script type="application/json">` de l'îlot, que l'hydratation relit (jamais dans les propriétés : un
+  attribut, où l'autocapture lirait ses montants, et que « cotations : exemples » refuse). L'îlot reçoit de la base
+  `virtual:cotations/ilot` (`pourLIlot` de `ilot.ts` : questions sans leurs relevés, codes et libellés, codes de
+  chaque acte, dates des valeurs annoncées ; `verifieLe` par les propriétés) ; la recherche (`BaseDeRecherche`) et
+  `signauxDeDate` lisent indifféremment la base ou ce sous-ensemble. Côté îlot (`client.ts`) : 150 ms après le
+  dernier appui (`DELAI_DU_CALCUL`), la demande d'avant annulée, un second essai après une panne du réseau ou un
+  502-504 ; pendant l'attente, `aria-busy`, l'ancien résultat voilé et « mise à jour… » hors du flux après 250 ms,
+  copies inactives ; sans réponse, « Le calcul ne répond pas : vérifie ta connexion. » et « Réessayer »
+  (`cotations_reessayer`, événement `cotations_calcul_indisponible` { cause }), jamais un calcul local. Un lien reçu :
+  questions et résultat masqués (`visibility`) sous « Lecture de ton lien… » tant que `data-lien` est sur l'hôte. Les
+  routes s'essaient telles quelles (`serveur.test.ts` importe `POST` et `GET` : imports relatifs, JSON avec `with {
+  type: 'json' }`) ; `client.test.ts`, `ilot.test.ts`. Build : `build.client` = `dist/` (pages où elles étaient),
+  `build.server` = `.astro-serveur/` (hors de `dist/` : il porte la base), puis `.vercel/output/functions/_render.func` ;
+  `/_image` remplacé par une route 404 à la construction (`src/lib/image-sans-service.ts`). Essai local de la
+  fonction : importer `.vercel/output/functions/_render.func/.astro-serveur/entry.mjs` (export `default.fetch`) dans
+  un petit serveur Node qui sert aussi `dist/` (modèle en § 9.iy) ; `astro preview` ne sert pas l'adaptateur de
+  Vercel. Lire `contexte.clientAddress` tard (dans `adresseDuClient`) : la lire en tête lève une erreur sans
+  `x-forwarded-for`.
 - **Moteur et caches** : `analyser` garde par tableau de règles (`WeakMap`) les questions lues et les règles
   en vigueur par date ; il suppose une base immuable (ne jamais modifier un tableau de règles après un
   appel). L'oracle `src/lib/cotations/test/oracle-moteur.json` (2 518 jeux au 14 décembre 2026, empreinte de toute la sortie)
@@ -1439,7 +1476,9 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   partout ; une adresse sans rien à retirer ressort identique au caractère près (séries continues). Le
   `scrub()` du script des tiers fait de même, et `horsMesure()` n'y charge ni gtag.js ni le pixel sur ces
   pages (test `caviardage-url.test.ts`, qui exécute le script extrait du fichier). Crisp, ouvert par
-  « Signaler une erreur », reçoit l'adresse entière : accepté.
+  « Signaler une erreur », reçoit l'adresse entière : accepté. Depuis § 9.iy, les réponses partent aussi à la
+  fonction `/api/cotations/coter`, dans le corps d'un POST de même origine (jamais dans l'adresse ; aucun corps dans
+  un journal ; PostHog ne voit pas les requêtes, l'enregistrement de session est coupé).
 - **Instrumentation** : attributs `data-ph="landing_*"` (autocapture) et `data-track-*`
   sur les CTA — suivre la convention de nommage de la SPA source pour ne pas casser les
   insights PostHog existants.
@@ -1475,6 +1514,8 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
 3 bis. Si `src/lib/simulateur/urssaf.ts` a changé : `node scripts/controle-modele-urssaf.mjs`.
 3 ter. Si `outils/cotations/` ou `src/lib/cotations/` a changé : `npm run test:cotations`, puis
    `node outils/cotations/assembler.mjs --sec` (et `npm run test:cotations:lourd` quand les fiches changent).
+   Si l'îlot ou les routes de `src/pages/api/cotations/` ont changé : essayer la fonction construite en local
+   (« Le calcul sur le serveur », plus haut), réseau bridé compris.
 4. Moteur de Safari (WebKitGTK 2.52 ; absent d'un conteneur neuf :
    `apt-get install -y webkit2gtk-driver`, puis `pip install selenium` ; si Selenium manque, piloter
    `/usr/bin/WebKitWebDriver` par son protocole HTTP, mêmes capacités), dès qu'une feuille change :
