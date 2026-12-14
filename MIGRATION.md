@@ -18553,10 +18553,27 @@ avant la date, la sortie d'avant, clé pour clé). Pages (41, celles des outils 
 - `/guide` : aucun fil, ni à l'écran ni dans le JSON-LD, jusqu'ici ; à partir du 20, un `BreadcrumbList` seul,
   Accueil › Outils gratuits › Guide du remplaçant (le titre de la ligne de `/outils`), comme `/simulateur`. Pas de
   fil ajouté à l'écran : ce serait un nouvel élément dans le premier écran de la page, que rien n'a décidé.
-Les maillons intermédiaires d'avant (« Guide Déclarations », « Licence de remplacement ») restent ; le lien
-« Outils gratuits » du fil à l'écran n'a pas de `data-ph`, comme les autres liens de ces fils (l'autocapture le
-mesure quand même ; les cotations ont le leur, `cotations_fil_outils`). Texte nouveau à l'écran : « Outils gratuits »
-(le nom de la page `/outils`), sur 37 pages, à partir du 20.
+Les maillons intermédiaires d'avant (« Guide Déclarations », « Licence de remplacement ») restent. Le lien
+« Outils gratuits » du fil à l'écran porte `data-ph="guide_declarations_fil_outils"` (pages du guide) ou
+`data-ph="licence_fil_outils"` (licence) : deux séries PostHog nouvelles, à partir du 20 (les cotations ont la leur,
+`cotations_fil_outils`). Texte nouveau à l'écran : « Outils gratuits » (le nom de la page `/outils`), sur 37 pages,
+à partir du 20.
+
+**Les pages du guide, au téléphone** (ronde 1) : le maillon de plus fait passer le fil à la ligne plus souvent, et
+les liens de `.gd-ariane` ont une cible de 44 px qui fait toute la hauteur de leur ligne : deux lignes de liens
+s'écartaient plus qu'une ligne de liens et une ligne de texte. À partir du 20 seulement, le fil reçoit la classe
+`gd-ariane-outils` (`src/styles/guide.css`) : comme `.li-fil` de la licence, la cible garde ses 44 px mais déborde de
+sa ligne (marge de −10 px en haut et en bas), et 10 px de remplissage en haut et en bas de la liste rendent à la
+première ligne sa hauteur d'avant ; la place avant le `<h1>` ne change pas. La feuille du guide (sortie par Vite en
+`QuestionCard.*.css`) change donc de nom dès aujourd'hui, avec ces deux règles de plus, sans effet avant le 20.
+Mesuré (Chromium et WebKitGTK 2.52, police Google Sans Flex chargée, `document.fonts.check` vrai ; 320, 360, 390 et
+1 280 px ; trois pages du guide et la fiche de Versailles-Saint-Quentin) : lignes du fil au même pas (24 et 23,5 px,
+6 px de blanc entre deux lignes de texte), première ligne à 12,5 px du haut de la liste comme avant, 31 px de la
+dernière ligne au titre (31,5 px quand le fil tient sur une ligne, comme avant), aucun texte qui en touche un autre,
+cibles de 44 px, aucun débordement. Avant, à 320 px : 33,5 px entre deux lignes. À 390 px, le fil des pages du guide
+passe sur deux lignes (le nom de la page à la ligne) ; à 320 px, sur trois. Quand deux lignes de liens se suivent
+(320 px ; la licence aussi à 360 px), leurs cibles de 44 px se recouvrent de 20 px, comme sur la licence depuis
+§ 9.ia : un appui entre deux lignes va au lien le plus proche du dessus ou du dessous.
 
 **Contrôle** : `verify-site.mjs`, « 4 unvicies » (messages « fil des outils : … ») : pages relevées d'après les
 outils en ligne de `/outils` (« 4 novodecies ») ; à partir de la date, un seul `BreadcrumbList` par page, positions
@@ -18566,27 +18583,34 @@ outils en ligne de `/outils` (« 4 novodecies ») ; à partir de la date, un seu
 mutation : le build du 20 vérifié sans la variable (78 refus), le build forcé au 20 sans le changement de fil
 vérifié avec la variable (78 refus), un fil à l'écran retiré sur une fiche (1 refus).
 
-**Preuves** (script de comparaison des deux `dist/`, octet par octet, puis fil retiré des deux côtés) :
-- build du 14 décembre contre le build de `efdbf17` (avant la tâche) : 1 483 fichiers, **aucune différence** ;
-- build forcé au 20 décembre contre un témoin construit au même jour forcé, le changement de fil reporté à 2099
-  (la date des cotations est la même des deux côtés) : **41 pages** changent, toutes des pages d'outils, et rien
-  d'autre qu'un fil d'Ariane (écran et `BreadcrumbList`) ; aucune feuille, aucun script, aucun autre fichier ; feuille
-  commune inchangée.
-Le build forcé au 20 diffère aussi du build du 14 sur les pages des cotations (la date de la construction qu'elles
-affichent) : attendu, c'est la même horloge.
+**Date du build dans le contrôle** (ronde 1) : `verify-site.mjs` ne lit plus l'horloge du moment où il tourne mais la
+date du build, dans `dist/outils/cotations/index.html` (propriété `dateDuRendu` de l'îlot du moyeu ;
+`dateDuBuildDansLeHtml()` et `dateDuBuild()` de `src/lib/date-du-rendu.ts`, essayées) ; l'horloge, ou la variable,
+seulement si cette page manque (garde des cotations fermée). Cette date sert au fil des outils, à la garde de
+publication des cotations et aux tarifs du moyeu. Une variable `DATE_DU_RENDU` posée qui ne dit pas la date du build
+fait échouer le contrôle (essayé : build du 14 vérifié avec la variable au 20).
 
-**Mesuré** (Chromium, build forcé au 20, police chargée) : fiche `/licence-remplacement/versailles-saint-quentin`
-(le fil le plus long), `/licence-remplacement`, `/guide-declarations/dsfu-pamc` et `/2042-c-pro`, à 320, 390 et
-1 280 px : aucun débordement (`scrollWidth` = largeur), aucun élément du fil qui en chevauche un autre. Le fil passe
-sur deux lignes à 390 px (le nom de la page à la ligne) ; à 320 px sur les pages du guide, les deux premiers liens et
-« Guide Déclarations » sont sur deux lignes de liens, chacune de 44 px de haut (cible de toucher de
-`.gd-ariane a`) : l'écart entre ces deux lignes est plus grand que sous les fiches de la licence (qui rattrapent la
-cible par une marge négative). Laissé tel quel (aucune feuille ne change dans cette tâche) ; à reprendre si le
-propriétaire le trouve lâche.
+**À la mise en ligne** : la date est celle d'UTC, le build du 20 se lance après 01:00, heure de Paris (02:00 pour être
+sûr) ; ne jamais promouvoir ni revenir à un déploiement construit avant le 20 (il porte le fil d'avant). La garde de
+production (variable ignorée quand `VERCEL_ENV` vaut `production`) suppose `VERCEL_ENV` exposé au build, ce que Vercel
+fait par défaut. Une seule horloge : hors production, `DATE_DU_RENDU` déplace aussi la publication des cotations et
+les dates qu'affichent leurs pages.
+
+**Preuves** (`scripts/comparer-builds.mjs`, nouveau : deux `dist/` comparés fichier par fichier ; `--sans=fil` retire
+des deux côtés le fil à l'écran et les `BreadcrumbList`, `--renommes` apparie une feuille dont seule l'empreinte du nom
+change ; angle mort dit dans son en-tête : un bloc retiré l'est en entier, son contenu se vérifie par « 4 unvicies ») :
+- build du 14 décembre contre le build de `efdbf17` (avant la tâche), `--renommes` : 1 484 fichiers ; une seule
+  différence, la feuille du guide renommée (`QuestionCard.CRm3NhKF.css` → `QuestionCard.CNk3qP3R.css`), dont le
+  contenu est celui d'avant plus les deux règles de `gd-ariane-outils` (vérifié : identique une fois ces deux règles
+  retirées) ; les quatre pages du guide qui la lient ne diffèrent que par ce nom ; rien d'autre ;
+- build forcé au 20 décembre contre un témoin construit au même jour forcé, le changement de fil reporté à 2099
+  (la date des cotations est la même des deux côtés), `--sans=fil --renommes` : **41 pages** changent, toutes des
+  pages d'outils, et rien d'autre qu'un fil d'Ariane (écran et `BreadcrumbList`) ; aucune feuille, aucun script,
+  aucun autre fichier.
 
 **Vérifié** : build (124 pages) et `verify-site.mjs` sans la variable (fil d'avant) et avec
 `DATE_DU_RENDU=2026-12-20` (nouveau fil) ; `npm run test:cotations` (466, dont 8 nouveaux :
-`src/lib/cotations/test/date-du-rendu.test.ts`). `dist/` laissé construit sans la variable.
+`src/lib/cotations/test/date-du-rendu.test.ts`, 12 après la ronde 1). `dist/` laissé construit sans la variable.
 
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 

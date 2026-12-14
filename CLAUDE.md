@@ -537,10 +537,22 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   ensuite, sur les pages des outils en ligne de /outils.
 - **Changements datés** (`src/lib/date-du-rendu.ts`) : le site ne change que quand il se
   construit ; un changement à date s'écrit derrière `depuis('AAAA-MM-JJ')` (vrai le jour de la
-  construction ou après) et une construction lancée ce jour-là le met en ligne. Une seule
-  horloge, `DATE_DU_RENDU` (UTC), partagée avec la garde des cotations. Pour essayer une date :
-  `DATE_DU_RENDU=AAAA-MM-JJ npm run build`, puis la même variable à `verify-site.mjs` (ignorée
-  quand `VERCEL_ENV` vaut `production`) ; laisser `dist/` construit sans elle.
+  construction ou après) et une construction lancée ce jour-là le met en ligne. La date est
+  celle d'UTC : le build de mise en ligne d'un changement du 20 se lance après 01:00, heure de
+  Paris, le 20 (02:00 pour être sûr). Ne jamais promouvoir ni revenir à un déploiement construit
+  avant la date : il porte l'état d'avant. Une seule horloge, `DATE_DU_RENDU` (UTC), partagée
+  avec la garde des cotations : hors production, la variable `DATE_DU_RENDU` déplace aussi la
+  publication des cotations et les dates de leurs pages. Pour essayer une date :
+  `DATE_DU_RENDU=AAAA-MM-JJ npm run build` (variable ignorée quand `VERCEL_ENV` vaut
+  `production`, ce qui suppose `VERCEL_ENV` exposé au build, comme Vercel le fait par défaut) ;
+  `verify-site.mjs` lit la date du BUILD dans `dist/outils/cotations/index.html` (propriété
+  `dateDuRendu` de l'îlot ; l'horloge seulement si la page manque) et échoue si la variable,
+  posée, dit une autre date. Laisser `dist/` construit sans elle. Preuve d'un changement daté :
+  `node scripts/comparer-builds.mjs <avant> <apres>` (identiques), puis, au jour forcé contre un
+  témoin construit le même jour sans le changement, `--sans=fil` (les blocs retirés avant de
+  comparer ; l'en-tête et le pied s'y ajouteront pour le menu) et `--renommes` (une feuille dont
+  seule l'empreinte du nom change). Le script retire un bloc en entier : son contenu se vérifie
+  ailleurs (« 4 unvicies » pour le fil).
 - **Contrôle « 4 novodecies »** (`verify-site.mjs`, messages « outils : … ») : il échoue si
   /outils manque au sitemap ; si un élément `data-etat="en-ligne"` (lignes et carte du
   simulateur) n'a pas exactement un lien, vers une page du sitemap ; si une ligne
@@ -1355,6 +1367,9 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
 
 1. `npm run build` (124 pages au 13 décembre 2026, dont 121 dans le sitemap : une de plus par
    nouvel article) puis `node scripts/verify-site.mjs`.
+1 bis. Pour prouver qu'un changement ne touche que ce qu'il doit : garder le `dist/` d'avant, puis
+   `node scripts/comparer-builds.mjs <avant> dist` (options `--sans=<blocs>`, `--renommes` ; en-tête
+   du script, et « Changements datés »).
 2. Si les îlots ont changé : test navigateur (le pattern Playwright est dans l'historique
    de session ; Chromium : `/opt/pw-browsers/chromium`).
 3. Lighthouse local si perf touchée : `npx serve dist -l 4321` +

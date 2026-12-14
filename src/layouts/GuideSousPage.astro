@@ -17,6 +17,9 @@
  * dans son contenu (`<div class="band da-bloc">`, sable puis ciel), et la fin
  * (les articles, « Le guide complet », l'avertissement, le soleil sur l'eau
  * du pied). Styles dans src/styles/guide.css, partagés avec le hub.
+ *
+ * Mesure (autocapture) : `guide_declarations_fil_outils` (le lien « Outils gratuits » du fil d'Ariane, à
+ * partir du 20 décembre 2026 : src/lib/fil-des-outils.ts).
  */
 import '@/styles/guide.css';
 import BlogReadMore from '@/components/BlogReadMore.astro';
@@ -124,10 +127,10 @@ const jsonLd = faqSchema
   <main class="gd gd-fille">
     <div class="gd-tete da-bloc">
       <div class="wrap">
-        <nav aria-label="Fil d'Ariane" class="gd-ariane">
+        <nav aria-label="Fil d'Ariane" class={parLesOutils ? 'gd-ariane gd-ariane-outils' : 'gd-ariane'}>
           <ol>
             <li><a href="/">Accueil</a></li>
-            {parLesOutils && <Fragment><li aria-hidden="true">›</li><li><a href="/outils">Outils gratuits</a></li></Fragment>}
+            {parLesOutils && <Fragment><li aria-hidden="true">›</li><li><a href="/outils" data-ph="guide_declarations_fil_outils">Outils gratuits</a></li></Fragment>}
             <li aria-hidden="true">›</li>
             <li><a href="/guide-declarations">Guide Déclarations</a></li>
             <li aria-hidden="true">›</li>

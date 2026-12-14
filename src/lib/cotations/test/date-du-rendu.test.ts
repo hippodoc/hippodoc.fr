@@ -5,7 +5,8 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DATE_DU_RENDU, dateDuRendu, depuis, estDateIso } from '../../date-du-rendu.ts';
+import { DATE_DU_RENDU, dateDuBuild, dateDuBuildDansLeHtml, dateDuRendu, depuis, estDateIso } from '../../date-du-rendu.ts';
+import { existsSync, readFileSync } from 'node:fs';
 import { DATE_DU_RENDU as DATE_DES_COTATIONS } from '../publication.ts';
 import { elementsDuFil, FIL_DES_OUTILS_LE, filParLesOutils, MAILLON_OUTILS } from '../../fil-des-outils.ts';
 
@@ -79,4 +80,35 @@ test('elementsDuFil : rien ne change avant, « Outils gratuits » après Accueil
     [4, 'Lille', `${S}/licence-remplacement/lille`],
   ]);
   assert.ok(apres.every((e) => !e.item.endsWith('/')), 'aucune barre finale (§ 9.in)');
+});
+
+// ——— verify-site.mjs lit la date du build, pas l'horloge du contrôle ———
+
+const ilot = (date: string) => `<astro-island props="{&quot;pageActe&quot;:[0,false],&quot;dateDuRendu&quot;:[0,&quot;${date}&quot;],&quot;x&quot;:[0,1]}"></astro-island>`;
+
+test('dateDuBuildDansLeHtml : la propriété de l’îlot, échappée ou non', () => {
+  assert.equal(dateDuBuildDansLeHtml(ilot('2026-12-20')), '2026-12-20');
+  assert.equal(dateDuBuildDansLeHtml('{"dateDuRendu":[0,"2026-12-19"]}'), '2026-12-19');
+  assert.equal(dateDuBuildDansLeHtml(ilot('2026-12-20') + ilot('2026-12-20')), '2026-12-20', 'la même date deux fois');
+  assert.equal(dateDuBuildDansLeHtml('<p>dateDuRendu 2026-12-20</p>'), null);
+  assert.equal(dateDuBuildDansLeHtml(''), null);
+});
+
+test('dateDuBuildDansLeHtml : une date illisible ou deux dates arrêtent le contrôle', () => {
+  assert.throws(() => dateDuBuildDansLeHtml(ilot('2026-13-01')), /n'est pas une date/);
+  assert.throws(() => dateDuBuildDansLeHtml(ilot('2026-12-19') + ilot('2026-12-20')), /plusieurs dates/);
+});
+
+test('dateDuBuild : la date du build d’abord, l’horloge sans moyeu, la variable qui ne dit pas la date du build est refusée', () => {
+  assert.deepEqual(dateDuBuild(ilot('2026-12-19'), {}, '2026-12-20'), { date: '2026-12-19', source: 'build', refus: [] });
+  assert.deepEqual(dateDuBuild(null, {}, '2026-12-20'), { date: '2026-12-20', source: 'horloge', refus: [] });
+  assert.deepEqual(dateDuBuild(ilot('2026-12-20'), { DATE_DU_RENDU: '2026-12-20' }, '2026-12-14').refus, []);
+  const r = dateDuBuild(ilot('2026-12-14'), { DATE_DU_RENDU: '2026-12-20' }, '2026-12-20');
+  assert.equal(r.date, '2026-12-14');
+  assert.match(r.refus[0], /^DATE_DU_RENDU=2026-12-20 .* le build est du 2026-12-14/);
+  assert.deepEqual(dateDuBuild(ilot('2026-12-14'), { DATE_DU_RENDU: '2026-12-20', VERCEL_ENV: 'production' }, '2026-12-14').refus, [], 'ignorée en production');
+});
+
+test('le moyeu construit porte sa date (si dist/ est là)', { skip: !existsSync('dist/outils/cotations/index.html') }, () => {
+  assert.ok(estDateIso(dateDuBuildDansLeHtml(readFileSync('dist/outils/cotations/index.html', 'utf8'))));
 });

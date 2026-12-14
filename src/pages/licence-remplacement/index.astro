@@ -5,7 +5,8 @@
  * (`[conseil].astro`). Ici : la liste des facultés (par région, puis de A à Z), les étapes
  * communes, les questions. Zéro JS : des liens.
  *
- * Mesure (autocapture) : `licence_choix_fac`, `licence_guide_article`, `licence_guide_pdf`.
+ * Mesure (autocapture) : `licence_choix_fac`, `licence_guide_article`, `licence_guide_pdf`, `licence_fil_outils`
+ * (le lien « Outils gratuits » du fil d'Ariane, à partir du 20 décembre 2026 : src/lib/fil-des-outils.ts).
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Header from '@/components/Header.astro';
@@ -110,7 +111,7 @@ const fleche =
         <nav aria-label="Fil d'Ariane" class="li-fil">
           <ol role="list">
             <li><a href="/">Accueil</a></li>
-            {parLesOutils && <Fragment><li aria-hidden="true">›</li><li><a href="/outils">Outils gratuits</a></li></Fragment>}
+            {parLesOutils && <Fragment><li aria-hidden="true">›</li><li><a href="/outils" data-ph="licence_fil_outils">Outils gratuits</a></li></Fragment>}
             <li aria-hidden="true">›</li>
             <li aria-current="page">Licence de remplacement</li>
           </ol>

@@ -17,20 +17,27 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DATE_DU_RENDU, etatDePublication, etatDesCas, marqueursDeLaBase, refusDeTraces, refusDePublication, refusDuCompte, textesDeDist } from '../src/lib/cotations/publication.ts';
+import { etatDePublication, etatDesCas, marqueursDeLaBase, refusDeTraces, refusDePublication, refusDuCompte, textesDeDist } from '../src/lib/cotations/publication.ts';
 import { lastmodDeLaPage, refusDesExemples } from '../src/lib/cotations/pages.ts';
 import { PAGES_ACTES, cheminDeLaPage } from '../src/data/cotations/pages.ts';
 import { FAQ_MOYEU, RELU_PAR } from '../src/data/cotations/moyeu.ts';
 import { relecteur, relecture, tarifsPlusRecentsQueLaPage } from '../src/lib/cotations/moyeu.ts';
 import { FIL_DES_OUTILS_LE, MAILLON_OUTILS, filParLesOutils } from '../src/lib/fil-des-outils.ts';
+import { dateDuBuild } from '../src/lib/date-du-rendu.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /* La garde de publication des cotations (bloc « cotations », plus bas) : le plancher des FAQ et le
    registre des outils dépendent de la publication (pages au sitemap) ; un aperçu (`COTATIONS_APERCU=1`)
    construit les pages, en `noindex` et hors sitemap. */
-const ETAT_COTATIONS = etatDePublication(process.env, resolve(root, 'outils/cotations/cas'));
-const COTATIONS_PUBLIEES = ETAT_COTATIONS === 'publiee';
 const dist = resolve(root, 'dist');
+/* La date du BUILD, pas l'horloge du contrôle (plan 3 des cotations, tâche 6) : lue dans l'îlot du moyeu
+   des cotations quand il est construit (`dateDuBuild`, src/lib/date-du-rendu.ts), sinon `DATE_DU_RENDU`
+   (l'horloge, ou la variable du même nom). Un build de 23 h 59 UTC vérifié après minuit garde sa date ; une
+   variable `DATE_DU_RENDU` qui ne dit pas la date du build est une faute (plus bas). */
+const fichierDuMoyeu = resolve(dist, 'outils/cotations/index.html');
+const DATE_DU_BUILD = dateDuBuild(existsSync(fichierDuMoyeu) ? readFileSync(fichierDuMoyeu, 'utf8') : null);
+const ETAT_COTATIONS = etatDePublication(process.env, resolve(root, 'outils/cotations/cas'), { aujourdhui: DATE_DU_BUILD.date });
+const COTATIONS_PUBLIEES = ETAT_COTATIONS === 'publiee';
 const SITE = 'https://www.hippodoc.fr';
 
 const errors = [];
@@ -38,6 +45,8 @@ const warnings = [];
 
 function fail(msg) { errors.push(msg); }
 function warn(msg) { warnings.push(msg); }
+DATE_DU_BUILD.refus.forEach(fail);
+console.log(`Date du build : ${DATE_DU_BUILD.date} (${DATE_DU_BUILD.source === 'build' ? 'lue dans dist/outils/cotations/index.html' : 'horloge ou DATE_DU_RENDU, le moyeu des cotations n\'est pas construit'})`);
 
 /* 1. URLs du sitemap */
 const indexXml = readFileSync(resolve(dist, 'sitemap-index.xml'), 'utf8');
@@ -2208,7 +2217,7 @@ const ADRESSES_DES_OUTILS = [];
       /* Plan 3, tâche 1 : un tarif que le tableau montre en vigueur depuis une date d'après COTATIONS_LAST_UPDATED_ISO
          (`tarifsPlusRecentsQueLaPage`) : la page a changé sans le dire. Avertissement. */
       const moteurDuMoyeu = JSON.parse(readFileSync(resolve(root, 'src/data/cotations/moteur.json'), 'utf8'));
-      for (const { depuis, codes } of attendu ? tarifsPlusRecentsQueLaPage(moteurDuMoyeu, attendu, DATE_DU_RENDU) : []) {
+      for (const { depuis, codes } of attendu ? tarifsPlusRecentsQueLaPage(moteurDuMoyeu, attendu, DATE_DU_BUILD.date) : []) {
         warn(`cotations : /outils/cotations montre le tarif de ${codes.join(', ')} en vigueur depuis le ${depuis}, après COTATIONS_LAST_UPDATED_ISO (${attendu}) : relever COTATIONS_LAST_UPDATED_ISO (src/lib/pages-lastmod.ts) et écrire le changement dans « Ce qui a changé » (CHANGEMENTS, src/data/cotations/moyeu.ts)`);
       }
       if (app?.aggregateRating) refus.push('cotations : le WebApplication de /outils/cotations porte une note');
@@ -2269,8 +2278,8 @@ const ADRESSES_DES_OUTILS = [];
 /* 4 unvicies. Les fils d'Ariane des outils (plan 3 des cotations, tâche 6 ; MIGRATION.md § 9.iy).
    Décidé avant la première page /outils/… (CLAUDE.md, « Les outils gratuits ») : le fil des outils
    existants devient Accueil › Outils gratuits › outil (› page) le `FIL_DES_OUTILS_LE` (20 décembre 2026),
-   date de la construction lue par `filParLesOutils()` (src/lib/fil-des-outils.ts, la même horloge que le
-   build : `DATE_DU_RENDU`, que la variable du même nom force aux essais, à passer au build ET ici).
+   date de la construction (`DATE_DU_BUILD`, lue dans le build, plus haut) passée à `filParLesOutils()`
+   (src/lib/fil-des-outils.ts).
    Les pages : celles du sitemap dont l'adresse est celle d'un outil en ligne de /outils (relevées en
    « 4 novodecies »), ou en dessous, hors /outils/cotations (qui a déjà ce fil). Le contrôle échoue si :
      - un outil en ligne n'a aucune page au sitemap (le contrôle passerait à vide), ou aucune page n'est lue ;
@@ -2283,7 +2292,7 @@ const ADRESSES_DES_OUTILS = [];
    Les règles de § 9.in (Accueil = la canonique de l'accueil, aucune barre finale) sont vérifiées pour
    toutes les pages au début du script. */
 {
-  const parLesOutils = filParLesOutils();
+  const parLesOutils = filParLesOutils(DATE_DU_BUILD.date);
   const outils = [...new Set(ADRESSES_DES_OUTILS)].filter((h) => h !== '/outils' && !h.startsWith('/outils/'));
   const sousOutil = (chemin) => outils.some((h) => chemin === h || chemin.startsWith(`${h}/`));
   const pages = [...cheminsSitemap].filter(sousOutil).sort();
