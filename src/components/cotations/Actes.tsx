@@ -37,7 +37,7 @@ export function Actes({ q, base, coches, basculer }: {
   );
 
   return (
-    <fieldset className="co-q co-q-actes">
+    <fieldset className="co-q co-q-actes" data-q={q.id}>
       <legend className="co-legende"><TexteNoue t={q.libelle} /></legend>
       <div className="co-pastilles">{pastilles.map((a) => caseDe(a.valeur, a.libelle, 'co-pastille'))}</div>
       <div className="co-recherche">

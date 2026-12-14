@@ -18388,6 +18388,48 @@ léger (`src/lib/cotations/test/fautes-lourdes.test.ts`, dans `npm run test:cota
   change. Une seule ligne change, hors oracle : la VSP avec un geste articulaire et la MVR (le jeu de la faute m12dom).
   Cas de chemin : la scission et les formes nouvelles (41 de plus, 3 négatifs retirés, devenus inutiles, 13 réécrits).
 
+#### 9.iy, tâche 3 : l'aide-mémoire « Les situations à repérer » (14 décembre 2026)
+
+Demande du propriétaire : « un endroit facile pour voir ce type de truc, hyper intuitif » (les cotations qu'on
+oublie pendant la consultation). En tête de l'assistant, sur le moyeu et sur les pages d'actes, une liste de
+situations dites avec les mots de la consultation, sans montant ; un appui pré-remplit l'assistant et amène à la
+question suivante ou au résultat. **Texte nouveau, à relire par le propriétaire** (`src/data/cotations/situations.ts`) :
+titre « Les situations à repérer », pli « Voir les {n} situations », et douze situations, dans cet ordre :
+
+1. « Sorti de l'hôpital il y a moins de deux mois » (coche « Consultation après une hospitalisation » ; amène à
+   « Sortie de l'hôpital il y a… ») ;
+2. « Adressé par le SAS ou le 15 » (ne coche rien ; amène à « Le patient t'est adressé par… ») ;
+3. « 80 ans et plus » (ne coche rien ; amène à l'âge ; hors de l'autocapture, voir plus bas) ;
+4. « Moins de 26 ans : contraception, santé sexuelle ou prévention » (coche la CCP ; amène à l'âge) ;
+5. « L'âge d'un rendez-vous prévention : 18-25, 45-50, 60-65 ou 70-75 ans » (coche le RDV ; amène à sa tranche) ;
+6. « Première fois médecin traitant d'un patient en ALD » (coche l'IMT ; amène à la relation) ;
+7. « Dossier MDPH ou APA » (coche le dossier ; amène à « Quel dossier ? ») ;
+8. « Un médecin traitant te demande un avis ponctuel » (coche l'avis ponctuel ; amène à la relation) ;
+9. « Enfant de 3 à 12 ans en surpoids ou obèse » (coche la CSO et répond « oui » à « de 3 à 12 ans » ; amène à l'âge) ;
+10. « Repérage d'un trouble du neuro-développement chez un enfant » (coche la CTE ; amène à l'âge) ;
+11. « Consultation annuelle de suivi d'un enfant autiste » (coche la CSE ; amène à l'âge) ;
+12. « Examen médical d'un futur coparent » (coche l'EPG ; amène au résultat).
+
+Écartée pour tenir à douze : l'ASE (bilan à l'entrée d'un mineur dans la protection de l'enfance, une consultation
+prévue, pas oubliée ; elle reste dans « Un autre acte »). L'adressage par le SAS et par le 15 ne font qu'une entrée.
+
+- **Règles** (`src/lib/cotations/situations.ts`, essai `situations.test.ts`) : une situation ne s'affiche que si ses
+  codes sont dans la base ; ses libellés passent `MOTS_INTERDITS` ; un appui garde les réponses du médecin, ajoute
+  l'acte sans rien décocher, ne pose jamais le lieu, le jour, l'heure, la garde, l'adresse, une urgence ni le
+  secteur ; à chaque date des périodes de la base, il donne une cotation ou une réponse à compléter, jamais un hors
+  champ. Sur une page d'acte, seules les situations qui vont avec son acte (choisies au build : cotation ou réponse
+  à compléter, et quelque chose de plus que la page) : 11 sur la page ECG et la page frottis, 9 sur la page de la
+  consultation longue et celle du dossier MDPH, 6 sur les deux pages de visite.
+- **Affichage** : au téléphone, un pli fermé (l'assistant descend de 68 px : première fiche à 293 px au lieu de 225
+  à 390 × 844, bannière à 704) ; à partir de 960 px, le titre et la grille ouverte (`::details-content`, sous
+  `@supports` ; sans lui, le pli reste). Boutons en grille à parts égales (1 à 4 colonnes), espacements de la loupe,
+  pas de jaune. Tout le texte est dans le HTML du build.
+- **Mesure** : `data-ph="cotations_situation_<id>"` (autocapture, sans texte : racine `ph-sensitive`) et
+  `cotations_situations_pli` ; « 80 ans et plus » porte `ph-no-capture` : son appui dirait l'âge du patient.
+- **Vérifié** : `npm run test:cotations` ; build et `verify-site.mjs` ; seules les sept pages des cotations et leur
+  feuille changent, feuille commune inchangée ; CLS 0 de 320 à 1 440 px (Chromium) ; loupe 0 écart (boutons et
+  pli mesurés) ; WebKitGTK de 320 à 1 600 px ; Lighthouse téléphone moyeu 97–98, ECG 100.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

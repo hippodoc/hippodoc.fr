@@ -49,6 +49,9 @@ import { Question } from './Questions';
 import { Actes } from './Actes';
 import { Resultat, useCopie } from './Resultat';
 import { BarreResultat } from './BarreResultat';
+import { Situations } from './Situations';
+import { SITUATIONS, type Situation } from '@/data/cotations/situations';
+import { avecLaSituation, questionDeLaSituation, situationsDeLaBase } from '@/lib/cotations/situations';
 import { TexteNoue } from './TexteNoue';
 
 /** La base de l'îlot (sans les relevés, chargés à la demande). Le moteur ne lit jamais `releves`. */
@@ -75,9 +78,14 @@ export interface PropsAssistant {
   pageActe?: string;
   /** La date de la construction de la page (« AAAA-MM-JJ ») : celle du rendu du build. */
   dateDuRendu: string;
+  /**
+   * Les situations à repérer de la page (identifiants), choisies au build par `situationsPourLaPage` (page d'acte) ;
+   * absent : toutes celles de la base (le moyeu).
+   */
+  situations?: string[];
 }
 
-export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDuRendu }: PropsAssistant) {
+export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDuRendu, situations: situationsDeLaPage }: PropsAssistant) {
   const nom = useId();
   const idTitre = `${nom}-resultat`;
   const [reponses, setReponses] = useState<Reponses>(() => reponsesDuRendu(preRempli, dateDuRendu));
@@ -97,6 +105,14 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   /** Une phrase à dire avant la prochaine annonce de la cotation (« Nouvelle journée… »). */
   const avantAnnonce = useRef('');
   const colonneResultat = useRef<HTMLDivElement>(null);
+  const racine = useRef<HTMLDivElement>(null);
+  /** La situation choisie, en attente du calcul pour amener le médecin à la question suivante ou au résultat. */
+  const situationChoisie = useRef<Situation | null>(null);
+  // Les situations à repérer (plan 3, tâche 3) : celles de la base, et sur une page d'acte celles que le build a gardées.
+  const situations = useMemo(() => {
+    const deLaBase = situationsDeLaBase(BASE, SITUATIONS);
+    return situationsDeLaPage ? deLaBase.filter((s) => situationsDeLaPage.includes(s.id)) : deLaBase;
+  }, [situationsDeLaPage]);
 
   // Le montage : l'horloge, l'appareil et l'adresse entrent ici, jamais au rendu.
   useEffect(() => {
@@ -245,6 +261,14 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     trackEvent('cotations_patient_suivant');
   };
 
+  // Un appui sur une situation : ses réponses s'ajoutent à celles du médecin (rien ne se décoche), puis, le calcul fait,
+  // la question suivante ou le résultat (effet plus bas).
+  const choisirSituation = (s: Situation) => {
+    premierAppui();
+    setReponses(avecLaSituation(relireHorloge(), s));
+    situationChoisie.current = s;
+  };
+
   const copier: typeof copierTexte = (texte, cle, portee) => {
     premierAppui();
     copierTexte(texte, cle, portee);
@@ -261,6 +285,21 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     titre.scrollIntoView({ behavior: doux ? 'smooth' : 'auto', block: 'start' });
     titre.focus({ preventScroll: true });
   };
+
+  // Après une situation, quand le calcul a suivi : la question où l'amener (focus, la page défile jusqu'à elle), ou le
+  // résultat (« Détail »).
+  useEffect(() => {
+    const s = situationChoisie.current;
+    if (!s || calculees !== reponsesActuelles.current) return;
+    situationChoisie.current = null;
+    const cible = questionDeLaSituation(BASE, calculees, s);
+    const el = cible ? racine.current?.querySelector<HTMLElement>(`[data-q="${cible}"]`) : null;
+    if (!el) return detail();
+    const doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: doux ? 'smooth' : 'auto', block: 'center' });
+    el.querySelector<HTMLElement>('input:checked, input, button')?.focus({ preventScroll: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [calculees]);
 
   const T = `h${titreNiveau}` as 'h2' | 'h3';
   const heureUtile = utiles.some((q) => q.id === 'heure');
@@ -319,8 +358,9 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
 
   return (
     <TooltipProvider delayDuration={200}>
-      <div className="co co-ile ph-sensitive">
+      <div className="co co-ile ph-sensitive" ref={racine}>
         <a className="co-evite" href="#co-resultat" data-ph="cotations_evitement">Aller au résultat</a>
+        <Situations situations={situations} choisir={choisirSituation} titreId={`${nom}-situations`} T={T} />
         <div className="co-grille">
           <div className="co-questions">
             {fiche('La consultation', groupes.contexte, 'co-fiche-contexte', journeeNouvelle ? <p className="co-signal">{NOUVELLE_JOURNEE}</p> : null)}

@@ -723,6 +723,10 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   S1 et S2…). Chaque montant affiché porte `data-cotations-exemple` (l'adresse `versAdresse` de ses
   réponses, date et secteur compris) ; exemples datés du jour de la construction. `lastmod` :
   `lastmodDeLaPage`.
+- **Les situations à repérer** (§ 9.iy, tâche 3) : `src/data/cotations/situations.ts` (ordre, libellés, réponses
+  pré-remplies, question où amener), fonctions `src/lib/cotations/situations.ts`, essai `situations.test.ts` (codes
+  dans la base, `MOTS_INTERDITS`, jamais un contexte de majoration ni un hors champ) ; un `id` ne change pas et ne se
+  réutilise pas (`data-ph="cotations_situation_<id>"`) ; une situation qui dit l'âge porte `sansMesure`.
 - **Contrôles de `verify-site.mjs`** : « cotations : publication » (plus haut) ; garde ouverte, ceux du
   moyeu et des pages (construites, `lastmod` et `dateModified`, `lastReviewed` = `verifieLe`, `reviewedBy`
   du WebPage = la Person de `RELU_PAR` une fois publiées et jamais en aperçu, « Relu par » du moyeu lié à

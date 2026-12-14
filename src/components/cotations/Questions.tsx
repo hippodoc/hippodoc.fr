@@ -50,7 +50,7 @@ function Nombre({ q, valeur, repondre }: { q: Q; valeur: Valeur | undefined; rep
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [valeur]);
   return (
-    <div className="co-q co-q-nombre">
+    <div className="co-q co-q-nombre" data-q={q.id}>
       <label className="co-nombre">
         <span className="co-legende"><TexteNoue t={q.libelle} /></span>
         <span className="co-nombre-champ">
@@ -96,7 +96,7 @@ export function Question({ q, reponses, nom, manque, repondre, suggestion, child
 
   if (q.type === 'date') {
     return (
-      <div className="co-q co-q-date">
+      <div className="co-q co-q-date" data-q={q.id}>
         <label className="co-date">
           <span className="co-legende"><TexteNoue t={q.libelle} /></span>
           <input type="date" value={typeof reponses[q.id] === 'string' ? String(reponses[q.id]) : ''} onChange={(e) => repondre(q.id, e.target.value)} data-ph="cotations_date" />
@@ -126,7 +126,7 @@ export function Question({ q, reponses, nom, manque, repondre, suggestion, child
   return (
     // `ph-no-capture` : un clic sur ces choix n'est jamais envoyé à PostHog (l'âge et la relation au patient
     // se liraient au rang de l'option) ; le contexte part par l'événement `cotations_contexte`.
-    <fieldset className={`co-q co-choix ph-no-capture ${disposition(q)}`} data-manque={manque ? '' : undefined}>
+    <fieldset className={`co-q co-choix ph-no-capture ${disposition(q)}`} data-q={q.id} data-manque={manque ? '' : undefined}>
       <legend className="co-legende">
         <TexteNoue t={q.libelle} />
         {manque && <span className="co-a-preciser"> à préciser</span>}
