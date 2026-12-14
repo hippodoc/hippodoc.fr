@@ -949,13 +949,37 @@ export const BASE: Base = {
         },
         {
           "valeur": "les-deux",
-          "libelle": "les deux, dans la même séance"
+          "libelle": "les deux, dans la même séance (surdité : avant 3 ans)"
         }
       ],
       "defaut": "a-preciser",
       "sources": [
         "ameli-ccam-complete-l-3484",
         "ameli-ccam-complete-l-2030"
+      ]
+    },
+    {
+      "id": "surditeMoins3Ans",
+      "libelle": "Moins de 3 ans ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "oui",
+          "libelle": "oui, l'enfant n'a pas encore 3 ans"
+        },
+        {
+          "valeur": "non",
+          "libelle": "non, 3 ans ou plus"
+        }
+      ],
+      "defaut": "a-preciser",
+      "aide": "Les épreuves de dépistage de la surdité se cotent « avant l'âge de 3 ans » (CCAM).",
+      "sources": [
+        "ameli-ccam-complete-l-3484"
       ]
     },
     {
@@ -981,27 +1005,27 @@ export const BASE: Base = {
         },
         {
           "valeur": "contention-membre-superieur",
-          "libelle": "contention souple d'une articulation du membre supérieur"
+          "libelle": "contention souple d'une articulation du membre supérieur, hors fracture"
         },
         {
           "valeur": "attelle-poignet",
-          "libelle": "attelle de posture ou de mobilisation du poignet et/ou de la main"
+          "libelle": "attelle de posture ou de mobilisation du poignet et/ou de la main, hors fracture"
         },
         {
           "valeur": "contention-genou",
-          "libelle": "contention souple du genou"
+          "libelle": "contention souple du genou, hors fracture"
         },
         {
           "valeur": "attelle-genou",
-          "libelle": "attelle de posture ou de mobilisation du genou"
+          "libelle": "attelle de posture ou de mobilisation du genou, hors fracture"
         },
         {
           "valeur": "contention-cheville",
-          "libelle": "contention souple de la cheville et/ou du pied, ou semelle plâtrée"
+          "libelle": "contention souple de la cheville et/ou du pied, ou semelle plâtrée, hors fracture"
         },
         {
           "valeur": "attelle-cheville",
-          "libelle": "attelle de posture ou de mobilisation de la cheville"
+          "libelle": "attelle de posture ou de mobilisation de la cheville, hors fracture"
         }
       ],
       "defaut": "a-preciser",
@@ -4857,25 +4881,10 @@ export const BASE: Base = {
                 "contient": "depistage-enfant"
               },
               {
-                "un": [
-                  {
-                    "q": "depistageEnfant",
-                    "egal": "vision"
-                  },
-                  {
-                    "tous": [
-                      {
-                        "q": "depistageEnfant",
-                        "egal": "les-deux"
-                      },
-                      {
-                        "non": {
-                          "q": "age",
-                          "egal": "0-5"
-                        }
-                      }
-                    ]
-                  }
+                "q": "depistageEnfant",
+                "dans": [
+                  "vision",
+                  "les-deux"
                 ]
               }
             ]
@@ -5020,6 +5029,10 @@ export const BASE: Base = {
               {
                 "q": "age",
                 "egal": "0-5"
+              },
+              {
+                "q": "surditeMoins3Ans",
+                "egal": "oui"
               }
             ]
           }
@@ -19714,7 +19727,56 @@ export const BASE: Base = {
       "sources": [
         "ameli-ccam-complete-l-30612",
         "ameli-ccam-complete-l-30613",
-        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1-supplements"
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1-supplements",
+        "ameli-ccam-complete-l-30598"
+      ]
+    },
+    {
+      "id": "association-blqp010-second",
+      "type": "association",
+      "si": {
+        "tous": [
+          {
+            "ligne": "CDRP002"
+          },
+          {
+            "ligne": "BLQP010"
+          }
+        ]
+      },
+      "code": "BLQP010",
+      "taux": 0.5,
+      "codeAssociation": "2",
+      "raison": "Second acte : à 50 %",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-livres-1-3-p-25-art-iii-3-codes-1-2"
+      ]
+    },
+    {
+      "id": "association-cdrp002-blqp010",
+      "type": "association",
+      "si": {
+        "tous": [
+          {
+            "ligne": "CDRP002"
+          },
+          {
+            "ligne": "BLQP010"
+          }
+        ]
+      },
+      "code": "CDRP002",
+      "taux": 1,
+      "codeAssociation": "1",
+      "raison": "Acte le plus élevé de deux : à 100 %",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-livres-1-3-p-25-art-iii-3-codes-1-2"
       ]
     },
     {
@@ -23326,6 +23388,10 @@ export const BASE: Base = {
               {
                 "q": "age",
                 "egal": "0-5"
+              },
+              {
+                "q": "surditeMoins3Ans",
+                "egal": "oui"
               }
             ]
           }
@@ -23370,6 +23436,10 @@ export const BASE: Base = {
               {
                 "q": "age",
                 "egal": "0-5"
+              },
+              {
+                "q": "surditeMoins3Ans",
+                "egal": "oui"
               }
             ]
           }
@@ -23410,6 +23480,10 @@ export const BASE: Base = {
               {
                 "q": "age",
                 "egal": "0-5"
+              },
+              {
+                "q": "surditeMoins3Ans",
+                "egal": "oui"
               }
             ]
           },
@@ -23427,6 +23501,52 @@ export const BASE: Base = {
       "sources": [
         "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-cdrp002-mcu-les-deux-s2",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "depistageEnfant",
+                "egal": "les-deux"
+              },
+              {
+                "q": "age",
+                "egal": "0-5"
+              },
+              {
+                "q": "surditeMoins3Ans",
+                "egal": "oui"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "garde": "CDRP002",
+      "retire": "MCU",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
       ]
     },
     {
@@ -23454,6 +23574,10 @@ export const BASE: Base = {
               {
                 "q": "age",
                 "egal": "0-5"
+              },
+              {
+                "q": "surditeMoins3Ans",
+                "egal": "oui"
               }
             ]
           }
@@ -23494,6 +23618,10 @@ export const BASE: Base = {
               {
                 "q": "age",
                 "egal": "0-5"
+              },
+              {
+                "q": "surditeMoins3Ans",
+                "egal": "oui"
               }
             ]
           }
@@ -28055,25 +28183,10 @@ export const BASE: Base = {
                 "contient": "depistage-enfant"
               },
               {
-                "un": [
-                  {
-                    "q": "depistageEnfant",
-                    "egal": "vision"
-                  },
-                  {
-                    "tous": [
-                      {
-                        "q": "depistageEnfant",
-                        "egal": "les-deux"
-                      },
-                      {
-                        "non": {
-                          "q": "age",
-                          "egal": "0-5"
-                        }
-                      }
-                    ]
-                  }
+                "q": "depistageEnfant",
+                "dans": [
+                  "vision",
+                  "les-deux"
                 ]
               }
             ]
@@ -109477,14 +109590,15 @@ export const BASE: Base = {
               },
               {
                 "q": "depistageEnfant",
-                "dans": [
-                  "surdite",
-                  "les-deux"
-                ]
+                "egal": "surdite"
               },
               {
                 "q": "age",
                 "egal": "0-5"
+              },
+              {
+                "q": "surditeMoins3Ans",
+                "egal": "oui"
               }
             ]
           },
@@ -123725,38 +123839,6 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "ne-pas-ajouter-blqp010-deux-lectures",
-      "type": "ne-pas-ajouter",
-      "si": {
-        "tous": [
-          {
-            "q": "lieu",
-            "egal": "cabinet"
-          },
-          {
-            "q": "actes",
-            "contient": "depistage-enfant"
-          },
-          {
-            "q": "depistageEnfant",
-            "egal": "les-deux"
-          },
-          {
-            "q": "age",
-            "egal": "0-5"
-          }
-        ]
-      },
-      "code": "BLQP010",
-      "raison": "Non ajoutée : voir « À vérifier »",
-      "depuis": "2026-01-01",
-      "statut": "en-vigueur",
-      "sources": [
-        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
-        "ameli-ngap-p-15-art-11-a"
-      ]
-    },
-    {
       "id": "ne-pas-ajouter-ccp",
       "type": "ne-pas-ajouter",
       "si": {
@@ -123914,6 +123996,44 @@ export const BASE: Base = {
       },
       "code": "CDRP002",
       "raison": "Dépistage de la surdité : avant 3 ans seulement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-3484"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-cdrp002-trois-ans",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "depistage-enfant"
+          },
+          {
+            "q": "depistageEnfant",
+            "dans": [
+              "surdite",
+              "les-deux"
+            ]
+          },
+          {
+            "q": "age",
+            "egal": "0-5"
+          },
+          {
+            "q": "surditeMoins3Ans",
+            "egal": "non"
+          }
+        ]
+      },
+      "code": "CDRP002",
+      "raison": "Épreuves de dépistage de surdité avant l'âge de 3 ans",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -135872,30 +135992,19 @@ export const BASE: Base = {
       "si": {
         "tous": [
           {
-            "q": "lieu",
-            "egal": "cabinet"
+            "ligne": "CDRP002"
           },
           {
-            "q": "actes",
-            "contient": "depistage-enfant"
-          },
-          {
-            "q": "depistageEnfant",
-            "egal": "les-deux"
-          },
-          {
-            "q": "age",
-            "egal": "0-5"
+            "ligne": "BLQP010"
           }
         ]
       },
-      "raison": "Dépistage de la surdité et examen de la vision dans la même séance : deux lectures, et la ligne ne porte que ce que les deux facturent (CDRP002 seul). A : les deux actes s’associent, le second à 50 % (« L'association de deux actes au plus […] peut être tarifée », CCAM, livre III, article III-3 B) : CDRP002 + BLQP010 à 50 % (13,01 €), sans la consultation ; c’est la lecture de la plaquette de MG France. B : « Seul l'acte dont les honoraires sont les plus élevés est noté » (NGAP, article 11 A) : CDRP002 seul. BLQP010 n’est pas ajouté.",
+      "raison": "Dépistage de la surdité et examen de la vision dans la même séance : les deux actes s’associent, CDRP002 à 100 % (code 1), BLQP010 à 50 % (code 2), sans la consultation (« L'association de deux actes au plus […] peut être tarifée », CCAM, livre III, article III-3 B). Lecture retenue par le contrôleur, à confirmer par le propriétaire.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
         "ameli-ccam-livres-1-3-p-25-art-iii-3-codes-1-2",
-        "ameli-ngap-p-15-art-11-a",
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
         "mgfrance-plaquette-metropole-2026-p-11-cdrp002-blqp010"
       ]
@@ -138954,6 +139063,39 @@ export const BASE: Base = {
         "ameli-ngap-p-19-art-13-c-1",
         "ameli-ngap-p-21-art-13-c-4",
         "jo-convention-2024-06-04-p-128-art-80-3"
+      ]
+    },
+    {
+      "id": "verification-immobilisation-fracture",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "ligne": "MZMP001"
+          },
+          {
+            "ligne": "MGMP001"
+          },
+          {
+            "ligne": "NFMP001"
+          },
+          {
+            "ligne": "NFMP002"
+          },
+          {
+            "ligne": "NGMP001"
+          },
+          {
+            "ligne": "NGMP002"
+          }
+        ]
+      },
+      "raison": "Contention ou attelle : pas pour l'immobilisation initiale d'une fracture sans réduction, qui a ses propres codes (« À l'exclusion de : immobilisation initiale de fracture sans réduction », CCAM, 13.05.01 et 14.05.01).",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-24340",
+        "ameli-ccam-complete-l-26592"
       ]
     },
     {
@@ -144658,6 +144800,43 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-precise-surdite-moins-3-ans",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "depistage-enfant"
+          },
+          {
+            "q": "depistageEnfant",
+            "dans": [
+              "surdite",
+              "les-deux"
+            ]
+          },
+          {
+            "q": "age",
+            "egal": "0-5"
+          },
+          {
+            "q": "surditeMoins3Ans",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Précise si l’enfant a moins de 3 ans : le dépistage de la surdité (CDRP002) ne se cote qu’« avant l’âge de 3 ans ».",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-3484"
+      ]
+    },
+    {
       "id": "verification-precise-tc-regulee",
       "type": "verification",
       "si": {
@@ -146606,10 +146785,11 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Test d’évaluation : « Selon les recommandations de la HAS en vigueur » (CCAM, sous le libellé de l’acte).",
+      "raison": "Test d’évaluation : « Selon les recommandations de la HAS en vigueur », et « Facturation : diagnostic initial, éventuel examen annuel de contrôle » (CCAM) : un test au diagnostic, puis au plus un contrôle par an.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
+        "ameli-ccam-complete-l-439",
         "ameli-ccam-complete-l-448",
         "ameli-ccam-complete-l-442"
       ]
@@ -146902,7 +147082,7 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "ECG dans un établissement pour personnes âgées : le supplément YYYY490 se facture « en dehors de tout établissement de soins » (CCAM). Deux lectures : A, un EHPAD n’est pas un établissement de soins (il héberge) : YYYY490 s’ajoute ; B, il en est un : pas de supplément. YYYY490 n’est pas ajouté.",
+      "raison": "ECG dans un établissement pour personnes âgées : le supplément YYYY490 se facture « en dehors de tout établissement de soins » (CCAM). Deux lectures : A, un EHPAD est un établissement social et médico-social, qui héberge, pas un établissement de santé : YYYY490 s’ajoute ; B, il compte comme établissement de soins : pas de supplément. YYYY490 n’est pas ajouté.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -147520,6 +147700,14 @@ export const BASE: Base = {
       "extrait": "[A, F, P, S, U, 3] | anesthésie | 4 | 0 | 59,71 | 59,71",
       "version": "version 85 applicable 15/12/2026"
     },
+    "ameli-ccam-complete-l-24340": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 24340, colonne Texte (note de la subdivision 13.05.01, ligne 24339)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "À l'exclusion de : immobilisation initiale de fracture sans réduction (13.02.07.03) - adaptation d'un appareil rigide d'immobilisation par gypsotomie",
+      "version": "version 85 applicable 15/12/2026"
+    },
     "ameli-ccam-complete-l-24343": {
       "document": "ameli-ccam-complete",
       "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
@@ -147582,6 +147770,14 @@ export const BASE: Base = {
       "localisation": "feuille CCAM, ligne 26245, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
       "extrait": "NZLB001 | Injection thérapeutique d'agent pharmacologique dans une articulation ou une bourse séreuse du membre inférieur, par voie transcutanée sans guidage | 1 | 0 | 32,20 | 32,20",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-26592": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 26592, colonne Texte (note de la subdivision 14.05.01, ligne 26591)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "À l'exclusion de : immobilisation initiale de fracture du membre inférieur sans réduction (14.02.07.04) - adaptation d'un appareil rigide d'immobilisation par gypsotomie",
       "version": "version 85 applicable 15/12/2026"
     },
     "ameli-ccam-complete-l-26595": {
@@ -147960,6 +148156,14 @@ export const BASE: Base = {
       "extrait": "[F, P, S, U] | Ablation d'implant contraceptif souscutané",
       "version": "version 85 applicable 15/12/2026"
     },
+    "ameli-ccam-complete-l-30598": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 30598, colonne Texte (note de la subdivision 19.02, ligne 30597)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Facturation : les libellés de ce sous-chapitre ne peuvent pas être codés isolément ; ils doivent être codés en association avec des actes des chapitres 1 à 19 et sont facturés à taux plein.",
+      "version": "version 85 applicable 15/12/2026"
+    },
     "ameli-ccam-complete-l-30612": {
       "document": "ameli-ccam-complete",
       "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
@@ -148054,6 +148258,14 @@ export const BASE: Base = {
       "localisation": "feuille CCAM, ligne 3984, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 3983) | colonne Texte",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
       "extrait": "[F, P, S, U] | Facturation : ne peut pas être facturé avec un forfait de réanimation (YYYY015, YYYY020)",
+      "version": "version 85 applicable 15/12/2026"
+    },
+    "ameli-ccam-complete-l-439": {
+      "document": "ameli-ccam-complete",
+      "titreDocument": "CNAM - CCAM version 85 applicable 15/12/2026 (« CCAM à imprimer », fichier Excel, feuille « CCAM »)",
+      "localisation": "feuille CCAM, ligne 439, colonne Texte (note de la subdivision 01.01.13, ligne 438)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Facturation : diagnostic initial, éventuel examen annuel de contrôle",
       "version": "version 85 applicable 15/12/2026"
     },
     "ameli-ccam-complete-l-441": {

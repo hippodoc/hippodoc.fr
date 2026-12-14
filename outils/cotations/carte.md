@@ -1000,26 +1000,34 @@ acte (paires non écrites ; avec l'ECG ou un autre acte technique, l'association
 | K1 | `oreille`, `cerumen` | **G = 30,00 €** | ⊘ CAGD001 (20,00 € / 17,65 €) | V85 l. 3569 ; A24 p. 30 ; NGAP p. 15 |
 | K2 | `oreille`, `epidermique` | **CAGD002 = 31,20 €** en S1 ; **G = 30,00 €** en S2 | ⊘ G en S1 ; ⊘ CAGD002 (22,13 €) en S2 | V85 l. 3571 ; A24 p. 30 |
 | K3 | `canal-carpien` | **AHLB006 = 30,80 €** | ⊘ G et ses majorations | V85 l. 1477 ; A24 p. 13 |
-| K4 | `test-evaluation`, `depression` ou `cognitif` | **ALQP003** ou **ALQP006 = 69,12 €** | ⊘ G ; ? « Selon les recommandations de la HAS en vigueur » (V85 l. 448, l. 442) ; MGF écrit « 1 fois/an » pour ALQP003 : aucun texte d'ameli ne le dit, non repris | V85 l. 447, l. 441 ; A24 p. 17 |
-| K5 | `depistage-enfant`, `surdite`, moins de 6 ans | **CDRP002 = 50,40 € / 41,33 €** | ⊘ G, MEG ; au-delà de 5 ans, ⊘ CDRP002 (« avant l'âge de 3 ans ») et G | V85 l. 3484 ; A24 p. 33 |
+| K4 | `test-evaluation`, `depression` ou `cognitif` | **ALQP003** ou **ALQP006 = 69,12 €** | ⊘ G ; ? « Selon les recommandations de la HAS en vigueur » (V85 l. 448, l. 442) et « Facturation : diagnostic initial, éventuel examen annuel de contrôle » (en tête de la subdivision 01.01.13, V85 l. 439 : la fréquence que MGF résume « 1 fois/an » ; ronde 1) | V85 l. 447, l. 441 ; A24 p. 17 |
+| K5 | `depistage-enfant`, `surdite`, moins de 6 ans, `surditeMoins3Ans` = oui | **CDRP002 = 50,40 € / 41,33 €** | ⊘ G, MEG ; `surditeMoins3Ans` = non ou âge de 6 ans et plus : G, ⊘ CDRP002 (« avant l'âge de 3 ans ») ; à préciser (défaut) : G, « ? » (ronde 1 : la tranche `0-5` ne dit pas « avant 3 ans ») | V85 l. 3484 ; A24 p. 33 |
 | K6 | `depistage-enfant`, `vision` | **G = 30,00 €** (+ MEG) | ⊘ BLQP010 (26,02 €) | V85 l. 2030 ; A24 p. 29 |
-| K7 | `depistage-enfant`, `les-deux`, moins de 6 ans | **CDRP002 = 50,40 € / 41,33 €** | ⊘ G, MEG ; ⊘ BLQP010 « Non ajoutée : voir « À vérifier » » ; ? deux lectures (P13 bis) | LAP p. 22, p. 25 ; NGAP p. 15 ; MGF p. 11 |
+| K7 | `depistage-enfant`, `les-deux`, moins de 6 ans, `surditeMoins3Ans` = oui | **CDRP002 (code 1) + BLQP010 à 50 % (code 2) = 63,41 € (S1) / 54,34 € (S2)** | ⊘ G, MEG ; ? la lecture retenue (P13 bis) ; moins de 3 ans non, ou à préciser : comme K6 (G l'emporte sur BLQP010 seul), CDRP002 ⊘ ou « ? » | LAP p. 22, p. 25 ; NGAP p. 15 ; MGF p. 11 |
 | K8 | `traumatologie` : `clavicule`, `epaule`, `contention-membre-superieur`, `contention-genou` | **MADP001 = 41,80 €**, **MEEP002 = 41,38 € / 37,17 €**, **MZMP001 = 31,35 €**, **NFMP001 = 41,80 €** ; en urgence (`soinsUrgence`), **+ M = 26,88 €** | ⊘ G ; ? immobilisation provisoire (MADP001, MZMP001) ; ? de M | V85 ; A24 p. 194, 200, 211, 225 ; LAP p. 17, p. 183 |
-| K9 | `traumatologie` : `attelle-poignet`, `attelle-genou`, `attelle-cheville` | **MGMP001 = 46,90 € / 35,98 €**, **NFMP002 = 49,70 € / 41,99 €**, **NGMP002 = 42,70 € / 33,54 €** (pas de M dans leur liste) | ⊘ G ; ? « l'immobilisation provisoire préalable à un traitement sanglant ne peut pas être facturée » | V85 ; A24 p. 204, 225, 227 |
+| K9 | `traumatologie` : `attelle-poignet`, `attelle-genou`, `attelle-cheville` (et K8 : MZMP001, NFMP001 ; K11 : NGMP001) — ? « pas pour l'immobilisation initiale d'une fracture » (13.05.01, 14.05.01 : « À l'exclusion de : immobilisation initiale de fracture sans réduction », V85 l. 24340, l. 26592 ; ronde 1) | **MGMP001 = 46,90 € / 35,98 €**, **NFMP002 = 49,70 € / 41,99 €**, **NGMP002 = 42,70 € / 33,54 €** (pas de M dans leur liste) | ⊘ G ; ? « l'immobilisation provisoire préalable à un traitement sanglant ne peut pas être facturée » | V85 ; A24 p. 204, 225, 227 |
 | K10 | `traumatologie`, `pronation` | de 0 à 15 ans : **MFEP001 = 31,35 €** ; 16 à 25 ans : non couvert ; 26 ans et plus : **G**, ⊘ MFEP001 (« Indication : pronation douloureuse chez l'enfant ») | ⊘ G, MEG | V85 l. 23548-23549 ; A24 p. 202 |
 | K11 | `traumatologie`, `contention-cheville` ; `petit-geste`, `tamponnement` | **G = 30,00 €** | ⊘ NGMP001 (20,90 €), GABD002 (28,80 € / 24,77 €) ; en urgence : non couvert, comme I42 (deux lectures du M) | V85 ; A24 p. 227, p. 80 |
 | K12 | `petit-geste` : `panaris`, `thrombose`, `corps-etranger` | **MJPA010 = 39,91 € / 31,93 €**, **EGFA007 = 62,70 €**, **QAGA003 = 49,51 € / 41,88 €** | ⊘ G | V85 ; A24 p. 209, 69, 237 |
 | K13 | une question de geste à `a-preciser` | **G = 30,00 €** | ? Précise | M5 |
-| K14 | MCU (`sollicite4j`), acte de plus de 45,00 € (ALQP003, ALQP006, EGFA007 ; CDRP002, MGMP001, NFMP002, QAGA003 en S1) | l'acte seul | ⊘ G, MCU ; ? P27 de la MCU | NGAP p. 27-28 |
+| K14 | MCU (`sollicite4j`), acte de plus de 45,00 € (ALQP003, ALQP006, EGFA007 ; CDRP002, MGMP001, NFMP002, QAGA003 en S1 ; CDRP002 + BLQP010 dans les deux grilles, ronde 2) | l'acte seul | ⊘ G, MCU ; ? P27 de la MCU | NGAP p. 27-28 |
 | K15 | MCU, acte de 30,00 € à 45,00 € | **non couvert** (P27) | — | NGAP p. 27-28 |
 
-**P13 bis (deux lectures) : CDRP002 et BLQP010 dans la même séance.** MGF : « Cumul dépistage surdité et examen vision en
-cotant à la consultation des 2 ans ½ | CDRP002 + ½ BLQP010 | 50,40 + 26,02/2 = 63,41 ». Aucune des deux épreuves n'a de
-dérogation de cumul : la consultation ne s'y ajoute dans aucune lecture. Lecture A, l'association de deux actes (« L'association
-de deux actes au plus […] peut être tarifée », LAP p. 22 ; codes 1 et 2, LAP p. 25) : CDRP002 à 100 % et BLQP010 à 50 %
-(13,01 €). Lecture B, l'article 11 A lu à la lettre (« Seul l'acte dont les honoraires sont les plus élevés est noté », NGAP
-p. 15) : CDRP002 seul. M12 : la ligne porte CDRP002 ; BLQP010 « Non ajoutée ». La lecture A est celle de MG France ; P13 (le
-contrôleur) tient le texte pour muet sur deux actes de la CCAM avec la consultation : à trancher par le propriétaire.
+**P13 bis (tranché par le contrôleur, ronde 1 du 14 décembre 2026 ; à confirmer par le propriétaire) : CDRP002 et BLQP010
+dans la même séance.** MGF : « CDRP002 + ½ BLQP010 | 50,40 + 26,02/2 = 63,41 ». Aucune des deux épreuves n'a de dérogation de
+cumul : pas de consultation (LAP p. 20, III-3 A ; le point 3, pour l'ECG, le dit aussi : « sans cumul possible avec les
+honoraires de la consultation »). Entre les deux actes, la règle d'association (« L'association de deux actes au plus […] peut
+être tarifée. L'acte dont le tarif hors modificateurs est le plus élevé, est tarifé à taux plein, le second est tarifé à 50% de
+sa valeur », LAP p. 22 ; codes 1 et 2, LAP p. 25) : l'article 11 A de la NGAP écarte la consultation, il ne fond pas deux actes
+de la CCAM en un. Ligne : CDRP002 (code 1) + BLQP010 à 50 % (code 2) : 50,40 + 13,01 = 63,41 € (S1) ; 41,33 + 13,01 = 54,34 €
+(S2 ; BLQP010 vaut 26,02 € dans les deux grilles, V85 l. 2030, A24 p. 29 ; 26,02 × 50 % = 13,01, sans arrondi). Avant la ronde 1,
+deux lectures (la vision « Non ajoutée »). P13 reste muet pour les autres paires. Avec la MCU en S2, le cas reste non couvert
+(CDRP002 seul, 41,33 €, est sous G + MCU) : ronde 2, la paire (54,34 €) dépasse G + MCU (45,00 €) dans toutes les lectures, elle suit K14 (G et MCU ⊘, « ? » P27) ; seule la surdité sans la vision reste non couverte en S2 (K15).
+
+**Pour de futures paires** (ronde 1) : l'audiométrie inclut « l'ablation unilatérale ou bilatérale de bouchon de cérumen ou de
+corps étranger du méat acoustique externe » (03.01.01.01, V85 l. 3466) : CAGD001 ne s'ajoute pas à une audiométrie. La
+subdivision 16.03.04 exclut « ablation de corps étranger récent de la peau et des tissus mous au cours du parage d'une plaie »
+(V85 l. 27515) : QAGA003 ne s'ajoute pas à une suture du même corps étranger.
 
 **YYYY490, le supplément de l'ECG à domicile** (correction de B13) : « Supplément pour électrocardiographie réalisée au
 domicile du patient » (V85 l. 30612, 9,60 €, A24 p. 253), « Facturation : en dehors de tout établissement de soins »

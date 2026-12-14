@@ -146,6 +146,11 @@ hors du périmètre) ; liste à puces, hors du tableau de la page des tarifs que
   passage aux urgences et/ou d'une hospitalisation », sans autre acte technique que l'ECG (V85 l. 30154) ; rarement au
   cabinet, à décider. Les modificateurs `P`, `S`, `U`, `F` de la CCAM (nuit, dimanche) : hors du lot 1 (carte, N5). Le
   certificat de décès (100 €, plaquette p. 9) : un forfait hors NGAP et hors CCAM, aucun document du registre.
+- **À décider (ronde 1)** : les immobilisations initiales de fracture sans réduction, que les subdivisions 13.05.01 et 14.05.01
+  excluent des contentions et attelles ajoutées (« À l'exclusion de : immobilisation initiale de fracture sans réduction »,
+  V85 l. 24340, l. 26592) et qui ont leurs propres codes (13.02.07.03, 14.02.07.04 : par exemple `MZMP004`, appareil rigide du
+  poignet et/ou de la main, 30,30 € / 26,35 €, V85 l. 23320 ; `NZMP014`, appareil rigide cruropédieux, 32,52 € / 28,45 €,
+  V85 l. 25468). Les contentions de la base portent un « ? » « pas pour l'immobilisation initiale d'une fracture ».
 - **Déjà dans la base sous un autre nom** : `MTX`, `CCX`, `CCE` (codes prestations de MIS et PIV, de CSO et CSE, de MPH),
   `IKS` (hors champ, à décider, plus bas).
 

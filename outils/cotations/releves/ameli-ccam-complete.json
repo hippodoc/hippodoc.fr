@@ -901,6 +901,114 @@
       "extrait": "Facturation : en dehors de tout établissement de soins",
       "version": "version 85 applicable 15/12/2026",
       "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-438",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 438, colonnes Code | Texte (titre de subdivision)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "01.01.13 | Tests neuropsychologiques",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-439",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 439, colonne Texte (note de la subdivision 01.01.13, ligne 438)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Facturation : diagnostic initial, éventuel examen annuel de contrôle",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-24339",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 24339, colonnes Code | Texte (titre de subdivision)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "13.05.01 | Confection d'appareillage du membre supérieur",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-24340",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 24340, colonne Texte (note de la subdivision 13.05.01, ligne 24339)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "À l'exclusion de : immobilisation initiale de fracture sans réduction (13.02.07.03) - adaptation d'un appareil rigide d'immobilisation par gypsotomie",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-26591",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 26591, colonnes Code | Texte (titre de subdivision)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "14.05.01 | Confection d'appareillage du membre inférieur",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-26592",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 26592, colonne Texte (note de la subdivision 14.05.01, ligne 26591)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "À l'exclusion de : immobilisation initiale de fracture du membre inférieur sans réduction (14.02.07.04) - adaptation d'un appareil rigide d'immobilisation par gypsotomie",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-30597",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 30597, colonnes Code | Texte (titre de subdivision)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "19.02 | SUPPLÉMENTS",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-30598",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 30598, colonne Texte (note de la subdivision 19.02, ligne 30597)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Facturation : les libellés de ce sous-chapitre ne peuvent pas être codés isolément ; ils doivent être codés en association avec des actes des chapitres 1 à 19 et sont facturés à taux plein.",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-3465",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 3465, colonnes Code | Texte (titre de subdivision)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "03.01.01.01 | Audiométrie, impédancemétrie",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-3466",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 3466, colonne Texte (note de la subdivision 03.01.01.01, ligne 3465)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "L'audiométrie inclut le soin instrumental unilatéral ou bilatéral d'oreille externe sous microscope, et l'ablation unilatérale ou bilatérale de bouchon de cérumen ou de corps étranger du méat acoustique externe.",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27514",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27514, colonnes Code | Texte (titre de subdivision)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "16.03.04 | Ablation de corps étranger de la peau et des tissus mous",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27515",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27515, colonne Texte (note de la subdivision 16.03.04, ligne 27514)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "À l'exclusion de : - ablation de corps étranger récent de la peau et des tissus mous au cours du parage d'une plaie - ablation secondaire de corps étranger de la paupière (BAGA001)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
     }
   ]
 }

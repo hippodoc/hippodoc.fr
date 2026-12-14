@@ -769,7 +769,8 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   (la pastille s'ajoute à la fin, le texte cède la place : CLS 0). Le secteur se règle sous elle, une fois
   (`SECTEUR_RETENU`, défaut S2), et n'est plus dans les actes ; le résultat dit toujours le secteur de ses
   montants (`secteurEnClair`). La tranche du rendez-vous prévention répond à l'âge (`avecLesReponsesDonnees`) ;
-  rien d'autre ne se répond seul. « Patient suivant » ramène au haut de « Le patient » (focus, avant
+  rien d'autre ne se répond seul. « Patient suivant » amène à la première question qu'il a effacée dans « La
+  consultation » (l'adresse du SAS, `premiereEffaceeDuContexte`), sinon au haut de « Le patient » (focus, avant
   l'affichage). Une option au libellé court porte son libellé entier dans la base (`precision` de l'option),
   affiché sous les choix quand elle est cochée ; une question au libellé court, dans son `aide`. Calcul derrière `useDeferredValue`. Zone du résultat `ph-sensitive`, choix `ph-no-capture`,
   aucun montant dans un attribut, aucun âge ni relation ni montant dans un événement ; chaque contrôle a un
