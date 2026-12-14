@@ -102,18 +102,21 @@ test('lignesDuTableau et dateCommune : la base réelle, la date d’effet commun
   assert.equal(lignes.find((l) => l.code === 'IK')!.unite, 'le km');
 });
 
-test('journalDesChangements : les changements et les contrôles à baseAJour, le plus récent d’abord', () => {
-  const j = journalDesChangements(
-    [{ le: '2026-12-13', texte: 'Première version.' }],
-    [
-      { le: '2027-01-03', journalOfficielJusquAu: '2027-01-02', resultat: 'rien', baseAJour: true },
-      { le: '2027-02-03', journalOfficielJusquAu: '2027-02-02', resultat: 'du nouveau', baseAJour: false },
-    ],
-  );
-  assert.deepEqual(j.map((e) => [e.le, e.controle ?? null]), [['2027-01-03', '2027-01-02'], ['2026-12-13', null]]);
-  const reel = journalDesChangements(CHANGEMENTS, CONTROLES);
-  assert.ok(reel.some((e) => e.texte.startsWith('Première version')), 'la première version');
+test('journalDesChangements : les seuls changements qui touchent la facturation, le plus récent d’abord', () => {
+  const j = journalDesChangements([
+    { le: '2026-01-01', texte: 'Point de départ.' },
+    { le: '2027-02-01', texte: 'Un tarif.' },
+    { le: '2027-02-01', texte: 'Une règle.' },
+  ]);
+  assert.deepEqual(j.map((e) => e.texte), ['Un tarif.', 'Une règle.', 'Point de départ.'], 'à date égale, l’ordre écrit');
+  const reel = journalDesChangements(CHANGEMENTS);
+  assert.equal(reel.at(-1)!.le, '2026-01-01', 'le point de départ, en dernier');
   assert.ok(reel.every((e, i) => i === 0 || reel[i - 1].le >= e.le), 'du plus récent au plus ancien');
+  // Aucun contrôle sans nouvelle dans l'historique : ils n'avancent que `verifieLe`.
+  assert.ok(CONTROLES.length > 0);
+  assert.ok(reel.every((e) => !/relu jusqu|rien de nouveau/i.test(e.texte)));
+  // Aucun mot de développeur : ni « version », ni « ajout(é) de code » sans dire lequel.
+  assert.ok(reel.every((e) => !/version/i.test(e.texte)));
 });
 
 test('relecture : seulement avec un nom et tous les cas courants validés', () => {

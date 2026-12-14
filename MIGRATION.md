@@ -18793,6 +18793,46 @@ construction du 7 ne porte le menu, puis prévenir le propriétaire, qui tranche
 ⚠️ Une date de `depuis()` vaut pour toute construction de production de ce jour-là ou après, quelle qu'en soit la
 cause : une condition à remplir avant la mise en ligne ne tient que si la date est repoussée avant elle.
 
+#### 9.iy, retouche du 14 décembre 2026 : « Ce qui a changé »
+
+Demande du propriétaire (la feuille se lisait comme un journal de développement : « Six codes ajoutés », « Première
+version », « Journal officiel relu : rien de nouveau »). Sur le moyeu `/outils/cotations`, feuille ciel :
+- **Contenu modifié** : le titre « Ce qui a changé » devient une ligne, « Base vérifiée le <date> sur le Journal
+  officiel, la NGAP et la CCAM » (date = `verifieLe` de la base en clair par `dateEnClair`, jamais l'horloge ;
+  `id="changements"` gardé ; fondue dans « Comment on vérifie » à la ronde 1, plus bas) ;
+- l'historique passe dessous, dans un `<details>` natif fermé, « Voir l'historique » (texte nouveau ;
+  `data-ph="cotations_historique"`, nouvelle série) ; son texte reste dans le HTML ; ce n'est plus une section à
+  titre ; il est hors de l'élément des plis de la FAQ (`.co-faq`, contrôle « 4 septies » : passe) ;
+- l'historique ne garde que les changements qui touchent la facturation (`CHANGEMENTS`) : les contrôles mensuels
+  sans nouvelle (`baseAJour: true`) n'y entrent plus, ils n'avancent que la date de la ligne ; `texteDuControle`
+  retiré, `journalDesChangements` ne prend plus les contrôles ;
+- **Contenu modifié** : l'entrée « Première version : NGAP et CCAM en vigueur au 1er janvier 2026. » (13 décembre
+  2026) devient « Point de départ : les tarifs de la NGAP et de la CCAM en vigueur à cette date. », datée du
+  1er janvier 2026 (la date dont parle la phrase) ; les deux entrées « codes ajoutés » restent mot pour mot ;
+- « Comment on vérifie » et « Relu par » : inchangés ; l'avertissement de `verify-site.mjs` sur un tarif plus récent
+  que la page nomme désormais l'historique (« Voir l'historique », `CHANGEMENTS`).
+Habillage : `co-verifiee`, `co-historique` (`src/styles/cotations.css`), pas de jaune ; la liste ouverte dans une
+fiche blanche. `COTATIONS_LAST_UPDATED_ISO` : déjà au 14 décembre 2026, la date de ce changement.
+
+**Vérifié** : seules changent les pages des cotations (comparaison avec le build de `69d3620`, `--renommes` : le
+moyeu, et la feuille des cotations renommée `lien.*.css` sur les sept pages qui la lient ; feuille commune
+inchangée) ; loupe de mise en page 0 écart de 320 à 1 440 px, historique fermé et ouvert ; CLS 0 de 320 à 1 440 px
+dans Chromium (chargement, défilement, ouverture et fermeture) ; WebKitGTK 2.52, 320 à 1 440 px : positions stables
+au chargement, rien ne se chevauche ni ne déborde, police chargée (WebKit n'a pas l'API des décalages de mise en
+page) ; `npm run test:cotations`, build et `verify-site.mjs`. Captures avant et après, à 390 et 1 280 px (historique
+fermé et ouvert) : `docs/cotations/apercu/ce-qui-a-change-*.png`.
+
+**Ronde 1** (même jour, après les captures) : à 1 280 px, la colonne de gauche ne portait plus que deux lignes à côté
+d'un « Comment on vérifie » haut (un grand vide dessous), et « Base vérifiée le 14 décembre 2026 » s'y lisait deux
+fois. La colonne de gauche est retirée : la feuille ciel n'a plus qu'une colonne, « Comment on vérifie », à 44rem (la
+largeur du chapô du tableau). **Contenu modifié** : sa phrase « Base vérifiée le <date>. Le Journal officiel est relu
+chaque mois ; dernier contrôle : … » devient « Base vérifiée le <date> sur le Journal officiel, la NGAP et la CCAM. Le
+Journal officiel est relu chaque mois ; dernier contrôle : textes parus jusqu’au <date>. » (mêmes sources : `verifieLe`
+et le dernier contrôle du journal), avec `id="changements"` ; le pli « Voir l'historique » (même `data-ph`, même
+contenu) est juste dessous, toujours hors des plis de la FAQ. Mesuré de nouveau : CLS 0 de 320 à 1 440 px (Chromium),
+loupe 0 écart (pli fermé et ouvert), WebKitGTK stable, sans chevauchement ni débordement ; seules les pages des
+cotations changent contre `69d3620` ; captures « après » refaites.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

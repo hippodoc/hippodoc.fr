@@ -108,19 +108,16 @@ export function dateCommune(lignes: Pick<LigneAffichee, 'tarifs'>[]): Iso | unde
 }
 
 export interface Controle { le: Iso; journalOfficielJusquAu: Iso; resultat: string; baseAJour: boolean }
-export interface EntreeDuJournal { le: Iso; texte: string; controle?: Iso; releves?: string[] }
+export interface EntreeDuJournal { le: Iso; texte: string; releves?: string[] }
 
 /**
- * « Ce qui a changé » : les changements écrits à la main et les contrôles sans nouvelle (`baseAJour:
- * true` ; un contrôle qui a trouvé du nouveau attend son changement, qui s'écrira avec sa date), du plus
- * récent au plus ancien ; à date égale, le contrôle d'abord. `texte` d'un contrôle : vide, la page l'écrit
- * (`texteDuControle`).
+ * L'historique du moyeu (« Voir l'historique ») : les seuls changements qui touchent la facturation, écrits à la
+ * main (`CHANGEMENTS`), du plus récent au plus ancien ; à date égale, l'ordre écrit. Les contrôles mensuels sans
+ * nouvelle n'y entrent plus (retouche du 14 décembre 2026) : ils avancent seulement `verifieLe`, la date de la
+ * ligne « Base vérifiée le … ».
  */
-export function journalDesChangements(changements: { le: Iso; texte: string; releves?: string[] }[], controles: Controle[]): EntreeDuJournal[] {
-  const entrees: EntreeDuJournal[] = [
-    ...controles.filter((c) => c.baseAJour).map((c) => ({ le: c.le, texte: '', controle: c.journalOfficielJusquAu })),
-    ...changements.map((c) => ({ ...c })),
-  ];
+export function journalDesChangements(changements: { le: Iso; texte: string; releves?: string[] }[]): EntreeDuJournal[] {
+  const entrees: EntreeDuJournal[] = changements.map((c) => ({ ...c }));
   return entrees
     .map((e, i) => ({ e, i }))
     .sort((a, b) => (a.e.le < b.e.le ? 1 : a.e.le > b.e.le ? -1 : a.i - b.i))

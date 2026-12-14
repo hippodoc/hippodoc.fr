@@ -780,7 +780,13 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   `src/lib/cotations/moyeu.ts`. Relevés servis par `src/pages/outils/cotations/[releves].json.ts` (une route
   à paramètre, pour ne se construire que garde ouverte). Tableau : `content-visibility: auto` par groupe,
   rendu entier dès qu'une ancre est visée (`.co-page:has(:target) .co-groupe`) et à l'impression ; ne pas
-  retirer l'un sans l'autre (`#code-deqp003` arrivait 3 000 px trop haut). `COTATIONS_LAST_UPDATED_ISO`
+  retirer l'un sans l'autre (`#code-deqp003` arrivait 3 000 px trop haut). Feuille ciel (retouche du 14 décembre
+  2026), une seule colonne (44rem, la largeur du chapô) : « Comment on vérifie », dont la ligne « Base vérifiée le
+  <`verifieLe` en clair> sur le Journal officiel, la NGAP et la CCAM. Le Journal officiel est relu chaque mois ;
+  dernier contrôle : … » (`TEXTES.dates` ; jamais l'horloge) a dessous l'historique dans un `<details>` fermé, « Voir l'historique » (`data-ph="cotations_historique"`,
+  hors de l'élément des plis de la FAQ) : `CHANGEMENTS` seuls, les changements qui touchent la facturation (un tarif,
+  une règle, un code), écrits pour un médecin ; un contrôle mensuel sans nouvelle n'y entre pas, il n'avance que
+  `verifieLe`. Le reste de « Comment on vérifie » et « Relu par » inchangés. `COTATIONS_LAST_UPDATED_ISO`
   (`pages-lastmod.ts`, hors de `STATIC_LASTMOD`) : quand une valeur affichée ou un texte change.
 - **Les pages d'actes** : `src/pages/outils/cotations/[acte].astro`, textes `src/data/cotations/pages.ts`
   (`PAGES_ACTES`, aucun montant écrit), fonctions `src/lib/cotations/pages.ts` (`refusDesPages` arrête la
