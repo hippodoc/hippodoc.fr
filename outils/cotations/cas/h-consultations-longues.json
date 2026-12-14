@@ -37,7 +37,9 @@
       "jo-decision-uncam-2024-10-29-art-6-ii-d",
       "jo-convention-2024-06-04-p-9-art-10-4"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "h1-gl1-80-ans",
@@ -141,7 +143,9 @@
       "jo-convention-2024-06-04-p-174-annexe-1-art-1-msh",
       "ameli-tarifs-mg-p-16-msh"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "h2-80-ans-msh",
@@ -303,7 +307,9 @@
       "ameli-ngap-p-51-art-15-5-un-sejour",
       "jo-convention-2024-06-04-p-9-art-10-4"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "h5-mic",
@@ -574,7 +580,9 @@
       "jo-decision-uncam-2024-10-29-art-6-ii-d",
       "jo-convention-2024-06-04-p-9-art-10-4"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "h8-gl2-80-ans",
@@ -861,7 +869,9 @@
       "ameli-memo-facturation-mg-p-4-mph-mdph",
       "ameli-ngap-p-67-art-15-9-a-meg-coordination"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "h11-mph-mdph-remplacant-85-ans",
@@ -1111,7 +1121,7 @@
         "frottis",
         "deprescription"
       ],
-      "frottisDepistage": true
+      "frottisDepistage": "oui"
     },
     "attendu": {
       "statut": "hors-champ",

@@ -9,8 +9,8 @@ import { BASE } from '../../../data/cotations/base.ts';
 import { coter } from '../moteur.ts';
 import type { Base, Regle, Reponses, Resultat } from '../types.ts';
 import {
-  acteMuet, controlerEcran, controlerInvariants, controlerM12Domicile, controlerM12Quatrevingts, controlerOrdre, controlerP27, controlerSilence, fautes, hasard, lire, nommeLActe,
-  periodesDeLaBase, tirer,
+  acteMuet, controlerEcran, controlerInvariants, controlerM12Domicile, controlerM12Quatrevingts, controlerOrdre, controlerP27, controlerPaires, controlerSilence, dateDuJeu, datesDesTirages,
+  decaler, fautes, hasard, lire, nommeLActe, periodesDeLaBase, tirer,
 } from './controles.ts';
 
 const N = (nom: string, defaut: number) => Number(process.env[nom] ?? defaut);
@@ -18,7 +18,7 @@ const N = (nom: string, defaut: number) => Number(process.env[nom] ?? defaut);
 test(`silence : chaque acte × chaque lieu, ${N('COTATIONS_SILENCE', 2)} jeux chacun, aucun acte coché ne disparaît sans un mot`, () => {
   const f = fautes();
   const joues = controlerSilence(BASE, N('COTATIONS_SILENCE', 2), 31, f);
-  assert.equal(joues, 20 * 4 * N('COTATIONS_SILENCE', 2));
+  assert.equal(joues, 33 * 4 * N('COTATIONS_SILENCE', 2));
   assert.deepEqual(lire(f), []);
 });
 
@@ -102,11 +102,12 @@ const avecG2027 = (statut: 'en-vigueur' | 'prevue'): Base => ({
 
 test('periodesDeLaBase : chaque « depuis » et chaque « jusquAu » de la base et le lendemain de chacun, triés, sans doublon', () => {
   assert.deepEqual(periodesDeLaBase(BASE), ['2026-01-01', '2026-01-02']);
-  assert.deepEqual(periodesDeLaBase(avecG2027('en-vigueur')), ['2026-01-01', '2026-01-02', '2027-01-01', '2027-01-02']);
+  // Plan 3, tâche 1 : le dernier jour d'une période qui se ferme (la veille de `jusquAu`) aussi.
+  assert.deepEqual(periodesDeLaBase(avecG2027('en-vigueur')), ['2026-01-01', '2026-01-02', '2026-12-31', '2027-01-01', '2027-01-02']);
   // Une valeur prévue compte aussi (elle ne s'applique jamais : on le vérifie le jour même) ; fin de mois, d'année, 29 février.
   const regle: Regle = { id: 'verification-essai-periode', type: 'verification', si: { toujours: true }, raison: 'Essai', depuis: '2026-12-31', jusquAu: '2028-02-28',
     statut: 'prevue', sources: [] };
-  assert.deepEqual(periodesDeLaBase({ ...BASE, regles: [...BASE.regles, regle] }), ['2026-01-01', '2026-01-02', '2026-12-31', '2027-01-01', '2028-02-28', '2028-02-29']);
+  assert.deepEqual(periodesDeLaBase({ ...BASE, regles: [...BASE.regles, regle] }), ['2026-01-01', '2026-01-02', '2026-12-31', '2027-01-01', '2028-02-27', '2028-02-28', '2028-02-29']);
 });
 
 test('les tirages prennent leurs dates dans les périodes de la base : le jour même de chaque borne, et G à 31 € y est lu en 2027, sans faute', () => {
@@ -217,4 +218,68 @@ test('le silence : un « Précise » sans rapport n’excuse pas un acte de la N
   const r2: Reponses = { dateActe: '2026-03-02', territoire: 'metropole', lieu: 'cabinet', jour: 'ouvre', heure: 'jour', actes: ['adressage-4j'] };
   const x2 = coter(BASE, r2);
   if (!nommeLActe('adressage-4j', x2)) assert.equal(acteMuet(BASE, r2, 'adressage-4j', x2), false);
+});
+
+// ——— Plan 3, tâche 1 : les dates des contrôles, et deux essais de plus ———
+
+test('les tirages passent par le dernier jour de la période qui se ferme (G à 30 € le 31 décembre 2026, à 31 € le lendemain)', () => {
+  const base = avecG2027('en-vigueur');
+  const h = hasard(705);
+  const vus = new Map<string, Set<number>>();
+  for (let k = 0; k < 400; k++) {
+    const r = tirer(base, h);
+    for (const l of coter(base, r).lignes) if (l.code === 'G') (vus.get(r.dateActe as string) ?? vus.set(r.dateActe as string, new Set()).get(r.dateActe as string))!.add(l.montant);
+  }
+  assert.deepEqual([...(vus.get('2026-12-31') ?? [])], [30], 'le dernier jour de 2026 jamais tiré, ou pas à 30 €');
+  assert.deepEqual([...(vus.get('2027-01-01') ?? [])], [31]);
+});
+
+test('silence, ordre, paires et M12 prennent leurs dates dans les périodes de la base (dateDuJeu), à tour de rôle', () => {
+  const { dates } = datesDesTirages(BASE);
+  assert.deepEqual(Array.from({ length: dates.length * 2 }, (_, k) => dateDuJeu(BASE, k)), [...dates, ...dates]);
+  const base = avecG2027('en-vigueur');
+  assert.ok(datesDesTirages(base).dates.includes('2026-12-31'));
+  assert.deepEqual(new Set(Array.from({ length: 50 }, (_, k) => dateDuJeu(base, k))), new Set(datesDesTirages(base).dates));
+});
+
+/** La base décalée d'un an : rien ne vaut avant le 1er janvier 2027 (le 2 mars 2026 n'y cote plus rien). */
+const unAnPlusTard = (b: Base): Base => ({
+  ...b,
+  codes: b.codes.map((c) => ({ ...c, tarifs: c.tarifs.map((t) => ({ ...t, depuis: decaler(t.depuis, 365), ...(t.jusquAu ? { jusquAu: decaler(t.jusquAu, 365) } : {}) })) })),
+  regles: b.regles.map((g) => ({ ...g, depuis: decaler(g.depuis, 365), ...(g.jusquAu ? { jusquAu: decaler(g.jusquAu, 365) } : {}) })),
+});
+
+test('une base qui commence en 2027 : silence et paires cotent dans ses périodes, sans faute (au 2 mars 2026, tout disparaissait)', () => {
+  const base = unAnPlusTard(BASE);
+  assert.equal(coter(base, { dateActe: '2026-03-02', lieu: 'cabinet' }).lignes.length, 0);
+  const f = fautes();
+  controlerSilence(base, 1, 31, f);
+  controlerPaires(base, 1, 35, false, f);
+  assert.deepEqual(lire(f), []);
+});
+
+test('une base qui commence en 2027 : M12 y voit encore la GL à 80 ans et le geste dans la bande', () => {
+  const base = unAnPlusTard(BASE);
+  const gl1: Regle = { id: 'base-essai-gl1-80-ans', type: 'base', code: 'GL1', si: { tous: [{ q: 'lieu', egal: 'cabinet' }, { q: 'age', egal: '80' }, { q: 'actes', contient: 'apres-hospit' }] },
+    raison: 'Essai', depuis: '2027-01-01', statut: 'en-vigueur', sources: [] };
+  const f = fautes();
+  controlerM12Quatrevingts({ ...base, regles: [...base.regles, gl1] }, 60, 34, f);
+  assert.ok(f.has('GL sur la ligne à 80 ans'), [...f.keys()].join('\n'));
+  const g = fautes();
+  controlerM12Domicile({ ...base, regles: base.regles.filter((x) => !(x.id.startsWith('hors-champ-p27-') && x.id.includes('-domicile'))) }, N('COTATIONS_M12', 250), 33, g);
+  assert.ok([...g.keys()].some((k) => k.startsWith('geste dans la bande, sur une ligne')), [...g.keys()].join('\n'));
+});
+
+test('l’invariant du montant voit l’ancien tarif dans la nouvelle période, et le nouveau la veille', () => {
+  const base = avecG2027('en-vigueur');
+  for (const [date, juste, faux] of [['2027-01-01', 31, 30], ['2026-12-31', 30, 31]] as const) {
+    const r: Reponses = { dateActe: date, lieu: 'cabinet', jour: 'ouvre', heure: 'jour', age: '26-79' };
+    const x: Resultat = structuredClone(coter(base, r));
+    assert.deepEqual(x.lignes.map((l) => [l.code, l.montant]), [['G', juste]]);
+    x.lignes[0].montant = faux;
+    x.total = faux;
+    const f = fautes();
+    controlerInvariants(base, r, x, f);
+    assert.deepEqual([...f.keys()], [`montant de G : ${faux} pour ${juste} × 1 × 1`]);
+  }
 });

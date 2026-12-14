@@ -1,5 +1,44 @@
 [
   {
+    "id": "n-ajout-yyyy490-domicile",
+    "regle": "ajout-yyyy490-domicile",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "justifiee": true,
+      "actes": [
+        "ecg"
+      ],
+      "ecgDomicile": "a-preciser",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        },
+        {
+          "code": "DEQP003",
+          "montant": 14.77
+        }
+      ],
+      "total": 54.77,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
     "id": "p-ajout-m-qaja002",
     "regle": "ajout-m-qaja002",
     "sens": "positif",

@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { SCRIPT_DU_LIEN } from '../lien.ts';
 import { lienDuCas } from '../etat.ts';
 import { reponsesAuMontage } from '../assistant.ts';
-import { caviarderEvenement } from '../../caviardage-url.ts';
+import { caviarderEvenement, caviarderUrl } from '../../caviardage-url.ts';
 import type { Base } from '../types.ts';
 
 const MOTEUR: Omit<Base, 'releves'> = JSON.parse(readFileSync('src/data/cotations/moteur.json', 'utf8'));
@@ -46,6 +46,24 @@ test('le lien reçu est gardé pour l\'îlot, et l\'adresse redevient nue (le fr
   assert.equal(m.reponses.relation, 'sans-mt');
 });
 
+test('les paramètres de campagne restent dans l\'adresse, les réponses vont à l\'îlot seulement (§ 9.iv, 6 bis)', () => {
+  const r = jouer('https://www.hippodoc.fr/outils/cotations?utm_source=instagram&utm_campaign=x&age=0-5');
+  assert.equal(r.window.__cotationsLien, '?utm_source=instagram&utm_campaign=x&age=0-5');
+  assert.deepEqual(r.appels, ['/outils/cotations?utm_source=instagram&utm_campaign=x']);
+  assert.equal(r.href, 'https://www.hippodoc.fr/outils/cotations?utm_source=instagram&utm_campaign=x');
+  const m = reponsesAuMontage({ base: MOTEUR, aujourdhui: '2026-12-14', adresse: String(r.window.__cotationsLien) });
+  assert.equal(m.reponses.age, '0-5');
+  // Les sept, dans leur ordre et leur écriture, le fragment gardé ; rien d'autre.
+  const t = jouer('https://www.hippodoc.fr/outils/cotations/ecg?age=0-5&utm_medium=email&relation=mt&utm_term=t&utm_content=c%20d&fbclid=F1&gclid=G1&utm_source=n&utm_campaign=k&gad_source=1#co-resultat');
+  assert.deepEqual(t.appels, ['/outils/cotations/ecg?utm_medium=email&utm_term=t&utm_content=c%20d&fbclid=F1&gclid=G1&utm_source=n&utm_campaign=k#co-resultat']);
+  // L'adresse gardée est celle que caviarderUrl rend (le fragment mis à part).
+  assert.equal(caviarderUrl(t.href), t.href.replace(/#.*$/, ''));
+  // Une adresse qui n'a que des paramètres de campagne n'est pas réécrite.
+  const c = jouer('https://www.hippodoc.fr/outils/cotations?utm_source=newsletter&utm_medium=email');
+  assert.equal(c.window.__cotationsLien, '?utm_source=newsletter&utm_medium=email');
+  assert.deepEqual(c.appels, []);
+});
+
 test('sans requête : rien n\'est réécrit', () => {
   const r = jouer('https://www.hippodoc.fr/outils/cotations/ecg');
   assert.equal(r.window.__cotationsLien, '');
@@ -53,7 +71,8 @@ test('sans requête : rien n\'est réécrit', () => {
 });
 
 test('une fois l\'adresse nue, ce que PostHog lit au chargement (adresse, premier contact) ne porte aucune réponse', () => {
-  const r = jouer('https://www.hippodoc.fr/outils/cotations?age=81-plus&relation=sans-mt');
+  const r = jouer('https://www.hippodoc.fr/outils/cotations?age=81-plus&utm_source=instagram&relation=sans-mt');
+  assert.equal(r.href, 'https://www.hippodoc.fr/outils/cotations?utm_source=instagram');
   // posthog-js lit `location.href` à son chargement, après ce script : `$current_url`, `$initial_current_url`,
   // `$session_entry_url` et le cookie `$initial_person_info` (u).
   const e = caviarderEvenement({ properties: { $current_url: r.href, $session_entry_url: r.href, $set_once: { $initial_current_url: r.href } } });

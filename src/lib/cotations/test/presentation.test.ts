@@ -12,6 +12,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { coter } from '../moteur.ts';
 import {
+  codesDeLaBarre,
   conflitsDeClasse,
   NE_PAS_AJOUTER_MAX,
   nomAccessible,
@@ -72,7 +73,7 @@ test('MPH : le code de prestation CCE dans ce qu\'on saisit ; MIS : MTX ; code d
   assert.equal(mph.texteCopie, 'MPH, code prestation CCE : 60,00 €');
   const mis = afficher({ ...JOUR, actes: ['annonce'], annonceMotif: 'mis', secteur: 's1' });
   assert.equal(mis.texteCopie, 'G : 30,00 €\nMIS, code prestation MTX : 30,00 €');
-  const ecgFrottis = afficher({ ...JOUR, actes: ['ecg', 'frottis'], frottisDepistage: true, secteur: 's1' });
+  const ecgFrottis = afficher({ ...JOUR, actes: ['ecg', 'frottis'], frottisDepistage: 'oui', secteur: 's1' });
   assert.equal(
     ecgFrottis.texteCopie,
     'DEQP003, activité 1, phase 0, code d\'association 1 : 14,77 €\nJKHD001, activité 1, phase 0, code d\'association 2 : 6,50 €',
@@ -229,7 +230,10 @@ test('un essai par préfixe, sur les cas : un rappel va dans `rappels`, un « co
     const cas = resultats.find(({ r }) => r.statut === 'hors-champ' && r.aVerifier.some((v) => raisons.includes(v.question)));
     assert.ok(cas, `coche ${p} : aucun cas ne l'exerce`);
     const a = presenter(MOTEUR, cas.r);
-    assert.equal(a.etat, 'coche-un-seul', `coche ${p} (${cas.id})`);
+    // Une précision qui manque (« -a-preciser ») : « À compléter », pas « Une réponse à corriger » (§ 9.iy, R9).
+    // Seule, elle fait « À compléter » ; avec une réponse à corriger, « Une réponse à corriger ».
+    if (p.endsWith('-a-preciser')) assert.ok(['a-completer', 'coche-un-seul'].includes(a.etat), `coche ${p} (${cas.id}) : ${a.etat}`);
+    else assert.equal(a.etat, 'coche-un-seul', `coche ${p} (${cas.id})`);
     assert.ok(textes(a.questions).some((t) => raisons.includes(t)));
   }
 });
@@ -292,7 +296,7 @@ test('« Ne pas ajouter » : un acte n\'est jamais coupé quand une majoration o
   assert.ok(a.nePasAjouter.some((n) => n.code === 'JKGD004'), a.nePasAjouter.map((n) => n.code).join(','));
 });
 
-test('« précise l\'acte » avec l\'ECG : une réponse à corriger, pas un cas non couvert', () => {
+test('« précise l\'acte » avec l\'ECG : à compléter (une précision manque), ni une réponse à corriger ni un cas non couvert', () => {
   const reponses: Record<string, Reponses> = {
     'hors-champ-ecg-articulaire-a-preciser': { ...JOUR, actes: ['ecg', 'articulaire'] },
     'hors-champ-ecg-diu-a-preciser': { ...JOUR, actes: ['ecg', 'diu'] },
@@ -302,8 +306,9 @@ test('« précise l\'acte » avec l\'ECG : une réponse à corriger, pas un cas 
   for (const [id, r] of Object.entries(reponses)) {
     assert.ok(PREFIXES_COCHE_UN_SEUL.includes(id), id);
     const a = afficher(r);
-    assert.equal(a.etat, 'coche-un-seul', id);
+    assert.equal(a.etat, 'a-completer', id);
     assert.ok(textes(a.questions).includes(raisonDe(id)), id);
+    assert.equal(a.questions.length, 1, `${id} : la précision seule, sans la phrase générique`);
   }
   // Pas le préfixe commun : il viserait des règles vraiment non couvertes (ECG, un acte et un autre acte coché).
   assert.ok(!PREFIXES_COCHE_UN_SEUL.some((p) => 'hors-champ-ecg-second-acte-autre-acte'.startsWith(p)));
@@ -377,4 +382,75 @@ test('T4c : la ligne M se range sous l\'acte au code d\'association 1, les actes
   // Sans code d'association : l'acte à plein tarif (taux 1), pas le premier.
   const sansAssoc: Resultat = { ...fait, lignes: fait.lignes.map((l) => ({ ...l, saisie: { ...l.saisie, association: undefined } })) };
   assert.equal(presenter(MOTEUR, sansAssoc).lignes.find((l) => l.code === 'M')?.rattacheeA, 'QZJA017');
+});
+
+// ——— Plan 3, tâche 1 ———
+
+test('ce que chaque préfixe attrape, règle par règle : une règle nouvelle sous un préfixe large se relit avant de passer', () => {
+  // Un rappel ne s'affiche pas comme une question, un « coche » ne dit pas « Cas non couvert » : un préfixe large
+  // (`hors-champ-gl1-et-`, `hors-champ-samedi-`…) range d'office toute règle nouvelle qui commence comme lui.
+  const attrapees = (prefixes: readonly string[], type: string) =>
+    Object.fromEntries(prefixes.map((p) => [p, MOTEUR.regles.filter((r) => r.type === type && r.id.startsWith(p)).map((r) => r.id).sort()]));
+  assert.deepEqual(attrapees(PREFIXES_RAPPEL, 'verification'), {
+    'verification-md-motif': ['verification-md-motif', 'verification-md-motif-heures'],
+    'verification-ik-distance': ['verification-ik-distance'],
+    'verification-garde-regulee': ['verification-garde-regulee'],
+    'verification-coe-maternite': ['verification-coe-maternite'],
+    'verification-epg-assurance': ['verification-epg-assurance'],
+    'verification-mph-deux-medecins-traitants': ['verification-mph-deux-medecins-traitants'],
+    'verification-ccp-anonymat': ['verification-ccp-anonymat'],
+    'verification-arrondi-demi-tarif': ['verification-arrondi-demi-tarif'],
+  });
+  assert.deepEqual(attrapees(PREFIXES_COCHE_UN_SEUL, 'hors-champ'), {
+    'hors-champ-coe-et-': ['hors-champ-coe-et-imt', 'hors-champ-coe-et-mph'],
+    'hors-champ-gl1-et-': ['hors-champ-gl1-et-gl2', 'hors-champ-gl1-et-gl3', 'hors-champ-gl1-et-mph'],
+    'hors-champ-gl2-et-': ['hors-champ-gl2-et-gl3', 'hors-champ-gl2-et-mph'],
+    'hors-champ-imt-et-mph': ['hors-champ-imt-et-mph'],
+    'hors-champ-te2-et-rqd': ['hors-champ-te2-et-rqd'],
+    'hors-champ-vl-et-vsp': ['hors-champ-vl-et-vsp'],
+    'hors-champ-rdv-un-seul-': ['hors-champ-rdv-un-seul-autre-acte', 'hors-champ-rdv-un-seul-complement'],
+    'hors-champ-rdv-age-tranche': ['hors-champ-rdv-age-tranche'],
+    'hors-champ-rdv-tranche-a-preciser': ['hors-champ-rdv-tranche-a-preciser-autre-acte'],
+    'hors-champ-sans-patient-sans-acte': ['hors-champ-sans-patient-sans-acte'],
+    'hors-champ-samedi-': ['hors-champ-samedi-apres-midi-matin', 'hors-champ-samedi-matin-soir'],
+    'hors-champ-ecg-articulaire-a-preciser': ['hors-champ-ecg-articulaire-a-preciser'],
+    'hors-champ-ecg-diu-a-preciser': ['hors-champ-ecg-diu-a-preciser'],
+    'hors-champ-ecg-implant-a-preciser': ['hors-champ-ecg-implant-a-preciser'],
+    'hors-champ-ecg-suture-a-preciser': ['hors-champ-ecg-suture-a-preciser'],
+  });
+  // Un préfixe ne vise que son type : aucune règle d'un autre type ne commence comme lui.
+  for (const p of PREFIXES_RAPPEL) assert.deepEqual(MOTEUR.regles.filter((r) => r.type !== 'verification' && r.id.startsWith(p)).map((r) => r.id), []);
+  for (const p of PREFIXES_COCHE_UN_SEUL) assert.deepEqual(MOTEUR.regles.filter((r) => r.type !== 'hors-champ' && r.id.startsWith(p)).map((r) => r.id), []);
+});
+
+test('« Ne pas ajouter » : après les actes, une majoration « due dans aucune lecture » passe après celles qu’une lecture facture (la MHP après la MN de nuit)', () => {
+  // Ponction du genou à domicile, premier patient, appelé en urgence la nuit (de 20 h à 21 h, un jour de pont) : l'acte
+  // seul ; la visite, la MN et l'ID « Non ajoutées » (une lecture les facture), la MHP « due dans aucune lecture » (la MN l'exclut).
+  const r: Reponses = {
+    dateActe: '2026-07-01', territoire: 'metropole', lieu: 'domicile', rangDomicile: 'premier', jour: 'pont', heure: '20-21', garde: false, adresse: 'sas',
+    sas24h: true, urgence: true, justifiee: false, mu: true, zoneMontagne: 'les-deux', appel19h7h: true, age: '16-25', relation: 'autre-mt',
+    actes: ['articulaire'], articulaireGeste: 'ponction', articulaireSiege: 'membre-inferieur', memeAgglomeration: false, distanceAller: 0, secteur: 's1',
+  };
+  const x = coter(BASE, r);
+  assert.deepEqual(x.lignes.map((l) => l.code), ['NZHB002']);
+  assert.deepEqual(x.nePasAjouter.map((n) => n.code), ['MHP', 'ID', 'MN', 'VG'], 'l’ordre du moteur (priorité des règles qui retirent)');
+  const a = presenter(MOTEUR, x);
+  assert.deepEqual(a.nePasAjouter.map((n) => n.code), ['VG', 'ID', 'MN']);
+  // Sur tous les cas : jamais un « dû dans aucune lecture » montré devant une majoration ou une indemnité qu'une lecture facture.
+  const fautes: string[] = [];
+  const voir = (id: string, res: Resultat) => {
+    const montres = presenter(MOTEUR, res).nePasAjouter;
+    const i = montres.findIndex((n) => /^Due dans aucune lecture/.test(n.raison));
+    if (i >= 0 && montres.slice(i).some((n) => !/^Due dans aucune lecture/.test(n.raison) && NATURE.get(n.code) !== 'acte')) fautes.push(id);
+    res.alternatives.forEach((y) => voir(`${id} (alternative)`, y));
+  };
+  for (const c of CAS) voir(c.id, coter(BASE, c.reponses));
+  assert.deepEqual(fautes, []);
+});
+
+test('la barre du téléphone : les codes et leur quantité (« VG + MD + IK × 10 »)', () => {
+  const r: Reponses = { dateActe: '2026-03-02', lieu: 'domicile', jour: 'ouvre', heure: 'jour', rangDomicile: 'premier', justifiee: true, memeAgglomeration: false,
+    zoneMontagne: 'aucun', distanceAller: 7 };
+  assert.equal(codesDeLaBarre(afficher(r)), 'VG + MD + IK × 10');
+  assert.equal(codesDeLaBarre(afficher({ ...JOUR, age: '0-5' })), 'G + MEG');
 });

@@ -85,7 +85,7 @@ export const AIDES_INTERNES_LAST_UPDATED_ISO = '2026-12-13';
  *  `dateModified` du JSON-LD. Hors de `STATIC_LASTMOD` : la page ne se construit que si la garde de
  *  publication est ouverte (astro.config.mjs l'ajoute alors ; verify-site.mjs, bloc « cotations », le
  *  vérifie). Page écrite le 13 décembre 2026. */
-export const COTATIONS_LAST_UPDATED_ISO = '2026-12-13';
+export const COTATIONS_LAST_UPDATED_ISO = '2026-12-14';
 
 export const STATIC_LASTMOD: Record<string, string> = {
   '/guide-declarations': GUIDE_DECLARATIONS_LAST_UPDATED_ISO,

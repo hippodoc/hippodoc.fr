@@ -12,8 +12,7 @@
 import { estDate, Q_SECTEUR, reponseValide } from './moteur.ts';
 import { depuisAdresse } from './etat.ts';
 import { jourDeLaDate, natureDu } from './dates.ts';
-import { SYNONYMES } from '../../data/cotations/synonymes.ts';
-import type { Base, Condition, Iso, Question, Reponses, Valeur } from './types.ts';
+import type { Base, Iso, Question, Reponses, Valeur } from './types.ts';
 
 type BaseIlot = Omit<Base, 'releves'>;
 
@@ -66,6 +65,17 @@ export function reponsesAuMontage({ base, aujourdhui, preRempli, adresse, secteu
 }
 
 /**
+ * Les réponses du rendu du build : celles de la page d'acte et la date de la page (`dateDuRendu`) ; rien de l'horloge.
+ * La page calcule le premier résultat sur elles (src/lib/cotations/calcul.ts), et l'îlot part d'elles : les deux se
+ * rejoignent à l'hydratation.
+ */
+export function reponsesDuRendu(preRempli: Reponses | undefined, dateDuRendu: Iso): Reponses {
+  const r: Reponses = { ...(preRempli ?? {}) };
+  if (typeof r.dateActe !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(r.dateActe)) r.dateActe = dateDuRendu;
+  return r;
+}
+
+/**
  * Le lien du moyeu ne porte pas de date mais porte un `jour` (relecture finale, I5) : la date retenue est
  * celle du jour, et le jour reçu peut ne pas lui aller (`signalDuJourDuLien`).
  */
@@ -90,6 +100,36 @@ export function nouvelleJournee(reponses: Reponses, ancien: Iso, nouveau: Iso): 
   delete r.jour;
   delete r.heure;
   return { reponses: r, remis: true };
+}
+
+/** Combien de temps une heure de nuit répondue tient, en millisecondes : six heures (plan 3, tâche 1). */
+export const DUREE_HEURE_DE_NUIT = 6 * 60 * 60 * 1000;
+
+/**
+ * Une heure de nuit répondue (toute tranche autre que « de 8 h à 19 h ») pour un acte daté d'aujourd'hui ne tient
+ * que `DUREE_HEURE_DE_NUIT` (plan 3, tâche 1) : au-delà, au retour sur l'onglet, `jour` et `heure` reviennent à
+ * leur défaut, avec le message de la nouvelle journée (`NOUVELLE_JOURNEE`), comme au lendemain. `repondueA` : quand
+ * l'heure a été répondue (ou reçue), en millisecondes ; `null`, rien ne bouge. Un acte daté d'un autre jour, à la
+ * main ou par un lien, ne bouge pas. Les réponses d'avant ne sont pas modifiées.
+ */
+export function heureDeNuitEchue(reponses: Reponses, aujourdhui: Iso, repondueA: number | null, maintenant: number): { reponses: Reponses; remis: boolean } {
+  if (repondueA === null || reponses.heure === undefined || reponses.heure === 'jour' || reponses.dateActe !== aujourdhui) return { reponses, remis: false };
+  if (maintenant - repondueA <= DUREE_HEURE_DE_NUIT) return { reponses, remis: false };
+  const r: Reponses = { ...reponses };
+  delete r.jour;
+  delete r.heure;
+  return { reponses: r, remis: true };
+}
+
+/**
+ * L'horloge relue (plan 3, tâche 1) : au retour sur l'onglet ET au début de chaque réponse (un onglet resté ouvert
+ * et au premier plan plus de six heures), la nouvelle journée d'abord (`nouvelleJournee`, quand `aujourdhui` a
+ * changé), sinon l'heure de nuit échue (`heureDeNuitEchue`). `remis` : l'îlot le dit par `NOUVELLE_JOURNEE`.
+ */
+export function horlogeRelue(reponses: Reponses, ancien: Iso, aujourdhui: Iso, heureRepondueA: number | null, maintenant: number): { reponses: Reponses; remis: boolean } {
+  const jour = nouvelleJournee(reponses, ancien, aujourdhui);
+  if (jour.remis) return jour;
+  return heureDeNuitEchue(reponses, aujourdhui, heureRepondueA, maintenant);
 }
 
 /** La date de l'acte changée : `jour` la suit tant que le médecin ne l'a pas donné lui-même. */
@@ -143,53 +183,9 @@ export function suggestionDuJour(base: Pick<BaseIlot, 'questions'>, maintenant: 
   return { reponse, badge: "aujourd'hui", texte: `Nous sommes ${nom} : ${libelle} ?` };
 }
 
-/** Les actes qu'une condition demande d'avoir cochés (pas ceux qu'elle exclut). */
-function actesCoches(c: Condition, nie = false, vus: string[] = []): string[] {
-  if ('contient' in c && c.q === 'actes' && !nie) vus.push(c.contient);
-  else if ('tous' in c) c.tous.forEach((x) => actesCoches(x, nie, vus));
-  else if ('un' in c) c.un.forEach((x) => actesCoches(x, nie, vus));
-  else if ('non' in c) actesCoches(c.non, !nie, vus);
-  return vus;
-}
-
-/**
- * Les codes que chaque acte peut mettre sur la ligne, tirés des règles de base et d'ajout ; sans les
- * majorations ni les indemnités (MD, IK, M ne désignent pas un acte), dans l'ordre alphabétique.
- */
-export function codesDesActes(base: Pick<BaseIlot, 'regles' | 'codes'>): Record<string, string[]> {
-  const nature = new Map(base.codes.map((c) => [c.code, c.nature]));
-  const parActe: Record<string, Set<string>> = {};
-  for (const r of base.regles) {
-    if ((r.type !== 'base' && r.type !== 'ajout') || r.code === undefined) continue;
-    const n = nature.get(r.code);
-    if (n === 'majoration' || n === 'indemnite') continue;
-    for (const a of actesCoches(r.si)) (parActe[a] ??= new Set()).add(r.code);
-  }
-  return Object.fromEntries(Object.entries(parActe).map(([a, s]) => [a, [...s].sort()]));
-}
-
-/** Minuscules, sans accents ni apostrophe typographique. */
-const normaliser = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ').toLowerCase();
-const mots = (t: string) => normaliser(t).split(/[^a-z0-9]+/).filter((m) => m !== '');
-
-const index = new WeakMap<object, { valeur: string; mots: string[] }[]>();
-
-/**
- * Les actes de la base que trouve une recherche : chaque mot cherché commence un mot du libellé, d'un
- * synonyme (`SYNONYMES`) ou d'un code de l'acte. Dans l'ordre de la base ; rien pour une recherche vide.
- */
-export function chercherActes(base: Pick<BaseIlot, 'questions' | 'regles' | 'codes'>, texte: string): string[] {
-  const cherches = mots(texte);
-  if (cherches.length === 0) return [];
-  let entrees = index.get(base.questions);
-  if (!entrees) {
-    const codes = codesDesActes(base);
-    const options = base.questions.find((q) => q.type === 'actes')?.options ?? [];
-    entrees = options.map((o) => ({ valeur: o.valeur, mots: mots([o.libelle, ...(SYNONYMES[o.valeur] ?? []), ...(codes[o.valeur] ?? [])].join(' ')) }));
-    index.set(base.questions, entrees);
-  }
-  return entrees.filter((e) => cherches.every((c) => e.mots.some((m) => m.startsWith(c)))).map((e) => e.valeur);
-}
+/* La recherche d'un acte (« Un autre acte ») et ses mots vivent dans recherche.ts (plan 3, tâche 4) : une seule façon
+   de chercher, partagée avec la recherche rapide du moyeu. */
+export { chercherActes, codesDesActes } from './recherche.ts';
 
 /**
  * Les questions affichées en trois groupes, sans changer leur ordre (celui de la base, qui garantit que rien

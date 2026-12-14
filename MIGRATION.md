@@ -17709,22 +17709,82 @@ Suite de § 9.it, demande du propriétaire (« pareil pour les autres pages, si 
   change une fois (pages et articles) ; hors des quatre pages, leurs pixels ne changent pas.
 - Vérifié : `verify-site.mjs` (114 pages, chacune son image, 1 200 × 630, moins de 300 Ko).
 
-### 9.iv Cotations : l'assistant « Ma consultation », le moyeu et six pages d'actes, construits mais pas en ligne (13 décembre 2026)
+### 9.iv Cotations : l'assistant « Ma consultation », le moyeu et six pages d'actes, construits puis publiés (13 décembre 2026)
 
 Deuxième des trois plans de l'outil de cotations de médecine générale (le premier : § 9.ir ; conception :
 `docs/superpowers/specs/2026-12-07-cotations-design.md`, plan : `docs/superpowers/plans/2026-12-13-cotations-assistant.md`).
 Ce plan met devant le médecin ce que le plan 1 a construit : l'assistant « Ma consultation », la page
 `/outils/cotations` (le « moyeu » : l'assistant, puis le tableau des 81 codes) et six pages d'actes
 (`/outils/cotations/ecg`, `/consultation-longue`, `/frottis`, `/visite-longue`, `/dossier-mdph`,
-`/visite-a-domicile`). **Rien n'est en ligne** : voir « La garde », plus bas. Décisions du contrôleur, recopiées
+`/visite-a-domicile`). **Publiés le 13 décembre 2026** : voir « Validation et publication », plus bas (jusque-là,
+rien n'était en ligne : « La garde »). Décisions du contrôleur, recopiées
 de son journal : `docs/cotations/decisions-plan-2.md` (celles du plan 1 : `decisions-plan-1.md`) ; les
 mesures sont résumées plus bas ; aperçus : `docs/cotations/apercu/`.
 
-**La garde de publication (pourquoi rien n'est en ligne).** Aucune page ne montre la base tant que le
+**Validation et publication (13 décembre 2026).** Décision écrite du propriétaire (Dr. Ryan Goburdhun,
+fondateur), adressée au contrôleur du plan le 13 décembre 2026 :
+
+- **La validation des 56 cas courants** : le propriétaire a délégué le remplissage de la feuille
+  (`docs/cotations/validation-cas-courants.html`). Elle a été remplie par Claude, à sa demande, d'après les
+  relectures automatiques : une relecture indépendante de facturation (une session de Claude spécialisée) avait
+  jugé les 56 cotations justes, et aucune correction faite depuis ne les a changées. Les 56 sont marqués
+  justes, sans remarque. Le propriétaire déclare avoir relu la feuille. Aucun médecin autre que lui ne l'a
+  relue. Trace dans les données : `valideParMedecin: { "le": "2026-12-13" }` sur chacun des 56 cas
+  `courant: true` de `outils/cotations/cas/*.json` (posé par script, rien d'autre ne change ; la base
+  réassemblée, `base.ts`, `moteur.json` et `releves.json`, est identique). La feuille HTML elle-même garde
+  ses cases à cocher vides (elle note dans le `localStorage` du navigateur, pas dans le dépôt).
+- **P22 reste tel quel** : le remplaçant et les codes du médecin traitant, ouverts pour les patients du
+  remplacé, avec un « ? ».
+- **« Relu par »** : le propriétaire accepte d'y être nommé. `RELU_PAR = { nom: 'Dr. Ryan Goburdhun', le:
+  '2026-12-13' }` (`src/data/cotations/moyeu.ts`). Le moyeu affiche « Cas courants relus et validés par
+  Dr. Ryan Goburdhun, le 13 décembre 2026. », le nom lié à sa fiche (`/qui-sommes-nous#ryan-goburdhun`,
+  table `AUTEURS` de `src/lib/site.ts`, `data-ph="cotations_relu_par"`). `reviewedBy` (Person, même `@id` que
+  sa fiche, comme l'auteur d'un article) entre dans le JSON-LD : sur le WebPage de chaque page d'acte, et sur
+  un WebPage ajouté au moyeu (`#page`, `mainEntity` : le WebApplication ; `reviewedBy` n'est pas une
+  propriété d'un WebApplication), seulement les pages publiées. `verify-site.mjs` exige ce `reviewedBy`, égal
+  à la Person de `RELU_PAR`, une fois les pages publiées, et le refuse toujours en aperçu (essayé dans les
+  deux sens sur un build).
+- **Publication** : `PUBLICATION_COTATIONS = '2026-12-13'` (`src/lib/cotations/publication.ts`). Au build
+  du 13 décembre 2026, sans variable : 124 pages (7 de plus), 121 au sitemap ; le moyeu, les six pages
+  d'actes et `releves.json` construits ; « Cotations » en ligne dans `/outils` (groupe « Coter et
+  facturer ») ; `llms.txt` cite le moyeu et les six pages.
+- **Laissé pour plus tard** : l'essai de « Copier » dans trois logiciels de facturation (point 3 de la liste,
+  non fait) ; l'export de la Search Console (point 5, non fait : l'essai de Supermetrics a expiré ; Google
+  garde 16 mois, la base de comparaison se relèvera après le lancement, sur les 28 jours d'avant le
+  13 décembre 2026).
+- **Ce qui nomme les outils à la main** (CLAUDE.md, « Le menu »), relu le même jour : la description de
+  `/outils` commence par « Cotations, » ; son chapô, par « Cotations, cotisations, impôts… » ; la deuxième
+  réponse de sa FAQ ajoute « Assurance Maladie » aux sources et « les cotations » aux outils qui disent leur
+  date de vérification (FAQ = FAQPage, même tableau) ; la ligne de `/outils` dans `llms.txt` ajoute
+  « cotations ». Les quatre suivent la garde (`cotationsIndexees()`) : refermée, ils reviennent au texte
+  d'avant. Inchangés, par décision : le `title` de `/outils` (il ne nomme aucun outil qui a sa propre
+  requête, comme il ne nomme pas le simulateur) ; le `<h1>` sans « Tous » (six outils en ligne, d'autres
+  en préparation ; « Tous » se décide vers dix, avec le filtre « Je suis ») ; l'explication de « Tous les
+  outils » de l'en-tête, « La calculette fiscale, et ceux qui arrivent » (toujours vraie ; elle ne nomme pas
+  les cotations, que la liste ne montre pas non plus jusqu'au plan 3 : la relire alors ; l'en-tête n'est pas
+  touché, pas de mesure aux sept largeurs). `OUTILS_LAST_UPDATED_ISO` passe au 2026-12-13 ;
+  `COTATIONS_LAST_UPDATED_ISO` (2026-12-13) et le `lastmod` des pages d'actes (`lastmodDeLaPage`,
+  2026-12-13) sont justes.
+- **Vérifié le 13 décembre 2026** : `npm run test:cotations` (409 tests) ; build sans variable et
+  `verify-site.mjs` sans erreur (« cotations : publication » publiée, 56/56 ; « cotations : exemples »,
+  69 montants ; « 4 septies », plancher de `PLANCHER_FAQ` monté des 7 pages et 28 questions des cotations,
+  sans avertissement ; « 4 octodecies », 121 images de partage ; « 4 novodecies », 6 outils en ligne, 1 en
+  préparation). Par rapport au build garde fermée de `d904301` : seuls `/outils`, `sitemap-0.xml` et
+  `llms.txt` changent, plus les 7 pages, `releves.json`, leurs 7 images de partage, le morceau de l'îlot et
+  la feuille des cotations ; la feuille commune garde son nom. Lighthouse (téléphone, `npx serve`) : moyeu
+  94 au premier passage à froid, puis 98, 98, 98, 98, 99 / 100 / 100 / 100 ; page ECG 100 / 100 / 100 / 100
+  (3 passages) ; `/outils` 100 partout. Premiers écrans à 390 × 844, bannière affichée : `/outils`
+  inchangé (bouton du simulateur 636 à 690 px, bannière à 704 ; chapô sur les mêmes lignes, 285 à 390 px) ;
+  moyeu, première fiche de l'assistant à 225 px. Assistant au doigt (390 px, Chromium) : enfant de moins
+  de 6 ans G + MEG 35,00 € ; 21 h-minuit G + MHP 35,00 € ; ECG en secteur 1 G + DEQP003 44,77 € (carte § 5,
+  n° 2, 4 et 6). WebKit non repassé (une seule règle ajoutée à `cotations.css`, le soulignement du lien
+  « Relu par »).
+
+**La garde de publication (pourquoi rien n'était en ligne avant le 13 décembre 2026).** Aucune page ne montre la base tant que le
 propriétaire n'a pas validé les 56 cas courants (arrêt B, § 9.ir) ET posé la date de publication. Une seule
 fonction décide, `etatDePublication()` (`src/lib/cotations/publication.ts`, relecture finale, I4) : « publiee »
 seulement si chaque cas `courant` a `valideParMedecin.le` en `AAAA-MM-JJ`, qu'il y a au moins 56 cas courants,
-et que `PUBLICATION_COTATIONS` (`null` aujourd'hui) porte une date atteinte le jour du build ; « apercu » avec
+et que `PUBLICATION_COTATIONS` (`null` jusqu'au 13 décembre 2026, puis `'2026-12-13'`) porte une date atteinte le jour du build ; « apercu » avec
 `COTATIONS_APERCU=1` (ignoré quand `VERCEL_ENV` vaut `production`) : pages construites, en `noindex`, hors
 sitemap, « en préparation » dans `/outils`, absentes de `llms.txt` ; « fermee » sinon. La validation seule
 n'ouvre donc plus rien. Fermée, les pages ne se construisent pas, le
@@ -17895,13 +17955,14 @@ cas »). Sous `/outils/cotations`, rien de cela ne part :
 
 - **Le lien reçu** (relecture finale, I1) : le script en ligne de tête des pages (`SCRIPT_DU_LIEN`,
   `src/lib/cotations/lien.ts`, après celui de Supabase, avant le module de PostHog) garde la requête dans
-  `window.__cotationsLien`, que l'îlot lit, et remet l'adresse nue avant toute mesure. Avant, deux chemins
+  `window.__cotationsLien`, que l'îlot lit, et remet l'adresse nue avant toute mesure, paramètres de campagne
+  mis à part (point 6 bis, plus bas). Avant, deux chemins
   n'étaient pas couverts : le référent de la page suivante (le pixel Meta sur `/tarifs` lisait
   `document.referrer` avec les réponses) et le cookie de premier contact de PostHog (`$initial_person_info`,
   domaine `.hippodoc.fr`, lu par app.hippodoc.fr). Les pages portent en plus `<meta name="referrer"
   content="origin">` : une page suivante, du site ou d'ailleurs, ne reçoit que l'origine.
-- PostHog : toute propriété d'un événement dont la valeur est une adresse est coupée de sa requête et de son
-  fragment (`caviarderUrl`, `src/lib/caviardage-url.ts`), y compris celles que posthog-js ajoute
+- PostHog : toute propriété d'un événement dont la valeur est une adresse est coupée de sa requête (sauf les
+  paramètres de campagne) et de son fragment (`caviarderUrl`, `src/lib/caviardage-url.ts`), y compris celles que posthog-js ajoute
   (`$session_entry_url`…) ; une adresse qui n'a rien à retirer reste identique au caractère près (séries
   continues, `$external_click_url` compris). Les événements de l'îlot ne portent ni âge, ni relation, ni
   montant (`cotations_contexte` {lieu, jour, heure, garde}, `cotations_acte`, `cotations_copie`,
@@ -17937,6 +17998,22 @@ cas »). Sous `/outils/cotations`, rien de cela ne part :
   test:cotations` ; il se réécrit sciemment (`node src/lib/cotations/test/oracle.ts --ecrire`, puis lire le
   diff).
 
+**Loupe de mise en page** (13 décembre 2026, après publication ; retour du propriétaire sur le moyeu en ligne :
+« pas harmonieux, pas stylé », des éléments qui se touchent). Mise en page seule, aucun mot changé. Mesuré par
+script (Chromium, 320 à 1 440 px, moyeu en sept états dont la vue du propriétaire, et les six pages d'actes ;
+WebKitGTK de 320 à 1 180 px) sur l'échelle de CLAUDE.md « Les cotations » : 2 724 écarts avant (23 sortes ;
+257 dans WebKit), 0 après. Causes principales : la remise à zéro `.co :is(p, ul…) { margin: 0 }` pesait plus
+que les classes et annulait leurs marges (ligne d'honnêteté collée aux boutons, précision et signal collés aux
+options) ; les pastilles « aujourd'hui » / « il est … » à cheval sur le bord des options (remplacées par un
+liseré de l'option et une clé au bout de la ligne de la question) ; trois boutons en rangée boiteuse (grille :
+« Copier » et « Patient suivant » à parts égales, « Copier le lien du cas » discret dessous, l'un sous l'autre
+au téléphone) ; un rythme inégal dans la fiche du résultat (13 à 41 px, désormais 27 à 30 px entre parties) ;
+la fiche collée à 16 px de la bulle (32 px), la barre du téléphone touchant la bulle (16 px) ; la raison d'une
+ligne coupée au milieu d'un mot au téléphone (sous le jeton désormais) ; deux cotations possibles côte à côte
+dans une fiche de 400 px (à partir de 560 px seulement). CLS 0 (hydratation, clés de suggestion) ; Lighthouse
+téléphone : moyeu 97–98, ECG 100 ; feuille commune inchangée (`_astro_assets.BW61kIOb.css`), autres pages
+identiques au build de `main`.
+
 **Mineurs connus, reportés** (aucun ne fait payer plus) : la question de la zone de montagne paraît encore
 sur des visites où elle ne change rien (garde, MU, SAS : à régler dans les fiches) ; « km » écrit en dur ; la
 barre du téléphone ne montre pas les quantités (« × 10 ») ; la ligne d'honnêteté peut se recouper d'une
@@ -17948,32 +18025,60 @@ ancres) ; la bulle de chat passe sur le bord droit du tableau des associations �
 défilement ; dans « Ne pas ajouter », une MHP « due dans aucune lecture » peut passer avant une majoration de
 nuit ; les contrôles du silence, de l'ordre et des paires restent datés du 2 mars 2026.
 
-**Ce qui reste au propriétaire avant la publication** (dans cet ordre) :
+**Contenu ajouté : protection de la base (13 décembre 2026).** Le dépôt GitHub est passé en privé par le
+propriétaire le 13 décembre 2026. Une phrase s'ajoute en fin de « Comment on vérifie » sur `/outils/cotations`
+(`TEXTES.protection` de `src/data/cotations/moyeu.ts`) et une phrase à l'article 10 des conditions d'utilisation
+(`src/pages/conditions-utilisations.astro`) : la base de l'outil de cotations est protégée au titre du droit des
+producteurs de bases de données (CPI, L341-1 et suivants), extraction ou réutilisation substantielle interdite sans
+accord écrit. Le moteur et la base restent lisibles dans le navigateur (calcul local) : la protection est juridique.
 
-1. **Valider les 56 cas courants** (feuille `docs/cotations/validation-cas-courants.html`, arrêt B) et
+**Ce qui reste au propriétaire avant la publication** (dans cet ordre ; état au 13 décembre 2026 : « Validation et
+publication », plus haut) :
+
+1. ~~**Valider les 56 cas courants**~~ **Fait le 13 décembre 2026** (feuille remplie à sa demande, relue par
+   lui ; P22 gardé tel quel). **Valider les 56 cas courants** (feuille `docs/cotations/validation-cas-courants.html`, arrêt B) et
    **trancher P22** (le remplaçant et les codes du médecin traitant : aujourd'hui ouverts pour les patients du
    remplacé, avec un « ? »). Un désaccord se règle sur le texte, puis fiches, cas, `npm run test:cotations`
    et `test:cotations:lourd`. La validation (`valideParMedecin.le` de chaque cas courant, en `AAAA-MM-JJ`)
    n'ouvre rien seule ; noter ici la date.
-2. **Regarder l'aperçu** : les captures de `docs/cotations/apercu/` (assistant au téléphone et sur
+2. ~~**Regarder l'aperçu**~~ **Fait** (le propriétaire déclare avoir relu ; la publication est sa décision) : les captures de `docs/cotations/apercu/` (assistant au téléphone et sur
    ordinateur, haut du moyeu, page ECG, à 390 et 1 180 px ; non servies par le site), puis l'aperçu local
    (`COTATIONS_APERCU=1 npm run build`, puis `npx serve dist -l 4321`) : le moyeu, les six pages, l'assistant
    au téléphone ; relire les textes listés plus haut, les 81 conditions en premier.
-3. **Essayer « Copier » dans trois logiciels de facturation** : coller le texte copié, et vérifier comment
+3. **Non fait, laissé pour plus tard** (décision du 13 décembre 2026). **Essayer « Copier » dans trois logiciels de facturation** : coller le texte copié, et vérifier comment
    chacun lit « modificateur M » sur la ligne de l'acte et la ligne « M, modificateur de … ». Si l'un d'eux
    le lit mal, la forme se change dans `presentation.ts`.
-4. **Accepter (ou non) son nom en « Relu par »** sur le moyeu (`RELU_PAR` de `src/data/cotations/moyeu.ts`,
+4. ~~**Accepter (ou non) son nom en « Relu par »**~~ **Accepté le 13 décembre 2026** (`RELU_PAR` posé ;
+   `reviewedBy` dans le JSON-LD, exigé publié par `verify-site.mjs`). Avant : sur le moyeu (`RELU_PAR` de `src/data/cotations/moyeu.ts`,
    `null` aujourd'hui ; accord écrit) : il ne s'affiche qu'une fois les 56 cas validés, et ne passe pas dans
    le JSON-LD (`reviewedBy` refusé par `verify-site.mjs` jusque-là).
-5. **Exporter la Search Console sur 28 jours** (requêtes « cotation », « NGAP », « CCAM »…) avant la mise en
+5. **Non fait** (l'essai de Supermetrics a expiré) : la Search Console garde 16 mois, la base de comparaison
+   (28 jours avant le 13 décembre 2026) se relève après le lancement. **Exporter la Search Console sur 28 jours** (requêtes « cotation », « NGAP », « CCAM »…) avant la mise en
    ligne, pour mesurer ensuite.
 6. GA4, « mesure améliorée » (changements d'historique) : plus rien à vérifier, gtag.js ne se charge pas sur
    ces pages.
-6 bis. **Correction de code à faire avant de publier** (seconde relecture finale, N1) : le script de tête des
-   pages des cotations retire toute la requête de l'adresse, paramètres de campagne compris (`utm_*`, `fbclid`,
-   `gclid`) : un lien d'Instagram ou d'une lettre vers ces pages perd sa source dans PostHog. Garder ces
-   paramètres dans l'adresse (liste blanche), avec un essai.
-7. **Publier** (relecture finale, I4) : une fois les points 1 à 6 bis faits, poser la date de mise en ligne dans
+6 bis. ~~**Correction de code à faire avant de publier**~~ **Fait le 13 décembre 2026** (seconde relecture
+   finale, N1) : le script de tête des pages des cotations retirait toute la requête de l'adresse, paramètres
+   de campagne compris : un lien d'Instagram ou d'une lettre vers ces pages perdait sa source dans PostHog.
+   L'adresse garde désormais une liste blanche, `PARAMETRES_DE_CAMPAGNE` (`src/lib/caviardage-url.ts`) :
+   `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `fbclid`, `gclid`, soit exactement
+   ce que lit l'attribution du site (`enregistrerPremierContact` de `PostHog.astro`, `hd_premiere_*` ;
+   `parametresUtm` de `analytics-commun.ts`), tels qu'ils sont écrits et dans leur ordre ; tout autre
+   paramètre (les réponses, `gad_source`…) et le fragment n'y restent pas. `__cotationsLien` garde la requête
+   entière (l'îlot y lit les réponses) ; une adresse qui n'a que des paramètres de campagne n'est pas
+   réécrite. `SCRIPT_DU_LIEN` reçoit la liste de `caviardage-url.ts` ; `caviarderUrl` et `scrub()` de
+   `ThirdPartyScripts.astro` (liste recopiée à la main) gardent les mêmes paramètres sous /outils/cotations.
+   Essais : `lien.test.ts` (le script joué sur une fenêtre d'essai), `caviardage-url.test.ts` (mêmes adresses
+   pour `caviarderUrl` et `scrub()`, et la liste comparée à celles de l'attribution et de `scrub()`).
+   Navigateur (aperçu `COTATIONS_APERCU=1`, Chromium) : `/outils/cotations?utm_source=instagram&utm_campaign=x&age=0-5`
+   devient `?utm_source=instagram&utm_campaign=x`, l'îlot coche « moins de 6 ans », les événements `/e/`
+   portent `$current_url` avec la campagne et `hd_premiere_source: instagram`, et ni un envoi ni le stockage
+   (localStorage, sessionStorage, cookies) ne contient l'âge (posthog-js n'envoie rien d'un Chromium sans
+   tête repéré comme automate : essai avec `--disable-blink-features=AutomationControlled` et un agent
+   ordinaire). Pages existantes identiques au build de `main`, au bloc `scrub()` du script des tiers près et
+   au nom du module de PostHog (qui embarque `caviardage-url.ts`) et de `analytics-init` qui l'importe.
+7. ~~**Publier**~~ **Fait : `PUBLICATION_COTATIONS = '2026-12-13'`**, textes de `/outils` et de `llms.txt` relus,
+   `OUTILS_LAST_UPDATED_ISO` relevé (« Validation et publication », plus haut). **Publier** (relecture finale, I4) : une fois les points 1 à 6 bis faits, poser la date de mise en ligne dans
    `PUBLICATION_COTATIONS` (`src/lib/cotations/publication.ts`, `AAAA-MM-JJ`) et la noter ici ; les pages se
    publient au premier build de ce jour-là ou après. Le même jour : relire ce qui nomme les outils à la main (CLAUDE.md, « Le menu ») — le
    `title`, la description et le chapô de `/outils`, la deuxième réponse de sa FAQ (les outils qui disent leur
@@ -17985,12 +18090,1412 @@ nuit ; les contrôles du silence, de l'ordre et des paires restent datés du 2 m
    le 6 janvier 2027 ; le fil d'Ariane Accueil › Outils gratuits › outil sur les outils existants, une semaine
    après le lancement ; les liens des articles du blog vers les pages d'actes ; les pages restantes.
 
-**Les contrôles** : `npm run test:cotations` (407 tests, dont un qui demande un build), `npm run test:cotations:lourd`, `node
+**Les contrôles** : `npm run test:cotations` (409 tests, dont un qui demande un build), `npm run test:cotations:lourd`, `node
 outils/cotations/assembler.mjs --sec` ; `verify-site.mjs`, garde fermée (« cotations : publication » : base
 absente du build) et en aperçu (« cotations : publication », les contrôles du moyeu et des pages d'actes,
 « cotations : exemples »).
 
-### 9.iw Les aides de l'interne : un nouvel outil gratuit, /outils/aides-internes (13 décembre 2026)
+### 9.ix /ig : un grand module « Outils gratuits » à la place des déclarations (13 décembre 2026)
+
+Demande du propriétaire : à la place de la case du guide des déclarations, un grand module qui mène à
+`/outils`. Contenu nouveau (à relire par le propriétaire).
+
+- Le module « Tes déclarations, case par case » (`ig_declarations`, vers `/guide-declarations`) est
+  retiré : la série PostHog `ig_declarations` s'arrête. À sa place, `m-outils`, un seul lien vers
+  `/outils` (`data-ph="ig_outils"`, nouvelle série) : « Outils gratuits », « N outils pour ton
+  exercice » (N = `OUTILS_EN_LIGNE.length`, 6 au 13 décembre 2026), puis en étiquettes, sans lien,
+  les outils en ligne qui n'ont pas leur propre module sur la page, dans l'ordre de `/outils`
+  (Cotations, Licence de remplacement, Guide des déclarations, Calculette fiscale), et « Tous les
+  outils ». Tout se tire du registre `src/data/outils.ts` : un outil mis en ligne y entre seul.
+- Grille : le module prend toute la largeur au téléphone, deux colonnes sur quatre à partir de
+  700 px (à droite de l'article, sous simulateur et guide). Ryan, resté seul sur sa rangée, passe
+  sur toute la largeur au téléphone (portrait à gauche) et à côté du blog à partir de 700 px ;
+  l'essai prend la dernière rangée entière à partir de 700 px.
+- Preuve : build (124 pages) et `verify-site.mjs` passent ; seule `/ig` change.
+
+### 9.iy Cotations : les finitions renvoyées au plan 3 (13 décembre 2026)
+
+Plan 3 des cotations, tâche 1 (`docs/superpowers/plans/2026-12-13-cotations-plan-3.md`) : les mineurs de § 9.iv
+(« Mineurs connus, reportés »). Aucun montant d'une cotation ne change (vérifié : 2 412 jeux de l'oracle, les 862 cas
+et 15 000 jeux tirés, ancienne base contre nouvelle, aucune ligne ni aucun total différents).
+
+**Ce que voit le médecin (changements visibles).**
+
+- **Le tableau du moyeu se replie par groupe au téléphone** : un pli (`<details>`) par groupe, fermé sous 640 px
+  (fiche blanche, titre et « + », qui tourne à l'ouverture ; pas de jaune), montré ouvert à partir de 640 px sans que
+  le pli s'ouvre (`::details-content`, Chromium 131, Safari 18.4, Firefox 143 ; sans lui, le pli s'ouvre d'un appui).
+  Le titre du groupe (`<h3>`, `#groupe-…-titre`) est devant le pli, un vrai titre ; le `<summary>` ne porte que
+  « Les {n} codes » (texte nouveau, quatre fois) et le signe, et disparaît à partir de 640 px sous
+  `@supports selector(::details-content)` seulement (pas d'arrêt de tabulation mort, pas de pli annoncé fermé sur un
+  contenu visible ; sans ce support, il reste, sinon le contenu serait hors d'atteinte). Une ancre vers une ligne
+  (`#code-g`) ou un groupe (`#groupe-…`, posée sur le contenu du pli) ouvre son pli sans script, dans Chromium et
+  WebKitGTK 2.52, aussi quand `::details-content` manque (essayé dans WebKit en annulant sa règle : le pli s'ouvre et
+  la cible arrive sous l'en-tête). Hauteur de la page à 390 px : 16 623 → 7 403 px ; à partir de 640 px, identique
+  au build d'avant. Texte visible du moyeu identique au build d'avant aux quatre « Les {n} codes » près, JSON-LD
+  identique ; six pages d'actes identiques (spans mis à part). Nouvelle série PostHog : `cotations_tableau_pli`.
+- **La barre du téléphone dit les quantités** : « VG + MDM + IKM × 12 », comme la ligne.
+- **Une heure de nuit répondue ne tient que six heures** : au retour sur l'onglet, et au début de chaque réponse
+  (un onglet resté ouvert et au premier plan ; `horlogeRelue`), plus de six heures après la réponse, pour un acte
+  daté d'aujourd'hui, le jour et l'heure reviennent à leur défaut avec le message de la nouvelle journée
+  (« Nouvelle journée : jour et heure remis à zéro. »).
+- **Les coupures** : dans l'îlot, un nombre et son unité (« 6 h », « 23 h 40 », « 48 heures », « 81 ans »,
+  « 53,00 € ») et un mot et le « ? », « : »… qui le suivent ne se séparent plus en fin de ligne (`TexteNoue` :
+  `nouerUnites`, nouvelle fonction de `src/lib/typo.ts`, puis `nouer`) ; aucun caractère des données ne change.
+- **« Ne pas ajouter »** : après les actes, un code « dû dans aucune lecture » passe après ceux qu'une lecture
+  facture (« Non ajoutée : voir « À vérifier » ») : la MHP que la MN exclut ne passe plus devant la MN de nuit.
+  Interprétation de « l'ordre suit la priorité de la base » du plan : la priorité des règles mettait justement la
+  MHP devant ; à confirmer par le propriétaire.
+- **La zone de montagne** (base, relecture de facturation à faire) :
+  - la question se pose après la relation et les actes (fiche « Les actes », juste avant le contexte de la visite
+    longue ; plus bas, elle faisait paraître ce contexte pour des soins palliatifs) : elle ne paraît plus quand un
+    acte met le cas hors champ, ni pour une visite adressée par le SAS hors patient du médecin ; elle paraît où elle
+    change la ligne (MDM, IKM), et en garde sans visite justifiée (elle y décide de ce que la lecture A facturerait) ;
+    quand une visite de nuit en montagne est hors champ (P8), l'âge, la relation et les actes se demandent avant ce
+    hors champ ;
+  - garde sans visite justifiée : « Ne pas ajouter » garde ses seuils de l'article 13 C (IK au-delà de 2 km en plaine,
+    IKM au-delà de 1 km en montagne ; relecture de facturation, ronde 1 : un essai à 1 km pour tous avait été
+    retiré, il mettait des IK « Non ajoutées » à 2 km en plaine, où aucune lecture n'en facture) ; le « ? » des IK
+    ajoute « (IKM quand ton cabinet et le domicile du patient sont tous deux en zone de montagne) » ; le « ? » de
+    l'IKM sur un trajet mixte en garde ne vaut plus que pour une visite justifiée (il disait « la ligne porte les IK
+    de plaine » là où elles ne sont pas ajoutées) ;
+  - le « ? » de la MD des visites adressées par le SAS (sous 24 heures, et après 24 heures hors patient du
+    médecin) nomme la MDM : « la MD (la MDM en zone de montagne) se lit de deux façons », « L'outil n'ajoute pas la
+    MD ou la MDM, ni les IK qu'elle ouvrirait. » (relevé NGAP p. 29, art. 14.2, 5 ajouté à leurs sources) ;
+  - la règle `exclusion-mzjb001-md-aucune-mdm-premier-vl-domicile`, devenue impossible (elle ne valait qu'avec
+    un cas déjà hors champ), est retirée ;
+  - trouvé par les contrôles redatés : le « ? » de la SNP (patient adressé par le SAS, associé ou qui te choisit)
+    sortait avec une consultation complexe sur la ligne (CCP avec RQD), alors que la SNP ne s'y cumule pas : les dix
+    règles `verification-snp-associe*` et `verification-snp-choisit*` ne valent plus avec CCP, COE, MPH, IMT, VL ou VSP
+    sur la ligne.
+
+**Contrôles.** `periodesDeLaBase` prend aussi le dernier jour d'une période qui se ferme ; le silence, l'ordre, les
+paires et M12 cotent aux dates des tirages (`dateDuJeu`) ; essais : une base décalée en 2027, l'ancien tarif dans la
+nouvelle période, « pas un samedi » un jour férié, ce que chaque préfixe de classe attrape. Le contrôle M12 à domicile
+ne compte plus la raison de la bande quand, sans le geste, le cas reste hors champ (un dossier à domicile, par
+exemple : la cotation n'en dépend pas ; écart déjà présent, révélé par les nouveaux tirages). L'oracle du moteur tire
+ses jeux dans l'ordre des identifiants (un déplacement de question ne les retire plus tous) et a été réécrit :
+1 642 empreintes sur 2 413 changent par rapport à l'oracle d'avant le plan 3 : 1 387 par le nouveau tirage seul
+(même sortie des deux bases sur ces jeux), 239 par l'ordre des questions seul, 1 par le « ? » de l'IKM qui ne sort
+plus en garde non justifiée, 6 par la zone qui ne se pose plus, 3 par des questions de plus avant un hors champ de
+montagne, 6 par un texte de « ? » changé (3 d'entre elles sans la question de la zone) ; aucune par une ligne ; un
+cas de chemin retiré avec sa règle. Ronde 1 : par rapport au premier oracle de la tâche, 9 entrées changent, toutes
+par la zone qui se demande de nouveau en garde non justifiée (et l'IKM de retour en « Ne pas ajouter » sur son cas). `verify-site.mjs` avertit quand le moyeu
+montre un tarif en vigueur depuis une date d'après `COTATIONS_LAST_UPDATED_ISO`. L'essai du dernier build dit quoi
+faire quand son `dist/` vient d'un aperçu.
+
+**Mesures** (13 décembre 2026) : CLS 0 de 320 à 1 440 px (chargement et défilement du moyeu) ; Lighthouse
+téléphone, moyeu 95 à 98, page ECG 100, accessibilité, bonnes pratiques et SEO 100 ; la règle `content-visibility`
+est sur le pli (sur son contenu seul, le tableau plié se mettait en forme à la première mesure : 94). Loupe de mise
+en page : 0 écart. Feuille commune inchangée (`_astro_assets.BW61kIOb.css`) ; seules les sept pages des cotations
+changent dans le build.
+
+**Relectures** (ronde 1) : la relecture de facturation a jugé justes le « ? » de la MD qui nomme la MDM, le « ? »
+de l'IKM réservé à la visite justifiée, la règle impossible retirée et les exclusions du « ? » de la SNP ; elle a
+fait revenir les seuils des IK en garde non justifiée (plus haut). L'ordre de « Ne pas ajouter » (préfixe « Due dans
+aucune lecture ») est gardé. Pas de ligne dans « Ce qui a changé » : aucune cotation ne change, et
+`COTATIONS_LAST_UPDATED_ISO` est déjà au 13 décembre 2026, la date de ces changements.
+
+
+#### 9.iy, tâche 2 : le rendez-vous prévention, l'examen du futur coparent, et la couverture de la page des tarifs (13 décembre 2026)
+
+Demande du propriétaire (13 décembre 2026) : « c'est justement ce type de cotation qu'on doit pas oublier ». Le
+rendez-vous prévention (RDV, 30 €) manquait : la liste des codes du lot 1 avait été tirée de la carte, jamais
+rapprochée de la page des tarifs d'ameli. Cette tâche fait ce rapprochement et le garde.
+
+**Ajouté à la base** (contenu nouveau du moyeu : deux lignes au tableau et une entrée de « Ce qui a changé »).
+
+- **RDV** : conditions lues dans deux arrêtés du Journal officiel, rangés au registre (rang 1, `texte-en-ligne`,
+  lus dans la base ouverte de la DILA, archive globale du 8 novembre 2026 ; les archives quotidiennes jusqu'au
+  13 décembre n'ont aucun texte de plus sur ce sujet) : l'arrêté du 28 mai 2024 « relatif aux effecteurs, au contenu
+  et aux modalités de tarification des rendez-vous de prévention » (JORFTEXT000049607673) et celui du 28 juillet 2026
+  qui l'abroge et le remplace (JORFTEXT000054596416, en vigueur le 1er octobre 2026 : « le premier jour du deuxième
+  mois suivant sa parution », JORF du 2 août 2026 ; il ajoute les masseurs-kinésithérapeutes, rien ne change pour les
+  médecins). Chaque règle cite les deux. 30 € (« fixé à 30 € en métropole »), quatre tranches d'âge (question
+  `rdvTranche`, la question `age` ne les découpe pas), au cabinet ; il remplace G ; aucune majoration (« Aucune
+  majoration ne peut être facturée en sus de ces tarifs », 21 exclusions) ; une consultation (question
+  `rdvConsultation`), un frottis ou un ECG en complément « dans le cas où un besoin est identifié », un seul (« Une
+  seule consultation, acte technique ou prestation ») ; un autre acte : « n'est pas cumulable », coche l'un ou l'autre ;
+  hors tranche : G et ⊘ RDV ; tranche à préciser : G et « ? » ; une fois par tranche d'âge (« ? ») ; à domicile et en
+  téléconsultation : non couvert. Deux lectures (M12) : les majorations de la consultation ajoutée au RDV (MCG…) ;
+  la ligne porte G + RDV, elles vont en « Ne pas ajouter », « Non ajoutée : voir « À vérifier » ».
+- **EPG**, examen médical du futur coparent (NGAP p. 123) : 30 €, au cabinet, « valorisé comme une consultation de
+  référence à tarif opposable », ⊘ G et toute majoration (« ne se cumule avec aucune majoration conventionnelle ou
+  définie en NGAP »), rappel « 100 % sur le risque maternité » ; à domicile, en téléconsultation, avec un autre acte :
+  non couvert.
+- Recherche « Un autre acte » : synonymes « bilan prévention », « Mon bilan prévention », « prévention »,
+  « rendez-vous »… et « co-parent », « futur parent »… (les codes RDV et EPG se trouvent par la base) ; les huit
+  pastilles ne changent pas. Deux nouveaux préfixes de présentation : `verification-epg-assurance` (rappel),
+  `hors-champ-rdv-un-seul-` (« coche l'un ou l'autre »).
+- Cas : 18 cas d'école nouveaux dans `a-cabinet.json` (5 EPG, 13 RDV ; 12 négatifs ; 53 % de négatifs sur les 350 cas ; 20 et 352 après la ronde 1), **aucun courant** (un cas
+  courant sans validation refermerait la garde de publication). Feuille à faire valider :
+  `docs/cotations/validation-cas-complement.html` (7 cas).
+- Oracle : sur les 2 363 jeux de l'oracle d'avant (cas d'école, cas de chemin, jeux tirés), la nouvelle base rend
+  exactement la même sortie que l'ancienne (statut, lignes, total, « Ne pas ajouter », « À vérifier », deux
+  cotations, questions posées) : **aucune ligne existante ne change**. Toutes les empreintes changent parce que la
+  question des actes a deux options de plus (elle entre dans la sortie de `questionsUtiles`), et les jeux tirés
+  sont d'autres jeux (le tirage passe par les options). Sur les jeux de l'oracle d'après, 199 sorties diffèrent de
+  l'ancienne base, toutes avec `epg` ou `rdv` coché (l'ancienne base les ignorait). Un cas de chemin change de
+  réponses (`n-exclusion-glqp012-crd`, toujours négatif de sa règle : le générateur prend maintenant l'acte `rdv`).
+
+**La couverture** (`outils/cotations/couverture.md`) : un verdict pour chacun des 144 codes de la page des tarifs
+(52 dans la base, 7 à ajouter, 85 hors champ), avec la phrase et sa source. Gardée par `test/couverture.test.mjs`
+(dans `npm run test:cotations`) et par `controle-sources.mjs` (contrôle mensuel, § 3 ter) ; la liste des codes
+(`couverture-codes.json`) est tirée du PDF du registre par `couverture-codes.mjs` et porte son empreinte.
+
+**Écartés, et pourquoi** : APC et APV, CSO, CSE, ASE, CTE, IKS restent « à ajouter » (le généraliste les cote ;
+consultations complexes à construire sur le modèle de la CCP, ou conditions que l'outil ne demande pas) ; l'IVG
+médicamenteuse en ville (IC, ICS, JC, JCS, IPE, FHV, FMV, IVE) est hors champ (« dans le cadre d'une convention passée
+avec un établissement de santé », tarif non conventionnel) ; C, V, TC, COV, COA, hors du périmètre du tarif opposable ;
+les autres, réservés à une autre spécialité (la phrase est dans `couverture.md`).
+
+**Ronde 1 de relecture** (facturation et code, 13 décembre 2026).
+
+- Critique : avec la tranche du RDV laissée « à préciser », G gardait ses majorations (dimanche de garde régulée en S1 :
+  G + CRD = 56,50 € ; adressé par son médecin traitant un dimanche : G + MCG + MHP = 40 €), alors que dans une tranche
+  l'arrêté ne permet que le RDV seul : un défaut ajoutait de l'argent. Désormais, tranche à préciser, 21 exclusions
+  (G retire chaque majoration, « Non ajoutée : voir « À vérifier » », M12) : la ligne est G 30 €, et le « ? » de la
+  tranche le dit. Cas `a27-rdv-garde-age-a-preciser`.
+- L'âge et la tranche qui se contredisent (tranche 18-25 sans `age` 16-25 ; 45-50, 60-65, 70-75 sans `age` 26-79) :
+  « corrige l'un des deux » (`hors-champ-rdv-age-tranche`, classe « coche-un-seul »). Les options d'une question ne
+  se filtrent pas d'après une autre réponse ; écrire la contradiction est plus net que de laisser l'une gagner. Cas
+  `a28-rdv-age-et-tranche`.
+- « Un autre acte » avec le RDV : dans une tranche, « coche l'un ou l'autre » ; hors tranche, c'est une consultation,
+  et les règles habituelles s'appliquent ; tranche à préciser, « précise l'âge du patient »
+  (`hors-champ-rdv-tranche-a-preciser-autre-acte`) : sans elle, G et l'acte sortaient avec, la nuit ou le
+  dimanche, le « ? » de la MHP de P27 alors que G ne la portait plus (trois fautes des contrôles lourds, nées de la
+  première version de cette ronde).
+- Frottis ou ECG avec le RDV : « ? » « dans le cas où un besoin est identifié » ; la question `frottisDepistage` ne
+  se pose plus quand le RDV est dans une tranche (`rdvTranche` et `rdvConsultation` montent juste sous les actes).
+- Le § III des deux arrêtés (« Ces tarifs ne sont facturables que par les professionnels de santé mentionnés à
+  l'article … et ayant adhéré aux conventions nationales… ») est relevé et cité (tarif et ajout du RDV).
+- `couverture.md` : la ligne de V cite sa propre ligne ; STH et K « hors champ, à décider », HS par la carte ; la
+  règle des 4 mois (avant et après) et les exceptions au non-cumul de l'APC ; RDV gardé en `NGAP` (le type n'admet
+  que NGAP ou CCAM), dit dans sa remarque.
+- `controle-mensuel.md` § 5 : la NGAP au-delà de la page des tarifs, à la main ; `controle-sources.mjs` avertit
+  quand la page des tarifs du registre a plus de 90 jours (essai).
+- Oracle : les jeux tirés sont les mêmes (aucune question de plus) ; 6 résumés changent, tous avec `rdv` coché :
+  un jeu dont l'âge contredit la tranche (RDV + ECG devient « corrige l'un des deux ») et un jeu à tranche « autre »
+  avec d'autres actes (hors champ devient G + MEG + MHP, la cotation du même jeu sans `rdv`), à trois dates
+  chacun ; 86 empreintes changent par les textes du RDV et l'ordre de ses questions. Deux cas de chemin s'ajoutent
+  (`n-exclusion-g-jkhd001`, son négatif lisant maintenant `rdvTranche` ; `p-hors-champ-rdv-tranche-a-preciser-autre-acte`). 20 cas d'école nouveaux en tout (14 négatifs), 352 cas, 54 % de négatifs.
+
+**Ce qui reste au propriétaire.**
+
+1. Valider les 7 cas de `docs/cotations/validation-cas-complement.html` ; une fois validés, ils deviennent
+   `courant` avec `valideParMedecin.le`, et `COURANTS_MINIMUM` peut monter de 56 à 63.
+2. Trancher les deux lectures des majorations de la consultation ajoutée au RDV (lecture A : aucune ; lecture B :
+   la consultation garde les siennes), et dire si un RDV hors des tranches d'âge se cote bien en G.
+3. Décider, l'une après l'autre, des consultations « à ajouter » : CSO, CSE, ASE, CTE ; l'avis ponctuel de
+   consultant du généraliste (APC, APV : NGAP, article 18 B, « médecins spécialistes qualifiés en médecine générale
+   par l'Ordre des médecins, agissant à titre de consultants ») ; IKS ; et s'il veut un chantier IVG en ville.
+4. Fournir une nouvelle page des tarifs d'ameli au moins une fois par trimestre (`controle-mensuel.md`, § 3 ter).
+
+#### 9.iy, tâche 2b : les codes « à ajouter » de la couverture (14 décembre 2026)
+
+Les sept codes « à ajouter » de `couverture.md` : six entrent dans la base, IKS passe « hors champ, à décider ». Contenu
+nouveau du moyeu : six lignes au tableau (89), une entrée de « Ce qui a changé » (14 décembre 2026) ;
+`COTATIONS_LAST_UPDATED_ISO` = 2026-12-14. Sources relues dans le PDF de la NGAP du 16 novembre 2026 (article 18 B,
+p. 78-81 ; article 15.8, p. 54-56 ; article 15.9, p. 71), la page des tarifs (p. 3, 7-9) et la convention (article
+79-1, p. 127 : « L’avis ponctuel de consultant APC est revalorisé à 60 € »).
+
+- **APC, APV** (avis ponctuel de consultant, 60 €) : ouvert aux « médecins spécialistes qualifiés en médecine générale
+  par l’Ordre des médecins, agissant à titre de consultants, à la demande explicite du médecin traitant ». Un acte de
+  la liste, `avis-consultant`, et une question à part, `avisDemandeMt` (« non » par défaut), posée sous les actes :
+  `adresseParMt` (MCG), lue au-dessus des actes, se serait affichée sur des chemins qui ne la posaient pas (vérifié sur
+  les jeux de l'oracle). APC au cabinet, APV à domicile (premier patient ou patient suivant d'un établissement),
+  seulement pour le patient d'un autre médecin traitant ; son patient, un patient sans médecin traitant ou qui le
+  choisit : ⊘ ; patient d'un associé : non couvert. « ? » : les 4 mois avant et après, les conclusions écrites, pas de
+  soins continus, pas de soins protocolisés, la dérogation a). Majorations (MCG, MCU, nuit, dimanche, MD…) et
+  indemnités de déplacement (IK, ID) : deux lectures (« ne se cumulent pas avec ceux d'autres actes » : une majoration
+  n'est pas un acte, ou rien ne s'ajoute), non ajoutées (M12). Biopsie QZHA001 : à 50 % (« dans ce cas, l’acte
+  technique est tarifé à 50% de sa valeur »). ECG et frottis : non couverts (le 50 % vaut-il pour eux ?) ; autre acte :
+  non couvert (non-cumul, et la dérogation b) pour les actes nécessaires au diagnostic) ; téléconsultation : ⊘ (mémo).
+  La radiographie pulmonaire et l'ostéodensitométrie, exceptions d'autres spécialités, ne sont pas dans la liste.
+- **CSO, CSE, ASE, CTE** : consultations complexes (CCX, 47,50 €) et très complexe (CTE, CCE, 60 €), au cabinet, à
+  tarif opposable. CSO : médecin traitant (`relation` = `mt`), 3 à 12 ans inclus (question `enfant3a12`), deux par an
+  (« ? »). CSE : une par an et par médecin (« ? »), retour au médecin traitant (« ? »). ASE : à l'entrée du mineur.
+  CTE : une par enfant, formation spécifique pour le TND (« ? »), retour au médecin traitant (« ? »). Toutes : ⊘ G,
+  MEG, MCG, SNP, SHE ; adulte : ⊘ ; 16 à 25 ans : non ajoutée et « ? » (« enfant » sans borne d'âge, « mineur ») ;
+  domicile : non couvert ; téléconsultation : ⊘ ; garde régulée : non couvert (comme la CCP) ; avec un autre acte :
+  non couvert. Code prestation de la CSE : CCX (NGAP) ; le mémo de facturation écrit CCE : la NGAP l'emporte.
+- **IKS** : hors champ, à décider (une question du mode de déplacement à chaque visite avec IK) ; l'aide de `distanceAller` le dit (« le code à facturer est IKS »), sans question de plus.
+- **L'âge par défaut et la tranche du RDV** : `age` vaut `26-79` par défaut ; la tranche 18-25 choisie sans toucher
+  l'âge donnait « corrige l'un des deux ». La contradiction ne se dit plus qu'avec un âge qui ne peut pas être dans
+  une tranche (moins de 16 ans, 80 ans et plus) ou `16-25` avec une tranche de 45 ans et plus ; `26-79` avec 18-25 :
+  la tranche, plus précise, l'emporte (rien n'est ajouté par un défaut : la tranche est une réponse). Poser
+  `rdvTranche` avant `age` aurait déplacé l'âge sous les actes pour tous les patients. Cas `a28-rdv-age-et-tranche`
+  réécrit (6-15 ans et tranche 45-50), cas `a26-rdv-18-ans-age-par-defaut` ajouté.
+- **Les listes existantes** : les nouveaux actes entrent dans les listes d'actes des règles qui les énumèrent (sans le
+  patient, téléexpertises, garde régulée, ECG, suture et implant avec un autre acte, EPG et RDV avec un autre acte,
+  P27, « Précise la relation » pour CSO et l'avis ponctuel, « ? » de la SNP).
+- **Cas** : 20 cas d'école nouveaux (non courants), 12 négatifs, et `a28-rdv-age-et-tranche` réécrit ; 372 cas, 54 % de
+  négatifs (376 après la ronde 1). Feuille de validation : 15 cas (44 après la ronde 1). Cas de chemin : 18 de plus, rien de retiré ni de changé.
+- **Ronde 1 de relecture** (14 décembre 2026) :
+  - CSO : ⊘ ferme pour `autre-mt` et `sans-mt` ; pour `associe` (P3) et `choisit` (P2, « la date de signature du
+    formulaire », convention article 18-2) : « Non ajoutée : voir « À vérifier » » et un « ? » ; CSO ajoutée au « ? » du
+    remplaçant (P22).
+  - APC, APV : la MCG est un ⊘ ferme (article 2 bis, relevé `ameli-ngap-p-7-art-2-bis` : la majoration de coordination
+    des consultations du parcours qu'il liste ; article 18 B : pas de « prises en charge protocolisées (soins
+    itératifs) ») ; deux lectures gardées pour F, MN, MM, MCU, MEG, SNP, MD, IK… ; `avisDemandeMt` devient « à préciser »
+    par défaut (G et « ? »).
+  - CSE : le « ? » de la fréquence donne les deux lectures (une par an et par médecin, ou une par an pour l'enfant).
+  - ASE : « ? » « une, à l'entrée ».
+  - Les « non couvert » avec un autre acte (APC, CSO, CSE, ASE, CTE) ne valent plus que quand le code est dû ; sinon,
+    G et l'acte, ⊘ pour le code (APC + ECG pour son propre patient : G + DEQP003 ; CSO + ECG pour un adulte : G + DEQP003).
+  - Écart voulu avec la CCP : les paires avec les actes de la CCAM ne sont pas écrites (non couvert), dit dans
+    `couverture.md` ; MSH et MIC ne peuvent pas être sur une ligne avec les nouvelles consultations.
+  - IKS : rappel dans l'aide de `distanceAller` ; un « ? » sur chaque ligne d'IK aurait changé l'attendu de trois cas
+    courants déjà validés.
+  - Limite connue (relecture, M6) : le moteur ne distingue pas une réponse d'un défaut ; une contradiction entre l'âge
+    par défaut et une autre réponse ne peut donc pas être reconnue comme « l'âge n'a pas été donné ».
+  - Cas : 4 de plus (APC + ECG pour son patient, avis à préciser, CSO d'un associé, CSO d'un adulte avec ECG) ;
+    `a31-cso` (« ? » du remplaçant) et `a33-ase` (« ? » de l'entrée) ont un « ? » de plus. Feuille de validation : les
+    44 cas nouveaux des tâches 2 et 2b, rangés par code.
+  - Oracle : sur les jeux de l'oracle d'avant sans acte nouveau, aucune ligne ne change ; 90 jeux changent par le texte
+    du « ? » du remplaçant (CSO ajoutée). Avec un acte nouveau non dû, les jeux passent de « non couvert » à G et l'acte.
+- **Oracle** : sur les 2 385 jeux de l'oracle d'avant, ancienne et nouvelle base rendent la même sortie, sauf
+  `cas:a28-rdv-age-et-tranche` dans sa forme d'avant (âge par défaut, tranche 18-25 : RDV 30 € au lieu de « corrige »),
+  le changement voulu. Les jeux tirés changent (deux questions et cinq actes de plus).
+
+#### 9.iy, tâche 2c : les trois fautes anciennes des contrôles lourds (14 décembre 2026)
+
+Trois fautes que les contrôles lourds trouvaient sur la base d'avant le plan 3 (a9b5834 : même sortie, mêmes questions),
+atteintes par d'autres tirages quand la liste des questions a grandi. Chacune est épinglée sur son jeu exact dans un essai
+léger (`src/lib/cotations/test/fautes-lourdes.test.ts`, dans `npm run test:cotations`).
+
+- **spiroBpco affichée avant 26 ans** (ecrans tout, graine 2 ; avant, paires, graine 14). La cause est dans la base : les
+  règles P27 de la spirométrie lisent `un [spiroBpco = non, âge de moins de 26 ans]`, et celle de la MHP lit aussi le
+  secteur, posé plus bas ; tant que le secteur n'est pas répondu, la règle est indécise et le moteur affiche toute question
+  qu'elle lit (consigne-fiches.md, « L'ordre compte » : une telle règle se scinde par chemin). Les neuf règles
+  `hors-champ-p27-*-spirometrie` sont scindées : moins de 26 ans (sans spiroBpco), et `…-26-ans-et-plus` (âge, puis
+  spiroBpco). Même cotation partout ; spiroBpco ne s'affiche plus avant 26 ans, comme le dit la carte (question 28).
+- **La raison de la bande sans visite VG** (m12dom, graine 5). Les règles de la bande (`hors-champ-p27-{vrn,vrm,vrd,vrs,
+  mhp,mvr}-domicile*`, 26 règles : le geste vaut plus que VG seule et moins que VG et sa majoration) s'appliquaient quand
+  une VSP ou une VL due remplace la visite : la cotation sortait « non couvert » avec un texte sur VG. Une VSP ou une VL
+  due les écarte maintenant, et le geste suit les règles de la VSP et de la VL (« Pas une visite de référence : seul l'acte
+  le plus élevé ») : le jeu de la faute cote **VSP + MVR = 70 €** au lieu de « non couvert ». Pour ne pas lire
+  `vlContexte` hors de son chemin, chaque règle a une forme sans visite longue et une forme `…-visite-longue` ; celles des
+  quatre majorations de garde régulée sont retirées (une visite longue en garde régulée est déjà hors champ,
+  `hors-champ-garde-autre-consultation`, qui cache les questions du geste : ces formes étaient mortes).
+- **Le « ? » de MSH et MIC qui nomme la VSP sur la ligne** (paires, graine 12). Le texte relu : les consultations
+  complexes et très complexes « ne sont pas facturables avec une majoration complexe ou très complexe » (NGAP, 15.8 et
+  15.9), MSH et MIC (15.5) accompagnent une « consultation longue et complexe » sans être dans leurs listes ; le « ? »
+  porte sur MSH et MIC, et la VSP (consultation très complexe de 15.2.3) est due dans les deux lectures, comme VL, MPH et
+  CCP. Entrée de `LECTURES_RELUES` pour la règle, avec ces phrases ; rien ne change dans la base.
+- L'aide de `distanceAller` : à pied ou à ski, les kilomètres se comptent de même, mais « le code à facturer est IKS »,
+  que l'outil ne cote pas, et sa ligne d'IK ne vaut alors pas pour le médecin.
+- Oracle : sur les jeux de l'oracle d'avant, aucune ligne, aucun « Ne pas ajouter », aucun « ? » ni aucune question ne
+  change. Une seule ligne change, hors oracle : la VSP avec un geste articulaire et la MVR (le jeu de la faute m12dom).
+  Cas de chemin : la scission et les formes nouvelles (41 de plus, 3 négatifs retirés, devenus inutiles, 13 réécrits).
+
+#### 9.iy, tâche 3 : l'aide-mémoire « Les situations à repérer » (14 décembre 2026)
+
+Demande du propriétaire : « un endroit facile pour voir ce type de truc, hyper intuitif » (les cotations qu'on
+oublie pendant la consultation). En tête de l'assistant, sur le moyeu et sur les pages d'actes, une liste de
+situations dites avec les mots de la consultation, sans montant ; un appui pré-remplit l'assistant et amène à la
+question suivante ou au résultat. **Texte nouveau, à relire par le propriétaire** (`src/data/cotations/situations.ts`) :
+titre « Les situations à repérer », pli « Voir les {n} situations », et douze situations, dans cet ordre :
+
+1. « Sorti de l'hôpital il y a moins de deux mois » (coche « Consultation après une hospitalisation » ; amène à
+   « Sortie de l'hôpital il y a… ») ;
+2. « Adressé par le SAS ou le 15 » (ne coche rien ; amène à « Le patient t'est adressé par… ») ;
+3. « 80 ans et plus » (ne coche rien ; amène à l'âge ; hors de l'autocapture, voir plus bas) ;
+4. « Moins de 26 ans : contraception, santé sexuelle ou prévention » (coche la CCP ; amène à l'âge) ;
+5. « L'âge d'un rendez-vous prévention : 18-25, 45-50, 60-65 ou 70-75 ans » (coche le RDV ; amène à sa tranche) ;
+6. « Première fois médecin traitant d'un patient en ALD » (coche l'IMT ; amène à la relation) ;
+7. « Dossier MDPH ou APA » (coche le dossier ; amène à « Quel dossier ? ») ;
+8. « Un médecin traitant te demande un avis ponctuel » (coche l'avis ponctuel ; amène à la relation) ;
+9. « Enfant de 3 à 12 ans en risque avéré d’obésité » (coche la CSO et répond « oui » à « de 3 à 12 ans » ; amène à
+   l'âge). **Libellé changé à la relecture finale du plan 3** (14 décembre 2026 ; d'abord « Enfant de 3 à 12 ans en
+   surpoids ou obèse ») : les mots de la NGAP (art. 15.8, « en risque avéré d’obésité ») ; identifiant `cso` inchangé ;
+10. « Repérage d'un trouble du neuro-développement chez un enfant » (coche la CTE ; amène à l'âge) ;
+11. « Consultation annuelle de suivi d'un enfant autiste » (coche la CSE ; amène à l'âge) ;
+12. « Examen médical d'un futur coparent » (coche l'EPG ; amène au résultat).
+
+**Décision du propriétaire, en attente** : l'ASE (bilan à l'entrée d'un mineur dans la protection de l'enfance) n'est
+pas dans la liste, seulement pour tenir à douze entrées. L'EPG (futur coparent) et l'ASE sont toutes deux des
+consultations prévues plutôt qu'oubliées : le propriétaire peut échanger l'une contre l'autre (une ligne de
+`situations.ts`). L'ASE reste dans « Un autre acte ». L'adressage par le SAS et par le 15 ne font qu'une entrée.
+
+- **Règles** (`src/lib/cotations/situations.ts`, essai `situations.test.ts`) : une situation ne s'affiche que si ses
+  codes sont dans la base ; ses libellés passent `MOTS_INTERDITS` ; un appui garde les réponses du médecin, ajoute
+  l'acte sans rien décocher, ne pose jamais le lieu, le jour, l'heure, la garde, l'adresse, une urgence ni le
+  secteur ; à chaque date des périodes de la base, il donne une cotation ou une réponse à compléter, jamais un hors
+  champ. Sur une page d'acte, seules les situations qui vont avec son acte (choisies au build : cotation ou réponse
+  à compléter, et quelque chose de plus que la page) : 11 sur la page ECG et la page frottis, 9 sur la page de la
+  consultation longue et celle du dossier MDPH, 6 sur les deux pages de visite.
+- **Affichage** : au téléphone, un pli fermé (l'assistant descend de 68 px : première fiche à 293 px au lieu de 225
+  à 390 × 844, bannière à 704) ; à partir de 960 px, le titre et la grille ouverte (`::details-content`, sous
+  `@supports` ; sans lui, le pli reste). Boutons en grille à parts égales (1 à 4 colonnes), espacements de la loupe,
+  pas de jaune. Tout le texte est dans le HTML du build.
+- **Mesure** (ronde 1) : identifiants neutres, la valeur de l'acte ou un code, aucun mot clinique : `apres-hospit`,
+  `sas`, `age-80`, `ccp`, `rdv`, `imt`, `dossier`, `apc`, `cso`, `cte`, `cse`, `epg`. Séries : `data-ph` par
+  situation (`cotations_situation_<id>`, autocapture sans texte : racine `ph-sensitive`), `cotations_situations_pli`,
+  l'événement `cotations_situation` ({ situation: id }) à chaque appui, et `cotations_acte` ({ acte }) pour l'acte que
+  la situation coche, comme une case cochée à la main (la série des actes ne sous-compte pas). `age-80` porte
+  `ph-no-capture` (son appui dirait l'âge ; son événement ne porte que l'identifiant). **Corrigé à la relecture finale
+  du plan 3** : l'identifiant `age-80` dit lui-même l'âge ; une situation `sansMesure` n'émet plus aucun événement, ni
+  `cotations_situation` ni `cotations_acte` (`evenementsDeLaSituation`, `src/lib/cotations/situations.ts`, essayée ;
+  `age-80` ne coche d'ailleurs aucun acte). Son bouton restant `ph-no-capture`, l'appui sur `age-80` n'est plus
+  mesuré du tout : sa série `cotations_situation` s'arrête, aucune autre ne change.
+- **Laissé, à décider (relecture finale du plan 3)** : juste après un appui sur la CSO, l'âge est encore à sa valeur
+  par défaut (26-79 ans, que le moteur lit comme une réponse), et « Ne pas ajouter » dit « CSO : Réservée aux enfants
+  de 3 à 12 ans » ; l'appui amène le médecin à la question de l'âge (par conception), et la réponse règle la ligne.
+  Le même premier écran vaut pour `ccp` (« Réservée aux moins de 26 ans »), `cte` et `cse` (« Réservée aux
+  enfants »), `apres-hospit` (GL1, plus de 80 ans) et `imt` (relation). Une correction propre ne vise pas la seule
+  CSO : il faudrait que la présentation sache qu'une exclusion repose sur une question restée à son défaut et la
+  rende en « à compléter » ; ni le moteur ni `presenter` (qui ne voit pas les réponses) ne l'expriment aujourd'hui
+  sans toucher à la facturation. Non fait ; un appui ne fixe toujours pas l'âge.
+- **Ronde 1 de relecture** : les libellés perdaient leurs espaces (« 80 anset plus ») : texte et `.nb` posés à même le
+  bouton `flex` y faisaient des colonnes ; le libellé passe par `TexteNoue`, dans une seule enveloppe. `nouerUnites`
+  tient désormais une tranche (« 18-25 », « 70-75 ans ») sur une ligne, ici et dans les textes de la base. Un appui
+  remplace, pour les questions qu'il fixe, la réponse déjà donnée (« de 3 à 12 ans ») ; une réponse du médecin annule un
+  saut de focus encore en attente.
+- **Vérifié** : `npm run test:cotations` ; build et `verify-site.mjs` ; seules les sept pages des cotations et leur
+  feuille changent, feuille commune inchangée ; CLS 0 de 320 à 1 440 px (Chromium) ; loupe 0 écart (boutons et
+  pli mesurés) ; WebKitGTK de 320 à 1 600 px ; Lighthouse téléphone moyeu 90 à 97 sur une machine chargée (la version
+  d'avant la ronde 1, mesurée en alternance, 89 à 96 : même bruit), ECG 100. Mesures refaites sur le build de la
+  ronde 1 : chaque bouton rend son libellé, espaces comprises, chaque `.nb` d'une seule boîte, de 320 à 1 440 px.
+
+#### 9.iy, tâche 4 : la recherche rapide du moyeu (14 décembre 2026)
+
+Demande du propriétaire : « un moteur de recherche rapide ». En tête de l'assistant du moyeu, au-dessus des
+situations, un champ : un code (« MSH »), un mot (« sortie », « bilan prévention »), une situation (« SAS ») donnent
+en direct, dans cet ordre, les situations (tâche 3), les actes, puis les lignes du tableau (quatre au plus de chaque
+sorte). **Texte nouveau, à relire** : l'étiquette (lue des lecteurs d'écran) « Recherche rapide : un code, un acte ou
+une situation », l'indication « Un code ou un mot : MSH, sortie, SAS… », les étiquettes « Situation », « Acte » (une
+ligne du tableau montre son code), « Rien dans l'outil pour « {texte} ». » et les annonces « {n} résultats. »,
+« 1 résultat. », « Aucun résultat. ».
+
+- **Une seule façon de chercher** : la normalisation et la règle de « Un autre acte » sont sorties dans
+  `src/lib/cotations/recherche.ts` (sans accents ni casse, « œ » = « oe », chaque mot tapé commence un mot du
+  libellé, d'un synonyme ou d'un code) ; `chercherActes` et la recherche rapide les partagent. « Un autre acte » reste
+  dans la fiche des actes : c'est là qu'un acte se coche et se décoche, sur le moyeu comme sur les pages d'actes ; la
+  recherche rapide est l'entrée « où est… ? » de la page. Ni l'une ni l'autre ne porte de montant.
+- **Un appui** : une situation pré-remplit comme en tâche 3 (événement `cotations_situation`) ; un acte se coche
+  comme d'un appui sur sa case (`cotations_acte`) et amène à sa première question ; une ligne mène à son ancre
+  (`#code-…`), et le pli de son groupe s'ouvre seul (tâche 1). Le champ se vide.
+- **Clavier et lecteurs d'écran** : champ étiqueté en liste de choix (combobox, `aria-activedescendant`), flèches,
+  Entrée, Échap qui efface ; nombre de résultats annoncé poliment.
+- **Mesure** : `cotations_recherche_rapide` n'emporte que `{ resultats: n }` (après 1,2 s sans frappe), jamais le
+  texte tapé ; le bloc est `ph-no-capture` (ni le texte ni le résultat choisi par l'autocapture).
+- **Pas sur les pages d'actes** : l'assistant y est réglé pour un acte, et le tableau n'y est pas ; « Un autre
+  acte » y suffit.
+- **Données** : aucune de plus dans l'îlot ; les lignes du tableau se cherchent dans les codes de la base qu'il
+  porte déjà (code et libellé ; l'ancre se déduit du code). Poids, mesuré avant et après sur le build (gzip) :
+  îlot 96,1 → 97,2 Ko, îlot et ses modules 242,0 → 243,1 Ko, page 295,9 → 297,3 Ko (+1,4 Ko). Les chiffres de
+  CLAUDE.md (84 et 233 Ko) datent d'avant les codes de la tâche 2.
+- **Sans script** : le champ ne se montre pas (`scripting: none`), tableau et situations restent tels quels.
+- **Premier écran** (390 × 844, bannière affichée) : la première fiche descend de 60 px (293 → 353), bannière à 704.
+- **Vérifié** (build fini à 02:16:09 UTC le 14 décembre 2026, mesures et captures après) : `npm run test:cotations`
+  (dont `recherche.test.ts`) ; build et `verify-site.mjs` ; seules les sept pages des cotations et leurs morceaux
+  changent, feuille commune inchangée ; CLS 0 de 320 à 1 440 px, aucun débordement, liste ouverte comprise ; loupe
+  0 écart ; WebKitGTK de 320 à 1 440 px (saisie, Entrée) ; Lighthouse téléphone du moyeu en alternance avec 8ef187b :
+  avant 92, 92, 97, 97, 95 ; après 95, 98, 98, 96, 96 ; page ECG 100 des deux côtés.
+
+#### 9.iy, tâche 5 : les liens des articles vers les cotations (14 décembre 2026)
+
+Conception § 8 : quatre articles reçoivent chacun une phrase, avec un lien vers le moyeu `/outils/cotations`. Aucun
+n'est consacré à un seul acte : le moyeu sert mieux qu'une page d'acte. Ancre la même partout, « l’outil de
+cotations de médecine générale » (l'outil ne couvre que la médecine générale). Ni montant, ni promesse d'argent, ni
+mot de `MOTS_INTERDITS` ; les codes CR et VR seulement dans l'article de la PDSA, qui les nomme déjà.
+
+**Contenu modifié** (texte nouveau, verbatim ; le reste des articles est inchangé) :
+- `checklist-ultime-medecin-remplacant`, « 🩺 Pendant les consultations », à la fin de la ligne « 🧾 **Facturation
+  efficace** », après « … [le détail dans la checklist du jour J](/blog/checklist-premier-jour-remplacement). » :
+  « Pour un acte que tu ne sais pas coter, [l'outil de cotations de médecine générale](/outils/cotations) te donne
+  la cotation, le texte qui la fonde et ce qu'il ne faut pas ajouter. »
+- `pdsa-exoneration-gardes-regulees`, fin de « 3️⃣ Ce qui n'est PAS exonéré », un paragraphe après les deux
+  exemples (« → G + F → rien n'est exonéré au titre de la PDSA ») et avant « 4️⃣ Les conditions » : « Pour coter
+  l'acte de garde lui-même, majoration CR ou VR comprise, [l'outil de cotations de médecine
+  générale](/outils/cotations) te donne la ligne, le texte qui la fonde et ce qu'il ne faut pas ajouter. »
+- `maitrise-ton-logiciel-metier-en-30-min`, « 💳 Facturation rapide et sans erreur », à la fin de la ligne
+  « Repère rapidement les cases clés de la facturation (Urgences, ALD, Médecin traitant) et les cotations les plus
+  fréquentes. » : « Pour les autres, [l'outil de cotations de médecine générale](/outils/cotations) te donne la
+  cotation, avec le texte qui la fonde. »
+- `outils-numeriques-indispensables-cabinet`, à la fin du paragraphe « Pour la gestion de ton activité
+  (cotisations, impôts, licence de remplacement), retrouve [les outils gratuits d’Hippodoc](/outils). » (§ 9.il ; le
+  lien vers `/outils`, que `verify-site.mjs` exige, reste) : « Pour coter une consultation, [l'outil de cotations de
+  médecine générale](/outils/cotations) te donne la cotation, le texte qui la fonde et ce qu'il ne faut pas
+  ajouter. »
+
+**Dates** : `updatedDate` au 14 décembre 2026 sur les quatre articles, reportée dans `blog-meta.json` (`lastmod` du
+sitemap, `dateModified` du JSON-LD, « Mis à jour le » à l'écran). Une phrase nouvelle est un changement du texte, pas
+un lien posé sur des mots déjà là : la procédure `nouvel-article` (« Modifier un article déjà en ligne », « lien
+ajouté compris », précédent § 9.as) demande la date du jour. § 9.il avait laissé la date de
+`outils-numeriques-indispensables-cabinet` inchangée pour sa phrase vers `/outils` (règle plus ancienne de la
+ligne « Dates » du maillage de septembre) : les deux règles se contredisent encore, à trancher par le propriétaire ;
+ici, la procédure écrite.
+
+**Registre** : `articlesVoisins` de `cotations` (`src/data/outils.ts`) : `pdsa-exoneration-gardes-regulees`,
+`maitrise-ton-logiciel-metier-en-30-min`, `checklist-ultime-medecin-remplacant`, les trois qui parlent de
+cotation (requête « cotation médecine générale ») ; `outils-numeriques-indispensables-cabinet` parle des outils de
+soin, pas de la requête. Le champ n'est pas rendu : `/outils` ne change pas.
+
+**Relu, non changé** : l'explication de « Tous les outils » de l'en-tête (« La calculette fiscale, et ceux qui
+arrivent ») ne nomme pas les cotations, en ligne depuis le 13 décembre 2026 mais hors de la liste jusqu'à la tâche
+du menu (le 7 janvier 2027, après le bilan du 6) : à relire à cette tâche (cotations dans la liste, l'explication peut rester).
+Le `title`, la description, le chapô et la FAQ de `/outils`, et `llms.txt`, nomment déjà les cotations (plan 2).
+
+**Vérifié** : build (124 pages) et `verify-site.mjs` ; `npm run test:cotations` (458) ; seuls changent dans `dist/`
+les quatre articles (la phrase, `dateModified`, « Mis à jour le ») et quatre `lastmod` de `sitemap-0.xml`.
+
+#### 9.iy, tâche 6 : les fils d'Ariane des outils, le 20 décembre 2026 (14 décembre 2026)
+
+Décidé avant la première page `/outils/…` (CLAUDE.md, « Les outils gratuits ») : à la première page sous `/outils`,
+les outils existants passent au fil Accueil › Outils gratuits › outil. Les cotations sont en ligne depuis le
+13 décembre 2026 ; le propriétaire a fixé le changement une semaine après, **le 20 décembre 2026**. Codé dès
+maintenant, derrière la date de la construction : avant le 20, le build est identique ; la construction du 20 (tâche
+programmée, pull request d'une ligne au journal du chantier) le met en ligne.
+
+**La date** : `src/lib/date-du-rendu.ts` (nouveau) : `DATE_DU_RENDU` (date UTC de la construction, lue une fois),
+`estDateIso`, `dateDuRendu(env, maintenant)` et `depuis(date, aujourdhui = DATE_DU_RENDU)`. La garde des cotations
+(`src/lib/cotations/publication.ts`) réexporte `DATE_DU_RENDU` et `estDateIso` d'ici : une seule horloge pour tout le
+build (moyeu, pages d'actes, garde, fils, `verify-site.mjs`). `DATE_DU_RENDU=AAAA-MM-JJ` dans l'environnement force la
+date (essais ; ignoré quand `VERCEL_ENV` vaut `production` ; une date mal écrite arrête la construction) ; à passer
+au build et à `verify-site.mjs`. La tâche du menu (7 janvier 2027) s'en sert aussi.
+
+**Le fil** : `src/lib/fil-des-outils.ts` (nouveau) : `FIL_DES_OUTILS_LE = '2026-12-20'`, `filParLesOutils()`,
+`elementsDuFil()` (les `itemListElement`, « Outils gratuits » → `${SITE_URL}/outils` inséré après « Accueil » ;
+avant la date, la sortie d'avant, clé pour clé). Pages (41, celles des outils en ligne de `/outils`, hors cotations) :
+- `/simulateur`, `/guide-declarations`, `/guide-declarations/calculette` : `BreadcrumbList` seul (pas de fil à
+  l'écran) : Accueil › Outils gratuits › Simulateur ; … › Guide Déclarations ; … › Guide Déclarations › HippoCalc ;
+- `/guide-declarations/2042-c-pro`, `/dsfu-pamc`, `/medecin-remplacant` (`GuideSousPage.astro`) : écran et schéma,
+  Accueil › Outils gratuits › Guide Déclarations › page ;
+- `/licence-remplacement` et ses 33 fiches : écran et schéma, Accueil › Outils gratuits › Licence de remplacement
+  (› ville) ;
+- `/guide` : aucun fil, ni à l'écran ni dans le JSON-LD, jusqu'ici ; à partir du 20, un `BreadcrumbList` seul,
+  Accueil › Outils gratuits › Guide du remplaçant (le titre de la ligne de `/outils`), comme `/simulateur`. Pas de
+  fil ajouté à l'écran : ce serait un nouvel élément dans le premier écran de la page, que rien n'a décidé.
+Les maillons intermédiaires d'avant (« Guide Déclarations », « Licence de remplacement ») restent. Le lien
+« Outils gratuits » du fil à l'écran porte `data-ph="guide_declarations_fil_outils"` (pages du guide) ou
+`data-ph="licence_fil_outils"` (licence) : deux séries PostHog nouvelles, à partir du 20 (les cotations ont la leur,
+`cotations_fil_outils`). Texte nouveau à l'écran : « Outils gratuits » (le nom de la page `/outils`), sur 37 pages,
+à partir du 20.
+
+**Les pages du guide, au téléphone** (ronde 1) : le maillon de plus fait passer le fil à la ligne plus souvent, et
+les liens de `.gd-ariane` ont une cible de 44 px qui fait toute la hauteur de leur ligne : deux lignes de liens
+s'écartaient plus qu'une ligne de liens et une ligne de texte. À partir du 20 seulement, le fil reçoit la classe
+`gd-ariane-outils` (`src/styles/guide.css`) : comme `.li-fil` de la licence, la cible garde ses 44 px mais déborde de
+sa ligne (marge de −10 px en haut et en bas), et 10 px de remplissage en haut et en bas de la liste rendent à la
+première ligne sa hauteur d'avant ; la place avant le `<h1>` ne change pas. La feuille du guide (sortie par Vite en
+`QuestionCard.*.css`) change donc de nom dès aujourd'hui, avec ces deux règles de plus, sans effet avant le 20.
+Mesuré (Chromium et WebKitGTK 2.52, police Google Sans Flex chargée, `document.fonts.check` vrai ; 320, 360, 390 et
+1 280 px ; trois pages du guide et la fiche de Versailles-Saint-Quentin) : lignes du fil au même pas (24 et 23,5 px,
+6 px de blanc entre deux lignes de texte), première ligne à 12,5 px du haut de la liste comme avant, 31 px de la
+dernière ligne au titre (31,5 px quand le fil tient sur une ligne, comme avant), aucun texte qui en touche un autre,
+cibles de 44 px, aucun débordement. Avant, à 320 px : 33,5 px entre deux lignes. À 390 px, le fil des pages du guide
+passe sur deux lignes (le nom de la page à la ligne) ; à 320 px, sur trois. Quand deux lignes de liens se suivent
+(320 px ; la licence aussi à 360 px), leurs cibles de 44 px se recouvrent de 20 px, comme sur la licence depuis
+§ 9.ia : un appui entre deux lignes va au lien le plus proche du dessus ou du dessous.
+
+**Contrôle** : `verify-site.mjs`, « 4 unvicies » (messages « fil des outils : … ») : pages relevées d'après les
+outils en ligne de `/outils` (« 4 novodecies ») ; à partir de la date, un seul `BreadcrumbList` par page, positions
+1 à n, position 2 « Outils gratuits » → `https://www.hippodoc.fr/outils`, dernier maillon la page, fil à l'écran
+(s'il y en a un) qui commence par Accueil (/) puis Outils gratuits (/outils) ; avant la date, aucun maillon vers
+`/outils`, à l'écran comme dans le schéma. Les règles de § 9.in restent vérifiées sur toutes les pages. Essayé par
+mutation : le build du 20 vérifié sans la variable (78 refus), le build forcé au 20 sans le changement de fil
+vérifié avec la variable (78 refus), un fil à l'écran retiré sur une fiche (1 refus).
+
+**Date du build dans le contrôle** (ronde 1) : `verify-site.mjs` ne lit plus l'horloge du moment où il tourne mais la
+date du build, dans `dist/outils/cotations/index.html` (propriété `dateDuRendu` de l'îlot du moyeu ;
+`dateDuBuildDansLeHtml()` et `dateDuBuild()` de `src/lib/date-du-rendu.ts`, essayées) ; l'horloge, ou la variable,
+seulement si cette page manque (garde des cotations fermée). Cette date sert au fil des outils, à la garde de
+publication des cotations et aux tarifs du moyeu. Une variable `DATE_DU_RENDU` posée qui ne dit pas la date du build
+fait échouer le contrôle (essayé : build du 14 vérifié avec la variable au 20).
+
+**À la mise en ligne** : la date est celle d'UTC, le build du 20 se lance après 01:00, heure de Paris (02:00 pour être
+sûr) ; ne jamais promouvoir ni revenir à un déploiement construit avant le 20 (il porte le fil d'avant). La garde de
+production (variable ignorée quand `VERCEL_ENV` vaut `production`) suppose `VERCEL_ENV` exposé au build, ce que Vercel
+fait par défaut. Une seule horloge : hors production, `DATE_DU_RENDU` déplace aussi la publication des cotations et
+les dates qu'affichent leurs pages.
+
+**Preuves** (`scripts/comparer-builds.mjs`, nouveau : deux `dist/` comparés fichier par fichier ; `--sans=fil` retire
+des deux côtés le fil à l'écran et les `BreadcrumbList`, `--renommes` apparie une feuille dont seule l'empreinte du nom
+change ; angle mort dit dans son en-tête : un bloc retiré l'est en entier, son contenu se vérifie par « 4 unvicies ») :
+- build du 14 décembre contre le build de `efdbf17` (avant la tâche), `--renommes` : 1 484 fichiers ; une seule
+  différence, la feuille du guide renommée (`QuestionCard.CRm3NhKF.css` → `QuestionCard.CNk3qP3R.css`), dont le
+  contenu est celui d'avant plus les deux règles de `gd-ariane-outils` (vérifié : identique une fois ces deux règles
+  retirées) ; les quatre pages du guide qui la lient ne diffèrent que par ce nom ; rien d'autre ;
+- build forcé au 20 décembre contre un témoin construit au même jour forcé, le changement de fil reporté à 2099
+  (la date des cotations est la même des deux côtés), `--sans=fil --renommes` : **41 pages** changent, toutes des
+  pages d'outils, et rien d'autre qu'un fil d'Ariane (écran et `BreadcrumbList`) ; aucune feuille, aucun script,
+  aucun autre fichier.
+
+**Vérifié** : build (124 pages) et `verify-site.mjs` sans la variable (fil d'avant) et avec
+`DATE_DU_RENDU=2026-12-20` (nouveau fil) ; `npm run test:cotations` (466, dont 8 nouveaux :
+`src/lib/cotations/test/date-du-rendu.test.ts`, 12 après la ronde 1). `dist/` laissé construit sans la variable.
+
+#### 9.iy, tâche 7 : « Cotations » dans le menu et le pied, le 7 janvier 2027 (14 décembre 2026)
+
+**Date déplacée au 7 janvier 2027** (relecture finale du plan 3, 14 décembre 2026) : la tâche a d'abord été construite
+pour le 6 janvier, le jour du bilan du simulateur. Mais toute construction de production à partir de la date porte
+le menu (un autre commit fusionné le 6 au matin, un redéploiement), que le bilan ait été fait ou non, ou qu'il ait
+déclenché le repli : une condition ne tient que si la date est repoussée avant elle. D'où `MENU_COTATIONS_LE =
+'2027-01-07'` : le bilan le 6 ; s'il déclenche le repli, sa session fusionne une pull request d'une ligne qui
+repousse la date (par exemple à '2099-12-31', avec un commentaire), puis prévient le propriétaire ; le 7, une session
+à part met le menu en ligne (tâche 8). Les mesures et les preuves plus bas ont été faites avec la date au 6 (builds
+forcés au 6 janvier) ; le menu y est le même, seule la date qui l'ouvre change. Après le déplacement : build forcé au
+6 janvier, menu d'avant ; au 7, menu avec « Cotations » ; `verify-site.mjs` passe sur les deux ; le build du jour est
+identique à celui d'avant le déplacement.
+
+Conception § 8 : l'outil de cotations entre dans la liste « Outils gratuits » de l'en-tête, le tiroir et la colonne
+« Outils gratuits » du pied, le **7 janvier 2027**, le lendemain du bilan à 30 jours du simulateur. Codé dès maintenant
+derrière la date de la construction ; avant elle, l'en-tête et le pied ne changent pas.
+
+**⚠️ Condition de la mise en ligne** (le bilan, fait le 6 janvier ; s'il déclenche le repli, la date est repoussée avant le 7) :
+le bilan à 30 jours du simulateur, repli décidé en § 9.il (CLAUDE.md, « Un seul en-tête, un seul pied ») : si les
+clics vers /simulateur depuis les autres pages du site, sur ordinateur, sont tombés de 20 % ou plus avec les
+simulations sur ordinateur en baisse aussi, « Simulateur » reprend dans la barre la place de « Pour qui », et le
+propriétaire tranche avant d'ajouter une entrée à la liste ; `MENU_COTATIONS_LE` se repousse alors (une ligne). Le
+build se lance après 01:00, heure de Paris (date UTC) ; ne jamais revenir à un déploiement construit avant.
+
+**Code** : `src/lib/menu-outils.ts` (nouveau) : `MENU_COTATIONS_LE = '2027-01-07'` (d'abord '2027-01-06', voir plus haut), `menuAvecCotations()` (la date
+atteinte ET les cotations publiées, `cotationsIndexees()` : un lien du menu ne mène qu'à un outil en ligne),
+`MENU_AVEC_COTATIONS` (lu une fois par construction). `Header.astro` : l'entrée `COTATIONS` dans `outilsItems`, donc
+dans la liste et le tiroir ; `Footer.astro` : le lien dans la colonne « Outils gratuits ».
+
+**L'entrée** (texte nouveau, à l'écran à partir du 7 janvier) : titre « Cotations » (le titre de la ligne de
+`/outils`, que « 4 novodecies » exige en tête du titre du menu), explication « La cotation et ses textes, acte par
+acte » (40 signes, entre « Ton conseil de l'Ordre, fac par fac », 35, et « PDF offert : licence, contrat,
+cotisations », 42 ; ni montant, ni code, ni mot de `MOTS_INTERDITS`) ; au pied, « Cotations ».
+
+**Sa place : juste avant « Tous les outils »**, dans la liste, le tiroir et le pied. Raisons : les outils déjà là
+gardent leur rang, donc leurs clics restent comparables avant et après (le bilan du simulateur et des autres
+entrées se lit sur des séries continues, § 9.il) ; la liste n'est pas rangée par groupe de `/outils` (le simulateur,
+« Cotisations et impôts », est en tête, puis le guide des déclarations, puis deux « Contrats et démarches ») mais
+par ancienneté dans le menu après le simulateur ; et l'outil vise aussi les médecins installés, quand les entrées
+d'avant parlent d'abord aux remplaçants. Le pied passe à sept liens, la limite (« au-delà de sept liens, seulement
+les plus utilisés ») : aucun retrait.
+
+**Mesure** : trois séries nouvelles, du nom de leurs voisines : `landing_resource_cotations` (liste),
+`landing_mobile_resource_cotations` (tiroir, `phMobile`), `landing_footer_cotations` (pied). Aucune série existante
+ne change de nom ni de place relative. `verify-site.mjs` : `MESURE_ENTETE_PIED_AVANT` (la liste d'avant) et
+`MESURE_COTATIONS` (les trois repères, insérés devant ceux de « Tous les outils ») ; le choix se fait sur la date du
+BUILD lue dans dist/ et la publication des cotations. « 4 novodecies » refuse aussi une colonne « Outils gratuits »
+du pied de plus de sept liens.
+
+**« Tous les outils »** : son explication, « La calculette fiscale, et ceux qui arrivent », nomme ce que la liste ne
+montre pas. Après le 7 janvier, la liste montre les cotations, pas la calculette, et un outil reste en préparation
+(le contrat) : elle reste juste, inchangée.
+
+**Mesuré** (build forcé au 6 janvier, contre un témoin construit le même jour sans l'entrée ; Chromium et
+WebKitGTK 2.52 ; `/tarifs` ; 320 × 640, 360 × 740, 390 × 844, 600 × 960, 960 × 800, 1 024 × 768, 1 180 × 820 ; police
+chargée et bloquée, espacement de texte agrandi WCAG 1.4.12) :
+- liste (≥ 960 px) : six liens, titres alignés sur le mot « Outils » (à 0,1 px), aucun chevauchement, aucun texte
+  qui déborde, bas de la liste à 457 px (Chromium ; 451 WebKit) dans une fenêtre de 768 px ; avec l'espacement
+  agrandi, 615 px, l'explication des cotations sur deux lignes comme les autres ;
+- pied : sept liens, cibles de 44 px, aucun chevauchement ni débordement ; colonnes de 289 à 333 px de haut à
+  partir de 960 px (+ 44 px) ; pied de 887 à 931 px à 960 px, de 532 à 576 px à 1 180 px ; 1 205 à 1 249 px à 390 px ;
+- tiroir : aucune page qui déborde, aucun chevauchement, aucun texte coupé ; l'explication des cotations tient sur
+  une ligne à partir de 360 px, deux à 320 px (comme les autres) ;
+- **⚠️ le tiroir à 390 × 844 ne tient plus sans défiler** : place libre au bas du milieu + 11,2 px avant (Chromium ;
+  + 14 WebKit), − 49,8 px après (− 47 WebKit) : la ligne de 60 px et son filet. « Tous les outils » passe sous le
+  fondu, à moitié visible (capture `le06-tiroir-390x844-chargee-chromium.png`) ; le milieu défile et le fondu le
+  dit, comme déjà à 320 × 640 et 360 × 740. 600 × 960 tient (+ 66 px, + 127 avant). Avec l'espacement agrandi, le
+  tiroir défilait déjà (− 149 px à 390 × 844), il défile de 236 px.
+
+**Options proposées au propriétaire** (décidé le 14 décembre 2026 : l'option 4, plus bas) :
+1. accepter le défilement à 390 × 844 (le fondu le signale ; c'est déjà le cas sous 375 px) ;
+2. ôter les explications de la seconde feuille du tiroir (pas de la liste de l'ordinateur) : environ 19 px par ligne,
+   cinq lignes, + 45 px de place libre ; les titres seuls disent moins ;
+3. resserrer les lignes de la seconde feuille (60 → 52 px de haut, comme la première) : 40 px, encore − 10 px ;
+4. sortir une ligne du tiroir (« Guide du remplaçant » proposé ; le propriétaire a choisi la licence, la moins cliquée) : + 11 px, comme avant ;
+5. sortir « Cotations » du tiroir seulement (liste et pied l'ont) : rien ne change au téléphone.
+
+**Preuves** (`scripts/comparer-builds.mjs`, qui gagne `--sans=entete,pied` : `<header class="hd">` et
+`<footer class="ft">` retirés des deux côtés, et, pour chaque changement, les liens ajoutés ou retirés et l'ordre des
+autres) :
+- build du 14 décembre contre celui d'avant la tâche : identique, 1 483 fichiers, aucune différence ;
+- build forcé au 6 janvier 2027 contre un témoin au même jour forcé, `MENU_COTATIONS_LE` reporté à 2099 :
+  **122 pages** (toutes celles qui ont l'en-tête et le pied) changent, et seulement par eux ; l'en-tête gagne deux
+  liens (la liste et le tiroir, juste avant « Tous les outils »), le pied un (avant « Tous les outils ») ; les autres
+  liens sont les mêmes, dans le même ordre ; aucune feuille, aucun script, aucun autre fichier.
+
+**Vérifié** : build (124 pages) et `verify-site.mjs`, sans la variable (menu d'avant) et avec
+`DATE_DU_RENDU=2027-01-06` (menu avec les cotations ; aussi sans la variable sur ce build : la date se lit dans dist/) ;
+le témoin vérifié à la date du 6 janvier échoue (« la mesure diverge de MESURE_ENTETE_PIED au repère 10 ») ;
+`npm run test:cotations`.
+
+**Décision du propriétaire (14 décembre 2026) : la licence quitte le tiroir le même jour.** À partir du
+7 janvier 2027 (date déplacée, plus haut), quand « Cotations » entre, « Licence de remplacement » quitte le tiroir du téléphone seulement :
+elle reste dans la liste « Outils gratuits » de l'ordinateur, dans le pied et sur /outils. Raison : les clics dans le
+tiroir sur 30 jours (PostHog) : Blog environ 13, Guide du remplaçant 9, Guide des déclarations environ 9, Tous les
+outils 3, Licence de remplacement 1 ; une ligne pour une, et le tiroir tient de nouveau sans défiler (option 4
+plus haut, retenue ; les autres sont écartées).
+- Code : `horsTiroir: MENU_AVEC_COTATIONS` sur l'entrée de la licence dans `outilsItems` (`Header.astro`) ; le
+  tiroir tire sa seconde feuille de `outilsItems` sans le simulateur ni les liens `horsTiroir`. Aucune liste
+  recopiée à la main ; avant la date, rien ne change.
+- Séries : `landing_mobile_resource_licence-remplacement` s'arrête le 7 janvier 2027 (aucun nom changé ; elle
+  reprendrait si la licence revenait au tiroir) ; `landing_resource_licence-remplacement` (liste de l'ordinateur) et
+  `landing_footer_licence-remplacement` continuent ; `landing_resource_cotations`, `landing_mobile_resource_cotations`
+  et `landing_footer_cotations` commencent. Le bouton « Outils gratuits » garde `is-current` sur les pages de la
+  licence (elle est dans la liste).
+- Contrôle : `verify-site.mjs` retire, après la date, le repère du tiroir de la licence de `MESURE_ENTETE_PIED`
+  (`HORS_TIROIR`) ; « 4 novodecies » vérifie que la seconde feuille du tiroir est la liste de l'ordinateur sans le
+  simulateur (et sans la licence après la date), que la licence reste dans la liste, et que le bouton « Outils
+  gratuits » porte `is-current` sur une fiche de la licence. Essayé : le build du 6 janvier construit sans la
+  décision échoue (« repère 24 », et le tiroir qui mène encore à la licence).
+- Mesuré (build forcé au 6 janvier ; Chromium et WebKitGTK 2.52 ; police chargée et bloquée) : tiroir à
+  **390 × 844 : + 11,2 px** de place libre (Chromium), **+ 14 px** (WebKit), sans défiler, comme avant la tâche ;
+  600 × 960 : + 127 px (+ 148 WebKit) ; 768 × 1 024 : + 191 px (+ 212) ; 959 × 800 (fenêtre basse) : − 33 px
+  (− 12 à − 30 WebKit), comme avant la tâche ; 320 × 640 et 360 × 740 défilent comme avant (− 264 et − 128 px).
+  Avec l'espacement agrandi, comme avant la tâche (− 149 px à 390 × 844). Liste de l'ordinateur : six liens, la
+  licence comprise ; pied : sept liens. Aucun chevauchement, aucun texte coupé, aucune page qui déborde.
+- Preuves (`scripts/comparer-builds.mjs`) : build du 14 décembre identique à celui d'avant la décision
+  (1 483 fichiers) ; build forcé au 6 janvier contre le même témoin (`MENU_COTATIONS_LE` reporté à 2099) : 122 pages,
+  seuls l'en-tête et le pied changent ; l'en-tête 25 → 26 liens (+ Cotations dans la liste et le tiroir, − la
+  licence du tiroir), le pied 23 → 24 (+ Cotations) ; les autres liens dans le même ordre. Ce que la comparaison
+  des liens ne montre pas : à partir de la date, sur le moyeu `/outils/cotations`, les entrées « Cotations » de la
+  liste et du tiroir portent `aria-current="page"` ; le bouton « Outils gratuits » y était déjà `is-current`, par
+  « Tous les outils » (/outils et ses sous-pages).
+
+#### 9.iy, tâche 8 : les mises en ligne programmées (14 décembre 2026)
+
+Le site ne change qu'à sa construction (tâches 6 et 7, « Changements datés » de CLAUDE.md) : deux sessions
+programmées de ce projet lancent les deux mises en ligne datées. Le propriétaire a donné son accord à ces mises en
+ligne datées le 13 décembre 2026. Toutes deux exigent que la pull request du plan 3 soit fusionnée sur `main`
+d'abord ; sinon, elles s'arrêtent et le disent au propriétaire, sans rien changer.
+
+**Le journal** : `docs/cotations/journal.md`, créé le 14 décembre 2026 (titre et une première ligne). Une session
+programmée n'y fait qu'ajouter une ligne datée, sur sa branche : c'est le changement d'une ligne qui déclenche la
+construction du jour (la date de construction, UTC, est alors atteinte : lancer après 01:00, heure de Paris).
+
+**Le 20 décembre 2026, 09:07 heure de Paris : les fils d'Ariane** (tâche 6).
+1. Vérifier que le code du plan 3 est sur `main` (`src/lib/fil-des-outils.ts`, `FIL_DES_OUTILS_LE = '2026-12-20'`) ;
+   sinon, s'arrêter et prévenir le propriétaire.
+2. Sur une branche, ajouter au journal une ligne datée du jour (« 2026-12-20 : mise en ligne des fils d'Ariane des
+   outils ») ; créer le fichier s'il manque.
+3. `npm run build` puis `node scripts/verify-site.mjs` (« Date du build : 2026-12-20 », « Fils des outils : 41 pages
+   … Accueil › Outils gratuits › outil »).
+4. Pull request « Cotations : mise en ligne du 20 décembre (fils d'Ariane) » ; la fusionner après l'aperçu Vercel.
+5. En production : position 2 du `BreadcrumbList` = « Outils gratuits » → `https://www.hippodoc.fr/outils` sur les
+   pages des outils (simulateur, guide des déclarations et ses pages, calculette, licence et ses fiches, guide) ;
+   aucune autre page changée (comparaison avec le build de la veille, `scripts/comparer-builds.mjs --sans=fil`).
+6. Rendre compte au propriétaire.
+
+**Le 6 janvier 2027, 09:17 heure de Paris : le bilan** (tâche programmée existante du « bilan à 30 jours »).
+Le bilan du simulateur (§ 9.il, CLAUDE.md « Un seul en-tête, un seul pied »). Rien ne se met en ligne ce jour-là
+(`MENU_COTATIONS_LE = '2027-01-07'`). Si le repli se déclenche : fusionner d'abord une pull request d'une ligne qui
+repousse `MENU_COTATIONS_LE` (par exemple à '2099-12-31', avec un commentaire qui renvoie au bilan), pour qu'aucune
+construction du 7 ne porte le menu, puis prévenir le propriétaire, qui tranche.
+
+**Le 7 janvier 2027, 09:13 heure de Paris : le menu** (tâche 7), par une session programmée à part.
+1. Vérifier que le code du plan 3 est sur `main` et que `MENU_COTATIONS_LE` vaut toujours '2027-01-07' (pas repoussée
+   par le bilan) ; sinon, s'arrêter et prévenir le propriétaire.
+2. Une ligne au journal (« 2027-01-07 : mise en ligne du menu »), build et `verify-site.mjs` (« cotations dans le
+   menu »), pull request « Cotations : mise en ligne du 7 janvier (menu) », fusion après l'aperçu Vercel.
+3. En production : « Cotations » avant « Tous les outils » dans la liste de l'ordinateur et dans le tiroir ;
+   « Licence de remplacement » hors du tiroir (toujours dans la liste de l'ordinateur) ; sept liens dans la colonne
+   « Outils gratuits » du pied ; seuls l'en-tête et le pied changent (`--sans=entete,pied`).
+4. Rendre compte au propriétaire.
+
+⚠️ Une date de `depuis()` vaut pour toute construction de production de ce jour-là ou après, quelle qu'en soit la
+cause : une condition à remplir avant la mise en ligne ne tient que si la date est repoussée avant elle.
+
+#### 9.iy, retouche du 14 décembre 2026 : « Ce qui a changé »
+
+Demande du propriétaire (la feuille se lisait comme un journal de développement : « Six codes ajoutés », « Première
+version », « Journal officiel relu : rien de nouveau »). Sur le moyeu `/outils/cotations`, feuille ciel :
+- **Contenu modifié** : le titre « Ce qui a changé » devient une ligne, « Base vérifiée le <date> sur le Journal
+  officiel, la NGAP et la CCAM » (date = `verifieLe` de la base en clair par `dateEnClair`, jamais l'horloge ;
+  `id="changements"` gardé ; fondue dans « Comment on vérifie » à la ronde 1, plus bas) ;
+- l'historique passe dessous, dans un `<details>` natif fermé, « Voir l'historique » (texte nouveau ;
+  `data-ph="cotations_historique"`, nouvelle série) ; son texte reste dans le HTML ; ce n'est plus une section à
+  titre ; il est hors de l'élément des plis de la FAQ (`.co-faq`, contrôle « 4 septies » : passe) ;
+- l'historique ne garde que les changements qui touchent la facturation (`CHANGEMENTS`) : les contrôles mensuels
+  sans nouvelle (`baseAJour: true`) n'y entrent plus, ils n'avancent que la date de la ligne ; `texteDuControle`
+  retiré, `journalDesChangements` ne prend plus les contrôles ;
+- **Contenu modifié** : l'entrée « Première version : NGAP et CCAM en vigueur au 1er janvier 2026. » (13 décembre
+  2026) devient « Point de départ : les tarifs de la NGAP et de la CCAM en vigueur à cette date. », datée du
+  1er janvier 2026 (la date dont parle la phrase) ; les deux entrées « codes ajoutés » restent mot pour mot ;
+- « Comment on vérifie » et « Relu par » : inchangés ; l'avertissement de `verify-site.mjs` sur un tarif plus récent
+  que la page nomme désormais l'historique (« Voir l'historique », `CHANGEMENTS`).
+Habillage : `co-verifiee`, `co-historique` (`src/styles/cotations.css`), pas de jaune ; la liste ouverte dans une
+fiche blanche. `COTATIONS_LAST_UPDATED_ISO` : déjà au 14 décembre 2026, la date de ce changement.
+
+**Vérifié** : seules changent les pages des cotations (comparaison avec le build de `69d3620`, `--renommes` : le
+moyeu, et la feuille des cotations renommée `lien.*.css` sur les sept pages qui la lient ; feuille commune
+inchangée) ; loupe de mise en page 0 écart de 320 à 1 440 px, historique fermé et ouvert ; CLS 0 de 320 à 1 440 px
+dans Chromium (chargement, défilement, ouverture et fermeture) ; WebKitGTK 2.52, 320 à 1 440 px : positions stables
+au chargement, rien ne se chevauche ni ne déborde, police chargée (WebKit n'a pas l'API des décalages de mise en
+page) ; `npm run test:cotations`, build et `verify-site.mjs`. Captures avant et après, à 390 et 1 280 px (historique
+fermé et ouvert) : `docs/cotations/apercu/ce-qui-a-change-*.png`.
+
+**Ronde 1** (même jour, après les captures) : à 1 280 px, la colonne de gauche ne portait plus que deux lignes à côté
+d'un « Comment on vérifie » haut (un grand vide dessous), et « Base vérifiée le 14 décembre 2026 » s'y lisait deux
+fois. La colonne de gauche est retirée : la feuille ciel n'a plus qu'une colonne, « Comment on vérifie », à 44rem (la
+largeur du chapô du tableau). **Contenu modifié** : sa phrase « Base vérifiée le <date>. Le Journal officiel est relu
+chaque mois ; dernier contrôle : … » devient « Base vérifiée le <date> sur le Journal officiel, la NGAP et la CCAM. Le
+Journal officiel est relu chaque mois ; dernier contrôle : textes parus jusqu’au <date>. » (mêmes sources : `verifieLe`
+et le dernier contrôle du journal), avec `id="changements"` ; le pli « Voir l'historique » (même `data-ph`, même
+contenu) est juste dessous, toujours hors des plis de la FAQ. Mesuré de nouveau : CLS 0 de 320 à 1 440 px (Chromium),
+loupe 0 écart (pli fermé et ouvert), WebKitGTK stable, sans chevauchement ni débordement ; seules les pages des
+cotations changent contre `69d3620` ; captures « après » refaites.
+
+#### 9.iy, actes ajoutés d'après les plaquettes de MG France (14 décembre 2026)
+
+Le propriétaire a apporté les plaquettes « Cotation pratique du spécialiste en médecine générale » de MG France, métropole
+et DROM, tarifs « au 1er janvier 2026 » (https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires). Rangées au
+registre au rang 4 (`mgfrance-plaquette-metropole-2026`, `mgfrance-plaquette-drom-2026`, fichiers dans
+`outils/cotations/sources/documents/`, empreintes au registre), elles ont servi de liste de contrôle : chaque code de la
+plaquette de métropole absent de la base a un verdict dans `couverture.md` (« Les plaquettes de MG France »). Aucune valeur
+n'en vient : libellés et tarifs S1 et S2 relevés dans la CCAM version 85 (`ameli-ccam-complete`), datés par l'annexe 24
+(colonne « au 01/07/25 », P16), cumuls par le livre III de la CCAM et l'article 11 A de la NGAP. Rapport détaillé pour le
+relecteur de la facturation : `actes-mgf-rapport.md` (scratchpad de la session).
+
+- **Vingt actes de la CCAM** (fiche `actes-du-cabinet.json`, six actes cochables et cinq questions de geste) : bouchons
+  d'oreille `CAGD001`, `CAGD002` ; infiltration du canal carpien `AHLB006` ; tests d'évaluation `ALQP003`, `ALQP006` ;
+  dépistage de la surdité avant 3 ans `CDRP002`, vision binoculaire `BLQP010` ; contentions, attelles, réductions
+  `MADP001`, `MEEP002`, `MFEP001`, `MZMP001`, `MGMP001`, `NFMP001`, `NFMP002`, `NGMP001`, `NGMP002` ; panaris
+  `MJPA010`, thrombose hémorroïdaire `EGFA007`, corps étranger `QAGA003`, tamponnement nasal `GABD002`. Aucun n'a de
+  dérogation de cumul (livre III, article III-3 A, points 1 à 13) : face à la consultation, seul l'acte le plus élevé,
+  comparé à G seule (P27) ; CAGD002 l'emporte en secteur 1 et perd en secteur 2. Le modificateur M sur les quatre qui
+  l'admettent et l'emportent (MADP001, MEEP002, MZMP001, NFMP001) ; NGMP001 et GABD002 en urgence : deux lectures, non
+  couvert (comme I42). MCU : l'acte de plus de 45 € l'emporte (« ? » P27), de 30 à 45 € non couvert.
+- **Contexte couvert, et pourquoi si étroit** : au cabinet, du lundi au samedi midi de 8 h à 20 h, adressé par personne,
+  sans autre acte coché. Ailleurs, non couvert, et la raison le dit : à domicile (ID et IK), en téléconsultation, sans le
+  patient, la nuit, le week-end ou un jour férié (majorations et modificateurs F, P, S, U), adressé par le SAS ou le 15,
+  avec un autre acte (paires non écrites). Élargir se fera acte par acte, comme pour la suture (P27, I52).
+- **Conditions des textes** : ALQP003 et ALQP006, « Selon les recommandations de la HAS en vigueur » et, depuis la ronde 1, « diagnostic initial, éventuel examen annuel de contrôle » (« ? ») ; MADP001,
+  MZMP001, MGMP001, NFMP002, NGMP002, « l'immobilisation provisoire préalable à un traitement sanglant ne peut pas être
+  facturée » (« ? ») ; CDRP002 « avant l'âge de 3 ans » (⊘ au-delà de 5 ans) ; MFEP001 « Indication : pronation
+  douloureuse chez l'enfant » (⊘ à partir de 26 ans, non couvert de 16 à 25 ans).
+- **CDRP002 et BLQP010 dans la même séance** (carte, P13 bis) : d'abord deux lectures (la vision « Non ajoutée ») ; tranché à
+  la ronde 1 (plus bas) : les deux actes associés, sans la consultation.
+- **Correction d'une ligne existante : YYYY490**, « Supplément pour électrocardiographie réalisée au domicile du patient »
+  (9,60 €, en sus et à plein tarif, « en dehors de tout établissement de soins »). La plaquette l'écrit avec VG + MD +
+  DEQP003 ; la base ne l'avait pas. Question `ecgDomicile` : chez le patient, le supplément ; en établissement pour
+  personnes âgées, deux lectures (non ajouté, « ? ») ; à préciser (défaut), rien de plus et un « ? ». Cas B13 : un « ? »
+  de plus ; deux cas nouveaux.
+- **Non ajoutés** : K9 et K16 (brûlures) à fournir par le propriétaire (aucun document de rang 1 à 3 n'écrit leur
+  montant) ; échographies (ZCQM008, GFQM001, ZCQM003, JAQM003, JDQM001, QZQM001, PBQM002, JNQM001) et polygraphie
+  (GLQP007), hors champ à décider (appareil, formation, compte rendu ; règles d'association propres) ; CERP002
+  (rééducation vestibulaire), QZFA036 avec FSD, YYYY010, les modificateurs P, S, U, F, le certificat de décès : hors champ
+  à décider.
+- **Plaie superficielle de la main (audit d'usage)** : reste non couverte (modificateur R, +50 %, que le moteur ne porte
+  pas : il ne connaît que des montants écrits) ; la raison dit maintenant les codes selon la longueur et R.
+- **Recherche** : synonymes (cérumen, test cognitif, MMS, Hamilton, dépression, surdité, vision, Lang, contention,
+  attelle, entorse, panaris, épistaxis…). **Moyeu** : 21 lignes au tableau (110), une entrée de « Ce qui a changé ».
+- **Cas** : 38 cas d'école (famille K, `k-actes-du-cabinet.json`), 19 négatifs, et 2 cas de B13 ; 416 cas, 54 % de
+  négatifs ; aucun courant (la garde de publication n'en dépend pas). Feuille de validation : 41 cas de plus (85).
+  Cas de chemin : 28 nouveaux, 1 retiré (`n-hors-champ-p27-mcu-spirometrie`, désormais exercée par un cas d'école).
+- **Oracle** : les jeux de l'oracle d'avant (2 518, tirés avec l'ancienne base), rejoués sur l'ancienne et la nouvelle
+  base : 4 diffèrent, tous voulus. B13 (un « ? » de plus : où l'ECG a été fait) ; B22 et un cas de chemin à domicile avec
+  l'ECG (la question `ecgDomicile` s'affiche, même résultat) ; I41 (le texte de la raison). Les empreintes de l'oracle
+  changent toutes : les réponses effectives portent les défauts des six questions nouvelles ; les jeux tirés changent
+  (six actes de plus).
+- **Poids** : `moteur.json` 90 Ko en gzip (82 Ko avant ; plafond 100 Ko).
+- **Ronde 1 de relecture (facturation et code, 14 décembre 2026)** :
+  - CDRP002 « avant l'âge de 3 ans » : la tranche `0-5` ne le dit pas ; question `surditeMoins3Ans` (« Moins de 3 ans ? »,
+    « à préciser » par défaut), posée pour la surdité et « les deux » avant 6 ans. Oui : CDRP002 ; non : ⊘ CDRP002, la
+    consultation ; à préciser : la consultation et un « ? ». Libellé de « les deux » : « (surdité : avant 3 ans) ».
+  - CDRP002 + BLQP010 : lecture A, décision du contrôleur à confirmer par le propriétaire. CDRP002 (code 1) + BLQP010 à
+    50 % (code 2), sans consultation : 63,41 € (S1), 54,34 € (S2 : 41,33 + 13,01, BLQP010 à 26,02 € dans les deux grilles,
+    V85 l. 2030, A24 p. 29 ; pas d'arrondi). Carte P13 bis.
+  - ALQP003, ALQP006 : la fréquence est écrite en tête de la subdivision 01.01.13 (« Facturation : diagnostic initial, éventuel
+    examen annuel de contrôle », V85 l. 439) : dans le « ? » et au tableau. (Le rapport et la carte disaient à tort qu'aucun
+    texte d'ameli ne la donnait.)
+  - Contentions et attelles (MZMP001, MGMP001, NFMP001, NFMP002, NGMP001, NGMP002) : « ? » « pas pour l'immobilisation initiale
+    d'une fracture » (13.05.01, 14.05.01, V85 l. 24340, l. 26592) ; « hors fracture » dans les options et au tableau. Les codes
+    d'immobilisation initiale de fracture (MZMP004, NZMP014…) : à décider (`couverture.md`).
+  - Essai de poids `poids.test.ts` (dans `npm run test:cotations`) : échoue au-delà de 100 000 octets en gzip -9, avertit
+    au-delà de 95 000 (90 721 aujourd'hui) : compacter `moteur.json` avant le prochain lot.
+  - YYYY490 cite l'en-tête 19.02 (V85 l. 30598 : « ne peuvent pas être codés isolément ») ; le « ? » de l'EHPAD donne
+    l'argument (un EHPAD est un établissement social et médico-social, pas un établissement de santé), deux lectures gardées.
+  - Synonymes « enfant » et « poignet » retirés ; tableau : AHLB006 « pas dans les dérogations de cumul » ; carte : l'inclusion du
+    cérumen dans l'audiométrie (03.01.01.01) et l'exclusion du corps étranger au cours d'un parage (16.03.04), pour de futures
+    paires.
+  - Cas : 4 de plus (surdité à 4 ans, âge à préciser, les deux à 4 ans, les deux en S2) ; k10 réécrit ; 420 cas.
+  - Ronde 2 : en S2 avec la MCU, « les deux » suit K14 (la paire, 54,34 €, dépasse G + MCU, 45 €) : G et MCU ⊘, « ? » P27 ;
+    seule la surdité sans la vision reste non couverte en S2 avec la MCU. Tableau : CDRP002 et BLQP010 citent le livre III,
+    p. 22 et p. 25. Deux cas de plus (« les deux » à préciser ; « les deux » en S2 avec la MCU) : 422 cas.
+  - Rejeu des jeux de l'oracle de la ronde 0 sur la base de la ronde 1 : 17 diffèrent, tous voulus (chemins de CDRP002 sans
+    la réponse nouvelle, « ? » de la fracture, textes des « ? » des tests et de l'EHPAD).
+- **Faute ancienne révélée par les contrôles lourds** (les tirages ont changé avec les actes nouveaux) : retrait d'implant avec
+  la CCP cochée pour un patient de 26 ans et plus (CCP non due), patient adressé sous 4 jours (MCU) : QZGA002 seul
+  (41,80 €) alors que G + MCU (45,00 €) le dépasse. Les cinq règles `hors-champ-p27-*-implant` n'écartaient la CCP que
+  cochée ; elles l'écartent maintenant quand elle est due (moins de 26 ans) : le cas sort non couvert, comme sans la CCP.
+  La même forme (« acte coché » au lieu d'« acte dû ») reste dans d'autres listes (CSO, CSE, ASE, CTE, avis ponctuel) ;
+  aucune faute trouvée là par les contrôles.
+
+#### 9.iy, l'assistant en consultation (14 décembre 2026)
+
+Le propriétaire, médecin généraliste : « il faut surtout que tu te mettes à la place du jeune médecin dans son cabinet ou
+en remplacement, qui doit avoir un outil intuitif qui lui permette de penser rapidement à telle ou telle cotation, sans
+avoir à lire toute notre page à chaque fois devant le patient. » Cible : une cotation en 10 à 20 secondes au téléphone,
+sans lire la page. Point de départ : l'audit d'usage fait sur la production le 14 décembre 2026 (huit scénarios, au
+téléphone et à l'ordinateur ; rapport et captures dans le scratchpad de la session, `ux/rapport.md`). Ses huit
+changements, puis R9 et R10, sont faits ; le texte du moyeu et des pages d'actes (hors de l'îlot) ne change pas, octet
+pour octet, sauf l'attribut `data-cotations-exemple` de l'exemple « hors du dépistage » de `/outils/cotations/frottis`
+(il porte maintenant `frottisDepistage=non`, voir plus bas). Rien ne change hors des pages des cotations ; la feuille
+commune garde son nom (`comparer-builds.mjs` : 11 différences, toutes sous `/outils/cotations` ou dans l'îlot).
+
+- **R1, la ligne du contexte** (`Contexte.tsx`, `src/lib/cotations/consultation.ts`). La date, le territoire, le jour et
+  l'heure tiennent dans une ligne : « Aujourd'hui · en semaine · 8 h-19 h · métropole », et « Modifier » (un vrai
+  bouton, `aria-expanded`, le focus dans le panneau) ouvre leurs quatre questions. Le panneau s'ouvre seul si l'une
+  d'elles manque (la date effacée). Une réponse qui n'est pas le défaut (un lien reçu, une nuit, un dimanche) est à la
+  couleur de marque dans la ligne. Les suggestions de l'horloge restent des suggestions : une pastille au trait
+  (« Dimanche ? », « 21 h-minuit ? ») que le médecin touche ; rien n'est répondu sans cet appui (le liseré et la clé
+  restent sur les options, panneau ouvert). La seconde rangée a une hauteur fixe : la pastille s'y ajoute au montage, le
+  texte cède la place ; deux pastilles tiennent à 320 px. Au téléphone, l'âge passe de 1 529 à 1 013 px, la relation
+  de 1 749 à 1 233 px, les actes de 2 177 à 1 635 px.
+- **R2, le secteur** : en tête, sous la ligne, « Ton secteur : 1 ou OPTAM / 2 sans OPTAM » (le libellé entier de la base
+  pour les lecteurs d'écran), retenu sur l'appareil (`SECTEUR_RETENU`), défaut S2 inchangé ; la question ne paraît plus
+  sous les actes. Le résultat dit toujours le secteur de ses montants, sous son titre : « Secteur 2 sans OPTAM · tarif
+  opposable » ou « Secteur 1, ou secteur 2 avec OPTAM ».
+- **R3, la barre du téléphone** : elle reste tant que le total (ou la phrase de l'état) n'est pas entier à l'écran, sous
+  l'en-tête et au-dessus d'elle (`[data-co-repere]`, `IntersectionObserver` à seuil 1) ; à la première visite, elle
+  passe au-dessus de la bannière cookies (`--co-banniere`, la hauteur de la bannière lue par l'îlot) au lieu de se
+  cacher. Mesuré : barre de 635 à 691 px, bannière à 704 px.
+- **R4, la recherche rapide** (`recherche.ts`, une seule recherche) : « ecg », « EKG » trouvent l'ECG ; les mots du
+  contexte (`MOTS_DES_QUESTIONS` de `synonymes.ts` : domicile, téléconsultation, TC, dimanche, férié, nuit, garde,
+  PDSA, SAS, 15, âge, médecin traitant, C2S, secteur, OPTAM, montagne, km…) et les codes du contexte (VG, TCG, MD, MN,
+  MM, F, CRN, CRD, SNP, MRT, MOP, MCG, IK…) mènent à LA QUESTION (focus, le panneau ouvert s'il le faut), jamais à une
+  réponse ; une question qui ne se pose pas encore mène à sa question de repli (« garde » : « Quel jour ? », et le
+  résultat le dit) ; la C2S, qui ne se pose qu'après une hospitalisation en secteur 2, ne mène nulle part et la
+  recherche le dit (« … : la question paraît seulement quand elle change la cotation »). Aucun acte de vaccination dans
+  la base : « vaccin » ne trouve rien, et le message reste « Rien dans l'outil pour « vaccin » ». Ordre : situations,
+  actes, questions, puis en dernier les lignes du tableau : la page ne descend au tableau (2 400 px) que si le médecin
+  choisit une ligne. Les actes du 14 décembre (bouchon, cérumen, canal carpien, attelle, panaris, MMS, surdité) se
+  trouvent (essai).
+- **R5, « Patient suivant »** (décision du 14 décembre 2026, après une première version qui allait toujours à « Le
+  patient ») : la page va à la PREMIÈRE question qu'il a effacée dans « La consultation », dans l'ordre de la page
+  (l'adresse du SAS ; `premiereEffaceeDuContexte`), focus sur elle ; si rien du contexte n'a été effacé, au haut de « Le
+  patient », qui prend le focus. Avant l'affichage ; plus de saut de 798 px vers le haut avec le focus resté en bas.
+  Second patient semblable (SAS, autre médecin traitant, ECG) : 2 248 px de défilement au téléphone avant, 405 après
+  (1 072 avec la première version) ; 958 et 569 à l'ordinateur (979 avec la première version).
+- **R6, les libellés longs** (fiches, voir « Contenu modifié » plus bas) : la garde, la relation, l'adresse, le parcours
+  de la téléconsultation, le motif de l'hospitalisation. Le libellé entier reste dans la base : pour une option, son
+  nouveau champ `precision` (assembleur : texte, mots interdits), affiché sous les choix quand elle est cochée, comme
+  pour le lieu ; pour une question, son `aide` (« En entier : … »).
+- **R7, la colonne collée de l'ordinateur** : sous la dernière fiche, `calc(50vh - 120px)` d'air ; le titre du résultat
+  reste à 120 px, sous l'en-tête (70 px), à 1 280 × 800 comme à 1 440 × 900 (scénarios 2, 3, 5, 6 ; avant : titre à
+  −90 px au scénario 6, à 66 et 16 px au scénario 2).
+- **R8, les situations** : après un appui (situation, acte cherché, cas fréquent), la PREMIÈRE question à répondre dans
+  l'ordre de la page : celle de la situation, sinon, à partir de l'âge, une question sans réponse que les règles de
+  base et d'ajout de ses codes demandent, ou une sous-question de ses actes encore « à préciser » ; « Sorti de
+  l'hôpital » amène à l'âge (puis la relation, le motif, le délai, plus bas), plus au délai 1 450 px sous l'âge. « SAS
+  ou le 15 » et « 80 ans et plus » amènent à leur question, focus sur elle : leur réponse est l'appui suivant, sans
+  jamais être donnée. À partir de 960 px, une rangée : trois situations et « Voir les 12 situations »
+  (`cotations_situations_voir`), 140 px rendus au formulaire (le premier contrôle de « La consultation » à 633 px au
+  lieu de 760) ; au téléphone, le pli.
+- **R9** : sur la page du frottis, « Frottis de dépistage… ? » n'est plus répondu « Non » d'office (voir « Base »
+  plus bas) ; « Une réponse à corriger » ne s'affiche plus quand il ne manque qu'une précision (les règles
+  `hors-champ-*-a-preciser` : « À compléter », la précision seule ; `presentation.ts`, classe `precision`) ; la tranche
+  du rendez-vous prévention répond à l'âge (« de 18 à 25 ans » → « de 16 à 25 ans », les trois autres → « de 26 à 79
+  ans », `avecLesReponsesDonnees`), et après le rendez-vous l'îlot amène à la tranche, pas à l'âge : l'âge n'est demandé
+  qu'une fois.
+- **R10, « Mes cas fréquents »** (décision du propriétaire du 14 décembre 2026) : `CasFrequents.tsx`, clé
+  `hippodoc.cotations.cas` de `localStorage`, sur l'appareil seulement. Les cinq derniers cas distincts : les actes
+  cochés et le lieu, jamais l'âge, la relation, la garde, l'adresse, le secteur, un montant ni une date (`casDe`,
+  `lireLesCas`, essais). Gardés à « Copier » et à « Patient suivant » (la liste affichée ne change qu'au patient suivant
+  ou au chargement : rien ne bouge sous les yeux), en pastilles d'un appui en tête de l'assistant, qui pré-remplissent
+  ces réponses comme une situation, jamais plus ; « Effacer » et « gardés sur cet appareil seulement » visibles.
+  Mesure : `cotations_cas_frequent` ({ index } seulement), `cotations_acte` pour chaque acte qu'il coche (la même série
+  qu'une case cochée à la main, des actes seulement) et `cotations_cas_frequents_effaces` (rien) ; les pastilles
+  `ph-no-capture`. Rien au rendu du build : `SCRIPT_DU_LIEN` pose `data-co-cas` sur `<html>` quand la clé existe, et la
+  feuille réserve 72 px (une rangée qui défile de côté) avant le premier affichage : CLS 0 mesuré avec quatre cas.
+- **Mesure, nouveaux noms** (aucun ancien `data-ph` renommé ni réutilisé) : `cotations_contexte_modifier`,
+  `cotations_suggestion_jour`, `cotations_suggestion_heure`, `cotations_situations_voir`, `cotations_cas_frequent`,
+  `cotations_cas_frequents_effacer` ; le secteur garde `cotations_secteur`. Aucun âge, aucune relation, aucun montant,
+  aucun texte tapé dans un événement.
+
+- **HTML du build** : les quatre questions repliées (date, territoire, jour, heure) y sont, dans un `div` `hidden` (le
+  panneau de « Modifier ») ; « Fermer » est caché quand le panneau est ouvert parce qu'une d'elles manque. La barre et le
+  `scroll-padding-bottom` de la page suivent la bannière cookies (`--co-banniere` sur `<html>`). Une clé de cas
+  fréquents illisible est retirée au montage (le script de tête ne garde plus de place pour rien).
+
+**Base (passée par la chaîne : fiches, assembleur, cas de chemin, oracle).**
+
+- `frottisDepistage` devient un choix « à préciser / oui / non », défaut « à préciser » (comme `avisDemandeMt`) : tant
+  que le médecin n'a pas répondu, la ligne reste celle de « non » (seul l'acte le plus élevé : la règle
+  `exclusion-g-jkhd001` lit `dans [a-preciser, non]` ; un défaut n'ajoute jamais d'argent), et une règle nouvelle,
+  `verification-frottis-depistage-a-preciser`, dit en « À vérifier » : « Précise si le frottis est fait dans le cadre du
+  dépistage du cancer du col utérin selon les recommandations de la HAS : il se cumule alors à 100 % avec la
+  consultation (CCAM, livre III, article III-3, A, 5). D'ici là, l'outil ne l'ajoute pas. » (relevé
+  `ameli-ccam-livres-1-3-p-20-art-iii-3-a-5`). Les cas qui répondaient `true` / `false` répondent `"oui"` / `"non"`
+  (neuf, dont les deux validés, `i2-frottis-depistage-s1` et `i3-frottis-hors-depistage` : même réponse, même attendu,
+  la feuille de validation les affichait déjà « oui » et « non ») ; un cas d'école nouveau,
+  `i3b-frottis-depistage-a-preciser` (non courant). Les liens déjà partagés (`frottisDepistage=oui`) se relisent à
+  l'identique.
+- **Cas de chemin** : un retiré (`n-exclusion-g-jkhd001`, désormais exercé par les cas d'école). **Oracle** : 2 581
+  empreintes changent (les libellés et options rendus par `questionsUtiles`) ; trois résumés changent, tous du même jeu
+  tiré (`hasard:494`, aux trois dates) : il tirait `frottisDepistage: true`, il tire maintenant dans les trois options
+  de la question, et sort G au lieu de G + JKHD001. Aucune autre sortie ne change.
+
+**Contenu modifié (libellés de la base, à relire par le propriétaire).** Version finale, après la relecture du
+14 décembre 2026 (« des libellés qui peuvent ajouter de l'argent ») : un libellé court ne perd plus aucune condition qui
+change le choix d'une option qui ajoute de l'argent. Le remplaçant revient dans « il me choisit… » (sans lui, un
+remplaçant pouvait cocher « sans médecin traitant » : 81 ans, cabinet, S1, G + MOP 35 € au lieu de G 30 €) ; la garde
+garde « tu es de garde (ou tu remplaces le médecin de garde indisponible) » ; l'associé et l'exception au parcours de la
+téléconsultation reprennent leur libellé entier. Le libellé entier d'une option au libellé court (`precision`) est
+dans le HTML et lu des lecteurs d'écran (`<span class="co-sr"> (…)</span>` dans l'option), et s'affiche sous les choix
+une fois l'option cochée ; pour les deux motifs d'hospitalisation (MSH, MIC), il s'affiche sous chaque option, en petit,
+cochée ou non (`CONDITIONS_VISIBLES` de `Questions.tsx`) : la question « Le patient et son séjour à l'hôpital »,
+qui ne paraît qu'après « Consultation après une hospitalisation », mesure 520 px à 390 de large et 372 px à 1 280
+(491 et 316 avec les seuls libellés entiers d'avant : + 29 et + 56 px).
+
+| Question | Avant | Après |
+|---|---|---|
+| `garde` (question) | Tu interviens à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins (tu es de garde, ou tu remplaces le médecin de garde indisponible) ? | Tu es de garde (ou tu remplaces le médecin de garde indisponible) et tu interviens à la demande de la régulation de la permanence des soins ? — aide : « En entier : tu interviens à la demande du médecin chargé… indisponible) ? » |
+| `relation`, `associe` | celui d'un associé (même cabinet ou maison de santé) | inchangé (raccourci, puis rétabli) |
+| `relation`, `autre-mt` | celui d'un autre médecin traitant (de passage) | celui d'un autre médecin traitant (entier en `precision`) |
+| `relation`, `choisit` | il me choisit aujourd'hui comme médecin traitant (ou le médecin que je remplace) | il me choisit aujourd'hui comme médecin traitant (ou celui que je remplace) (entier en `precision`) |
+| `adresse`, `sas` | le SAS (service d'accès aux soins), pour une prise en charge sous 48 heures | le SAS, pour une prise en charge sous 48 heures (entier en `precision`) |
+| `adresse`, `15` | le 15 (régulation médicale de l'aide médicale urgente) | le 15 (entier en `precision`) |
+| `tcParcours` (question) | Le patient t'est-il orienté par son médecin traitant, ou relève-t-il d'une exception au parcours de soins, organisée dans un cadre territorial ? | Orienté par son médecin traitant, ou exception au parcours de soins ? — aide : « En entier : le patient t'est-il orienté… territorial ? » |
+| `tcParcours`, `exception` | exception organisée dans un cadre territorial (moins de 16 ans ; … ; personne écrouée) | inchangé (raccourci, puis rétabli) |
+| `hospitMotif`, `insuffisance-cardiaque` | insuffisant cardiaque polypathologique et polymédicamenté, hospitalisé en unité de court séjour pour un épisode de décompensation de sa pathologie (consultation en présence des aidants habituels) | insuffisant cardiaque, hospitalisé pour une décompensation ; le texte entier dessous, toujours |
+| `hospitMotif`, `severe` | patient polypathologique, présentant une altération de l'autonomie … pathologie chronique grave préexistante | polypathologique, autonomie altérée, après une chirurgie ou une pathologie chronique grave ; le texte entier dessous, toujours |
+| `frottisDepistage` | oui / non, défaut non | à préciser / oui / non, défaut à préciser (le libellé de la question ne change pas) |
+
+Des branches fusionnées (69d94b6) : `surditeMoins3Ans` (« Moins de 3 ans ? ») et « hors fracture » sur six gestes de
+`traumaGeste`, gardés tels quels.
+
+⚠️ À relire en priorité : les libellés courts des deux motifs d'hospitalisation (le texte entier, dessous, fait foi) ;
+la question de la garde.
+
+Textes nouveaux de l'îlot (hors base) : « Modifier » / « Fermer » ; les parties de la ligne (« Aujourd'hui », « Le
+13 décembre 2026 », « en semaine », « samedi matin », « samedi après-midi », « veille ou lendemain de férié », « dimanche
+ou férié », « 8 h-19 h », « 19 h-20 h », « 20 h-21 h », « 21 h-minuit », « minuit-6 h », « 6 h-8 h », « métropole »,
+« outre-mer », « Date à préciser ») ; les pastilles (« Dimanche ? », « Férié ? », « Samedi matin ? », « Samedi
+après-midi ? », « 19 h-20 h ? »…) ; « Ton secteur », « 1 ou OPTAM », « 2 sans OPTAM » ; « Secteur 2 sans OPTAM · tarif
+opposable », « Secteur 1, ou secteur 2 avec OPTAM » ; « Voir les 12 situations », « Moins de situations » ; « Mes cas
+fréquents · gardés sur cet appareil seulement », « Effacer » ; les noms des questions dans la recherche
+(`MOTS_DES_QUESTIONS`) et « … : réponds d'abord à « … » », « … : la question paraît seulement quand elle change la
+cotation. »
+
+**Avant / après** (Playwright et Chromium, build local du commit `71d1c64` contre celui de la branche ; même harnais,
+`js2/scen.js` du scratchpad ; téléphone : iPhone 13, 390 × 844, tactile ; ordinateur : 1 280 × 800 ; « mots » : les
+mots visibles du `<main>` au-dessus du premier contrôle touché ; « total » : le total à l'écran à la fin, ou la barre
+qui le donne).
+
+| Scénario | Téléphone avant | Téléphone après | Ordinateur avant | Ordinateur après |
+|---|---|---|---|---|
+| 1 adulte, cabinet | 0 appui ; barre | 0 ; barre | 0 ; total | 0 ; total |
+| 1b « le mien » | 1 appui, 1 404 px, 173 mots | 1, 888 px, 103 mots | 1, 1 360 px | 1, 796 px |
+| 2 85 ans, hospitalisation, direct | 6 + 6 touches, 2 764 px, 160 mots ; **ni total ni barre** | 6 + 6, 1 989 px, 90 mots ; barre « GL1 60,00 € » | 6 + 6, 2 396 px | 6 + 6, 1 741 px |
+| 2 par « Sorti de l'hôpital » | 6, **5 389 px** ; ni total ni barre | 6, 2 525 px ; barre | 5, 3 918 px | 5, 1 583 px |
+| 3 dimanche, garde, visite (horloge un lundi) | 4, 2 342 px | 5 (« Modifier »), 1 942 px | 4, 1 444 px | 5, 1 361 px |
+| 3 le même, un dimanche à 11 h (horloge) | 4, 2 342 px | 4 (pastille « Dimanche ? »), 1 253 px | 4, 1 444 px | 4, 737 px |
+| 4 SAS, 19 h 30 (horloge un lundi matin) | 3, 1 534 px, 74 mots | 4 (« Modifier »), 1 737 px, 20 mots | 3, 1 464 px | 4, 1 554 px |
+| 4 le même, à 19 h 30 (horloge) | 3, 1 534 px | 3 (pastille « 19 h-20 h ? »), 1 049 px | 3, 1 464 px | 3, 930 px |
+| 5 suture et ECG | 4, 2 740 px, 224 mots | 4, 2 199 px, 140 mots | 4, 2 463 px | 4, 1 899 px |
+| 6 enfant de 4 ans | 3, 2 353 px, 141 mots | 3, 1 811 px, 71 mots | 3, 2 134 px ; **titre sous l'en-tête** | 3, 1 570 px ; total à l'écran |
+| 7 téléconsultation | 2, 1 404 px | 2, 888 px | 2, 1 360 px | 2, 796 px |
+| 8 bilan prévention (« Un autre acte ») | 3 + 10, 2 436 px, 238 mots ; **ni total ni barre** | 3 + 10, 1 894 px, 154 mots ; barre « RDV 30,00 € » | 3 + 10, 1 868 px | 3 + 10, 1 304 px |
+| 8 par la recherche rapide | 3 + 10, 2 322 px ; ni total ni barre | 3 + 10, 1 780 px ; barre | 3 + 10, 2 066 px | 3 + 10, 1 502 px |
+| « Adressé par le SAS ou le 15 », puis « le SAS » | 3 (le pli), 1 622 px | 3 (le pli), 1 128 px | 2, 969 px | 2, 420 px |
+| « 80 ans et plus », puis « 81 ans et plus » | 3 (le pli), 1 911 px | 3 (le pli), 1 410 px | 2, 1 213 px | 2, 664 px |
+| « ecg » dans la recherche rapide | rien trouvé | 2 + 3, le résultat amené (G + DEQP003) | rien trouvé | 2 + 3, 258 px |
+| Patient suivant semblable | 4, 2 248 px (saut de −798 px, focus en bas) | 4, 405 px (focus sur l'adresse) | 4, 958 px | 4, 569 px |
+| Page de l'ECG (85 ans, le mien, S1) | 4, 5 444 px | 4, 4 674 px | 4, 3 971 px | 4, 3 220 px |
+| Page du frottis | « Non » coché d'office, « Ne pas ajouter JKHD001 » | rien de coché, « Précise si le frottis est fait dans le cadre du dépistage… » | idem | idem |
+
+Le contexte replié coûte un appui (« Modifier ») quand le jour ou l'heure diffèrent de ceux que l'horloge suggère
+(scénarios 3 et 4 rejoués un lundi matin) ; à l'heure où la consultation a lieu, la pastille de l'horloge rend cet
+appui, et le défilement baisse de moitié.
+
+**Fusion avec `claude/zealous-gates-bvac0b` (69d94b6 : relecture des actes d'après MG France, question
+`surditeMoins3Ans`, « hors fracture » sur six gestes de `traumaGeste`, `poids.test.ts`).** Sources fusionnées sans
+conflit ; leurs libellés nouveaux sont gardés tels quels (« Moins de 3 ans ? » est court ; « hors fracture » est une
+condition du texte, qu'un libellé court perdrait). Fichiers générés refaits par la chaîne (assembleur, cas de chemin,
+oracle), jamais fusionnés à la main : les cas de chemin sont exactement la réunion des deux branches ; l'oracle aussi,
+à un jeu près : `hasard:494` (aux trois dates), que les deux branches changeaient (ici le tirage du frottis, là leurs
+questions et règles nouvelles), sort `hors-champ`, comme sur leur branche. `moteur.json` : 90 949 octets en gzip (essai
+de 100 000). `comparer-builds` contre un build de 69d94b6 : seules les pages des cotations et l'îlot changent.
+
+**Le rendez-vous prévention et le frottis seul.** Avec le seul frottis coché, « Âge du patient pour le rendez-vous
+prévention » paraît. Aucune condition de la base n'est trop large : les 75 lectures de `rdvTranche` demandent toutes
+`rdv` coché dans la même conjonction. La cause est le moteur : une question est « utile » dès qu'une règle qui la lit
+reste indécise (`questionsUtiles`, `estUtile`) ; `exclusion-g-jkhd001` lit `rdvTranche` sous
+`non: { tous: [rdv coché, rdvTranche…] }`, branche déjà décidée (rdv n'est pas coché), mais la règle reste indécise tant
+que `frottisDepistage`, plus bas, n'est pas répondu. Le corriger demande au moteur de savoir si la réponse peut encore
+changer la règle : une retouche du moteur (et de l'oracle), laissée pour une tâche à part.
+
+**Contrôles.** `npm run test:cotations` (483 essais), `npm run test:cotations:lourd` (20 tranches, aucune faute),
+`assembler.mjs` (base valide, chaque règle exercée), `npm run build` (124 pages) et `verify-site.mjs`, sans la variable et
+avec `COTATIONS_APERCU=1` : tout passe. Loupe des espacements (celle du § 9.iv, plus la ligne du contexte, son panneau
+ouvert et « Mes cas fréquents », de 320 à 1 440 px) : 0 défaut avant, 0 après, dans Chromium ; WebKitGTK (moteur de
+Safari) : 0 défaut de 320 à 1 440 px, et la colonne collée sous l'en-tête jamais (titre à 120 px à 1 280 et 1 440 px de
+large). Elle a trouvé, en route : la pastille de l'heure sur « Modifier » à 320 px (deux pastilles et le bouton sur une
+rangée ; « Modifier » est passé sur la rangée de la date) ; le texte masqué d'« Effacer » qui sortait de la rangée qui
+défile et élargissait la page ; 3 px au lieu de 4 entre « Ta cotation » et le secteur dans WebKit. CLS : 0 de 320 à
+1 440 px (dix largeurs), sur le moyeu et la page de l'ECG, avec et sans cas fréquents gardés. Lighthouse téléphone (build
+local servi en HTTP/1.1) : moyeu 96 à 99 après (97 à 100 avant ; FCP de 1,2 à 1,5-1,7 s en simulation, à revoir sur un
+aperçu Vercel), page de l'ECG 99 avant et après ; accessibilité, bonnes pratiques et SEO à 100. Îlot : 110,9 Ko en gzip
+(106,4 avant).
+
+
+#### 9.iy, repères outre-mer (14 décembre 2026)
+
+L'outil ne cote que la métropole : « Outre-mer » rend « Cas non couvert » (règle `hors-champ-drom`). Le propriétaire :
+« ptet au moins leurs mettre ça le temps qu'on se décide à le faire bien ». En attendant de couvrir les DROM, le moyeu
+montre leurs tarifs de référence, en lecture seule : ni le moteur, ni l'assistant, ni la base ne changent (l'oracle du
+moteur est identique).
+
+- **Source** : la page « Tarifs conventionnels des médecins généralistes et spécialistes » d'ameli (`ameli-tarifs-mg`,
+  rang 3, datée du 3 décembre 2026), colonnes « Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte ». Ses relevés
+  écrivaient déjà les quatre colonnes ; huit relevés ajoutés (le 14 décembre 2026, non cités par la base, donc sans effet
+  sur `verifieLe`) : CCP (p. 7), COE (p. 5), IMT et GL1 (p. 8), GL2, GL3 et MPH (p. 9), la note (3) « Le dispositif de
+  permanence des soins ambulatoire conventionnel n'est pas appliqué à Mayotte » (p. 24) ; et la note (1) de l'annexe 24
+  de la CCAM, p. 260 (`ameli-ccam-annexe-24-p-260-note-1`).
+- **Les 58 codes NGAP de la base**, tous ; aucun acte de la CCAM : l'annexe 24 ne donne pour l'outre-mer qu'un
+  « Coef DROM » (au 01/01/26 : 1.04 pour les actes du tableau, 1 pour YYYY490 ; JKGD004 n'est pas dans l'annexe), « applicables aux tarifs de remboursement
+  « métropole » », et la CCAM version 85 n'a pas de colonne outre-mer ; la base n'écrit pas un montant tiré d'un
+  coefficient (consigne de relevé, règle 2). Le bloc le dit. Montants qui diffèrent de la métropole : G, VG, COB, EPG
+  36 € ; COD 41 € ; TCG 29,60 € ; TE2, MSH, MIC 27,60 € ; CCP, CSO, CSE, ASE 57 € ; GL1-3, VL, VSP, IMT, MPH, APC, APV,
+  CTE 72 € ; COE 72 € (74 € à Mayotte) ; RDV 31,50 € ; RQD 12 € ; MU 22,91 € (Antilles), 23,26 € (Guyane, Réunion,
+  Mayotte) ; ID 3,85 / 4,20 € ; IK 0,75 / 0,80 € ; IKM 1,20 / 1,30 €. Garde régulée (CRN … VRS) : « (3) » à Mayotte,
+  « — » au tableau. Les autres majorations valent comme en métropole.
+- **Données** : `src/data/cotations/drom.ts` (`REPERES_OUTRE_MER` : code, trois montants, relevés ; libellé pris dans la
+  base, ordre du tableau du moyeu). `refusDesReperes` (`src/lib/cotations/drom.ts`) arrête la construction du moyeu si un
+  relevé manque ou est d'un autre document, ne nomme pas le code, si sa colonne Métropole n'est pas le tarif de la base, si
+  un montant n'est pas celui de sa colonne (un « — » face à un montant, ou l'inverse), si un code NGAP de la base n'a pas
+  sa ligne, ou si un acte de la CCAM en a une. Essai : `src/lib/cotations/test/drom.test.ts`. La page lit les relevés
+  dans `outils/cotations/releves/` (les huit ajoutés ne sont pas dans `releves.json`, qui ne porte que les relevés cités).
+- **Le bloc** : dans la feuille sable du tableau des codes, après le groupe de la CCAM (« Repères outre-mer », `h2`,
+  `#reperes-outre-mer`), une pastille de plus sous le chapô du tableau, la phrase d'honnêteté (tarifs de référence d'ameli
+  à cette date ; l'assistant ne cote pas l'outre-mer : il ne calcule ni les règles de cumul ni les déplacements pour ces territoires (texte corrigé : « majorations locales » retiré, aucun relevé ne les nomme) ; « Vérifie auprès de ta
+  CPAM »), le lien « la plaquette DROM de MG France », le pli des 58 codes (comme ceux des groupes : fermé au téléphone,
+  montré ouvert à partir de 640 px ; ouvert par `:target` à toute largeur), les deux notes (« — », CCAM), la ligne de
+  source. Cinq colonnes à partir de 760 px ; en dessous, une fiche par code, les trois montants côte à côte sous le nom
+  de leur territoire (`aria-hidden`), alignés en bas. Le résultat « Cas non couvert » d'un médecin en outre-mer porte
+  « Voir les repères outre-mer » (`data-ph="cotations_reperes_outre_mer"` ; `#reperes-outre-mer` sur le moyeu,
+  `/outils/cotations#reperes-outre-mer` sur une page d'acte). « Ce que l'outil ne couvre pas » y renvoie ; une entrée
+  à l'historique. Aucun mot de plus dans `title`, `description` ni le JSON-LD (le moyeu n'a pas de `DefinedTerm` par
+  ligne de tableau à reprendre). `COTATIONS_LAST_UPDATED_ISO` était déjà au 14 décembre 2026.
+- **Ameli contre MG France** (plaquette DROM, rang 4, recoupement ; ameli l'emporte, à dire au propriétaire). D'accord
+  sur G/VG 36, CCP, CSO, CSE 57, APC, GL1-3, IMT, MPH, VL, CTE 72, COE 72 / Mayotte 74, COD 41, COB 36, MCG, MUT, MOP,
+  MEG, MHP, SHE 5, MRT, SNP 15, MVR 10, MSH, MIC 27,60, MIS, PIV 30, MN 35, MM 40, F 19,06, MD 10, MDI 50, MDD 29,10,
+  MDM 15, MU 22,91 / 23,26, CRS, CRD 26,50, CRN 42,50, CRM 51,50, VRS, VRD 36,50, VRN 52,50, VRM 66, RQD 12, TE2 27,60.
+  Le mémo d'ameli « exemples courants DROM » (`ameli-exemples-courants-drom`) dit aussi G 36 et MEG 5. **Écarts** :
+  1. TCG : 25 € dans la plaquette, 29,60 € chez ameli (25 € est le tarif de métropole) ;
+  2. IK, IKM : 0,61 et 1,00 € dans la plaquette (tarifs de métropole), 0,75 / 0,80 et 1,20 / 1,30 € chez ameli ;
+  3. ID : « 3,50 € » dans les règles CCAM de la plaquette (métropole), 3,85 / 4,20 € chez ameli ;
+  4. MDN : 35 € dans « Visite aux horaires de la PDSA » (« VG + MDN 36 + 35 = 71 »), 45 € dans « Visite de nuit » de la
+     même plaquette et chez ameli ;
+  5. « Visite de nuit profonde (0-6h) » : « VG + MDI 42,50 + 50 = 92,50 » (VG à 42,50 €) dans la plaquette ; VG 36 € chez
+     ameli (ce n'est pas le montant d'un code, mais l'exemple est faux) ;
+  6. ECG (CCAM, hors du tableau) : 15,36 € puis 15,21 € dans la même plaquette ; et la spirométrie y est additionnée à
+     « G 30 ». La plaquette donne IKS 5,49 € (Guyane, Réunion, Mayotte chez ameli ; 5,03 € aux Antilles) : IKS n'est
+     pas dans la base.
+- **Mesures** : la loupe (`loupe2.mjs` étendue au bloc, `loupe-drom.mjs` du scratchpad, avec un scénario outre-mer ; un rond tourné de 45° mesuré sans sa
+  rotation) : 0 défaut de 320 à 1 440 px dans Chromium ; WebKitGTK : 0 défaut, pas de débordement, montants alignés, de
+  320 à 1 440 px, et l'ancre ouvre le pli à 390 px. CLS 0 de 320 à 1 440 px (dix largeurs), page entière défilée, et à
+  l'arrivée par `#reperes-outre-mer`. (Un lien reçu qui porte `territoire=drom` décale le résultat à l'hydratation, sous
+  960 px : 0,33 à 0,41, identique avant ce changement ; à reprendre avec la lecture des liens.) Lighthouse téléphone sur le
+  moyeu, trois passes : 92 à 98 après, 91 à 97 avant ; accessibilité, bonnes pratiques et SEO à 100. Feuille commune
+  inchangée ; `comparer-builds.mjs --renommes` : seul `/outils/cotations` diffère, la feuille des cotations et le morceau
+  de l'îlot changent de nom (pages d'actes : ces noms seuls).
+- **Ce qui reste au propriétaire** : relire les écarts avec MG France (et leur signaler, s'il le veut) ; décider si la
+  table longue au téléphone (58 fiches, pli fermé) lui convient ; la couverture complète des DROM (cumuls, IK, majorations
+  locales) reste un lot à part.
+
+
+#### 9.iy, le calcul passe au serveur (14 décembre 2026)
+
+Décision du propriétaire (médecin généraliste, fondateur) : « oui, l'option serveur ; Vercel, je te laisse choisir ».
+Jusqu'ici l'îlot importait `moteur.json` (questions, codes, règles, environ 90 Ko compressés) et cotait dans le
+navigateur ; `releves.json` était servi en fichier statique : n'importe qui téléchargeait la base sourcée entière. Le
+moteur cote désormais dans une fonction de Vercel de ce dépôt (le dépôt de l'application n'est pas touché). Le moteur
+ne change pas : l'oracle (`oracle-moteur.json`) est identique, et `moteur.ts`, `presentation.ts`, `conditions.ts` et
+la base n'ont pas une ligne de changée.
+
+- **Deux routes rendues à la demande** (`prerender = false` ; le reste du site reste statique) :
+  `src/pages/api/cotations/coter.ts` (POST, `{ reponses, situation? }` en JSON, 8 Kio au plus ; réponse
+  `{ utiles, affichage, questionVisee? }` : les questions à afficher dans l'ordre de la base, le résultat prêt à
+  afficher de `presenter`, et après une situation la question où amener le médecin, `questionDeLaSituation`, qui lit
+  les règles) et `src/pages/api/cotations/releve.ts` (GET `?id=`, un relevé ; remplace
+  `/outils/cotations/releves.json`, retiré, qui les donnait tous). Toute la logique est dans
+  `src/lib/cotations/serveur.ts` et `calcul.ts` : réponses relues comme `etat.ts` relit une adresse (une réponse
+  invalide tombe, une demande mal formée est refusée : 400, 413, 415) ; aucune règle, aucun identifiant de règle ni
+  condition dans une réponse (les relevés seulement par leur identifiant, comme l'îlot les affichait déjà) ;
+  `Cache-Control: private, no-store` ; garde fermée, 404 (le greffon donne aux routes une base vide) ; une autre
+  origine (en-tête `Origin`), 403.
+- **Ce que le navigateur reçoit** : `virtual:cotations/ilot` (`pourLIlot`, `src/lib/cotations/ilot.ts`, calculé au
+  build par le greffon `gardeDeLaBase` depuis `moteur.json`) : les questions (libellés, options, aides, précisions,
+  défauts, bornes) sans leurs relevés, les codes et leurs libellés, les codes de chaque acte (la recherche : « ECG »
+  trouve DEQP003) et les dates des valeurs annoncées (signal « une valeur annoncée est entrée en vigueur »). 9 Ko
+  compressés. Ni règle, ni condition, ni relevé. Le greffon arrête la construction si un module du navigateur importe
+  `moteur.json` ou `releves.json`. `verify-site.mjs` échoue, publication ouverte ou fermée, si un morceau JS ou un JSON
+  de `dist/` porte un marqueur de la base (`refusDuClient` : la date de vérification, trois identifiants de règle et
+  trois de relevé de `marqueursDeLaBase`, et la forme d'une condition, `si: { q: …`). Le build de `main` du matin y
+  échouait (le morceau de l'îlot et `releves.json`) ; celui-ci passe.
+- **Premier affichage inchangé** : le premier calcul (réponses du build) est fait au rendu, sur la base, par
+  `virtual:cotations/premier-calcul` (le moteur côté serveur, `null` dans le navigateur), et écrit dans un
+  `<script type="application/json">` de l'îlot que l'hydratation relit. Pas dans les propriétés de l'îlot : un attribut,
+  où l'autocapture de PostHog lirait ses montants (« cotations : exemples » le refuse). Les exemples des pages d'actes
+  sont calculés au build, comme avant.
+- **L'attente** (`src/lib/cotations/client.ts`) : la demande part 150 ms après le dernier appui, la précédente annulée
+  (`AbortController`), un second essai après une panne du réseau ou une réponse 502, 503, 504. Pendant l'attente, la
+  zone du résultat porte `aria-busy`, l'ancien résultat reste à sa place, voilé, avec « mise à jour… » à droite du
+  titre, hors du flux (après 250 ms : une réponse rapide ne fait rien clignoter), et les boutons de copie sont
+  inactifs (jamais une ancienne cotation copiée). Sans réponse : le message à la place du résultat et « Réessayer » ;
+  jamais un calcul local. Un lien reçu : questions et résultat masqués (`visibility`, leur place gardée) sous
+  « Lecture de ton lien… » jusqu'à son premier calcul ; l'îlot retire `data-lien`, le script de la page après 8 s au
+  plus. « Copier », « Patient suivant », « Mes cas fréquents », les situations et la recherche rapide marchent comme
+  avant (mêmes résultats, mêmes questions, même focus : voir les mesures).
+- **Données du médecin** : les réponses (âge, relation, actes…) partent maintenant au serveur, dans le corps d'un POST
+  de même origine, jamais dans l'adresse. La fonction ne garde rien et n'écrit aucun corps de demande dans un journal
+  (une panne du moteur n'y écrit que sa nature : essayé) ; aucune mesure côté serveur. Le caviardage de PostHog est
+  inchangé et suffit : les adresses des deux routes ne portent aucune réponse (celle d'un relevé porte son seul
+  identifiant), PostHog ne voit pas les requêtes (autocapture des clics seulement, enregistrement de session coupé).
+  Pas de CSP dans `vercel.json` ni dans les pages ; la page demande un référent réduit à l'origine, sans effet sur un
+  appel de même origine.
+- **Abus** : un seau de jetons par adresse IP et par instance de la fonction (60 calculs, 120 relevés par minute ;
+  429 et « Trop de calculs à la suite : patiente une minute, puis réessaie. »). En mémoire, donc par instance : une
+  vraie limite demande le pare-feu de Vercel (au propriétaire, plus bas). Les réponses du moteur restent observables :
+  qui interroge la route assez longtemps peut en déduire des règles ; la limite le ralentit, rien ne l'empêche.
+- **Build** : avec une route rendue à la demande, Astro range d'ordinaire les pages dans `dist/client/` : `build.client`
+  les garde dans `dist/` (verify-site, comparer-builds, `npx serve dist` inchangés) et `build.server` met le code des
+  fonctions, qui porte la base, hors de `dist/` (`.astro-serveur/`, ignoré par git). L'adaptateur en fait
+  `.vercel/output/functions/_render.func` (4,3 Mo, Node 22) et route `/api/cotations/coter` et `/api/cotations/releve`
+  vers elle. Astro y ajoutait `/_image` (un transformateur d'images que n'importe qui pouvait faire tourner, et 38 Mo
+  de `sharp`) : remplacé à la construction par une route qui répond 404 (`src/lib/image-sans-service.ts`), le serveur
+  de développement garde le sien.
+- **Essai local de la fonction** : pas de réseau vers Vercel ici, et `astro preview` ne sert pas l'adaptateur. La
+  fonction construite s'importe telle quelle : `.vercel/output/functions/_render.func/.astro-serveur/entry.mjs`
+  exporte `default.fetch(Request)`. Un serveur Node de trente lignes (dans le bloc-notes de la session,
+  `srv/serveur-local.mjs`) sert `dist/` et passe `/api/*` à ce `fetch` (avec un délai réglable) : tous les essais
+  navigateur ci-dessous tournent dessus. Les routes s'essaient aussi par `node --test` (`serveur.test.ts` importe
+  `POST` et `GET` des fichiers de routes). Un défaut trouvé ainsi : lire `clientAddress` en tête de route lève une
+  erreur quand la demande n'a pas `x-forwarded-for` (corrigé : lue tard, `adresseDuClient`, essayé).
+- **Mesures** :
+  - Temps jusqu'au résultat (de l'appui à la fin de `aria-busy`), 8 scénarios de l'audit (s1 « le mien », s2 à s8 ;
+    `latence.js`), 24 appuis par profil, Chromium, réseau bridé par CDP après le chargement (4G : 150 ms, 1,6 Mbit/s ;
+    3G : 562,5 ms, 1,44 Mbit/s ; processeur ×4 au téléphone), fonction locale :
+
+    | Profil | Téléphone p50 | Téléphone p95 | Ordinateur p50 | Ordinateur p95 |
+    |---|---|---|---|---|
+    | 4G | 384 ms | 420 ms | 332 ms | 340 ms |
+    | 3G | 802 ms | 834 ms | 746 ms | 755 ms |
+
+    Dont 150 ms d'attente voulue après l'appui. Côté fonction (locale) : 12 ms au p50, 18 ms au p95 pour un calcul
+    chaud ; démarrage à froid 65 ms (chargement du module et de la base) puis 110 ms pour le premier calcul. Sur
+    Vercel s'ajoutent l'aller-retour vers la région de la fonction et ses démarrages à froid (au propriétaire, plus
+    bas). Avant : le calcul était local, sans attente réseau.
+  - Poids (gzip -9) : morceau de l'îlot `Assistant.*.js` 28 Ko, contre 111 Ko le matin même (moteur et base compris ;
+    95 Ko avant les actes de MG France) ; avec ses modules (React compris) 177 Ko contre 260 Ko. HTML du moyeu :
+    +0,4 Ko (le calcul du build écrit dans la page).
+  - Mêmes résultats : les 16 scénarios de `scen.js`, au téléphone et à l'ordinateur, rendent le même résultat, les
+    mêmes questions, la même barre et le même nombre d'appuis que le build de `main` ; « Patient suivant » (saut et
+    focus) et les pages d'actes (`extra.js`) aussi.
+  - CLS 0 au chargement de 320 à 1 440 px (dix largeurs), moyeu et page de l'ECG, avec et sans « Mes cas fréquents ».
+    Un lien reçu (`?territoire=drom`, `?lieu=domicile&actes=ecg`…), réponse du serveur à 0, 250 ou 800 ms : 0 (au
+    plus 0,0001) à 390 et 1 280 px ; avant, au téléphone, un lien qui change les questions décalait le résultat de
+    0,33 quand le calcul arrivait plus d'une demi-seconde après le chargement (questions désormais masquées pendant
+    la lecture du lien), et `main` décalait de 0,007 à l'ordinateur. Limite : un résultat qui arrive plus de 500 ms
+    après l'appui (3G) compte dans le CLS de terrain s'il change la hauteur du résultat (0,007 mesuré à l'ordinateur
+    avec un serveur à 1,2 s) ; en 4G il arrive avant.
+  - La loupe (`loupe2.mjs`, de 320 à 1 440 px, tous ses scénarios) : 0 défaut, avant et après. WebKitGTK : l'attente
+    (« mise à jour… », voile, copie inactive) et le résultat reçu, à 1 280 px, comme Chromium. À 320 px, « mise à
+    jour… » commence 50 px après la fin du titre.
+  - Lighthouse téléphone sur le moyeu (`npx serve`, trois passes) : 98 à 100 en performance (96 à 99 avant ; temps
+    de blocage 8 à 51 ms contre 108 à 175 ms), 100 en accessibilité, bonnes pratiques et SEO.
+  - `comparer-builds.mjs` contre `main` : seuls diffèrent les sept pages des cotations, le morceau de l'îlot et la
+    feuille des cotations (`lien.*.css`) ; `/outils/cotations/releves.json` retiré ; la feuille commune ne change pas.
+  - `npm run test:cotations` (515 essais, dont 23 nouveaux : `serveur.test.ts`, `client.test.ts`, `ilot.test.ts`),
+    `assembler.mjs --sec`, build et `verify-site.mjs` sans variable, avec `COTATIONS_APERCU=1`, et à une date d'avant la
+    publication (`DATE_DU_RENDU=2026-12-12`, garde fermée : routes en 404, fonction sans la base ; aperçu) : tout passe
+    (garde fermée, le seul refus est le lien des articles vers `/outils/cotations`, attendu à cette date).
+- **Contenu ajouté (à relire par le propriétaire)** : sous le résultat, à la suite de « … chaque ligne renvoie au
+  sien. », la phrase « Tes réponses sont envoyées pour le calcul, sans être gardées. » ; « mise à jour… » ; sans
+  réponse du serveur, « Le calcul ne répond pas : vérifie ta connexion. » (réseau), « Le calcul ne répond pas pour le
+  moment : réessaie dans un instant. » (serveur), « Trop de calculs à la suite : patiente une minute, puis
+  réessaie. » (limite), suivis de « Aucune cotation n'est affichée tant que le calcul ne répond pas. » et du bouton
+  « Réessayer » ; dans la barre du téléphone, « Calcul indisponible ». « Lecture de ton lien… » ne change pas de mot,
+  seulement de place (en haut de la grille).
+- **Mesure** : `data-ph="cotations_reessayer"` ; événement `cotations_calcul_indisponible` ({ cause : `reseau`,
+  `limite` ou `serveur` }, rien d'autre), pour voir si le serveur manque à des médecins.
+- **Ce qui reste au propriétaire** :
+  1. Pare-feu de Vercel (tableau de bord, projet, Firewall, « Custom Rules », règle « Rate Limit ») : si le chemin
+     commence par `/api/cotations/`, limite à 120 demandes par fenêtre fixe de 60 s et par adresse IP, action « Too Many
+     Requests » (429). Le seau en mémoire n'est qu'un plafond par instance de la fonction ; le pare-feu tient sur toutes.
+     Le nombre de règles de limite dépend du plan.
+  2. Région de la fonction : Paris (`cdg1`) dans Settings, Functions, « Function Region » (Washington, `iad1`, par
+     défaut : environ 80 ms de plus par calcul depuis la France). À vérifier sur le premier aperçu.
+  3. Quotas du plan : chaque appui qui change une réponse est une invocation (de une à cinq par consultation dans les scénarios de l'audit, plus le premier calcul d'un lien) ; voir
+     Usage sur le tableau de bord après une semaine. Le démarrage à froid se voit au premier calcul d'une visite.
+  4. Sur l'aperçu Vercel de la pull request, avant de fusionner : un calcul, une source ouverte, un lien reçu, et
+     `/_image` en 404.
+
+#### 9.iy, la fiche du résultat : boutons toujours visibles, plis, le rendez-vous prévention (14 décembre 2026)
+
+Retour du propriétaire, sur le moyeu à l'ordinateur, G + RDV cochés : (1) dans une fiche longue, « Copier » et
+« Patient suivant » ne s'atteignaient qu'en faisant défiler la fiche elle-même ; (2) trop de texte secondaire ;
+(3) « on ne facture pas G + RDV sur une même facture : on facture la G, puis une facture à part pour le RDV ».
+
+- **Les boutons** (`cotations.css`, à partir de 960 px) : la rangée des actions (« Copier », « Patient suivant »,
+  « Copier le lien du cas ») est collée au bas de la fiche (`position: sticky`, `bottom: -16px`, le remplissage bas de
+  la fiche), sur un fond de papier jusqu'au bord, un fondu de 12 px au-dessus. Le contenu défile derrière elle ; à sa
+  place dans le flux (fiche courte, ou fin du défilement), rien ne change (son remplissage bas de 12 px remplace la marge
+  de la phrase des dates qui la suit). `scroll-padding-bottom: 96px` sur la fiche : un contrôle qui prend le focus au
+  clavier ne passe pas sous elle. `top: 100px`, `max-height: calc(100vh - 204px)` et les 32 px au-dessus de la bulle
+  sont inchangés. Limite : tant que la page n'a pas défilé jusqu'à coller la colonne (fiche à 416 px du haut à
+  1 440 × 900), le bas de la fiche, donc la rangée, peut être sous le bord de la fenêtre : un défilement de la page
+  l'amène, comme avant. Téléphone : rien ne change (la fiche ne défile pas en elle-même ; la barre fixe reste).
+- **Les plis** (`Resultat.tsx`, `ListePliee`) : « À vérifier » puis « Rappels » (dans cet ordre, « À vérifier »
+  d'abord : il peut changer la facture) sont des `<details>` fermés, comme « À saisir dans ton logiciel », sur la même
+  feuille à lignes (un filet entre deux plis, 28 px d'encre à encre avec la partie d'avant). Le titre dit le compte :
+  « À vérifier » et « 2 points » (« 1 point ») sur la pastille de « à préciser » (`--wait-bg`, visible plié) ;
+  « Rappels » et son compte en encre. Lecteur d'écran : « À vérifier : 2 points ». Les lignes, le total et « Ne pas
+  ajouter » restent dépliés (« Ne pas ajouter » évite une erreur de facture, et il est coupé à trois codes) ; les
+  états « À compléter », « Une réponse à corriger », « Rien de plus à facturer » et « Cas non couvert » gardent leurs
+  raisons dépliées (essai `resultat.test.ts`) ; les « Conditions » de chaque cotation possible aussi (c'est le choix
+  entre elles) ; seul le « À vérifier » commun des cotations possibles se plie. « Copier » ne copie que les lignes
+  (`texteCopie`), plié ou non : rien ne se perd. Mesure : `data-ph="cotations_a_verifier"`, `cotations_rappels`
+  (l'autocapture n'emporte que le titre et le compte, dans la zone `ph-sensitive`).
+- **Le rendez-vous prévention (RDV) avec une consultation : rien de changé dans la base**, faute de texte. Ce que
+  disent les sources du registre :
+  - arrêté du 28 juillet 2026, art. 5, V (et arrêté du 28 mai 2024, art. 4, V) : « La facturation d'un entretien de
+    prévention n'est pas cumulable avec la facturation d'un autre acte inscrit sur les listes prévues à l'article
+    L. 162-1-7 du code de la sécurité sociale, sauf exceptions mentionnées à l'article 6 du présent arrêté. » ;
+  - art. 6 (art. 5 en 2024) : « Dans le cas où un besoin est identifié lors du déroulement de l'entretien de
+    prévention, peut s'ajouter à la facturation du tarif mentionné à l'article 5, la facturation d'une consultation de
+    base ou d'un des actes techniques suivants : » ; « Une seule consultation, acte technique ou prestation est
+    facturable en complément du tarif mentionné à l'article 5 par entretien de prévention. »
+  Les arrêtés permettent donc la consultation EN PLUS du RDV (d'où G + RDV = 60,00 €) ; aucun ne dit qu'elle se
+  facture sur une feuille de soins à part. Ni la NGAP, ni les mémos d'ameli du registre, ni les plaquettes de MG
+  France ne parlent du RDV avec un autre acte. Hors du registre : la fiche SESAM-Vitale n° 260v3 (« Création du code
+  prestation RDV », sesam-vitale.fr) classe le RDV « Acte exclu du PDS » (parcours de soins) et remboursé à 100 %,
+  ce qui rend plausible une facture à part (une feuille de soins porte une seule situation de parcours), sans le dire ;
+  d'après un moteur de recherche, la page d'ameli « Mon bilan prévention par les médecins »
+  (ameli.fr/medecin/sante-prevention/bilan-prevention-ages-cles) dirait que l'acte en sus demande une feuille de soins
+  (FSE ou FSP) spécifique, qui suit des règles du parcours de soins distinctes de celles du code RDV (La Revue du
+  Praticien l'écrit aussi, sans source) ; ameli refuse la lecture automatique (403) et la circulaire CIR-14/2025
+  (registre, `a-fournir`) ne répondait pas (503) : aucune phrase n'a pu être relevée mot pour mot. Aucune règle n'est
+  donc écrite. Aucun autre code de la base n'a, dans ses relevés, de règle « se facture seul » ou « sur une feuille à
+  part » (recherche dans tous les relevés : « isolément », « seul », « feuille de soins », « séparément »… ; les
+  seuls « feuille de soins » sont le code à transmettre de MPH, CSO et CSE, pas une facture à part).
+  Le mécanisme prévu, quand le texte sera là : une règle de la base qui marque deux codes « sur des factures
+  distinctes » (relevé à l'appui), et un état du résultat qui rend une facture par groupe (« Facture 1 : G … »,
+  « Facture 2 : RDV … »), un total par facture, la copie par facture, sans total commun ; les cas d'école positifs et
+  négatifs et l'oracle à relire, comme toute règle.
+- **Contenu ajouté (à relire par le propriétaire)** : les titres de plis « À vérifier » et « Rappels » avec « 1 point »
+  ou « N points ». Aucun autre mot.
+- **Ce qui reste au propriétaire** :
+  1. Fournir en PDF (comme la page des tarifs) la page d'ameli « Mon bilan prévention par les médecins, un temps
+     d'échange dédié à la prévention » (espace médecin), et la circulaire CIR-14/2025 si elle traite du RDV : si l'une
+     dit que l'acte en sus se facture sur une feuille de soins à part, elle se relève, puis la règle et l'affichage en
+     deux factures se construisent par la chaîne (relevé, fiche, cas, oracle). Sans texte, la fiche garde G + RDV =
+     60,00 € (ce que permettent les arrêtés).
+  2. Décider si « À vérifier » doit rester plié quand il porte une question qui change le code (tranche d'âge du RDV
+     « à préciser » : G, ou RDV) ; aujourd'hui, seul le compte le signale.
+
+#### 9.iy, l'aide-mémoire à la place des « situations à repérer » (14 décembre 2026)
+
+Retour du propriétaire, sur la rangée « Les situations à repérer » du moyeu : « J'ai du mal à comprendre l'utilité
+d'appuyer sur les situations à repérer, ça semble renvoyer au formulaire mais je crois ça fait rien, ou alors je pensais
+ça expliquait les conditions de ces situations, mais en fait non. Pourquoi celles-là et pas les autres, celles qui sont
+sur MG France ? À la base je voyais plus un onglet ou endroit où tu mettais toutes les situations à penser, avec les plus
+courantes ou utilisées au début. » Convenu avec lui : un vrai aide-mémoire.
+
+- **Le bouton et le panneau** (`src/components/cotations/AideMemoire.tsx`, classes `co-memo-*` de `cotations.css`) : en
+  tête de l'assistant, à la place de la rangée (`Situations.tsx` retiré), « Aide-mémoire · 47 cotations à penser » (le
+  nombre est celui des lignes). Il ouvre un `popover="auto"` natif, `role="dialog"`, nommé par son titre : à partir de
+  960 px, un panneau à gauche (480 px, 44 % de la fenêtre au plus), posé sur les questions, le résultat restant visible
+  à droite (à 960 px : panneau jusqu'à 422 px, résultat à partir de 522 px) ; au téléphone, une feuille plein écran, la
+  page dessous en `visibility: hidden` et `overflow: hidden` (clavier et lecteur d'écran restent dans la feuille, comme
+  l'affiche des articles). Échap, « Fermer » et un appui à côté ferment ; le focus va à « Fermer » à l'ouverture et
+  revient au bouton à la fermeture (Échap, « Fermer »). Sans script, le bouton l'ouvre et « Fermer » le ferme (attributs
+  `popovertarget`), le texte est lu, « Ajouter », le pied et les sources sont masqués (`scripting: none`). Sans
+  `popover` natif (Safari avant 17), le script l'ouvre par une classe. Le contenu est dans le HTML du build.
+- **Le contenu** (`src/data/cotations/aide-memoire.ts`) : les douze situations, les 33 actes de la base (MG France
+  compris) et les questions du contexte qui ajoutent un code, en 47 lignes et sept groupes, par moment de la
+  consultation : « Selon le patient », « Un enfant », « Selon d'où il vient », « Un geste en plus », « Un dossier ou une
+  consultation longue », « Hors du cabinet », « Le soir, le week-end, la garde ». Chaque ligne, sans rien ouvrir : ses
+  codes, leur montant dans le secteur du médecin (dit en tête : « Montants : Secteur 2 sans OPTAM · tarif opposable »),
+  la condition de chaque code, « Sources » (les relevés, chargés un par un par `/api/cotations/releve`). Au-delà de
+  quatre codes (suture : 13, contentions : 9, articulations : 7), une ligne « N codes · de … à … », la liste des codes et
+  la condition commune (suture, articulations) ou « Conditions : voir les sources » (contentions : leurs conditions
+  diffèrent d'un code à l'autre).
+- **Aucune condition nouvelle.** La condition de chaque code est mot pour mot sa ligne du tableau du moyeu (`TABLEAU`,
+  déjà publiée, relue, chacune avec ses relevés) ; jamais un résumé écrit à la main, qui aurait pu perdre ce qui décide de
+  l'argent (secteur, délai, « une fois par… »). Garde de la construction `refusDeLAideMemoire`
+  (src/lib/cotations/aide-memoire-construction.ts, appelée par le moyeu et les pages d'actes) : code hors de la base ou
+  sans ligne au tableau, relevé cité absent, acte, situation ou question inconnus, identifiant en double ou non neutre,
+  ligne de situation qui ne porte pas l'identifiant de sa situation ; **et tout acte de la base ou toute situation sans
+  ligne** (un acte ajouté plus tard arrête la construction tant qu'il n'a pas sa ligne).
+- **« Ajouter »** (lignes de situation et d'acte) : coche l'acte (et ce que la situation tranche : « de 3 à 12 ans » de la
+  CSO), comme un appui sur une situation ; la ligne passe à « Ajouté » (pastille verte, ligne teintée) avec « Annuler »
+  (qui retire l'acte, et une réponse posée par la ligne si le médecin ne l'a pas changée) ; le calcul part au serveur et
+  le résultat change (à droite à l'ordinateur ; dans le pied du panneau partout : « Ta cotation · G + DEQP003 · 43,81 € »,
+  « Voir ma cotation »). Tant que la ligne est la dernière ajoutée, chaque demande au serveur porte sa situation : la
+  ligne dit « Il reste à répondre : <question> » (la question de `questionDeLaSituation`, la même logique qu'avant) et
+  « Répondre » ferme le panneau et y met le focus. Rien ne saute tout seul pendant que le panneau est ouvert.
+- **« Répondre »** (lignes sans acte : `sas`, `age-80`, le lieu, les horaires, la garde, l'adressage) : ferme le panneau
+  et mène à la question (ou à sa question de repli tant qu'elle ne se pose pas ; sinon le bouton est inactif et la ligne
+  le dit) ; jamais une réponse (aucune majoration ne se répond à la place du médecin).
+- **Données jusqu'à l'îlot** : `virtual:cotations/aide-memoire` (greffon `gardeDeLaBase`) calcule l'aide-mémoire côté
+  serveur au rendu du build (montants du jour de la construction) et rend `null` dans le navigateur ; l'îlot l'écrit dans
+  un `<script type="application/json">` qu'il relit à l'hydratation (comme le premier calcul) : relevés et montants ne
+  sont ni dans un morceau JS (« rien de la base au navigateur » passe) ni dans un attribut. Poids : moyeu 35,3 → 47,9 Ko
+  en gzip (le JSON et son rendu) ; page ECG 28,0 → 36,5 Ko ; morceau `Assistant` 31 Ko en gzip.
+- **Pages d'actes** : le même aide-mémoire, limité aux lignes qui, ajoutées à l'acte de la page, donnent une cotation ou
+  une réponse à compléter et ajoutent quelque chose ; les lignes « Répondre » restent toutes.
+- **Mesure** (`evenementsDeLaLigne`, essayée) : une ligne de situation garde ses séries (`data-ph="cotations_situation_<id>"`,
+  `cotations_situation`) ; les autres lignes : `data-ph="cotations_memo_<id>"` et l'événement `cotations_memo`
+  ({ ligne: id }) ; `cotations_acte` pour chaque acte qu'un ajout coche ; `cotations_memo_ouvert` à l'ouverture ; boutons
+  `cotations_memo`, `cotations_memo_fermer`, `cotations_memo_annuler`, `cotations_memo_question`, `cotations_memo_voir`.
+  `age-80` et `meg` (elles disent l'âge) : `ph-no-capture`, aucun événement. Séries arrêtées : `cotations_situations_pli`,
+  `cotations_situations_voir`. Identifiants nouveaux (ne changent pas, ne se réutilisent pas) : les valeurs d'actes
+  (`ecg`, `suture`…), `meg`, `mcg`, `mcu`, `visite`, `visite-nuit`, `ik`, `teleconsultation`, `mu`, `garde`,
+  `garde-visite`, `urgence`, `mhp`.
+- **L'ordre, à revoir sur la mesure.** Premier jugement : gestes dans l'ordre des plaquettes de MG France (ECG, frottis,
+  suture, infiltration…), ailleurs la fréquence en médecine générale. Requête PostHog (HogQL), sur 30 jours, à rejouer
+  vers le 15 janvier 2027 :
+
+  ```sql
+  SELECT coalesce(properties.acte, properties.ligne, properties.situation) AS ligne, event, count() AS n
+  FROM events
+  WHERE event IN ('cotations_acte', 'cotations_memo', 'cotations_situation')
+    AND timestamp > now() - INTERVAL 30 DAY
+  GROUP BY ligne, event
+  ORDER BY n DESC
+  ```
+  Réordonner les lignes de chaque groupe dans `AIDE_MEMOIRE` d'après le total par ligne (`cotations_acte` dit l'usage
+  réel, d'où que vienne la case ; `cotations_memo` et `cotations_situation`, ce que l'aide-mémoire apporte).
+- **Le pli « À vérifier » qui change le code** (décision demandée en « Ce qui reste au propriétaire », 2, plus haut) :
+  quand un point de « À vérifier » vient d'une règle de vérification qui lit une question affichée, « à préciser » par
+  défaut et encore sans réponse (la tranche d'âge du rendez-vous prévention, qui décide de G ou du RDV ; aussi le motif
+  et le délai d'une sortie d'hôpital, le frottis de dépistage, le rang du patient à domicile), le calcul porte
+  `aVerifierOuvert` (`aVerifierQuiDecide`, src/lib/cotations/calcul.ts, côté serveur) et le pli s'ouvre de lui-même.
+  Sinon il reste plié, comme avant.
+- **Texte nouveau, à relire par le propriétaire** (`src/data/cotations/aide-memoire.ts`) : « Aide-mémoire », « N
+  cotations à penser », « Les cotations à penser pendant la consultation, rangées par moment, les plus courantes
+  d'abord. », « Montants : » (devant le secteur), « Fermer », « Ajouter », « Ajouté », « Annuler », « Répondre », « Il
+  reste à répondre : », « La question paraît seulement quand elle change la cotation. », « Conditions : voir les
+  sources. », « N codes », « de … à … », « Aucun tarif », « Aucun tarif en secteur 2 », « Ta cotation », « Voir ma
+  cotation » ; les sept titres de groupes ; les libellés des lignes qui ne sont pas des situations : « Enfant de moins de
+  6 ans », « Examen obligatoire de l'enfant », « Bilan à l'entrée d'un mineur dans la protection de l'enfance »,
+  « Dépistage de la surdité ou examen de la vision binoculaire », « Adressé par son médecin traitant, avec un retour vers
+  lui », « Sollicité par son médecin traitant, un urgentiste ou le 15 », « Tu adresses ton patient à un autre
+  spécialiste, sous 4 jours ouvrés », « Téléexpertise donnée, sans le patient », « Demande de téléexpertise »,
+  « Électrocardiogramme », « Frottis », « Suture d'une plaie », « Ponction, évacuation ou infiltration d'une
+  articulation », « Bouchon d'oreille », « Contention, attelle ou réduction », « Stérilet : pose, changement ou
+  retrait », « Implant contraceptif », « Spirométrie », « Biopsie de peau », « Panaris, thrombose hémorroïdaire, corps
+  étranger, tamponnement nasal », « Infiltration du canal carpien », « Test d'évaluation d'une dépression ou d'un déficit
+  cognitif », « Consultation longue de déprescription », « Après la consultation d'annonce d'une maladie grave ou d'un
+  VIH », « Visite à domicile », « Visite longue à domicile », « Visite de soins palliatifs », « Visite justifiée la nuit,
+  le dimanche ou un jour férié », « Indemnités kilométriques », « Téléconsultation », « Consultations interrompues pour
+  partir sur-le-champ », « Garde régulée, au cabinet », « Garde régulée, en visite », « Urgence la nuit, le dimanche ou
+  un jour férié », « Hors garde, aux horaires de la permanence des soins ». Les situations gardent leur libellé.
+- **Ce qui reste au propriétaire** : relire les textes ci-dessus et l'ordre des lignes ; dire si l'EHPAD mérite une
+  ligne (la base n'a pas de code propre à l'EHPAD : seul le rang du patient à domicile, `rangDomicile`, en parle) ; dire
+  si l'ASE peut maintenant rester où elle est (elle a sa ligne, la question des douze situations ne se pose plus).
+- **Vérifié** : `npm run test:cotations` (530, dont `aide-memoire.test.ts` : garde, données, logique d'une ligne,
+  mesure, pli ouvert, dessin rendu par React) ; `assembler.mjs --sec` ; build et `verify-site.mjs`, aussi avec
+  `COTATIONS_APERCU=1` ; `comparer-builds` : seules les sept pages des cotations, le morceau `Assistant` et la feuille
+  `lien.*.css` changent. Fonction construite essayée en local (Chromium) : ouverture au clavier (Entrée), focus sur
+  « Fermer », Échap rend le focus au bouton ; « Ajouter » l'ECG : « Ajouté », G + DEQP003 à 43,81 € (S2) à droite et au
+  pied ; « Annuler » le retire ; suture : « Il reste à répondre : Quelle plaie ? », « Répondre » ferme et met le focus
+  dans la question ; RDV : « À vérifier » ouvert ; CLS 0 à 320, 390, 960 et 1 440 px ; rien ne déborde du panneau ;
+  Lighthouse (moyeu, téléphone) : accessibilité 100, bonnes pratiques 100, SEO 100, performance 90 (machine chargée ;
+  même bruit qu'en § 9.iy, tâche 3). WebKitGTK : ouverture, ajout et calcul à 1 440 px, feuille plein écran et page
+  masquée à 390 px.
+### 9.iz Les aides de l'interne : un nouvel outil gratuit, /outils/aides-internes (13 décembre 2026)
 
 **Demande du propriétaire** (13 décembre 2026) : tirer du tableur « Aides, primes et salaires de
 l'interne » d'un syndicat d'internes un outil de `/outils`, utile aux internes et porteur de SEO.
@@ -18023,8 +19528,11 @@ conseil du tableur sur le nombre de jours « déclaratif » du forfait mobilité
   `OUTILS_LAST_UPDATED_ISO` au 13 décembre 2026. Ni l'en-tête ni le pied ne changent.
 - `PLANCHER_FAQ` relevé à 103 pages et 637 questions. Fichiers exclus du `content` de Tailwind
   (`tailwind.config.ts`) ; la feuille commune garde son nom (`_astro_assets.BW61kIOb.css`).
-- **Preuve « pages inchangées »** : construit contre `main`, seuls diffèrent `/outils`, `llms.txt`,
-  le sitemap, et s'ajoutent la page, sa feuille et son image de partage.
+- **Preuve « pages inchangées »** : construit contre `main` (après sa fusion du 14 décembre 2026,
+  cotations publiées), seuls diffèrent `/outils`, `/ig` (son module des outils, tiré du registre :
+  « 7 outils », « Aides de l'interne » en plus, regardé à 360 px), `llms.txt`, le sitemap et les deux
+  articles de § 9.ja ; s'ajoutent la page, sa feuille et son image de partage. Feuille commune
+  inchangée (`_astro_assets.BW61kIOb.css`).
 
 **Relecture du 14 décembre 2026** (question du propriétaire : « complet, à jour, intuitif, fluide,
 stylé, pertinent et cohérent ? ») :
@@ -18042,9 +19550,9 @@ stylé, pertinent et cohérent ? ») :
 
 **Ce qui reste au propriétaire**
 1. Le nom du syndicat, et s'il faut le citer (« d'après le tableur de … ») : la page ne le cite pas.
-2. Le fil d'Ariane des outils existants : c'est la première page publiée sous `/outils/` ; la
-   conception de `/outils` (§ 7) veut qu'ils passent alors à Accueil › Outils gratuits › outil. Pas
-   fait ici : maintenant, ou avec le plan 3 des cotations ?
+2. Le fil d'Ariane des outils existants (Accueil › Outils gratuits › outil, conception de `/outils`,
+   § 7) : laissé au plan 3 des cotations, publiées entre-temps sur `main` (§ 9.iv), qui le prévoit.
+   Cette page a déjà ce fil.
 3. Points sans texte clair, dits comme tels sur la page : l'interne au forfait étudiant de la CAF
    (déduit de son inscription en DES), la date de la limite de 28 ans, le cumul du forfait mobilités
    durables avec l'indemnité de transport de 130 € (la page ne l'affirme pas).
@@ -18054,7 +19562,7 @@ stylé, pertinent et cohérent ? ») :
 5. L'entrée dans la liste « Outils gratuits » de l'en-tête ou le pied : non faite (mesure aux sept
    largeurs exigée) ; le `<h1>` de `/outils` reste sans « Tous » (six outils désormais : à décider).
 
-### 9.ix Contenu modifié : deux articles des internes mènent aux aides de l'interne (14 décembre 2026)
+### 9.ja Contenu modifié : deux articles des internes mènent aux aides de l'interne (14 décembre 2026)
 
 Accord du propriétaire (« fais les choses bien, je te fais confiance », 14 décembre 2026). Procédure
 `nouvel-article`, « Modifier un article déjà en ligne » : un lien posé sur des mots déjà présents, aucun

@@ -35,6 +35,7 @@
       "jour": "dimanche-ferie",
       "heure": "jour",
       "garde": true,
+      "age": "26-79",
       "actes": [
         "implant"
       ],
@@ -62,8 +63,8 @@
     }
   },
   {
-    "id": "n-hors-champ-p27-crd-spirometrie",
-    "regle": "hors-champ-p27-crd-spirometrie",
+    "id": "n-hors-champ-p27-crd-spirometrie-26-ans-et-plus",
+    "regle": "hors-champ-p27-crd-spirometrie-26-ans-et-plus",
     "sens": "negatif",
     "attenduDe": "moteur",
     "reponses": {
@@ -113,6 +114,7 @@
       "jour": "ouvre",
       "heure": "jour",
       "adresse": "non",
+      "age": "26-79",
       "relation": "autre-mt",
       "sollicite4j": true,
       "actes": [
@@ -138,8 +140,8 @@
     }
   },
   {
-    "id": "n-hors-champ-p27-mcu-spirometrie",
-    "regle": "hors-champ-p27-mcu-spirometrie",
+    "id": "n-hors-champ-p27-mcu-spirometrie-26-ans-et-plus",
+    "regle": "hors-champ-p27-mcu-spirometrie-26-ans-et-plus",
     "sens": "negatif",
     "attenduDe": "moteur",
     "reponses": {
@@ -214,6 +216,93 @@
     }
   },
   {
+    "id": "n-hors-champ-p27-mhp-domicile-1",
+    "regle": "hors-champ-p27-mhp-domicile-1",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "non",
+      "urgence": false,
+      "justifiee": false,
+      "relation": "a-preciser",
+      "actes": [
+        "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [
+        "MZHB002"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mhp-domicile-1-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-1-visite-longue",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "non",
+      "urgence": false,
+      "justifiee": false,
+      "age": "26-79",
+      "relation": "a-preciser",
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "vlContexte": "a-preciser",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MHP",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [
+        "MZHB002"
+      ],
+      "aVerifier": 3
+    }
+  },
+  {
     "id": "n-hors-champ-p27-mhp-domicile-10",
     "regle": "hors-champ-p27-mhp-domicile-10",
     "sens": "negatif",
@@ -227,13 +316,14 @@
       "garde": false,
       "urgence": false,
       "justifiee": true,
-      "zoneMontagne": "aucun",
       "appel19h7h": false,
+      "relation": "a-preciser",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "aucun",
       "secteur": "s2"
     },
     "attendu": {
@@ -251,6 +341,50 @@
         "MHP"
       ],
       "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mhp-domicile-10-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-10-visite-longue",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-matin",
+      "heure": "0-6",
+      "garde": false,
+      "urgence": false,
+      "justifiee": true,
+      "appel19h7h": false,
+      "age": "26-79",
+      "relation": "a-preciser",
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "aucun",
+      "vlContexte": "a-preciser",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MZHB002",
+        "MD",
+        "MHP"
+      ],
+      "aVerifier": 4
     }
   },
   {
@@ -268,13 +402,14 @@
       "adresse": "non",
       "urgence": false,
       "justifiee": true,
-      "zoneMontagne": "aucun",
       "appel19h7h": false,
+      "relation": "a-preciser",
       "actes": [
         "articulaire"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "aucun",
       "secteur": "s2"
     },
     "attendu": {
@@ -295,8 +430,53 @@
     }
   },
   {
-    "id": "n-hors-champ-p27-mhp-soir-spirometrie",
-    "regle": "hors-champ-p27-mhp-soir-spirometrie",
+    "id": "n-hors-champ-p27-mhp-domicile-2-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-2-visite-longue",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "non",
+      "urgence": false,
+      "justifiee": true,
+      "appel19h7h": false,
+      "age": "26-79",
+      "relation": "a-preciser",
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "zoneMontagne": "aucun",
+      "vlContexte": "a-preciser",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MZHB002",
+        "MD",
+        "MHP"
+      ],
+      "aVerifier": 4
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mhp-soir-spirometrie-26-ans-et-plus",
+    "regle": "hors-champ-p27-mhp-soir-spirometrie-26-ans-et-plus",
     "sens": "negatif",
     "attenduDe": "moteur",
     "reponses": {
@@ -371,8 +551,8 @@
     }
   },
   {
-    "id": "n-hors-champ-p27-mhp-soir-urgence-appel-avant-19h-spirometrie",
-    "regle": "hors-champ-p27-mhp-soir-urgence-appel-avant-19h-spirometrie",
+    "id": "n-hors-champ-p27-mhp-soir-urgence-appel-avant-19h-spirometrie-26-ans-et-plus",
+    "regle": "hors-champ-p27-mhp-soir-urgence-appel-avant-19h-spirometrie-26-ans-et-plus",
     "sens": "negatif",
     "attenduDe": "moteur",
     "reponses": {
@@ -489,6 +669,49 @@
     }
   },
   {
+    "id": "n-hors-champ-p27-mvr-domicile-1-visite-longue",
+    "regle": "hors-champ-p27-mvr-domicile-1-visite-longue",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "sas",
+      "sas24h": true,
+      "age": "26-79",
+      "relation": "a-preciser",
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "vlContexte": "a-preciser",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MVR",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [
+        "MZHB002"
+      ],
+      "aVerifier": 4
+    }
+  },
+  {
     "id": "n-hors-champ-p27-mvr-domicile-2",
     "regle": "hors-champ-p27-mvr-domicile-2",
     "sens": "negatif",
@@ -502,6 +725,7 @@
       "garde": false,
       "adresse": "sas",
       "sas24h": true,
+      "relation": "a-preciser",
       "actes": [
         "articulaire"
       ],
@@ -529,8 +753,74 @@
     }
   },
   {
+    "id": "n-hors-champ-p27-mvr-domicile-2-visite-longue",
+    "regle": "hors-champ-p27-mvr-domicile-2-visite-longue",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "adresse": "sas",
+      "sas24h": true,
+      "age": "26-79",
+      "relation": "a-preciser",
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "vlContexte": "a-preciser",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MVR",
+          "montant": 10
+        }
+      ],
+      "total": 40,
+      "nePasAjouter": [
+        "MZHB002"
+      ],
+      "aVerifier": 4
+    }
+  },
+  {
     "id": "p-hors-champ-p27-crd-spirometrie",
     "regle": "hors-champ-p27-crd-spirometrie",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "jour": "dimanche-ferie",
+      "garde": true,
+      "age": "0-5",
+      "actes": [
+        "spirometrie"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-crd-spirometrie-26-ans-et-plus",
+    "regle": "hors-champ-p27-crd-spirometrie-26-ans-et-plus",
     "sens": "positif",
     "attenduDe": "moteur",
     "reponses": {
@@ -597,6 +887,28 @@
   {
     "id": "p-hors-champ-p27-crm-spirometrie",
     "regle": "hors-champ-p27-crm-spirometrie",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "0-6",
+      "garde": true,
+      "age": "0-5",
+      "actes": [
+        "spirometrie"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-crm-spirometrie-26-ans-et-plus",
+    "regle": "hors-champ-p27-crm-spirometrie-26-ans-et-plus",
     "sens": "positif",
     "attenduDe": "moteur",
     "reponses": {
@@ -691,6 +1003,28 @@
       "dateActe": "2026-03-02",
       "heure": "20-21",
       "garde": true,
+      "age": "0-5",
+      "actes": [
+        "spirometrie"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-crn-spirometrie-26-ans-et-plus",
+    "regle": "hors-champ-p27-crn-spirometrie-26-ans-et-plus",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "garde": true,
       "actes": [
         "spirometrie"
       ]
@@ -750,6 +1084,28 @@
   {
     "id": "p-hors-champ-p27-crs-spirometrie",
     "regle": "hors-champ-p27-crs-spirometrie",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "jour": "samedi-aprem",
+      "garde": true,
+      "age": "0-5",
+      "actes": [
+        "spirometrie"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-crs-spirometrie-26-ans-et-plus",
+    "regle": "hors-champ-p27-crs-spirometrie-26-ans-et-plus",
     "sens": "positif",
     "attenduDe": "moteur",
     "reponses": {
@@ -820,6 +1176,28 @@
     "attenduDe": "moteur",
     "reponses": {
       "dateActe": "2026-03-02",
+      "age": "0-5",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "spirometrie"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mcu-spirometrie-26-ans-et-plus",
+    "regle": "hors-champ-p27-mcu-spirometrie-26-ans-et-plus",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
       "relation": "autre-mt",
       "sollicite4j": true,
       "actes": [
@@ -883,6 +1261,32 @@
     }
   },
   {
+    "id": "p-hors-champ-p27-mhp-domicile-1-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-1-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "p-hors-champ-p27-mhp-domicile-10",
     "regle": "hors-champ-p27-mhp-domicile-10",
     "sens": "positif",
@@ -910,6 +1314,34 @@
     }
   },
   {
+    "id": "p-hors-champ-p27-mhp-domicile-10-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-10-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-matin",
+      "heure": "0-6",
+      "justifiee": true,
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "p-hors-champ-p27-mhp-domicile-11",
     "regle": "hors-champ-p27-mhp-domicile-11",
     "sens": "positif",
@@ -923,6 +1355,34 @@
       "urgence": true,
       "actes": [
         "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-11-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-11-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-matin",
+      "heure": "0-6",
+      "urgence": true,
+      "actes": [
+        "articulaire",
+        "visite-longue"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
@@ -965,6 +1425,35 @@
     }
   },
   {
+    "id": "p-hors-champ-p27-mhp-domicile-12-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-12-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-matin",
+      "heure": "0-6",
+      "urgence": true,
+      "justifiee": true,
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "p-hors-champ-p27-mhp-domicile-13",
     "regle": "hors-champ-p27-mhp-domicile-13",
     "sens": "positif",
@@ -977,6 +1466,33 @@
       "heure": "20-21",
       "actes": [
         "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-13-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-13-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-aprem",
+      "heure": "20-21",
+      "actes": [
+        "articulaire",
+        "visite-longue"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
@@ -1018,6 +1534,34 @@
     }
   },
   {
+    "id": "p-hors-champ-p27-mhp-domicile-14-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-14-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-aprem",
+      "heure": "20-21",
+      "urgence": true,
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "p-hors-champ-p27-mhp-domicile-15",
     "regle": "hors-champ-p27-mhp-domicile-15",
     "sens": "positif",
@@ -1030,6 +1574,33 @@
       "heure": "20-21",
       "actes": [
         "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-15-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-15-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-05-15",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "pont",
+      "heure": "20-21",
+      "actes": [
+        "articulaire",
+        "visite-longue"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
@@ -1071,6 +1642,34 @@
     }
   },
   {
+    "id": "p-hors-champ-p27-mhp-domicile-16-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-16-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-05-15",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "pont",
+      "heure": "20-21",
+      "justifiee": true,
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "p-hors-champ-p27-mhp-domicile-17",
     "regle": "hors-champ-p27-mhp-domicile-17",
     "sens": "positif",
@@ -1084,6 +1683,34 @@
       "urgence": true,
       "actes": [
         "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-17-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-17-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-05-15",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "pont",
+      "heure": "20-21",
+      "urgence": true,
+      "actes": [
+        "articulaire",
+        "visite-longue"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
@@ -1126,6 +1753,35 @@
     }
   },
   {
+    "id": "p-hors-champ-p27-mhp-domicile-18-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-18-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-05-15",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "pont",
+      "heure": "20-21",
+      "urgence": true,
+      "justifiee": true,
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "p-hors-champ-p27-mhp-domicile-19",
     "regle": "hors-champ-p27-mhp-domicile-19",
     "sens": "positif",
@@ -1137,6 +1793,32 @@
       "jour": "dimanche-ferie",
       "actes": [
         "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-19-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-19-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-08",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "dimanche-ferie",
+      "actes": [
+        "articulaire",
+        "visite-longue"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
@@ -1177,6 +1859,33 @@
     }
   },
   {
+    "id": "p-hors-champ-p27-mhp-domicile-2-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-2-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "justifiee": true,
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "p-hors-champ-p27-mhp-domicile-3",
     "regle": "hors-champ-p27-mhp-domicile-3",
     "sens": "positif",
@@ -1189,6 +1898,33 @@
       "urgence": true,
       "actes": [
         "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-3-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-3-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "urgence": true,
+      "actes": [
+        "articulaire",
+        "visite-longue"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
@@ -1230,6 +1966,60 @@
     }
   },
   {
+    "id": "p-hors-champ-p27-mhp-domicile-4-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-4-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "urgence": true,
+      "justifiee": true,
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-5-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-5-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "21-24",
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "p-hors-champ-p27-mhp-domicile-6",
     "regle": "hors-champ-p27-mhp-domicile-6",
     "sens": "positif",
@@ -1256,6 +2046,33 @@
     }
   },
   {
+    "id": "p-hors-champ-p27-mhp-domicile-6-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-6-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "21-24",
+      "justifiee": true,
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "p-hors-champ-p27-mhp-domicile-7",
     "regle": "hors-champ-p27-mhp-domicile-7",
     "sens": "positif",
@@ -1268,6 +2085,33 @@
       "urgence": true,
       "actes": [
         "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-domicile-7-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-7-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "21-24",
+      "urgence": true,
+      "actes": [
+        "articulaire",
+        "visite-longue"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",
@@ -1309,6 +2153,34 @@
     }
   },
   {
+    "id": "p-hors-champ-p27-mhp-domicile-8-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-8-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "21-24",
+      "urgence": true,
+      "justifiee": true,
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "p-hors-champ-p27-mhp-domicile-9",
     "regle": "hors-champ-p27-mhp-domicile-9",
     "sens": "positif",
@@ -1335,8 +2207,58 @@
     }
   },
   {
+    "id": "p-hors-champ-p27-mhp-domicile-9-visite-longue",
+    "regle": "hors-champ-p27-mhp-domicile-9-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-matin",
+      "heure": "0-6",
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "p-hors-champ-p27-mhp-soir-spirometrie",
     "regle": "hors-champ-p27-mhp-soir-spirometrie",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "age": "0-5",
+      "relation": "mt",
+      "actes": [
+        "spirometrie",
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-soir-spirometrie-26-ans-et-plus",
+    "regle": "hors-champ-p27-mhp-soir-spirometrie-26-ans-et-plus",
     "sens": "positif",
     "attenduDe": "moteur",
     "reponses": {
@@ -1381,6 +2303,30 @@
   {
     "id": "p-hors-champ-p27-mhp-soir-urgence-appel-avant-19h-spirometrie",
     "regle": "hors-champ-p27-mhp-soir-urgence-appel-avant-19h-spirometrie",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "heure": "20-21",
+      "urgence": true,
+      "age": "0-5",
+      "relation": "mt",
+      "actes": [
+        "spirometrie",
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-soir-urgence-appel-avant-19h-spirometrie-26-ans-et-plus",
+    "regle": "hors-champ-p27-mhp-soir-urgence-appel-avant-19h-spirometrie-26-ans-et-plus",
     "sens": "positif",
     "attenduDe": "moteur",
     "reponses": {
@@ -1433,6 +2379,30 @@
       "dateActe": "2026-03-07",
       "jour": "samedi-aprem",
       "heure": "20-21",
+      "age": "0-5",
+      "relation": "mt",
+      "actes": [
+        "spirometrie",
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-spirometrie-26-ans-et-plus",
+    "regle": "hors-champ-p27-mhp-spirometrie-26-ans-et-plus",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "jour": "samedi-aprem",
+      "heure": "20-21",
       "relation": "mt",
       "actes": [
         "spirometrie",
@@ -1473,6 +2443,31 @@
   {
     "id": "p-hors-champ-p27-mhp-urgence-appel-avant-19h-spirometrie",
     "regle": "hors-champ-p27-mhp-urgence-appel-avant-19h-spirometrie",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "jour": "samedi-aprem",
+      "heure": "20-21",
+      "urgence": true,
+      "age": "0-5",
+      "relation": "mt",
+      "actes": [
+        "spirometrie",
+        "adressage-4j"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mhp-urgence-appel-avant-19h-spirometrie-26-ans-et-plus",
+    "regle": "hors-champ-p27-mhp-urgence-appel-avant-19h-spirometrie-26-ans-et-plus",
     "sens": "positif",
     "attenduDe": "moteur",
     "reponses": {
@@ -1569,6 +2564,33 @@
     }
   },
   {
+    "id": "p-hors-champ-p27-mvr-domicile-1-visite-longue",
+    "regle": "hors-champ-p27-mvr-domicile-1-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "adresse": "sas",
+      "sas24h": true,
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "p-hors-champ-p27-mvr-domicile-2",
     "regle": "hors-champ-p27-mvr-domicile-2",
     "sens": "positif",
@@ -1596,6 +2618,34 @@
     }
   },
   {
+    "id": "p-hors-champ-p27-mvr-domicile-2-visite-longue",
+    "regle": "hors-champ-p27-mvr-domicile-2-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "heure": "20-21",
+      "adresse": "sas",
+      "sas24h": true,
+      "actes": [
+        "articulaire",
+        "visite-longue"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "p-hors-champ-p27-mvr-domicile-3",
     "regle": "hors-champ-p27-mvr-domicile-3",
     "sens": "positif",
@@ -1609,6 +2659,34 @@
       "sas24h": true,
       "actes": [
         "articulaire"
+      ],
+      "articulaireGeste": "ponction",
+      "articulaireSiege": "membre-superieur",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mvr-domicile-3-visite-longue",
+    "regle": "hors-champ-p27-mvr-domicile-3-visite-longue",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "samedi-matin",
+      "adresse": "sas",
+      "sas24h": true,
+      "actes": [
+        "articulaire",
+        "visite-longue"
       ],
       "articulaireGeste": "ponction",
       "articulaireSiege": "membre-superieur",

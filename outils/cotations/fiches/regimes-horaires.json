@@ -1868,10 +1868,50 @@
                       {
                         "q": "actes",
                         "contient": "soins-palliatifs"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "avis-consultant"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "cso"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "cse"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "ase"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "cte"
                       }
                     ]
                   }
                 ]
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
               }
             ]
           }
@@ -2603,7 +2643,7 @@
           }
         ]
       },
-      "raison": "Garde régulée, visite non justifiée : deux lectures pour les IK. Lecture A : les majorations de garde ne se cumulent avec aucune autre majoration, « à l’exception des indemnités kilométriques (IK) de l’article 13 (C) » (NGAP, article 22-3) : IK dues, hors de l’agglomération. Lecture B : l’article 13 C ne rembourse les IK du généraliste qu’« à la condition que la visite ouvre droit » à la MU ou à la majoration de déplacement, ce que fait seulement une visite justifiée : pas d’IK. L’outil ne les ajoute pas ; visite justifiée, il les ajoute.",
+      "raison": "Garde régulée, visite non justifiée : deux lectures pour les IK. Lecture A : les majorations de garde ne se cumulent avec aucune autre majoration, « à l’exception des indemnités kilométriques (IK) de l’article 13 (C) » (NGAP, article 22-3) : IK dues, hors de l’agglomération (IKM quand ton cabinet et le domicile du patient sont tous deux en zone de montagne). Lecture B : l’article 13 C ne rembourse les IK du généraliste qu’« à la condition que la visite ouvre droit » à la MU ou à la majoration de déplacement, ce que fait seulement une visite justifiée : pas d’IK. L’outil ne les ajoute pas ; visite justifiée, il les ajoute.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -12389,6 +12429,48 @@
                 "ligne": "VG"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
+                }
+              ]
+            }
           }
         ]
       },
@@ -12465,6 +12547,48 @@
                 "ligne": "VG"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
+                }
+              ]
+            }
           }
         ]
       },
@@ -12593,6 +12717,48 @@
                 "ligne": "VG"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
+                }
+              ]
+            }
           }
         ]
       },
@@ -12674,6 +12840,48 @@
                 "ligne": "VG"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
+                }
+              ]
+            }
           }
         ]
       },
@@ -12821,6 +13029,48 @@
                 "ligne": "LHLB001"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
+                }
+              ]
+            }
           }
         ]
       },
@@ -12922,6 +13172,48 @@
                 "ligne": "LHLB001"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
+                }
+              ]
+            }
           }
         ]
       },
@@ -13079,6 +13371,48 @@
                 "ligne": "LHLB001"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
+                }
+              ]
+            }
           }
         ]
       },
@@ -13185,6 +13519,48 @@
                 "ligne": "LHLB001"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
+                }
+              ]
+            }
           }
         ]
       },
@@ -13305,6 +13681,48 @@
                 "ligne": "VG"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
+                }
+              ]
+            }
           }
         ]
       },
@@ -13382,6 +13800,48 @@
                 "ligne": "VG"
               }
             ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "ligne": "CCP"
+                },
+                {
+                  "ligne": "COE"
+                },
+                {
+                  "ligne": "MPH"
+                },
+                {
+                  "ligne": "IMT"
+                },
+                {
+                  "ligne": "VL"
+                },
+                {
+                  "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
+                }
+              ]
+            }
           }
         ]
       },
@@ -13497,14 +13957,15 @@
           }
         ]
       },
-      "raison": "Visite justifiée, adressée par le SAS, faite sous 24 heures : la MD se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la MVR, à l’article 14.1.5, est « cumulable avec les majorations SNP, SHE et le code prestation MCY », sans la MD. L’outil n’ajoute pas la MD, ni les IK qu’elle ouvrirait.",
+      "raison": "Visite justifiée, adressée par le SAS, faite sous 24 heures : la MD (la MDM en zone de montagne) se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la MVR, à l’article 14.1.5, est « cumulable avec les majorations SNP, SHE et le code prestation MCY », sans la MD. L’outil n’ajoute pas la MD ou la MDM, ni les IK qu’elle ouvrirait.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-28-art-14-2",
         "ameli-ngap-p-29-art-14-2-3",
         "ameli-ngap-p-27-art-14-1-5",
-        "ameli-ngap-p-19-art-13-c-mu-md"
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-29-art-14-2-5"
       ]
     },
     {
@@ -13557,14 +14018,15 @@
           }
         ]
       },
-      "raison": "Visite justifiée, adressée par le SAS, faite plus de 24 heures après l’appel : la MD se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2), et la liste de ce que la SNP ne cumule pas ne la nomme pas (article 14.1.3). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la SNP est à l’article 14.1.3. L’outil n’ajoute pas la MD, ni les IK qu’elle ouvrirait.",
+      "raison": "Visite justifiée, adressée par le SAS, faite plus de 24 heures après l’appel : la MD (la MDM en zone de montagne) se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2), et la liste de ce que la SNP ne cumule pas ne la nomme pas (article 14.1.3). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la SNP est à l’article 14.1.3. L’outil n’ajoute pas la MD ou la MDM, ni les IK qu’elle ouvrirait.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-28-art-14-2",
         "ameli-ngap-p-29-art-14-2-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "ameli-ngap-p-19-art-13-c-mu-md"
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-29-art-14-2-5"
       ]
     },
     {
@@ -13775,14 +14237,15 @@
           }
         ]
       },
-      "raison": "Visite justifiée, adressée par le SAS, faite sous 24 heures : la MD se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la MVR, à l’article 14.1.5, est « cumulable avec les majorations SNP, SHE et le code prestation MCY », sans la MD. L’outil n’ajoute pas la MD, ni les IK qu’elle ouvrirait.",
+      "raison": "Visite justifiée, adressée par le SAS, faite sous 24 heures : la MD (la MDM en zone de montagne) se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la MVR, à l’article 14.1.5, est « cumulable avec les majorations SNP, SHE et le code prestation MCY », sans la MD. L’outil n’ajoute pas la MD ou la MDM, ni les IK qu’elle ouvrirait.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-28-art-14-2",
         "ameli-ngap-p-29-art-14-2-3",
         "ameli-ngap-p-27-art-14-1-5",
-        "ameli-ngap-p-19-art-13-c-mu-md"
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-29-art-14-2-5"
       ]
     },
     {
@@ -13840,14 +14303,15 @@
           }
         ]
       },
-      "raison": "Visite justifiée, adressée par le SAS, faite plus de 24 heures après l’appel : la MD se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2), et la liste de ce que la SNP ne cumule pas ne la nomme pas (article 14.1.3). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la SNP est à l’article 14.1.3. L’outil n’ajoute pas la MD, ni les IK qu’elle ouvrirait.",
+      "raison": "Visite justifiée, adressée par le SAS, faite plus de 24 heures après l’appel : la MD (la MDM en zone de montagne) se lit de deux façons. Lecture A : elle s’ajoute, « en sus des honoraires » (NGAP, article 14.2), et la liste de ce que la SNP ne cumule pas ne la nomme pas (article 14.1.3). Lecture B : « La majoration de déplacement ne se cumule pas avec les majorations mentionnées aux articles 14 et 14.1 ci-dessus » (article 14.2, 3), et la SNP est à l’article 14.1.3. L’outil n’ajoute pas la MD ou la MDM, ni les IK qu’elle ouvrirait.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-28-art-14-2",
         "ameli-ngap-p-29-art-14-2-3",
         "ameli-ngap-p-26-art-14-1-3-non-cumul",
-        "ameli-ngap-p-19-art-13-c-mu-md"
+        "ameli-ngap-p-19-art-13-c-mu-md",
+        "ameli-ngap-p-29-art-14-2-5"
       ]
     },
     {
@@ -14885,6 +15349,14 @@
                       "contient": "soins-palliatifs"
                     }
                   ]
+                },
+                {
+                  "q": "actes",
+                  "contient": "avis-consultant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "cso"
                 }
               ]
             }
@@ -14990,6 +15462,14 @@
                       "contient": "soins-palliatifs"
                     }
                   ]
+                },
+                {
+                  "q": "actes",
+                  "contient": "avis-consultant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "cso"
                 }
               ]
             }
@@ -15090,6 +15570,14 @@
                       "contient": "soins-palliatifs"
                     }
                   ]
+                },
+                {
+                  "q": "actes",
+                  "contient": "avis-consultant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "cso"
                 }
               ]
             }
@@ -15195,6 +15683,14 @@
                       "contient": "soins-palliatifs"
                     }
                   ]
+                },
+                {
+                  "q": "actes",
+                  "contient": "avis-consultant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "cso"
                 }
               ]
             }
@@ -15293,6 +15789,14 @@
                       "contient": "soins-palliatifs"
                     }
                   ]
+                },
+                {
+                  "q": "actes",
+                  "contient": "avis-consultant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "cso"
                 }
               ]
             }
@@ -15391,6 +15895,14 @@
                       "contient": "soins-palliatifs"
                     }
                   ]
+                },
+                {
+                  "q": "actes",
+                  "contient": "avis-consultant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "cso"
                 }
               ]
             }

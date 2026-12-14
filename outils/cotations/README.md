@@ -46,6 +46,11 @@ documents (sources/)  →  relevés mot pour mot (releves/)  →  fiches (fiches
    contrôle sans nouvelle (base réassemblée) la relève ; un contrôle qui trouve du nouveau ou un écart
    s'inscrit à `baseAJour: false` et ne la bouge pas.
 
+6. **La couverture** (plan 3, tâche 2, `couverture.md`) : chaque code de la page des tarifs d'ameli a un verdict
+   (« dans la base », « à ajouter », « hors champ ») avec la phrase du texte qui le dit ; la liste des codes est
+   tirée du PDF du registre (`couverture-codes.mjs`, `couverture-codes.json`), et `test/couverture.test.mjs`
+   et `controle-sources.mjs` échouent quand un code n'a pas de verdict (`controle-mensuel.md`, § 3 ter).
+
 Jamais une valeur écrite à la main, tirée de la mémoire, d'une habitude, de l'ancien guide de
 l'application (`roshangbd/hippodocfinary`, `src/data/cotations/` : liste de contrôle seulement) ou
 déduite d'un autre document.
@@ -79,7 +84,7 @@ Un tableau ; une entrée par document :
 
 | Champ | Contenu |
 |---|---|
-| `id` | identifiant en minuscules, mots séparés par des tirets ; préfixe selon l'émetteur : `jo-` (Journal officiel), `legi-` (article de code consolidé), `ameli-`, `ars-`, `urps-`, `cnam-`, `omniprat-`, `atih-`. Une fiche CCAM, si une est un jour demandée : `ameli-ccam-<code>`. Jamais renommé ni réutilisé. |
+| `id` | identifiant en minuscules, mots séparés par des tirets ; préfixe selon l'émetteur : `jo-` (Journal officiel), `legi-` (article de code consolidé), `ameli-`, `ars-`, `urps-`, `cnam-`, `omniprat-`, `atih-`, `mgfrance-`. Une fiche CCAM, si une est un jour demandée : `ameli-ccam-<code>`. Jamais renommé ni réutilisé. |
 | `titre` | le titre exact du document. |
 | `emetteur` | qui le publie. |
 | `rang` | 1, 2, 3 ou 4 (tableau ci-dessus). |

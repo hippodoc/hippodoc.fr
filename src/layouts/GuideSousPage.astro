@@ -17,6 +17,9 @@
  * dans son contenu (`<div class="band da-bloc">`, sable puis ciel), et la fin
  * (les articles, « Le guide complet », l'avertissement, le soleil sur l'eau
  * du pied). Styles dans src/styles/guide.css, partagés avec le hub.
+ *
+ * Mesure (autocapture) : `guide_declarations_fil_outils` (le lien « Outils gratuits » du fil d'Ariane, à
+ * partir du 20 décembre 2026 : src/lib/fil-des-outils.ts).
  */
 import '@/styles/guide.css';
 import BlogReadMore from '@/components/BlogReadMore.astro';
@@ -24,6 +27,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { SITE_URL } from '@/lib/site';
+import { elementsDuFil, filParLesOutils } from '@/lib/fil-des-outils';
 import { GUIDE_DECLARATIONS_LAST_UPDATED, GUIDE_DECLARATIONS_LAST_UPDATED_ISO } from '@/lib/guide/lastUpdated';
 import { reponsePourSchema } from '@/lib/guide/reponse-schema';
 
@@ -51,14 +55,18 @@ const authorSchema = {
   url: `${SITE_URL}/qui-sommes-nous`,
 };
 
+/* Le fil d'Ariane passe par « Outils gratuits » à partir du 20 décembre 2026 (src/lib/fil-des-outils.ts). */
+const parLesOutils = filParLesOutils();
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
-    { '@type': 'ListItem', position: 2, name: 'Guide Déclarations', item: `${SITE_URL}/guide-declarations` },
-    { '@type': 'ListItem', position: 3, name: breadcrumb, item: `${SITE_URL}${path}` },
-  ],
+  /* Accueil › Outils gratuits › Guide Déclarations › page à partir du 20 décembre 2026, à l'écran aussi
+     (src/lib/fil-des-outils.ts). */
+  itemListElement: elementsDuFil([
+    { name: 'Accueil', item: SITE_URL },
+    { name: 'Guide Déclarations', item: `${SITE_URL}/guide-declarations` },
+    { name: breadcrumb, item: `${SITE_URL}${path}` },
+  ], SITE_URL, parLesOutils),
 };
 
 const webPageSchema = {
@@ -119,9 +127,10 @@ const jsonLd = faqSchema
   <main class="gd gd-fille">
     <div class="gd-tete da-bloc">
       <div class="wrap">
-        <nav aria-label="Fil d'Ariane" class="gd-ariane">
+        <nav aria-label="Fil d'Ariane" class={parLesOutils ? 'gd-ariane gd-ariane-outils' : 'gd-ariane'}>
           <ol>
             <li><a href="/">Accueil</a></li>
+            {parLesOutils && <Fragment><li aria-hidden="true">›</li><li><a href="/outils" data-ph="guide_declarations_fil_outils">Outils gratuits</a></li></Fragment>}
             <li aria-hidden="true">›</li>
             <li><a href="/guide-declarations">Guide Déclarations</a></li>
             <li aria-hidden="true">›</li>

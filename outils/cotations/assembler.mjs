@@ -101,7 +101,7 @@ const CLES = {
   releveLu: ['id', 'document', 'localisation', 'adresse', 'extrait', 'version', 'releveLe'],
   fiche: ['questions', 'codes', 'regles'],
   question: ['id', 'libelle', 'type', 'options', 'min', 'max', 'defaut', 'aide', 'sources'],
-  option: ['valeur', 'libelle'],
+  option: ['valeur', 'libelle', 'precision'],
   code: ['code', 'nomenclature', 'libelle', 'nature', 'saisie', 'tarifs', 'sources'],
   saisie: ['activite', 'phase', 'modificateurs', 'parcours', 'tiersPayantObligatoire', 'codePrestation'],
   tarif: ['secteur', 'montant', 'depuis', 'jusquAu', 'statut', 'sources'],
@@ -823,6 +823,10 @@ function optionsBonnes(ctx, q, item) {
       bon = ctx.inconnus(o, CLES.option, ouOption) && bon;
       const valeurBonne = ctx.champ(o, 'valeur', ouOption, (v) => typeof v === 'string' && ID_TIRETS.test(v), 'un identifiant en minuscules, chiffres et tirets');
       bon = ctx.texte(o, 'libelle', ouOption) && valeurBonne && bon;
+      // `precision` (facultative) : le libellé entier d'une option au libellé court, affiché sous les choix quand elle
+      // est cochée (MIGRATION.md § 9.iy, l'assistant en consultation).
+      bon = ctx.texte(o, 'precision', ouOption, true) && bon;
+      bon = sansMotInterdit(ctx, o.precision, 'precision', ouOption) && bon;
       if (valeurBonne && prises.has(o.valeur)) bon = ctx.refus(ouOption, `valeur ${g(o.valeur)} déjà prise par une autre option`);
       prises.add(o.valeur);
       bon = sansMotInterdit(ctx, o.libelle, 'libelle', ouOption) && bon;

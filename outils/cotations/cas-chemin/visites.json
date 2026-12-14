@@ -13,9 +13,9 @@
       "adresse": "non",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "aucun",
       "relation": "a-preciser",
       "actes": [],
+      "zoneMontagne": "aucun",
       "choixMajoration": "urgence",
       "memeAgglomeration": false,
       "distanceAller": 0
@@ -51,12 +51,12 @@
       "adresse": "non",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "aucun",
       "age": "26-79",
       "relation": "a-preciser",
       "actes": [
         "visite-longue"
       ],
+      "zoneMontagne": "aucun",
       "vlContexte": "a-preciser",
       "choixMajoration": "urgence",
       "memeAgglomeration": false,
@@ -361,10 +361,10 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "les-deux",
       "actes": [
         "visite-longue"
       ],
+      "zoneMontagne": "les-deux",
       "choixMajoration": "urgence",
       "memeAgglomeration": false,
       "distanceAller": 2
@@ -401,8 +401,8 @@
       "rangDomicile": "premier",
       "adresse": "sas",
       "justifiee": true,
-      "zoneMontagne": "les-deux",
       "relation": "mt",
+      "zoneMontagne": "les-deux",
       "memeAgglomeration": false,
       "distanceAller": 2
     },
@@ -475,10 +475,10 @@
       "lieu": "domicile",
       "rangDomicile": "premier",
       "mu": true,
-      "zoneMontagne": "les-deux",
       "actes": [
         "visite-longue"
       ],
+      "zoneMontagne": "les-deux",
       "memeAgglomeration": false,
       "distanceAller": 2
     },
@@ -553,11 +553,11 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "les-deux",
       "relation": "mt",
       "actes": [
         "visite-longue"
       ],
+      "zoneMontagne": "les-deux",
       "vlContexte": "neurodegeneratif",
       "memeAgglomeration": false,
       "distanceAller": 2
@@ -598,11 +598,11 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "les-deux",
       "relation": "mt",
       "actes": [
         "soins-palliatifs"
       ],
+      "zoneMontagne": "les-deux",
       "memeAgglomeration": false,
       "distanceAller": 2
     },
@@ -738,10 +738,10 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "visite-longue"
       ],
+      "zoneMontagne": "un-seul",
       "choixMajoration": "deplacement"
     },
     "attendu": {
@@ -880,10 +880,10 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "visite-longue"
       ],
+      "zoneMontagne": "un-seul",
       "choixMajoration": "urgence",
       "memeAgglomeration": false,
       "distanceAller": 2
@@ -918,8 +918,8 @@
       "rangDomicile": "premier",
       "adresse": "sas",
       "justifiee": true,
-      "zoneMontagne": "un-seul",
       "relation": "mt",
+      "zoneMontagne": "un-seul",
       "memeAgglomeration": false,
       "distanceAller": 2
     },
@@ -987,10 +987,10 @@
       "lieu": "domicile",
       "rangDomicile": "premier",
       "mu": true,
-      "zoneMontagne": "un-seul",
       "actes": [
         "visite-longue"
       ],
+      "zoneMontagne": "un-seul",
       "memeAgglomeration": false,
       "distanceAller": 2
     },
@@ -1060,11 +1060,11 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "relation": "mt",
       "actes": [
         "visite-longue"
       ],
+      "zoneMontagne": "un-seul",
       "vlContexte": "neurodegeneratif",
       "memeAgglomeration": false,
       "distanceAller": 2
@@ -1102,11 +1102,11 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "relation": "mt",
       "actes": [
         "soins-palliatifs"
       ],
+      "zoneMontagne": "un-seul",
       "memeAgglomeration": false,
       "distanceAller": 2
     },
@@ -1170,12 +1170,12 @@
       "rangDomicile": "premier",
       "justifiee": true,
       "mu": true,
-      "zoneMontagne": "un-seul",
       "relation": "mt",
       "actes": [
         "visite-longue",
         "soins-palliatifs"
       ],
+      "zoneMontagne": "un-seul",
       "memeAgglomeration": false,
       "distanceAller": 2
     },

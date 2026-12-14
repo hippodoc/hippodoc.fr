@@ -21,7 +21,7 @@
  * - Une feuille sable : les textes (extraits dépliables, mot pour mot), puis les questions (gabarit `.qa`,
  *   = FAQPage), puis les actes voisins et le moyeu.
  * Aucun bouton jaune. JSON-LD : WebPage (`about` : le code en DefinedTerm, `lastReviewed`, `citation` ;
- * `reviewedBy` seulement après une validation nommée), BreadcrumbList, FAQPage ; jamais Product ni Offer.
+ * `reviewedBy` seulement après une validation nommée, `RELU_PAR`), BreadcrumbList, FAQPage ; jamais Product ni Offer.
  */
 import '@/styles/cotations.css';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -32,12 +32,18 @@ import moteur from '@/data/cotations/moteur.json';
 import releves from '@/data/cotations/releves.json';
 import { PAGES_ACTES, TEXTES_PAGE as T, cheminDeLaPage } from '@/data/cotations/pages';
 import { exemple, depuisDuResultat, lastmodDeLaPage, refusDesPages, relevesDeLaPage, SECTEURS, type Exemple, type PageActe } from '@/lib/cotations/pages';
-import { cotationsIndexees, cotationsPubliees, DATE_DU_RENDU } from '@/lib/cotations/publication';
+import { cotationsIndexees, cotationsPubliees, DATE_DU_RENDU, etatDesCas } from '@/lib/cotations/publication';
+import { RELU_PAR } from '@/data/cotations/moyeu';
+import { relecteur, relecture } from '@/lib/cotations/moyeu';
 import { SCRIPT_DU_LIEN } from '@/lib/cotations/lien';
 import { dateEnClair } from '@/lib/cotations/dates';
 import { nombreCotation } from '@/lib/cotations/nombres';
 import type { Base, Releve, Resultat } from '@/lib/cotations/types';
 import { SITE_URL } from '@/lib/site';
+import { SITUATIONS } from '@/data/cotations/situations';
+import { AIDE_MEMOIRE } from '@/data/cotations/aide-memoire';
+import { TABLEAU } from '@/data/cotations/moyeu';
+import { refusDeLAideMemoire } from '@/lib/cotations/aide-memoire-construction';
 
 /* La date de la construction (`DATE_DU_RENDU`, une seule lecture de l'horloge, partagée avec le moyeu et
    `getStaticPaths`) : les exemples sont cotés ce jour-là (comme le tableau du moyeu), et elle est écrite dans
@@ -48,7 +54,8 @@ const noindex = !cotationsIndexees();
 
 export function getStaticPaths() {
   if (!cotationsPubliees()) return [];
-  const refus = refusDesPages(moteur as unknown as Base, releves, PAGES_ACTES, DATE_DU_RENDU);
+  // L'aide-mémoire de l'îlot (§ 9.iy) : ses codes, ses conditions (le tableau du moyeu) et leurs relevés.
+  const refus = [...refusDesPages(moteur as unknown as Base, releves, PAGES_ACTES, DATE_DU_RENDU), ...refusDeLAideMemoire(moteur as unknown as Base, releves, TABLEAU, SITUATIONS, AIDE_MEMOIRE)];
   if (refus.length > 0) throw new Error(refus.join('\n'));
   return PAGES_ACTES.map((page) => ({ params: { acte: page.slug }, props: { page } }));
 }
@@ -91,6 +98,7 @@ const voisines = page.voisines.map((s) => PAGES_ACTES.find((p) => p.slug === s)!
 // JSON-LD.
 const url = `${SITE_URL}${path}`;
 const documents = [...new Map(ids.map((id) => lesReleves[id]).map((r) => [r.document, r])).values()];
+const relu = relecture(RELU_PAR, etatDesCas());
 const webPage = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -111,6 +119,9 @@ const webPage = {
     };
   }),
   lastReviewed: base.verifieLe,
+  /* Le relecteur nommé, une fois les cas courants validés (`relecture`, comme « Relu par » du moyeu) et la
+     page publiée (jamais en aperçu). */
+  ...(relu && !noindex ? { reviewedBy: relecteur(relu.nom).personne } : {}),
   dateModified: lastmod,
   citation: documents.map((r) => ({ '@type': 'CreativeWork', name: r.titreDocument, ...(r.adresse ? { url: r.adresse } : {}) })),
 };
@@ -275,7 +286,14 @@ const blocs = [
           <p class="co-chapo">{T.assistantChapo}</p>
         </div>
         <div class="co-hote">
-          <Assistant client:visible dateDuRendu={dateDuRendu} preRempli={page.preRempli} pageActe={path} titreNiveau={3} />
+          <Assistant
+            client:visible
+            dateDuRendu={dateDuRendu}
+            preRempli={page.preRempli}
+            pageActe={path}
+            titreNiveau={3}
+            verifieLe={base.verifieLe}
+          />
         </div>
       </div>
     </section>

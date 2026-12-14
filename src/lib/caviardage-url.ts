@@ -36,12 +36,44 @@ function caviarderParametres(params: URLSearchParams): boolean {
 
 /**
  * L'assistant des cotations (plan 2, tâche 5) écrit les réponses dans l'adresse (l'âge, la relation au
- * patient, les actes) : sous /outils/cotations, ni la requête ni le fragment ne partent.
+ * patient, les actes) : sous /outils/cotations, ni le fragment ni la requête ne partent, sauf les
+ * paramètres de campagne (MIGRATION.md § 9.iv, point 6 bis).
  */
 const COTATIONS = /^\/outils\/cotations(\/|$)/;
 
 /**
- * L'adresse sans ses jetons de connexion (et, sous /outils/cotations, sans requête ni fragment). Une adresse
+ * Les paramètres de campagne qu'une adresse des cotations garde (MIGRATION.md § 9.iv, point 6 bis) : ceux que
+ * lit l'attribution du site (`enregistrerPremierContact` de PostHog.astro, `parametresUtm` de
+ * analytics-commun.ts), et eux seuls. Un lien d'Instagram ou d'une lettre garde ainsi sa source dans PostHog.
+ * ⚠️ La même liste est écrite dans `scrub()` de ThirdPartyScripts.astro et dans `SCRIPT_DU_LIEN`
+ * (src/lib/cotations/lien.ts, qui la reçoit d'ici) : les essais les comparent.
+ */
+export const PARAMETRES_DE_CAMPAGNE = [
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+  'fbclid',
+  'gclid',
+] as const;
+
+/**
+ * La requête réduite aux paramètres de campagne, sans « ? », chaque paramètre gardé tel qu'il est écrit (ni
+ * décodé ni réencodé), dans son ordre. Le nom se compare tel quel : `utm%5Fsource` n'est pas gardé.
+ */
+export function requeteDeCampagne(requete: string): string {
+  const liste: readonly string[] = PARAMETRES_DE_CAMPAGNE;
+  return requete
+    .replace(/^\?/, '')
+    .split('&')
+    .filter((morceau) => liste.includes(morceau.split('=')[0]))
+    .join('&');
+}
+
+/**
+ * L'adresse sans ses jetons de connexion (et, sous /outils/cotations, sans fragment ni requête, paramètres de
+ * campagne mis à part). Une adresse
  * qui n'a rien à retirer revient telle quelle, au caractère près : `new URL().toString()` ajoute une barre à
  * une origine nue et encode certains signes, ce qui couperait les séries PostHog qui la portent (ronde 3 de
  * la tâche 5 des cotations).
@@ -51,8 +83,9 @@ export function caviarderUrl(brute: string): string {
   try {
     const u = new URL(brute);
     if (COTATIONS.test(u.pathname)) {
-      if (u.search === '' && u.hash === '') return brute;
-      u.search = '';
+      const gardee = requeteDeCampagne(u.search);
+      if (u.search === (gardee ? `?${gardee}` : '') && u.hash === '') return brute;
+      u.search = gardee;
       u.hash = '';
       return u.toString();
     }

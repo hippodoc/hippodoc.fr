@@ -9,7 +9,8 @@
  *   refuse de se construire si un code de la base manque ici, si un code d'ici n'est pas dans la base, ou
  *   si un relevé cité n'existe pas (`refusDuMoyeu`, src/lib/cotations/moyeu.ts) ; les essais
  *   (src/lib/cotations/test/moyeu.test.ts) refusent aussi les mots interdits de l'assembleur.
- * - `CHANGEMENTS` : « Ce qui a changé », les changements de tarifs ou de règles, datés, écrits à la main
+ * - `CHANGEMENTS` : l'historique (« Voir l'historique », sous la ligne « Base vérifiée le … » de « Comment on vérifie »), les seuls changements
+ *   qui touchent la facturation (un tarif, une règle, un code), datés, écrits à la main
  *   (avec leurs relevés) ; la page y ajoute les contrôles du journal `outils/cotations/sources/controles.json`
  *   à `baseAJour: true`.
  * - `RELU_PAR` : le médecin qui a validé les cas courants, nommé avec son accord écrit (§ 10 de la
@@ -70,6 +71,14 @@ export const TABLEAU: GroupeDuTableau[] = [
       L('IMT', 'Le patient en ALD te déclare médecin traitant ; une seule fois par patient, à tarif opposable', 'ameli-ngap-p-83-art-18-2'),
       L('MPH', 'Premier certificat complet de la MDPH, passage de dossier d’un handicap sévère, ou dossier d’APA', 'ameli-ngap-p-68-art-15-9-a-mph-1', 'ameli-ngap-p-69-art-15-9-a-mph-2', 'jo-convention-2024-06-04-p-126-art-78-1-mph-apa'),
       L('CCP', 'Santé sexuelle, contraception et prévention, patient de moins de 26 ans ; une fois par patient', 'ameli-ngap-p-31-art-14-8', 'ameli-ngap-p-31-art-14-8-une-fois'),
+      L('RDV', 'Rendez-vous prévention, de 18 à 25, 45 à 50, 60 à 65 ou 70 à 75 ans ; une fois par tranche d’âge ; sans majoration ; en plus, une seule consultation, un frottis ou un ECG, pour un besoin repéré', 'jo-arrete-2026-07-28-rdv-prevention-art-3', 'jo-arrete-2026-07-28-rdv-prevention-art-5-vi', 'jo-arrete-2026-07-28-rdv-prevention-art-5-iv', 'jo-arrete-2026-07-28-rdv-prevention-art-6', 'jo-arrete-2026-07-28-rdv-prevention-art-6-un-seul'),
+      L('EPG', 'Examen médical du futur coparent, au cabinet, comme une consultation de référence à tarif opposable ; aucune majoration', 'ameli-ngap-p-123-titre-xi-ch-2-epg', 'ameli-ngap-p-123-titre-xi-ch-2-epg-reference', 'ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul'),
+      L('APC', 'Avis ponctuel de consultant, à la demande explicite du médecin traitant du patient ; patient non vu dans les 4 mois avant, ni revu dans les 4 mois après pour la même pathologie ; conclusions écrites au médecin traitant', 'ameli-ngap-p-80-art-18-b-champ-a', 'ameli-ngap-p-78-art-18-b-4-mois', 'ameli-ngap-p-78-art-18-b-conclusions'),
+      L('APV', 'Le même avis ponctuel de consultant, en visite au domicile du patient', 'ameli-ngap-p-81-art-18-b-apc-apv', 'ameli-ngap-p-80-art-18-b-champ-a'),
+      L('CSO', 'Médecin traitant, enfant de 3 à 12 ans inclus en risque avéré d’obésité ; deux fois par an au plus ; à tarif opposable', 'ameli-ngap-p-55-art-15-8-cso', 'ameli-ngap-p-55-art-15-8-cso-deux-fois', 'ameli-ngap-p-54-art-15-8-a-a-meg-coordination'),
+      L('CSE', 'Suivi annuel d’un enfant autiste, une fois par an par médecin ; retour au médecin traitant si ce n’est pas toi ; à tarif opposable', 'ameli-ngap-p-56-art-15-8-cse', 'ameli-ngap-p-56-art-15-8-cse-une-fois', 'ameli-ngap-p-56-art-15-8-cse-retour'),
+      L('ASE', 'Bilan de santé et de prévention à l’entrée du mineur dans le dispositif de protection de l’enfance ; à tarif opposable', 'ameli-ngap-p-54-art-15-8-ase', 'ameli-ngap-p-54-art-15-8-ase-ccx'),
+      L('CTE', 'Repérage d’un trouble du neuro-développement (formation spécifique) ou de la relation précoce parents-enfant ; une seule par enfant ; à tarif opposable', 'ameli-ngap-p-71-art-15-9-a-cte-tnd', 'ameli-ngap-p-71-art-15-9-a-cte-relation', 'ameli-ngap-p-71-art-15-9-a-cte-une-seule', 'ameli-ngap-p-71-art-15-9-a-cte-formation'),
       L('COD', 'Examen obligatoire de l’enfant de moins de 6 ans, hors examens du nourrisson (COE)', 'jo-decision-uncam-2024-10-29-art-7-vii-b'),
       L('COB', 'Examen obligatoire de l’enfant à partir de 6 ans', 'jo-decision-uncam-2024-10-29-art-7-vii-b'),
       L('COE', 'Examen obligatoire du nourrisson : 8 premiers jours, entre 8 et 10 mois, entre 23 et 25 mois', 'ameli-ngap-p-32-art-14-9-coe'),
@@ -157,6 +166,27 @@ export const TABLEAU: GroupeDuTableau[] = [
       L('QAJA006', SUTURE, PLAIES, ART_11_A),
       L('QAJA012', SUTURE, PLAIES, ART_11_A),
       L('QCJA001', SUTURE, PLAIES, ART_11_A),
+      L('YYYY490', 'Supplément de l’ECG fait au domicile du patient, en sus et à plein tarif ; « en dehors de tout établissement de soins »', 'ameli-ccam-complete-l-30613', 'ameli-ccam-complete-l-30598', 'ameli-ccam-livres-1-3-p-22-art-iii-3-b-1-supplements'),
+      L('CAGD001', 'Bouchon de cérumen ou corps étranger du conduit auditif ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-3569', ART_11_A),
+      L('CAGD002', 'Bouchon épidermique du conduit auditif ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-3571', ART_11_A),
+      L('AHLB006', 'Infiltration du canal carpien : pas dans les dérogations de cumul ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-1477', ART_11_A, CUMUL_ARTICULAIRE),
+      L('ALQP003', 'Test d’évaluation d’une dépression, selon les recommandations de la HAS ; diagnostic initial, éventuel examen annuel de contrôle ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-448', 'ameli-ccam-complete-l-439', ART_11_A),
+      L('ALQP006', 'Test d’évaluation d’un déficit cognitif, selon les recommandations de la HAS ; diagnostic initial, éventuel examen annuel de contrôle ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-442', 'ameli-ccam-complete-l-439', ART_11_A),
+      L('CDRP002', 'Dépistage de la surdité avant l’âge de 3 ans ; avec la consultation, seul le plus élevé est noté ; avec l’examen de la vision, à 100 % (code 1), la vision à 50 % (code 2)', 'ameli-ccam-complete-l-3484', ART_11_A, 'ameli-ccam-livres-1-3-p-22-art-iii-3-b-1', 'ameli-ccam-livres-1-3-p-25-art-iii-3-codes-1-2'),
+      L('BLQP010', 'Examen de la vision binoculaire ; avec la consultation, seul le plus élevé est noté ; avec le dépistage de la surdité, à 50 %, sans la consultation', 'ameli-ccam-complete-l-2030', ART_11_A, 'ameli-ccam-livres-1-3-p-22-art-iii-3-b-1', 'ameli-ccam-livres-1-3-p-25-art-iii-3-codes-1-2'),
+      L('MADP001', 'Contention d’une fracture de la clavicule, avec ou sans réduction ; pas l’immobilisation provisoire avant une chirurgie', 'ameli-ccam-complete-l-22769', 'ameli-ccam-complete-l-22770', ART_11_A),
+      L('MEEP002', 'Réduction orthopédique d’une luxation de l’épaule ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-23363', ART_11_A),
+      L('MFEP001', 'Réduction d’une pronation douloureuse, chez l’enfant ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-23549', ART_11_A),
+      L('MZMP001', 'Contention souple d’une articulation du membre supérieur, hors fracture ; pas l’immobilisation provisoire avant une chirurgie', 'ameli-ccam-complete-l-24344', 'ameli-ccam-complete-l-24340', ART_11_A),
+      L('MGMP001', 'Attelle du poignet ou de la main, hors fracture ; pas l’immobilisation provisoire avant une chirurgie', 'ameli-ccam-complete-l-24357', 'ameli-ccam-complete-l-24340', ART_11_A),
+      L('NFMP001', 'Contention souple du genou, hors fracture ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-26595', 'ameli-ccam-complete-l-26592', ART_11_A),
+      L('NFMP002', 'Attelle du genou, hors fracture ; pas l’immobilisation provisoire avant une chirurgie', 'ameli-ccam-complete-l-26614', 'ameli-ccam-complete-l-26592', ART_11_A),
+      L('NGMP001', 'Contention souple de la cheville ou du pied, ou semelle plâtrée, hors fracture ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-26597', 'ameli-ccam-complete-l-26592', ART_11_A),
+      L('NGMP002', 'Attelle de la cheville, hors fracture ; pas l’immobilisation provisoire avant une chirurgie', 'ameli-ccam-complete-l-26616', 'ameli-ccam-complete-l-26592', ART_11_A),
+      L('MJPA010', 'Panaris superficiel ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-24175', ART_11_A),
+      L('EGFA007', 'Thrombose hémorroïdaire ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-8093', ART_11_A),
+      L('QAGA003', 'Corps étranger superficiel de la peau du visage ou des mains ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-27519', ART_11_A),
+      L('GABD002', 'Tamponnement nasal antérieur ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-10348', ART_11_A),
       L('M', 'Modificateur des soins d’urgence au cabinet ; aussi pour une suture en urgence à domicile', 'ameli-ccam-livres-1-3-p-17-art-iii-2-m'),
     ],
   },
@@ -184,18 +214,46 @@ export const PAGES_D_ACTES: Record<string, { href: string; texte: string }> = Ob
 
 export interface Changement { le: Iso; texte: string; releves?: string[] }
 
-/** « Ce qui a changé » : les changements de tarifs ou de règles, le plus récent d'abord. */
+/**
+ * L'historique : les changements qui touchent la facturation (un tarif, une règle, un code), le plus récent d'abord.
+ * Les contrôles mensuels sans nouvelle n'y entrent pas : ils avancent seulement la date de « Base vérifiée le … »
+ * (`verifieLe` de la base). Retouche du 14 décembre 2026 (MIGRATION.md § 9.iy).
+ */
 export const CHANGEMENTS: Changement[] = [
-  // La base du plan 1, achevée le 13 décembre 2026 (MIGRATION.md § 9.ir).
-  { le: '2026-12-13', texte: typographier('Première version : NGAP et CCAM en vigueur au 1er janvier 2026.') },
+  // Les repères outre-mer (MIGRATION.md § 9.iy, « Repères outre-mer ») : lecture seule, l'assistant n'en sait rien.
+  {
+    le: '2026-12-14',
+    texte: typographier('Repères outre-mer : les tarifs de référence de l’Assurance Maladie en Guadeloupe, en Martinique, en Guyane, à La Réunion et à Mayotte, pour les 58 codes NGAP du tableau, sous le tableau des codes. L’assistant ne cote pas encore l’outre-mer.'),
+    releves: ['ameli-tarifs-mg-p-2-g', 'ameli-tarifs-mg-p-5-coe', 'ameli-tarifs-mg-p-24-note-3'],
+  },
+  // Les actes des plaquettes de MG France (MIGRATION.md § 9.iy, « actes ajoutés d'après les plaquettes de MG France »).
+  {
+    le: '2026-12-14',
+    texte: typographier('Vingt actes de la CCAM ajoutés, au cabinet, en semaine de 8 h à 20 h : bouchon d’oreille (CAGD001, CAGD002), infiltration du canal carpien (AHLB006), tests d’évaluation d’une dépression et d’un déficit cognitif (ALQP003, ALQP006), dépistage de la surdité et vision binoculaire de l’enfant (CDRP002, BLQP010), contentions, attelles et réductions (MADP001, MEEP002, MFEP001, MZMP001, MGMP001, NFMP001, NFMP002, NGMP001, NGMP002), panaris, thrombose hémorroïdaire, corps étranger et tamponnement nasal (MJPA010, EGFA007, QAGA003, GABD002). Et le supplément de l’ECG fait chez le patient (YYYY490), qui manquait.'),
+    releves: ['ameli-ccam-annexe-24-p-30-cagd001', 'ameli-ccam-annexe-24-p-17-alqp003', 'ameli-ccam-annexe-24-p-33-cdrp002', 'ameli-ccam-annexe-24-p-194-madp001', 'ameli-ccam-complete-l-30612', 'ameli-ccam-livres-1-3-p-22-art-iii-3-b-1-supplements'],
+  },
+  // Plan 3, tâche 2b : les codes « à ajouter » de la couverture.
+  {
+    le: '2026-12-14',
+    texte: typographier('Six codes ajoutés : l’avis ponctuel de consultant du généraliste (APC, APV) et quatre consultations de l’enfant, le suivi de l’obésité (CSO), de l’enfant autiste (CSE), l’entrée en protection de l’enfance (ASE) et le repérage des troubles du neuro-développement (CTE).'),
+    releves: ['ameli-ngap-p-80-art-18-b-champ-a', 'ameli-ngap-p-55-art-15-8-cso', 'ameli-ngap-p-56-art-15-8-cse', 'ameli-ngap-p-54-art-15-8-ase', 'ameli-ngap-p-71-art-15-9-a-cte-tnd'],
+  },
+  // Plan 3, tâche 2 : la page des tarifs rapprochée de la base, code par code (outils/cotations/couverture.md).
+  {
+    le: '2026-12-13',
+    texte: typographier('Deux codes ajoutés : le rendez-vous prévention (RDV, arrêtés du 28 mai 2024 et du 28 juillet 2026) et l’examen médical du futur coparent (EPG).'),
+    releves: ['jo-arrete-2026-07-28-rdv-prevention-art-5-i', 'ameli-ngap-p-123-titre-xi-ch-2-epg'],
+  },
+  // Le point de départ : la base du plan 1 (MIGRATION.md § 9.ir) part des tarifs en vigueur au 1er janvier 2026.
+  { le: '2026-01-01', texte: typographier('Point de départ : les tarifs de la NGAP et de la CCAM en vigueur à cette date.') },
 ];
 
-/** Un contrôle du journal sans rien de nouveau (`baseAJour: true`). */
-export const texteDuControle = (journalOfficielJusquAu: string) =>
-  typographier(`Journal officiel relu jusqu’au ${journalOfficielJusquAu} : rien de nouveau sur ces codes.`);
-
-/** Le médecin qui a relu et validé les cas courants, avec son accord écrit ; `null` d'ici là. */
-export const RELU_PAR: { nom: string; le: Iso } | null = null;
+/**
+ * Le médecin qui a relu et validé les cas courants, avec son accord écrit (13 décembre 2026, MIGRATION.md
+ * § 9.iv) ; `null` d'ici là. Le nom est une clé de `AUTEURS` (src/lib/site.ts) : la page le lie à sa fiche
+ * de /qui-sommes-nous, et le JSON-LD le porte en `reviewedBy`.
+ */
+export const RELU_PAR: { nom: string; le: Iso } | null = { nom: 'Dr. Ryan Goburdhun', le: '2026-12-13' };
 
 // ——— Les textes de la page ———
 
@@ -204,6 +262,8 @@ export const TEXTES = {
   /** Le nom de la liste des groupes, sous le chapô (le tableau est long au téléphone). */
   groupesNav: 'Les groupes de codes',
   groupeLien: (titre: string, n: number) => `${titre} (${n})`,
+  /** Le libellé du pli d'un groupe, au téléphone (plan 3, tâche 1). */
+  groupePli: (n: number) => `Les ${n} codes`,
   /** `n` codes ; `depuis` : la date d'effet commune, en clair. */
   tableauChapo: (n: number, depuis: string) =>
     typographier(
@@ -214,7 +274,7 @@ export const TEXTES = {
   depuis: (date: string) => `depuis le ${date}`,
   prevu: (montant: string, date: string) => `prévu\u00a0: ${montant} au ${date}`,
   suivant: (montant: string, date: string) => `${montant} à partir du ${date}`,
-  changementsTitre: 'Ce qui a changé',
+  historique: 'Voir l’historique',
   verificationTitre: 'Comment on vérifie',
   verificationChapo: (n: number) =>
     typographier(
@@ -229,16 +289,46 @@ export const TEXTES = {
   ].map(typographier),
   /** `verifieLe` et `jusquAu` en clair. */
   dates: (verifieLe: string, jusquAu: string) =>
-    typographier(`Base vérifiée le ${verifieLe}. Le Journal officiel est relu chaque mois ; dernier contrôle : textes parus jusqu’au ${jusquAu}.`),
+    typographier(`Base vérifiée le ${verifieLe} sur le Journal officiel, la NGAP et la CCAM. Le Journal officiel est relu chaque mois ; dernier contrôle : textes parus jusqu’au ${jusquAu}.`),
   nonCouvertTitre: 'Ce que l’outil ne couvre pas',
   nonCouvert: [
-    'Les départements et régions d’outre-mer.',
     'Les dépassements d’honoraires : en secteur 2, l’outil donne le tarif opposable.',
     'Les autres spécialités que la médecine générale.',
     'Les actes datés d’avant le 1er janvier 2026.',
     'La CCAM entière : seulement les actes techniques fréquents en médecine générale, ceux du tableau.',
   ].map(typographier),
-  reluPar: (nom: string, le: string) => `Cas courants relus et validés par ${nom}, le ${le}.`,
+  /** La première ligne de « Ce que l'outil ne couvre pas » : le lien (`#reperes-outre-mer`) entre les deux morceaux. */
+  nonCouvertOutreMer: {
+    avant: typographier('Les départements et régions d’outre-mer : l’assistant ne les cote pas. Leurs tarifs de référence sont dans les '),
+    lien: 'repères outre-mer',
+    apres: ', plus haut.',
+  },
+  /** Les repères outre-mer (src/data/cotations/drom.ts), sous le tableau des codes. */
+  reperes: {
+    titre: 'Repères outre-mer',
+    saut: 'Repères outre-mer',
+    /** `date` : la date de la page d'ameli, en clair. */
+    chapo: (date: string) =>
+      typographier(
+        `Les tarifs de référence de l’Assurance Maladie en Guadeloupe, en Martinique, en Guyane, à La Réunion et à Mayotte, au tarif opposable, recopiés de sa page des tarifs conventionnels datée du ${date}. L’assistant ne cote pas encore l’outre-mer : il ne calcule ni les règles de cumul ni les déplacements pour ces territoires. Vérifie auprès de ta CPAM.`,
+      ),
+    mgFranceAvant: typographier('Des exemples de cotations courantes en outre-mer : '),
+    mgFrance: 'la plaquette DROM de MG France',
+    pli: (n: number) => `Les ${n} codes`,
+    colonnes: { code: 'Code', acte: 'Acte' },
+    sansMontant: '—',
+    /** Sous le tableau : le tiret, et la note (3) de la page. */
+    noteTiret: typographier('— : la page n’écrit pas de montant. La permanence des soins ambulatoire conventionnelle ne s’applique pas à Mayotte (note de la page).'),
+    noteCcam: typographier('Les actes techniques de la CCAM n’y sont pas : pour l’outre-mer, l’annexe 24 de la CCAM donne un coefficient de majoration du tarif de métropole, pas un montant, et l’outil n’écrit que des montants recopiés.'),
+    sourceAvant: typographier('Source : Assurance Maladie, '),
+    sourceLien: typographier('« Tarifs conventionnels des médecins généralistes et spécialistes »'),
+    sourceApres: (date: string) => typographier(`, page datée du ${date}, tableaux « Actes/consultations » et « Majorations/indemnités ». Montants recoupés avec la plaquette DROM de MG France ; en cas d’écart, l’Assurance Maladie l’emporte.`),
+  },
+  /** « Relu par » en deux morceaux : le nom, entre les deux, est un lien vers sa fiche. */
+  protection:
+    'Cette base (règles, conditions, cas et sources rassemblés par Hippodoc) est protégée au titre du droit des producteurs de bases de données (code de la propriété intellectuelle, articles L341-1 et suivants) : toute extraction ou réutilisation d\u2019une partie substantielle est interdite sans accord écrit.',
+  reluParAvant: 'Cas courants relus et validés par ',
+  reluParApres: (le: string) => `, le ${le}.`,
   faqTitre: 'Questions fréquentes',
 };
 

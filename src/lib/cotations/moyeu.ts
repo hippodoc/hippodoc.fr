@@ -5,6 +5,7 @@
  * par la page (la date de la construction, comme celle de l'îlot).
  */
 import { COURANTS_MINIMUM } from './publication.ts';
+import { AUTEURS, SITE_URL } from '../site.ts';
 import { enVigueur, tarifDe } from './moteur.ts';
 import type { Code, Iso, Tarif } from './types.ts';
 
@@ -53,6 +54,22 @@ export function tarifsAffiches(c: Code, date: Iso): TarifsAffiches {
   return { lignes, suivants };
 }
 
+/**
+ * Les tarifs que le tableau du moyeu montre en vigueur le jour `date` et qui ont commencé après `derniereMiseAJour`
+ * (`COTATIONS_LAST_UPDATED_ISO`), rangés par date d'effet (plan 3, tâche 1) : la page a changé sans que son `lastmod` ni
+ * son `dateModified` ne le disent. `verify-site.mjs` en fait un avertissement : relever la date et écrire le changement
+ * dans « Ce qui a changé ». Les tarifs à venir (« suivants ») n'y entrent pas : ils s'affichent dès qu'ils sont dans la base.
+ */
+export function tarifsPlusRecentsQueLaPage(base: { codes: Code[] }, derniereMiseAJour: Iso, date: Iso): { depuis: Iso; codes: string[] }[] {
+  const parDate = new Map<Iso, Set<string>>();
+  for (const c of base.codes) {
+    for (const t of tarifsAffiches(c, date).lignes) {
+      if (t.depuis > derniereMiseAJour) (parDate.get(t.depuis) ?? parDate.set(t.depuis, new Set()).get(t.depuis))?.add(c.code);
+    }
+  }
+  return [...parDate].sort(([a], [b]) => (a < b ? -1 : 1)).map(([depuis, codes]) => ({ depuis, codes: [...codes].sort() }));
+}
+
 export interface LigneAffichee { code: string; nomenclature: string; libelle: string; condition: string; releves: string[]; ancre: string; tarifs: TarifsAffiches; unite?: string }
 
 /** Le tableau, groupe par groupe, dans l'ordre de `tableau`, au jour `date`. */
@@ -91,19 +108,16 @@ export function dateCommune(lignes: Pick<LigneAffichee, 'tarifs'>[]): Iso | unde
 }
 
 export interface Controle { le: Iso; journalOfficielJusquAu: Iso; resultat: string; baseAJour: boolean }
-export interface EntreeDuJournal { le: Iso; texte: string; controle?: Iso; releves?: string[] }
+export interface EntreeDuJournal { le: Iso; texte: string; releves?: string[] }
 
 /**
- * « Ce qui a changé » : les changements écrits à la main et les contrôles sans nouvelle (`baseAJour:
- * true` ; un contrôle qui a trouvé du nouveau attend son changement, qui s'écrira avec sa date), du plus
- * récent au plus ancien ; à date égale, le contrôle d'abord. `texte` d'un contrôle : vide, la page l'écrit
- * (`texteDuControle`).
+ * L'historique du moyeu (« Voir l'historique ») : les seuls changements qui touchent la facturation, écrits à la
+ * main (`CHANGEMENTS`), du plus récent au plus ancien ; à date égale, l'ordre écrit. Les contrôles mensuels sans
+ * nouvelle n'y entrent plus (retouche du 14 décembre 2026) : ils avancent seulement `verifieLe`, la date de la
+ * ligne « Base vérifiée le … ».
  */
-export function journalDesChangements(changements: { le: Iso; texte: string; releves?: string[] }[], controles: Controle[]): EntreeDuJournal[] {
-  const entrees: EntreeDuJournal[] = [
-    ...controles.filter((c) => c.baseAJour).map((c) => ({ le: c.le, texte: '', controle: c.journalOfficielJusquAu })),
-    ...changements.map((c) => ({ ...c })),
-  ];
+export function journalDesChangements(changements: { le: Iso; texte: string; releves?: string[] }[]): EntreeDuJournal[] {
+  const entrees: EntreeDuJournal[] = changements.map((c) => ({ ...c }));
   return entrees
     .map((e, i) => ({ e, i }))
     .sort((a, b) => (a.e.le < b.e.le ? 1 : a.e.le > b.e.le ? -1 : a.i - b.i))
@@ -113,6 +127,20 @@ export function journalDesChangements(changements: { le: Iso; texte: string; rel
 /** « Relu par » : le médecin nommé, seulement si tous les cas courants (au moins le minimum) sont validés. */
 export function relecture<T>(reluPar: T | null, etat: { courants: number; valides: number }): T | null {
   return reluPar !== null && etat.courants >= COURANTS_MINIMUM && etat.valides === etat.courants ? reluPar : null;
+}
+
+/**
+ * Le relecteur nommé (`RELU_PAR`) : sa fiche de /qui-sommes-nous (table `AUTEURS` de src/lib/site.ts, comme
+ * l'auteur d'un article, § 9.fj) et la Person du JSON-LD (`reviewedBy` du moyeu et des pages d'actes, même
+ * `@id` que la fiche). Un nom absent de la table arrête la construction : il serait nommé sans fiche.
+ */
+export function relecteur(nom: string): { lien: string; personne: { '@type': 'Person'; '@id': string; name: string; url: string } } {
+  const fiche = AUTEURS[nom];
+  if (!fiche) throw new Error(`cotations : RELU_PAR.nom (« ${nom} ») n'est pas dans AUTEURS (src/lib/site.ts) : la relecture se nomme avec une fiche`);
+  return {
+    lien: fiche.ancre,
+    personne: { '@type': 'Person', '@id': `${SITE_URL}${fiche.ancre}`, name: nom, url: `${SITE_URL}${fiche.ancre.split('#')[0]}` },
+  };
 }
 
 /** L'année des données, pour le titre : celle de la dernière vérification de la base. */

@@ -415,6 +415,150 @@
       "extrait": "VRS : majoration spécifique de permanence des soins de samedi, lundi veille de jour férié et vendredi lendemain de jour férié en cas de visite dans le cadre de la régulation | 36,50 | 36,50 | 36,50 | (3)",
       "version": "2026-12-03",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-11-epg",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 11, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=11",
+      "extrait": "EPG : examen médical du futur coparent réalisé au cabinet défini à l'article L. 2122-3 du code de santé publique réalisé par le médecin généraliste | 30,00 | 36,00 | 36,00 | 36,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-11-rdv",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 11, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=11",
+      "extrait": "RDV : rendez-vous prévention (tarif par arrêté) | 30,00 | 31,50 | 31,50 | 31,50",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-3-apc",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 3, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=3",
+      "extrait": "APC (ou APV à domicile) : avis ponctuel de consultant hors gériatre, psychiatre ou neurologue | 60,00 | 72,00 | 72,00 | 72,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-7-cso",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 7, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=7",
+      "extrait": "CSO : consultation de suivi et coordination de la prise en charge des enfants de 3 à 12 ans en risque avéré d’obésité par le médecin traitant | 47,50 | 57,00 | 57,00 | 57,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-7-ase",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 7, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=7",
+      "extrait": "ASE : consultation complexe à l’entrée du mineur dans le dispositif de protection de l’enfance | 47,50 | 57,00 | 57,00 | 57,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-7-8-cse",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Pages 7 et 8 (la ligne passe d’une page à l’autre), tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=7",
+      "extrait": "CSE : consultation de suivi et de coordination de la prise en charge d’un enfant autiste par un généraliste, pédiatre ou psychiatre | 47,50 | 57,00 | 57,00 | 57,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-9-cte-tnd",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 9, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=9",
+      "extrait": "CTE : consultation de repérage des signes de trouble du neurodéveloppement | 60,00 | 72,00 | 72,00 | 72,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-9-cte-relation",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 9, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=9",
+      "extrait": "CTE : consultation de repérage d’un trouble de la relation précoce parents-enfant | 60,00 | 72,00 | 72,00 | 72,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-5-coe",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 5, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=5",
+      "extrait": "COE : consultation pour les 3 examens obligatoires de l’enfant donnant lieu à certificat : (prévue à l’article 14.9 de la NGAP) | 60,00 | 72,00 | 72,00 | 74,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-7-ccp",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 7, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=7",
+      "extrait": "CCP : première consultation de santé sexuelle, de contraception et de prévention des maladies sexuellement transmissibles (prévue à l’article 14.8 de la NGAP) | 47,50 | 57,00 | 57,00 | 57,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-8-imt",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 8, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=8",
+      "extrait": "IMT : consultation initiale d’inscription d’un médecin en tant que médecin traitant pour un patient relevant d’une affection longue durée exonérante (prévue à l’article 18.2 de la NGAP) | 60,00 | 72,00 | 72,00 | 72,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-8-gl1",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 8, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=8",
+      "extrait": "GL1 : consultation longue du médecin traitant pour les patients de plus de 80 ans - consultation de sortie d'hospitalisation | 60,00 | 72,00 | 72,00 | 72,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-9-gl2",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 9, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=9",
+      "extrait": "GL2 : consultation longue du médecin traitant pour les patients de plus de 80 ans - consultation de déprescription de patients hyperpolymédiqués | 60,00 | 72,00 | 72,00 | 72,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-9-gl3",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 9, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=9",
+      "extrait": "GL3 : consultation longue du médecin traitant pour les patients de plus de 80 ans - consultation d'orientation vers un parcours médicosocial | 60,00 | 72,00 | 72,00 | 72,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-9-mph",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 9, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=9",
+      "extrait": "MPH : consultation très complexe dans le cadre de l’amélioration de la prise en charge des personnes avec handicap ou des personnes en perte d'autonomie | 60,00 | 72,00 | 72,00 | 72,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-24-note-3",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 24, note (3) des tableaux",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=24",
+      "extrait": "(3) Le dispositif de permanence des soins ambulatoire conventionnel n’est pas appliqué à Mayotte.",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-14"
     }
   ]
 }

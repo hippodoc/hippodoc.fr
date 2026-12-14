@@ -10,7 +10,7 @@ migration, table des redirections et TODO(owner) : voir **MIGRATION.md**.
 
 ```bash
 npm run dev                      # dev server http://localhost:4321
-npm run build                    # build statique → dist/ (+ .vercel/output)
+npm run build                    # build statique → dist/ (+ .vercel/output, et la fonction des cotations, § 9.iy)
 npm run preview                  # sert le build
 node scripts/verify-site.mjs     # APRÈS build : crawl du sitemap, assertions SEO par page
 ```
@@ -38,10 +38,13 @@ brut, JSON-LD parsable. Le lancer avant tout commit qui touche aux pages.
   l'accueil (`src/components/accueil/Fondateur.astro`, bouton de lecture — MIGRATION.md
   § 9.t), le script inline de tête de `BaseLayout.astro` (jetons de connexion Supabase
   renvoyés vers l'app — MIGRATION.md § 9.ea ; à garder en premier dans `<head>`), l'îlot
-  des cotations, le script inline du moyeu `/outils/cotations` (après l'îlot : pose `data-lien`
-  sur `#co-hote` quand le lien reçu porte une réponse, retiré après 8 s — MIGRATION.md § 9.iv) et
+  des cotations (sans la base : il demande chaque calcul à la fonction `/api/cotations/coter`,
+  § 9.iy), le script inline du moyeu `/outils/cotations` (après l'îlot : pose `data-lien`
+  sur `#co-hote` quand le lien reçu porte une réponse, retiré par l'îlot au premier calcul, ou
+  après 8 s — MIGRATION.md § 9.iv, § 9.iy) et
   le script inline de tête des pages des cotations (`SCRIPT_DU_LIEN`, créneau « head », après celui
-  de Supabase : garde la requête dans `window.__cotationsLien` et remet l'adresse nue), et la
+  de Supabase : garde la requête dans `window.__cotationsLien` et remet l'adresse nue ; pose `data-co-cas`
+  sur `<html>` quand l'appareil garde « Mes cas fréquents », § 9.iy), et la
   recherche de `/blog` (script de page ~1 Ko ; module `src/lib/blog-search.ts` et index
   `/blog/recherche.json` chargés au premier focus — MIGRATION.md § 9.db). Les interactions
   des pages statiques sont CSS-only (radios/checkbox, `:has()`) ou natives
@@ -90,6 +93,25 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   chacun de ses liens, hors /outils, mène à un outil en ligne de /outils. La FAQ et la
   calculette ne sont plus dans l'en-tête : la FAQ reste dans le pied et sur /tarifs, la
   calculette dans le pied, les pages du guide des déclarations et /outils.
+  **Cotations, le 7 janvier 2027** (§ 9.iy, tâche 7) : « Cotations » (/outils/cotations,
+  « La cotation et ses textes, acte par acte ») entre dans la liste, donc dans le tiroir,
+  juste avant « Tous les outils », et dans la colonne « Outils gratuits » du pied, avant
+  « Tous les outils » (sept liens, la limite) ; séries nouvelles `landing_resource_cotations`,
+  `landing_mobile_resource_cotations`, `landing_footer_cotations`. Codé derrière
+  `MENU_AVEC_COTATIONS` (`src/lib/menu-outils.ts` : `depuis('2027-01-07')` et cotations
+  publiées) ; `verify-site.mjs` connaît les deux états de `MESURE_ENTETE_PIED` (date du build
+  lue dans dist/). **Condition de la mise en ligne** : le bilan à 30 jours du simulateur
+  (repli ci-dessous, § 9.il), fait la veille, le 6 janvier. ⚠️ Toute construction de
+  production à partir du 7 porte le menu : la condition ne tient que si la date est repoussée
+  avant. Si le bilan déclenche le repli, la session du 6 fusionne d'abord une pull request
+  d'une ligne qui repousse `MENU_COTATIONS_LE` (par exemple à '2099-12-31', avec un
+  commentaire), puis le propriétaire tranche. Le même jour que le menu, décision du propriétaire du 14 décembre
+  2026 (§ 9.iy, tâche 7 : un clic en 30 jours), « Licence de remplacement » quitte le
+  TIROIR seulement (`horsTiroir` de `outilsItems`, sous la même garde ; série
+  `landing_mobile_resource_licence-remplacement` arrêtée ce jour-là) : elle reste dans la
+  liste de l'ordinateur (le bouton garde `is-current` sur ses pages), le pied et /outils.
+  Le tiroir à 390 × 844 tient de nouveau sans défiler : 11,2 px de marge (14 dans WebKit),
+  police chargée ou bloquée ; avec la seule entrée « Cotations », il défilait de 50 px.
   Fermée, la liste n'est que transparente et sans clic (`opacity: 0`,
   `pointer-events: none`), jamais masquée par `visibility` : un lecteur d'écran qui lit à
   la flèche atteint ses liens, et le focus de l'un d'eux l'ouvre (survol et
@@ -111,7 +133,9 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   « Comment ça marche », « Pour qui », « Tarifs », « Blog » dans une feuille à lignes ;
   l'étiquette « Outils gratuits », puis les autres liens de la liste, dans son ordre et
   avec leur explication, dans une seconde (la liste de l'ordinateur et cette seconde
-  feuille se tirent de `outilsItems` ; la première feuille, de `navItems` et « Blog ») ;
+  feuille se tirent de `outilsItems`, sauf un lien `horsTiroir` : la licence à partir du
+  7 janvier 2027 ; la première feuille, de `navItems` et « Blog » ; « 4 novodecies »
+  vérifie que la seconde feuille est la liste moins le simulateur et ces liens) ;
   en bas, « Essai gratuit 30 jours » sur toute la largeur
   et « Déjà un compte ? Se connecter » (sur une ligne quand la fenêtre fait moins de
   520 px de haut). Sous 600 px, la pastille s'ouvre vers le bas (`clip-path` de la forme
@@ -128,12 +152,13 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   44 px remplace celle du contenu). Page en cours : `aria-current="page"` sur le lien de
   la page exacte, et couleur de marque, soulignée en contrastes forcés ; le bouton
   « Outils gratuits » prend `is-current` sur les pages de sa liste et leurs sous-pages,
-  tirées de `outilsItems` (un outil qui quitte la liste ne le colore plus), le lien
+  tirées de `outilsItems` (un outil qui quitte la liste ne le colore plus, sauf sous /outils, que
+  « Tous les outils » couvre), le lien
   « Blog » sur les articles et les pages de thème. Pied : la marque, trois colonnes
   (« Produit » : Comment ça marche, Pour qui, Tarifs, FAQ, Comparatif des logiciels ;
   « Outils gratuits », du même mot que la liste : Simulateur Super-Net, Guide des
   déclarations, Calculette fiscale, Licence de remplacement, Guide du remplaçant (PDF),
-  Tous les outils, et au-delà de sept liens, seulement les plus utilisés et « Tous les
+  Cotations (à partir du 7 janvier 2027), Tous les outils, et au-delà de sept liens, seulement les plus utilisés et « Tous les
   outils » ; « À propos » : Qui sommes-nous ?, Blog, e-mail, téléphone), une bande
   légale ; la marque passe à gauche des
   colonnes à partir de 1 180 px seulement (en dessous, elle n'avait pas la place de la
@@ -395,7 +420,7 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   schéma ; un second bloc `FAQPage` dans la page, une question deux fois dans le schéma,
   un `FAQPage` ailleurs qu'à la racine d'un JSON-LD (`@graph`, tableau) ou illisible ; un
   compte de pages ou de questions sous `PLANCHER_FAQ` (102 pages, 624 questions au
-  13 décembre 2026 : une page
+  13 décembre 2026, plus 7 pages et 28 questions des cotations, publiées : 109 et 652 : une page
   qui perd son schéma, une rubrique retirée du schéma et restée à l'écran). Ce plancher
   se relève à chaque article ou question ajoutés (un avertissement le demande) et ne
   s'abaisse que si la disparition est voulue.
@@ -526,9 +551,47 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   la porte : `requete` et `articlesVoisins` du registre disent la requête de chaque outil et
   les articles qui la touchent déjà, à départager avant de construire. Avant de mettre « rosp »
   dans une adresse, vérifier ce qu'en fait la convention médicale de 2024. À la première page
-  `/outils/…`, son fil d'Ariane est Accueil › Outils gratuits › outil, et les outils existants
-  passent au même fil à ce moment-là. Leur adresse ne change jamais (adresses figées) ; leur
-  fil et leur JSON-LD, pas avant.
+  `/outils/…`, son fil d'Ariane est Accueil › Outils gratuits › outil (les cotations, depuis le
+  13 décembre 2026), et les outils existants passent au même fil (› page pour une page plus
+  profonde : fiche d'un conseil, pages du guide des déclarations, calculette) le **20 décembre
+  2026**, à l'écran et dans le `BreadcrumbList` : `FIL_DES_OUTILS_LE` de
+  `src/lib/fil-des-outils.ts`, lu par `depuis()` (`src/lib/date-du-rendu.ts`, date de la
+  construction ; MIGRATION.md § 9.iy, tâche 6). `/guide`, sans fil à l'écran, reçoit ce jour-là
+  un `BreadcrumbList` seul, comme `/simulateur`. Leur adresse ne change jamais (adresses
+  figées). `verify-site.mjs` (« 4 unvicies ») vérifie le fil d'avant avant la date, le nouveau
+  ensuite, sur les pages des outils en ligne de /outils.
+- **Changements datés** (`src/lib/date-du-rendu.ts`) : le site ne change que quand il se
+  construit ; un changement à date s'écrit derrière `depuis('AAAA-MM-JJ')` (vrai le jour de la
+  construction ou après) et une construction lancée ce jour-là le met en ligne. La date est
+  celle d'UTC : le build de mise en ligne d'un changement du 20 se lance après 01:00, heure de
+  Paris, le 20 (02:00 pour être sûr). Ne jamais promouvoir ni revenir à un déploiement construit
+  avant la date : il porte l'état d'avant. Une seule horloge, `DATE_DU_RENDU` (UTC), partagée
+  avec la garde des cotations : hors production, la variable `DATE_DU_RENDU` déplace aussi la
+  publication des cotations et les dates de leurs pages. Pour essayer une date :
+  `DATE_DU_RENDU=AAAA-MM-JJ npm run build` (variable ignorée quand `VERCEL_ENV` vaut
+  `production`, ce qui suppose `VERCEL_ENV` exposé au build, comme Vercel le fait par défaut) ;
+  `verify-site.mjs` lit la date du BUILD dans `dist/outils/cotations/index.html` (propriété
+  `dateDuRendu` de l'îlot ; l'horloge seulement si la page manque) et échoue si la variable,
+  posée, dit une autre date. Laisser `dist/` construit sans elle. Preuve d'un changement daté :
+  `node scripts/comparer-builds.mjs <avant> <apres>` (identiques), puis, au jour forcé contre un
+  témoin construit le même jour sans le changement, `--sans=fil` (les blocs retirés avant de
+  comparer ; l'en-tête et le pied s'y ajouteront pour le menu) et `--renommes` (une feuille dont
+  seule l'empreinte du nom change). Le script retire un bloc en entier : son contenu se vérifie
+  ailleurs (« 4 unvicies » pour le fil).
+  Mises en ligne programmées (§ 9.iy, tâche 8 ; accord du propriétaire du 13 décembre 2026) :
+  une session de ce projet se lance le jour dit, vérifie que le code du plan 3 est sur `main`
+  (sinon elle s'arrête et prévient le propriétaire), ajoute sur une branche une ligne datée à
+  `docs/cotations/journal.md` (le journal du chantier ; on n'y fait qu'ajouter), lance build et
+  `verify-site.mjs`, ouvre la pull request, la fusionne après l'aperçu Vercel, vérifie la
+  production et rend compte. Le 20 décembre 2026, 09:07 heure de Paris : « Cotations : mise en
+  ligne du 20 décembre (fils d'Ariane) ». Le 6 janvier 2027, 09:17 : la tâche existante du
+  « bilan à 30 jours » fait le bilan du simulateur ; si le repli de § 9.il se déclenche, elle
+  fusionne une pull request d'une ligne qui repousse `MENU_COTATIONS_LE`, puis prévient le
+  propriétaire. Le 7 janvier 2027, 09:13 : sa propre session met le menu en ligne, « Cotations :
+  mise en ligne du 7 janvier (menu) », et vérifie la production. ⚠️ Une date de `depuis()` vaut
+  pour TOUTE construction de production de ce jour-là ou après (un autre commit fusionné, un
+  redéploiement) : une condition à remplir avant (ici, le bilan) ne tient que si la date est
+  repoussée avant elle.
 - **Contrôle « 4 novodecies »** (`verify-site.mjs`, messages « outils : … ») : il échoue si
   /outils manque au sitemap ; si un élément `data-etat="en-ligne"` (lignes et carte du
   simulateur) n'a pas exactement un lien, vers une page du sitemap ; si une ligne
@@ -550,19 +613,25 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   la main (voir « Un seul en-tête, un seul pied ») ; le contrôle tient la liste de l'en-tête
   alignée sur la page. Un outil mis en ligne : son entrée du registre et son icône,
   `OUTILS_LAST_UPDATED_ISO`, puis, s'il entre dans la liste ou le pied, `Header.astro` ou
-  `Footer.astro`, `MESURE_ENTETE_PIED` et la mesure aux sept largeurs. Se relisent aussi,
+  `Footer.astro`, la mesure de `verify-site.mjs` et la mesure aux sept largeurs. La mesure :
+  `MESURE_ENTETE_PIED_AVANT` est la liste de base ; une entrée datée va dans sa propre table
+  d'insertion ou de retrait (`MESURE_COTATIONS`, `HORS_TIROIR`), sous sa date ;
+  `MESURE_ENTETE_PIED`, qui en dérive, ne se modifie jamais à la main. Se relisent aussi,
   parce qu'ils nomment les outils à la main : l'explication de « Tous les outils » (« La
   calculette fiscale, et ceux qui arrivent » : ce que la liste ne montre pas) ; le `title`,
   la description et le chapô de /outils ; la deuxième réponse de sa FAQ (les outils qui
   disent leur date de vérification) ; la ligne de /outils dans `src/pages/llms.txt.ts`. Le
-  `<h1>` reste sans « Tous » tant que la page compte cinq outils. Repli du simulateur dans
+  `title` ne nomme aucun outil qui a sa propre requête (ni le simulateur, ni les cotations : la page
+  range et relie, § 9.iv). Le `<h1>` reste sans « Tous » : six outils en ligne au 13 décembre 2026
+  (cotations comprises), d'autres en préparation ; « Tous » se décide vers dix outils en ligne, avec
+  le filtre « Je suis » (§ 9.iv). Repli du simulateur dans
   la barre : voir « Un seul en-tête, un seul pied ».
 - `OUTILS_LAST_UPDATED_ISO` (`src/lib/pages-lastmod.ts` : `lastmod` du sitemap et
   `dateModified` du `CollectionPage`) : date du dernier changement de la liste ou du texte de
   la page, jamais celle d'un build ; le changement de l'en-tête ne touche le `lastmod` d'aucune
   page.
 
-## Les aides de l'interne (§ 9.iw)
+## Les aides de l'interne (§ 9.iz)
 
 `/outils/aides-internes` : un questionnaire à cocher, sans JS, et une fiche par aide. Données
 `src/data/aidesInternes.ts` (les règles CSS du questionnaire s'en tirent : `reglesDuQuestionnaire`),
@@ -576,16 +645,17 @@ les textes (gardes, émoluments, APL, prime d'activité : chaque revalorisation 
 L'outil de cotations de médecine générale (conception : `docs/superpowers/specs/2026-12-07-cotations-design.md`).
 Plan 1 (§ 9.ir, `docs/superpowers/plans/2026-12-07-cotations-base.md`) : la base sourcée et le moteur. Plan 2
 (§ 9.iv, `docs/superpowers/plans/2026-12-13-cotations-assistant.md`) : l'assistant « Ma consultation », le
-moyeu `/outils/cotations` et six pages d'actes, construits mais pas publiés. Plan 3 : menu (pas avant le
-6 janvier 2027), fils d'Ariane des outils existants (une semaine après le lancement), liens des articles.
-**Aucune page publiée n'importe ni n'affiche `src/data/cotations/` avant que le propriétaire ait validé les
-56 cas courants (arrêt B, feuille `docs/cotations/validation-cas-courants.html`) et que MIGRATION.md § 9.iv le
-note** (sa liste « Ce qui reste au propriétaire » se fait avant). La garde (plan 2, tâche 2 ; relecture
+moyeu `/outils/cotations` et six pages d'actes. **Publiés le 13 décembre 2026** (MIGRATION.md § 9.iv : les
+56 cas courants validés le 13 décembre 2026, feuille remplie à la demande du propriétaire, qui l'a relue et
+accepté d'être nommé en « Relu par » ; `PUBLICATION_COTATIONS = '2026-12-13'`). Plan 3 : menu (le
+7 janvier 2027, lendemain du bilan du simulateur), fils d'Ariane des outils existants (le 20 décembre 2026, derrière `depuis()` : § 9.iy, tâche 6), liens des articles.
+Avant cette date, aucune page publiée n'importait ni n'affichait `src/data/cotations/` ; la garde reste en
+place (un cas courant ajouté sans validation, ou la date retirée, referme tout). La garde (plan 2, tâche 2 ; relecture
 finale, I4) : `etatDePublication()` (`src/lib/cotations/publication.ts`) rend `fermee`, `apercu` ou `publiee`.
 Deux conditions distinctes pour publier : la VALIDATION (chaque cas `courant` de `outils/cotations/cas/` a
 `valideParMedecin.le` en `AAAA-MM-JJ`, et il y a au moins `COURANTS_MINIMUM` (56) cas courants : on en
 ajoute, on n'en retire jamais ; le nombre ne se baisse pas, et se relève à la main) et la PUBLICATION
-(`PUBLICATION_COTATIONS`, une date `AAAA-MM-JJ`, `null` aujourd'hui, atteinte le jour du build,
+(`PUBLICATION_COTATIONS`, une date `AAAA-MM-JJ`, `'2026-12-13'` depuis la publication, atteinte le jour du build,
 `DATE_DU_RENDU`). `cotationsPubliees()` : les pages se construisent (aperçu ou publiées) ;
 `cotationsIndexees()` : elles sont publiées (sitemap, `/outils` en ligne, `llms.txt`, indexables). Seul le
 build les appelle (`getStaticPaths` des pages, `astro.config.mjs`, `outils.ts`, `partage-pages.ts`,
@@ -594,14 +664,16 @@ courants (feuille, `valideParMedecin.le`) ; 2. il relit la liste « Ce qui reste
 MIGRATION.md § 9.iv ; 3. il pose la date dans `PUBLICATION_COTATIONS` (le jour de la mise en ligne ; une
 date à venir garde tout fermé jusqu'au premier build de ce jour-là) et la note en § 9.iv. Astro met l'îlot en
 paquet même quand aucune page ne se construit : garde fermée, le greffon de Vite `gardeDeLaBase(publiees)`
-(`astro.config.mjs`, `vite.plugins`) sert à l'import de `moteur.json` une base vide et de `releves.json` `{}` ;
+(`astro.config.mjs`, `vite.plugins`) sert à l'import de `moteur.json` une base vide et de `releves.json` `{}`
+(côté serveur : les fonctions de `/api/cotations/` répondent alors 404), et à l'îlot un `virtual:cotations/ilot`
+vide ; garde ouverte ou non, il arrête la construction si un module du navigateur importe la base (§ 9.iy) ;
 il en sort une feuille orpheline sans donnée, attendue (`lien.*.css` depuis la relecture finale : Vite la nomme d'après un module partagé des deux pages ; `Assistant.*.css` avant). `COTATIONS_APERCU=1`
 dans l'environnement du build construit un aperçu (`COTATIONS_APERCU=1 npm run build`, puis
 `COTATIONS_APERCU=1 node scripts/verify-site.mjs`) : pages en `noindex`, hors sitemap, « en préparation »
 dans `/outils`, absentes de `llms.txt` ; ignoré quand `VERCEL_ENV` vaut `production`. Le contrôle
 « cotations : publication » de `verify-site.mjs` (`refusDePublication`, essayé dans
 `src/lib/cotations/test/publication.test.ts`) échoue si, garde fermée, une adresse qui commence par
-`/outils/cotations` est au sitemap ou un fichier dans `dist/` (relevés à la demande compris) ; en aperçu, si
+`/outils/cotations` est au sitemap ou un fichier dans `dist/` ; en aperçu, si
 l'une est au sitemap ou n'est pas `noindex` ; publiées, si une page construite sous `/outils/cotations`
 n'est pas au sitemap ou est `noindex` ; construites, si une page n'a pas `<meta name="referrer"
 content="origin">` ; dans tous les cas, s'il y a moins de 56 cas courants ; et, garde fermée, si un fichier
@@ -619,15 +691,25 @@ npm run test:cotations:lourd                # les contrôles en grand (22 min) :
 node outils/cotations/assembler.mjs         # écrit src/data/cotations/base.ts, moteur.json et releves.json (--sec : contrôle seulement)
 node outils/cotations/cas-chemin.mjs        # réécrit cas-chemin/ après un changement de fiche : LIRE LE DIFF
 node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le AAAA-MM-JJ)
+node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des tarifs (pdftotext), quand une nouvelle page est au registre
 ```
+
+- **La couverture** (plan 3, tâche 2, MIGRATION.md § 9.iy) : `outils/cotations/couverture.md` donne un verdict
+  (« dans la base », « à ajouter », « hors champ ») à chaque code de la page des tarifs d'ameli, avec la phrase du
+  texte et sa source ; `test/couverture.test.mjs` échoue sur un code sans verdict ou un « dans la base » absent de la
+  base, `controle-sources.mjs` aussi (contrôle mensuel, § 3 ter). Un code ajouté à la base change sa ligne ici. Le
+  rendez-vous prévention (RDV) a ses conditions dans deux arrêtés du Journal officiel (28 mai 2024, 28 juillet 2026),
+  pas dans la NGAP ; ses cas, ceux de l'EPG, de l'avis ponctuel de consultant (APC, APV) et de CSO, CSE, ASE, CTE
+  (tâche 2b) attendent la validation du propriétaire
+  (`docs/cotations/validation-cas-complement.html`), ils ne sont pas `courant`.
 
 - **La chaîne** (`outils/cotations/README.md`) : registre des documents (`sources/index.json`, rang,
   version, empreinte, état `present`, `texte-en-ligne` ou `a-fournir`) → relevés mot pour mot
   (`releves/`, `consigne-releve.md`) → fiches (`fiches/`, `consigne-fiches.md`) → assembleur →
   `src/data/cotations/base.ts` (généré, jamais retouché ; exclu du `content` de Tailwind, qui y lirait
   `h-0`) → moteur (`src/lib/cotations/`). L'assembleur écrit à côté la même base coupée en deux pour
-  l'îlot, minifiée : `moteur.json` (questions, codes, règles, `verifieLe` ; type `Omit<Base, 'releves'>`)
-  et `releves.json` (les relevés, par identifiant, chargés à la demande) ; `{ ...moteur, releves }`
+  les fonctions de Vercel et le build (le navigateur n'en reçoit rien, § 9.iy), minifiée : `moteur.json` (questions, codes, règles, `verifieLe` ; type `Omit<Base, 'releves'>`)
+  et `releves.json` (les relevés, par identifiant, que la fonction `/api/cotations/releve` sert un par un) ; `{ ...moteur, releves }`
   redonne `BASE` (test de l'assembleur, sur les fixtures et sur les fichiers du dépôt). `base.ts` reste
   pour les tests et les pages. Situations, codes, points contestés : `outils/cotations/carte.md`.
 - **Règles de la base** : aucune valeur sans relevé d'un document du registre (un montant écrit dans
@@ -645,8 +727,8 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
   `dateActe`) ; l'assembleur l'importe pour lire conditions et dates comme lui.
 - **Les cas** : cas d'école (`outils/cotations/cas/`, `consigne-cas.md`) écrits d'après la carte et les
   textes, **jamais recopiés du moteur** (un écart se règle sur le texte) ; `courant` pour ceux que le
-  propriétaire valide (56, feuille `docs/cotations/validation-cas-courants.html`, validation en
-  attente) ; au moins 40 % de négatifs. Cas de chemin (`cas-chemin/`) : la sortie du moteur pour les
+  propriétaire valide (56, feuille `docs/cotations/validation-cas-courants.html`, validés le 13 décembre
+  2026, § 9.iv) ; au moins 40 % de négatifs. Cas de chemin (`cas-chemin/`) : la sortie du moteur pour les
   règles que les cas d'école n'exercent pas ; les régénérer, c'est relire leur diff. L'assembleur refuse
   une règle qu'aucun cas n'exerce en positif et en négatif.
 - **`LECTURES_RELUES`** (`src/lib/cotations/test/controles.ts`) : les codes qu'un « ? » à deux lectures
@@ -661,8 +743,18 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
   un écart) ne bouge pas la date et ne demande pas de réassembler, et tant qu'elle est en attente les
   entrées suivantes restent à `false` ; `controle-sources.mjs` échoue au-delà de 35 jours. Du nouveau : rien n'est changé
   seul, le propriétaire fournit les documents d'ameli (ameli refuse les téléchargements automatiques).
-- **Poids** : `base.ts` fait 3,7 Mo (164 Ko compressé) ; `moteur.json` 1,4 Mo (72 Ko en gzip -9, plafond
-  100 Ko), `releves.json` 371 Ko (41 Ko), au 13 décembre 2026. Îlot : 84 Ko compressé, 233 Ko pour la page.
+- **Le lien reçu** (§ 9.iv) : le script de tête des pages des cotations (`SCRIPT_DU_LIEN`) garde la requête
+  dans `window.__cotationsLien` (l'îlot y lit les réponses) et ne laisse dans l'adresse que
+  `PARAMETRES_DE_CAMPAGNE` (`src/lib/caviardage-url.ts` : `utm_*`, `fbclid`, `gclid`, ce que lit
+  l'attribution du site) ; `caviarderUrl` et `scrub()` (`ThirdPartyScripts.astro`, liste recopiée) font de
+  même. Un paramètre que l'attribution se met à lire entre dans cette liste et dans `scrub()` (un essai le
+  vérifie) ; jamais un paramètre de réponse.
+- **Poids** (gzip -9 du build et des fichiers, au 14 décembre 2026, après les codes de la tâche 2 et la recherche
+  rapide) : `base.ts` 4,1 Mo (166 Ko) ; `moteur.json` 1,6 Mo (80 Ko, plafond 100 Ko : il ne part plus au navigateur,
+  il garde court le démarrage de la fonction), `releves.json` 412 Ko (45 Ko). Depuis le calcul sur le serveur
+  (§ 9.iy) : îlot (morceau `Assistant.*.js`, sans moteur ni base) 28 Ko, contre 111 Ko le matin même (moteur et base
+  compris ; 95 Ko avant les actes de MG France) ; îlot et ses modules : 177 Ko, contre 260 Ko ; ce que l'îlot reçoit
+  de la base (`virtual:cotations/ilot`) : 9 Ko, plafond de 20 Ko (ilot.test.ts). Fonction de Vercel : 4,3 Mo.
 - **Couche sans écran** (TypeScript pur, `node --test`) : `etat.ts` (réponses ↔ adresse : seulement les
   réponses valides qui diffèrent du défaut ; une clé inconnue, une option renommée, une date fausse
   s'ignorent ; la date du jour ne s'écrit pas ; `jour` s'écrit quand le lien a sa date et un autre jour que
@@ -671,7 +763,7 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
   « après la dernière vérification » au-delà de `verifieLe` + `MARGE_DE_VERIFICATION` (35 j), « valeur
   annoncée » pour un acte daté de sa date ou après) ; `presentation.ts` (`presenter` : états `cotation`,
   `alternatives`, `a-completer`, `coche-un-seul`, `rien-de-plus`, `hors-champ`, jamais une zone vide ;
-  rappels par `PREFIXES_RAPPEL` (sept familles qui ne changent pas la ligne ; un point contesté ou une
+  rappels par `PREFIXES_RAPPEL` (huit familles qui ne changent pas la ligne ; un point contesté ou une
   condition de code reste une question, garde de test sur `LECTURES_RELUES`), `PREFIXES_COCHE_UN_SEUL` ;
   « Ne pas ajouter » coupé à `NE_PAS_AJOUTER_MAX` (3), actes d'abord, entier en `rien-de-plus` ; texte
   copié, le M aussi sur la ligne de son acte ; annonce) ; `nombres.ts` (`nombreCotation` : les montants
@@ -682,20 +774,62 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
   et `src/lib/cotations/test/**`). Rendu du build : réponses par défaut à `dateDuRendu` (G) ; au montage la
   date du jour, le secteur retenu, l'adresse (moyeu seulement ; une page d'acte passe `preRempli` et
   `pageActe`). Jamais de majoration tirée de l'horloge : `jour` n'est tiré de la date que si le médecin
-  (ou le lien) l'a donnée ; jour et nuit d'aujourd'hui sont des pastilles hors du flux posées sur l'option
-  (CLS 0). Calcul derrière `useDeferredValue`. Zone du résultat `ph-sensitive`, choix `ph-no-capture`,
+  (ou le lien) l'a donnée ; jour et nuit d'aujourd'hui : un liseré de l'option (ombre) et une clé au bout
+  de la ligne de la question (`.co-cle`, hors du flux ; CLS 0). **En consultation** (§ 9.iy, « l'assistant
+  en consultation », 14 décembre 2026 ; `src/lib/cotations/consultation.ts`, `Contexte.tsx`) : la date, le
+  territoire, le jour et l'heure (`QUESTIONS_REPLIEES`) tiennent dans une ligne (« Aujourd'hui · en semaine ·
+  8 h-19 h · métropole »), que « Modifier » ouvre (bouton, `aria-expanded`, le focus dans le panneau ; ouverte
+  seule si l'une d'elles manque) ; une réponse qui n'est pas le défaut s'y marque ; la suggestion de l'horloge y
+  est une pastille au trait, à toucher (rien n'est répondu sans elle) ; la seconde rangée a une hauteur fixe
+  (la pastille s'ajoute à la fin, le texte cède la place : CLS 0). Le secteur se règle sous elle, une fois
+  (`SECTEUR_RETENU`, défaut S2), et n'est plus dans les actes ; le résultat dit toujours le secteur de ses
+  montants (`secteurEnClair`). La tranche du rendez-vous prévention répond à l'âge (`avecLesReponsesDonnees`) ;
+  rien d'autre ne se répond seul. « Patient suivant » amène à la première question qu'il a effacée dans « La
+  consultation » (l'adresse du SAS, `premiereEffaceeDuContexte`), sinon au haut de « Le patient » (focus, avant
+  l'affichage). Une option au libellé court porte son libellé entier dans la base (`precision` de l'option),
+  affiché sous les choix quand elle est cochée, et toujours dans l'option pour les lecteurs d'écran (`co-sr`) ;
+  les motifs d'hospitalisation (`hospitMotif`, qui ajoutent MSH ou MIC) le montrent sous chaque option, cochée ou non
+  (`CONDITIONS_VISIBLES`) ; une question au libellé court, dans son `aide`. Un libellé court ne perd jamais une
+  condition qui change le choix d'une option qui ajoute de l'argent (le remplaçant, la garde, les exceptions au
+  parcours, l'associé : relecture du 14 décembre 2026). Les quatre questions repliées sont dans le HTML du build, dans
+  un `div` `hidden`. Calcul sur le serveur (« Le calcul sur le serveur », plus bas ; avant le 14 décembre 2026, derrière `useDeferredValue`). Zone du résultat `ph-sensitive`, choix `ph-no-capture`,
   aucun montant dans un attribut, aucun âge ni relation ni montant dans un événement ; chaque contrôle a un
   `data-ph="cotations_*"`. Pas de jaune. À partir de 960 px, résultat collé à `top: 100px`,
-  `max-height: calc(100vh - 188px)` (88 px pour la bulle) ; au téléphone, barre fixe à 72 px du bord droit,
-  cachée sous la bannière, le tiroir et un champ qui a le focus. Bloc `ssr` comme les autres outils.
+  `max-height: calc(100vh - 204px)` (32 px au-dessus de la bulle), et sous la dernière fiche
+  `calc(50vh - 120px)` d'air, sans quoi la colonne butait sur le bas de la grille et passait sous l'en-tête ; au
+  téléphone, barre fixe à 88 px du bord droit (16 px de la bulle), tant que le total (`[data-co-repere]`) n'est
+  pas entier à l'écran, au-dessus de la bannière cookies (`--co-banniere`, sa hauteur lue par l'îlot), cachée
+  sous le tiroir et quand un champ a le focus. Bloc `ssr` comme les autres outils. **Fiche du résultat** (retour du
+  propriétaire du 14 décembre 2026, MIGRATION.md § 9.iy, « la fiche du résultat ») : à partir de 960 px, la rangée
+  des actions (« Copier », « Patient suivant ») est collée au bas de la fiche qui défile (`sticky`, `bottom: -16px`,
+  fond de papier, `scroll-padding-bottom` de la fiche) : toujours visible sans défiler la fiche ; « À vérifier » et
+  « Rappels » sont des plis fermés (`ListePliee`, `cotations_a_verifier`, `cotations_rappels`), leur compte dans le
+  titre (« À vérifier » sur la pastille de « à préciser ») ; lignes, total, « Ne pas ajouter » et les raisons des
+  états qui ne sont pas une cotation ne se plient jamais. Le RDV avec une consultation : les arrêtés permettent G +
+  RDV ; aucune source relevée ne dit « facture à part » (en attente d'un document d'ameli, § 9.iy).
+- **Espacements** (loupe, § 9.iv ; mesurés de 320 à 1 440 px, Chromium et WebKit) : 4 px entre deux textes
+  d'un bloc ; 8 px entre voisins d'une ligne, contrôles d'un même groupe, un texte et son contrôle, un texte et
+  un filet, et de remplissage horizontal de toute boîte peinte ; 12 px entre contrôles de groupes différents ou
+  un contrôle et un bloc ; 16 px entre blocs ; 28 px (± 2) d'encre à encre entre les parties de la fiche du
+  résultat. La ligne du contexte, son panneau ouvert et « Mes cas fréquents » se mesurent aussi (§ 9.iy, l'assistant
+  en consultation). Les boutons en grille, jamais en rangée qui boite. Une marge sur un `p` ou un `ul` de l'îlot ne
+  vaut que parce que la remise à zéro est `.co :where(…)` : ne pas la rendre plus lourde.
 - **Le moyeu** : `src/pages/outils/[cotations].astro` (ce nom pour que sa feuille sorte en
-  `_cotations_.*.css`), textes `src/data/cotations/moyeu.ts` (`TABLEAU` : 81 conditions, chacune avec ses
+  `_cotations_.*.css`), textes `src/data/cotations/moyeu.ts` (`TABLEAU` : 110 conditions, chacune avec ses
   relevés ; `refusDuMoyeu` arrête la construction si un code n'a pas sa ligne ou un relevé manque ;
-  `PAGES_D_ACTES`, `RELU_PAR` = `null` jusqu'à l'accord écrit du propriétaire), fonctions
-  `src/lib/cotations/moyeu.ts`. Relevés servis par `src/pages/outils/cotations/[releves].json.ts` (une route
-  à paramètre, pour ne se construire que garde ouverte). Tableau : `content-visibility: auto` par groupe,
+  `PAGES_D_ACTES`, `RELU_PAR` = Dr. Ryan Goburdhun, le 13 décembre 2026, avec son accord écrit : son nom,
+  clé de `AUTEURS` de `src/lib/site.ts`, mène à sa fiche de /qui-sommes-nous, `relecteur()` sinon arrête
+  la construction), fonctions
+  `src/lib/cotations/moyeu.ts`. Relevés servis un par un par la fonction `/api/cotations/releve?id=…` (§ 9.iy ;
+  `/outils/cotations/releves.json`, qui les donnait tous, est retiré). Tableau : `content-visibility: auto` par groupe,
   rendu entier dès qu'une ancre est visée (`.co-page:has(:target) .co-groupe`) et à l'impression ; ne pas
-  retirer l'un sans l'autre (`#code-deqp003` arrivait 3 000 px trop haut). `COTATIONS_LAST_UPDATED_ISO`
+  retirer l'un sans l'autre (`#code-deqp003` arrivait 3 000 px trop haut). Feuille ciel (retouche du 14 décembre
+  2026), une seule colonne (44rem, la largeur du chapô) : « Comment on vérifie », dont la ligne « Base vérifiée le
+  <`verifieLe` en clair> sur le Journal officiel, la NGAP et la CCAM. Le Journal officiel est relu chaque mois ;
+  dernier contrôle : … » (`TEXTES.dates` ; jamais l'horloge) a dessous l'historique dans un `<details>` fermé, « Voir l'historique » (`data-ph="cotations_historique"`,
+  hors de l'élément des plis de la FAQ) : `CHANGEMENTS` seuls, les changements qui touchent la facturation (un tarif,
+  une règle, un code), écrits pour un médecin ; un contrôle mensuel sans nouvelle n'y entre pas, il n'avance que
+  `verifieLe`. Le reste de « Comment on vérifie » et « Relu par » inchangés. `COTATIONS_LAST_UPDATED_ISO`
   (`pages-lastmod.ts`, hors de `STATIC_LASTMOD`) : quand une valeur affichée ou un texte change.
 - **Les pages d'actes** : `src/pages/outils/cotations/[acte].astro`, textes `src/data/cotations/pages.ts`
   (`PAGES_ACTES`, aucun montant écrit), fonctions `src/lib/cotations/pages.ts` (`refusDesPages` arrête la
@@ -703,16 +837,117 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
   S1 et S2…). Chaque montant affiché porte `data-cotations-exemple` (l'adresse `versAdresse` de ses
   réponses, date et secteur compris) ; exemples datés du jour de la construction. `lastmod` :
   `lastmodDeLaPage`.
+- **Les situations** (§ 9.iy, tâche 3) : `src/data/cotations/situations.ts` (ordre, libellés, réponses
+  pré-remplies, question où amener), fonctions `src/lib/cotations/situations.ts`, essai `situations.test.ts` (codes
+  dans la base, `MOTS_INTERDITS`, jamais un contexte de majoration ni un hors champ) ; un `id` neutre (valeur de l'acte
+  ou code, `age-80` ; aucun mot clinique), qui ne change pas et ne se réutilise pas : `data-ph="cotations_situation_<id>"`
+  et l'événement `cotations_situation` ({ situation: id }), plus `cotations_acte` pour l'acte coché ; une situation qui
+  dit l'âge porte `sansMesure` : `ph-no-capture` sur son bouton, et aucun événement. Elles ne s'affichent plus en
+  rangée : ce sont des lignes de l'aide-mémoire (plus bas), et des résultats de la recherche rapide. Après un appui de
+  la recherche (situation, acte cherché, cas fréquent), `questionDeLaSituation` amène à la PREMIÈRE question à répondre
+  dans l'ordre de la page : celle de la situation (`question`), sinon, à partir de l'âge, une question sans réponse que
+  les règles de base et d'ajout de ses codes demandent, ou une sous-question de ses actes encore « à préciser »
+  (`DONNEE_PAR` saute l'âge quand la tranche du rendez-vous est à répondre) ; une question du panneau du contexte
+  l'ouvre ; jamais une réponse.
+- **L'aide-mémoire** (§ 9.iy, « l'aide-mémoire », 14 décembre 2026 ; retour du propriétaire : « toutes les situations à
+  penser, avec les plus courantes au début ») : à la place de la rangée des situations, un bouton en tête de l'assistant
+  (« Aide-mémoire · N cotations à penser ») ouvre un `popover` natif `role="dialog"` (`AideMemoire.tsx`) : à gauche à
+  partir de 960 px (le résultat reste visible à droite), feuille plein écran au téléphone (la page dessous en
+  `visibility: hidden` et sans défilement) ; Échap et « Fermer » ferment, le focus revient au bouton ; sans script, il
+  s'ouvre et se ferme quand même ; sans `popover` natif, une classe (`co-memo-repli`). Données :
+  `src/data/cotations/aide-memoire.ts` (`AIDE_MEMOIRE` : sept groupes par moment de la consultation, le plus courant
+  d'abord ; l'ordre se revoit sur la requête PostHog de MIGRATION § 9.iy). Une ligne = un `id` neutre, des codes, une
+  action (`situation`, `acte` : « Ajouter » ; `question` : « Répondre », qui mène à la question ou à son `repli`, sans
+  jamais y répondre). **Aucune condition n'est écrite là** : celle de chaque code est sa ligne de `TABLEAU`
+  (src/data/cotations/moyeu.ts), avec ses relevés ; au-delà de `MAX_CODES_DETAILLES` (4) codes, la condition commune si
+  elle est la même pour tous, sinon « Conditions : voir les sources » (jamais un résumé écrit à la main).
+  `refusDeLAideMemoire` (src/lib/cotations/aide-memoire-construction.ts, appelé par les deux pages) arrête la
+  construction : code hors de la base ou du tableau, relevé absent, acte, situation ou question inconnus, identifiant
+  en double ou non neutre, et **tout acte de la base et toute situation sans ligne** (un acte ajouté à la base reçoit
+  sa ligne). `aideMemoireDeLaBase` : montants du jour de la construction, par secteur (affichés dans le secteur du
+  médecin, dit en tête) ; sur une page d'acte, les lignes qui donnent une cotation ou une réponse à compléter.
+  Transport : `virtual:cotations/aide-memoire` (côté serveur seulement, `null` dans le navigateur), écrit par le rendu
+  du build dans un `<script type="application/json">` de l'îlot (relevés et montants : jamais dans un morceau JS ni dans
+  un attribut ; « rien de la base au navigateur » passe). « Ajouter » (`avecLaLigne`) : la ligne passe à « Ajouté »
+  (« Annuler » : `sansLaLigne`), le calcul suit, et tant qu'elle est la dernière ajoutée, chaque demande au serveur
+  porte sa situation : la ligne dit « Il reste à répondre : … » (`questionVisee`), « Répondre » y mène. Le pied du
+  panneau dit la cotation du moment (« Voir ma cotation »). Mesure (`evenementsDeLaLigne`) : une ligne de situation
+  garde `data-ph="cotations_situation_<id>"` et `cotations_situation` ; les autres `cotations_memo_<id>` et
+  `cotations_memo` ({ ligne }) ; `cotations_acte` pour chaque acte coché ; `cotations_memo_ouvert` ; une ligne
+  `sansMesure` (`age-80`, `meg`) : `ph-no-capture`, aucun événement. Essai `aide-memoire.test.ts`.
+- **« À vérifier » qui change le code** (§ 9.iy, même jour) : quand un point de « À vérifier » vient d'une règle de
+  vérification qui lit une question affichée, « à préciser » par défaut et sans réponse (la tranche du RDV : G ou RDV),
+  le calcul porte `aVerifierOuvert` (`aVerifierQuiDecide`, calcul.ts) et le pli « À vérifier » s'ouvre de lui-même
+  (Resultat.tsx). Ne pas le replier sans cette règle.
+- **La recherche rapide** (§ 9.iy, tâche 4 ; moyeu seulement) : `RechercheRapide.tsx`, une seule recherche avec « Un
+  autre acte » (`src/lib/cotations/recherche.ts` : normalisation, règle, `chercherActes`, `rechercheRapide` ;
+  situations, actes, lignes) ; aucune donnée de plus dans l'îlot ; `cotations_recherche_rapide` n'emporte que
+  `{ resultats: n }`, le bloc est `ph-no-capture` ; caché sans script. Ordre : situations, actes, questions du contexte
+  (`MOTS_DES_QUESTIONS` de `synonymes.ts` : « garde », « nuit », « TC », « C2S », et les codes VG, MN, SNP…, qui mènent
+  à la question, focus, sans y répondre ; à sa question de `repli` tant qu'elle ne se pose pas ; une question qui ne se
+  pose pas et sans repli : la recherche le dit), puis, en dernier, les lignes du tableau (seul un choix du médecin
+  fait descendre la page au tableau).
+- **Mes cas fréquents** (§ 9.iy, l'assistant en consultation ; décision du propriétaire du 14 décembre 2026) :
+  `CasFrequents.tsx`, `CAS_FREQUENTS` de `consultation.ts`. Les cinq derniers cas distincts, dans `localStorage`
+  seulement : les actes cochés et le lieu, JAMAIS l'âge, la relation, la garde, l'adresse, le secteur, un montant ni une
+  date (`casDe`, `lireLesCas` les filtrent). Gardés à « Copier » et à « Patient suivant » (la liste affichée ne change
+  qu'au patient suivant) ; un appui pré-remplit ces réponses comme une situation, jamais plus ; « Effacer » et « gardés
+  sur cet appareil seulement » visibles. Mesure : `cotations_cas_frequent` ({ index } seulement), et `cotations_acte` pour chaque acte
+  qu'il coche (la même série qu'une case cochée à la main : des actes seulement), les pastilles
+  `ph-no-capture`. Rien au rendu du build : `SCRIPT_DU_LIEN` pose `data-co-cas` sur <html> quand la clé existe, et la
+  feuille réserve 72 px (une rangée qui défile de côté) : CLS 0.
+- **Les repères outre-mer** (MIGRATION.md § 9.iy, « repères outre-mer ») : l'outil ne cote pas les DROM ; le moyeu montre,
+  en lecture seule, sous le tableau des codes (`#reperes-outre-mer`), les tarifs de référence d'ameli pour l'outre-mer
+  (page `ameli-tarifs-mg`, colonnes Guadeloupe Martinique, Guyane Réunion, Mayotte) des codes NGAP de la base, et le
+  résultat « Cas non couvert » d'un médecin en outre-mer y mène (`cotations_reperes_outre_mer`). Données :
+  `src/data/cotations/drom.ts`, chaque montant avec le relevé de sa ligne ; `refusDesReperes` (`src/lib/cotations/drom.ts`)
+  arrête la construction si un montant n'est pas celui du relevé, si la colonne Métropole n'est pas le tarif de la base, ou
+  si un code NGAP de la base n'a pas sa ligne : un code NGAP ajouté à la base reçoit son repère (relevé des colonnes
+  outre-mer). Aucun acte de la CCAM (l'annexe 24 ne donne qu'un coefficient : jamais de montant calculé). Ni le moteur ni
+  l'îlot ne lisent ce fichier ; la couverture des DROM par l'assistant reste un lot à part. Une nouvelle page des tarifs
+  d'ameli : relever ses lignes, puis les montants d'ici.
 - **Contrôles de `verify-site.mjs`** : « cotations : publication » (plus haut) ; garde ouverte, ceux du
-  moyeu et des pages (construites, `lastmod` et `dateModified`, `lastReviewed` = `verifieLe`, pas de
-  `reviewedBy`, chaque code en `DefinedTerm`, ni note, ni `Product` ou `Offer`, pas de `btn-brand` dans le
+  moyeu et des pages (construites, `lastmod` et `dateModified`, `lastReviewed` = `verifieLe`, `reviewedBy`
+  du WebPage = la Person de `RELU_PAR` une fois publiées et jamais en aperçu, « Relu par » du moyeu lié à
+  sa fiche, chaque code en `DefinedTerm`, ni note, ni `Product` ou `Offer`, pas de `btn-brand` dans le
   `<main>`, une ligne dans `llms.txt`) et « cotations : exemples » (`refusDesExemples` : chaque montant
   recoté par le moteur au centime, secteur affiché = secteur des réponses, aucun montant sans attribut).
-  `PLANCHER_FAQ` monte du moyeu et des pages garde ouverte. Vérifier les deux : build et `verify-site.mjs`
+  `PLANCHER_FAQ` monte du moyeu et des pages garde ouverte. Et, garde ouverte ou non, « rien de la base au
+  navigateur » (`refusDuClient` de `publication.ts`, § 9.iy) : un morceau JS ou un JSON de `dist/` qui porte un
+  marqueur de la base (`marqueursDeLaBase`, et la forme d'une condition de règle, `MARQUEUR_DES_CONDITIONS`) fait
+  échouer ; les pages n'y entrent pas (le résultat du build y est écrit). Vérifier les deux : build et `verify-site.mjs`
   sans la variable, puis avec `COTATIONS_APERCU=1` (laisser `dist/` sans).
+- **Le calcul sur le serveur** (MIGRATION.md § 9.iy, « le calcul passe au serveur », 14 décembre 2026 ; décision du
+  propriétaire : « oui, l'option serveur ; Vercel, je te laisse choisir »). La base sourcée ne se télécharge plus :
+  le moteur cote dans une fonction de Vercel de ce dépôt. Deux routes rendues à la demande (`prerender = false`), le
+  reste du site statique : `src/pages/api/cotations/coter.ts` (POST, `{ reponses, situation? }` en JSON, 8 Kio au
+  plus ; réponse `{ utiles, affichage, questionVisee? }`) et `releve.ts` (GET `?id=`). Toute la logique est dans
+  `src/lib/cotations/serveur.ts` (réponses relues comme `etat.ts` les relit, par `lireLaDemande` de `calcul.ts` ;
+  `Cache-Control: private, no-store` ; 404 garde fermée ; 403 pour une autre origine ; 413, 415, 400 ; un seau de
+  jetons par adresse et par instance, 60 calculs et 120 relevés par minute, 429 avec `Retry-After` ; aucun corps de
+  demande dans un journal, rien de gardé, aucune mesure). `calculer` (`calcul.ts`) sert aussi au build : le premier
+  calcul de l'îlot (`virtual:cotations/premier-calcul`, le moteur côté serveur, `null` dans le navigateur) est écrit
+  dans un `<script type="application/json">` de l'îlot, que l'hydratation relit (jamais dans les propriétés : un
+  attribut, où l'autocapture lirait ses montants, et que « cotations : exemples » refuse). L'îlot reçoit de la base
+  `virtual:cotations/ilot` (`pourLIlot` de `ilot.ts` : questions sans leurs relevés, codes et libellés, codes de
+  chaque acte, dates des valeurs annoncées ; `verifieLe` par les propriétés) ; la recherche (`BaseDeRecherche`) et
+  `signauxDeDate` lisent indifféremment la base ou ce sous-ensemble. Côté îlot (`client.ts`) : 150 ms après le
+  dernier appui (`DELAI_DU_CALCUL`), la demande d'avant annulée, un second essai après une panne du réseau ou un
+  502-504 ; pendant l'attente, `aria-busy`, l'ancien résultat voilé et « mise à jour… » hors du flux après 250 ms,
+  copies inactives ; sans réponse, « Le calcul ne répond pas : vérifie ta connexion. » et « Réessayer »
+  (`cotations_reessayer`, événement `cotations_calcul_indisponible` { cause }), jamais un calcul local. Un lien reçu :
+  questions et résultat masqués (`visibility`) sous « Lecture de ton lien… » tant que `data-lien` est sur l'hôte. Les
+  routes s'essaient telles quelles (`serveur.test.ts` importe `POST` et `GET` : imports relatifs, JSON avec `with {
+  type: 'json' }`) ; `client.test.ts`, `ilot.test.ts`. Build : `build.client` = `dist/` (pages où elles étaient),
+  `build.server` = `.astro-serveur/` (hors de `dist/` : il porte la base), puis `.vercel/output/functions/_render.func` ;
+  `/_image` remplacé par une route 404 à la construction (`src/lib/image-sans-service.ts`). Essai local de la
+  fonction : importer `.vercel/output/functions/_render.func/.astro-serveur/entry.mjs` (export `default.fetch`) dans
+  un petit serveur Node qui sert aussi `dist/` (modèle en § 9.iy) ; `astro preview` ne sert pas l'adaptateur de
+  Vercel. Lire `contexte.clientAddress` tard (dans `adresseDuClient`) : la lire en tête lève une erreur sans
+  `x-forwarded-for`.
 - **Moteur et caches** : `analyser` garde par tableau de règles (`WeakMap`) les questions lues et les règles
   en vigueur par date ; il suppose une base immuable (ne jamais modifier un tableau de règles après un
-  appel). L'oracle `src/lib/cotations/test/oracle-moteur.json` (2 414 jeux, empreinte de toute la sortie)
+  appel). L'oracle `src/lib/cotations/test/oracle-moteur.json` (2 518 jeux au 14 décembre 2026, empreinte de toute la sortie)
   échoue au premier changement de sortie ; changement voulu : `node src/lib/cotations/test/oracle.ts
   --ecrire`, puis LIRE LE DIFF.
 
@@ -1286,7 +1521,9 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
   partout ; une adresse sans rien à retirer ressort identique au caractère près (séries continues). Le
   `scrub()` du script des tiers fait de même, et `horsMesure()` n'y charge ni gtag.js ni le pixel sur ces
   pages (test `caviardage-url.test.ts`, qui exécute le script extrait du fichier). Crisp, ouvert par
-  « Signaler une erreur », reçoit l'adresse entière : accepté.
+  « Signaler une erreur », reçoit l'adresse entière : accepté. Depuis § 9.iy, les réponses partent aussi à la
+  fonction `/api/cotations/coter`, dans le corps d'un POST de même origine (jamais dans l'adresse ; aucun corps dans
+  un journal ; PostHog ne voit pas les requêtes, l'enregistrement de session est coupé).
 - **Instrumentation** : attributs `data-ph="landing_*"` (autocapture) et `data-track-*`
   sur les CTA — suivre la convention de nommage de la SPA source pour ne pas casser les
   insights PostHog existants.
@@ -1307,8 +1544,11 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
 
 ## Vérification avant push
 
-1. `npm run build` (117 pages au 13 décembre 2026, dont 114 dans le sitemap : une de plus par
+1. `npm run build` (124 pages au 13 décembre 2026, dont 121 dans le sitemap : une de plus par
    nouvel article) puis `node scripts/verify-site.mjs`.
+1 bis. Pour prouver qu'un changement ne touche que ce qu'il doit : garder le `dist/` d'avant, puis
+   `node scripts/comparer-builds.mjs <avant> dist` (options `--sans=<blocs>`, `--renommes` ; en-tête
+   du script, et « Changements datés »).
 2. Si les îlots ont changé : test navigateur (le pattern Playwright est dans l'historique
    de session ; Chromium : `/opt/pw-browsers/chromium`).
 3. Lighthouse local si perf touchée : `npx serve dist -l 4321` +
@@ -1319,6 +1559,8 @@ node outils/cotations/controle-sources.mjs  # le contrôle mensuel local (--le A
 3 bis. Si `src/lib/simulateur/urssaf.ts` a changé : `node scripts/controle-modele-urssaf.mjs`.
 3 ter. Si `outils/cotations/` ou `src/lib/cotations/` a changé : `npm run test:cotations`, puis
    `node outils/cotations/assembler.mjs --sec` (et `npm run test:cotations:lourd` quand les fiches changent).
+   Si l'îlot ou les routes de `src/pages/api/cotations/` ont changé : essayer la fonction construite en local
+   (« Le calcul sur le serveur », plus haut), réseau bridé compris.
 4. Moteur de Safari (WebKitGTK 2.52 ; absent d'un conteneur neuf :
    `apt-get install -y webkit2gtk-driver`, puis `pip install selenium` ; si Selenium manque, piloter
    `/usr/bin/WebKitWebDriver` par son protocole HTTP, mêmes capacités), dès qu'une feuille change :

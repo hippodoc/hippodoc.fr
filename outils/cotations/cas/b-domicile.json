@@ -65,7 +65,9 @@
       "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
       "ameli-tarifs-mg-p-2-vg"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "b3-visite-justifiee",
@@ -106,7 +108,9 @@
       "ameli-memo-visites-longues-vsp-p-2-note",
       "ameli-ngap-p-28-art-14-2-motif"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "b3-visite-justifiee-ik-7-km",
@@ -159,7 +163,9 @@
       "ameli-tarifs-mg-p-23-ik",
       "ameli-ngap-p-28-art-14-2"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "b3-ik-2-km-sans-ligne",
@@ -715,7 +721,9 @@
       "jo-convention-2024-06-04-p-122-art-74-30",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "b8-famille-4e-patient",
@@ -741,7 +749,9 @@
     "sources": [
       "ameli-ngap-p-77-art-16"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "b9-etablissement-2e-justifiee",
@@ -946,9 +956,124 @@
       ],
       "total": 54.77,
       "nePasAjouter": [],
+      "aVerifier": 2
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983",
+      "ameli-ngap-p-29-art-14-2-2",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b13-visite-ecg-supplement",
+    "titre": "Visite justifiée avec un ECG chez le patient, secteur 1 : le supplément de l’ECG à domicile",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "actes": [
+        "ecg"
+      ],
+      "secteur": "s1",
+      "ecgDomicile": "domicile"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        },
+        {
+          "code": "DEQP003",
+          "montant": 14.77
+        },
+        {
+          "code": "YYYY490",
+          "montant": 9.6
+        }
+      ],
+      "total": 64.37,
+      "nePasAjouter": [],
       "aVerifier": 1
     },
     "sources": [
+      "ameli-ccam-complete-l-30612",
+      "ameli-ccam-annexe-24-p-253-yyyy490",
+      "ameli-ccam-complete-l-30613",
+      "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1-supplements",
+      "mgfrance-plaquette-metropole-2026-p-8-visite-ecg",
+      "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+      "ameli-tarifs-mg-p-2-vg",
+      "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
+      "ameli-tarifs-mg-p-21-22-md",
+      "ameli-memo-visites-longues-vsp-p-2-note",
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983",
+      "ameli-ngap-p-29-art-14-2-2",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "b13-visite-ecg-ehpad",
+    "titre": "Visite justifiée avec un ECG en EHPAD, secteur 1 : le supplément en « À vérifier »",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": true,
+      "actes": [
+        "ecg"
+      ],
+      "secteur": "s1",
+      "ecgDomicile": "etablissement"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        },
+        {
+          "code": "MD",
+          "montant": 10
+        },
+        {
+          "code": "DEQP003",
+          "montant": 14.77
+        }
+      ],
+      "total": 54.77,
+      "nePasAjouter": [
+        "YYYY490"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ccam-complete-l-30613",
+      "ameli-ccam-complete-l-30612",
       "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
       "ameli-tarifs-mg-p-2-vg",
       "jo-convention-2024-06-04-p-179-annexe-1-art-1-md",
@@ -1010,7 +1135,9 @@
       "jo-convention-2024-06-04-p-9-art-10-4",
       "ameli-ngap-p-44-art-15-2-3-coordination"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "b14-vl-80-ald",
@@ -1476,7 +1603,9 @@
       "jo-convention-2024-06-04-p-81-art-50-3",
       "ameli-tarifs-mg-p-22-mdd"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-13"
+    }
   },
   {
     "id": "b21-pont-justifiee",
@@ -2158,6 +2287,85 @@
       "ameli-ngap-p-15-art-11-a",
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
       "jo-convention-2024-06-04-p-122-art-74-reference"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "bter-avis-ponctuel-visite",
+    "titre": "Avis ponctuel de consultant en visite justifiée, à 7 km, demandé par le médecin traitant",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "81-plus",
+      "relation": "autre-mt",
+      "justifiee": true,
+      "mu": false,
+      "actes": [
+        "avis-consultant"
+      ],
+      "memeAgglomeration": false,
+      "zoneMontagne": "aucun",
+      "distanceAller": 7,
+      "avisDemandeMt": "oui"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "APV",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "VG",
+        "MD",
+        "IK"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ngap-p-81-art-18-b-apc-apv",
+      "ameli-ngap-p-78-79-art-18-b-non-cumul",
+      "ameli-ngap-p-80-art-18-b-champ-a",
+      "ameli-ngap-p-78-art-18-b-principe",
+      "ameli-ngap-p-78-art-18-b-4-mois",
+      "ameli-tarifs-mg-p-3-apc",
+      "jo-convention-2024-06-04-p-127-art-79-1-apc"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "bter-avis-ponctuel-associe",
+    "titre": "Avis ponctuel à domicile pour le patient d’un associé : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "81-plus",
+      "relation": "associe",
+      "actes": [
+        "avis-consultant"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-80-art-18-b-champ-a"
     ],
     "valideParMedecin": null
   }

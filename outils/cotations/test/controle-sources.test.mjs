@@ -152,3 +152,33 @@ test("une entrée à baseAJour false en attente : dite au « dernier contrôle �
     infos.join('\n'),
   );
 });
+
+test('couverture (plan 3, tâche 2) : une liste tirée d’une autre page des tarifs, un code sans verdict', async () => {
+  const d = sain();
+  // Sans couverture-codes.json ni couverture.md (le dossier d'essai), rien n'est contrôlé : voir le dossier sain.
+  const empreinte = createHash('sha256').update(readFileSync(join(d, 'sources', 'documents', 'exemple-nomenclature.pdf'))).digest('hex');
+  modifier(d, 'sources/index.json', (r) => r.push({ ...r.find((x) => x.id === 'exemple-nomenclature'), id: 'ameli-tarifs-mg', empreinte }));
+  const md = '| Code | Verdict | Ce que dit le texte | Source | Remarque |\n|---|---|---|---|---|\n| A1 | dans la base | « A1 : … » | TAR p. 1 | |\n';
+  writeFileSync(join(d, 'couverture.md'), md);
+  writeFileSync(join(d, 'couverture-codes.json'), JSON.stringify({ document: 'ameli-tarifs-mg', version: 'x', empreinte, codes: ['A1'] }));
+  assert.deepEqual((await controle(d)).ecarts, []);
+  writeFileSync(join(d, 'couverture-codes.json'), JSON.stringify({ document: 'ameli-tarifs-mg', version: 'x', empreinte, codes: ['A1', 'ZZ9'] }));
+  assert.deepEqual((await controle(d)).ecarts, [
+    "couverture.md : le code ZZ9 de la page des tarifs n'a pas de verdict : à inscrire au journal, verdict à donner d'après le texte (controle-mensuel.md, § 3 ter)",
+  ]);
+  writeFileSync(join(d, 'couverture-codes.json'), JSON.stringify({ document: 'ameli-tarifs-mg', version: 'x', empreinte: '0'.repeat(64), codes: ['A1'] }));
+  const { ecarts } = await controle(d);
+  assert.equal(ecarts.length, 1, ecarts.join('\n'));
+  assert.match(ecarts[0], /^couverture : la liste des codes \(couverture-codes\.json\) n'est pas tirée de la page des tarifs du registre/);
+});
+
+test('page des tarifs de plus de 90 jours : un avertissement (pas un écart) pour en demander une nouvelle', async () => {
+  const d = sain();
+  modifier(d, 'sources/index.json', (r) => r.push({ ...r.find((x) => x.id === 'exemple-nomenclature'), id: 'ameli-tarifs-mg', version: '2026-09-14' }));
+  const page = (i) => i.startsWith('page des tarifs du 2026-09-14');
+  // Le 13 décembre 2026 : 90 jours tout juste, rien ; le 14 : 91 jours, l'avertissement.
+  assert.ok(!(await controle(d)).infos.some(page));
+  const { ecarts, infos } = await controle(d, '2026-12-14');
+  assert.deepEqual(ecarts, []);
+  assert.ok(infos.includes('page des tarifs du 2026-09-14, il y a 91 jours (plus de 90) : demander au propriétaire la page du jour sur ameli, pour la comparer (controle-mensuel.md, § 3 ter)'), infos.join('\n'));
+});

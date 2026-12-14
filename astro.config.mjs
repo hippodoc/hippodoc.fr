@@ -122,8 +122,20 @@ export default defineConfig({
       rehypePlugins: [[rehypeArticle, { ...OPTIONS_ARTICLE, empreinte: EMPREINTE_ARTICLE }]],
     }),
   },
+  /* Le transformateur d'images à la demande (`/_image`), qu'Astro met dans la fonction de Vercel dès qu'une route se
+     rend à la demande : remplacé à la construction par une route qui répond 404 (src/lib/image-sans-service.ts ;
+     toutes les images du site sont produites au build). Le serveur de développement garde celui d'Astro. */
+  ...(process.argv.includes('build') ? { image: { endpoint: { route: '/_image', entrypoint: './src/lib/image-sans-service.ts' } } } : {}),
   build: {
     inlineStylesheets: 'auto',
+    /* Cotations (MIGRATION.md § 9.iy, « le calcul passe au serveur ») : deux routes se rendent à la demande
+       (`src/pages/api/cotations/`, `prerender = false`), le reste du site reste statique. Avec elles, Astro range
+       d'ordinaire les pages dans `dist/client/` et le code des fonctions dans `dist/server/` : les pages restent
+       dans `dist/` (ce que lisent verify-site.mjs, comparer-builds.mjs et `npx serve dist`), et le code des
+       fonctions, qui porte la base entière, sort de `dist/` (`.astro-serveur/`, hors du dépôt), d'où l'adaptateur
+       de Vercel le prend pour `.vercel/output/functions/`. */
+    client: './',
+    server: '../.astro-serveur/',
   },
   vite: {
     build: {

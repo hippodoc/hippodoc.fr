@@ -100,7 +100,7 @@ export const PAGES_ACTES: PageActe[] = [
       { libelle: t('Au cabinet, avec la consultation'), reponses: { actes: ['ecg'] } },
       { libelle: t('Enfant de moins de 6 ans : la MEG reste sur la consultation'), reponses: { actes: ['ecg'], age: '0-5' } },
       { libelle: t('En visite justifiée, premier patient vu'), reponses: { actes: ['ecg'], ...VISITE_JUSTIFIEE } },
-      { libelle: t('Avec un frottis de dépistage : plus de consultation'), reponses: { actes: ['ecg', 'frottis'], frottisDepistage: true }, sans: ['G'] },
+      { libelle: t('Avec un frottis de dépistage : plus de consultation'), reponses: { actes: ['ecg', 'frottis'], frottisDepistage: 'oui' }, sans: ['G'] },
       { libelle: t('Pendant une visite longue (maladie neurodégénérative)'), reponses: { actes: ['ecg', 'visite-longue'], ...VISITE_JUSTIFIEE, justifiee: false, relation: 'mt', vlContexte: 'neurodegeneratif' }, sans: ['DEQP003'] },
     ],
     conditions: [
@@ -185,12 +185,12 @@ export const PAGES_ACTES: PageActe[] = [
     description: t('Le frottis de dépistage du cancer du col se cote JKHD001 et se cumule à 100 % avec G : tarif en secteur 1 et 2, cas hors dépistage, avec un ECG, et les textes.'),
     partage: 'Frottis (JKHD001) : tarif et cumul avec G',
     texteLe: TEXTE_LE,
-    reponse: { actes: ['frottis'], frottisDepistage: true },
+    reponse: { actes: ['frottis'], frottisDepistage: 'oui' },
     phrase: { codes: ['JKHD001'], cumul: B('Cumulable à 100 % avec la consultation, dans le cadre du dépistage du cancer du col utérin selon les recommandations de la HAS en vigueur.', FROTTIS_POINT_5) },
     associations: [
-      { libelle: t('Dépistage du cancer du col, avec la consultation'), reponses: { actes: ['frottis'], frottisDepistage: true } },
-      { libelle: t('Hors du dépistage : seul l’acte le plus élevé'), reponses: { actes: ['frottis'], frottisDepistage: false }, sans: ['JKHD001'] },
-      { libelle: t('Avec un ECG : plus de consultation'), reponses: { actes: ['ecg', 'frottis'], frottisDepistage: true }, sans: ['G'] },
+      { libelle: t('Dépistage du cancer du col, avec la consultation'), reponses: { actes: ['frottis'], frottisDepistage: 'oui' } },
+      { libelle: t('Hors du dépistage : seul l’acte le plus élevé'), reponses: { actes: ['frottis'], frottisDepistage: 'non' }, sans: ['JKHD001'] },
+      { libelle: t('Avec un ECG : plus de consultation'), reponses: { actes: ['ecg', 'frottis'], frottisDepistage: 'oui' }, sans: ['G'] },
     ],
     conditions: [
       B('JKHD001 est le « prélèvement cervicovaginal » de la CCAM.', FROTTIS_LIGNE),

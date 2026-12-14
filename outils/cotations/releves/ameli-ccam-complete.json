@@ -523,6 +523,492 @@
       "extrait": "[F, P, S, U] | À l'exclusion de : évacuation d'une collection de l'articulation coxofémorale, par voie transcutanée (NEJB001)",
       "version": "version 85 applicable 15/12/2026",
       "releveLe": "2026-12-08"
+    },
+    {
+      "id": "ameli-ccam-complete-l-3569",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 3569, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "CAGD001 | Ablation unilatérale ou bilatérale de bouchon de cérumen ou de corps étranger du méat acoustique externe | 1 | 0 | 20,00 | 17,65",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-3571",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 3571, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "CAGD002 | Extraction unilatérale ou bilatérale de bouchon épidermique du méat acoustique externe | 1 | 0 | 31,20 | 22,13",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-1477",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 1477, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "AHLB006 | Infiltration thérapeutique du nerf médian dans le canal carpien | 1 | 0 | 30,80 | 30,80",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-447",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 447, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "ALQP003 | Test d'évaluation d'une dépression | 1 | 0 | 69,12 | 69,12",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-441",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 441, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "ALQP006 | Test d'évaluation d'un déficit cognitif | 1 | 0 | 69,12 | 69,12",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-3484",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 3484, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "CDRP002 | Épreuves de dépistage de surdité avant l'âge de 3 ans | 1 | 0 | 50,40 | 41,33",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-2030",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 2030, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "BLQP010 | Examen de la vision binoculaire | 1 | 0 | 26,02 | 26,02",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-22768",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 22768, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "MADP001 | Contention orthopédique unilatérale ou bilatérale de fracture de la clavicule | 1 | 0 | 41,80 | 41,80",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-23363",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 23363, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "MEEP002 | Réduction orthopédique d'une luxation scapulohumérale | 1 | 0 | 41,38 | 37,17",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-23548",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 23548, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "MFEP001 | Réduction orthopédique d'une pronation douloureuse du coude | 1 | 0 | 31,35 | 31,35",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-24343",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 24343, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "MZMP001 | Confection d'une contention souple d'une articulation du membre supérieur | 1 | 0 | 31,35 | 31,35",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-24356",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 24356, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "MGMP001 | Confection d'une attelle de posture ou de mobilisation du poignet et/ou de la main | 1 | 0 | 46,90 | 35,98",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-26595",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 26595, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "NFMP001 | Confection d'une contention souple du genou | 1 | 0 | 41,80 | 41,80",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-26613",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 26613, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "NFMP002 | Confection d'une attelle de posture ou de mobilisation du genou | 1 | 0 | 49,70 | 41,99",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-26597",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 26597, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "NGMP001 | Confection d'une contention souple de la cheville et/ou du pied, ou confection d'une semelle plâtrée | 1 | 0 | 20,90 | 20,90",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-26615",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 26615, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "NGMP002 | Confection d'une attelle de posture ou de mobilisation de la cheville | 1 | 0 | 42,70 | 33,54",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-24175",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 24175, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "MJPA010 | Incision ou excision d'un panaris superficiel | 1 | 0 | 39,91 | 31,93",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-8093",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 8093, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "EGFA007 | Excision d'une thrombose hémorroïdaire | 1 | 0 | 62,70 | 62,70",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27519",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27519, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "QAGA003 | Ablation d'un corps étranger superficiel de la peau du visage ou des mains | 1 | 0 | 49,51 | 41,88",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-10348",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 10348, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "GABD002 | Tamponnement nasal antérieur | 1 | 0 | 28,80 | 24,77",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-30612",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 30612, colonnes Code | Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "YYYY490 | Supplément pour électrocardiographie réalisée au domicile du patient | 1 | 0 | 9,60 | 9,60",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-3570",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 3570, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 3569) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, P, S, U] | (ZZLP025)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-3572",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 3572, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 3571) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, P, S, U] | (ZZLP025)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-448",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 448, colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Selon les recommandations de la HAS en vigueur",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-442",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 442, colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Selon les recommandations de la HAS en vigueur",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-3485",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 3485, colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Dépistage clinique ou audiométrique des surdités de l'enfant",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-2031",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 2031, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 2030)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, P, S, U]",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-22769",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 22769, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 22768) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, S, U] | Avec ou sans : réduction",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-22770",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 22770, colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Facturation : l'immobilisation provisoire préalable à un traitement sanglant ne peut pas être facturée.",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-23364",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 23364, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 23363) | colonnes Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro) (ligne d’anesthésie, activité 4)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[A, F, L, M, P, S, U, 7, 3] | anesthésie | 4 | 0 | 63,55 | 63,55",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-23549",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 23549, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 23548) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, P, S, U] | Indication : pronation douloureuse chez l'enfant",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-24344",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 24344, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 24343) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, S, U] | Facturation : l'immobilisation provisoire préalable à un traitement sanglant ne peut pas être facturée.",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-24357",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 24357, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 24356) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, P, S, U] | Facturation : l'immobilisation provisoire préalable à un traitement sanglant ne peut pas être facturée.",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-26596",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 26596, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 26595)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, S, U]",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-26614",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 26614, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 26613) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, P, S, U] | Facturation : l'immobilisation provisoire préalable à un traitement sanglant ne peut pas être facturée.",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-26598",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 26598, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 26597)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, S, U]",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-26616",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 26616, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 26615) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, P, S, U] | Facturation : l'immobilisation provisoire préalable à un traitement sanglant ne peut pas être facturée.",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-24176",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 24176, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 24175) | colonnes Texte | Activité | Phase | Tarif Secteur 1 / adhérent OPTAM/OPTAM-ACO (en euro) | Tarif Hors secteur 1 / hors adhérent OPTAM/OPTAM-ACO (en euro) (ligne d’anesthésie, activité 4)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[A, F, P, S, U, 3] | anesthésie | 4 | 0 | 59,71 | 59,71",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-8094",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 8094, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 8093) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, P, S, U] | (ZZHA001, ZZLP025)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27520",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27520, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 27519) | colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, P, S, U] | (ZZLP054)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-10349",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 10349, colonne E (sans intitulé sur cette ligne : la liste entre crochets sous l'acte de la ligne 10348)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "[F, M, P, S, U]",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-30613",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 30613, colonne Texte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Facturation : en dehors de tout établissement de soins",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-438",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 438, colonnes Code | Texte (titre de subdivision)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "01.01.13 | Tests neuropsychologiques",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-439",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 439, colonne Texte (note de la subdivision 01.01.13, ligne 438)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Facturation : diagnostic initial, éventuel examen annuel de contrôle",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-24339",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 24339, colonnes Code | Texte (titre de subdivision)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "13.05.01 | Confection d'appareillage du membre supérieur",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-24340",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 24340, colonne Texte (note de la subdivision 13.05.01, ligne 24339)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "À l'exclusion de : immobilisation initiale de fracture sans réduction (13.02.07.03) - adaptation d'un appareil rigide d'immobilisation par gypsotomie",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-26591",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 26591, colonnes Code | Texte (titre de subdivision)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "14.05.01 | Confection d'appareillage du membre inférieur",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-26592",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 26592, colonne Texte (note de la subdivision 14.05.01, ligne 26591)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "À l'exclusion de : immobilisation initiale de fracture du membre inférieur sans réduction (14.02.07.04) - adaptation d'un appareil rigide d'immobilisation par gypsotomie",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-30597",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 30597, colonnes Code | Texte (titre de subdivision)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "19.02 | SUPPLÉMENTS",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-30598",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 30598, colonne Texte (note de la subdivision 19.02, ligne 30597)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "Facturation : les libellés de ce sous-chapitre ne peuvent pas être codés isolément ; ils doivent être codés en association avec des actes des chapitres 1 à 19 et sont facturés à taux plein.",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-3465",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 3465, colonnes Code | Texte (titre de subdivision)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "03.01.01.01 | Audiométrie, impédancemétrie",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-3466",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 3466, colonne Texte (note de la subdivision 03.01.01.01, ligne 3465)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "L'audiométrie inclut le soin instrumental unilatéral ou bilatéral d'oreille externe sous microscope, et l'ablation unilatérale ou bilatérale de bouchon de cérumen ou de corps étranger du méat acoustique externe.",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27514",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27514, colonnes Code | Texte (titre de subdivision)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "16.03.04 | Ablation de corps étranger de la peau et des tissus mous",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-complete-l-27515",
+      "document": "ameli-ccam-complete",
+      "localisation": "feuille CCAM, ligne 27515, colonne Texte (note de la subdivision 16.03.04, ligne 27514)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam",
+      "extrait": "À l'exclusion de : - ablation de corps étranger récent de la peau et des tissus mous au cours du parage d'une plaie - ablation secondaire de corps étranger de la paupière (BAGA001)",
+      "version": "version 85 applicable 15/12/2026",
+      "releveLe": "2026-12-14"
     }
   ]
 }

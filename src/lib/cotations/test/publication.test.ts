@@ -90,12 +90,11 @@ test('valideParMedecin.le doit être une date AAAA-MM-JJ qui existe', () => {
 
 // ——— Validation et publication : deux conditions (relecture finale, I4) ———
 
-test('la date de publication n\'est pas posée aujourd\'hui (null) : rien ne se publie, même validé', () => {
-  assert.equal(PUBLICATION_COTATIONS, null);
+test('sans date de publication (null) : rien ne se publie, même validé', () => {
   const valides = dossier(courants(56, '2026-12-20'));
-  assert.equal(etatDePublication({}, valides), 'fermee');
+  assert.equal(etatDePublication({}, valides, { publication: null }), 'fermee');
   assert.equal(etatDePublication({}, valides, { publication: null, aujourdhui: '2027-06-01' }), 'fermee');
-  assert.equal(cotationsPubliees({}, valides), false);
+  assert.equal(cotationsPubliees({}, valides, { publication: null }), false);
 });
 
 test('validé, date posée : publié le jour même et après, pas avant', () => {
@@ -143,11 +142,14 @@ test('un fichier de cas qui n\'est pas un tableau : erreur, pas un « non » sil
   assert.throws(() => cotationsPubliees({}, d), /^Error: cotations : .*a\.json/);
 });
 
-test('le dossier des cas du dépôt : 56 cas courants, la garde est fermée tant qu\'ils ne sont pas validés', () => {
+test('le dépôt : 56 cas courants validés le 13 décembre 2026, publication posée le même jour (MIGRATION.md § 9.iv)', () => {
   const { courants, valides } = etatDesCas();
   assert.equal(courants, 56);
-  assert.equal(cotationsIndexees({}), valides === courants && PUBLICATION_COTATIONS !== null);
-  assert.equal(etatDePublication({}), 'fermee', 'ni validation ni date de publication aujourd\'hui');
+  assert.equal(valides, 56);
+  assert.equal(PUBLICATION_COTATIONS, '2026-12-13');
+  assert.equal(etatDePublication({}, undefined, { aujourdhui: '2026-12-12' }), 'fermee', 'la veille');
+  assert.equal(etatDePublication({}, undefined, { aujourdhui: '2026-12-13' }), 'publiee', 'le jour même');
+  assert.equal(cotationsIndexees({}), DATE_DU_RENDU >= '2026-12-13');
 });
 
 // ——— Le contrôle de verify-site.mjs ———
@@ -283,8 +285,35 @@ test('verify-site : la base échappée dans un JSON.parse("…") (forme de Vite 
   assert.ok(MARQUEURS.filter((m) => m.nom.startsWith('relevé')).every((m) => m.motif.test(echappe(RELEVES))));
 });
 
+/**
+ * Ce que dit l'essai du dernier build quand son dist/ porte la base garde fermée (plan 3, tâche 1) : un dist/ d'aperçu
+ * (`COTATIONS_APERCU=1 npm run build` : le moyeu construit en noindex) n'est pas une fuite, il faut seulement le
+ * reconstruire ; sinon, la garde fuit. Vide quand il n'y a rien à refuser.
+ */
+function conseilDuDernierBuild(dist: string, refus: string[]): string {
+  if (refus.length === 0) return '';
+  const moyeu = join(dist, 'outils/cotations/index.html');
+  const apercu = existsSync(moyeu) && /<meta name="robots" content="noindex/.test(readFileSync(moyeu, 'utf8'));
+  const faire = apercu
+    ? `Le dist/ vient d'un aperçu (COTATIONS_APERCU=1 npm run build) : relance « npm run build » sans la variable (ou supprime dist/), puis « npm run test:cotations ». Ce n'est pas une fuite de la base.`
+    : `Le dist/ porte la base alors que la garde est fermée : relance « npm run build » sans COTATIONS_APERCU, puis « node scripts/verify-site.mjs » ; si l'erreur reste, la garde fuit (gardeDeLaBase, astro.config.mjs).`;
+  return `${faire}\n${refus.join('\n')}`;
+}
+
+test('l\'essai du dernier build dit quoi faire : un dist/ d\'aperçu se reconstruit, un autre dist/ est une fuite', () => {
+  const page = (robots: string) => `<!doctype html><html lang="fr"><head>${robots}<title>Cotations</title></head></html>`;
+  const apercu = fauxDist({ 'outils/cotations/index.html': page('<meta name="robots" content="noindex, nofollow">'), '_astro/moteur.js': JSON.stringify(MOTEUR) });
+  const refus = refusDeTraces({ publiees: false, fichiers: textesDeDist(apercu), marqueurs: MARQUEURS });
+  assert.ok(refus.length > 0);
+  assert.match(conseilDuDernierBuild(apercu, refus), /^Le dist\/ vient d'un aperçu \(COTATIONS_APERCU=1 npm run build\) : relance « npm run build » sans la variable/);
+  const fuite = fauxDist({ '_astro/moteur.js': JSON.stringify(MOTEUR) });
+  assert.match(conseilDuDernierBuild(fuite, refus), /^Le dist\/ porte la base alors que la garde est fermée : relance « npm run build » sans COTATIONS_APERCU/);
+  assert.equal(conseilDuDernierBuild(fuite, []), '');
+});
+
 test('verify-site : le dist/ du dernier build ne porte pas la base', { skip: !existsSync('dist/index.html') && 'pas de build' }, () => {
-  assert.deepEqual(refusDeTraces({ publiees: cotationsPubliees(), fichiers: textesDeDist('dist'), marqueurs: MARQUEURS }), []);
+  const refus = refusDeTraces({ publiees: cotationsPubliees(), fichiers: textesDeDist('dist'), marqueurs: MARQUEURS });
+  assert.deepEqual(refus, [], conseilDuDernierBuild('dist', refus));
 });
 
 test('garde fermée : l\'îlot reçoit une base vide à la construction, la vraie quand la garde est ouverte', () => {
