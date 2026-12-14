@@ -197,3 +197,14 @@ jour-là) et sur codes.droit.org (CSP, mise à jour du 11 décembre 2026).
   de phase 3 n'a pas été relevé : la page donne celui de l'année de phase 3.
 - **Hébergement** : l'interne logé par l'hôpital (établissement public) en est exclu (D6153-10-1, 8°) :
   la case « L'hôpital te loge » la retire.
+
+## Prime de responsabilité en SASPAS (14 décembre 2026, soir)
+
+CSP D6153-10-1, 3° : « Une prime de responsabilité, versée aux internes de médecine générale lorsqu'ils
+accomplissent un stage autonome en soins primaires ambulatoires supervisé et aux internes de médecine,
+pharmacie et odontologie à partir de leur quatrième année d'internat […] ». Arrêté du 4 mars 2014 (NOR
+AFSH1400794A, JORF n° 0055 du 6 mars 2014, texte 18 ; copie du JO diffusée par la FHF), art. 1 : « Le
+montant brut de la prime de responsabilité prévue au 4° de l'article R. 6153-10 susvisé pour les internes
+de médecine générale pendant leur stage autonome en soins primaires ambulatoires supervisé est fixé à
+125 € par mois. » L'annexe X de l'arrêté du 8 juillet 2022 (version du 29 juin 2023) n'a pas de ligne
+pour le SASPAS : rien ne remplace ce montant. Légifrance consolidé non joignable ce jour-là.

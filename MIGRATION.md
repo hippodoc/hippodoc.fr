@@ -19665,6 +19665,24 @@ ne comptait que les aides à montant fixe : cocher l'abonnement, le vélo ou les
   1 084 € ; au téléphone, 606 à 727 € avec abonnement, vélo et 2 gardes. Lighthouse local 100 / 100 /
   100 / 100 (l'opacité d'attente posée avant l'hydratation baissait le contraste : retirée).
 
+### 9.je Prime de responsabilité en SASPAS : la correction de § 9.ja était fausse (14 décembre 2026)
+
+Trouvé pendant l'audit SEO de la page des aides : le CSP (D6153-10-1, 3°) prévoit la prime de
+responsabilité dans DEUX cas, l'interne de médecine générale en SASPAS (125 € brut par mois, arrêté du
+4 mars 2014, NOR AFSH1400794A, toujours le seul texte qui fixe ce montant) et l'interne de 4e et 5e année
+(annexe X). La ligne d'origine de l'article des frais pros (« SASPAS : 125 €/mois […] à partir de la 4e
+année ») mêlait les deux ; la « correction factuelle » de § 9.ja avait retiré le SASPAS.
+
+- `frais-pros-medecins-salaries-internes-2026` : « **Prime de responsabilité** : 125 €/mois brut en SASPAS
+  (médecine générale) ; à partir de la 4e année, 2 154,10 €/an brut (environ 180 €/mois), puis
+  4 273,93 €/an en 5e année. » (pas de nouvelle `updatedDate` : celle du 14 décembre 2026 tient).
+- L'image 15 du diaporama (« Prime de responsabilité SASPAS · Médecine générale en SASPAS · 4e année ·
+  125 € brut / mois ») est donc juste sur le montant ; seul « 4e année » y est faux. § 9.ja demandait de
+  la refaire pour le montant : ce n'est plus que pour « 4e année ».
+- Page des aides : case « C'est un SASPAS », carte « Prime de responsabilité en SASPAS » (125 € par mois,
+  comptée dans le total), pli de la FAQ, phrase sous le tableau des salaires. 12 aides dans la preuve de
+  `/outils`.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

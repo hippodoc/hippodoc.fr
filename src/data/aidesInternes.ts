@@ -52,6 +52,7 @@ export const GROUPES: Groupe[] = [
     questions: [
       { id: 'ambu', libelle: 'C’est un stage ambulatoire', aide: 'Chez un praticien : cabinet, maison de santé, SASPAS…' },
       { id: 'km15', libelle: 'Il est à plus de 15 km de ton CHU et de chez toi' },
+      { id: 'saspas', libelle: 'C’est un SASPAS', aide: 'Stage autonome en soins primaires ambulatoires supervisé, en médecine générale.' },
       { id: 'zip', libelle: 'Il est en zone d’intervention prioritaire', aide: 'La ZIP de la carte de ton ARS.' },
       { id: 'dj', libelle: 'Tu es docteur junior de médecine générale', aide: 'La 4e année du DES de médecine générale, depuis novembre 2026.' },
     ],
@@ -133,6 +134,18 @@ export const AIDES: Aide[] = [
     reponse:
       'L’interne en stage ambulatoire dont le lieu de stage est à plus de 15 km à la fois de son CHU de rattachement et de son domicile. Elle vaut 130 € brut par mois. Un stage dans un hôpital périphérique n’y ouvre pas droit : le texte vise le stage ambulatoire. Dans ta demande, tu attestes ne bénéficier d’aucun autre dispositif de prise en charge de tes frais de transport pendant le stage.',
     source: { texte: 'Arrêté du 4 mars 2014 et article D6153-10-1 du code de la santé publique', url: `${LEGI}LEGIARTI000028690357` },
+  },
+  {
+    id: 'saspas',
+    titre: 'Prime de responsabilité en SASPAS',
+    montant: '125 € brut par mois',
+    mensuel: 125,
+    si: { saspas: true },
+    demarche: 'Elle est versée avec ton salaire pendant le SASPAS : vérifie qu’elle apparaît sur ta fiche de paie dès le premier mois.',
+    question: 'Combien vaut la prime de responsabilité d’un interne en SASPAS ?',
+    reponse:
+      '125 € brut par mois, versés chaque mois à l’interne de médecine générale pendant son stage autonome en soins primaires ambulatoires supervisé (SASPAS). C’est une autre prime que celle des internes de 4e et 5e année (2 154,10 € et 4 273,93 € brut par an).',
+    source: { texte: 'Arrêté du 4 mars 2014 fixant le montant de la prime de responsabilité des internes de médecine générale en SASPAS, article 1 ; article D6153-10-1 du code de la santé publique, 3°', url: 'https://www.fhf.fr/ressources-humaines-etudiants-en-sante/indemnites-pour-les-internes-de-medecine-dodontologie-et-de-pharmacie' },
   },
   {
     id: 'dj-zip',
