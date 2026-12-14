@@ -637,38 +637,36 @@ export function controlerM12Domicile(base: Base, n: number, graine: number, f: F
 
 /** Le contrôle M12 à domicile sur un jeu de réponses (plan 3, tâche 2c : sorti de la boucle, pour épingler un jeu dans les essais légers). */
 export function controlerM12DomicileJeu(base: Base, r: Reponses, f: Fautes): void {
-  {
-    const x = coter(base, r);
-    // Tâche 7, ronde 1 : dans la bande (plus que VG seule, moins que VG et sa majoration), aucune ligne ; la raison de la bande
-    // seulement dans la bande.
-    const bd = bandeDuGeste(base, reponsesEffectives(base, r));
-    if (bd?.dans && x.lignes.length > 0) noter(f, `geste dans la bande, sur une ligne : ${bd.acte} (${bd.montant}) entre VG et ${bd.visite}`, r);
-    // Plan 3, tâche 1 : sans le geste, le cas reste hors champ (un autre acte à domicile, le dossier, la montagne la nuit) :
-    // la raison de la bande peut s'y ajouter aux autres, la cotation n'en dépend pas.
-    const horsChampSansGeste = !bd && coter(base, { ...r, actes: (r.actes as string[]).filter((v) => v !== 'articulaire') }).statut === 'hors-champ';
-    if (!bd?.dans && !horsChampSansGeste && x.aVerifier.some((v) => RAISON_BANDE.test(v.question))) noter(f, `raison de la bande hors de la bande : ${bd ? `${bd.acte} (${bd.montant}), visite ${bd.visite}` : 'sans visite VG'}`, r);
-    if (x.statut !== 'ok') return;
-    const b = coter(base, { ...r, actes: (r.actes as string[]).filter((v) => v !== 'articulaire') });
-    if (b.statut !== 'ok') return;
-    const lb = new Set(b.lignes.map((l) => l.code));
-    const acte = x.lignes.find((l) => GESTES_ARTICULAIRES.includes(l.code));
-    for (const npa of x.nePasAjouter) {
-      const autre = b.nePasAjouter.some((m) => m.code === npa.code && NON_AJOUTEE.test(m.raison));
-      if (NON_AJOUTEE.test(npa.raison) && !GESTES_ARTICULAIRES.includes(npa.code) && npa.code !== 'ID' && !lb.has(npa.code) && !autre) noter(f, `« Non ajoutée » sans être facturé en lecture B : ${npa.code}`, r);
-      if (npa.code === 'ID' && NON_AJOUTEE.test(npa.raison) && !acte) noter(f, 'ID en « Ne pas ajouter » sans que l’acte reste seul', r);
-      if (/^Due dans aucune lecture/.test(npa.raison) && lb.has(npa.code)) noter(f, `« Due dans aucune lecture » mais facturé en lecture B : ${npa.code}`, r);
+  const x = coter(base, r);
+  // Tâche 7, ronde 1 : dans la bande (plus que VG seule, moins que VG et sa majoration), aucune ligne ; la raison de la bande
+  // seulement dans la bande.
+  const bd = bandeDuGeste(base, reponsesEffectives(base, r));
+  if (bd?.dans && x.lignes.length > 0) noter(f, `geste dans la bande, sur une ligne : ${bd.acte} (${bd.montant}) entre VG et ${bd.visite}`, r);
+  // Plan 3, tâche 1 : sans le geste, le cas reste hors champ (un autre acte à domicile, le dossier, la montagne la nuit) :
+  // la raison de la bande peut s'y ajouter aux autres, la cotation n'en dépend pas.
+  const horsChampSansGeste = !bd && coter(base, { ...r, actes: (r.actes as string[]).filter((v) => v !== 'articulaire') }).statut === 'hors-champ';
+  if (!bd?.dans && !horsChampSansGeste && x.aVerifier.some((v) => RAISON_BANDE.test(v.question))) noter(f, `raison de la bande hors de la bande : ${bd ? `${bd.acte} (${bd.montant}), visite ${bd.visite}` : 'sans visite VG'}`, r);
+  if (x.statut !== 'ok') return;
+  const b = coter(base, { ...r, actes: (r.actes as string[]).filter((v) => v !== 'articulaire') });
+  if (b.statut !== 'ok') return;
+  const lb = new Set(b.lignes.map((l) => l.code));
+  const acte = x.lignes.find((l) => GESTES_ARTICULAIRES.includes(l.code));
+  for (const npa of x.nePasAjouter) {
+    const autre = b.nePasAjouter.some((m) => m.code === npa.code && NON_AJOUTEE.test(m.raison));
+    if (NON_AJOUTEE.test(npa.raison) && !GESTES_ARTICULAIRES.includes(npa.code) && npa.code !== 'ID' && !lb.has(npa.code) && !autre) noter(f, `« Non ajoutée » sans être facturé en lecture B : ${npa.code}`, r);
+    if (npa.code === 'ID' && NON_AJOUTEE.test(npa.raison) && !acte) noter(f, 'ID en « Ne pas ajouter » sans que l’acte reste seul', r);
+    if (/^Due dans aucune lecture/.test(npa.raison) && lb.has(npa.code)) noter(f, `« Due dans aucune lecture » mais facturé en lecture B : ${npa.code}`, r);
+  }
+  if (acte) {
+    for (const l of x.lignes) if (l.code !== acte.code && !['IK', 'IKM'].includes(l.code)) noter(f, `acte seul, avec ${l.code}`, r);
+    for (const ik of ['IK', 'IKM']) {
+      const ia = x.lignes.find((l) => l.code === ik);
+      const ib = b.lignes.find((l) => l.code === ik);
+      if (!!ia !== !!ib || (ia && ib && ia.quantite !== ib.quantite)) noter(f, `${ik} : ${ia?.quantite ?? '-'} avec l'acte seul, ${ib?.quantite ?? '-'} en lecture B`, r);
     }
-    if (acte) {
-      for (const l of x.lignes) if (l.code !== acte.code && !['IK', 'IKM'].includes(l.code)) noter(f, `acte seul, avec ${l.code}`, r);
-      for (const ik of ['IK', 'IKM']) {
-        const ia = x.lignes.find((l) => l.code === ik);
-        const ib = b.lignes.find((l) => l.code === ik);
-        if (!!ia !== !!ib || (ia && ib && ia.quantite !== ib.quantite)) noter(f, `${ik} : ${ia?.quantite ?? '-'} avec l'acte seul, ${ib?.quantite ?? '-'} en lecture B`, r);
-      }
-      if (!x.nePasAjouter.some((y) => y.code === 'ID' && NON_AJOUTEE.test(y.raison))) noter(f, 'acte seul sans ID en « Non ajoutée »', r);
-    } else if (x.lignes.map((l) => l.code).join('+') !== b.lignes.map((l) => l.code).join('+')) {
-      noter(f, `la visite : ${x.lignes.map((l) => l.code).join('+')} contre ${b.lignes.map((l) => l.code).join('+')} sans l'acte`, r);
-    }
+    if (!x.nePasAjouter.some((y) => y.code === 'ID' && NON_AJOUTEE.test(y.raison))) noter(f, 'acte seul sans ID en « Non ajoutée »', r);
+  } else if (x.lignes.map((l) => l.code).join('+') !== b.lignes.map((l) => l.code).join('+')) {
+    noter(f, `la visite : ${x.lignes.map((l) => l.code).join('+')} contre ${b.lignes.map((l) => l.code).join('+')} sans l'acte`, r);
   }
 }
 
