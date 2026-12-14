@@ -22,6 +22,14 @@ function disposition(q: Q): string {
   return 'co-liste';
 }
 
+/**
+ * Les questions dont les options portent l'argent par des conditions écrites (les motifs d'hospitalisation, MSH et MIC) :
+ * le libellé entier de chaque option (`precision`) s'affiche sous elle, en petit, cochée ou non (relecture du
+ * 14 décembre 2026). Ailleurs, il s'affiche sous les choix une fois l'option cochée, et reste dans l'option pour les
+ * lecteurs d'écran.
+ */
+const CONDITIONS_VISIBLES = new Set(['hospitMotif']);
+
 const OUI_NON = [{ valeur: true, libelle: 'Oui' }, { valeur: false, libelle: 'Non' }];
 
 export function Aide({ texte, sujet }: { texte: string; sujet: string }) {
@@ -123,7 +131,8 @@ export function Question({ q, reponses, nom, manque, repondre, suggestion, child
   const suggeree = suggestion !== undefined && valeur !== suggestion.valeur && options.some((o) => o.valeur === suggestion.valeur) ? suggestion : null;
   // Sous les choix, le libellé entier : celui que la base garde pour une option au libellé court (`precision`), ou celui
   // d'un contrôle segmenté quand il précise quelque chose.
-  const precision = choisie?.complet && (choisie.base || /\(|,/.test(choisie.complet)) ? choisie.complet : null;
+  const conditionsVisibles = CONDITIONS_VISIBLES.has(q.id);
+  const precision = !conditionsVisibles && choisie?.complet && (choisie.base || /\(|,/.test(choisie.complet)) ? choisie.complet : null;
 
   return (
     // `ph-no-capture` : un clic sur ces choix n'est jamais envoyé à PostHog (l'âge et la relation au patient
@@ -139,7 +148,16 @@ export function Question({ q, reponses, nom, manque, repondre, suggestion, child
         {options.map((o) => (
           <label className={suggeree && suggeree.valeur === o.valeur ? 'co-option co-suggeree' : 'co-option'} key={String(o.valeur)}>
             <input type="radio" name={`${nom}-${q.id}`} checked={valeur === o.valeur} onChange={() => repondre(q.id, o.valeur)} data-ph={`cotations_${q.id}`} />
-            <span><TexteNoue t={o.libelle} /></span>
+            {o.base && conditionsVisibles ? (
+              <span className="co-option-texte">
+                <span><TexteNoue t={o.libelle} /></span>
+                <span className="co-option-conditions"><TexteNoue t={(o.complet ?? '').charAt(0).toUpperCase() + (o.complet ?? '').slice(1)} /></span>
+              </span>
+            ) : (
+              <span><TexteNoue t={o.libelle} /></span>
+            )}
+            {/* Le libellé entier, dans le HTML et pour les lecteurs d'écran (relecture du 14 décembre 2026). */}
+            {o.base && !conditionsVisibles && <span className="co-sr"> ({o.complet})</span>}
             {suggeree && suggeree.valeur === o.valeur && <span className="co-sr"> : {suggeree.texte}</span>}
           </label>
         ))}

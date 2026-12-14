@@ -180,7 +180,7 @@ export const BASE: Base = {
     },
     {
       "id": "garde",
-      "libelle": "Tu interviens à la demande de la régulation de la garde (permanence des soins) ?",
+      "libelle": "Tu es de garde (ou tu remplaces le médecin de garde indisponible) et tu interviens à la demande de la régulation de la permanence des soins ?",
       "type": "oui-non",
       "defaut": false,
       "aide": "En entier : tu interviens à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins (tu es de garde, ou tu remplaces le médecin de garde indisponible) ?",
@@ -345,8 +345,7 @@ export const BASE: Base = {
         },
         {
           "valeur": "associe",
-          "libelle": "celui d'un associé",
-          "precision": "celui d'un associé (même cabinet ou maison de santé)"
+          "libelle": "celui d'un associé (même cabinet ou maison de santé)"
         },
         {
           "valeur": "autre-mt",
@@ -359,7 +358,7 @@ export const BASE: Base = {
         },
         {
           "valeur": "choisit",
-          "libelle": "il me choisit aujourd'hui comme médecin traitant",
+          "libelle": "il me choisit aujourd'hui comme médecin traitant (ou celui que je remplace)",
           "precision": "il me choisit aujourd'hui comme médecin traitant (ou le médecin que je remplace)"
         }
       ],
@@ -405,8 +404,7 @@ export const BASE: Base = {
         },
         {
           "valeur": "exception",
-          "libelle": "exception organisée dans un cadre territorial",
-          "precision": "exception organisée dans un cadre territorial (moins de 16 ans ; pas de médecin traitant désigné, ou médecin traitant pas disponible dans le délai compatible avec son état ; urgence ; établissement pour personnes âgées dépendantes ou pour adultes handicapés ; personne écrouée)"
+          "libelle": "exception organisée dans un cadre territorial (moins de 16 ans ; pas de médecin traitant désigné, ou médecin traitant pas disponible dans le délai compatible avec son état ; urgence ; établissement pour personnes âgées dépendantes ou pour adultes handicapés ; personne écrouée)"
         },
         {
           "valeur": "non",

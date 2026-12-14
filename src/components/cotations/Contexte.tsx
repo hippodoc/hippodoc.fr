@@ -29,10 +29,12 @@ export interface SuggestionDeLaLigne {
   texte: string;
 }
 
-export function LigneDuContexte({ parties, suggestions, ouvert, basculer, idPanneau, secteur, valeurSecteur, nom, repondre, children, sous }: {
+export function LigneDuContexte({ parties, suggestions, ouvert, force = false, basculer, idPanneau, secteur, valeurSecteur, nom, repondre, children, sous }: {
   parties: PartieDuResume[];
   suggestions: SuggestionDeLaLigne[];
   ouvert: boolean;
+  /** Le panneau est ouvert parce qu'une de ses questions manque : « Fermer » est caché (il ne fermerait rien). */
+  force?: boolean;
   basculer: () => void;
   idPanneau: string;
   secteur: Q | undefined;
@@ -72,6 +74,7 @@ export function LigneDuContexte({ parties, suggestions, ouvert, basculer, idPann
           className="co-resume-modifier"
           aria-expanded={ouvert}
           aria-controls={idPanneau}
+          hidden={force}
           onClick={basculer}
           data-ph="cotations_contexte_modifier"
         >

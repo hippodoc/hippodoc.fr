@@ -18992,13 +18992,19 @@ commune garde son nom (`comparer-builds.mjs` : 11 différences, toutes sous `/ou
   `lireLesCas`, essais). Gardés à « Copier » et à « Patient suivant » (la liste affichée ne change qu'au patient suivant
   ou au chargement : rien ne bouge sous les yeux), en pastilles d'un appui en tête de l'assistant, qui pré-remplissent
   ces réponses comme une situation, jamais plus ; « Effacer » et « gardés sur cet appareil seulement » visibles.
-  Mesure : `cotations_cas_frequent` ({ index } seulement) et `cotations_cas_frequents_effaces` (rien) ; les pastilles
+  Mesure : `cotations_cas_frequent` ({ index } seulement), `cotations_acte` pour chaque acte qu'il coche (la même série
+  qu'une case cochée à la main, des actes seulement) et `cotations_cas_frequents_effaces` (rien) ; les pastilles
   `ph-no-capture`. Rien au rendu du build : `SCRIPT_DU_LIEN` pose `data-co-cas` sur `<html>` quand la clé existe, et la
   feuille réserve 72 px (une rangée qui défile de côté) avant le premier affichage : CLS 0 mesuré avec quatre cas.
 - **Mesure, nouveaux noms** (aucun ancien `data-ph` renommé ni réutilisé) : `cotations_contexte_modifier`,
   `cotations_suggestion_jour`, `cotations_suggestion_heure`, `cotations_situations_voir`, `cotations_cas_frequent`,
   `cotations_cas_frequents_effacer` ; le secteur garde `cotations_secteur`. Aucun âge, aucune relation, aucun montant,
   aucun texte tapé dans un événement.
+
+- **HTML du build** : les quatre questions repliées (date, territoire, jour, heure) y sont, dans un `div` `hidden` (le
+  panneau de « Modifier ») ; « Fermer » est caché quand le panneau est ouvert parce qu'une d'elles manque. La barre et le
+  `scroll-padding-bottom` de la page suivent la bannière cookies (`--co-banniere` sur `<html>`). Une clé de cas
+  fréquents illisible est retirée au montage (le script de tête ne garde plus de place pour rien).
 
 **Base (passée par la chaîne : fiches, assembleur, cas de chemin, oracle).**
 
@@ -19018,26 +19024,37 @@ commune garde son nom (`comparer-builds.mjs` : 11 différences, toutes sous `/ou
   tiré (`hasard:494`, aux trois dates) : il tirait `frottisDepistage: true`, il tire maintenant dans les trois options
   de la question, et sort G au lieu de G + JKHD001. Aucune autre sortie ne change.
 
-**Contenu modifié (libellés de la base, à relire par le propriétaire).** Le libellé entier reste affiché sous les
-choix (option cochée) ou dans l'aide (question).
+**Contenu modifié (libellés de la base, à relire par le propriétaire).** Version finale, après la relecture du
+14 décembre 2026 (« des libellés qui peuvent ajouter de l'argent ») : un libellé court ne perd plus aucune condition qui
+change le choix d'une option qui ajoute de l'argent. Le remplaçant revient dans « il me choisit… » (sans lui, un
+remplaçant pouvait cocher « sans médecin traitant » : 81 ans, cabinet, S1, G + MOP 35 € au lieu de G 30 €) ; la garde
+garde « tu es de garde (ou tu remplaces le médecin de garde indisponible) » ; l'associé et l'exception au parcours de la
+téléconsultation reprennent leur libellé entier. Le libellé entier d'une option au libellé court (`precision`) est
+dans le HTML et lu des lecteurs d'écran (`<span class="co-sr"> (…)</span>` dans l'option), et s'affiche sous les choix
+une fois l'option cochée ; pour les deux motifs d'hospitalisation (MSH, MIC), il s'affiche sous chaque option, en petit,
+cochée ou non (`CONDITIONS_VISIBLES` de `Questions.tsx`) : la question « Le patient et son séjour à l'hôpital »,
+qui ne paraît qu'après « Consultation après une hospitalisation », mesure 520 px à 390 de large et 372 px à 1 280
+(491 et 316 avec les seuls libellés entiers d'avant : + 29 et + 56 px).
 
 | Question | Avant | Après |
 |---|---|---|
-| `garde` (question) | Tu interviens à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins (tu es de garde, ou tu remplaces le médecin de garde indisponible) ? | Tu interviens à la demande de la régulation de la garde (permanence des soins) ? — aide : « En entier : tu interviens à la demande du médecin chargé… indisponible) ? » |
-| `relation`, `associe` | celui d'un associé (même cabinet ou maison de santé) | celui d'un associé |
-| `relation`, `autre-mt` | celui d'un autre médecin traitant (de passage) | celui d'un autre médecin traitant |
-| `relation`, `choisit` | il me choisit aujourd'hui comme médecin traitant (ou le médecin que je remplace) | il me choisit aujourd'hui comme médecin traitant |
-| `adresse`, `sas` | le SAS (service d'accès aux soins), pour une prise en charge sous 48 heures | le SAS, pour une prise en charge sous 48 heures |
-| `adresse`, `15` | le 15 (régulation médicale de l'aide médicale urgente) | le 15 |
+| `garde` (question) | Tu interviens à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins (tu es de garde, ou tu remplaces le médecin de garde indisponible) ? | Tu es de garde (ou tu remplaces le médecin de garde indisponible) et tu interviens à la demande de la régulation de la permanence des soins ? — aide : « En entier : tu interviens à la demande du médecin chargé… indisponible) ? » |
+| `relation`, `associe` | celui d'un associé (même cabinet ou maison de santé) | inchangé (raccourci, puis rétabli) |
+| `relation`, `autre-mt` | celui d'un autre médecin traitant (de passage) | celui d'un autre médecin traitant (entier en `precision`) |
+| `relation`, `choisit` | il me choisit aujourd'hui comme médecin traitant (ou le médecin que je remplace) | il me choisit aujourd'hui comme médecin traitant (ou celui que je remplace) (entier en `precision`) |
+| `adresse`, `sas` | le SAS (service d'accès aux soins), pour une prise en charge sous 48 heures | le SAS, pour une prise en charge sous 48 heures (entier en `precision`) |
+| `adresse`, `15` | le 15 (régulation médicale de l'aide médicale urgente) | le 15 (entier en `precision`) |
 | `tcParcours` (question) | Le patient t'est-il orienté par son médecin traitant, ou relève-t-il d'une exception au parcours de soins, organisée dans un cadre territorial ? | Orienté par son médecin traitant, ou exception au parcours de soins ? — aide : « En entier : le patient t'est-il orienté… territorial ? » |
-| `tcParcours`, `exception` | exception organisée dans un cadre territorial (moins de 16 ans ; pas de médecin traitant désigné, ou médecin traitant pas disponible dans le délai compatible avec son état ; urgence ; établissement pour personnes âgées dépendantes ou pour adultes handicapés ; personne écrouée) | exception organisée dans un cadre territorial |
-| `hospitMotif`, `insuffisance-cardiaque` | insuffisant cardiaque polypathologique et polymédicamenté, hospitalisé en unité de court séjour pour un épisode de décompensation de sa pathologie (consultation en présence des aidants habituels) | insuffisant cardiaque, hospitalisé pour une décompensation |
-| `hospitMotif`, `severe` | patient polypathologique, présentant une altération de l'autonomie nécessitant un suivi médical rapproché spécifique et la coordination avec au moins un intervenant paramédical, après un séjour en court séjour ou en psychiatrie avec intervention chirurgicale, ou pendant lequel a été diagnostiquée une pathologie chronique grave ou la décompensation d'une pathologie chronique grave préexistante | polypathologique, autonomie altérée, après une chirurgie ou une pathologie chronique grave |
+| `tcParcours`, `exception` | exception organisée dans un cadre territorial (moins de 16 ans ; … ; personne écrouée) | inchangé (raccourci, puis rétabli) |
+| `hospitMotif`, `insuffisance-cardiaque` | insuffisant cardiaque polypathologique et polymédicamenté, hospitalisé en unité de court séjour pour un épisode de décompensation de sa pathologie (consultation en présence des aidants habituels) | insuffisant cardiaque, hospitalisé pour une décompensation ; le texte entier dessous, toujours |
+| `hospitMotif`, `severe` | patient polypathologique, présentant une altération de l'autonomie … pathologie chronique grave préexistante | polypathologique, autonomie altérée, après une chirurgie ou une pathologie chronique grave ; le texte entier dessous, toujours |
 | `frottisDepistage` | oui / non, défaut non | à préciser / oui / non, défaut à préciser (le libellé de la question ne change pas) |
 
-⚠️ À relire en priorité : les deux motifs d'hospitalisation, dont le libellé court résume des conditions (le texte entier
-s'affiche dès que l'option est cochée, et c'est lui qui fait foi) ; « la régulation de la garde » pour le médecin
-régulateur ou le centre d'appel de l'association.
+Des branches fusionnées (69d94b6) : `surditeMoins3Ans` (« Moins de 3 ans ? ») et « hors fracture » sur six gestes de
+`traumaGeste`, gardés tels quels.
+
+⚠️ À relire en priorité : les libellés courts des deux motifs d'hospitalisation (le texte entier, dessous, fait foi) ;
+la question de la garde.
 
 Textes nouveaux de l'îlot (hors base) : « Modifier » / « Fermer » ; les parties de la ligne (« Aujourd'hui », « Le
 13 décembre 2026 », « en semaine », « samedi matin », « samedi après-midi », « veille ou lendemain de férié », « dimanche

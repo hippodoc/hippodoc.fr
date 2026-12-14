@@ -176,7 +176,10 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     setMaintenant({ heures: d.getHours(), minutes: d.getMinutes() });
     let lus: CasFrequent[] = [];
     try {
-      lus = lireLesCas(BASE, window.localStorage.getItem(CAS_FREQUENTS));
+      const garde = window.localStorage.getItem(CAS_FREQUENTS);
+      lus = lireLesCas(BASE, garde);
+      // Une clé illisible (ou dont plus rien ne vaut) : retirée, pour que le script de tête ne garde plus de place.
+      if (garde !== null && lus.length === 0) window.localStorage.removeItem(CAS_FREQUENTS);
     } catch {
       /* stockage refusé : aucun cas */
     }
@@ -264,11 +267,11 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   }, [affichage.etat]);
 
   // La bannière cookies (première visite) : la barre passe au-dessus d'elle au lieu de se cacher (R3). Sa hauteur, lue
-  // ici, va dans une propriété de la racine (`--co-banniere`) ; rien d'autre.
+  // ici, va dans une propriété de <html> (`--co-banniere`), que lisent la barre et le `scroll-padding-bottom` ; rien d'autre.
   useEffect(() => {
     const banniere = document.getElementById('cookie-banner');
-    const ile = racine.current;
-    if (!banniere || !ile) return;
+    const ile = document.documentElement;
+    if (!banniere) return;
     const lire = () => {
       const r = banniere.getBoundingClientRect();
       if (banniere.hidden || r.height === 0) ile.style.removeProperty('--co-banniere');
@@ -284,6 +287,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
       m.disconnect();
       r?.disconnect();
       window.removeEventListener('resize', lire);
+      ile.style.removeProperty('--co-banniere');
     };
   }, []);
 
@@ -576,6 +580,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
       parties={parties}
       suggestions={suggestions}
       ouvert={panneauOuvert}
+      force={panneauOuvert && !contexteOuvert}
       basculer={() => {
         panneauOuvertParLeBouton.current = !contexteOuvert;
         setContexteOuvert((x) => !x);

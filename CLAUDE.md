@@ -772,7 +772,12 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   rien d'autre ne se répond seul. « Patient suivant » amène à la première question qu'il a effacée dans « La
   consultation » (l'adresse du SAS, `premiereEffaceeDuContexte`), sinon au haut de « Le patient » (focus, avant
   l'affichage). Une option au libellé court porte son libellé entier dans la base (`precision` de l'option),
-  affiché sous les choix quand elle est cochée ; une question au libellé court, dans son `aide`. Calcul derrière `useDeferredValue`. Zone du résultat `ph-sensitive`, choix `ph-no-capture`,
+  affiché sous les choix quand elle est cochée, et toujours dans l'option pour les lecteurs d'écran (`co-sr`) ;
+  les motifs d'hospitalisation (`hospitMotif`, qui ajoutent MSH ou MIC) le montrent sous chaque option, cochée ou non
+  (`CONDITIONS_VISIBLES`) ; une question au libellé court, dans son `aide`. Un libellé court ne perd jamais une
+  condition qui change le choix d'une option qui ajoute de l'argent (le remplaçant, la garde, les exceptions au
+  parcours, l'associé : relecture du 14 décembre 2026). Les quatre questions repliées sont dans le HTML du build, dans
+  un `div` `hidden`. Calcul derrière `useDeferredValue`. Zone du résultat `ph-sensitive`, choix `ph-no-capture`,
   aucun montant dans un attribut, aucun âge ni relation ni montant dans un événement ; chaque contrôle a un
   `data-ph="cotations_*"`. Pas de jaune. À partir de 960 px, résultat collé à `top: 100px`,
   `max-height: calc(100vh - 204px)` (32 px au-dessus de la bulle), et sous la dernière fiche
@@ -836,7 +841,8 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   seulement : les actes cochés et le lieu, JAMAIS l'âge, la relation, la garde, l'adresse, le secteur, un montant ni une
   date (`casDe`, `lireLesCas` les filtrent). Gardés à « Copier » et à « Patient suivant » (la liste affichée ne change
   qu'au patient suivant) ; un appui pré-remplit ces réponses comme une situation, jamais plus ; « Effacer » et « gardés
-  sur cet appareil seulement » visibles. Mesure : `cotations_cas_frequent` ({ index } seulement), les pastilles
+  sur cet appareil seulement » visibles. Mesure : `cotations_cas_frequent` ({ index } seulement), et `cotations_acte` pour chaque acte
+  qu'il coche (la même série qu'une case cochée à la main : des actes seulement), les pastilles
   `ph-no-capture`. Rien au rendu du build : `SCRIPT_DU_LIEN` pose `data-co-cas` sur <html> quand la clé existe, et la
   feuille réserve 72 px (une rangée qui défile de côté) : CLS 0.
 - **Contrôles de `verify-site.mjs`** : « cotations : publication » (plus haut) ; garde ouverte, ceux du
