@@ -411,6 +411,8 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     const reponses = relireHorloge();
     // Une réponse annule le saut d'une situation encore en attente : le focus ne saute jamais en retard.
     setSituationEnAttente((s) => sautApresReponse(s, 'reponse'));
+    // De même pour le saut de « Patient suivant » : il attendait la réponse du serveur, une réponse donnée entre-temps l'annule.
+    versLePatient.current = null;
     if (id === 'jour') jourDonne.current = true;
     if (id === 'heure') heureRepondueA.current = v === undefined ? null : Date.now();
     // Le jour (ou la date) répondu ici n'est plus celui du lien.

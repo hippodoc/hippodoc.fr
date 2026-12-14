@@ -57,6 +57,15 @@ const PASSAGERES = new Set([502, 503, 504]);
  * Le calcul d'une demande. Rejette avec l'erreur d'annulation si `signal` est annulé, sinon avec `PanneDuCalcul` quand
  * le calcul ne vient pas après le second essai.
  */
+/** Le plus long qu'une demande attend sa réponse : au-delà, une connexion bloquée compte comme une panne du réseau. */
+export const DELAI_MAXIMUM_DU_CALCUL = 8000;
+
+/** `signal`, plus une annulation au bout de `DELAI_MAXIMUM_DU_CALCUL` (sans `AbortSignal.any`, `signal` seul). */
+function avecDelai(signal: AbortSignal): AbortSignal {
+  if (typeof AbortSignal.any !== 'function' || typeof AbortSignal.timeout !== 'function') return signal;
+  return AbortSignal.any([signal, AbortSignal.timeout(DELAI_MAXIMUM_DU_CALCUL)]);
+}
+
 export async function demanderLeCalcul(
   demande: DemandeDeCalcul,
   signal: AbortSignal,
@@ -70,7 +79,7 @@ export async function demanderLeCalcul(
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: corps,
-        signal,
+        signal: avecDelai(signal),
         credentials: 'same-origin',
         cache: 'no-store',
       });
