@@ -1010,7 +1010,7 @@ acte (paires non écrites ; avec l'ECG ou un autre acte technique, l'association
 | K11 | `traumatologie`, `contention-cheville` ; `petit-geste`, `tamponnement` | **G = 30,00 €** | ⊘ NGMP001 (20,90 €), GABD002 (28,80 € / 24,77 €) ; en urgence : non couvert, comme I42 (deux lectures du M) | V85 ; A24 p. 227, p. 80 |
 | K12 | `petit-geste` : `panaris`, `thrombose`, `corps-etranger` | **MJPA010 = 39,91 € / 31,93 €**, **EGFA007 = 62,70 €**, **QAGA003 = 49,51 € / 41,88 €** | ⊘ G | V85 ; A24 p. 209, 69, 237 |
 | K13 | une question de geste à `a-preciser` | **G = 30,00 €** | ? Précise | M5 |
-| K14 | MCU (`sollicite4j`), acte de plus de 45,00 € (ALQP003, ALQP006, EGFA007 ; CDRP002, MGMP001, NFMP002, QAGA003 en S1) | l'acte seul | ⊘ G, MCU ; ? P27 de la MCU | NGAP p. 27-28 |
+| K14 | MCU (`sollicite4j`), acte de plus de 45,00 € (ALQP003, ALQP006, EGFA007 ; CDRP002, MGMP001, NFMP002, QAGA003 en S1 ; CDRP002 + BLQP010 dans les deux grilles, ronde 2) | l'acte seul | ⊘ G, MCU ; ? P27 de la MCU | NGAP p. 27-28 |
 | K15 | MCU, acte de 30,00 € à 45,00 € | **non couvert** (P27) | — | NGAP p. 27-28 |
 
 **P13 bis (tranché par le contrôleur, ronde 1 du 14 décembre 2026 ; à confirmer par le propriétaire) : CDRP002 et BLQP010
@@ -1022,7 +1022,7 @@ sa valeur », LAP p. 22 ; codes 1 et 2, LAP p. 25) : l'article 11 A de la NGAP �
 de la CCAM en un. Ligne : CDRP002 (code 1) + BLQP010 à 50 % (code 2) : 50,40 + 13,01 = 63,41 € (S1) ; 41,33 + 13,01 = 54,34 €
 (S2 ; BLQP010 vaut 26,02 € dans les deux grilles, V85 l. 2030, A24 p. 29 ; 26,02 × 50 % = 13,01, sans arrondi). Avant la ronde 1,
 deux lectures (la vision « Non ajoutée »). P13 reste muet pour les autres paires. Avec la MCU en S2, le cas reste non couvert
-(CDRP002 seul, 41,33 €, est sous G + MCU).
+(CDRP002 seul, 41,33 €, est sous G + MCU) : ronde 2, la paire (54,34 €) dépasse G + MCU (45,00 €) dans toutes les lectures, elle suit K14 (G et MCU ⊘, « ? » P27) ; seule la surdité sans la vision reste non couverte en S2 (K15).
 
 **Pour de futures paires** (ronde 1) : l'audiométrie inclut « l'ablation unilatérale ou bilatérale de bouchon de cérumen ou de
 corps étranger du méat acoustique externe » (03.01.01.01, V85 l. 3466) : CAGD001 ne s'ajoute pas à une audiométrie. La

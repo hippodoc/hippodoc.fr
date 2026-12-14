@@ -18907,6 +18907,9 @@ relecteur de la facturation : `actes-mgf-rapport.md` (scratchpad de la session).
     cérumen dans l'audiométrie (03.01.01.01) et l'exclusion du corps étranger au cours d'un parage (16.03.04), pour de futures
     paires.
   - Cas : 4 de plus (surdité à 4 ans, âge à préciser, les deux à 4 ans, les deux en S2) ; k10 réécrit ; 420 cas.
+  - Ronde 2 : en S2 avec la MCU, « les deux » suit K14 (la paire, 54,34 €, dépasse G + MCU, 45 €) : G et MCU ⊘, « ? » P27 ;
+    seule la surdité sans la vision reste non couverte en S2 avec la MCU. Tableau : CDRP002 et BLQP010 citent le livre III,
+    p. 22 et p. 25. Deux cas de plus (« les deux » à préciser ; « les deux » en S2 avec la MCU) : 422 cas.
   - Rejeu des jeux de l'oracle de la ronde 0 sur la base de la ronde 1 : 17 diffèrent, tous voulus (chemins de CDRP002 sans
     la réponse nouvelle, « ? » de la fracture, textes des « ? » des tests et de l'EHPAD).
 - **Faute ancienne révélée par les contrôles lourds** (les tirages ont changé avec les actes nouveaux) : retrait d'implant avec

@@ -23480,6 +23480,52 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "exclusion-cdrp002-mcu-les-deux-s2",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "depistageEnfant",
+                "egal": "les-deux"
+              },
+              {
+                "q": "age",
+                "egal": "0-5"
+              },
+              {
+                "q": "surditeMoins3Ans",
+                "egal": "oui"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "garde": "CDRP002",
+      "retire": "MCU",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
+      ]
+    },
+    {
       "id": "exclusion-cdrp002-meg",
       "type": "exclusion",
       "si": {
@@ -109517,10 +109563,7 @@ export const BASE: Base = {
               },
               {
                 "q": "depistageEnfant",
-                "dans": [
-                  "surdite",
-                  "les-deux"
-                ]
+                "egal": "surdite"
               },
               {
                 "q": "age",

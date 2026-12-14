@@ -705,6 +705,51 @@
     "valideParMedecin": null
   },
   {
+    "id": "k10-surdite-et-vision-age-a-preciser",
+    "titre": "Dépistage de la surdité et examen de la vision, enfant de moins de 6 ans, âge de 3 ans non précisé : la consultation l’emporte, et « précise »",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "depistage-enfant"
+      ],
+      "depistageEnfant": "les-deux",
+      "age": "0-5",
+      "secteur": "s1",
+      "surditeMoins3Ans": "a-preciser"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MEG",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [
+        "BLQP010"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-complete-l-3484",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-annexe-24-p-29-blqp010",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
     "id": "k11-clavicule",
     "titre": "Contention d’une fracture de la clavicule au cabinet, secteur 1",
     "courant": false,
@@ -1648,6 +1693,56 @@
       "ameli-ngap-p-15-art-11-a",
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k35-surdite-et-vision-mcu-s2",
+    "titre": "Dépistage de la surdité et examen de la vision chez un enfant de 2 ans sans médecin traitant, adressé sous 4 jours ouvrés (MCU), secteur 2 : les deux actes, sans G ni MCU",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "depistage-enfant"
+      ],
+      "depistageEnfant": "les-deux",
+      "age": "0-5",
+      "secteur": "s2",
+      "surditeMoins3Ans": "oui",
+      "relation": "sans-mt",
+      "sollicite4j": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "CDRP002",
+          "montant": 41.33
+        },
+        {
+          "code": "BLQP010",
+          "montant": 13.01
+        }
+      ],
+      "total": 54.34,
+      "nePasAjouter": [
+        "G",
+        "MCU",
+        "MEG"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ngap-p-27-28-art-14-1-6",
+      "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+      "ameli-ccam-livres-1-3-p-25-art-iii-3-codes-1-2",
+      "ameli-ccam-annexe-24-p-33-cdrp002",
+      "ameli-ccam-annexe-24-p-29-blqp010",
+      "ameli-ngap-p-15-art-11-a"
     ],
     "valideParMedecin": null
   }
