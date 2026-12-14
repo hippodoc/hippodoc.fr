@@ -19767,6 +19767,30 @@ bout » ; revue indépendante demandée au modèle Fable 5.2 (« /advisor fable 
 - Vérifié : Chromium et WebKit (sept combinaisons), téléphone (bannière, barre, sous-questions), impression
   1 page, copie ; Lighthouse 99 / 100 / 100 / 100. `PLANCHER_FAQ` : 645 (base).
 
+### 9.jj Aides de l'interne : prix de l'abonnement, preuve des 15 km, liste du semestre (14 décembre 2026)
+
+Demande du propriétaire : « Fais tes propositions. Et aussi […] une preuve de la distance domicile saspas
+[…] ou hôpital fac […] Tu peux gérer ça aussi ? »
+
+- **Distance** : seule l'indemnité de transport (130 €) a une condition de distance, « plus de 15 kilomètres »
+  du CHU de rattachement ET du domicile (D6153-10-1, 7°) ; l'indemnité d'hébergement (300 €) n'en a plus depuis
+  2020 (8° : la zone seule). La demande de transport demande l'adresse du lieu de stage (`champsEnPlus`) et
+  montre « Prouver les 15 km » : deux boutons vers l'itinéraire en voiture sur Google Maps (domicile → stage,
+  « CHU de {ville} » → stage ; adresse publique « Maps URLs », `api=1`), affichés une fois les trois champs
+  remplis ; la phrase dit que les adresses partent alors chez Google (`ph-no-capture`, aucun événement).
+  Pièces de la demande : les deux itinéraires imprimés ; justificatif de domicile.
+- **Hébergement** : pièces « justificatif de logement (bail ou quittance) » et la commune sur Rézone
+  (https://rezonemed.ameli.fr/ ; l'ancienne adresse rezone.ameli.fr/rezone/ répond 404).
+- **Prix de l'abonnement** (laissé en § 9.ji) : champ facultatif sous « transports en commun » ; le total
+  compte 75 % du prix, au plus 104,04 € (`selonPrix` de l'aide, `total.ts`, essai ajouté) ; sans prix, la
+  fourchette 0 à 104 € reste.
+- **Liste du semestre** (texte nouveau, à relire par le propriétaire) : section « À chaque changement de
+  stage : la liste », cinq gestes tirés des fiches de la page (transport et hébergement, CAF, abonnement,
+  fiche de paie, forfait mobilités avant le 31 décembre). Fonds des bandes suivantes alternés de nouveau.
+- **Toujours laissé** : lettre de rappel des mois oubliés (loi 68-1250, texte non relu).
+- Vérifié : `npm run test:aides-internes` (15), build, `verify-site.mjs`, Chromium (abonnement à 50 € :
+  total 122 € avec le logement-repas ; liens d'itinéraire ; 5 étapes ; aucune erreur), téléphone.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

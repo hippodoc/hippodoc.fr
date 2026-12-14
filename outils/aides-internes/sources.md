@@ -238,3 +238,13 @@ vérification.
   internes qui exercent leurs fonctions dans un lieu de stage agréé […] ».
 - Famille : R6153-10, 1° : les émoluments « sont majorés, pour les internes chargés de famille, d'un
   supplément dont le montant est calculé selon les règles […] pour le supplément familial de traitement ».
+
+## Distance, Rézone, prix de l'abonnement (14 décembre 2026 ; MIGRATION.md § 9.jj)
+
+- Transport : D6153-10-1, 7° : lieu de stage « situé à plus de 15 kilomètres » du CHU de rattachement et du
+  domicile. Hébergement : 8°, la zone seule (pas de distance). Preuve : itinéraires Google Maps, adresse
+  publique documentée « Maps URLs » (https://developers.google.com/maps/documentation/urls/get-started,
+  `https://www.google.com/maps/dir/?api=1&origin=…&destination=…&travelmode=driving`).
+- Zonage : Rézone, https://rezonemed.ameli.fr/ (l'adresse rezone.ameli.fr/rezone/ répond 404).
+- Abonnement : remboursement de 75 % du prix, au plus 104,04 € par mois en 2026 (voir plus haut) ; le total
+  de la page applique ce calcul au prix saisi.

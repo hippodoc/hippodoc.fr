@@ -62,6 +62,10 @@ export interface Demande {
   etapes?: string[];
   /** Pour les étapes : le site où les faire. */
   lien?: Source;
+  /** Champs montrés en plus de ceux du modèle (pour la preuve des distances). */
+  champsEnPlus?: string[];
+  /** Les itinéraires à imprimer comme preuve de distance (indemnité de transport). */
+  distances?: true;
   /** Ce qui s'ajoute au message envoyé par la messagerie (pas à la lettre imprimée). */
   noteMessage?: string;
   /** Modèle recopié mot pour mot d'un texte officiel. */
@@ -116,9 +120,12 @@ export const DEMANDES: Demande[] = [
     modele: champsDuModeleOfficiel(ANNEXE_TRANSPORT, REMPLACEMENTS_TRANSPORT),
     pieces: [
       'La demande, datée et signée : c’est le modèle officiel, imprime-la',
-      'Souvent demandés par les CHU : un justificatif de domicile et l’adresse du lieu de stage',
+      'La preuve des deux distances, plus de 15 km chacune : les itinéraires domicile → stage et CHU → stage, à imprimer depuis les boutons ci-dessous',
+      'Souvent demandé par les CHU : un justificatif de domicile',
     ],
     noteMessage: 'Vous trouverez ci-joint ma demande datée et signée.',
+    champsEnPlus: ['stageAdresse'],
+    distances: true,
     officiel: { texte: 'arrêté du 4 mars 2014, annexe', url: `${LEGI}LEGIARTI000028690357` },
     source: { texte: 'Arrêté du 4 mars 2014, article 3', url: `${LEGI}LEGIARTI000028690360` },
   },
@@ -136,7 +143,7 @@ export const DEMANDES: Demande[] = [
       '\n\nFait le …………, à ……………\n\n{prenom} {nom}',
     pieces: [
       'La demande, datée et signée : elle contient l’attestation sur l’honneur que demande l’arrêté',
-      'Souvent demandés par les CHU : la convention ou l’attestation de stage, et la carte de la ZIP de ton ARS où figure le lieu de stage',
+      'Souvent demandés par les CHU : la convention ou l’attestation de stage, un justificatif de logement (bail ou quittance de loyer), et la preuve de la zone : la commune du stage sur Rézone, la carte de l’Assurance Maladie (rezonemed.ameli.fr)',
     ],
     source: { texte: 'Arrêté du 3 juillet 2018, article 2 ; article D6153-10-1 du code de la santé publique, 8°', url: `${LEGI}LEGIARTI000042480352` },
   },
@@ -309,4 +316,9 @@ export function champsVides(d: Demande, valeurs: Valeurs): Champ[] {
 /** La demande vers laquelle mène la carte d'une aide, s'il y en a une. */
 export function demandeDeLAide(aide: string): Demande | undefined {
   return DEMANDES.find((d) => d.aides.includes(aide));
+}
+
+/** Un itinéraire en voiture sur Google Maps (adresse « Maps URLs », api=1), pour prouver une distance. */
+export function lienItineraire(depart: string, arrivee: string): string {
+  return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(depart)}&destination=${encodeURIComponent(arrivee)}&travelmode=driving`;
 }

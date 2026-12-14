@@ -56,7 +56,7 @@ export const GROUPES: Groupe[] = [
       { id: 'ambu', libelle: 'C’est un stage ambulatoire', aide: 'Chez un praticien : cabinet, maison de santé, SASPAS…' },
       { id: 'km15', libelle: 'Il est à plus de 15 km de ton CHU et de chez toi', sous: ['ambu'] },
       { id: 'saspas', libelle: 'C’est un SASPAS', aide: 'Stage autonome en soins primaires ambulatoires supervisé, en médecine générale.', sous: ['ambu'] },
-      { id: 'zip', libelle: 'Il est en zone sous-dense de ton ARS', aide: 'Zone d’intervention prioritaire (ZIP) ou d’action complémentaire (ZAC) : la carte de ton ARS le dit.', sous: ['ambu'] },
+      { id: 'zip', libelle: 'Il est en zone sous-dense de ton ARS', aide: 'Zone d’intervention prioritaire (ZIP) ou d’action complémentaire (ZAC) : cherche la commune du stage sur Rézone, la carte de l’Assurance Maladie, ou sur celle de ton ARS.', sous: ['ambu'] },
       { id: 'zipStricte', libelle: 'C’est une ZIP, pas une ZAC', aide: 'Seule la ZIP ouvre la prime des docteurs juniors.', sous: ['ambu', 'zip', 'dj'] },
     ],
   },
@@ -211,8 +211,9 @@ export const AIDES: Aide[] = [
     id: 'abonnement',
     titre: 'Remboursement de ton abonnement',
     montant: '75 % de ton abonnement',
-    // 0 à 104 € par mois : le plafond (104,04 €, service-public.fr, fiche F12163).
+    // 75 % du prix saisi, au plus 104,04 € par mois (service-public.fr, fiche F12163) ; sans prix, 0 à 104 €.
     fourchette: [0, 104],
+    selonPrix: { taux: 0.75, plafond: 104.04 },
     si: { tc: true },
     // Pas pendant l'indemnité de transport de 130 € (D6153-10-1, 7°) : mêmes conditions que sa carte.
     saufSi: [{ ambu: true, km15: true, dj: false }, { ambu: true, km15: true, zip: false }, { ambu: true, km15: true, zipStricte: false }],

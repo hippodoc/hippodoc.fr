@@ -15,7 +15,7 @@
  */
 import { useEffect, useState } from 'react';
 import { trackEvent } from '@/lib/analytics';
-import { DEMANDES, champsDe, lienMessagerie, remplir, texte, type Champ, type Demande, type Morceau, type Valeurs } from '@/lib/aides-internes/demandes';
+import { DEMANDES, champsDe, lienItineraire, lienMessagerie, remplir, texte, type Champ, type Demande, type Morceau, type Valeurs } from '@/lib/aides-internes/demandes';
 
 const CLE = 'hippodoc-aides-internes';
 const ZONE_IMPRESSION = 'ai-impression-zone';
@@ -60,6 +60,7 @@ function champsUtilises(id: string): Champ[] {
   const d = DEMANDES.find((x) => x.id === id)!;
   const modeles = `${d.destinataire ?? ''} ${d.objet ?? ''} ${d.modele ?? ''}`;
   const utilises = new Set([...modeles.matchAll(/\{([a-zA-Z]+)\}/g)].map((m) => m[1]));
+  for (const c of d.champsEnPlus ?? []) utilises.add(c);
   return champsDe(d).filter((c) => utilises.has(c.id));
 }
 
@@ -260,6 +261,46 @@ export default function DemandesAides() {
                 <p className="ai-dem-manque">
                   Il te manque {vides.map((c) => c.vide).join(', ')}. Tu peux aussi compléter les crochets à la main, une fois le texte copié.
                 </p>
+              )}
+
+              {d.distances && (
+
+                <div className="ai-dem-distances ph-no-capture">
+
+                  <p className="ai-dem-pieces-t">Prouver les 15 km</p>
+
+                  {(valeurs.domicile ?? '').trim() && (valeurs.stageAdresse ?? '').trim() && (valeurs.chu ?? '').trim() ? (
+
+                    <>
+
+                      <p className="ai-dem-dist-liens">
+
+                        <a className="btn btn-line" href={lienItineraire(valeurs.domicile, valeurs.stageAdresse)} target="_blank" rel="noopener" onClick={() => mesurer('itineraire_domicile')}>
+
+                          Domicile → stage
+
+                        </a>
+
+                        <a className="btn btn-line" href={lienItineraire(`CHU de ${valeurs.chu}`, valeurs.stageAdresse)} target="_blank" rel="noopener" onClick={() => mesurer('itineraire_chu')}>
+
+                          CHU → stage
+
+                        </a>
+
+                      </p>
+
+                      <p className="ai-dem-aide">Chaque bouton ouvre l’itinéraire en voiture dans Google Maps (tes adresses partent alors chez Google) : vérifie qu’il dépasse 15 km, puis imprime-le pour le joindre à ta demande.</p>
+
+                    </>
+
+                  ) : (
+
+                    <p className="ai-dem-aide">Remplis ton adresse, la ville de ton CHU et l’adresse du stage : deux boutons t’ouvriront les itinéraires à imprimer.</p>
+
+                  )}
+
+                </div>
+
               )}
 
               <div className="ai-dem-pieces">

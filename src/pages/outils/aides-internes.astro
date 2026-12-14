@@ -164,6 +164,15 @@ const plus =
                         {q.aide && <span class="ai-q-p">{fr(q.aide)}</span>}
                       </span>
                     </label>
+                    {q.id === 'tc' && (
+                      <label class="ai-q ai-q-sous ai-prix" for="q-tc-prix" data-q="tcPrix">
+                        <span class="ai-q-txt">
+                          <span class="ai-q-t">Son prix par mois</span>
+                          <span class="ai-q-p">Facultatif : le total devient exact (75 % remboursés, au plus 104 €).</span>
+                        </span>
+                        <span class="ai-prix-champ"><input type="number" id="q-tc-prix" inputmode="decimal" min="0" step="0.01" placeholder="Ex. : 50" /> €</span>
+                      </label>
+                    )}
                     {q.id === 'gardes' && (
                       <fieldset class="ai-gardes-n">
                         <legend>Combien de gardes en plus, par mois ?</legend>
@@ -220,7 +229,27 @@ const plus =
       </div>
     </section>
 
-    <section class="band ai-ciel da-bloc" aria-labelledby="salaire">
+    <section class="band ai-ciel da-bloc" aria-labelledby="semestre">
+      <div class="wrap ai-deux">
+        <div class="band-head">
+          <h2 id="semestre">{fr('À chaque changement de stage : la liste')}</h2>
+          <p class="lead">{fr('Cinq gestes, en novembre et en mai, pour ne rien laisser derrière toi.')}</p>
+        </div>
+        <ol class="ai-etapes" role="list">
+          {[
+            'Stage ambulatoire : dès le début, demande l’indemnité de transport (plus de 15 km de ton CHU et de chez toi) et, en ZIP ou ZAC, l’indemnité d’hébergement, au CHU dont tu dépends pour ta paie. Tes demandes sont prêtes plus haut.',
+            'Nouveau logement : déclare ta nouvelle adresse à la CAF, l’aide au logement se recalcule.',
+            'Nouvel abonnement de transport : donne le nouveau titre, à ton nom, à l’hôpital qui te paie.',
+            'Première fiche de paie du semestre : vérifie l’indemnité de logement ou de repas, tes primes (sujétions, SASPAS, responsabilité) et tes gardes. Une ligne manque ? Ta demande est prête plus haut.',
+            'Avant le 31 décembre : déclare tes jours de vélo, de covoiturage ou de trottinette pour le forfait mobilités durables.',
+          ].map((e, i) => (
+            <li><span class="ai-etape-n" aria-hidden="true">{i + 1}</span><span>{fr(e)}</span></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="band da-bloc" aria-labelledby="salaire">
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="salaire">{fr('Salaire de l’interne en médecine, année par année')}</h2>
@@ -273,7 +302,7 @@ const plus =
       </div>
     </section>
 
-    <section class="band da-bloc" aria-labelledby="detail">
+    <section class="band ai-ciel da-bloc" aria-labelledby="detail">
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="detail">{fr('Primes et indemnités de l’interne, une par une')}</h2>
@@ -296,7 +325,7 @@ const plus =
       </div>
     </section>
 
-    <section class="band ai-ciel da-bloc" aria-labelledby="pas-droit">
+    <section class="band da-bloc" aria-labelledby="pas-droit">
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="pas-droit">{fr('Ce à quoi tu n’as pas droit')}</h2>
@@ -319,7 +348,7 @@ const plus =
       </div>
     </section>
 
-    <section class="band ai-fin da-bloc" aria-labelledby="ensuite">
+    <section class="band ai-ciel ai-fin da-bloc" aria-labelledby="ensuite">
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="ensuite">Pour aller plus loin</h2>

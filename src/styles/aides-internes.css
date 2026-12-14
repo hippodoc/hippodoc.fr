@@ -76,6 +76,15 @@ body:has(#cookie-banner:not([hidden])) .ai .ai-recap { bottom: 170px; }
   .ai:has(#q-gardes:checked) .ai-gardes-n { display: flex; }
 }
 
+/* Le prix de l'abonnement : un vrai champ, sous la case de l'abonnement quand elle est cochée. */
+.ai .ai-prix { cursor: default; align-items: center; justify-content: space-between; }
+.ai .ai-prix .ai-prix-champ { display: inline-flex; flex: none; align-items: center; gap: 6px; font-weight: 560; color: var(--ink); }
+.ai .ai-prix input { position: static; width: 6.5em; height: 44px; padding: 0 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); font: inherit; font-size: 1rem; color: var(--ink); opacity: 1; cursor: text; }
+.ai .ai-prix input:focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+@supports selector(:has(*)) {
+  .ai:has(#q-tc:not(:checked)) [data-q="tcPrix"] { display: none; }
+}
+
 /* Le résultat : une fiche blanche ; le total (îlot TotalAides.tsx) sous le titre. */
 .ai-res { display: flex; flex-direction: column; align-self: start; padding: 22px 20px 18px; border-radius: 28px; background: var(--paper); box-shadow: var(--clay); }
 .ai .ai-res .ai-res-t { margin: 0; font-family: var(--display); font-size: 1.5rem; font-weight: var(--dw); line-height: 1.2; letter-spacing: -0.012em; }
@@ -184,6 +193,17 @@ astro-island[ssr] .ai-dem-ile :is(button, input, select, textarea, label, [tabin
   #ai-impression-zone .ai-imp-dest { margin: 0 0 24pt 50%; }
   #ai-impression-zone .ai-imp-objet { margin-bottom: 18pt; font-weight: 700; }
 }
+
+/* Les itinéraires de la demande de transport. */
+.ai-dem-distances { display: grid; gap: 8px; }
+.ai .ai-dem-distances .ai-dem-dist-liens { display: flex; flex-wrap: wrap; gap: 10px; }
+.ai-dem-dist-liens .btn { min-height: 44px; padding: 6px 18px; font-size: 0.9375rem; }
+
+/* À chaque changement de stage : des pastilles numérotées. */
+.ai-etapes { margin: 0; padding: 6px 20px; border-radius: 26px; background: var(--paper); box-shadow: var(--clay-sm); list-style: none; }
+.ai-etapes li { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); line-height: 1.55; color: var(--ink); }
+.ai-etapes li:first-child { border-top: 0; }
+.ai-etape-n { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 0.9375rem; font-weight: var(--tb); }
 
 /* La suite : des lignes fléchées. */
 .ai-suite { display: grid; margin: 0; padding: 4px 20px; border-radius: 26px; background: var(--paper); box-shadow: var(--clay-sm); }
