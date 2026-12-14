@@ -5,12 +5,13 @@
  *
  * - Point de départ : le tableur d'un syndicat d'internes. Rien n'en est recopié ; chaque règle et
  *   chaque montant ont été relus sur le texte officiel le jour de `AIDES_INTERNES_LAST_UPDATED_ISO`.
- * - `si` : les réponses qui affichent l'aide dans « Tu y as droit » (toutes à la fois ; `true` = case
- *   cochée, `false` = case laissée vide). `saufSi` : réponses qui, toutes réunies, la retirent. Les
+ * - `si` : les réponses qui affichent l'aide dans « Ce que tu peux toucher » (toutes à la fois ; `true` = case
+ *   cochée, `false` = case laissée vide). `saufSi` : des ensembles de réponses ; l'aide disparaît dès que
+ *   l'un d'eux est réuni. Les
  *   règles CSS du questionnaire se tirent d'ici (`reglesDuQuestionnaire`) : données et affichage ne
  *   peuvent pas diverger.
- * - `mensuel` : la part fixe en euros bruts par mois, entière, comptée dans le total (compteur CSS) ;
- *   absente quand le montant dépend de la situation (abonnement, gardes, CAF).
+ * - Le total (îlot `TotalAides.tsx`, `src/lib/aides-internes/total.ts`) : `mensuel` (part fixe,
+ *   euros bruts par mois), `fourchette` (part variable, bas et haut), `parGarde`, `caf`.
  * - Textes : tutoiement, apostrophe typographique ; espaces insécables posées par `fr()`.
  * - Fichier exclu du `content` de Tailwind (tailwind.config.ts) : un mot de ces textes ne peut pas
  *   devenir une règle de la feuille commune.
@@ -51,8 +52,9 @@ export const GROUPES: Groupe[] = [
     questions: [
       { id: 'ambu', libelle: 'C’est un stage ambulatoire', aide: 'Chez un praticien : cabinet, maison de santé, SASPAS…' },
       { id: 'km15', libelle: 'Il est à plus de 15 km de ton CHU et de chez toi' },
+      { id: 'saspas', libelle: 'C’est un SASPAS', aide: 'Stage autonome en soins primaires ambulatoires supervisé, en médecine générale.' },
       { id: 'zip', libelle: 'Il est en zone d’intervention prioritaire', aide: 'La ZIP de la carte de ton ARS.' },
-      { id: 'dj', libelle: 'Tu es docteur junior de médecine générale', aide: 'La 4e année du DES, depuis novembre 2026.' },
+      { id: 'dj', libelle: 'Tu es docteur junior de médecine générale', aide: 'La 4e année du DES de médecine générale, depuis novembre 2026.' },
     ],
   },
   {
@@ -77,10 +79,17 @@ export interface Aide {
   titre: string;
   /** Le montant, tel qu'il s'affiche. */
   montant: string;
-  /** Part fixe, en euros bruts par mois, comptée dans le total. */
+  /** Part fixe, en euros bruts par mois, comptée dans le total (src/lib/aides-internes/total.ts). */
   mensuel?: number;
+  /** Part variable : bas et haut, en euros bruts par mois. */
+  fourchette?: [number, number];
+  /** Montant d'une garde en plus, multiplié par le nombre de gardes coché. */
+  parGarde?: number;
+  /** Une aide de la CAF : non chiffrée, signalée sous le total. */
+  caf?: true;
   si: Record<string, boolean>;
-  saufSi?: Record<string, boolean>;
+  /** Exclusions : l'aide disparaît dès qu'un de ces ensembles de réponses est réuni. */
+  saufSi?: Record<string, boolean>[];
   /** Dans la carte du résultat : à qui la demander, et ce qu'il faut. */
   demarche: string;
   /** Le piège, dans la carte. */
@@ -103,13 +112,14 @@ export const AIDES: Aide[] = [
     montant: '300 € brut par mois',
     mensuel: 300,
     si: { ambu: true, zip: true },
-    saufSi: { dj: true },
-    demarche: 'Demande-la au service des affaires médicales de ton CHU de rattachement, avec le formulaire de ton CHU.',
-    piege: 'La zone, c’est celle de ton stage, pas celle de ton logement. Vérifie-la sur la carte de ton ARS avant le début du semestre.',
+    // Docteur junior de MG : prime de 1 000 € à la place ; logé par l'hôpital (établissement public) : exclu (D6153-10-1, 8°).
+    saufSi: [{ dj: true }, { loge: true }],
+    demarche: 'Demande-la au CHU dont tu dépends pour ta paie, avec une attestation sur l’honneur que tu paies ton logement : ta demande est prête plus bas.',
+    piege: 'Logé par une collectivité ou un hôpital, aidé par une collectivité pour ton logement, ou logé gratuitement : tu n’y as pas droit. Et la zone, c’est celle du stage, pas du logement.',
     question: 'Combien vaut l’indemnité d’hébergement de l’interne en stage ambulatoire ?',
     reponse:
-      '300 € brut par mois. Elle est versée à l’interne qui fait un stage ambulatoire situé en zone d’intervention prioritaire (ZIP), la zone la plus sous-dotée de la carte de l’ARS. Ton logement n’a pas besoin d’être dans la zone. Tu la demandes au CHU dont tu dépends pour ta paie, qui la verse avec ton salaire.',
-    source: { texte: 'Arrêté du 3 juillet 2018, articles 1 et 2', url: `${LEGI}LEGIARTI000042480349` },
+      '300 € brut par mois. Elle est versée à l’interne qui fait un stage ambulatoire situé en zone d’intervention prioritaire (ZIP), la zone la plus sous-dotée de la carte de l’ARS. Ton logement n’a pas besoin d’être dans la zone, mais tu dois payer pour te loger : tu le certifies par une attestation sur l’honneur jointe à ta demande. L’interne logé par une collectivité ou un établissement public, aidé par une collectivité pour son logement, ou logé gratuitement, ne la touche pas. Tu la demandes au CHU dont tu dépends pour ta paie, qui la verse avec ton salaire.',
+    source: { texte: 'Arrêté du 3 juillet 2018, articles 1 et 2 ; article D6153-10-1 du code de la santé publique, 8°', url: `${LEGI}LEGIARTI000042480349` },
   },
   {
     id: 'transport',
@@ -117,13 +127,25 @@ export const AIDES: Aide[] = [
     montant: '130 € brut par mois',
     mensuel: 130,
     si: { ambu: true, km15: true },
-    saufSi: { dj: true },
-    demarche: 'Demande-la à ton CHU de rattachement avec le formulaire de l’arrêté, l’adresse du stage et un justificatif de domicile.',
+    saufSi: [{ dj: true }],
+    demarche: 'Demande-la à ton CHU de rattachement, avec le modèle officiel de l’arrêté : il est prêt plus bas, à ton nom.',
     piege: 'Tu attestes ne toucher aucune autre prise en charge de tes trajets : c’est elle ou le remboursement de ton abonnement, pas les deux.',
     question: 'Qui a droit à l’indemnité de transport de 130 € de l’interne ?',
     reponse:
       'L’interne en stage ambulatoire dont le lieu de stage est à plus de 15 km à la fois de son CHU de rattachement et de son domicile. Elle vaut 130 € brut par mois. Un stage dans un hôpital périphérique n’y ouvre pas droit : le texte vise le stage ambulatoire. Dans ta demande, tu attestes ne bénéficier d’aucun autre dispositif de prise en charge de tes frais de transport pendant le stage.',
     source: { texte: 'Arrêté du 4 mars 2014 et article D6153-10-1 du code de la santé publique', url: `${LEGI}LEGIARTI000028690357` },
+  },
+  {
+    id: 'saspas',
+    titre: 'Prime de responsabilité en SASPAS',
+    montant: '125 € brut par mois',
+    mensuel: 125,
+    si: { saspas: true },
+    demarche: 'Elle est versée avec ton salaire pendant le SASPAS : vérifie qu’elle apparaît sur ta fiche de paie dès le premier mois.',
+    question: 'Combien vaut la prime de responsabilité d’un interne en SASPAS ?',
+    reponse:
+      '125 € brut par mois, versés chaque mois à l’interne de médecine générale pendant son stage autonome en soins primaires ambulatoires supervisé (SASPAS). C’est une autre prime que celle des internes de 4e et 5e année (2 154,10 € et 4 273,93 € brut par an).',
+    source: { texte: 'Arrêté du 4 mars 2014 fixant le montant de la prime de responsabilité des internes de médecine générale en SASPAS, article 1 ; article D6153-10-1 du code de la santé publique, 3°', url: 'https://www.fhf.fr/ressources-humaines-etudiants-en-sante/indemnites-pour-les-internes-de-medecine-dodontologie-et-de-pharmacie' },
   },
   {
     id: 'dj-zip',
@@ -135,7 +157,7 @@ export const AIDES: Aide[] = [
     piege: 'Elle remplace les indemnités de transport (130 €) et d’hébergement (300 €) : pas de cumul.',
     question: 'Combien touche un docteur junior de médecine générale en zone sous-dense ?',
     reponse:
-      '1 000 € brut par mois de stage en zone d’intervention prioritaire, en plus de sa rémunération de 2 375 € brut par mois et de sa prime d’autonomie supervisée de 5 000 € brut par an. Elle ne se cumule pas avec les indemnités de transport et d’hébergement des internes. S’y ajoute une prime de 500 € brut par semestre à partir de 200 actes ou consultations par mois en moyenne.',
+      '1 000 € brut par mois de stage en zone d’intervention prioritaire, en plus de sa rémunération (environ 2 375 € brut par mois) et de sa prime d’autonomie supervisée de 5 000 € brut par an. Elle ne se cumule pas avec les indemnités de transport et d’hébergement des internes. S’y ajoute une prime de 500 € brut par semestre à partir de 200 actes ou consultations par mois en moyenne.',
     source: {
       texte: 'Arrêté du 27 août 2025 relatif au régime indemnitaire des docteurs juniors de médecine générale ; instruction DGOS du 21 mai 2026',
       url: 'https://www.fhf.fr/expertises/ressources-humaines/developpement-des-competences-formation-etudiants-en-sante/ajout-dune-4e-annee-au-des-de-medecine-generale-publication-des-textes-concernant-la-remuneration',
@@ -184,9 +206,11 @@ export const AIDES: Aide[] = [
     id: 'abonnement',
     titre: 'Remboursement de ton abonnement',
     montant: '75 % de ton abonnement',
+    // 0 à 104 € par mois : le plafond (104,04 €, service-public.fr, fiche F12163).
+    fourchette: [0, 104],
     si: { tc: true },
-    saufSi: { ambu: true, km15: true },
-    demarche: 'Donne ton titre nominatif et le justificatif de paiement au service des affaires médicales : le remboursement arrive chaque mois sur ta paie.',
+    saufSi: [{ ambu: true, km15: true }],
+    demarche: 'Donne ton titre d’abonnement, à ton nom, au service des affaires médicales : le remboursement arrive chaque mois sur ta paie.',
     piege: 'Si on te parle de 50 %, c’est l’ancien taux : il est de 75 % depuis le 1er septembre 2023.',
     question: 'L’hôpital rembourse-t-il l’abonnement de transport de l’interne ?',
     reponse:
@@ -197,6 +221,8 @@ export const AIDES: Aide[] = [
     id: 'mobilite',
     titre: 'Forfait mobilités durables',
     montant: '100 à 300 € par an',
+    // 100 à 300 € par an, ramenés au mois (arrondis).
+    fourchette: [8, 25],
     si: { velo: true },
     demarche: 'Déclaration sur l’honneur à ton hôpital employeur, avant le 31 décembre ; il est versé l’année suivante.',
     piege: 'Le nombre de jours que tu déclares engage ta parole : l’hôpital peut contrôler et demander des justificatifs.',
@@ -209,6 +235,7 @@ export const AIDES: Aide[] = [
     id: 'gardes',
     titre: 'Gardes en plus du service normal',
     montant: '256,86 € brut la garde',
+    parGarde: 256.86,
     si: { gardes: true },
     demarche: 'Chaque garde en plus doit apparaître sur ta fiche de paie à ce montant.',
     piege: 'Un échange de garde non déclaré peut te faire perdre ce montant : fais passer chaque échange par le planning officiel.',
@@ -219,6 +246,7 @@ export const AIDES: Aide[] = [
   },
   {
     id: 'apl',
+    caf: true,
     titre: 'APL ou ALS au forfait étudiant',
     montant: 'Selon ton loyer et ta ville',
     si: { loyer: true, age: true },
@@ -226,11 +254,12 @@ export const AIDES: Aide[] = [
     piege: 'La limite est 28 ans, pas 30. Et l’APL ne va qu’à un logement conventionné ; sinon, c’est l’ALS.',
     question: 'Un interne a-t-il droit aux APL ?',
     reponse:
-      'Souvent oui avant 28 ans. Pour un étudiant qui loue son logement, la CAF ne compte pas ses revenus réels mais un forfait, qu’il soit salarié ou non : le salaire d’interne ne fait donc pas tomber l’aide. Inscrit en DES, tu poursuis des études : c’est ta demande qui le fera reconnaître. Après 28 ans, la CAF compte tes salaires des 12 derniers mois, et l’aide devient faible ou nulle. L’APL va aux logements conventionnés ; sinon, c’est l’ALS. Le montant dépend du loyer, de la ville et du foyer.',
+      'Souvent oui avant 28 ans. Pour un étudiant qui loue son logement, la CAF ne compte pas ses revenus réels mais un forfait, qu’il soit salarié ou non : le salaire d’interne ne fait donc pas tomber l’aide. Inscrit en DES, tu poursuis des études : c’est la CAF qui le reconnaîtra, à ta demande. Après 28 ans, la CAF compte tes salaires des 12 derniers mois, et l’aide devient faible ou nulle. L’APL va aux logements conventionnés ; sinon, c’est l’ALS. Le montant dépend du loyer, de la ville et du foyer.',
     source: { texte: 'Article R822-20 du code de la construction et de l’habitation', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041419188' },
   },
   {
     id: 'apl-28',
+    caf: true,
     titre: 'APL ou ALS',
     montant: 'Souvent faible',
     si: { loyer: true, age: false },
@@ -243,6 +272,7 @@ export const AIDES: Aide[] = [
   },
   {
     id: 'prime-activite',
+    caf: true,
     titre: 'Prime d’activité',
     montant: 'Selon ton foyer',
     si: {},
@@ -261,7 +291,7 @@ export const AIDES: Aide[] = [
  * (annuel ÷ 12), jamais à la main.
  */
 export const SALAIRE = {
-  source: { texte: 'Arrêté du 8 juillet 2022 relatif aux émoluments, annexe X (montants au 1er juillet 2023)', url: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047774474' },
+  source: { texte: 'Arrêté du 8 juillet 2022 relatif aux émoluments, annexes X et XI (montants au 1er juillet 2023) ; arrêté du 11 février 2020, article 2', url: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047774474' },
   annees: [
     { annee: '1re année', annuel: 19406.35 },
     { annee: '2e année', annuel: 21483.24 },
@@ -273,8 +303,10 @@ export const SALAIRE = {
   sujetion: 435.18,
   /** Prime de responsabilité, brut par an. */
   responsabilite: { '4e année': 2154.1, '5e année': 4273.93 } as Record<string, number>,
-  /** Docteur junior de médecine générale (instruction DGOS du 21 mai 2026, VI.a). */
-  docteurJuniorMG: { mensuel: 2375, primeAutonomie: 5000 },
+  /** Docteur junior, toutes spécialités, médecine générale comprise : annexe XI du même arrêté (année de
+      phase 3) et prime d'autonomie supervisée (arrêté du 11 février 2020, article 2). L'instruction DGOS
+      du 21 mai 2026 donne 2 375 € par mois pour la médecine générale, l'arrondi de ce montant. */
+  docteurJunior: { annuel: 28495.49, primeAutonomie: 5000, primeAutonomie2: 6000 },
 };
 
 /** Un montant en euros à la française : « 1 617,20 € » (espaces insécables). */
@@ -294,7 +326,7 @@ export const AUTRES_AIDES: NonAide[] = [
     id: 'collectivites',
     question: 'Ma commune ou mon département peuvent-ils m’aider pendant un stage en zone sous-dense ?',
     reponse:
-      'Oui, s’ils le décident : la loi leur permet d’accorder aux internes des indemnités de logement et de déplacement pendant un stage en zone sous-dotée, et une indemnité d’étude contre un engagement d’y exercer. Il n’y a pas de montant national ; l’indemnité de logement ne peut pas dépasser 20 % du salaire mensuel d’un interne de 3e année. Renseigne-toi auprès du département, de la commune ou de l’ARS de ton lieu de stage.',
+      'Oui, s’ils le décident : la loi leur permet d’accorder aux internes des indemnités de logement et de déplacement pendant un stage en zone sous-dotée, et une indemnité d’étude contre un engagement d’y exercer. Il n’y a pas de montant national ; l’indemnité de logement ne peut pas dépasser 20 % du salaire mensuel d’un interne de 3e année. Une aide au logement d’une collectivité ferme le droit à l’indemnité d’hébergement de 300 € du CHU. Renseigne-toi auprès du département, de la commune ou de l’ARS de ton lieu de stage.',
     source: { texte: 'Article L1511-8 du code général des collectivités territoriales', url: 'https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633' },
   },
 ];
@@ -344,7 +376,7 @@ for (const a of [...AIDES, ...AUTRES_AIDES, ...NON_AIDES]) {
   if (!a.source?.texte || !/^https:\/\//.test(a.source.url)) throw new Error(`aidesInternes.ts : « ${a.id} » sans source`);
 }
 for (const a of AIDES) {
-  for (const q of Object.keys({ ...a.si, ...a.saufSi })) {
+  for (const q of Object.keys(Object.assign({ ...a.si }, ...(a.saufSi ?? [])))) {
     if (!idsQuestions.has(q)) throw new Error(`aidesInternes.ts : « ${a.id} » dépend d'une question inconnue (« ${q} »)`);
   }
   if (a.mensuel !== undefined && !(Number.isInteger(a.mensuel) && a.mensuel > 0)) {
@@ -359,55 +391,13 @@ const reponses = (r: Record<string, boolean>) =>
     .join('');
 
 /**
- * Les règles du questionnaire, tirées des données : une aide s'affiche quand ses réponses sont
- * réunies, et pose alors un (`--ai-n-<id>`) et sa part mensuelle sur `.ai` ; le total et le nombre
- * d'aides (barre du téléphone) sont la somme de ces parts, lue par un compteur (`counter-reset` en
- * `calc()`). Pas de `counter-increment` sur les aides affichées : le moteur de Safari ne recompte
- * pas quand `:has()` en affiche ou en masque une (essayé le 13 décembre 2026 : « 0 € »).
- * Milliers : un compteur n'écrit pas « 1 084 ». Une aide de 1 000 € ou plus pose ses milliers à part
- * (`--ai-k-<id>`) et son reste dans la somme ; quand elle est affichée, le total s'écrit milliers,
- * espace insécable, puis le reste en trois chiffres (centaines, dizaines, unités, par `mod()`). La
- * construction vérifie que les aides qui peuvent s'afficher avec elle font moins de 1 000 € à elles
- * toutes (sinon le reste aurait quatre chiffres). Sans `:has()`, toutes les aides restent affichées
- * et le total est masqué (règles de `aides-internes.css`).
+ * Les règles du questionnaire, tirées des données : une carte s'affiche quand ses réponses sont réunies
+ * et qu'aucune de ses exclusions ne l'est. Le total, lui, se calcule dans l'îlot `TotalAides.tsx`, avec
+ * les mêmes règles (`src/lib/aides-internes/total.ts`, `estAffichee`) : une aide compte si et seulement
+ * si sa carte est affichée (essai `total.test.ts`). Sans `:has()`, toutes les cartes restent affichées.
  */
-const MILLE = 1000;
-const quandAffichee = (a: Aide) => `.ai${reponses(a.si)}${a.saufSi ? `:not(${reponses(a.saufSi)})` : ''}`;
-/** `b` peut-elle s'afficher en même temps que `a` ? (prudent : « oui » sauf contradiction certaine) */
-const compatibles = (a: Aide, b: Aide) => {
-  const r = { ...a.si };
-  for (const [q, v] of Object.entries(b.si)) if (q in r && r[q] !== v) return false;
-  Object.assign(r, b.si);
-  const exclue = (x: Aide) => !!x.saufSi && Object.entries(x.saufSi).every(([q, v]) => r[q] === v);
-  return !exclue(a) && !exclue(b);
-};
-const grandes = AIDES.filter((a) => (a.mensuel ?? 0) >= MILLE);
-for (const g of grandes) {
-  const reste = AIDES.filter((a) => a !== g && a.mensuel && compatibles(g, a)).reduce((n, a) => n + a.mensuel!, 0) + (g.mensuel! % MILLE);
-  if (reste >= MILLE) throw new Error(`aidesInternes.ts : avec « ${g.id} », le reste du total peut atteindre ${reste} € : le total s'écrirait mal`);
-  for (const h of grandes) if (h !== g && compatibles(g, h)) throw new Error(`aidesInternes.ts : « ${g.id} » et « ${h.id} » (1 000 € ou plus) peuvent s'afficher ensemble`);
-}
-
 export function reglesDuQuestionnaire(): string {
-  const regles = AIDES.flatMap((a) => {
-    const m = a.mensuel ?? 0;
-    const parts = [`--ai-n-${a.id}: 1;`];
-    if (m % MILLE) parts.push(`--ai-m-${a.id}: ${m % MILLE};`);
-    if (m >= MILLE) parts.push(`--ai-k-${a.id}: ${Math.floor(m / MILLE)};`);
-    return [`${quandAffichee(a)} .ai-aide[data-aide="${a.id}"] { display: flex; }`, `${quandAffichee(a)} { ${parts.join(' ')} }`];
-  });
-  const S = AIDES.filter((a) => (a.mensuel ?? 0) % MILLE).map((a) => `var(--ai-m-${a.id}, 0)`).join(' + ');
-  const K = grandes.map((a) => `var(--ai-k-${a.id}, 0)`).join(' + ') || '0';
-  const N = AIDES.map((a) => `var(--ai-n-${a.id}, 0)`).join(' + ');
-  const cibles = ':is(.ai-total-n, .ai-recap-n)::before';
-  const total = [
-    `.ai { --ai-s: calc(${S}); }`,
-    // Les chiffres des milliers sur le parent : sans mod() (navigateurs d'avant 2024), seule cette
-    // règle tombe, et le total ordinaire s'écrit encore.
-    `.ai :is(.ai-total, .ai-recap) { counter-reset: ai-k calc(${K}) ai-c calc((var(--ai-s) - mod(var(--ai-s), 100)) / 100) ai-d calc((mod(var(--ai-s), 100) - mod(var(--ai-s), 10)) / 10) ai-u calc(mod(var(--ai-s), 10)); }`,
-    `.ai ${cibles} { counter-reset: ai-total var(--ai-s); content: counter(ai-total) "\\00a0€"; }`,
-    ...grandes.map((g) => `${quandAffichee(g)} ${cibles} { content: counter(ai-k) "\\00a0" counter(ai-c) counter(ai-d) counter(ai-u) "\\00a0€"; }`),
-  ];
-  const compte = `.ai .ai-recap-c::before { counter-reset: ai-nb calc(${N}); content: "(" counter(ai-nb) ")"; }`;
-  return `@supports selector(:has(*)) {\n.ai .ai-aide { display: none; }\n${regles.join('\n')}\n${total.join('\n')}\n${compte}\n}`;
+  const quand = (a: Aide) => `.ai${reponses(a.si)}${(a.saufSi ?? []).map((x) => `:not(${reponses(x)})`).join('')}`;
+  const regles = AIDES.map((a) => `${quand(a)} .ai-aide[data-aide="${a.id}"] { display: flex; }`);
+  return `@supports selector(:has(*)) {\n.ai .ai-aide { display: none; }\n${regles.join('\n')}\n}`;
 }

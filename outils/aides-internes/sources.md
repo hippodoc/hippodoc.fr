@@ -153,3 +153,58 @@ dans lesquelles est constaté un déficit en matière d'offre de soins. » D1511
 de cette indemnité ne peut excéder 20 % des émoluments forfaitaires mensuels de troisième année
 d'internat ». (Textes lus sur codes.droit.org, édition du 1er décembre 2026 ; Légifrance indisponible
 ce jour-là. Le lien de la page mène au CGCT sur Légifrance.)
+
+## Ajouts du 14 décembre 2026 (soir) : les demandes prêtes à envoyer
+
+Textes lus au Journal officiel (copies diffusées par la FHF ; Légifrance consolidé indisponible ce
+jour-là) et sur codes.droit.org (CSP, mise à jour du 11 décembre 2026).
+
+- **Transport** : arrêté du 4 mars 2014, JORF n° 0055 du 6 mars 2014, texte 19, NOR AFSH1400797A.
+  Art. 2 : « Cette indemnité est fixée mensuellement à 130 [€] brut. » Art. 3 : « […] en formule la
+  demande auprès du centre hospitalier universitaire de rattachement dont il relève pour le versement
+  des éléments de rémunération et s'engage à ne bénéficier d'aucun autre dispositif de prise en charge
+  totale ou partielle de frais de transport. […] La demande d'indemnité forfaitaire de transport est
+  établie conformément au modèle fixé en annexe du présent arrêté. » Annexe : `modeles/transport-annexe.txt`.
+- **Hébergement** : arrêté du 3 juillet 2018 (JORF du 5 juillet 2018, NOR SSAH1817600A) modifié par
+  l'arrêté du 29 octobre 2020 (NOR SSAH2024295A). Art. 2 : « L'étudiant qui souhaite bénéficier de
+  l'indemnité forfaitaire d'hébergement en formule la demande auprès du centre hospitalier universitaire
+  dont il relève pour le versement des éléments de rémunération. Il fournit une attestation sur
+  l'honneur au centre hospitalier universitaire par laquelle il certifie supporter la charge d'un
+  logement à titre onéreux. » Pas d'annexe. CSP D6153-10-1, 8° : « Les internes qui bénéficient d'un
+  hébergement octroyé par une collectivité territoriale ou un établissement public, ou qui bénéficient
+  d'une aide financière versée par une collectivité territoriale pour un hébergement, ou qui disposent
+  d'un logement à titre gratuit, ne perçoivent pas cette indemnité. »
+- **Abonnement** : décret 2010-676, art. 5 : versée « sur présentation du ou des justificatifs de
+  transport » ; les titres « doivent être nominatifs » ; « Les agents doivent signaler tout changement
+  de leur situation individuelle […] ».
+- **Forfait mobilités durables** : décret 2020-1554, art. 4 (modifié 2022) : la déclaration sur
+  l'honneur « certifie l'utilisation de l'un ou des moyens de transport mentionnés à l'article 1er
+  ainsi que le nombre de jours de déplacements réalisés à l'aide de ces moyens de transport durant
+  l'année civile au titre de laquelle le forfait est versé ». Pas de modèle officiel.
+- **CAF** : service-public.fr, F12006 (vérifiée le 1er juillet 2026) et F2882 (vérifiée le
+  1er décembre 2026) ; intitulés des téléservices : « Demande d'aide personnelle au logement (APL, ALF,
+  ALS) », « Vérifier vos droits à la prime d'activité », « Demande de prime d'activité ». Les écrans de
+  caf.fr n'ont pas pu être lus (anti-robot) : la page ne dit pas où se trouve chaque case.
+
+## Relecture du 14 décembre 2026 (« dit-on des bêtises ? »)
+
+- **Docteurs juniors de toutes les spécialités** : annexe XI de l'arrêté du 8 juillet 2022 (montants au
+  1er juillet 2023), « Année de phase 3 28 495,49 »
+  (https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000047779517) ; prime d'autonomie
+  supervisée, arrêté du 11 février 2020, art. 2 : « 1° Pour l'année de phase 3 : 5 000 € ; 2° Pour la
+  seconde année de phase 3, lorsqu'elle est prévue par la maquette de formation : 6 000 €. »
+  (https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000041582655). Le salaire de la seconde année
+  de phase 3 n'a pas été relevé : la page donne celui de l'année de phase 3.
+- **Hébergement** : l'interne logé par l'hôpital (établissement public) en est exclu (D6153-10-1, 8°) :
+  la case « L'hôpital te loge » la retire.
+
+## Prime de responsabilité en SASPAS (14 décembre 2026, soir)
+
+CSP D6153-10-1, 3° : « Une prime de responsabilité, versée aux internes de médecine générale lorsqu'ils
+accomplissent un stage autonome en soins primaires ambulatoires supervisé et aux internes de médecine,
+pharmacie et odontologie à partir de leur quatrième année d'internat […] ». Arrêté du 4 mars 2014 (NOR
+AFSH1400794A, JORF n° 0055 du 6 mars 2014, texte 18 ; copie du JO diffusée par la FHF), art. 1 : « Le
+montant brut de la prime de responsabilité prévue au 4° de l'article R. 6153-10 susvisé pour les internes
+de médecine générale pendant leur stage autonome en soins primaires ambulatoires supervisé est fixé à
+125 € par mois. » L'annexe X de l'arrêté du 8 juillet 2022 (version du 29 juin 2023) n'a pas de ligne
+pour le SASPAS : rien ne remplace ce montant. Légifrance consolidé non joignable ce jour-là.

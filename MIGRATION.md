@@ -19589,6 +19589,118 @@ SASPAS · 125 € brut / mois » ; une image ne se retouche pas ici, elle se ref
 pas dans le texte relu (D6153-10-1, 8° ; arrêté du 3 juillet 2018) : condition peut-être tirée du
 formulaire de demande, non vérifiée. La page des aides ne la mentionne pas.
 
+### 9.jb Les aides de l'interne : les demandes prêtes à envoyer (14 décembre 2026)
+
+Demande du propriétaire : « ce qui aurait été stylé c'est qu'on leur mâche le travail pour demander
+les aides » ; « Go, je te fais full confiance, t'es le boss, pense à tout ». Conception :
+`docs/superpowers/specs/2026-12-14-demandes-aides-internes-design.md`.
+
+- **Section « Tes demandes, prêtes à envoyer »** sur `/outils/aides-internes`, entre le questionnaire et
+  le salaire : îlot React `src/components/aides-internes/DemandesAides.tsx` (`client:visible`, rendu au
+  build), logique pure `src/lib/aides-internes/demandes.ts` (`npm run test:aides-internes`, 9 essais).
+  Huit demandes : indemnité de transport (le modèle officiel de l'annexe de l'arrêté du 4 mars 2014, mot
+  pour mot, `outils/aides-internes/modeles/transport-annexe.txt`, que le test compare), indemnité
+  d'hébergement (lettre avec l'attestation sur l'honneur de l'article 2 de l'arrêté du 3 juillet 2018),
+  remboursement de l'abonnement, forfait mobilités durables, indemnité d'avantages en nature absente,
+  gardes supplémentaires mal payées ; APL et prime d'activité en pas-à-pas de la CAF.
+- Pour chaque lettre : les seuls champs qu'elle utilise (gardés dans `localStorage`, clé
+  `hippodoc-aides-internes`, bouton « Effacer mes informations »), le texte qui se complète (champs vides
+  en évidence), « Il te manque : … », les pièces à joindre, « Copier la demande », « Ouvrir dans ma
+  messagerie » (`mailto:` sans destinataire), « Imprimer pour signer » (feuille d'impression qui ne garde
+  que la lettre, classe `ai-impression` posée le temps de l'impression).
+- Chaque carte de « Tu y as droit » qui a une demande porte « Préparer ma demande » (`#demande-<id>`,
+  qui choisit la demande). Une demande qui cite une aide inconnue arrête la construction.
+- **Rien ne part** : pas d'e-mail demandé (décision prise sur délégation du propriétaire) ; champs,
+  lettre et lien de messagerie (son adresse porte la lettre) en `ph-no-capture` ; événement
+  `aides_internes_demande` (`demande`, `action` : copier, messagerie, imprimer, site) sans valeur saisie.
+- **Contenu corrigé sur la page** : l'indemnité d'hébergement demande une attestation sur l'honneur que
+  l'interne paie son logement, et ne se verse pas à l'interne logé par une collectivité ou un hôpital,
+  aidé par une collectivité, ou logé gratuitement (D6153-10-1, 8°) ; le pli des collectivités le dit
+  aussi. La condition « logement à titre onéreux » de l'article des frais pros (signalée en § 9.ja)
+  était donc juste.
+- Champs : le CHU et l'UFR se saisissent comme le modèle officiel les lit (« CHU de {ville} », « UFR de
+  {médecine de Lille} »).
+- Limites : les écrans de caf.fr n'ont pas pu être lus (anti-robot) ; le pas-à-pas suit service-public.fr.
+  Les pièces « souvent demandées par les CHU » ne sont pas dans les textes et le disent.
+
+### 9.jc Les aides de l'interne : relecture « dit-on des bêtises ? » (14 décembre 2026)
+
+Question du propriétaire : « T'es sûr que tout est parfait, à jour, complet, pertinent, intuitif, épuré
+et cohérent ? Qu'on dit pas de bêtises ? » Corrigé :
+
+- **Docteurs juniors** : le tableau des salaires et sa question ne parlaient que de la médecine générale.
+  La phase 3 existe dans presque toutes les spécialités : une ligne « Docteur junior (phase 3), médecine
+  générale comprise », 28 495,49 € brut par an (annexe XI) et la prime d'autonomie supervisée de 5 000 €
+  (6 000 € la seconde année de phase 3, arrêté du 11 février 2020) ; « En phase 3, la ligne du docteur
+  junior remplace celle de ton année ». L'« environ 28 500 € » calculé disparaît.
+- **Hébergement** : la case « L'hôpital te loge » retire l'indemnité de 300 € (établissement public,
+  D6153-10-1, 8°). `saufSi` devient une liste d'exclusions (une aide disparaît dès que l'une est réunie).
+- **« Tu y as droit » devient « Ce que tu peux toucher »** : la prime d'activité et l'APL y figurent comme
+  possibles, pas comme dues.
+- **CAF** : « Si la CAF te reconnaît étudiant, avant 28 ans elle compte un forfait » (au conditionnel :
+  aucun texte ne dit que l'interne en DES est classé étudiant).
+- **Abonnement** : le décret demande « les justificatifs de transport » et un titre nominatif, pas un
+  justificatif de paiement (carte, lettre et pièces corrigées).
+- `AIDES_INTERNES_LAST_UPDATED_ISO` et `OUTILS_LAST_UPDATED_ISO` au 14 décembre 2026 (textes relus).
+- Vérifié dans Chromium : six combinaisons, totaux 84, 514, 56, 1 084, 458 et 84 €.
+
+### 9.jd Les aides de l'interne : un total en fourchette, qui compte tout (14 décembre 2026)
+
+Remarque du propriétaire : « ça additionne pas tout ; ou alors faut mettre des fourchettes ». Le total
+ne comptait que les aides à montant fixe : cocher l'abonnement, le vélo ou les gardes ne le changeait pas.
+
+- **Fourchette mensuelle** (`src/lib/aides-internes/total.ts`, `estAffichee` et `calculer`) : montants
+  fixes, plus l'abonnement (0 à 104 €, le plafond), le forfait mobilités durables (100 à 300 € par an,
+  8 à 25 € par mois), les gardes en plus (256,86 € × le nombre coché). « 84 à 213 € », « au moins
+  1 111 € » avec « 4 gardes ou plus ». Sous le total : « Et peut-être la CAF (APL, prime d'activité) :
+  seule ta demande le dira » quand une de ces aides est affichée.
+- **« Combien de gardes en plus, par mois ? »** (1, 2, 3, 4 ou plus) sous la case des gardes, affichée
+  quand elle est cochée (`:has()`).
+- **Le total passe dans un îlot** (`src/components/aides-internes/TotalAides.tsx`, `client:visible`,
+  rendu deux fois : la carte et la barre du téléphone) qui lit les cases ; les compteurs CSS (et leur
+  écriture des milliers par `mod()`) sont retirés, `reglesDuQuestionnaire` ne pose plus que l'affichage
+  des cartes. Le total est maintenant lu par les lecteurs d'écran (`aria-live`), ce qui levait la limite
+  connue. Données : `fourchette`, `parGarde`, `caf` dans `AIDES`.
+- Essais : `test/total.test.ts` (5) ; Chromium et WebKit : 84, 92 à 213, 598, au moins 1 111, 458,
+  1 084 € ; au téléphone, 606 à 727 € avec abonnement, vélo et 2 gardes. Lighthouse local 100 / 100 /
+  100 / 100 (l'opacité d'attente posée avant l'hydratation baissait le contraste : retirée).
+
+### 9.je Prime de responsabilité en SASPAS : la correction de § 9.ja était fausse (14 décembre 2026)
+
+Trouvé pendant l'audit SEO de la page des aides : le CSP (D6153-10-1, 3°) prévoit la prime de
+responsabilité dans DEUX cas, l'interne de médecine générale en SASPAS (125 € brut par mois, arrêté du
+4 mars 2014, NOR AFSH1400794A, toujours le seul texte qui fixe ce montant) et l'interne de 4e et 5e année
+(annexe X). La ligne d'origine de l'article des frais pros (« SASPAS : 125 €/mois […] à partir de la 4e
+année ») mêlait les deux ; la « correction factuelle » de § 9.ja avait retiré le SASPAS.
+
+- `frais-pros-medecins-salaries-internes-2026` : « **Prime de responsabilité** : 125 €/mois brut en SASPAS
+  (médecine générale) ; à partir de la 4e année, 2 154,10 €/an brut (environ 180 €/mois), puis
+  4 273,93 €/an en 5e année. » (pas de nouvelle `updatedDate` : celle du 14 décembre 2026 tient).
+- L'image 15 du diaporama (« Prime de responsabilité SASPAS · Médecine générale en SASPAS · 4e année ·
+  125 € brut / mois ») est donc juste sur le montant ; seul « 4e année » y est faux. § 9.ja demandait de
+  la refaire pour le montant : ce n'est plus que pour « 4e année ».
+- Page des aides : case « C'est un SASPAS », carte « Prime de responsabilité en SASPAS » (125 € par mois,
+  comptée dans le total), pli de la FAQ, phrase sous le tableau des salaires. 12 aides dans la preuve de
+  `/outils`.
+
+### 9.jf Les aides de l'interne : trois corrections de l'audit SEO (14 décembre 2026)
+
+Audit SEO de la page (demandé par le propriétaire) ; il a validé « les 3 points SEO ».
+
+- **Titres** : `<title>` « Aides, primes et salaire de l'interne en médecine (2026) », l'année tirée de
+  `AIDES_INTERNES_LAST_UPDATED_ISO` (elle ne se périme pas sans la date de vérification) ; `<h1>`
+  « Aides, primes et salaire de l'interne : à quoi as-tu droit ? » ; `<h2>` « Salaire de l'interne en
+  médecine, année par année », « Demandes d'indemnité : tes modèles prêts à envoyer », « Primes et
+  indemnités de l'interne, une par une ». Image de partage : le nouveau `<h1>` (nouvelle adresse).
+- **Description** ramenée à 140 signes (elle en faisait 168, coupée par Google).
+- **Les 8 modèles dans le HTML** : l'îlot `DemandesAides.tsx` rend toutes les demandes (au build aussi),
+  seule la choisie s'affiche (`hidden`) ; les requêtes « modèle demande indemnité … interne » trouvent
+  leur texte. Champs partagés entre les demandes, comme avant.
+- Laissés au propriétaire (audit) : liens entrants depuis `/licence-remplacement`, `/guide`, l'accueil
+  et `/tarifs` ; relecture signée (« Relu par … », `reviewedBy`) ; ligne des gardes dans le tableau ;
+  salaire net ; mesure des requêtes à 4 semaines (Search Console).
+- Lighthouse local 99 / 100 / 100 / 100, CLS 0.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

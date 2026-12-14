@@ -5,9 +5,12 @@
  * outils/aides-internes/sources.md ; données : src/data/aidesInternes.ts).
  *
  * Un questionnaire en cases à cocher, sans JS : les règles qui affichent chaque aide se tirent des
- * données (`reglesDuQuestionnaire`, dans `<head>`), le total mensuel est un compteur CSS. Sans
- * `:has()`, toutes les aides s'affichent et le total est masqué. Puis une fiche dépliable par aide
- * (FAQPage, le texte qui porte la page), ce à quoi l'interne n'a pas droit, la fin.
+ * données (`reglesDuQuestionnaire`, dans `<head>`) ; le total, une fourchette mensuelle, est un petit
+ * îlot (`TotalAides.tsx`, carte et barre du téléphone) qui lit les cases. Sans `:has()`, toutes les
+ * aides s'affichent. Puis « Tes demandes, prêtes à
+ * envoyer », le seul îlot de la page (`DemandesAides.tsx`, `client:visible` ; conception :
+ * docs/superpowers/specs/2026-12-14-demandes-aides-internes-design.md), le salaire, une fiche
+ * dépliable par aide (FAQPage, le texte qui porte la page), ce à quoi l'interne n'a pas droit, la fin.
  *
  * Mesure : les cases sont sous `ph-no-capture` (rien de la situation de l'interne ne part) ;
  * `aides_internes_detail_<id>` (lien de la carte vers sa fiche), `aides_internes_source_<id>`,
@@ -22,14 +25,24 @@ import Footer from '@/components/Footer.astro';
 import '@/styles/aides-internes.css';
 import { APP_URL, SITE_URL } from '@/lib/site';
 import { dateLongue } from '@/lib/licence-conseils';
+import DemandesAides from '@/components/aides-internes/DemandesAides';
+import TotalAides from '@/components/aides-internes/TotalAides';
+import { DEMANDES, demandeDeLAide } from '@/lib/aides-internes/demandes';
 import { AIDES, AIDES_INTERNES_LAST_UPDATED_ISO, AUTRES_AIDES, GROUPES, NON_AIDES, SALAIRE, euros, fr, reglesDuQuestionnaire } from '@/data/aidesInternes';
 
 const path = '/outils/aides-internes';
-const title = 'Aides, primes et salaire de l’interne en médecine';
+/* L'année du titre est celle de la dernière vérification des montants : elle ne se périme pas sans que
+   la date de vérification, affichée sur la page, ne le fasse aussi. */
+const title = `Aides, primes et salaire de l’interne en médecine (${AIDES_INTERNES_LAST_UPDATED_ISO.slice(0, 4)})`;
 const description = fr(
-  'Hébergement, transport, gardes, APL, CESP, et le salaire année par année : coche ta situation et vois les aides d’interne auxquelles tu as droit, et à qui les demander.',
+  'Salaire, primes, hébergement, transport, gardes, APL : coche ta situation, vois ce que tu peux toucher et envoie ta demande, prête à signer.',
 );
 const verifie = dateLongue(AIDES_INTERNES_LAST_UPDATED_ISO);
+
+/* Chaque demande part d'une aide de la page (le lien de sa carte) : sinon, elle ne se trouverait pas. */
+for (const d of DEMANDES) for (const id of d.aides) {
+  if (!AIDES.some((a) => a.id === id)) throw new Error(`/outils/aides-internes : la demande « ${d.id} » cite l'aide inconnue « ${id} »`);
+}
 
 /* Les plis : une aide ou une non-aide par pli ; le schéma dit exactement le texte du pli. */
 const plis = (liste: { id: string; question: string; reponse: string; source: { texte: string; url: string } }[]) =>
@@ -54,7 +67,7 @@ const pliSalaire = {
   id: 'salaire',
   question: fr('Combien gagne un interne en médecine ?'),
   reponse: fr(
-    `${a1} brut par an en 1re année, soit environ ${euros(SALAIRE.annees[0].annuel / 12)} par mois, ${a2} en 2e année, ${a3} en 3e, ${a4} en 4e et ${a5} en 5e année. Les quatre premiers semestres, s’y ajoute une indemnité de sujétions de ${euros(SALAIRE.sujetion)} brut par mois ; en 4e et 5e année, une prime de responsabilité de ${euros(SALAIRE.responsabilite['4e année'])} et ${euros(SALAIRE.responsabilite['5e année'])} brut par an. Le docteur junior de médecine générale touche ${euros(SALAIRE.docteurJuniorMG.mensuel, 0)} brut par mois et une prime d’autonomie supervisée de ${euros(SALAIRE.docteurJuniorMG.primeAutonomie, 0)} brut par an. Les gardes et les aides de cette page viennent en plus.`,
+    `${a1} brut par an en 1re année, soit environ ${euros(SALAIRE.annees[0].annuel / 12)} par mois, ${a2} en 2e année, ${a3} en 3e, ${a4} en 4e et ${a5} en 5e année. Les quatre premiers semestres, s’y ajoute une indemnité de sujétions de ${euros(SALAIRE.sujetion)} brut par mois ; en 4e et 5e année, une prime de responsabilité de ${euros(SALAIRE.responsabilite['4e année'])} et ${euros(SALAIRE.responsabilite['5e année'])} brut par an. En phase 3, le docteur junior, de médecine générale comme des autres spécialités, touche ${euros(SALAIRE.docteurJunior.annuel)} brut par an et une prime d’autonomie supervisée de ${euros(SALAIRE.docteurJunior.primeAutonomie, 0)} brut par an (${euros(SALAIRE.docteurJunior.primeAutonomie2, 0)} la seconde année de phase 3). Les gardes et les aides de cette page viennent en plus.`,
   ),
   source: { texte: fr(SALAIRE.source.texte), url: SALAIRE.source.url },
 };
@@ -119,7 +132,7 @@ const plus =
         </nav>
         <div class="ai-intro">
           <p class="ai-pastille">Montants vérifiés le {verifie}</p>
-          <h1 class="aff">{fr('Tes aides d’interne : à quoi as-tu droit ?')}</h1>
+          <h1 class="aff">{fr('Aides, primes et salaire de l’interne : à quoi as-tu droit ?')}</h1>
           <p class="lead">
             {fr('Coche ce qui te ressemble ce semestre, laisse vide le reste. La liste de tes aides se fait sous tes yeux : le montant, à qui la demander et le piège à éviter.')}
           </p>
@@ -131,28 +144,38 @@ const plus =
               <fieldset class="ai-groupe">
                 <legend class="ai-groupe-t">{g.titre}</legend>
                 {g.questions.map((q) => (
-                  <label class="ai-q" for={`q-${q.id}`}>
-                    <input type="checkbox" id={`q-${q.id}`} />
-                    <span class="ai-case" aria-hidden="true"></span>
-                    <span class="ai-q-txt">
-                      <span class="ai-q-t">{fr(q.libelle)}</span>
-                      {q.aide && <span class="ai-q-p">{fr(q.aide)}</span>}
-                    </span>
-                  </label>
+                  <>
+                    <label class="ai-q" for={`q-${q.id}`}>
+                      <input type="checkbox" id={`q-${q.id}`} />
+                      <span class="ai-case" aria-hidden="true"></span>
+                      <span class="ai-q-txt">
+                        <span class="ai-q-t">{fr(q.libelle)}</span>
+                        {q.aide && <span class="ai-q-p">{fr(q.aide)}</span>}
+                      </span>
+                    </label>
+                    {q.id === 'gardes' && (
+                      <fieldset class="ai-gardes-n">
+                        <legend>Combien de gardes en plus, par mois ?</legend>
+                        {['1', '2', '3', '4'].map((n) => (
+                          <label class="ai-gn">
+                            <input type="radio" name="gardes-n" value={n} checked={n === '1'} />
+                            <span>{n === '4' ? '4 ou plus' : n}</span>
+                          </label>
+                        ))}
+                      </fieldset>
+                    )}
+                  </>
                 ))}
               </fieldset>
             ))}
             {/* Au téléphone, le résultat est sous les questions : cette barre suit les cases et dit
                 le total au fil des réponses (masquée sans :has() et à partir de 900 px). */}
-            <p class="ai-recap" aria-hidden="true">
-              <span class="ai-recap-n"></span>
-              <span class="ai-recap-p">brut par mois</span>
-              <a href="#ai-res-t" class="ai-recap-lien" tabindex="-1" data-ph="aides_internes_recap">Voir mes aides <span class="ai-recap-c"></span></a>
-            </p>
+            <TotalAides forme="barre" client:visible />
           </div>
 
           <section class="ai-res" aria-labelledby="ai-res-t">
-            <h2 id="ai-res-t" class="ai-res-t">Tu y as droit</h2>
+            <h2 id="ai-res-t" class="ai-res-t">Ce que tu peux toucher</h2>
+            <TotalAides forme="carte" client:visible />
             <ul class="ai-liste" role="list">
               {AIDES.map((a) => (
                 <li class="ai-aide" data-aide={a.id}>
@@ -162,24 +185,35 @@ const plus =
                   </p>
                   <p class="ai-aide-p">{fr(a.demarche)}</p>
                   {a.piege && <p class="ai-aide-piege"><strong>Le piège.</strong> {fr(a.piege)}</p>}
-                  <a href={`#aide-${a.id}`} class="ai-aide-lien" data-ph={`aides_internes_detail_${a.id}`}>Le détail et la source</a>
+                  <p class="ai-aide-liens">
+                    {demandeDeLAide(a.id) && (
+                      <a href={`#demande-${demandeDeLAide(a.id)!.id}`} class="ai-aide-dem" data-ph={`aides_internes_preparer_${a.id}`}>Préparer ma demande</a>
+                    )}
+                    <a href={`#aide-${a.id}`} class="ai-aide-lien" data-ph={`aides_internes_detail_${a.id}`}>Le détail et la source</a>
+                  </p>
                 </li>
               ))}
             </ul>
-            <p class="ai-total" aria-hidden="true">
-              <span class="ai-total-n"></span>
-              <span class="ai-total-p">{fr('brut par mois au moins, en plus de ton salaire. Le reste dépend de ton abonnement, de tes gardes et de la CAF.')}</span>
-            </p>
           </section>
         </div>
       </div>
     </section>
 
-    <section class="band da-bloc" aria-labelledby="salaire">
+    <section class="band ai-demandes da-bloc" aria-labelledby="demandes">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 id="demandes">{fr('Demandes d’indemnité : tes modèles prêts à envoyer')}</h2>
+          <p class="lead">{fr('Choisis ta demande, remplis ce qui manque : le texte se complète tout seul. Copie-le, ouvre-le dans ta messagerie ou imprime-le pour le signer, avec la liste des pièces à joindre.')}</p>
+        </div>
+        <DemandesAides client:visible />
+      </div>
+    </section>
+
+    <section class="band ai-ciel da-bloc" aria-labelledby="salaire">
       <div class="wrap ai-deux">
         <div class="band-head">
-          <h2 id="salaire">Ton salaire d’interne, année par année</h2>
-          <p class="lead">{fr('Le brut fixé par l’arrêté des émoluments, avant cotisations, sans les gardes ni les aides.')}</p>
+          <h2 id="salaire">{fr('Salaire de l’interne en médecine, année par année')}</h2>
+          <p class="lead">{fr('Le brut fixé par l’arrêté des émoluments, avant cotisations, sans les gardes ni les aides. En phase 3, la ligne du docteur junior remplace celle de ton année. En SASPAS, une prime de responsabilité de 125 € brut par mois s’y ajoute.')}</p>
         </div>
         <div>
           <div class="ai-table">
@@ -197,9 +231,9 @@ const plus =
                   </tr>
                 ))}
                 <tr>
-                  <th scope="row">Docteur junior de médecine générale</th>
-                  <td>environ {euros(SALAIRE.docteurJuniorMG.mensuel * 12, 0)}</td>
-                  <td>{euros(SALAIRE.docteurJuniorMG.mensuel, 0)}<span class="ai-plus">+ {euros(SALAIRE.docteurJuniorMG.primeAutonomie, 0)} de prime par an</span></td>
+                  <th scope="row">Docteur junior (phase 3), médecine générale comprise</th>
+                  <td>{euros(SALAIRE.docteurJunior.annuel)}</td>
+                  <td>{euros(SALAIRE.docteurJunior.annuel / 12)}<span class="ai-plus">+ {euros(SALAIRE.docteurJunior.primeAutonomie, 0)} de prime par an ({euros(SALAIRE.docteurJunior.primeAutonomie2, 0)} la 2e année)</span></td>
                 </tr>
               </tbody>
             </table>
@@ -220,10 +254,10 @@ const plus =
       </div>
     </section>
 
-    <section class="band ai-ciel da-bloc" aria-labelledby="detail">
+    <section class="band da-bloc" aria-labelledby="detail">
       <div class="wrap ai-deux">
         <div class="band-head">
-          <h2 id="detail">Chaque aide, en détail</h2>
+          <h2 id="detail">{fr('Primes et indemnités de l’interne, une par une')}</h2>
           <p class="lead">{fr('Ce que dit le texte, le montant et la condition. Chaque fiche donne sa source.')}</p>
         </div>
         <div class="ai-faq">
@@ -243,7 +277,7 @@ const plus =
       </div>
     </section>
 
-    <section class="band da-bloc" aria-labelledby="pas-droit">
+    <section class="band ai-ciel da-bloc" aria-labelledby="pas-droit">
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="pas-droit">{fr('Ce à quoi tu n’as pas droit')}</h2>
@@ -266,7 +300,7 @@ const plus =
       </div>
     </section>
 
-    <section class="band ai-ciel ai-fin da-bloc" aria-labelledby="ensuite">
+    <section class="band ai-fin da-bloc" aria-labelledby="ensuite">
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="ensuite">Pour aller plus loin</h2>
