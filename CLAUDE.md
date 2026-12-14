@@ -147,7 +147,8 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   44 px remplace celle du contenu). Page en cours : `aria-current="page"` sur le lien de
   la page exacte, et couleur de marque, soulignée en contrastes forcés ; le bouton
   « Outils gratuits » prend `is-current` sur les pages de sa liste et leurs sous-pages,
-  tirées de `outilsItems` (un outil qui quitte la liste ne le colore plus), le lien
+  tirées de `outilsItems` (un outil qui quitte la liste ne le colore plus, sauf sous /outils, que
+  « Tous les outils » couvre), le lien
   « Blog » sur les articles et les pages de thème. Pied : la marque, trois colonnes
   (« Produit » : Comment ça marche, Pour qui, Tarifs, FAQ, Comparatif des logiciels ;
   « Outils gratuits », du même mot que la liste : Simulateur Super-Net, Guide des
@@ -572,6 +573,16 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   comparer ; l'en-tête et le pied s'y ajouteront pour le menu) et `--renommes` (une feuille dont
   seule l'empreinte du nom change). Le script retire un bloc en entier : son contenu se vérifie
   ailleurs (« 4 unvicies » pour le fil).
+  Mises en ligne programmées (§ 9.iy, tâche 8 ; accord du propriétaire du 13 décembre 2026) :
+  une session de ce projet se lance le jour dit, vérifie que le code du plan 3 est sur `main`
+  (sinon elle s'arrête et prévient le propriétaire), ajoute sur une branche une ligne datée à
+  `docs/cotations/journal.md` (le journal du chantier ; on n'y fait qu'ajouter), lance build et
+  `verify-site.mjs`, ouvre la pull request, la fusionne après l'aperçu Vercel, vérifie la
+  production et rend compte. Le 20 décembre 2026, 09:07 heure de Paris : « Cotations : mise en
+  ligne du 20 décembre (fils d'Ariane) ». Le 6 janvier 2027, 09:17 : la tâche existante du
+  « bilan à 30 jours » fait d'abord le bilan du simulateur ; si le repli de § 9.il se
+  déclenche, rien ne part et le propriétaire tranche ; sinon « Cotations : mise en ligne du
+  6 janvier (menu) ».
 - **Contrôle « 4 novodecies »** (`verify-site.mjs`, messages « outils : … ») : il échoue si
   /outils manque au sitemap ; si un élément `data-etat="en-ligne"` (lignes et carte du
   simulateur) n'a pas exactement un lien, vers une page du sitemap ; si une ligne
@@ -593,7 +604,10 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   la main (voir « Un seul en-tête, un seul pied ») ; le contrôle tient la liste de l'en-tête
   alignée sur la page. Un outil mis en ligne : son entrée du registre et son icône,
   `OUTILS_LAST_UPDATED_ISO`, puis, s'il entre dans la liste ou le pied, `Header.astro` ou
-  `Footer.astro`, `MESURE_ENTETE_PIED` et la mesure aux sept largeurs. Se relisent aussi,
+  `Footer.astro`, la mesure de `verify-site.mjs` et la mesure aux sept largeurs. La mesure :
+  `MESURE_ENTETE_PIED_AVANT` est la liste de base ; une entrée datée va dans sa propre table
+  d'insertion ou de retrait (`MESURE_COTATIONS`, `HORS_TIROIR`), sous sa date ;
+  `MESURE_ENTETE_PIED`, qui en dérive, ne se modifie jamais à la main. Se relisent aussi,
   parce qu'ils nomment les outils à la main : l'explication de « Tous les outils » (« La
   calculette fiscale, et ceux qui arrivent » : ce que la liste ne montre pas) ; le `title`,
   la description et le chapô de /outils ; la deuxième réponse de sa FAQ (les outils qui

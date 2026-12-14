@@ -18720,7 +18720,46 @@ plus haut, retenue ; les autres sont écartées).
 - Preuves (`scripts/comparer-builds.mjs`) : build du 14 décembre identique à celui d'avant la décision
   (1 483 fichiers) ; build forcé au 6 janvier contre le même témoin (`MENU_COTATIONS_LE` reporté à 2099) : 122 pages,
   seuls l'en-tête et le pied changent ; l'en-tête 25 → 26 liens (+ Cotations dans la liste et le tiroir, − la
-  licence du tiroir), le pied 23 → 24 (+ Cotations) ; les autres liens dans le même ordre.
+  licence du tiroir), le pied 23 → 24 (+ Cotations) ; les autres liens dans le même ordre. Ce que la comparaison
+  des liens ne montre pas : à partir de la date, sur le moyeu `/outils/cotations`, les entrées « Cotations » de la
+  liste et du tiroir portent `aria-current="page"` ; le bouton « Outils gratuits » y était déjà `is-current`, par
+  « Tous les outils » (/outils et ses sous-pages).
+
+#### 9.iy, tâche 8 : les mises en ligne programmées (14 décembre 2026)
+
+Le site ne change qu'à sa construction (tâches 6 et 7, « Changements datés » de CLAUDE.md) : deux sessions
+programmées de ce projet lancent les deux mises en ligne datées. Le propriétaire a donné son accord à ces mises en
+ligne datées le 13 décembre 2026. Toutes deux exigent que la pull request du plan 3 soit fusionnée sur `main`
+d'abord ; sinon, elles s'arrêtent et le disent au propriétaire, sans rien changer.
+
+**Le journal** : `docs/cotations/journal.md`, créé le 14 décembre 2026 (titre et une première ligne). Une session
+programmée n'y fait qu'ajouter une ligne datée, sur sa branche : c'est le changement d'une ligne qui déclenche la
+construction du jour (la date de construction, UTC, est alors atteinte : lancer après 01:00, heure de Paris).
+
+**Le 20 décembre 2026, 09:07 heure de Paris : les fils d'Ariane** (tâche 6).
+1. Vérifier que le code du plan 3 est sur `main` (`src/lib/fil-des-outils.ts`, `FIL_DES_OUTILS_LE = '2026-12-20'`) ;
+   sinon, s'arrêter et prévenir le propriétaire.
+2. Sur une branche, ajouter au journal une ligne datée du jour (« 2026-12-20 : mise en ligne des fils d'Ariane des
+   outils ») ; créer le fichier s'il manque.
+3. `npm run build` puis `node scripts/verify-site.mjs` (« Date du build : 2026-12-20 », « Fils des outils : 41 pages
+   … Accueil › Outils gratuits › outil »).
+4. Pull request « Cotations : mise en ligne du 20 décembre (fils d'Ariane) » ; la fusionner après l'aperçu Vercel.
+5. En production : position 2 du `BreadcrumbList` = « Outils gratuits » → `https://www.hippodoc.fr/outils` sur les
+   pages des outils (simulateur, guide des déclarations et ses pages, calculette, licence et ses fiches, guide) ;
+   aucune autre page changée (comparaison avec le build de la veille, `scripts/comparer-builds.mjs --sans=fil`).
+6. Rendre compte au propriétaire.
+
+**Le 6 janvier 2027, 09:17 heure de Paris : le menu** (tâche 7), par la tâche programmée existante du « bilan à
+30 jours ».
+1. D'abord le bilan du simulateur (§ 9.il, CLAUDE.md « Un seul en-tête, un seul pied ») : si le repli se déclenche,
+   rien ne part ; le propriétaire tranche (et `MENU_COTATIONS_LE` se repousse d'une ligne s'il le décide).
+2. Sinon, comme le 20 décembre : `main` vérifié (`src/lib/menu-outils.ts`, `MENU_COTATIONS_LE = '2027-01-06'`), une
+   ligne au journal (« 2027-01-06 : mise en ligne du menu »), build et `verify-site.mjs` (« cotations dans le menu »),
+   pull request « Cotations : mise en ligne du 6 janvier (menu) », fusion après l'aperçu Vercel.
+3. En production : « Cotations » avant « Tous les outils » dans la liste de l'ordinateur et dans le tiroir ;
+   « Licence de remplacement » hors du tiroir (toujours dans la liste de l'ordinateur) ; sept liens dans la colonne
+   « Outils gratuits » du pied ; seuls l'en-tête et le pied changent (`--sans=entete,pied`).
+4. Rendre compte au propriétaire.
 
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 

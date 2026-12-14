@@ -2157,7 +2157,10 @@ const ADRESSES_DES_OUTILS = [];
       if (MENU_COTATIONS && !liensMenu.includes('/licence-remplacement')) fail('outils : la licence a quitté la liste « Outils gratuits » de l\'ordinateur : elle ne quitte que le tiroir (§ 9.iy, tâche 7)');
       const fiche = [...cheminsSitemap].find((c) => c.startsWith('/licence-remplacement/'));
       const hf = fiche ? readFileSync(resolve(dist, fiche.slice(1), 'index.html'), 'utf8') : '';
-      if (fiche && !/<button\b[^>]*\sclass="hd-res-btn is-current"[^>]*\sdata-ph="landing_nav_outils"/.test(hf)) fail(`outils : sur ${fiche}, le bouton « Outils gratuits » n'a pas is-current (la licence est dans la liste)`);
+      // Le bouton par son data-ph, puis la classe par jeton : ni l'ordre des attributs ni d'autres classes n'y changent rien.
+      const bouton = [...hf.matchAll(/<button\b[^>]*>/g)].map((m) => m[0]).find((b) => /\sdata-ph="landing_nav_outils"/.test(b)) ?? '';
+      const classes = (bouton.match(/\sclass="([^"]*)"/)?.[1] ?? '').split(/\s+/);
+      if (fiche && !classes.includes('is-current')) fail(`outils : sur ${fiche}, le bouton « Outils gratuits » n'a pas is-current (la licence est dans la liste)`);
     }
     // La colonne « Outils gratuits » du pied : mêmes outils, mêmes noms (le libellé peut les prolonger).
     const debutColonne = html.search(/<h3\b[^>]*>\s*Outils gratuits\s*<\/h3>/i);

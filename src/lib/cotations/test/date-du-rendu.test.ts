@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DATE_DU_RENDU, dateDuBuild, dateDuBuildDansLeHtml, dateDuRendu, depuis, estDateIso } from '../../date-du-rendu.ts';
 import { existsSync, readFileSync } from 'node:fs';
-import { DATE_DU_RENDU as DATE_DES_COTATIONS } from '../publication.ts';
+import { cotationsIndexees, DATE_DU_RENDU as DATE_DES_COTATIONS } from '../publication.ts';
 import { elementsDuFil, FIL_DES_OUTILS_LE, filParLesOutils, MAILLON_OUTILS } from '../../fil-des-outils.ts';
 
 const MIDI = new Date('2026-12-14T12:00:00Z');
@@ -134,6 +134,7 @@ test('menu : « Cotations » le 6 janvier 2027, et seulement si les cotations so
   assert.equal(menuAvecCotations('2027-01-06', true), true, 'le jour même');
   assert.equal(menuAvecCotations('2027-03-01', true), true);
   assert.equal(menuAvecCotations('2027-01-06', false), false, 'garde des cotations fermée : pas de lien vers une page absente');
-  assert.equal(menuAvecCotations('2027-01-06'), true, 'le dépôt : cotations publiées depuis le 13 décembre 2026');
+  // Le dépôt, sans l'environnement du moment (COTATIONS_APERCU, VERCEL_ENV…) : un environnement vide.
+  assert.equal(menuAvecCotations('2027-01-06', cotationsIndexees({}, undefined, { aujourdhui: '2027-01-06' })), true, 'le dépôt : cotations publiées depuis le 13 décembre 2026');
   assert.equal(MENU_AVEC_COTATIONS, menuAvecCotations(DATE_DU_RENDU));
 });
