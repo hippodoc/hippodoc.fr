@@ -14,9 +14,9 @@
  *   d'effet) avec la condition de chaque code (src/data/cotations/moyeu.ts, chacune avec ses relevés :
  *   la construction s'arrête si l'un manque, `refusDuMoyeu`). Une ancre par ligne (`#code-g`). Un pli
  *   (`<details>`) par groupe, fermé au téléphone, montré ouvert à partir de 640 px (plan 3, tâche 1).
- * - Une feuille ciel : la ligne « Base vérifiée le … » (`verifieLe`) et, dessous, l'historique dans un pli
- *   fermé (« Voir l'historique » : les changements qui touchent la facturation ; retouche du 14 décembre 2026),
- *   puis « Comment on vérifie » (rang des sources, dates, ce qui n'est pas couvert,
+ * - Une feuille ciel, une colonne : « Comment on vérifie », dont la ligne « Base vérifiée le … » (`verifieLe`) a
+ *   dessous l'historique dans un pli fermé (« Voir l'historique » : les changements qui touchent la facturation ;
+ *   retouche du 14 décembre 2026) (rang des sources, dates, ce qui n'est pas couvert,
  *   « Relu par » seulement après la validation des cas courants).
  * - Une feuille sable : les questions (gabarit `.qa`, = FAQPage, contrôle « 4 septies »).
  * Aucun bouton jaune. JSON-LD : WebApplication (offre gratuite, sans note), BreadcrumbList, FAQPage ;
@@ -245,9 +245,15 @@ const faqSchema = {
     </section>
 
     <section class="band air co-ciel da-bloc">
-      <div class="wrap co-deux">
+      <div class="wrap">
         <div class="co-encart">
-          <p id="changements" class="co-verifiee">{TEXTES.baseVerifiee(dateEnClair(base.verifieLe))}</p>
+          <h2 id="verification">{TEXTES.verificationTitre}</h2>
+          <p>{TEXTES.verificationChapo(Object.keys(releves).length)}</p>
+          <h3>{TEXTES.rangsTitre}</h3>
+          <ol class="co-rangs" role="list">
+            {TEXTES.rangs.map((r, i) => <li><span class="co-rang">{i + 1}</span> {r}</li>)}
+          </ol>
+          <p id="changements">{TEXTES.dates(dateEnClair(base.verifieLe), dateEnClair(dernierControle?.journalOfficielJusquAu ?? base.verifieLe))}</p>
           <details class="co-historique">
             <summary data-ph="cotations_historique">{TEXTES.historique}<svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg></summary>
             <ol class="co-journal" role="list">
@@ -259,15 +265,6 @@ const faqSchema = {
               ))}
             </ol>
           </details>
-        </div>
-        <div class="co-encart">
-          <h2 id="verification">{TEXTES.verificationTitre}</h2>
-          <p>{TEXTES.verificationChapo(Object.keys(releves).length)}</p>
-          <h3>{TEXTES.rangsTitre}</h3>
-          <ol class="co-rangs" role="list">
-            {TEXTES.rangs.map((r, i) => <li><span class="co-rang">{i + 1}</span> {r}</li>)}
-          </ol>
-          <p>{TEXTES.dates(dateEnClair(base.verifieLe), dateEnClair(dernierControle?.journalOfficielJusquAu ?? base.verifieLe))}</p>
           <h3>{TEXTES.nonCouvertTitre}</h3>
           <ul class="co-hors" role="list">
             {TEXTES.nonCouvert.map((t) => <li>{t}</li>)}

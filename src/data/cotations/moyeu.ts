@@ -9,7 +9,7 @@
  *   refuse de se construire si un code de la base manque ici, si un code d'ici n'est pas dans la base, ou
  *   si un relevé cité n'existe pas (`refusDuMoyeu`, src/lib/cotations/moyeu.ts) ; les essais
  *   (src/lib/cotations/test/moyeu.test.ts) refusent aussi les mots interdits de l'assembleur.
- * - `CHANGEMENTS` : l'historique (« Voir l'historique », sous la ligne « Base vérifiée le … »), les seuls changements
+ * - `CHANGEMENTS` : l'historique (« Voir l'historique », sous la ligne « Base vérifiée le … » de « Comment on vérifie »), les seuls changements
  *   qui touchent la facturation (un tarif, une règle, un code), datés, écrits à la main
  *   (avec leurs relevés) ; la page y ajoute les contrôles du journal `outils/cotations/sources/controles.json`
  *   à `baseAJour: true`.
@@ -241,8 +241,6 @@ export const TEXTES = {
   depuis: (date: string) => `depuis le ${date}`,
   prevu: (montant: string, date: string) => `prévu\u00a0: ${montant} au ${date}`,
   suivant: (montant: string, date: string) => `${montant} à partir du ${date}`,
-  /** La ligne en tête de la feuille (retouche du 14 décembre 2026) : `verifieLe` en clair, jamais l'horloge. */
-  baseVerifiee: (verifieLe: string) => typographier(`Base vérifiée le ${verifieLe} sur le Journal officiel, la NGAP et la CCAM`),
   historique: 'Voir l’historique',
   verificationTitre: 'Comment on vérifie',
   verificationChapo: (n: number) =>
@@ -258,7 +256,7 @@ export const TEXTES = {
   ].map(typographier),
   /** `verifieLe` et `jusquAu` en clair. */
   dates: (verifieLe: string, jusquAu: string) =>
-    typographier(`Base vérifiée le ${verifieLe}. Le Journal officiel est relu chaque mois ; dernier contrôle : textes parus jusqu’au ${jusquAu}.`),
+    typographier(`Base vérifiée le ${verifieLe} sur le Journal officiel, la NGAP et la CCAM. Le Journal officiel est relu chaque mois ; dernier contrôle : textes parus jusqu’au ${jusquAu}.`),
   nonCouvertTitre: 'Ce que l’outil ne couvre pas',
   nonCouvert: [
     'Les départements et régions d’outre-mer.',

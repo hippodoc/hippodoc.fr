@@ -18798,8 +18798,8 @@ cause : une condition à remplir avant la mise en ligne ne tient que si la date 
 Demande du propriétaire (la feuille se lisait comme un journal de développement : « Six codes ajoutés », « Première
 version », « Journal officiel relu : rien de nouveau »). Sur le moyeu `/outils/cotations`, feuille ciel :
 - **Contenu modifié** : le titre « Ce qui a changé » devient une ligne, « Base vérifiée le <date> sur le Journal
-  officiel, la NGAP et la CCAM » (`TEXTES.baseVerifiee`, date = `verifieLe` de la base en clair par `dateEnClair`,
-  jamais l'horloge ; `id="changements"` gardé) ;
+  officiel, la NGAP et la CCAM » (date = `verifieLe` de la base en clair par `dateEnClair`, jamais l'horloge ;
+  `id="changements"` gardé ; fondue dans « Comment on vérifie » à la ronde 1, plus bas) ;
 - l'historique passe dessous, dans un `<details>` natif fermé, « Voir l'historique » (texte nouveau ;
   `data-ph="cotations_historique"`, nouvelle série) ; son texte reste dans le HTML ; ce n'est plus une section à
   titre ; il est hors de l'élément des plis de la FAQ (`.co-faq`, contrôle « 4 septies » : passe) ;
@@ -18821,6 +18821,17 @@ dans Chromium (chargement, défilement, ouverture et fermeture) ; WebKitGTK 2.52
 au chargement, rien ne se chevauche ni ne déborde, police chargée (WebKit n'a pas l'API des décalages de mise en
 page) ; `npm run test:cotations`, build et `verify-site.mjs`. Captures avant et après, à 390 et 1 280 px (historique
 fermé et ouvert) : `docs/cotations/apercu/ce-qui-a-change-*.png`.
+
+**Ronde 1** (même jour, après les captures) : à 1 280 px, la colonne de gauche ne portait plus que deux lignes à côté
+d'un « Comment on vérifie » haut (un grand vide dessous), et « Base vérifiée le 14 décembre 2026 » s'y lisait deux
+fois. La colonne de gauche est retirée : la feuille ciel n'a plus qu'une colonne, « Comment on vérifie », à 44rem (la
+largeur du chapô du tableau). **Contenu modifié** : sa phrase « Base vérifiée le <date>. Le Journal officiel est relu
+chaque mois ; dernier contrôle : … » devient « Base vérifiée le <date> sur le Journal officiel, la NGAP et la CCAM. Le
+Journal officiel est relu chaque mois ; dernier contrôle : textes parus jusqu’au <date>. » (mêmes sources : `verifieLe`
+et le dernier contrôle du journal), avec `id="changements"` ; le pli « Voir l'historique » (même `data-ph`, même
+contenu) est juste dessous, toujours hors des plis de la FAQ. Mesuré de nouveau : CLS 0 de 320 à 1 440 px (Chromium),
+loupe 0 écart (pli fermé et ouvert), WebKitGTK stable, sans chevauchement ni débordement ; seules les pages des
+cotations changent contre `69d3620` ; captures « après » refaites.
 
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
