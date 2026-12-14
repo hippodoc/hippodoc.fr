@@ -109,6 +109,18 @@ test('dateDuBuild : la date du build d’abord, l’horloge sans moyeu, la varia
   assert.deepEqual(dateDuBuild(ilot('2026-12-14'), { DATE_DU_RENDU: '2026-12-20', VERCEL_ENV: 'production' }, '2026-12-14').refus, [], 'ignorée en production');
 });
 
+test('dateDuBuild : un moyeu construit sans date arrête le contrôle, jamais l’horloge à sa place', () => {
+  const sansDate = [
+    '<astro-island props="{&quot;dateDuRendu&quot;:[0,null]}"></astro-island>',
+    '<astro-island props="{&quot;pageActe&quot;:[0,false]}"></astro-island>',
+    '<main>moyeu</main>',
+    '',
+  ];
+  for (const html of sansDate) {
+    assert.throws(() => dateDuBuild(html, {}, '2026-12-20'), /ne porte pas sa date de construction/, html);
+  }
+});
+
 test('le moyeu construit porte sa date (si dist/ est là)', { skip: !existsSync('dist/outils/cotations/index.html') }, () => {
   assert.ok(estDateIso(dateDuBuildDansLeHtml(readFileSync('dist/outils/cotations/index.html', 'utf8'))));
 });

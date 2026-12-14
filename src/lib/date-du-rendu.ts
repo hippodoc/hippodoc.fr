@@ -76,11 +76,17 @@ export function dateDuBuildDansLeHtml(html: string): string | null {
 
 /**
  * La date de construction pour `verify-site.mjs` : celle de la page construite (`html` du moyeu, `null` s'il
- * n'est pas construit), sinon `horloge` (`DATE_DU_RENDU`). `refus` : la variable `DATE_DU_RENDU` est posée (hors
+ * n'est pas construit), sinon `horloge` (`DATE_DU_RENDU`). Un moyeu construit qui ne porte pas de date arrête
+ * le contrôle (jamais l'horloge à sa place). `refus` : la variable `DATE_DU_RENDU` est posée (hors
  * production) et ne dit pas la date du build (le contrôle vérifierait un autre jour que celui construit).
  */
 export function dateDuBuild(html: string | null, env: Record<string, string | undefined> = process.env, horloge: string = DATE_DU_RENDU): { date: string; source: 'build' | 'horloge'; refus: string[] } {
   const lue = html === null ? null : dateDuBuildDansLeHtml(html);
+  // Le moyeu est construit mais ne dit pas sa date (`[0,null]`, propriété absente ou renommée) : jamais
+  // l'horloge du contrôle à sa place, qui vérifierait peut-être un autre jour que celui construit.
+  if (html !== null && lue === null) {
+    throw new Error("dateDuRendu : dist/outils/cotations/index.html est construit mais ne porte pas sa date de construction (propriété dateDuRendu de l'îlot, \"AAAA-MM-JJ\") : verify-site ne peut pas savoir de quel jour est le build");
+  }
   const date = lue ?? horloge;
   const forcee = env.DATE_DU_RENDU;
   const refus = lue !== null && forcee !== undefined && forcee !== '' && env.VERCEL_ENV !== 'production' && forcee !== lue
