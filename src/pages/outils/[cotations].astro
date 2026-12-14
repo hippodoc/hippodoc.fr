@@ -49,6 +49,9 @@ import { CHANGEMENTS, FAQ_MOYEU, PAGES_D_ACTES, RELU_PAR, TABLEAU, TEXTES, UNITE
 import { anneeDesDonnees, dateCommune, journalDesChangements, lignesDuTableau, refusDuMoyeu, relecteur, relecture, type Controle, type TarifAffiche } from '@/lib/cotations/moyeu';
 import { cotationsIndexees, cotationsPubliees, DATE_DU_RENDU, etatDesCas } from '@/lib/cotations/publication';
 import { SCRIPT_DU_LIEN } from '@/lib/cotations/lien';
+import { SITUATIONS } from '@/data/cotations/situations';
+import { AIDE_MEMOIRE } from '@/data/cotations/aide-memoire';
+import { refusDeLAideMemoire } from '@/lib/cotations/aide-memoire-construction';
 import { dateEnClair } from '@/lib/cotations/dates';
 import type { Code } from '@/lib/cotations/types';
 import { COTATIONS_LAST_UPDATED_ISO } from '@/lib/pages-lastmod';
@@ -60,7 +63,12 @@ export function getStaticPaths() {
 }
 
 const base = moteur as { verifieLe: string; questions: { id: string }[]; codes: Code[] };
-const refus = [...refusDuMoyeu(base, releves, TABLEAU), ...refusDesReperes(base, relevesParId(relevesTarifs, relevesAnnexe24), REPERES_OUTRE_MER)];
+const refus = [
+  ...refusDuMoyeu(base, releves, TABLEAU),
+  ...refusDesReperes(base, relevesParId(relevesTarifs, relevesAnnexe24), REPERES_OUTRE_MER),
+  // L'aide-mémoire de l'îlot (§ 9.iy) : ses codes, ses conditions (le tableau du moyeu) et leurs relevés.
+  ...refusDeLAideMemoire(moteur as unknown as Parameters<typeof refusDeLAideMemoire>[0], releves, TABLEAU, SITUATIONS, AIDE_MEMOIRE),
+];
 if (refus.length > 0) throw new Error(refus.join('\n'));
 
 /* La date de la construction (`DATE_DU_RENDU`, la même que celle des pages d'actes et de la garde) : celle

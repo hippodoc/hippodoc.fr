@@ -405,35 +405,86 @@ html[data-co-cas] .co-cas { display: block; height: 72px; margin-bottom: 12px; }
 .co-cas-effacer:hover { background: var(--sky-soft); color: var(--ink); }
 .co-cas-pastille:focus-visible, .co-cas-effacer:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
 
-/* Les situations à repérer (plan 3, tâche 3) : en tête de l'assistant. Au téléphone, un pli fermé (« Voir les N
-   situations ») : l'assistant reste dans le premier écran. À partir de 960 px, le titre et la liste ouverte, le
-   `<summary>` caché sous `@supports selector(::details-content)` (sans lui, le pli reste et s'ouvre d'un appui).
-   Des boutons en grille, à parts égales ; pas de jaune, aucun montant. */
-.co-situations { margin-bottom: 16px; }
-.co .co-situations-titre { display: none; margin: 0 0 12px; font-family: var(--text); font-size: 0.8125rem; font-weight: var(--tb); letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; color: var(--ink-2); }
-.co-situations-pli > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 8px 8px 8px 16px; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--clay-sm); font-size: 1rem; font-weight: var(--tb); color: var(--ink); cursor: pointer; list-style: none; }
-.co-situations-pli > summary::-webkit-details-marker { display: none; }
-.co-situations-pli > summary > svg { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: var(--sky); color: var(--ink); transition: rotate 0.2s var(--ease); }
-.co-situations-pli[open] > summary > svg { rotate: 45deg; }
-.co-situations-pli > summary:hover { background: var(--sky-soft); }
-.co-situations-pli > summary:focus-visible { outline-offset: -3px; }
-.co .co-situations-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 8px; margin-top: 12px; }
-.co-situation { display: flex; align-items: center; width: 100%; height: 100%; min-height: 44px; box-sizing: border-box; padding: 8px 16px; border-radius: var(--r-sm); background: var(--paper); box-shadow: var(--clay-sm); font-size: 0.9375rem; line-height: 1.3; text-align: left; color: var(--ink); cursor: pointer; text-wrap-style: pretty; }
-.co-situation:hover { background: var(--sky-soft); }
-/* « Voir les N situations » : à partir de 960 px seulement (au téléphone, le pli fermé fait ce travail). */
-.co-situations-voir { display: none; }
-.co-situation-voir { justify-content: center; font-weight: var(--tb); text-align: center; color: var(--brand); }
-@media (prefers-reduced-motion: reduce) { .co-situations-pli > summary > svg { transition: none; } }
-@supports selector(::details-content) {
-  @media (min-width: 960px) {
-    .co .co-situations-titre { display: block; }
-    .co-situations-pli::details-content { content-visibility: visible; display: block; }
-    .co-situations-pli > summary { display: none; }
-    .co .co-situations-liste { margin-top: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    /* Une rangée : trois situations et « Voir les N » ; le reste d'un appui (R8). */
-    .co-situations-liste:not(.co-situations-toutes) > li:nth-child(n + 4):not(.co-situations-voir) { display: none; }
-    .co-situations-voir { display: block; }
-  }
+/* L'aide-mémoire (MIGRATION.md § 9.iy, « l'aide-mémoire », 14 décembre 2026), à la place des situations à repérer.
+   Un bouton en tête de l'assistant ; le panneau est un `popover` natif (couche supérieure) : à partir de 960 px, à
+   gauche, sur les questions (le résultat reste visible à droite) ; au téléphone, une feuille plein écran, la page
+   dessous masquée (`visibility`, le clavier et les lecteurs d'écran restent dans la feuille) et sans défilement. Sans
+   `popover` natif, l'îlot l'ouvre par `.co-memo-repli`. Les règles qui nomment `:popover-open` sont seules dans leur
+   sélecteur : un navigateur qui ne le connaît pas jette toute la règle. Pas de jaune ; feuilles à lignes. */
+.co-memo-hote { margin-bottom: 16px; }
+.co-memo-ouvrir { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; box-sizing: border-box; padding: 8px 16px 8px 8px; border: 0; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--clay-sm); font: inherit; font-size: 1rem; line-height: 1.3; text-align: left; color: var(--ink); cursor: pointer; touch-action: manipulation; }
+.co-memo-ouvrir:hover { background: var(--sky-soft); }
+.co-memo-ouvrir:focus-visible { outline-offset: -3px; }
+.co-memo-ouvrir > svg { flex: none; box-sizing: border-box; width: 40px; height: 40px; padding: 10px; border-radius: 50%; background: var(--sky); }
+.co-memo-ouvrir-titre { font-weight: var(--tb); }
+.co-memo-ouvrir-compte { color: var(--ink-2); }
+@media (min-width: 960px) {
+  .co-memo-ouvrir { display: inline-flex; width: auto; padding-right: 20px; }
+}
+
+.co-memo { display: none; }
+.co-memo:popover-open { display: flex; }
+.co-memo.co-memo-repli { display: flex; z-index: 60; }
+.co-memo { position: fixed; inset: 0; flex-direction: column; box-sizing: border-box; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; background: var(--sand); color: var(--ink); font-size: 1rem; line-height: 1.45; }
+.co-memo::backdrop { background: transparent; }
+@media (max-width: 959px) {
+  body:has(.co-memo:popover-open) { visibility: hidden; }
+  .co-memo:popover-open { visibility: visible; }
+  html:has(.co-memo:popover-open) { overflow: hidden; }
+  body:has(.co-memo.co-memo-repli) { visibility: hidden; }
+  .co-memo.co-memo-repli { visibility: visible; }
+}
+@media (min-width: 960px) {
+  .co-memo { inset: 0 auto 0 0; width: min(480px, 44vw); border-radius: 0 var(--r-lg) var(--r-lg) 0; box-shadow: 0 0 0 1px var(--line), 28px 0 56px -28px rgba(9, 20, 52, 0.45); }
+}
+.co-memo-tete { display: flex; flex: none; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid var(--line); background: var(--paper); }
+.co .co-memo-titre { margin: 0; font-family: var(--text); font-size: 1.25rem; font-weight: var(--tb); line-height: 1.3; letter-spacing: 0; color: var(--ink); }
+.co .co-memo-chapo { margin-top: 4px; font-size: 0.875rem; line-height: 1.45; color: var(--ink-2); text-wrap-style: pretty; }
+.co .co-memo-secteur { margin-top: 4px; font-size: 0.8125rem; font-weight: var(--tb); line-height: 1.4; color: var(--ink-2); }
+.co-memo-fermer { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: var(--r-pill); background: var(--sky-soft); font: inherit; font-size: 0.9375rem; font-weight: var(--tb); color: var(--ink); cursor: pointer; touch-action: manipulation; }
+.co-memo-fermer:hover { background: #E2EBFD; }
+.co-memo-corps { flex: 1; min-height: 0; padding: 16px 16px 28px; overflow-y: auto; overscroll-behavior: contain; }
+.co-memo-groupe + .co-memo-groupe { margin-top: 28px; }
+.co .co-memo-groupe-titre { margin: 0 0 8px; font-family: var(--text); font-size: 0.8125rem; font-weight: var(--tb); letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; color: var(--ink-2); }
+.co .co-memo-lignes { overflow: hidden; border-radius: var(--r-md); background: var(--paper); box-shadow: var(--clay-sm); }
+.co-memo-ligne { padding: 12px 16px; }
+.co-memo-ligne + .co-memo-ligne { border-top: 1px solid var(--line); }
+.co-memo-ligne[data-ajoutee] { background: var(--sky-soft); }
+.co-memo-ligne-tete { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.co-memo-ligne[data-ajoutee] .co-jeton { background: var(--paper); }
+.co .co-memo-libelle { flex: 1 1 11rem; min-width: 0; overflow-wrap: normal; padding-top: 10px; font-size: 1rem; font-weight: var(--tb); line-height: 1.35; text-wrap-style: pretty; }
+.co-memo-geste { display: flex; flex: none; margin-left: auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.co-memo-ajoute { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--r-pill); background: var(--ok-bg); font-size: 0.8125rem; font-weight: var(--tb); line-height: 1.5; color: var(--ok); }
+.co-memo-bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--edge); font: inherit; font-size: 0.9375rem; font-weight: var(--tb); line-height: 1.2; white-space: nowrap; color: var(--brand); cursor: pointer; touch-action: manipulation; }
+.co-memo-bouton:hover { background: var(--sky-soft); }
+.co-memo-bouton:disabled { box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink-3); cursor: default; }
+.co-memo-bouton.co-memo-annuler { padding: 0 8px; box-shadow: none; background: none; font-weight: 400; color: var(--ink-2); text-decoration: underline; text-decoration-color: rgba(58, 75, 120, 0.4); text-underline-offset: 3px; }
+.co-memo-bouton.co-memo-annuler:hover { color: var(--ink); background: #E2EBFD; }
+.co-memo-bouton:focus-visible, .co-memo-fermer:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.co .co-memo-codes { margin-top: 8px; }
+.co .co-memo-codes > li + li { margin-top: 8px; }
+.co .co-memo-code { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.co-memo-code .co-jeton { font-size: 0.875rem; }
+.co-memo-montant { font-weight: var(--tb); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.co-memo-sans { font-weight: 400; color: var(--ink-2); }
+.co .co-memo-liste-codes { margin-top: 4px; font-size: 0.8125rem; line-height: 1.45; letter-spacing: 0.02em; color: var(--ink-2); }
+.co .co-memo-condition { margin-top: 4px; font-size: 0.875rem; line-height: 1.45; color: var(--ink-2); text-wrap-style: pretty; }
+.co .co-memo-ccam { color: var(--ink); }
+.co-memo-ligne .co-src { margin-top: 4px; }
+.co .co-memo-note { margin-top: 4px; font-size: 0.8125rem; line-height: 1.45; color: var(--ink-2); }
+.co .co-memo-reste { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding: 8px 8px 8px 12px; border-radius: var(--r-sm); background: var(--wait-bg); font-size: 0.875rem; line-height: 1.4; color: var(--ink); }
+.co-memo-reste .co-memo-bouton { background: var(--paper); }
+.co-memo-pied { display: flex; flex: none; align-items: center; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--paper); }
+.co .co-memo-pied-texte { display: flex; flex: 1; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; transition: opacity 0.2s var(--ease); }
+.co-memo-pied-titre { flex-basis: 100%; font-size: 0.75rem; font-weight: var(--tb); letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; color: var(--ink-2); }
+.co-memo-pied-codes { min-width: 0; overflow: hidden; font-weight: var(--tb); text-overflow: ellipsis; white-space: nowrap; }
+.co-memo-pied-total { font-weight: var(--tb); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.co-memo-pied[data-attente] .co-memo-pied-texte { opacity: 0.55; }
+.co-memo-pied .co-btn { flex: none; }
+@media (prefers-reduced-motion: reduce) { .co .co-memo-pied-texte { transition: none; } }
+/* Sans script : le panneau s'ouvre et se ferme (le bouton natif), mais rien ne s'ajoute ni ne se calcule. */
+@media (scripting: none) {
+  .co-memo-geste, .co-memo-pied, .co-memo .co-src { display: none; }
 }
 
 /* Lien d'évitement : hors de l'écran tant qu'il n'a pas le focus (aucun décalage quand il le prend). */
@@ -783,7 +834,9 @@ astro-island[ssr] .co-fiche:first-child::before { content: ""; position: absolut
 /* Contrastes forcés (Windows) : sans fond ni ombre, un contour rend leur forme aux fiches et aux
    boutons ; les boutons radio et les cases natifs reparaissent (le fond coché ne se voit plus). */
 @media (forced-colors: active) {
-  .co-fiche, .co-res, .co-option, .co-pastille, .co-rapide-champ, .co-rapide-liste, .co-situation, .co-situations-pli > summary, .co-btn:not(.co-btn-discret), .co-alternative, .co-barre, .co-jeton, .co.co-bulle, .co-signal, .co-signaux li, .co-resume-suggestion, .co-cas-pastille { border: 1px solid CanvasText; }
+  .co-fiche, .co-res, .co-option, .co-pastille, .co-rapide-champ, .co-rapide-liste, .co-memo-ouvrir, .co-memo-bouton:not(.co-memo-annuler), .co-memo-fermer, .co-memo-lignes, .co-btn:not(.co-btn-discret), .co-alternative, .co-barre, .co-jeton, .co.co-bulle, .co-signal, .co-signaux li, .co-resume-suggestion, .co-cas-pastille { border: 1px solid CanvasText; }
+  .co-memo { border-right: 1px solid CanvasText; }
+  .co-memo-ligne[data-ajoutee] { outline: 2px solid Highlight; outline-offset: -2px; }
   .co-option.co-suggeree { outline: 2px dashed CanvasText; outline-offset: -4px; }
   .co-cle::before { border: 1px solid CanvasText; }
   .co-option input, .co-pastille input { position: static; flex: none; width: 18px; height: 18px; margin: 0 10px 0 0; opacity: 1; }

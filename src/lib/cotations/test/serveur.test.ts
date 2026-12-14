@@ -49,7 +49,9 @@ test('serveur : la réponse a la forme que l\'îlot attend, et elle est celle du
   assert.equal(reponse.status, 200);
   assert.equal(reponse.headers.get('cache-control'), 'private, no-store');
   assert.match(reponse.headers.get('content-type') ?? '', /^application\/json/);
-  assert.deepEqual(Object.keys(corps).sort(), ['affichage', 'utiles']);
+  // `aVerifierOuvert` : un « À vérifier » tient à une question encore sans réponse (ici, le rang du patient à domicile).
+  assert.deepEqual(Object.keys(corps).sort(), ['aVerifierOuvert', 'affichage', 'utiles']);
+  assert.equal(corps.aVerifierOuvert, true);
   assert.deepEqual(corps.utiles, questionsUtiles(MOTEUR as Base, reponses).map((q) => q.id));
   assert.deepEqual(corps.affichage, presenter(MOTEUR, coter(MOTEUR as Base, reponses)));
   // Les questions dans l'ordre de la base.

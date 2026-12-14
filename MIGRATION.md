@@ -19384,6 +19384,118 @@ Retour du propriétaire, sur le moyeu à l'ordinateur, G + RDV cochés : (1) dan
   2. Décider si « À vérifier » doit rester plié quand il porte une question qui change le code (tranche d'âge du RDV
      « à préciser » : G, ou RDV) ; aujourd'hui, seul le compte le signale.
 
+#### 9.iy, l'aide-mémoire à la place des « situations à repérer » (14 décembre 2026)
+
+Retour du propriétaire, sur la rangée « Les situations à repérer » du moyeu : « J'ai du mal à comprendre l'utilité
+d'appuyer sur les situations à repérer, ça semble renvoyer au formulaire mais je crois ça fait rien, ou alors je pensais
+ça expliquait les conditions de ces situations, mais en fait non. Pourquoi celles-là et pas les autres, celles qui sont
+sur MG France ? À la base je voyais plus un onglet ou endroit où tu mettais toutes les situations à penser, avec les plus
+courantes ou utilisées au début. » Convenu avec lui : un vrai aide-mémoire.
+
+- **Le bouton et le panneau** (`src/components/cotations/AideMemoire.tsx`, classes `co-memo-*` de `cotations.css`) : en
+  tête de l'assistant, à la place de la rangée (`Situations.tsx` retiré), « Aide-mémoire · 47 cotations à penser » (le
+  nombre est celui des lignes). Il ouvre un `popover="auto"` natif, `role="dialog"`, nommé par son titre : à partir de
+  960 px, un panneau à gauche (480 px, 44 % de la fenêtre au plus), posé sur les questions, le résultat restant visible
+  à droite (à 960 px : panneau jusqu'à 422 px, résultat à partir de 522 px) ; au téléphone, une feuille plein écran, la
+  page dessous en `visibility: hidden` et `overflow: hidden` (clavier et lecteur d'écran restent dans la feuille, comme
+  l'affiche des articles). Échap, « Fermer » et un appui à côté ferment ; le focus va à « Fermer » à l'ouverture et
+  revient au bouton à la fermeture (Échap, « Fermer »). Sans script, le bouton l'ouvre et « Fermer » le ferme (attributs
+  `popovertarget`), le texte est lu, « Ajouter », le pied et les sources sont masqués (`scripting: none`). Sans
+  `popover` natif (Safari avant 17), le script l'ouvre par une classe. Le contenu est dans le HTML du build.
+- **Le contenu** (`src/data/cotations/aide-memoire.ts`) : les douze situations, les 33 actes de la base (MG France
+  compris) et les questions du contexte qui ajoutent un code, en 47 lignes et sept groupes, par moment de la
+  consultation : « Selon le patient », « Un enfant », « Selon d'où il vient », « Un geste en plus », « Un dossier ou une
+  consultation longue », « Hors du cabinet », « Le soir, le week-end, la garde ». Chaque ligne, sans rien ouvrir : ses
+  codes, leur montant dans le secteur du médecin (dit en tête : « Montants : Secteur 2 sans OPTAM · tarif opposable »),
+  la condition de chaque code, « Sources » (les relevés, chargés un par un par `/api/cotations/releve`). Au-delà de
+  quatre codes (suture : 13, contentions : 9, articulations : 7), une ligne « N codes · de … à … », la liste des codes et
+  la condition commune (suture, articulations) ou « Conditions : voir les sources » (contentions : leurs conditions
+  diffèrent d'un code à l'autre).
+- **Aucune condition nouvelle.** La condition de chaque code est mot pour mot sa ligne du tableau du moyeu (`TABLEAU`,
+  déjà publiée, relue, chacune avec ses relevés) ; jamais un résumé écrit à la main, qui aurait pu perdre ce qui décide de
+  l'argent (secteur, délai, « une fois par… »). Garde de la construction `refusDeLAideMemoire`
+  (src/lib/cotations/aide-memoire-construction.ts, appelée par le moyeu et les pages d'actes) : code hors de la base ou
+  sans ligne au tableau, relevé cité absent, acte, situation ou question inconnus, identifiant en double ou non neutre,
+  ligne de situation qui ne porte pas l'identifiant de sa situation ; **et tout acte de la base ou toute situation sans
+  ligne** (un acte ajouté plus tard arrête la construction tant qu'il n'a pas sa ligne).
+- **« Ajouter »** (lignes de situation et d'acte) : coche l'acte (et ce que la situation tranche : « de 3 à 12 ans » de la
+  CSO), comme un appui sur une situation ; la ligne passe à « Ajouté » (pastille verte, ligne teintée) avec « Annuler »
+  (qui retire l'acte, et une réponse posée par la ligne si le médecin ne l'a pas changée) ; le calcul part au serveur et
+  le résultat change (à droite à l'ordinateur ; dans le pied du panneau partout : « Ta cotation · G + DEQP003 · 43,81 € »,
+  « Voir ma cotation »). Tant que la ligne est la dernière ajoutée, chaque demande au serveur porte sa situation : la
+  ligne dit « Il reste à répondre : <question> » (la question de `questionDeLaSituation`, la même logique qu'avant) et
+  « Répondre » ferme le panneau et y met le focus. Rien ne saute tout seul pendant que le panneau est ouvert.
+- **« Répondre »** (lignes sans acte : `sas`, `age-80`, le lieu, les horaires, la garde, l'adressage) : ferme le panneau
+  et mène à la question (ou à sa question de repli tant qu'elle ne se pose pas ; sinon le bouton est inactif et la ligne
+  le dit) ; jamais une réponse (aucune majoration ne se répond à la place du médecin).
+- **Données jusqu'à l'îlot** : `virtual:cotations/aide-memoire` (greffon `gardeDeLaBase`) calcule l'aide-mémoire côté
+  serveur au rendu du build (montants du jour de la construction) et rend `null` dans le navigateur ; l'îlot l'écrit dans
+  un `<script type="application/json">` qu'il relit à l'hydratation (comme le premier calcul) : relevés et montants ne
+  sont ni dans un morceau JS (« rien de la base au navigateur » passe) ni dans un attribut. Poids : moyeu 35,3 → 47,9 Ko
+  en gzip (le JSON et son rendu) ; page ECG 28,0 → 36,5 Ko ; morceau `Assistant` 31 Ko en gzip.
+- **Pages d'actes** : le même aide-mémoire, limité aux lignes qui, ajoutées à l'acte de la page, donnent une cotation ou
+  une réponse à compléter et ajoutent quelque chose ; les lignes « Répondre » restent toutes.
+- **Mesure** (`evenementsDeLaLigne`, essayée) : une ligne de situation garde ses séries (`data-ph="cotations_situation_<id>"`,
+  `cotations_situation`) ; les autres lignes : `data-ph="cotations_memo_<id>"` et l'événement `cotations_memo`
+  ({ ligne: id }) ; `cotations_acte` pour chaque acte qu'un ajout coche ; `cotations_memo_ouvert` à l'ouverture ; boutons
+  `cotations_memo`, `cotations_memo_fermer`, `cotations_memo_annuler`, `cotations_memo_question`, `cotations_memo_voir`.
+  `age-80` et `meg` (elles disent l'âge) : `ph-no-capture`, aucun événement. Séries arrêtées : `cotations_situations_pli`,
+  `cotations_situations_voir`. Identifiants nouveaux (ne changent pas, ne se réutilisent pas) : les valeurs d'actes
+  (`ecg`, `suture`…), `meg`, `mcg`, `mcu`, `visite`, `visite-nuit`, `ik`, `teleconsultation`, `mu`, `garde`,
+  `garde-visite`, `urgence`, `mhp`.
+- **L'ordre, à revoir sur la mesure.** Premier jugement : gestes dans l'ordre des plaquettes de MG France (ECG, frottis,
+  suture, infiltration…), ailleurs la fréquence en médecine générale. Requête PostHog (HogQL), sur 30 jours, à rejouer
+  vers le 15 janvier 2027 :
+
+  ```sql
+  SELECT coalesce(properties.acte, properties.ligne, properties.situation) AS ligne, event, count() AS n
+  FROM events
+  WHERE event IN ('cotations_acte', 'cotations_memo', 'cotations_situation')
+    AND timestamp > now() - INTERVAL 30 DAY
+  GROUP BY ligne, event
+  ORDER BY n DESC
+  ```
+  Réordonner les lignes de chaque groupe dans `AIDE_MEMOIRE` d'après le total par ligne (`cotations_acte` dit l'usage
+  réel, d'où que vienne la case ; `cotations_memo` et `cotations_situation`, ce que l'aide-mémoire apporte).
+- **Le pli « À vérifier » qui change le code** (décision demandée en « Ce qui reste au propriétaire », 2, plus haut) :
+  quand un point de « À vérifier » vient d'une règle de vérification qui lit une question affichée, « à préciser » par
+  défaut et encore sans réponse (la tranche d'âge du rendez-vous prévention, qui décide de G ou du RDV ; aussi le motif
+  et le délai d'une sortie d'hôpital, le frottis de dépistage, le rang du patient à domicile), le calcul porte
+  `aVerifierOuvert` (`aVerifierQuiDecide`, src/lib/cotations/calcul.ts, côté serveur) et le pli s'ouvre de lui-même.
+  Sinon il reste plié, comme avant.
+- **Texte nouveau, à relire par le propriétaire** (`src/data/cotations/aide-memoire.ts`) : « Aide-mémoire », « N
+  cotations à penser », « Les cotations à penser pendant la consultation, rangées par moment, les plus courantes
+  d'abord. », « Montants : » (devant le secteur), « Fermer », « Ajouter », « Ajouté », « Annuler », « Répondre », « Il
+  reste à répondre : », « La question paraît seulement quand elle change la cotation. », « Conditions : voir les
+  sources. », « N codes », « de … à … », « Aucun tarif », « Aucun tarif en secteur 2 », « Ta cotation », « Voir ma
+  cotation » ; les sept titres de groupes ; les libellés des lignes qui ne sont pas des situations : « Enfant de moins de
+  6 ans », « Examen obligatoire de l'enfant », « Bilan à l'entrée d'un mineur dans la protection de l'enfance »,
+  « Dépistage de la surdité ou examen de la vision binoculaire », « Adressé par son médecin traitant, avec un retour vers
+  lui », « Sollicité par son médecin traitant, un urgentiste ou le 15 », « Tu adresses ton patient à un autre
+  spécialiste, sous 4 jours ouvrés », « Téléexpertise donnée, sans le patient », « Demande de téléexpertise »,
+  « Électrocardiogramme », « Frottis », « Suture d'une plaie », « Ponction, évacuation ou infiltration d'une
+  articulation », « Bouchon d'oreille », « Contention, attelle ou réduction », « Stérilet : pose, changement ou
+  retrait », « Implant contraceptif », « Spirométrie », « Biopsie de peau », « Panaris, thrombose hémorroïdaire, corps
+  étranger, tamponnement nasal », « Infiltration du canal carpien », « Test d'évaluation d'une dépression ou d'un déficit
+  cognitif », « Consultation longue de déprescription », « Après la consultation d'annonce d'une maladie grave ou d'un
+  VIH », « Visite à domicile », « Visite longue à domicile », « Visite de soins palliatifs », « Visite justifiée la nuit,
+  le dimanche ou un jour férié », « Indemnités kilométriques », « Téléconsultation », « Consultations interrompues pour
+  partir sur-le-champ », « Garde régulée, au cabinet », « Garde régulée, en visite », « Urgence la nuit, le dimanche ou
+  un jour férié », « Hors garde, aux horaires de la permanence des soins ». Les situations gardent leur libellé.
+- **Ce qui reste au propriétaire** : relire les textes ci-dessus et l'ordre des lignes ; dire si l'EHPAD mérite une
+  ligne (la base n'a pas de code propre à l'EHPAD : seul le rang du patient à domicile, `rangDomicile`, en parle) ; dire
+  si l'ASE peut maintenant rester où elle est (elle a sa ligne, la question des douze situations ne se pose plus).
+- **Vérifié** : `npm run test:cotations` (530, dont `aide-memoire.test.ts` : garde, données, logique d'une ligne,
+  mesure, pli ouvert, dessin rendu par React) ; `assembler.mjs --sec` ; build et `verify-site.mjs`, aussi avec
+  `COTATIONS_APERCU=1` ; `comparer-builds` : seules les sept pages des cotations, le morceau `Assistant` et la feuille
+  `lien.*.css` changent. Fonction construite essayée en local (Chromium) : ouverture au clavier (Entrée), focus sur
+  « Fermer », Échap rend le focus au bouton ; « Ajouter » l'ECG : « Ajouté », G + DEQP003 à 43,81 € (S2) à droite et au
+  pied ; « Annuler » le retire ; suture : « Il reste à répondre : Quelle plaie ? », « Répondre » ferme et met le focus
+  dans la question ; RDV : « À vérifier » ouvert ; CLS 0 à 320, 390, 960 et 1 440 px ; rien ne déborde du panneau ;
+  Lighthouse (moyeu, téléphone) : accessibilité 100, bonnes pratiques 100, SEO 100, performance 90 (machine chargée ;
+  même bruit qu'en § 9.iy, tâche 3). WebKitGTK : ouverture, ajout et calcul à 1 440 px, feuille plein écran et page
+  masquée à 390 px.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

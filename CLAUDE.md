@@ -828,19 +828,48 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   S1 et S2…). Chaque montant affiché porte `data-cotations-exemple` (l'adresse `versAdresse` de ses
   réponses, date et secteur compris) ; exemples datés du jour de la construction. `lastmod` :
   `lastmodDeLaPage`.
-- **Les situations à repérer** (§ 9.iy, tâche 3) : `src/data/cotations/situations.ts` (ordre, libellés, réponses
+- **Les situations** (§ 9.iy, tâche 3) : `src/data/cotations/situations.ts` (ordre, libellés, réponses
   pré-remplies, question où amener), fonctions `src/lib/cotations/situations.ts`, essai `situations.test.ts` (codes
   dans la base, `MOTS_INTERDITS`, jamais un contexte de majoration ni un hors champ) ; un `id` neutre (valeur de l'acte
   ou code, `age-80` ; aucun mot clinique), qui ne change pas et ne se réutilise pas : `data-ph="cotations_situation_<id>"`
   et l'événement `cotations_situation` ({ situation: id }), plus `cotations_acte` pour l'acte coché ; une situation qui
-  dit l'âge porte `sansMesure` : `ph-no-capture` sur son bouton, et aucun événement, ni `cotations_situation` ni
-  `cotations_acte` (`evenementsDeLaSituation`, essayée dans `situations.test.ts`). Le libellé se rend dans une seule enveloppe (`TexteNoue`) : le
-  bouton est en `flex`. À partir de 960 px, une rangée : trois situations et « Voir les N situations »
-  (`cotations_situations_voir`), le reste d'un appui ; au téléphone, le pli. Après un appui (situation, acte cherché,
-  cas fréquent), `questionDeLaSituation` amène à la PREMIÈRE question à répondre dans l'ordre de la page : celle de la
-  situation (`question`), sinon, à partir de l'âge, une question sans réponse que les règles de base et d'ajout de ses
-  codes demandent, ou une sous-question de ses actes encore « à préciser » (`DONNEE_PAR` saute l'âge quand la tranche
-  du rendez-vous est à répondre) ; une question du panneau du contexte l'ouvre ; jamais une réponse.
+  dit l'âge porte `sansMesure` : `ph-no-capture` sur son bouton, et aucun événement. Elles ne s'affichent plus en
+  rangée : ce sont des lignes de l'aide-mémoire (plus bas), et des résultats de la recherche rapide. Après un appui de
+  la recherche (situation, acte cherché, cas fréquent), `questionDeLaSituation` amène à la PREMIÈRE question à répondre
+  dans l'ordre de la page : celle de la situation (`question`), sinon, à partir de l'âge, une question sans réponse que
+  les règles de base et d'ajout de ses codes demandent, ou une sous-question de ses actes encore « à préciser »
+  (`DONNEE_PAR` saute l'âge quand la tranche du rendez-vous est à répondre) ; une question du panneau du contexte
+  l'ouvre ; jamais une réponse.
+- **L'aide-mémoire** (§ 9.iy, « l'aide-mémoire », 14 décembre 2026 ; retour du propriétaire : « toutes les situations à
+  penser, avec les plus courantes au début ») : à la place de la rangée des situations, un bouton en tête de l'assistant
+  (« Aide-mémoire · N cotations à penser ») ouvre un `popover` natif `role="dialog"` (`AideMemoire.tsx`) : à gauche à
+  partir de 960 px (le résultat reste visible à droite), feuille plein écran au téléphone (la page dessous en
+  `visibility: hidden` et sans défilement) ; Échap et « Fermer » ferment, le focus revient au bouton ; sans script, il
+  s'ouvre et se ferme quand même ; sans `popover` natif, une classe (`co-memo-repli`). Données :
+  `src/data/cotations/aide-memoire.ts` (`AIDE_MEMOIRE` : sept groupes par moment de la consultation, le plus courant
+  d'abord ; l'ordre se revoit sur la requête PostHog de MIGRATION § 9.iy). Une ligne = un `id` neutre, des codes, une
+  action (`situation`, `acte` : « Ajouter » ; `question` : « Répondre », qui mène à la question ou à son `repli`, sans
+  jamais y répondre). **Aucune condition n'est écrite là** : celle de chaque code est sa ligne de `TABLEAU`
+  (src/data/cotations/moyeu.ts), avec ses relevés ; au-delà de `MAX_CODES_DETAILLES` (4) codes, la condition commune si
+  elle est la même pour tous, sinon « Conditions : voir les sources » (jamais un résumé écrit à la main).
+  `refusDeLAideMemoire` (src/lib/cotations/aide-memoire-construction.ts, appelé par les deux pages) arrête la
+  construction : code hors de la base ou du tableau, relevé absent, acte, situation ou question inconnus, identifiant
+  en double ou non neutre, et **tout acte de la base et toute situation sans ligne** (un acte ajouté à la base reçoit
+  sa ligne). `aideMemoireDeLaBase` : montants du jour de la construction, par secteur (affichés dans le secteur du
+  médecin, dit en tête) ; sur une page d'acte, les lignes qui donnent une cotation ou une réponse à compléter.
+  Transport : `virtual:cotations/aide-memoire` (côté serveur seulement, `null` dans le navigateur), écrit par le rendu
+  du build dans un `<script type="application/json">` de l'îlot (relevés et montants : jamais dans un morceau JS ni dans
+  un attribut ; « rien de la base au navigateur » passe). « Ajouter » (`avecLaLigne`) : la ligne passe à « Ajouté »
+  (« Annuler » : `sansLaLigne`), le calcul suit, et tant qu'elle est la dernière ajoutée, chaque demande au serveur
+  porte sa situation : la ligne dit « Il reste à répondre : … » (`questionVisee`), « Répondre » y mène. Le pied du
+  panneau dit la cotation du moment (« Voir ma cotation »). Mesure (`evenementsDeLaLigne`) : une ligne de situation
+  garde `data-ph="cotations_situation_<id>"` et `cotations_situation` ; les autres `cotations_memo_<id>` et
+  `cotations_memo` ({ ligne }) ; `cotations_acte` pour chaque acte coché ; `cotations_memo_ouvert` ; une ligne
+  `sansMesure` (`age-80`, `meg`) : `ph-no-capture`, aucun événement. Essai `aide-memoire.test.ts`.
+- **« À vérifier » qui change le code** (§ 9.iy, même jour) : quand un point de « À vérifier » vient d'une règle de
+  vérification qui lit une question affichée, « à préciser » par défaut et sans réponse (la tranche du RDV : G ou RDV),
+  le calcul porte `aVerifierOuvert` (`aVerifierQuiDecide`, calcul.ts) et le pli « À vérifier » s'ouvre de lui-même
+  (Resultat.tsx). Ne pas le replier sans cette règle.
 - **La recherche rapide** (§ 9.iy, tâche 4 ; moyeu seulement) : `RechercheRapide.tsx`, une seule recherche avec « Un
   autre acte » (`src/lib/cotations/recherche.ts` : normalisation, règle, `chercherActes`, `rechercheRapide` ;
   situations, actes, lignes) ; aucune donnée de plus dans l'îlot ; `cotations_recherche_rapide` n'emporte que

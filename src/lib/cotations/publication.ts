@@ -167,6 +167,15 @@ const ILOT_RESOLU = `\0${ILOT_VIRTUEL}`;
  */
 export const PREMIER_CALCUL_VIRTUEL = 'virtual:cotations/premier-calcul';
 const PREMIER_CALCUL_RESOLU = `\0${PREMIER_CALCUL_VIRTUEL}`;
+/**
+ * L'aide-mémoire de l'îlot (MIGRATION.md § 9.iy, « l'aide-mémoire ») : côté serveur, `aideMemoireDeLaBase` sur la base
+ * entière (montants du jour de la construction, conditions du tableau du moyeu et leurs relevés) ; dans le navigateur, une
+ * fonction qui rend `null` (l'îlot relit l'aide-mémoire que le rendu du build a écrit dans la page, dans un
+ * <script type="application/json"> : il cite des relevés, qui ne partent jamais dans un morceau JS, et des montants, jamais
+ * dans un attribut). Garde fermée, la base vide n'en donne aucune ligne.
+ */
+export const AIDE_MEMOIRE_VIRTUEL = 'virtual:cotations/aide-memoire';
+const AIDE_MEMOIRE_RESOLU = `\0${AIDE_MEMOIRE_VIRTUEL}`;
 const depuisLaRacine = (chemin: string) => JSON.stringify(join(process.cwd(), chemin).split(sep).join('/'));
 
 /** L'îlot d'après `moteur.json`, lu dans le dépôt (répertoire de travail, comme `DOSSIER_DES_CAS`). */
@@ -193,7 +202,7 @@ export function gardeDeLaBase(
     name: 'cotations-garde-de-la-base',
     enforce: 'pre',
     resolveId(id: string) {
-      return id === ILOT_VIRTUEL ? ILOT_RESOLU : id === PREMIER_CALCUL_VIRTUEL ? PREMIER_CALCUL_RESOLU : null;
+      return id === ILOT_VIRTUEL ? ILOT_RESOLU : id === PREMIER_CALCUL_VIRTUEL ? PREMIER_CALCUL_RESOLU : id === AIDE_MEMOIRE_VIRTUEL ? AIDE_MEMOIRE_RESOLU : null;
     },
     load(id: string, options?: { ssr?: boolean }) {
       if (id === ILOT_RESOLU) return `export default ${JSON.stringify(publiees ? ilot() : ILOT_VIDE)};`;
@@ -203,6 +212,19 @@ export function gardeDeLaBase(
           `import moteur from ${depuisLaRacine('src/data/cotations/moteur.json')};`,
           `import { calculer } from ${depuisLaRacine('src/lib/cotations/calcul.ts')};`,
           'export default function premierCalcul(reponses) { return calculer(moteur, { reponses }); }',
+        ].join('\n');
+      }
+      if (id === AIDE_MEMOIRE_RESOLU) {
+        if (options?.ssr === false) return 'export default function aideMemoire() { return null; }';
+        return [
+          `import moteur from ${depuisLaRacine('src/data/cotations/moteur.json')};`,
+          `import { aideMemoireDeLaBase } from ${depuisLaRacine('src/lib/cotations/aide-memoire-construction.ts')};`,
+          `import { AIDE_MEMOIRE } from ${depuisLaRacine('src/data/cotations/aide-memoire.ts')};`,
+          `import { TABLEAU, UNITES } from ${depuisLaRacine('src/data/cotations/moyeu.ts')};`,
+          `import { SITUATIONS } from ${depuisLaRacine('src/data/cotations/situations.ts')};`,
+          'export default function aideMemoire(date, preRempli) {',
+          '  return aideMemoireDeLaBase(moteur, { tableau: TABLEAU, situations: SITUATIONS, groupes: AIDE_MEMOIRE, unites: UNITES, date, preRempli });',
+          '}',
         ].join('\n');
       }
       const chemin = id.split('?')[0].split('\\').join('/');

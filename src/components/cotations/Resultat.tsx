@@ -27,7 +27,7 @@ type Titre = 'h2' | 'h3' | 'h4';
 
 // ——— Les relevés, chargés à la première ouverture de leur source, un par un (client.ts) ———
 
-function Sources({ ids }: { ids: string[] }) {
+export function Sources({ ids }: { ids: string[] }) {
   const [ouvert, setOuvert] = useState(false);
   const [lus, setLus] = useState<Record<string, Releve> | null>(null);
   const [echec, setEchec] = useState(false);
@@ -207,10 +207,12 @@ function Liste({ titre, items, T, classe }: { titre: string; items: { texte: str
 export function compteDePoints(n: number): string {
   return n > 1 ? `${n} points` : '1 point';
 }
-function ListePliee({ titre, items, T, classe, ph, signale = false }: { titre: string; items: { texte: string; sources: string[] }[]; T: Titre; classe: string; ph: string; signale?: boolean }) {
+function ListePliee({ titre, items, T, classe, ph, signale = false, ouvert = false }: { titre: string; items: { texte: string; sources: string[] }[]; T: Titre; classe: string; ph: string; signale?: boolean; ouvert?: boolean }) {
   if (items.length === 0) return null;
+  // Ouvert de lui-même quand un point tient à une question affichée et encore sans réponse, qui change le code (la tranche
+  // d'âge du rendez-vous prévention : G ou RDV) ; la clé le rouvre à chaque calcul qui le demande, même refermé à la main.
   return (
-    <details className={`co-bloc co-pli-res ${classe}`}>
+    <details className={`co-bloc co-pli-res ${classe}`} open={ouvert} key={ouvert ? 'ouvert' : 'plie'}>
       <summary data-ph={ph}>
         <T className="co-sous-titre">{titre}</T>
         <span className={signale ? 'co-pli-compte co-pli-signale' : 'co-pli-compte'}><span className="co-sr"> : </span>{compteDePoints(items.length)}</span>
@@ -259,14 +261,14 @@ export function titreDEtat(a: Affichage): string | null {
   return ETATS[a.etat];
 }
 
-function Corps({ a, T, copiee, copier, reperesOutreMer, bloque }: { a: Affichage; T: Titre; copiee: string | null; copier: Copier; reperesOutreMer?: string; bloque: boolean }) {
+function Corps({ a, T, copiee, copier, reperesOutreMer, bloque, aVerifierOuvert }: { a: Affichage; T: Titre; copiee: string | null; copier: Copier; reperesOutreMer?: string; bloque: boolean; aVerifierOuvert: boolean }) {
   const etat = titreDEtat(a);
   if (a.etat === 'cotation') {
     return (
       <>
         <Lignes a={a} copiee={copiee} copier={copier} cle="tout" bloque={bloque} />
         <NePasAjouter a={a} T={T} />
-        <ListePliee titre="À vérifier" items={a.questions} T={T} classe="co-questions-ouvertes" ph="cotations_a_verifier" signale />
+        <ListePliee titre="À vérifier" items={a.questions} T={T} classe="co-questions-ouvertes" ph="cotations_a_verifier" signale ouvert={aVerifierOuvert} />
         <ListePliee titre="Rappels" items={a.rappels} T={T} classe="co-rappels" ph="cotations_rappels" />
         <Saisie a={a} T={T} />
       </>
@@ -295,7 +297,7 @@ function Corps({ a, T, copiee, copier, reperesOutreMer, bloque }: { a: Affichage
           ))}
         </div>
         <NePasAjouter a={a} T={T} />
-        <ListePliee titre="À vérifier" items={a.questions} T={T} classe="co-questions-ouvertes" ph="cotations_a_verifier" signale />
+        <ListePliee titre="À vérifier" items={a.questions} T={T} classe="co-questions-ouvertes" ph="cotations_a_verifier" signale ouvert={aVerifierOuvert} />
       </>
     );
   }
@@ -322,8 +324,10 @@ function Corps({ a, T, copiee, copier, reperesOutreMer, bloque }: { a: Affichage
   );
 }
 
-export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux, copiee, copier, patientSuivant, copierLien, idTitre, avant, secteur, reperesOutreMer, enCours = false, panne = null, relancer }: {
+export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux, copiee, copier, patientSuivant, copierLien, idTitre, avant, secteur, reperesOutreMer, enCours = false, panne = null, relancer, aVerifierOuvert = false }: {
   affichage: Affichage;
+  /** Un point de « À vérifier » tient à une question encore sans réponse qui change le code : le pli s'ouvre (calcul.ts). */
+  aVerifierOuvert?: boolean;
   titreNiveau: 2 | 3;
   dateActe: string;
   verifieLe: string;
@@ -364,7 +368,7 @@ export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux,
             )}
           </div>
         ) : (
-          <Corps a={affichage} T={T} copiee={copiee} copier={copier} reperesOutreMer={reperesOutreMer} bloque={enCours} />
+          <Corps a={affichage} T={T} copiee={copiee} copier={copier} reperesOutreMer={reperesOutreMer} bloque={enCours} aVerifierOuvert={aVerifierOuvert} />
         )}
         <div className="co-actions">
           {affichage.texteCopie && !panne && (

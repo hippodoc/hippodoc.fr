@@ -21,3 +21,9 @@ declare module 'virtual:cotations/premier-calcul' {
   const premierCalcul: (reponses: import('./lib/cotations/types').Reponses) => import('./lib/cotations/calcul').Calcul | null;
   export default premierCalcul;
 }
+
+/** L'aide-mémoire de l'îlot : calculé sur la base au rendu du build, `null` dans le navigateur (même greffon). */
+declare module 'virtual:cotations/aide-memoire' {
+  const aideMemoire: (date: string, preRempli?: import('./lib/cotations/types').Reponses) => import('./lib/cotations/aide-memoire').AideMemoire | null;
+  export default aideMemoire;
+}

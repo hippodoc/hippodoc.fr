@@ -18,7 +18,7 @@
 import { coter, questionsUtiles, reponseValide, Q_DATE_ACTE } from './moteur.ts';
 import { presenter, type Affichage } from './presentation.ts';
 import { questionDeLaSituation } from './situations.ts';
-import type { Base, Reponses } from './types.ts';
+import type { Base, Condition, Reponses, Resultat } from './types.ts';
 
 type BaseMoteur = Omit<Base, 'releves'>;
 
@@ -41,6 +41,12 @@ export interface Calcul {
   affichage: Affichage;
   /** Après une situation : la question où amener le médecin (`null` : le résultat). Absent sans situation. */
   questionVisee?: string | null;
+  /**
+   * Un point de « À vérifier » tient à une question affichée et encore sans réponse (« à préciser » : la tranche d'âge du
+   * rendez-vous prévention, qui décide de G ou du RDV) : le pli « À vérifier » s'ouvre de lui-même (Resultat.tsx ;
+   * décision du 14 décembre 2026, MIGRATION.md § 9.iy, « l'aide-mémoire »). Absent : le pli reste fermé.
+   */
+  aVerifierOuvert?: true;
 }
 
 /** Le corps d'une demande ne dépasse pas 8 Kio (une demande réelle en fait moins de 1). */
@@ -89,12 +95,39 @@ export function lireLaDemande(base: Pick<BaseMoteur, 'questions'>, corps: unknow
   return { demande };
 }
 
+/** Les questions qu'une condition lit, niées ou non. */
+function questionsLues(c: Condition, vues: Set<string> = new Set()): Set<string> {
+  if ('q' in c) vues.add(c.q);
+  if ('tous' in c) c.tous.forEach((x) => questionsLues(x, vues));
+  if ('un' in c) c.un.forEach((x) => questionsLues(x, vues));
+  if ('non' in c) questionsLues(c.non, vues);
+  return vues;
+}
+
+/** Les textes de « À vérifier » d'un résultat et de ses cotations possibles. */
+const textesAVerifier = (r: Resultat): string[] => [...r.aVerifier.map((x) => x.question), ...r.alternatives.flatMap(textesAVerifier)];
+
+/**
+ * Un point de « À vérifier » vient-il d'une règle de vérification qui lit une question affichée (`utiles`), « à préciser »
+ * par défaut et sans réponse du médecin ? C'est une question qui change le code : le pli ne la cache pas.
+ */
+export function aVerifierQuiDecide(base: Pick<BaseMoteur, 'questions' | 'regles'>, reponses: Reponses, resultat: Resultat, utiles: readonly string[]): boolean {
+  const parId = new Map(base.questions.map((q) => [q.id, q]));
+  const ouvertes = new Set(utiles.filter((id) => parId.get(id)?.defaut === 'a-preciser' && reponses[id] === undefined));
+  if (ouvertes.size === 0) return false;
+  const textes = new Set(textesAVerifier(resultat));
+  if (textes.size === 0) return false;
+  return base.regles.some((r) => r.type === 'verification' && textes.has(r.raison) && [...questionsLues(r.si)].some((q) => ouvertes.has(q)));
+}
+
 /** Le calcul : voir l'en-tête. `base` : la base du moteur (questions, codes, règles, `verifieLe`), sans les relevés. */
 export function calculer(base: BaseMoteur, { reponses, situation }: DemandeDeCalcul): Calcul {
   const complete = base as Base; // le moteur ne lit jamais `releves`
   const utiles = questionsUtiles(complete, reponses).map((q) => q.id);
-  const affichage = presenter(base, coter(complete, reponses));
-  if (!situation) return { utiles, affichage };
+  const resultat = coter(complete, reponses);
+  const affichage = presenter(base, resultat);
+  const ouvert = (affichage.etat === 'cotation' || affichage.etat === 'alternatives') && aVerifierQuiDecide(base, reponses, resultat, utiles) ? { aVerifierOuvert: true as const } : {};
+  if (!situation) return { utiles, affichage, ...ouvert };
   const s = { codes: situation.codes, ...(situation.question ? { question: situation.question } : {}), reponses: { actes: situation.actes ?? [] } };
-  return { utiles, affichage, questionVisee: questionDeLaSituation(base, reponses, s) };
+  return { utiles, affichage, ...ouvert, questionVisee: questionDeLaSituation(base, reponses, s) };
 }
