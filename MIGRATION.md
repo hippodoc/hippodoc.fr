@@ -18439,7 +18439,9 @@ consultations prévues plutôt qu'oubliées : le propriétaire peut échanger l'
   saut de focus encore en attente.
 - **Vérifié** : `npm run test:cotations` ; build et `verify-site.mjs` ; seules les sept pages des cotations et leur
   feuille changent, feuille commune inchangée ; CLS 0 de 320 à 1 440 px (Chromium) ; loupe 0 écart (boutons et
-  pli mesurés) ; WebKitGTK de 320 à 1 600 px ; Lighthouse téléphone moyeu 97–98, ECG 100.
+  pli mesurés) ; WebKitGTK de 320 à 1 600 px ; Lighthouse téléphone moyeu 90 à 97 sur une machine chargée (la version
+  d'avant la ronde 1, mesurée en alternance, 89 à 96 : même bruit), ECG 100. Mesures refaites sur le build de la
+  ronde 1 : chaque bouton rend son libellé, espaces comprises, chaque `.nb` d'une seule boîte, de 320 à 1 440 px.
 
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
