@@ -94,5 +94,5 @@ test('les textes du bloc : aucun mot interdit, apostrophe typographique, inséca
     assert.ok(!/ [:;?!]/.test(t), `espace ordinaire avant une ponctuation haute : « ${t} »`);
   }
   // Le chapô dit les trois limites et renvoie à la CPAM.
-  assert.match(r.chapo('x'), /règles de cumul.*indemnités kilométriques.*majorations locales.*CPAM/s);
+  assert.match(r.chapo('x'), /règles de cumul.*déplacements.*CPAM/s);
 });

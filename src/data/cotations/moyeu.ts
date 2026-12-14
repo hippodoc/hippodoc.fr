@@ -310,7 +310,7 @@ export const TEXTES = {
     /** `date` : la date de la page d'ameli, en clair. */
     chapo: (date: string) =>
       typographier(
-        `Les tarifs de référence de l’Assurance Maladie en Guadeloupe, en Martinique, en Guyane, à La Réunion et à Mayotte, au tarif opposable, recopiés de sa page des tarifs conventionnels datée du ${date}. L’assistant ne cote pas encore l’outre-mer : les règles de cumul, les indemnités kilométriques et les majorations locales n’y sont pas. Vérifie auprès de ta CPAM.`,
+        `Les tarifs de référence de l’Assurance Maladie en Guadeloupe, en Martinique, en Guyane, à La Réunion et à Mayotte, au tarif opposable, recopiés de sa page des tarifs conventionnels datée du ${date}. L’assistant ne cote pas encore l’outre-mer : il ne calcule ni les règles de cumul ni les déplacements pour ces territoires. Vérifie auprès de ta CPAM.`,
       ),
     mgFranceAvant: typographier('Des exemples de cotations courantes en outre-mer : '),
     mgFrance: 'la plaquette DROM de MG France',

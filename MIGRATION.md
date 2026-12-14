@@ -19157,7 +19157,7 @@ moteur est identique).
   dans `outils/cotations/releves/` (les huit ajoutés ne sont pas dans `releves.json`, qui ne porte que les relevés cités).
 - **Le bloc** : dans la feuille sable du tableau des codes, après le groupe de la CCAM (« Repères outre-mer », `h2`,
   `#reperes-outre-mer`), une pastille de plus sous le chapô du tableau, la phrase d'honnêteté (tarifs de référence d'ameli
-  à cette date ; l'assistant ne cote pas l'outre-mer : règles de cumul, IK, majorations locales ; « Vérifie auprès de ta
+  à cette date ; l'assistant ne cote pas l'outre-mer : il ne calcule ni les règles de cumul ni les déplacements pour ces territoires (texte corrigé : « majorations locales » retiré, aucun relevé ne les nomme) ; « Vérifie auprès de ta
   CPAM »), le lien « la plaquette DROM de MG France », le pli des 58 codes (comme ceux des groupes : fermé au téléphone,
   montré ouvert à partir de 640 px ; ouvert par `:target` à toute largeur), les deux notes (« — », CCAM), la ligne de
   source. Cinq colonnes à partir de 760 px ; en dessous, une fiche par code, les trois montants côte à côte sous le nom
