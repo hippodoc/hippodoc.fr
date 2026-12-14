@@ -526,9 +526,21 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   la porte : `requete` et `articlesVoisins` du registre disent la requête de chaque outil et
   les articles qui la touchent déjà, à départager avant de construire. Avant de mettre « rosp »
   dans une adresse, vérifier ce qu'en fait la convention médicale de 2024. À la première page
-  `/outils/…`, son fil d'Ariane est Accueil › Outils gratuits › outil, et les outils existants
-  passent au même fil à ce moment-là. Leur adresse ne change jamais (adresses figées) ; leur
-  fil et leur JSON-LD, pas avant.
+  `/outils/…`, son fil d'Ariane est Accueil › Outils gratuits › outil (les cotations, depuis le
+  13 décembre 2026), et les outils existants passent au même fil (› page pour une page plus
+  profonde : fiche d'un conseil, pages du guide des déclarations, calculette) le **20 décembre
+  2026**, à l'écran et dans le `BreadcrumbList` : `FIL_DES_OUTILS_LE` de
+  `src/lib/fil-des-outils.ts`, lu par `depuis()` (`src/lib/date-du-rendu.ts`, date de la
+  construction ; MIGRATION.md § 9.iy, tâche 6). `/guide`, sans fil à l'écran, reçoit ce jour-là
+  un `BreadcrumbList` seul, comme `/simulateur`. Leur adresse ne change jamais (adresses
+  figées). `verify-site.mjs` (« 4 unvicies ») vérifie le fil d'avant avant la date, le nouveau
+  ensuite, sur les pages des outils en ligne de /outils.
+- **Changements datés** (`src/lib/date-du-rendu.ts`) : le site ne change que quand il se
+  construit ; un changement à date s'écrit derrière `depuis('AAAA-MM-JJ')` (vrai le jour de la
+  construction ou après) et une construction lancée ce jour-là le met en ligne. Une seule
+  horloge, `DATE_DU_RENDU` (UTC), partagée avec la garde des cotations. Pour essayer une date :
+  `DATE_DU_RENDU=AAAA-MM-JJ npm run build`, puis la même variable à `verify-site.mjs` (ignorée
+  quand `VERCEL_ENV` vaut `production`) ; laisser `dist/` construit sans elle.
 - **Contrôle « 4 novodecies »** (`verify-site.mjs`, messages « outils : … ») : il échoue si
   /outils manque au sitemap ; si un élément `data-etat="en-ligne"` (lignes et carte du
   simulateur) n'a pas exactement un lien, vers une page du sitemap ; si une ligne
@@ -573,7 +585,7 @@ Plan 1 (§ 9.ir, `docs/superpowers/plans/2026-12-07-cotations-base.md`) : la bas
 moyeu `/outils/cotations` et six pages d'actes. **Publiés le 13 décembre 2026** (MIGRATION.md § 9.iv : les
 56 cas courants validés le 13 décembre 2026, feuille remplie à la demande du propriétaire, qui l'a relue et
 accepté d'être nommé en « Relu par » ; `PUBLICATION_COTATIONS = '2026-12-13'`). Plan 3 : menu (pas avant le
-6 janvier 2027), fils d'Ariane des outils existants (une semaine après le lancement), liens des articles.
+6 janvier 2027), fils d'Ariane des outils existants (le 20 décembre 2026, derrière `depuis()` : § 9.iy, tâche 6), liens des articles.
 Avant cette date, aucune page publiée n'importait ni n'affichait `src/data/cotations/` ; la garde reste en
 place (un cas courant ajouté sans validation, ou la date retirée, referme tout). La garde (plan 2, tâche 2 ; relecture
 finale, I4) : `etatDePublication()` (`src/lib/cotations/publication.ts`) rend `fermee`, `apercu` ou `publiee`.

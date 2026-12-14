@@ -18526,6 +18526,68 @@ Le `title`, la description, le chapô et la FAQ de `/outils`, et `llms.txt`, nom
 **Vérifié** : build (124 pages) et `verify-site.mjs` ; `npm run test:cotations` (458) ; seuls changent dans `dist/`
 les quatre articles (la phrase, `dateModified`, « Mis à jour le ») et quatre `lastmod` de `sitemap-0.xml`.
 
+#### 9.iy, tâche 6 : les fils d'Ariane des outils, le 20 décembre 2026 (14 décembre 2026)
+
+Décidé avant la première page `/outils/…` (CLAUDE.md, « Les outils gratuits ») : à la première page sous `/outils`,
+les outils existants passent au fil Accueil › Outils gratuits › outil. Les cotations sont en ligne depuis le
+13 décembre 2026 ; le propriétaire a fixé le changement une semaine après, **le 20 décembre 2026**. Codé dès
+maintenant, derrière la date de la construction : avant le 20, le build est identique ; la construction du 20 (tâche
+programmée, pull request d'une ligne au journal du chantier) le met en ligne.
+
+**La date** : `src/lib/date-du-rendu.ts` (nouveau) : `DATE_DU_RENDU` (date UTC de la construction, lue une fois),
+`estDateIso`, `dateDuRendu(env, maintenant)` et `depuis(date, aujourdhui = DATE_DU_RENDU)`. La garde des cotations
+(`src/lib/cotations/publication.ts`) réexporte `DATE_DU_RENDU` et `estDateIso` d'ici : une seule horloge pour tout le
+build (moyeu, pages d'actes, garde, fils, `verify-site.mjs`). `DATE_DU_RENDU=AAAA-MM-JJ` dans l'environnement force la
+date (essais ; ignoré quand `VERCEL_ENV` vaut `production` ; une date mal écrite arrête la construction) ; à passer
+au build et à `verify-site.mjs`. La tâche du menu (6 janvier 2027) s'en sert aussi.
+
+**Le fil** : `src/lib/fil-des-outils.ts` (nouveau) : `FIL_DES_OUTILS_LE = '2026-12-20'`, `filParLesOutils()`,
+`elementsDuFil()` (les `itemListElement`, « Outils gratuits » → `${SITE_URL}/outils` inséré après « Accueil » ;
+avant la date, la sortie d'avant, clé pour clé). Pages (41, celles des outils en ligne de `/outils`, hors cotations) :
+- `/simulateur`, `/guide-declarations`, `/guide-declarations/calculette` : `BreadcrumbList` seul (pas de fil à
+  l'écran) : Accueil › Outils gratuits › Simulateur ; … › Guide Déclarations ; … › Guide Déclarations › HippoCalc ;
+- `/guide-declarations/2042-c-pro`, `/dsfu-pamc`, `/medecin-remplacant` (`GuideSousPage.astro`) : écran et schéma,
+  Accueil › Outils gratuits › Guide Déclarations › page ;
+- `/licence-remplacement` et ses 33 fiches : écran et schéma, Accueil › Outils gratuits › Licence de remplacement
+  (› ville) ;
+- `/guide` : aucun fil, ni à l'écran ni dans le JSON-LD, jusqu'ici ; à partir du 20, un `BreadcrumbList` seul,
+  Accueil › Outils gratuits › Guide du remplaçant (le titre de la ligne de `/outils`), comme `/simulateur`. Pas de
+  fil ajouté à l'écran : ce serait un nouvel élément dans le premier écran de la page, que rien n'a décidé.
+Les maillons intermédiaires d'avant (« Guide Déclarations », « Licence de remplacement ») restent ; le lien
+« Outils gratuits » du fil à l'écran n'a pas de `data-ph`, comme les autres liens de ces fils (l'autocapture le
+mesure quand même ; les cotations ont le leur, `cotations_fil_outils`). Texte nouveau à l'écran : « Outils gratuits »
+(le nom de la page `/outils`), sur 37 pages, à partir du 20.
+
+**Contrôle** : `verify-site.mjs`, « 4 unvicies » (messages « fil des outils : … ») : pages relevées d'après les
+outils en ligne de `/outils` (« 4 novodecies ») ; à partir de la date, un seul `BreadcrumbList` par page, positions
+1 à n, position 2 « Outils gratuits » → `https://www.hippodoc.fr/outils`, dernier maillon la page, fil à l'écran
+(s'il y en a un) qui commence par Accueil (/) puis Outils gratuits (/outils) ; avant la date, aucun maillon vers
+`/outils`, à l'écran comme dans le schéma. Les règles de § 9.in restent vérifiées sur toutes les pages. Essayé par
+mutation : le build du 20 vérifié sans la variable (78 refus), le build forcé au 20 sans le changement de fil
+vérifié avec la variable (78 refus), un fil à l'écran retiré sur une fiche (1 refus).
+
+**Preuves** (script de comparaison des deux `dist/`, octet par octet, puis fil retiré des deux côtés) :
+- build du 14 décembre contre le build de `efdbf17` (avant la tâche) : 1 483 fichiers, **aucune différence** ;
+- build forcé au 20 décembre contre un témoin construit au même jour forcé, le changement de fil reporté à 2099
+  (la date des cotations est la même des deux côtés) : **41 pages** changent, toutes des pages d'outils, et rien
+  d'autre qu'un fil d'Ariane (écran et `BreadcrumbList`) ; aucune feuille, aucun script, aucun autre fichier ; feuille
+  commune inchangée.
+Le build forcé au 20 diffère aussi du build du 14 sur les pages des cotations (la date de la construction qu'elles
+affichent) : attendu, c'est la même horloge.
+
+**Mesuré** (Chromium, build forcé au 20, police chargée) : fiche `/licence-remplacement/versailles-saint-quentin`
+(le fil le plus long), `/licence-remplacement`, `/guide-declarations/dsfu-pamc` et `/2042-c-pro`, à 320, 390 et
+1 280 px : aucun débordement (`scrollWidth` = largeur), aucun élément du fil qui en chevauche un autre. Le fil passe
+sur deux lignes à 390 px (le nom de la page à la ligne) ; à 320 px sur les pages du guide, les deux premiers liens et
+« Guide Déclarations » sont sur deux lignes de liens, chacune de 44 px de haut (cible de toucher de
+`.gd-ariane a`) : l'écart entre ces deux lignes est plus grand que sous les fiches de la licence (qui rattrapent la
+cible par une marge négative). Laissé tel quel (aucune feuille ne change dans cette tâche) ; à reprendre si le
+propriétaire le trouve lâche.
+
+**Vérifié** : build (124 pages) et `verify-site.mjs` sans la variable (fil d'avant) et avec
+`DATE_DU_RENDU=2026-12-20` (nouveau fil) ; `npm run test:cotations` (466, dont 8 nouveaux :
+`src/lib/cotations/test/date-du-rendu.test.ts`). `dist/` laissé construit sans la variable.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

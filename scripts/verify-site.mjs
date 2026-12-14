@@ -22,6 +22,7 @@ import { lastmodDeLaPage, refusDesExemples } from '../src/lib/cotations/pages.ts
 import { PAGES_ACTES, cheminDeLaPage } from '../src/data/cotations/pages.ts';
 import { FAQ_MOYEU, RELU_PAR } from '../src/data/cotations/moyeu.ts';
 import { relecteur, relecture, tarifsPlusRecentsQueLaPage } from '../src/lib/cotations/moyeu.ts';
+import { FIL_DES_OUTILS_LE, MAILLON_OUTILS, filParLesOutils } from '../src/lib/fil-des-outils.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /* La garde de publication des cotations (bloc « cotations », plus bas) : le plancher des FAQ et le
@@ -1985,6 +1986,9 @@ for (const url of urls) {
     }
   }
 }
+// Les adresses des outils en ligne de /outils (lignes et carte du simulateur), relevées en « 4 novodecies »
+// et lues en « 4 unvicies » (fils d'Ariane des outils).
+const ADRESSES_DES_OUTILS = [];
 /* 4 novodecies. La page des outils gratuits (MIGRATION.md § 9.il).
    /outils range les outils par besoin, d'après le registre src/data/outils.ts : une ligne
    (`<li data-outil data-etat>`) par outil, la carte du simulateur en tête. La page, son JSON-LD et
@@ -2046,6 +2050,7 @@ for (const url of urls) {
         if (!cheminsSitemap.has(chemin)) fail(`outils : la ligne « ${outil} » mène à ${href}, qui n'est pas une page du sitemap`);
         enLigne.push(`${SITE}${chemin === '/' ? '' : chemin}`);
         hrefsEnLigne.add(href);
+        ADRESSES_DES_OUTILS.push(chemin);
         const titre = el.match(/<(?:a|h2)\b[^>]*\bclass="[^"]*\bou-(?:ligne|sim)-t\b[^"]*"[^>]*>([\s\S]*?)<\/(?:a|h2)>/i)?.[1];
         if (!titre) fail(`outils : la ligne « ${outil} » n'a pas de titre (ou-ligne-t, ou-sim-t)`);
         else titreDeLaPage.set(href, net(titre));
@@ -2258,6 +2263,65 @@ for (const url of urls) {
     const pages = [...cheminsSitemap].filter((c) => c.startsWith('/outils/cotations')).length;
     const raison = ETAT_COTATIONS === 'apercu' ? 'aperçu (COTATIONS_APERCU=1, noindex, hors sitemap)' : indexees ? 'publiée (cas courants validés, date de publication atteinte)' : 'fermée';
     console.log(`Cotations : publication ${raison}, ${valides}/${courants} cas courants validés, ${pages} page(s) au sitemap${publiees ? '' : `, base absente du build (${marqueurs.length} marqueurs)`}`);
+  }
+}
+
+/* 4 unvicies. Les fils d'Ariane des outils (plan 3 des cotations, tâche 6 ; MIGRATION.md § 9.iy).
+   Décidé avant la première page /outils/… (CLAUDE.md, « Les outils gratuits ») : le fil des outils
+   existants devient Accueil › Outils gratuits › outil (› page) le `FIL_DES_OUTILS_LE` (20 décembre 2026),
+   date de la construction lue par `filParLesOutils()` (src/lib/fil-des-outils.ts, la même horloge que le
+   build : `DATE_DU_RENDU`, que la variable du même nom force aux essais, à passer au build ET ici).
+   Les pages : celles du sitemap dont l'adresse est celle d'un outil en ligne de /outils (relevées en
+   « 4 novodecies »), ou en dessous, hors /outils/cotations (qui a déjà ce fil). Le contrôle échoue si :
+     - un outil en ligne n'a aucune page au sitemap (le contrôle passerait à vide), ou aucune page n'est lue ;
+     - à partir de la date : une page n'a pas exactement un BreadcrumbList ; ses positions ne vont pas de 1
+       à n ; la position 2 n'est pas « Outils gratuits » → ${SITE}/outils ; le dernier maillon n'est pas la
+       page elle-même ; son fil à l'écran (s'il en a un) n'est pas Accueil (/) puis Outils gratuits
+       (/outils) en tête ;
+     - avant la date : un BreadcrumbList ou le fil à l'écran passe par /outils (le fil ne change pas avant
+       le jour dit) ; un BreadcrumbList n'a pas la page pour dernier maillon, ou plus d'un par page.
+   Les règles de § 9.in (Accueil = la canonique de l'accueil, aucune barre finale) sont vérifiées pour
+   toutes les pages au début du script. */
+{
+  const parLesOutils = filParLesOutils();
+  const outils = [...new Set(ADRESSES_DES_OUTILS)].filter((h) => h !== '/outils' && !h.startsWith('/outils/'));
+  const sousOutil = (chemin) => outils.some((h) => chemin === h || chemin.startsWith(`${h}/`));
+  const pages = [...cheminsSitemap].filter(sousOutil).sort();
+  const avant = errors.length;
+  for (const h of outils) if (!pages.some((c) => c === h || c.startsWith(`${h}/`))) fail(`fil des outils : l'outil ${h} n'a aucune page au sitemap`);
+  if (!pages.length) fail('fil des outils : aucune page d\'outil lue (les adresses des outils de /outils sont introuvables)');
+  const outilsUrl = `${SITE}${MAILLON_OUTILS.chemin}`;
+  for (const chemin of pages) {
+    const fichier = resolve(dist, chemin.replace(/^\//, ''), 'index.html');
+    if (!existsSync(fichier)) { fail(`fil des outils : ${chemin} n'est pas construite`); continue; }
+    const html = readFileSync(fichier, 'utf8');
+    const url = `${SITE}${chemin}`;
+    const fils = ldDe(html).filter((b) => b['@type'] === 'BreadcrumbList');
+    const nav = html.match(/<nav aria-label="Fil d(?:'|&#39;|&#x27;)Ariane"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    const liens = nav === undefined ? null : [...nav.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)].map(([, h, t]) => [h, texteDe(t)]);
+    if (fils.length > 1) fail(`fil des outils : ${chemin} a ${fils.length} BreadcrumbList, un seul attendu`);
+    const maillons = [...(fils[0]?.itemListElement ?? [])].sort((a, b) => a.position - b.position);
+    const cible = (m) => (typeof m?.item === 'string' ? m.item : m?.item?.['@id']);
+    if (fils.length && (maillons.some((m, i) => m.position !== i + 1) || cible(maillons.at(-1)) !== url)) {
+      fail(`fil des outils : ${chemin} : BreadcrumbList aux positions ${maillons.map((m) => m.position).join(', ')}, dernier maillon ${cible(maillons.at(-1))} (attendu : 1 à n, puis la page, ${url})`);
+    }
+    if (parLesOutils) {
+      if (fils.length !== 1) { fail(`fil des outils : ${chemin} sans BreadcrumbList à partir du ${FIL_DES_OUTILS_LE}`); continue; }
+      const deux = maillons[1];
+      if (maillons.length < 3 || deux.name !== MAILLON_OUTILS.nom || cible(deux) !== outilsUrl) {
+        fail(`fil des outils : ${chemin} : BreadcrumbList, position 2 « ${deux?.name} » → ${cible(deux)} ; attendu « ${MAILLON_OUTILS.nom} » → ${outilsUrl} à partir du ${FIL_DES_OUTILS_LE}`);
+      }
+      if (liens && (liens[0]?.[0] !== '/' || liens[1]?.[0] !== MAILLON_OUTILS.chemin || liens[1]?.[1] !== MAILLON_OUTILS.nom)) {
+        fail(`fil des outils : ${chemin} : fil à l'écran ${liens.map(([h, t]) => `« ${t} » (${h})`).join(' › ')} ; attendu Accueil (/) › ${MAILLON_OUTILS.nom} (${MAILLON_OUTILS.chemin}) en tête à partir du ${FIL_DES_OUTILS_LE}`);
+      }
+    } else {
+      if (maillons.some((m) => cible(m) === outilsUrl || m.name === MAILLON_OUTILS.nom)) fail(`fil des outils : ${chemin} : le BreadcrumbList passe par ${MAILLON_OUTILS.nom} avant le ${FIL_DES_OUTILS_LE}`);
+      if (liens?.some(([h]) => h === MAILLON_OUTILS.chemin)) fail(`fil des outils : ${chemin} : le fil à l'écran passe par ${MAILLON_OUTILS.chemin} avant le ${FIL_DES_OUTILS_LE}`);
+    }
+  }
+  if (errors.length === avant) {
+    const ecrans = pages.filter((c) => /<nav aria-label="Fil d(?:'|&#39;|&#x27;)Ariane"/.test(readFileSync(resolve(dist, c.replace(/^\//, ''), 'index.html'), 'utf8'))).length;
+    console.log(`Fils des outils : ${pages.length} pages de ${outils.length} outils (${ecrans} avec un fil à l'écran), ${parLesOutils ? `Accueil › ${MAILLON_OUTILS.nom} › outil (depuis le ${FIL_DES_OUTILS_LE})` : `fil d'avant (jusqu'au ${FIL_DES_OUTILS_LE} exclu)`}`);
   }
 }
 
