@@ -19701,6 +19701,16 @@ Audit SEO de la page (demandé par le propriétaire) ; il a validé « les 3 poi
   salaire net ; mesure des requêtes à 4 semaines (Search Console).
 - Lighthouse local 99 / 100 / 100 / 100, CLS 0.
 
+### 9.jg Liens vers les aides de l'interne depuis la licence de remplacement (14 décembre 2026)
+
+Audit SEO de la page des aides (§ 9.jf), point « maillage », validé par le propriétaire (« Go »). Les
+pages de la licence (l'accueil `/licence-remplacement` et chaque fiche de conseil) sont lues par des
+internes : leur liste « Pour aller plus loin » gagne « Aides, primes et salaire de l'interne : à quoi
+as-tu droit ? » → `/outils/aides-internes` (`data-ph="licence_aides_internes"`). Aucun autre texte ne
+change ; le `lastmod` des fiches reste la date de leur relevé (le lien n'en est pas un).
+Non faits, et pourquoi : l'accueil (un texte ajouté y est une décision d'épure, § 9.eu) et `/tarifs`
+(premier écran mesuré au pixel, § 9.gs) ; `/guide` n'a pas de liste de liens où l'ajouter.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
