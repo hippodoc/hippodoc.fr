@@ -18833,6 +18833,62 @@ contenu) est juste dessous, toujours hors des plis de la FAQ. Mesuré de nouveau
 loupe 0 écart (pli fermé et ouvert), WebKitGTK stable, sans chevauchement ni débordement ; seules les pages des
 cotations changent contre `69d3620` ; captures « après » refaites.
 
+#### 9.iy, actes ajoutés d'après les plaquettes de MG France (14 décembre 2026)
+
+Le propriétaire a apporté les plaquettes « Cotation pratique du spécialiste en médecine générale » de MG France, métropole
+et DROM, tarifs « au 1er janvier 2026 » (https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires). Rangées au
+registre au rang 4 (`mgfrance-plaquette-metropole-2026`, `mgfrance-plaquette-drom-2026`, fichiers dans
+`outils/cotations/sources/documents/`, empreintes au registre), elles ont servi de liste de contrôle : chaque code de la
+plaquette de métropole absent de la base a un verdict dans `couverture.md` (« Les plaquettes de MG France »). Aucune valeur
+n'en vient : libellés et tarifs S1 et S2 relevés dans la CCAM version 85 (`ameli-ccam-complete`), datés par l'annexe 24
+(colonne « au 01/07/25 », P16), cumuls par le livre III de la CCAM et l'article 11 A de la NGAP. Rapport détaillé pour le
+relecteur de la facturation : `actes-mgf-rapport.md` (scratchpad de la session).
+
+- **Vingt actes de la CCAM** (fiche `actes-du-cabinet.json`, six actes cochables et cinq questions de geste) : bouchons
+  d'oreille `CAGD001`, `CAGD002` ; infiltration du canal carpien `AHLB006` ; tests d'évaluation `ALQP003`, `ALQP006` ;
+  dépistage de la surdité avant 3 ans `CDRP002`, vision binoculaire `BLQP010` ; contentions, attelles, réductions
+  `MADP001`, `MEEP002`, `MFEP001`, `MZMP001`, `MGMP001`, `NFMP001`, `NFMP002`, `NGMP001`, `NGMP002` ; panaris
+  `MJPA010`, thrombose hémorroïdaire `EGFA007`, corps étranger `QAGA003`, tamponnement nasal `GABD002`. Aucun n'a de
+  dérogation de cumul (livre III, article III-3 A, points 1 à 13) : face à la consultation, seul l'acte le plus élevé,
+  comparé à G seule (P27) ; CAGD002 l'emporte en secteur 1 et perd en secteur 2. Le modificateur M sur les quatre qui
+  l'admettent et l'emportent (MADP001, MEEP002, MZMP001, NFMP001) ; NGMP001 et GABD002 en urgence : deux lectures, non
+  couvert (comme I42). MCU : l'acte de plus de 45 € l'emporte (« ? » P27), de 30 à 45 € non couvert.
+- **Contexte couvert, et pourquoi si étroit** : au cabinet, du lundi au samedi midi de 8 h à 20 h, adressé par personne,
+  sans autre acte coché. Ailleurs, non couvert, et la raison le dit : à domicile (ID et IK), en téléconsultation, sans le
+  patient, la nuit, le week-end ou un jour férié (majorations et modificateurs F, P, S, U), adressé par le SAS ou le 15,
+  avec un autre acte (paires non écrites). Élargir se fera acte par acte, comme pour la suture (P27, I52).
+- **Conditions des textes** : ALQP003 et ALQP006, « Selon les recommandations de la HAS en vigueur » (« ? ») ; MADP001,
+  MZMP001, MGMP001, NFMP002, NGMP002, « l'immobilisation provisoire préalable à un traitement sanglant ne peut pas être
+  facturée » (« ? ») ; CDRP002 « avant l'âge de 3 ans » (⊘ au-delà de 5 ans) ; MFEP001 « Indication : pronation
+  douloureuse chez l'enfant » (⊘ à partir de 26 ans, non couvert de 16 à 25 ans).
+- **CDRP002 et BLQP010 dans la même séance** (carte, P13 bis) : la plaquette écrit « CDRP002 + ½ BLQP010 = 63,41 » à la
+  consultation des 2 ans et demi. Deux lectures (l'association de deux actes du livre III, ou « seul l'acte le plus
+  élevé » de la NGAP lu à la lettre) : la ligne porte CDRP002, BLQP010 « Non ajoutée » et un « ? ». À trancher par le
+  propriétaire.
+- **Correction d'une ligne existante : YYYY490**, « Supplément pour électrocardiographie réalisée au domicile du patient »
+  (9,60 €, en sus et à plein tarif, « en dehors de tout établissement de soins »). La plaquette l'écrit avec VG + MD +
+  DEQP003 ; la base ne l'avait pas. Question `ecgDomicile` : chez le patient, le supplément ; en établissement pour
+  personnes âgées, deux lectures (non ajouté, « ? ») ; à préciser (défaut), rien de plus et un « ? ». Cas B13 : un « ? »
+  de plus ; deux cas nouveaux.
+- **Non ajoutés** : K9 et K16 (brûlures) à fournir par le propriétaire (aucun document de rang 1 à 3 n'écrit leur
+  montant) ; échographies (ZCQM008, GFQM001, ZCQM003, JAQM003, JDQM001, QZQM001, PBQM002, JNQM001) et polygraphie
+  (GLQP007), hors champ à décider (appareil, formation, compte rendu ; règles d'association propres) ; CERP002
+  (rééducation vestibulaire), QZFA036 avec FSD, YYYY010, les modificateurs P, S, U, F, le certificat de décès : hors champ
+  à décider.
+- **Plaie superficielle de la main (audit d'usage)** : reste non couverte (modificateur R, +50 %, que le moteur ne porte
+  pas : il ne connaît que des montants écrits) ; la raison dit maintenant les codes selon la longueur et R.
+- **Recherche** : synonymes (cérumen, test cognitif, MMS, Hamilton, dépression, surdité, vision, Lang, contention,
+  attelle, entorse, panaris, épistaxis…). **Moyeu** : 21 lignes au tableau (110), une entrée de « Ce qui a changé ».
+- **Cas** : 38 cas d'école (famille K, `k-actes-du-cabinet.json`), 19 négatifs, et 2 cas de B13 ; 416 cas, 54 % de
+  négatifs ; aucun courant (la garde de publication n'en dépend pas). Feuille de validation : 41 cas de plus (85).
+  Cas de chemin : 28 nouveaux, 1 retiré (`n-hors-champ-p27-mcu-spirometrie`, désormais exercée par un cas d'école).
+- **Oracle** : les jeux de l'oracle d'avant (2 518, tirés avec l'ancienne base), rejoués sur l'ancienne et la nouvelle
+  base : 4 diffèrent, tous voulus. B13 (un « ? » de plus : où l'ECG a été fait) ; B22 et un cas de chemin à domicile avec
+  l'ECG (la question `ecgDomicile` s'affiche, même résultat) ; I41 (le texte de la raison). Les empreintes de l'oracle
+  changent toutes : les réponses effectives portent les défauts des six questions nouvelles ; les jeux tirés changent
+  (six actes de plus).
+- **Poids** : `moteur.json` 90 Ko en gzip (82 Ko avant ; plafond 100 Ko).
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

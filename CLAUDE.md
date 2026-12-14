@@ -772,7 +772,7 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   résultat. Les boutons en grille, jamais en rangée qui boite. Une marge sur un `p` ou un `ul` de l'îlot ne
   vaut que parce que la remise à zéro est `.co :where(…)` : ne pas la rendre plus lourde.
 - **Le moyeu** : `src/pages/outils/[cotations].astro` (ce nom pour que sa feuille sorte en
-  `_cotations_.*.css`), textes `src/data/cotations/moyeu.ts` (`TABLEAU` : 89 conditions, chacune avec ses
+  `_cotations_.*.css`), textes `src/data/cotations/moyeu.ts` (`TABLEAU` : 110 conditions, chacune avec ses
   relevés ; `refusDuMoyeu` arrête la construction si un code n'a pas sa ligne ou un relevé manque ;
   `PAGES_D_ACTES`, `RELU_PAR` = Dr. Ryan Goburdhun, le 13 décembre 2026, avec son accord écrit : son nom,
   clé de `AUTEURS` de `src/lib/site.ts`, mène à sa fiche de /qui-sommes-nous, `relecteur()` sinon arrête
