@@ -31,7 +31,10 @@ import { MENU_AVEC_COTATIONS } from '@/lib/menu-outils';
  * « Cotations » (/outils/cotations) entre dans la liste, juste avant « Tous les
  * outils », et donc dans le tiroir, le 6 janvier 2027 (`MENU_AVEC_COTATIONS`,
  * src/lib/menu-outils.ts ; MIGRATION.md § 9.iy, tâche 7) : en dernier, les
- * outils déjà là gardent leur rang (mesure comparable avant et après).
+ * outils déjà là gardent leur rang (mesure comparable avant et après). Le même
+ * jour, « Licence de remplacement » quitte le tiroir seulement (`horsTiroir` :
+ * un clic en 30 jours ; le tiroir tient de nouveau à 390 × 844 sans défiler) ;
+ * elle reste dans la liste de l'ordinateur, le pied et /outils.
  * Fermée, la liste n'est que transparente et sans clic : un lecteur d'écran y
  * lit ses liens. Échap ne la ferme pas (aucun script). Si le simulateur perd
  * des visites, il reprend dans la barre la place de « Pour qui » (conception
@@ -83,7 +86,9 @@ const COTATIONS = { href: '/outils/cotations', label: 'Cotations', desc: 'La cot
 const outilsItems = [
   { ...SIMULATEUR, desc: 'Ce qu’il te reste vraiment, en 2\u00a0minutes' },
   { href: '/guide-declarations', label: 'Guide des déclarations', desc: '2035, 2042-C PRO, DSFU\u00a0: la bonne case', ph: 'landing_resource_guide-declarations' },
-  { href: '/licence-remplacement', label: 'Licence de remplacement', desc: 'Ton conseil de l’Ordre, fac par fac', ph: 'landing_resource_licence-remplacement' },
+  /* `horsTiroir` (décision du propriétaire du 14 décembre 2026, § 9.iy, tâche 7) : le jour où
+     « Cotations » entre, la licence quitte le tiroir (une ligne pour une), pas la liste de l'ordinateur. */
+  { href: '/licence-remplacement', label: 'Licence de remplacement', desc: 'Ton conseil de l’Ordre, fac par fac', ph: 'landing_resource_licence-remplacement', horsTiroir: MENU_AVEC_COTATIONS },
   { href: '/guide', label: 'Guide du remplaçant', desc: 'PDF offert\u00a0: licence, contrat, cotisations', ph: 'landing_resource_guide-remplacant' },
   ...(MENU_AVEC_COTATIONS ? [COTATIONS] : []),
   { href: '/outils', label: 'Tous les outils', desc: 'La calculette fiscale, et ceux qui arrivent', ph: 'landing_resource_outils', tous: true },
@@ -93,7 +98,7 @@ const outilsItems = [
    de la barre et le blog dans une feuille à lignes ; les autres outils dans une
    seconde feuille. */
 const principaux = [...navItems, BLOG];
-const outilsTiroir = outilsItems.filter((item) => item.href !== SIMULATEUR.href);
+const outilsTiroir = outilsItems.filter((item) => item.href !== SIMULATEUR.href && !('horsTiroir' in item && item.horsTiroir));
 const phMobile = (ph: string) => `landing_mobile_${ph.replace('landing_', '')}`;
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';

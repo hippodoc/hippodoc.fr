@@ -728,7 +728,13 @@ const MESURE_ENTETE_PIED_AVANT = [
   'footer : a | /rgpd | landing_footer_rgpd |  |  | RGPD',
   'footer : button |  |  |  | data-cookie-prefs | Préférences cookies',
 ];
-const MESURE_ENTETE_PIED = MESURE_ENTETE_PIED_AVANT.flatMap((r) => (MENU_COTATIONS && MESURE_COTATIONS[r] ? [MESURE_COTATIONS[r], r] : [r]));
+// Décision du propriétaire du 14 décembre 2026 (§ 9.iy, tâche 7) : le même jour, la licence quitte le tiroir
+// seulement ; sa série du tiroir s'arrête, celle de la liste de l'ordinateur continue.
+const HORS_TIROIR = ['header : a | /licence-remplacement | landing_mobile_resource_licence-remplacement |  |  | Licence de remplacement Ton conseil de l’Ordre, fac par fac'];
+const MESURE_ENTETE_PIED = MESURE_ENTETE_PIED_AVANT
+  .filter((r) => !(MENU_COTATIONS && HORS_TIROIR.includes(r)))
+  .flatMap((r) => (MENU_COTATIONS && MESURE_COTATIONS[r] ? [MESURE_COTATIONS[r], r] : [r]));
+if (HORS_TIROIR.some((r) => !MESURE_ENTETE_PIED_AVANT.includes(r))) fail('en-tête et pied : HORS_TIROIR vise un repère absent de MESURE_ENTETE_PIED_AVANT');
 if (Object.keys(MESURE_COTATIONS).some((r) => !MESURE_ENTETE_PIED_AVANT.includes(r))) fail('en-tête et pied : MESURE_COTATIONS vise un repère absent de MESURE_ENTETE_PIED_AVANT');
 // Pages sans l'en-tête ni le pied du site, et pourquoi.
 const PAGES_SANS_ENTETE = new Set([
@@ -2137,6 +2143,21 @@ const ADRESSES_DES_OUTILS = [];
         const t = net(interieur.match(/<span\b[^>]*\bclass="hd-res-t"[^>]*>([\s\S]*?)<\/span>/i)?.[1] ?? '');
         if (!t.startsWith(titreDeLaPage.get(href))) fail(`outils : l'en-tête titre ${href} « ${t} », /outils « ${titreDeLaPage.get(href)} » : le titre du menu doit commencer par celui de la page`);
       }
+    }
+    // Le tiroir (§ 9.iy, tâche 7) : sous « Outils gratuits », les liens de la liste de l'ordinateur, dans son
+    // ordre, sans le simulateur (en carte, en tête) ; à partir du MENU_COTATIONS_LE, sans la licence aussi
+    // (décision du propriétaire du 14 décembre 2026), qui reste dans la liste. Et le bouton « Outils
+    // gratuits » prend `is-current` sur une fiche de la licence, qui reste dans la liste.
+    {
+      const tiroir = html.match(/<nav\b[^>]*\sclass="hd-drawer-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
+      const feuille = tiroir.split(/class="hd-item hd-drawer-label"/)[1] ?? '';
+      const liensTiroir = [...feuille.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].map((m) => m[1]);
+      const attendus = liensMenu.filter((h) => h !== '/simulateur' && !(MENU_COTATIONS && h === '/licence-remplacement'));
+      if (liensTiroir.join(' ') !== attendus.join(' ')) fail(`outils : le tiroir, sous « Outils gratuits », mène à ${liensTiroir.join(', ') || 'rien'} ; attendu ${attendus.join(', ')} (la liste de l'ordinateur sans le simulateur${MENU_COTATIONS ? ', ni la licence depuis le ' + MENU_COTATIONS_LE : ''})`);
+      if (MENU_COTATIONS && !liensMenu.includes('/licence-remplacement')) fail('outils : la licence a quitté la liste « Outils gratuits » de l\'ordinateur : elle ne quitte que le tiroir (§ 9.iy, tâche 7)');
+      const fiche = [...cheminsSitemap].find((c) => c.startsWith('/licence-remplacement/'));
+      const hf = fiche ? readFileSync(resolve(dist, fiche.slice(1), 'index.html'), 'utf8') : '';
+      if (fiche && !/<button\b[^>]*\sclass="hd-res-btn is-current"[^>]*\sdata-ph="landing_nav_outils"/.test(hf)) fail(`outils : sur ${fiche}, le bouton « Outils gratuits » n'a pas is-current (la licence est dans la liste)`);
     }
     // La colonne « Outils gratuits » du pied : mêmes outils, mêmes noms (le libellé peut les prolonger).
     const debutColonne = html.search(/<h3\b[^>]*>\s*Outils gratuits\s*<\/h3>/i);

@@ -100,9 +100,13 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   lue dans dist/). **Condition de la mise en ligne**, vérifiée par la session programmée du
   6 janvier avant la construction : le bilan à 30 jours du simulateur (repli ci-dessous,
   § 9.il) ; s'il déclenche le repli, le propriétaire tranche avant, et la date de
-  `MENU_COTATIONS_LE` se repousse. ⚠️ Mesuré : avec elle, le tiroir à 390 × 844 ne tient
-  plus sans défiler (− 50 px, contre + 11 px avant) : décision du propriétaire en § 9.iy,
-  tâche 7, avant la date.
+  `MENU_COTATIONS_LE` se repousse. Le même jour, décision du propriétaire du 14 décembre
+  2026 (§ 9.iy, tâche 7 : un clic en 30 jours), « Licence de remplacement » quitte le
+  TIROIR seulement (`horsTiroir` de `outilsItems`, sous la même garde ; série
+  `landing_mobile_resource_licence-remplacement` arrêtée ce jour-là) : elle reste dans la
+  liste de l'ordinateur (le bouton garde `is-current` sur ses pages), le pied et /outils.
+  Le tiroir à 390 × 844 tient de nouveau sans défiler : 11,2 px de marge (14 dans WebKit),
+  police chargée ou bloquée ; avec la seule entrée « Cotations », il défilait de 50 px.
   Fermée, la liste n'est que transparente et sans clic (`opacity: 0`,
   `pointer-events: none`), jamais masquée par `visibility` : un lecteur d'écran qui lit à
   la flèche atteint ses liens, et le focus de l'un d'eux l'ouvre (survol et
@@ -124,7 +128,9 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   « Comment ça marche », « Pour qui », « Tarifs », « Blog » dans une feuille à lignes ;
   l'étiquette « Outils gratuits », puis les autres liens de la liste, dans son ordre et
   avec leur explication, dans une seconde (la liste de l'ordinateur et cette seconde
-  feuille se tirent de `outilsItems` ; la première feuille, de `navItems` et « Blog ») ;
+  feuille se tirent de `outilsItems`, sauf un lien `horsTiroir` : la licence à partir du
+  6 janvier 2027 ; la première feuille, de `navItems` et « Blog » ; « 4 novodecies »
+  vérifie que la seconde feuille est la liste moins le simulateur et ces liens) ;
   en bas, « Essai gratuit 30 jours » sur toute la largeur
   et « Déjà un compte ? Se connecter » (sur une ligne quand la fenêtre fait moins de
   520 px de haut). Sous 600 px, la pastille s'ouvre vers le bas (`clip-path` de la forme

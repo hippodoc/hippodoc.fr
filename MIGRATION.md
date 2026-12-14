@@ -18670,12 +18670,12 @@ chargée et bloquée, espacement de texte agrandi WCAG 1.4.12) :
   dit, comme déjà à 320 × 640 et 360 × 740. 600 × 960 tient (+ 66 px, + 127 avant). Avec l'espacement agrandi, le
   tiroir défilait déjà (− 149 px à 390 × 844), il défile de 236 px.
 
-**À décider par le propriétaire avant le 6 janvier** (rien n'est raccourci sans lui) :
+**Options proposées au propriétaire** (décidé le 14 décembre 2026 : l'option 4, plus bas) :
 1. accepter le défilement à 390 × 844 (le fondu le signale ; c'est déjà le cas sous 375 px) ;
 2. ôter les explications de la seconde feuille du tiroir (pas de la liste de l'ordinateur) : environ 19 px par ligne,
    cinq lignes, + 45 px de place libre ; les titres seuls disent moins ;
 3. resserrer les lignes de la seconde feuille (60 → 52 px de haut, comme la première) : 40 px, encore − 10 px ;
-4. sortir « Guide du remplaçant » du tiroir (il reste dans le pied et sur /outils) : + 11 px, comme avant ;
+4. sortir une ligne du tiroir (« Guide du remplaçant » proposé ; le propriétaire a choisi la licence, la moins cliquée) : + 11 px, comme avant ;
 5. sortir « Cotations » du tiroir seulement (liste et pied l'ont) : rien ne change au téléphone.
 
 **Preuves** (`scripts/comparer-builds.mjs`, qui gagne `--sans=entete,pied` : `<header class="hd">` et
@@ -18691,6 +18691,36 @@ autres) :
 `DATE_DU_RENDU=2027-01-06` (menu avec les cotations ; aussi sans la variable sur ce build : la date se lit dans dist/) ;
 le témoin vérifié à la date du 6 janvier échoue (« la mesure diverge de MESURE_ENTETE_PIED au repère 10 ») ;
 `npm run test:cotations`.
+
+**Décision du propriétaire (14 décembre 2026) : la licence quitte le tiroir le même jour.** À partir du
+6 janvier 2027, quand « Cotations » entre, « Licence de remplacement » quitte le tiroir du téléphone seulement :
+elle reste dans la liste « Outils gratuits » de l'ordinateur, dans le pied et sur /outils. Raison : les clics dans le
+tiroir sur 30 jours (PostHog) : Blog environ 13, Guide du remplaçant 9, Guide des déclarations environ 9, Tous les
+outils 3, Licence de remplacement 1 ; une ligne pour une, et le tiroir tient de nouveau sans défiler (option 4
+plus haut, retenue ; les autres sont écartées).
+- Code : `horsTiroir: MENU_AVEC_COTATIONS` sur l'entrée de la licence dans `outilsItems` (`Header.astro`) ; le
+  tiroir tire sa seconde feuille de `outilsItems` sans le simulateur ni les liens `horsTiroir`. Aucune liste
+  recopiée à la main ; avant la date, rien ne change.
+- Séries : `landing_mobile_resource_licence-remplacement` s'arrête le 6 janvier 2027 (aucun nom changé ; elle
+  reprendrait si la licence revenait au tiroir) ; `landing_resource_licence-remplacement` (liste de l'ordinateur) et
+  `landing_footer_licence-remplacement` continuent ; `landing_resource_cotations`, `landing_mobile_resource_cotations`
+  et `landing_footer_cotations` commencent. Le bouton « Outils gratuits » garde `is-current` sur les pages de la
+  licence (elle est dans la liste).
+- Contrôle : `verify-site.mjs` retire, après la date, le repère du tiroir de la licence de `MESURE_ENTETE_PIED`
+  (`HORS_TIROIR`) ; « 4 novodecies » vérifie que la seconde feuille du tiroir est la liste de l'ordinateur sans le
+  simulateur (et sans la licence après la date), que la licence reste dans la liste, et que le bouton « Outils
+  gratuits » porte `is-current` sur une fiche de la licence. Essayé : le build du 6 janvier construit sans la
+  décision échoue (« repère 24 », et le tiroir qui mène encore à la licence).
+- Mesuré (build forcé au 6 janvier ; Chromium et WebKitGTK 2.52 ; police chargée et bloquée) : tiroir à
+  **390 × 844 : + 11,2 px** de place libre (Chromium), **+ 14 px** (WebKit), sans défiler, comme avant la tâche ;
+  600 × 960 : + 127 px (+ 148 WebKit) ; 768 × 1 024 : + 191 px (+ 212) ; 959 × 800 (fenêtre basse) : − 33 px
+  (− 12 à − 30 WebKit), comme avant la tâche ; 320 × 640 et 360 × 740 défilent comme avant (− 264 et − 128 px).
+  Avec l'espacement agrandi, comme avant la tâche (− 149 px à 390 × 844). Liste de l'ordinateur : six liens, la
+  licence comprise ; pied : sept liens. Aucun chevauchement, aucun texte coupé, aucune page qui déborde.
+- Preuves (`scripts/comparer-builds.mjs`) : build du 14 décembre identique à celui d'avant la décision
+  (1 483 fichiers) ; build forcé au 6 janvier contre le même témoin (`MENU_COTATIONS_LE` reporté à 2099) : 122 pages,
+  seuls l'en-tête et le pied changent ; l'en-tête 25 → 26 liens (+ Cotations dans la liste et le tiroir, − la
+  licence du tiroir), le pied 23 → 24 (+ Cotations) ; les autres liens dans le même ordre.
 
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
