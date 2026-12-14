@@ -18534,7 +18534,7 @@ soin, pas de la requête. Le champ n'est pas rendu : `/outils` ne change pas.
 
 **Relu, non changé** : l'explication de « Tous les outils » de l'en-tête (« La calculette fiscale, et ceux qui
 arrivent ») ne nomme pas les cotations, en ligne depuis le 13 décembre 2026 mais hors de la liste jusqu'à la tâche
-du menu (pas avant le 6 janvier 2027) : à relire à cette tâche (cotations dans la liste, l'explication peut rester).
+du menu (le 7 janvier 2027, après le bilan du 6) : à relire à cette tâche (cotations dans la liste, l'explication peut rester).
 Le `title`, la description, le chapô et la FAQ de `/outils`, et `llms.txt`, nomment déjà les cotations (plan 2).
 
 **Vérifié** : build (124 pages) et `verify-site.mjs` ; `npm run test:cotations` (458) ; seuls changent dans `dist/`
@@ -18553,7 +18553,7 @@ programmée, pull request d'une ligne au journal du chantier) le met en ligne.
 (`src/lib/cotations/publication.ts`) réexporte `DATE_DU_RENDU` et `estDateIso` d'ici : une seule horloge pour tout le
 build (moyeu, pages d'actes, garde, fils, `verify-site.mjs`). `DATE_DU_RENDU=AAAA-MM-JJ` dans l'environnement force la
 date (essais ; ignoré quand `VERCEL_ENV` vaut `production` ; une date mal écrite arrête la construction) ; à passer
-au build et à `verify-site.mjs`. La tâche du menu (6 janvier 2027) s'en sert aussi.
+au build et à `verify-site.mjs`. La tâche du menu (7 janvier 2027) s'en sert aussi.
 
 **Le fil** : `src/lib/fil-des-outils.ts` (nouveau) : `FIL_DES_OUTILS_LE = '2026-12-20'`, `filParLesOutils()`,
 `elementsDuFil()` (les `itemListElement`, « Outils gratuits » → `${SITE_URL}/outils` inséré après « Accueil » ;
