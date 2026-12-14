@@ -2,7 +2,7 @@
 title: "Frais pros du médecin salarié 2026"
 description: "Frais réels ou forfait 10 % : ≈ 765 € d'impôt en moins pour un interne à 30 000 €. Guide 2026 des frais pros du médecin salarié."
 pubDate: "2026-05-09"
-updatedDate: "2026-11-25"
+updatedDate: "2026-12-14"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Guide et Conseil"
@@ -230,7 +230,7 @@ Le **bureau à domicile** ne se justifie que si télétravail formalisé OU abse
 
 ## 🎓 Spécial internes — Les 5 indemnités à demander AVANT
 
-Avant de penser frais réels, **demande au CHU les indemnités auxquelles tu as droit**. Elles sont versées en complément de la rémunération, exonérées de double déduction (ce qui est couvert par l'indemnité ne se redéduit pas en frais réels).
+Avant de penser frais réels, **demande au CHU [les indemnités auxquelles tu as droit](/outils/aides-internes)**. Elles sont versées en complément de la rémunération, exonérées de double déduction (ce qui est couvert par l'indemnité ne se redéduit pas en frais réels).
 
 ## ✅ Les 5 indemnités
 

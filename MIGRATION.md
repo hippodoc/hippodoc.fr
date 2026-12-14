@@ -18054,6 +18054,25 @@ stylé, pertinent et cohérent ? ») :
 5. L'entrée dans la liste « Outils gratuits » de l'en-tête ou le pied : non faite (mesure aux sept
    largeurs exigée) ; le `<h1>` de `/outils` reste sans « Tous » (six outils désormais : à décider).
 
+### 9.ix Contenu modifié : deux articles des internes mènent aux aides de l'interne (14 décembre 2026)
+
+Accord du propriétaire (« fais les choses bien, je te fais confiance », 14 décembre 2026). Procédure
+`nouvel-article`, « Modifier un article déjà en ligne » : un lien posé sur des mots déjà présents, aucun
+mot ajouté, `updatedDate` au 14 décembre 2026 (frontmatter et `src/generated/blog-meta.json`).
+
+- `frais-pros-medecins-salaries-internes-2026`, partie « Spécial internes » : « demande au CHU **les
+  indemnités auxquelles tu as droit** » → `/outils/aides-internes`.
+- `guide-impots-internes-remplacants`, partie sur la déclaration : « ton **salaire d'interne** » →
+  `/outils/aides-internes#salaire`.
+
+**Signalé, non corrigé** (décision du propriétaire) : dans `frais-pros-medecins-salaries-internes-2026`,
+« Prime de responsabilité SASPAS : 125 €/mois brut en médecine générale, à partir de la 4e année ».
+L'annexe X de l'arrêté du 8 juillet 2022 (montants au 1er juillet 2023) donne une prime de
+responsabilité de 2 154,10 € brut par an en 4e année (environ 180 € par mois) et 4 273,93 € en 5e année
+(outils/aides-internes/sources.md). Et « avec logement à titre onéreux » (indemnité d'hébergement) n'est
+pas dans le texte relu (D6153-10-1, 8° ; arrêté du 3 juillet 2018) : condition peut-être tirée du
+formulaire de demande, non vérifiée. La page des aides ne la mentionne pas.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
