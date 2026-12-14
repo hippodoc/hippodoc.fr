@@ -288,12 +288,17 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     } else if (t.sorte === 'acte') {
       choisirSituation({ id: t.id, libelle: t.libelle, reponses: { actes: [t.id] }, codes: [] }, false);
     } else if (t.ancre) {
-      // Une autre ancre : la navigation ouvre le pli. La même : on l'ouvre et on y retourne.
+      // Une autre ancre : la navigation ouvre le pli. La même : on l'ouvre et on y retourne. Puis le focus va à la
+      // ligne (lecteurs d'écran, clavier) : `tabindex="-1"` posé ici, jamais dans le HTML du build.
       const ligne = document.getElementById(t.ancre);
       if (window.location.hash === `#${t.ancre}` && ligne) {
         ligne.closest('details')?.setAttribute('open', '');
         ligne.scrollIntoView({ block: 'start' });
       } else window.location.hash = t.ancre;
+      if (ligne) {
+        ligne.setAttribute('tabindex', '-1');
+        ligne.focus({ preventScroll: true });
+      }
     }
   };
 

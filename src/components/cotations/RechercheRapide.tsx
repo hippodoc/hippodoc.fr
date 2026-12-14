@@ -48,6 +48,8 @@ export function RechercheRapide({ base, situations, choisir }: {
 
   const valider = (t: Trouve | undefined) => {
     if (!t) return;
+    // Un choix rapide, avant la fin du délai de mesure : le nombre de résultats part quand même, une fois.
+    trackEvent('cotations_recherche_rapide', { resultats: resultats.length });
     setTexte('');
     setActif(0);
     choisir(t);
@@ -79,7 +81,7 @@ export function RechercheRapide({ base, situations, choisir }: {
         className="co-rapide-champ"
         type="search"
         role="combobox"
-        aria-expanded={ouverte}
+        aria-expanded={resultats.length > 0}
         aria-controls={`${nom}-liste`}
         aria-autocomplete="list"
         aria-activedescendant={ouverte && resultats.length > 0 ? idOption(actif) : undefined}

@@ -301,7 +301,7 @@
 .co-rapide-champ:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .co .co-rapide-liste { margin-top: 8px; overflow: hidden; border-radius: var(--r-sm); background: var(--paper); box-shadow: var(--clay-sm); }
 .co-rapide-liste[hidden] { display: none; }
-.co-rapide-option { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 16px; font-size: 0.9375rem; line-height: 1.35; color: var(--ink); cursor: pointer; }
+.co-rapide-option { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; font-size: 0.9375rem; line-height: 1.35; color: var(--ink); cursor: pointer; }
 .co-rapide-option + .co-rapide-option { border-top: 1px solid var(--line); }
 .co-rapide-option:hover, .co-rapide-active { background: var(--sky-soft); }
 .co-rapide-active { box-shadow: inset 3px 0 0 var(--brand); }
@@ -609,4 +609,5 @@ astro-island[ssr] .co-fiche:first-child::before { content: ""; position: absolut
   .co-seg .co-option { justify-content: flex-start; text-align: left; }
   .co-option:has(input:checked), .co-pastille:has(input:checked) { outline: 2px solid Highlight; outline-offset: 1px; }
   .co-rattachee::before { border-color: CanvasText; }
+  .co-rapide-active { outline: 2px solid Highlight; outline-offset: -2px; }
 }

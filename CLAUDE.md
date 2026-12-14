@@ -672,8 +672,10 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   l'attribution du site) ; `caviarderUrl` et `scrub()` (`ThirdPartyScripts.astro`, liste recopiée) font de
   même. Un paramètre que l'attribution se met à lire entre dans cette liste et dans `scrub()` (un essai le
   vérifie) ; jamais un paramètre de réponse.
-- **Poids** : `base.ts` fait 3,7 Mo (164 Ko compressé) ; `moteur.json` 1,4 Mo (72 Ko en gzip -9, plafond
-  100 Ko), `releves.json` 371 Ko (41 Ko), au 13 décembre 2026. Îlot : 84 Ko compressé, 233 Ko pour la page.
+- **Poids** (gzip -9 du build et des fichiers, au 14 décembre 2026, après les codes de la tâche 2 et la recherche
+  rapide) : `base.ts` 4,1 Mo (166 Ko) ; `moteur.json` 1,6 Mo (80 Ko, plafond 100 Ko), `releves.json` 412 Ko (45 Ko).
+  Îlot (morceau `Assistant.*.js`, moteur compris) : 95 Ko ; îlot et ses modules : 241 Ko ; le moyeu entier (HTML,
+  JS, CSS) : 295 Ko. Au 13 décembre 2026 : 72 Ko, 84 Ko et 233 Ko.
 - **Couche sans écran** (TypeScript pur, `node --test`) : `etat.ts` (réponses ↔ adresse : seulement les
   réponses valides qui diffèrent du défaut ; une clé inconnue, une option renommée, une date fausse
   s'ignorent ; la date du jour ne s'écrit pas ; `jour` s'écrit quand le lien a sa date et un autre jour que
