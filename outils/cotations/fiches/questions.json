@@ -916,13 +916,37 @@
         },
         {
           "valeur": "les-deux",
-          "libelle": "les deux, dans la même séance"
+          "libelle": "les deux, dans la même séance (surdité : avant 3 ans)"
         }
       ],
       "defaut": "a-preciser",
       "sources": [
         "ameli-ccam-complete-l-3484",
         "ameli-ccam-complete-l-2030"
+      ]
+    },
+    {
+      "id": "surditeMoins3Ans",
+      "libelle": "Moins de 3 ans ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "oui",
+          "libelle": "oui, l'enfant n'a pas encore 3 ans"
+        },
+        {
+          "valeur": "non",
+          "libelle": "non, 3 ans ou plus"
+        }
+      ],
+      "defaut": "a-preciser",
+      "aide": "Les épreuves de dépistage de la surdité se cotent « avant l'âge de 3 ans » (CCAM).",
+      "sources": [
+        "ameli-ccam-complete-l-3484"
       ]
     },
     {
@@ -948,27 +972,27 @@
         },
         {
           "valeur": "contention-membre-superieur",
-          "libelle": "contention souple d'une articulation du membre supérieur"
+          "libelle": "contention souple d'une articulation du membre supérieur, hors fracture"
         },
         {
           "valeur": "attelle-poignet",
-          "libelle": "attelle de posture ou de mobilisation du poignet et/ou de la main"
+          "libelle": "attelle de posture ou de mobilisation du poignet et/ou de la main, hors fracture"
         },
         {
           "valeur": "contention-genou",
-          "libelle": "contention souple du genou"
+          "libelle": "contention souple du genou, hors fracture"
         },
         {
           "valeur": "attelle-genou",
-          "libelle": "attelle de posture ou de mobilisation du genou"
+          "libelle": "attelle de posture ou de mobilisation du genou, hors fracture"
         },
         {
           "valeur": "contention-cheville",
-          "libelle": "contention souple de la cheville et/ou du pied, ou semelle plâtrée"
+          "libelle": "contention souple de la cheville et/ou du pied, ou semelle plâtrée, hors fracture"
         },
         {
           "valeur": "attelle-cheville",
-          "libelle": "attelle de posture ou de mobilisation de la cheville"
+          "libelle": "attelle de posture ou de mobilisation de la cheville, hors fracture"
         }
       ],
       "defaut": "a-preciser",

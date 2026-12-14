@@ -238,6 +238,7 @@ function apparaitQuand(base: Base): Record<string, (e: Eff) => boolean> {
       (a(e, 'petit-geste') && e.petitGeste === 'tamponnement'),
     oreilleGeste: (e) => a(e, 'oreille'), testEvaluation: (e) => a(e, 'test-evaluation'), depistageEnfant: (e) => a(e, 'depistage-enfant'),
     traumaGeste: (e) => a(e, 'traumatologie'), petitGeste: (e) => a(e, 'petit-geste'),
+    surditeMoins3Ans: (e) => a(e, 'depistage-enfant') && ['surdite', 'les-deux'].includes(e.depistageEnfant as string) && e.age === '0-5',
     ecgDomicile: (e) => e.lieu === 'domicile' && e.rangDomicile === 'premier' && a(e, 'ecg'),
     secteur: (e) => ACTES_CCAM.some((x) => a(e, x)) || ['80', '81-plus'].includes(e.age as string) || a(e, 'apres-hospit') || a(e, 'annonce'),
   };
@@ -396,7 +397,8 @@ function lignesDesFamilles(base: Base, e: Eff, res: Resultat, faute: (sorte: str
     const l = res.lignes.filter((x) => actesCcam.includes(x.code));
     if (has('G') || has('VG')) faute(`deux actes CCAM avec la consultation : ${ligne}`);
     if (!(l.some((x) => x.taux === 1 && x.saisie.association === '1') && l.some((x) => x.taux === 0.5 && x.saisie.association === '2'))) faute(`deux actes CCAM sans 100 % (code 1) et 50 % (code 2) : ${ligne}`);
-    if (!has('DEQP003')) faute(`deux actes CCAM sans ECG : ${ligne}`);
+    // Plaquettes de MG France, ronde 1 : le dépistage de la surdité et l'examen de la vision s'associent sans ECG (CCAM, III-3 B 1).
+    if (!has('DEQP003') && !(has('CDRP002') && has('BLQP010'))) faute(`deux actes CCAM sans ECG : ${ligne}`);
   }
   if (actesCcam.length === 1 && res.lignes.find((x) => x.code === actesCcam[0])?.saisie.association) faute(`code association sur un acte seul : ${ligne}`);
   if (has('QZHA001') && has('G') && res.lignes.find((x) => x.code === 'QZHA001')?.taux !== 0.5) faute('biopsie avec G à un autre taux que 50 %');

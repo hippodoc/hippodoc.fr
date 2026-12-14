@@ -87,6 +87,7 @@
         "depistage-enfant"
       ],
       "depistageEnfant": "surdite",
+      "surditeMoins3Ans": "oui",
       "secteur": "s1"
     },
     "attendu": {
@@ -282,7 +283,7 @@
       "nePasAjouter": [
         "G"
       ],
-      "aVerifier": 2
+      "aVerifier": 3
     }
   },
   {
@@ -310,7 +311,7 @@
       "nePasAjouter": [
         "G"
       ],
-      "aVerifier": 1
+      "aVerifier": 2
     }
   },
   {
@@ -458,7 +459,8 @@
       "actes": [
         "depistage-enfant"
       ],
-      "depistageEnfant": "surdite"
+      "depistageEnfant": "surdite",
+      "surditeMoins3Ans": "oui"
     },
     "attendu": {
       "statut": "hors-champ",

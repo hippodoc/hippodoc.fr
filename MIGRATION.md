@@ -18857,14 +18857,12 @@ relecteur de la facturation : `actes-mgf-rapport.md` (scratchpad de la session).
   sans autre acte coché. Ailleurs, non couvert, et la raison le dit : à domicile (ID et IK), en téléconsultation, sans le
   patient, la nuit, le week-end ou un jour férié (majorations et modificateurs F, P, S, U), adressé par le SAS ou le 15,
   avec un autre acte (paires non écrites). Élargir se fera acte par acte, comme pour la suture (P27, I52).
-- **Conditions des textes** : ALQP003 et ALQP006, « Selon les recommandations de la HAS en vigueur » (« ? ») ; MADP001,
+- **Conditions des textes** : ALQP003 et ALQP006, « Selon les recommandations de la HAS en vigueur » et, depuis la ronde 1, « diagnostic initial, éventuel examen annuel de contrôle » (« ? ») ; MADP001,
   MZMP001, MGMP001, NFMP002, NGMP002, « l'immobilisation provisoire préalable à un traitement sanglant ne peut pas être
   facturée » (« ? ») ; CDRP002 « avant l'âge de 3 ans » (⊘ au-delà de 5 ans) ; MFEP001 « Indication : pronation
   douloureuse chez l'enfant » (⊘ à partir de 26 ans, non couvert de 16 à 25 ans).
-- **CDRP002 et BLQP010 dans la même séance** (carte, P13 bis) : la plaquette écrit « CDRP002 + ½ BLQP010 = 63,41 » à la
-  consultation des 2 ans et demi. Deux lectures (l'association de deux actes du livre III, ou « seul l'acte le plus
-  élevé » de la NGAP lu à la lettre) : la ligne porte CDRP002, BLQP010 « Non ajoutée » et un « ? ». À trancher par le
-  propriétaire.
+- **CDRP002 et BLQP010 dans la même séance** (carte, P13 bis) : d'abord deux lectures (la vision « Non ajoutée ») ; tranché à
+  la ronde 1 (plus bas) : les deux actes associés, sans la consultation.
 - **Correction d'une ligne existante : YYYY490**, « Supplément pour électrocardiographie réalisée au domicile du patient »
   (9,60 €, en sus et à plein tarif, « en dehors de tout établissement de soins »). La plaquette l'écrit avec VG + MD +
   DEQP003 ; la base ne l'avait pas. Question `ecgDomicile` : chez le patient, le supplément ; en établissement pour
@@ -18888,6 +18886,29 @@ relecteur de la facturation : `actes-mgf-rapport.md` (scratchpad de la session).
   changent toutes : les réponses effectives portent les défauts des six questions nouvelles ; les jeux tirés changent
   (six actes de plus).
 - **Poids** : `moteur.json` 90 Ko en gzip (82 Ko avant ; plafond 100 Ko).
+- **Ronde 1 de relecture (facturation et code, 14 décembre 2026)** :
+  - CDRP002 « avant l'âge de 3 ans » : la tranche `0-5` ne le dit pas ; question `surditeMoins3Ans` (« Moins de 3 ans ? »,
+    « à préciser » par défaut), posée pour la surdité et « les deux » avant 6 ans. Oui : CDRP002 ; non : ⊘ CDRP002, la
+    consultation ; à préciser : la consultation et un « ? ». Libellé de « les deux » : « (surdité : avant 3 ans) ».
+  - CDRP002 + BLQP010 : lecture A, décision du contrôleur à confirmer par le propriétaire. CDRP002 (code 1) + BLQP010 à
+    50 % (code 2), sans consultation : 63,41 € (S1), 54,34 € (S2 : 41,33 + 13,01, BLQP010 à 26,02 € dans les deux grilles,
+    V85 l. 2030, A24 p. 29 ; pas d'arrondi). Carte P13 bis.
+  - ALQP003, ALQP006 : la fréquence est écrite en tête de la subdivision 01.01.13 (« Facturation : diagnostic initial, éventuel
+    examen annuel de contrôle », V85 l. 439) : dans le « ? » et au tableau. (Le rapport et la carte disaient à tort qu'aucun
+    texte d'ameli ne la donnait.)
+  - Contentions et attelles (MZMP001, MGMP001, NFMP001, NFMP002, NGMP001, NGMP002) : « ? » « pas pour l'immobilisation initiale
+    d'une fracture » (13.05.01, 14.05.01, V85 l. 24340, l. 26592) ; « hors fracture » dans les options et au tableau. Les codes
+    d'immobilisation initiale de fracture (MZMP004, NZMP014…) : à décider (`couverture.md`).
+  - Essai de poids `poids.test.ts` (dans `npm run test:cotations`) : échoue au-delà de 100 000 octets en gzip -9, avertit
+    au-delà de 95 000 (90 721 aujourd'hui) : compacter `moteur.json` avant le prochain lot.
+  - YYYY490 cite l'en-tête 19.02 (V85 l. 30598 : « ne peuvent pas être codés isolément ») ; le « ? » de l'EHPAD donne
+    l'argument (un EHPAD est un établissement social et médico-social, pas un établissement de santé), deux lectures gardées.
+  - Synonymes « enfant » et « poignet » retirés ; tableau : AHLB006 « pas dans les dérogations de cumul » ; carte : l'inclusion du
+    cérumen dans l'audiométrie (03.01.01.01) et l'exclusion du corps étranger au cours d'un parage (16.03.04), pour de futures
+    paires.
+  - Cas : 4 de plus (surdité à 4 ans, âge à préciser, les deux à 4 ans, les deux en S2) ; k10 réécrit ; 420 cas.
+  - Rejeu des jeux de l'oracle de la ronde 0 sur la base de la ronde 1 : 17 diffèrent, tous voulus (chemins de CDRP002 sans
+    la réponse nouvelle, « ? » de la fracture, textes des « ? » des tests et de l'EHPAD).
 - **Faute ancienne révélée par les contrôles lourds** (les tirages ont changé avec les actes nouveaux) : retrait d'implant avec
   la CCP cochée pour un patient de 26 ans et plus (CCP non due), patient adressé sous 4 jours (MCU) : QZGA002 seul
   (41,80 €) alors que G + MCU (45,00 €) le dépasse. Les cinq règles `hors-champ-p27-*-implant` n'écartaient la CCP que
