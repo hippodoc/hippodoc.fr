@@ -73,7 +73,7 @@ test('MPH : le code de prestation CCE dans ce qu\'on saisit ; MIS : MTX ; code d
   assert.equal(mph.texteCopie, 'MPH, code prestation CCE : 60,00 €');
   const mis = afficher({ ...JOUR, actes: ['annonce'], annonceMotif: 'mis', secteur: 's1' });
   assert.equal(mis.texteCopie, 'G : 30,00 €\nMIS, code prestation MTX : 30,00 €');
-  const ecgFrottis = afficher({ ...JOUR, actes: ['ecg', 'frottis'], frottisDepistage: true, secteur: 's1' });
+  const ecgFrottis = afficher({ ...JOUR, actes: ['ecg', 'frottis'], frottisDepistage: 'oui', secteur: 's1' });
   assert.equal(
     ecgFrottis.texteCopie,
     'DEQP003, activité 1, phase 0, code d\'association 1 : 14,77 €\nJKHD001, activité 1, phase 0, code d\'association 2 : 6,50 €',
@@ -230,7 +230,10 @@ test('un essai par préfixe, sur les cas : un rappel va dans `rappels`, un « co
     const cas = resultats.find(({ r }) => r.statut === 'hors-champ' && r.aVerifier.some((v) => raisons.includes(v.question)));
     assert.ok(cas, `coche ${p} : aucun cas ne l'exerce`);
     const a = presenter(MOTEUR, cas.r);
-    assert.equal(a.etat, 'coche-un-seul', `coche ${p} (${cas.id})`);
+    // Une précision qui manque (« -a-preciser ») : « À compléter », pas « Une réponse à corriger » (§ 9.iy, R9).
+    // Seule, elle fait « À compléter » ; avec une réponse à corriger, « Une réponse à corriger ».
+    if (p.endsWith('-a-preciser')) assert.ok(['a-completer', 'coche-un-seul'].includes(a.etat), `coche ${p} (${cas.id}) : ${a.etat}`);
+    else assert.equal(a.etat, 'coche-un-seul', `coche ${p} (${cas.id})`);
     assert.ok(textes(a.questions).some((t) => raisons.includes(t)));
   }
 });
@@ -293,7 +296,7 @@ test('« Ne pas ajouter » : un acte n\'est jamais coupé quand une majoration o
   assert.ok(a.nePasAjouter.some((n) => n.code === 'JKGD004'), a.nePasAjouter.map((n) => n.code).join(','));
 });
 
-test('« précise l\'acte » avec l\'ECG : une réponse à corriger, pas un cas non couvert', () => {
+test('« précise l\'acte » avec l\'ECG : à compléter (une précision manque), ni une réponse à corriger ni un cas non couvert', () => {
   const reponses: Record<string, Reponses> = {
     'hors-champ-ecg-articulaire-a-preciser': { ...JOUR, actes: ['ecg', 'articulaire'] },
     'hors-champ-ecg-diu-a-preciser': { ...JOUR, actes: ['ecg', 'diu'] },
@@ -303,8 +306,9 @@ test('« précise l\'acte » avec l\'ECG : une réponse à corriger, pas un cas 
   for (const [id, r] of Object.entries(reponses)) {
     assert.ok(PREFIXES_COCHE_UN_SEUL.includes(id), id);
     const a = afficher(r);
-    assert.equal(a.etat, 'coche-un-seul', id);
+    assert.equal(a.etat, 'a-completer', id);
     assert.ok(textes(a.questions).includes(raisonDe(id)), id);
+    assert.equal(a.questions.length, 1, `${id} : la précision seule, sans la phrase générique`);
   }
   // Pas le préfixe commun : il viserait des règles vraiment non couvertes (ECG, un acte et un autre acte coché).
   assert.ok(!PREFIXES_COCHE_UN_SEUL.some((p) => 'hors-champ-ecg-second-acte-autre-acte'.startsWith(p)));

@@ -169,9 +169,10 @@
     },
     {
       "id": "garde",
-      "libelle": "Tu interviens à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins (tu es de garde, ou tu remplaces le médecin de garde indisponible) ?",
+      "libelle": "Tu es de garde (ou tu remplaces le médecin de garde indisponible) et tu interviens à la demande de la régulation de la permanence des soins ?",
       "type": "oui-non",
       "defaut": false,
+      "aide": "En entier : tu interviens à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins (tu es de garde, ou tu remplaces le médecin de garde indisponible) ?",
       "sources": [
         "jo-decision-uncam-2024-10-29-art-7-xix-22-3",
         "jo-decision-uncam-2024-10-29-art-7-xix-22-3-suite"
@@ -188,11 +189,13 @@
         },
         {
           "valeur": "sas",
-          "libelle": "le SAS (service d'accès aux soins), pour une prise en charge sous 48 heures"
+          "libelle": "le SAS, pour une prise en charge sous 48 heures",
+          "precision": "le SAS (service d'accès aux soins), pour une prise en charge sous 48 heures"
         },
         {
           "valeur": "15",
-          "libelle": "le 15 (régulation médicale de l'aide médicale urgente)"
+          "libelle": "le 15",
+          "precision": "le 15 (régulation médicale de l'aide médicale urgente)"
         }
       ],
       "defaut": "non",
@@ -335,7 +338,8 @@
         },
         {
           "valeur": "autre-mt",
-          "libelle": "celui d'un autre médecin traitant (de passage)"
+          "libelle": "celui d'un autre médecin traitant",
+          "precision": "celui d'un autre médecin traitant (de passage)"
         },
         {
           "valeur": "sans-mt",
@@ -343,7 +347,8 @@
         },
         {
           "valeur": "choisit",
-          "libelle": "il me choisit aujourd'hui comme médecin traitant (ou le médecin que je remplace)"
+          "libelle": "il me choisit aujourd'hui comme médecin traitant (ou celui que je remplace)",
+          "precision": "il me choisit aujourd'hui comme médecin traitant (ou le médecin que je remplace)"
         }
       ],
       "defaut": "a-preciser",
@@ -375,7 +380,7 @@
     },
     {
       "id": "tcParcours",
-      "libelle": "Le patient t'est-il orienté par son médecin traitant, ou relève-t-il d'une exception au parcours de soins, organisée dans un cadre territorial ?",
+      "libelle": "Orienté par son médecin traitant, ou exception au parcours de soins ?",
       "type": "choix",
       "options": [
         {
@@ -396,6 +401,7 @@
         }
       ],
       "defaut": "a-preciser",
+      "aide": "En entier : le patient t'est-il orienté par son médecin traitant, ou relève-t-il d'une exception au parcours de soins, organisée dans un cadre territorial ?",
       "sources": [
         "jo-convention-2024-06-04-p-134-art-87-3",
         "jo-convention-2024-06-04-p-134-135-art-87-4"
@@ -513,6 +519,30 @@
         {
           "valeur": "cte",
           "libelle": "Repérage d'un trouble du neuro-développement ou de la relation précoce parents-enfant"
+        },
+        {
+          "valeur": "oreille",
+          "libelle": "Bouchon de l'oreille (cérumen ou bouchon épidermique)"
+        },
+        {
+          "valeur": "canal-carpien",
+          "libelle": "Infiltration du canal carpien"
+        },
+        {
+          "valeur": "test-evaluation",
+          "libelle": "Test d'évaluation d'une dépression ou d'un déficit cognitif"
+        },
+        {
+          "valeur": "depistage-enfant",
+          "libelle": "Dépistage de la surdité (avant 3 ans) ou examen de la vision binoculaire"
+        },
+        {
+          "valeur": "traumatologie",
+          "libelle": "Contention, attelle ou réduction (clavicule, épaule, coude, poignet, genou, cheville)"
+        },
+        {
+          "valeur": "petit-geste",
+          "libelle": "Panaris, thrombose hémorroïdaire, corps étranger de la peau, tamponnement nasal"
         }
       ],
       "defaut": [],
@@ -622,8 +652,22 @@
     {
       "id": "frottisDepistage",
       "libelle": "Frottis de dépistage du cancer du col, selon les recommandations de la HAS ?",
-      "type": "oui-non",
-      "defaut": false,
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "oui",
+          "libelle": "oui"
+        },
+        {
+          "valeur": "non",
+          "libelle": "non"
+        }
+      ],
+      "defaut": "a-preciser",
       "sources": [
         "ameli-ccam-livres-1-3-p-20-art-iii-3-a-5"
       ]
@@ -826,6 +870,199 @@
       ]
     },
     {
+      "id": "oreilleGeste",
+      "libelle": "Quel bouchon ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "cerumen",
+          "libelle": "bouchon de cérumen, ou corps étranger du conduit auditif"
+        },
+        {
+          "valeur": "epidermique",
+          "libelle": "bouchon épidermique"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ccam-complete-l-3569",
+        "ameli-ccam-complete-l-3571"
+      ]
+    },
+    {
+      "id": "testEvaluation",
+      "libelle": "Quel test ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "depression",
+          "libelle": "test d'évaluation d'une dépression"
+        },
+        {
+          "valeur": "cognitif",
+          "libelle": "test d'évaluation d'un déficit cognitif"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ccam-complete-l-447",
+        "ameli-ccam-complete-l-441"
+      ]
+    },
+    {
+      "id": "depistageEnfant",
+      "libelle": "Quel dépistage ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "surdite",
+          "libelle": "épreuves de dépistage de la surdité, enfant de moins de 3 ans"
+        },
+        {
+          "valeur": "vision",
+          "libelle": "examen de la vision binoculaire"
+        },
+        {
+          "valeur": "les-deux",
+          "libelle": "les deux, dans la même séance (surdité : avant 3 ans)"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ccam-complete-l-3484",
+        "ameli-ccam-complete-l-2030"
+      ]
+    },
+    {
+      "id": "surditeMoins3Ans",
+      "libelle": "Moins de 3 ans ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "oui",
+          "libelle": "oui, l'enfant n'a pas encore 3 ans"
+        },
+        {
+          "valeur": "non",
+          "libelle": "non, 3 ans ou plus"
+        }
+      ],
+      "defaut": "a-preciser",
+      "aide": "Les épreuves de dépistage de la surdité se cotent « avant l'âge de 3 ans » (CCAM).",
+      "sources": [
+        "ameli-ccam-complete-l-3484"
+      ]
+    },
+    {
+      "id": "traumaGeste",
+      "libelle": "Quel geste ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "clavicule",
+          "libelle": "contention orthopédique d'une fracture de la clavicule"
+        },
+        {
+          "valeur": "epaule",
+          "libelle": "réduction orthopédique d'une luxation de l'épaule (scapulohumérale)"
+        },
+        {
+          "valeur": "pronation",
+          "libelle": "réduction d'une pronation douloureuse du coude (enfant)"
+        },
+        {
+          "valeur": "contention-membre-superieur",
+          "libelle": "contention souple d'une articulation du membre supérieur, hors fracture"
+        },
+        {
+          "valeur": "attelle-poignet",
+          "libelle": "attelle de posture ou de mobilisation du poignet et/ou de la main, hors fracture"
+        },
+        {
+          "valeur": "contention-genou",
+          "libelle": "contention souple du genou, hors fracture"
+        },
+        {
+          "valeur": "attelle-genou",
+          "libelle": "attelle de posture ou de mobilisation du genou, hors fracture"
+        },
+        {
+          "valeur": "contention-cheville",
+          "libelle": "contention souple de la cheville et/ou du pied, ou semelle plâtrée, hors fracture"
+        },
+        {
+          "valeur": "attelle-cheville",
+          "libelle": "attelle de posture ou de mobilisation de la cheville, hors fracture"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ccam-complete-l-22768",
+        "ameli-ccam-complete-l-23363",
+        "ameli-ccam-complete-l-23548",
+        "ameli-ccam-complete-l-24343",
+        "ameli-ccam-complete-l-24356",
+        "ameli-ccam-complete-l-26595",
+        "ameli-ccam-complete-l-26613",
+        "ameli-ccam-complete-l-26597",
+        "ameli-ccam-complete-l-26615"
+      ]
+    },
+    {
+      "id": "petitGeste",
+      "libelle": "Quel geste ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "panaris",
+          "libelle": "incision ou excision d'un panaris superficiel"
+        },
+        {
+          "valeur": "thrombose",
+          "libelle": "excision d'une thrombose hémorroïdaire"
+        },
+        {
+          "valeur": "corps-etranger",
+          "libelle": "ablation d'un corps étranger superficiel de la peau du visage ou des mains"
+        },
+        {
+          "valeur": "tamponnement",
+          "libelle": "tamponnement nasal antérieur"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ccam-complete-l-24175",
+        "ameli-ccam-complete-l-8093",
+        "ameli-ccam-complete-l-27519",
+        "ameli-ccam-complete-l-10348"
+      ]
+    },
+    {
       "id": "soinsUrgence",
       "libelle": "Soins faits en urgence ?",
       "type": "oui-non",
@@ -844,6 +1081,31 @@
       "defaut": false,
       "sources": [
         "jo-decision-uncam-2024-10-29-art-5-iv-11"
+      ]
+    },
+    {
+      "id": "ecgDomicile",
+      "libelle": "Où as-tu fait l'électrocardiogramme ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "domicile",
+          "libelle": "chez le patient"
+        },
+        {
+          "valeur": "etablissement",
+          "libelle": "dans un établissement pour personnes âgées (EHPAD…)"
+        }
+      ],
+      "defaut": "a-preciser",
+      "aide": "Le supplément de l'ECG à domicile se facture « en dehors de tout établissement de soins » (CCAM).",
+      "sources": [
+        "ameli-ccam-complete-l-30612",
+        "ameli-ccam-complete-l-30613"
       ]
     },
     {
@@ -890,11 +1152,13 @@
         },
         {
           "valeur": "insuffisance-cardiaque",
-          "libelle": "insuffisant cardiaque polypathologique et polymédicamenté, hospitalisé en unité de court séjour pour un épisode de décompensation de sa pathologie (consultation en présence des aidants habituels)"
+          "libelle": "insuffisant cardiaque, hospitalisé pour une décompensation",
+          "precision": "insuffisant cardiaque polypathologique et polymédicamenté, hospitalisé en unité de court séjour pour un épisode de décompensation de sa pathologie (consultation en présence des aidants habituels)"
         },
         {
           "valeur": "severe",
-          "libelle": "patient polypathologique, présentant une altération de l'autonomie nécessitant un suivi médical rapproché spécifique et la coordination avec au moins un intervenant paramédical, après un séjour en court séjour ou en psychiatrie avec intervention chirurgicale, ou pendant lequel a été diagnostiquée une pathologie chronique grave ou la décompensation d'une pathologie chronique grave préexistante"
+          "libelle": "polypathologique, autonomie altérée, après une chirurgie ou une pathologie chronique grave",
+          "precision": "patient polypathologique, présentant une altération de l'autonomie nécessitant un suivi médical rapproché spécifique et la coordination avec au moins un intervenant paramédical, après un séjour en court séjour ou en psychiatrie avec intervention chirurgicale, ou pendant lequel a été diagnostiquée une pathologie chronique grave ou la décompensation d'une pathologie chronique grave préexistante"
         },
         {
           "valeur": "autre",
@@ -1097,11 +1361,11 @@
       "libelle": "Ton cabinet et la résidence du patient sont-ils dans la même agglomération, ou à moins de 2 km (1 km en montagne) ?",
       "type": "oui-non",
       "defaut": true,
+      "aide": "Remplaçant : le texte compte depuis le « domicile professionnel » ; celui du médecin que tu remplaces, ou le tien : il se lit des deux façons. Réponds pour le plus proche des deux du patient.",
       "sources": [
         "ameli-ngap-p-19-art-13-c",
         "jo-convention-2024-06-04-p-9-art-10-4"
-      ],
-      "aide": "Remplaçant : le texte compte depuis le « domicile professionnel » ; celui du médecin que tu remplaces, ou le tien : il se lit des deux façons. Réponds pour le plus proche des deux du patient."
+      ]
     },
     {
       "id": "distanceAller",

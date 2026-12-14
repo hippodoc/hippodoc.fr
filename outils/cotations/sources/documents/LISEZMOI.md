@@ -18,3 +18,7 @@ Les deux derniers arrivés (seconde demande, le même jour) : la page « Tarifs 
 | ameli-ngap-2026-11-16.pdf | 233 | 2829756 | edd9e7af07feafc54e3cb79c15bd58df06a9efe1806f75b3ac7df102b7253603 |
 | ameli-tarifs-conventionnels-mg-2026-12-03.pdf | 25 | 149767 | 123046b29f95cd71b3a9ffbe88d8a23629fbadaecdf0e7cca5ad47a90ead07d2 |
 | jo-2024-06-21-arrete-convention-medicale.pdf | 724 | 4817026 | 47567258492240e6187d0928eb3daa7f500cfcc771ff09a8062e7555e212d6bf |
+| mgfrance-plaquette-drom-2026.pdf | 12 | 3250578 | 5d9632302d88e74d303043e456885e697df00dce536b89b186bfa16148b28403 |
+| mgfrance-plaquette-metropole-2026.pdf | 12 | 3242251 | cb5636f16ae4d66bb04502023c622294eb516140208a5f95d4f7e7004d405d72 |
+
+Les deux plaquettes de MG France (« Plaquette générale Métropole - 2026 » et « Plaquette générale DROM - 2026 », tarifs « au 1er janvier 2026 »), apportées par le propriétaire le 14 décembre 2026, téléchargées sur https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires : rang 4, recoupement seulement (`../../couverture.md`, « Les plaquettes de MG France »).

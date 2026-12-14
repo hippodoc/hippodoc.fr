@@ -306,5 +306,27 @@
     "empreinte": "fb8ebdc28df27ccb1181caebfd566be149701ee56e5e0ed0d56aa2dbb69f907f",
     "fichier": null,
     "statut": "texte-en-ligne"
+  },
+  {
+    "id": "mgfrance-plaquette-metropole-2026",
+    "titre": "Cotation pratique du spécialiste en médecine générale. Pensez-y ! France métropolitaine, secteur 1, au 1er janvier 2026 (« Plaquette générale Métropole - 2026 »)",
+    "emetteur": "MG France (syndicat des médecins généralistes)",
+    "rang": 4,
+    "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+    "version": "Secteur 1 - au 1er janvier 2026",
+    "empreinte": "cb5636f16ae4d66bb04502023c622294eb516140208a5f95d4f7e7004d405d72",
+    "fichier": "documents/mgfrance-plaquette-metropole-2026.pdf",
+    "statut": "present"
+  },
+  {
+    "id": "mgfrance-plaquette-drom-2026",
+    "titre": "Cotation pratique du spécialiste en médecine générale. Pensez-y ! DROM (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte), au 1er janvier 2026 (« Plaquette générale DROM - 2026 »)",
+    "emetteur": "MG France (syndicat des médecins généralistes)",
+    "rang": 4,
+    "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+    "version": "DROM - au 1er janvier 2026",
+    "empreinte": "5d9632302d88e74d303043e456885e697df00dce536b89b186bfa16148b28403",
+    "fichier": "documents/mgfrance-plaquette-drom-2026.pdf",
+    "statut": "present"
   }
 ]

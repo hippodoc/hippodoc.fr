@@ -1,0 +1,231 @@
+{
+  "document": "mgfrance-plaquette-metropole-2026",
+  "releveLe": "2026-12-14",
+  "releves": [
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-4-regles-ccam-cumul",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 4 du fichier (aucun numéro de page imprimé), rubrique « LES RÈGLES CCAM », liste à puces",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "G et VG ne sont pas cumulables avec un acte technique, sauf ECG, frottis, biopsie cutanée, DIU, infiltration, évacuation d’épanchement articulaire, spirométrie (liste exclusive).",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-4-regles-ccam-plusieurs-actes",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 4 du fichier (aucun numéro de page imprimé), rubrique « LES RÈGLES CCAM », liste à puces",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Si plusieurs actes sont effectués en CCAM, le second est coté à 50 % et les suivants à 0.",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-4-cagd002",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 4 du fichier (aucun numéro de page imprimé), rubrique « Suture et petite chirurgie », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Extraction uni ou bilatérale de bouchon épidermique du méat acoustique externe | CAGD002 | 31,20 | P-S-F",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-4-cagd001",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 4 du fichier (aucun numéro de page imprimé), rubrique « Suture et petite chirurgie », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Extraction uni ou bilatérale de bouchon de cérumen du méat acoustique externe | CAGD001 | 20 | P-S-F",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-4-mjpa010",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 4 du fichier (aucun numéro de page imprimé), rubrique « Suture et petite chirurgie », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Incision ou excision d’un panaris superficiel | MJPA010 | 39,91 | P-S-F",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-4-egfa007",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 4 du fichier (aucun numéro de page imprimé), rubrique « Suture et petite chirurgie », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Excision d’une thrombose hémorroïdaire | EGFA007 | 62,70 | P-S-F",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-4-gabd002",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 4 du fichier (aucun numéro de page imprimé), rubrique « Suture et petite chirurgie », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Tamponnement nasal antérieur | GABD002 + M | 28,80 + 26,88 = 55,68 | P-S-F",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-5-ahlb006",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 5 du fichier (aucun numéro de page imprimé), rubrique « Infiltrations », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Infiltration du nerf médian dans le canal carpien | AHLB006 | 30,80",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-6-madp001",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 6 du fichier (aucun numéro de page imprimé), rubrique « Traumatologie », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Contention orthopédique fracture clavicule | MADP001 + M | 41,80 + 26,88 = 68,68 | P-S-F",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-6-meep002",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 6 du fichier (aucun numéro de page imprimé), rubrique « Traumatologie », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Réduction orthopédique luxation scapulo-humérale | MEEP002 + M | 41,38 + 26,88 = 68,26 | P-S-F",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-6-mfep001",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 6 du fichier (aucun numéro de page imprimé), rubrique « Traumatologie », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Réduction orthopédique pronation douloureuse coude | MFEP001 | 31,35 | P-S-F",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-6-mzmp001",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 6 du fichier (aucun numéro de page imprimé), rubrique « Traumatologie », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Contention souple d’une articulation membre supérieur | MZMP001+ M | 31,35 + 26,88 = 58,23 | P-S-F",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-6-mgmp001",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 6 du fichier (aucun numéro de page imprimé), rubrique « Traumatologie », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Attelle de posture ou mobilisation poignet et/ou main | MGMP001 | 46,90 | P-S-F",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-6-nfmp002",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 6 du fichier (aucun numéro de page imprimé), rubrique « Traumatologie », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Confection attelle posture ou de mobilisation du genou | NFMP002 | 49,70 | P-S-F",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-6-nfmp001",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 6 du fichier (aucun numéro de page imprimé), rubrique « Traumatologie », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Contention souple du genou | NFMP001 + M | 41,80 + 26,88 = 68,68 | P-S-F",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-6-ngmp002",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 6 du fichier (aucun numéro de page imprimé), rubrique « Traumatologie », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Attelle de posture ou de mobilisation de la cheville | NGMP002 | 42,70 | P-S-F",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-6-ngmp001",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 6 du fichier (aucun numéro de page imprimé), rubrique « Traumatologie », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Contention souple cheville et/ou pied ou semelle plâtrée | NGMP001 + M | 20,90 + 26,88 = 47,78 | P-S-F",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-6-alqp003",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 6 du fichier (aucun numéro de page imprimé), rubrique « Neurologie », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Évaluation dépression par échelle Hamilton (1 fois/an) | ALQP003 | 69,12",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-6-alqp006",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 6 du fichier (aucun numéro de page imprimé), rubrique « Neurologie », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Test d'évaluation d'un déficit cognitif | ALQP006 | 69,12",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-6-qaga003",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 6 du fichier (aucun numéro de page imprimé), rubrique « Dermatologie », tableau, colonnes (sans titre) | Cotation | Tarif | Majoration applicable",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Ablation d’un corps étranger superficiel peau (visage et main) | QAGA003 | 49,51 | P-S-F",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-8-visite-ecg",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 8 du fichier (aucun numéro de page imprimé), rubrique « Les lettres clefs », tableau, colonnes (sans titre) | Cotation | €",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Visite avec ECG | VG + MD* + DEQP003 + YYYY490 | 30 + 10 + 14,77 + 9,60 = 64,37",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-11-cdrp002",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 11 du fichier (aucun numéro de page imprimé), rubrique « Dépistage des troubles sensoriels », tableau, colonnes (sans titre) | Cotation | €",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Épreuves de dépistage de surdité avant l’âge de 3 ans* | CDRP002 | 50,40",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-11-blqp010",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 11 du fichier (aucun numéro de page imprimé), rubrique « Dépistage des troubles sensoriels », tableau, colonnes (sans titre) | Cotation | €",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Examen de la vision binoculaire (test de Lang) | BLQP010 | 26,02",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-11-cdrp002-blqp010",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 11 du fichier (aucun numéro de page imprimé), rubrique « Dépistage des troubles sensoriels », tableau, colonnes (sans titre) | Cotation | €",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Cumul dépistage surdité et examen vision en cotant à la consultation des 2 ans ½ | CDRP002 + ½ BLQP010 | 50,40 + 26,02/2 = 63,41",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "mgfrance-plaquette-metropole-2026-p-3-brulures",
+      "document": "mgfrance-plaquette-metropole-2026",
+      "localisation": "page 3 du fichier (aucun numéro de page imprimé), rubrique « Les brûlures (nettoyage ou pansement) K=1,92€ », tableau, quatre lignes séparées par « ; », colonnes (sans titre) | Cotation | Tarif",
+      "adresse": "https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires",
+      "extrait": "Brûlure < 10 cm2 de surface | K9 | 17,28 ; Brûlure < 10 cm2 face ou mains | K9 + ½ K9 | 25,92 ; Brûlure < 10% de la surface du corps | K16 | 30,72 ; Brûlure < 10% de la surface du corps face ou mains | K16 + ½ K16 | 46,08",
+      "version": "Secteur 1 - au 1er janvier 2026",
+      "releveLe": "2026-12-14"
+    }
+  ]
+}

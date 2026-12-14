@@ -41,7 +41,8 @@ brut, JSON-LD parsable. Le lancer avant tout commit qui touche aux pages.
   des cotations, le script inline du moyeu `/outils/cotations` (après l'îlot : pose `data-lien`
   sur `#co-hote` quand le lien reçu porte une réponse, retiré après 8 s — MIGRATION.md § 9.iv) et
   le script inline de tête des pages des cotations (`SCRIPT_DU_LIEN`, créneau « head », après celui
-  de Supabase : garde la requête dans `window.__cotationsLien` et remet l'adresse nue), et la
+  de Supabase : garde la requête dans `window.__cotationsLien` et remet l'adresse nue ; pose `data-co-cas`
+  sur `<html>` quand l'appareil garde « Mes cas fréquents », § 9.iy), et la
   recherche de `/blog` (script de page ~1 Ko ; module `src/lib/blog-search.ts` et index
   `/blog/recherche.json` chargés au premier focus — MIGRATION.md § 9.db). Les interactions
   des pages statiques sont CSS-only (radios/checkbox, `:has()`) ou natives
@@ -759,20 +760,40 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   date du jour, le secteur retenu, l'adresse (moyeu seulement ; une page d'acte passe `preRempli` et
   `pageActe`). Jamais de majoration tirée de l'horloge : `jour` n'est tiré de la date que si le médecin
   (ou le lien) l'a donnée ; jour et nuit d'aujourd'hui : un liseré de l'option (ombre) et une clé au bout
-  de la ligne de la question (`.co-cle`, hors du flux ; CLS 0). Calcul derrière `useDeferredValue`. Zone du résultat `ph-sensitive`, choix `ph-no-capture`,
+  de la ligne de la question (`.co-cle`, hors du flux ; CLS 0). **En consultation** (§ 9.iy, « l'assistant
+  en consultation », 14 décembre 2026 ; `src/lib/cotations/consultation.ts`, `Contexte.tsx`) : la date, le
+  territoire, le jour et l'heure (`QUESTIONS_REPLIEES`) tiennent dans une ligne (« Aujourd'hui · en semaine ·
+  8 h-19 h · métropole »), que « Modifier » ouvre (bouton, `aria-expanded`, le focus dans le panneau ; ouverte
+  seule si l'une d'elles manque) ; une réponse qui n'est pas le défaut s'y marque ; la suggestion de l'horloge y
+  est une pastille au trait, à toucher (rien n'est répondu sans elle) ; la seconde rangée a une hauteur fixe
+  (la pastille s'ajoute à la fin, le texte cède la place : CLS 0). Le secteur se règle sous elle, une fois
+  (`SECTEUR_RETENU`, défaut S2), et n'est plus dans les actes ; le résultat dit toujours le secteur de ses
+  montants (`secteurEnClair`). La tranche du rendez-vous prévention répond à l'âge (`avecLesReponsesDonnees`) ;
+  rien d'autre ne se répond seul. « Patient suivant » amène à la première question qu'il a effacée dans « La
+  consultation » (l'adresse du SAS, `premiereEffaceeDuContexte`), sinon au haut de « Le patient » (focus, avant
+  l'affichage). Une option au libellé court porte son libellé entier dans la base (`precision` de l'option),
+  affiché sous les choix quand elle est cochée, et toujours dans l'option pour les lecteurs d'écran (`co-sr`) ;
+  les motifs d'hospitalisation (`hospitMotif`, qui ajoutent MSH ou MIC) le montrent sous chaque option, cochée ou non
+  (`CONDITIONS_VISIBLES`) ; une question au libellé court, dans son `aide`. Un libellé court ne perd jamais une
+  condition qui change le choix d'une option qui ajoute de l'argent (le remplaçant, la garde, les exceptions au
+  parcours, l'associé : relecture du 14 décembre 2026). Les quatre questions repliées sont dans le HTML du build, dans
+  un `div` `hidden`. Calcul derrière `useDeferredValue`. Zone du résultat `ph-sensitive`, choix `ph-no-capture`,
   aucun montant dans un attribut, aucun âge ni relation ni montant dans un événement ; chaque contrôle a un
   `data-ph="cotations_*"`. Pas de jaune. À partir de 960 px, résultat collé à `top: 100px`,
-  `max-height: calc(100vh - 204px)` (32 px au-dessus de la bulle) ; au téléphone, barre fixe à 88 px du bord
-  droit (16 px de la bulle), cachée sous la bannière, le tiroir et un champ qui a le focus. Bloc `ssr` comme
-  les autres outils.
+  `max-height: calc(100vh - 204px)` (32 px au-dessus de la bulle), et sous la dernière fiche
+  `calc(50vh - 120px)` d'air, sans quoi la colonne butait sur le bas de la grille et passait sous l'en-tête ; au
+  téléphone, barre fixe à 88 px du bord droit (16 px de la bulle), tant que le total (`[data-co-repere]`) n'est
+  pas entier à l'écran, au-dessus de la bannière cookies (`--co-banniere`, sa hauteur lue par l'îlot), cachée
+  sous le tiroir et quand un champ a le focus. Bloc `ssr` comme les autres outils.
 - **Espacements** (loupe, § 9.iv ; mesurés de 320 à 1 440 px, Chromium et WebKit) : 4 px entre deux textes
   d'un bloc ; 8 px entre voisins d'une ligne, contrôles d'un même groupe, un texte et son contrôle, un texte et
   un filet, et de remplissage horizontal de toute boîte peinte ; 12 px entre contrôles de groupes différents ou
   un contrôle et un bloc ; 16 px entre blocs ; 28 px (± 2) d'encre à encre entre les parties de la fiche du
-  résultat. Les boutons en grille, jamais en rangée qui boite. Une marge sur un `p` ou un `ul` de l'îlot ne
+  résultat. La ligne du contexte, son panneau ouvert et « Mes cas fréquents » se mesurent aussi (§ 9.iy, l'assistant
+  en consultation). Les boutons en grille, jamais en rangée qui boite. Une marge sur un `p` ou un `ul` de l'îlot ne
   vaut que parce que la remise à zéro est `.co :where(…)` : ne pas la rendre plus lourde.
 - **Le moyeu** : `src/pages/outils/[cotations].astro` (ce nom pour que sa feuille sorte en
-  `_cotations_.*.css`), textes `src/data/cotations/moyeu.ts` (`TABLEAU` : 89 conditions, chacune avec ses
+  `_cotations_.*.css`), textes `src/data/cotations/moyeu.ts` (`TABLEAU` : 110 conditions, chacune avec ses
   relevés ; `refusDuMoyeu` arrête la construction si un code n'a pas sa ligne ou un relevé manque ;
   `PAGES_D_ACTES`, `RELU_PAR` = Dr. Ryan Goburdhun, le 13 décembre 2026, avec son accord écrit : son nom,
   clé de `AUTEURS` de `src/lib/site.ts`, mène à sa fiche de /qui-sommes-nous, `relecteur()` sinon arrête
@@ -801,11 +822,29 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   et l'événement `cotations_situation` ({ situation: id }), plus `cotations_acte` pour l'acte coché ; une situation qui
   dit l'âge porte `sansMesure` : `ph-no-capture` sur son bouton, et aucun événement, ni `cotations_situation` ni
   `cotations_acte` (`evenementsDeLaSituation`, essayée dans `situations.test.ts`). Le libellé se rend dans une seule enveloppe (`TexteNoue`) : le
-  bouton est en `flex`.
+  bouton est en `flex`. À partir de 960 px, une rangée : trois situations et « Voir les N situations »
+  (`cotations_situations_voir`), le reste d'un appui ; au téléphone, le pli. Après un appui (situation, acte cherché,
+  cas fréquent), `questionDeLaSituation` amène à la PREMIÈRE question à répondre dans l'ordre de la page : celle de la
+  situation (`question`), sinon, à partir de l'âge, une question sans réponse que les règles de base et d'ajout de ses
+  codes demandent, ou une sous-question de ses actes encore « à préciser » (`DONNEE_PAR` saute l'âge quand la tranche
+  du rendez-vous est à répondre) ; une question du panneau du contexte l'ouvre ; jamais une réponse.
 - **La recherche rapide** (§ 9.iy, tâche 4 ; moyeu seulement) : `RechercheRapide.tsx`, une seule recherche avec « Un
   autre acte » (`src/lib/cotations/recherche.ts` : normalisation, règle, `chercherActes`, `rechercheRapide` ;
   situations, actes, lignes) ; aucune donnée de plus dans l'îlot ; `cotations_recherche_rapide` n'emporte que
-  `{ resultats: n }`, le bloc est `ph-no-capture` ; caché sans script.
+  `{ resultats: n }`, le bloc est `ph-no-capture` ; caché sans script. Ordre : situations, actes, questions du contexte
+  (`MOTS_DES_QUESTIONS` de `synonymes.ts` : « garde », « nuit », « TC », « C2S », et les codes VG, MN, SNP…, qui mènent
+  à la question, focus, sans y répondre ; à sa question de `repli` tant qu'elle ne se pose pas ; une question qui ne se
+  pose pas et sans repli : la recherche le dit), puis, en dernier, les lignes du tableau (seul un choix du médecin
+  fait descendre la page au tableau).
+- **Mes cas fréquents** (§ 9.iy, l'assistant en consultation ; décision du propriétaire du 14 décembre 2026) :
+  `CasFrequents.tsx`, `CAS_FREQUENTS` de `consultation.ts`. Les cinq derniers cas distincts, dans `localStorage`
+  seulement : les actes cochés et le lieu, JAMAIS l'âge, la relation, la garde, l'adresse, le secteur, un montant ni une
+  date (`casDe`, `lireLesCas` les filtrent). Gardés à « Copier » et à « Patient suivant » (la liste affichée ne change
+  qu'au patient suivant) ; un appui pré-remplit ces réponses comme une situation, jamais plus ; « Effacer » et « gardés
+  sur cet appareil seulement » visibles. Mesure : `cotations_cas_frequent` ({ index } seulement), et `cotations_acte` pour chaque acte
+  qu'il coche (la même série qu'une case cochée à la main : des actes seulement), les pastilles
+  `ph-no-capture`. Rien au rendu du build : `SCRIPT_DU_LIEN` pose `data-co-cas` sur <html> quand la clé existe, et la
+  feuille réserve 72 px (une rangée qui défile de côté) : CLS 0.
 - **Contrôles de `verify-site.mjs`** : « cotations : publication » (plus haut) ; garde ouverte, ceux du
   moyeu et des pages (construites, `lastmod` et `dateModified`, `lastReviewed` = `verifieLe`, `reviewedBy`
   du WebPage = la Person de `RELU_PAR` une fois publiées et jamais en aperçu, « Relu par » du moyeu lié à

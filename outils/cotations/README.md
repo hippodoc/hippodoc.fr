@@ -84,7 +84,7 @@ Un tableau ; une entrée par document :
 
 | Champ | Contenu |
 |---|---|
-| `id` | identifiant en minuscules, mots séparés par des tirets ; préfixe selon l'émetteur : `jo-` (Journal officiel), `legi-` (article de code consolidé), `ameli-`, `ars-`, `urps-`, `cnam-`, `omniprat-`, `atih-`. Une fiche CCAM, si une est un jour demandée : `ameli-ccam-<code>`. Jamais renommé ni réutilisé. |
+| `id` | identifiant en minuscules, mots séparés par des tirets ; préfixe selon l'émetteur : `jo-` (Journal officiel), `legi-` (article de code consolidé), `ameli-`, `ars-`, `urps-`, `cnam-`, `omniprat-`, `atih-`, `mgfrance-`. Une fiche CCAM, si une est un jour demandée : `ameli-ccam-<code>`. Jamais renommé ni réutilisé. |
 | `titre` | le titre exact du document. |
 | `emetteur` | qui le publie. |
 | `rang` | 1, 2, 3 ou 4 (tableau ci-dessus). |

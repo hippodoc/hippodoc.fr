@@ -6703,6 +6703,30 @@
               {
                 "q": "actes",
                 "contient": "cte"
+              },
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "actes",
+                "contient": "canal-carpien"
+              },
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "actes",
+                "contient": "petit-geste"
               }
             ]
           }

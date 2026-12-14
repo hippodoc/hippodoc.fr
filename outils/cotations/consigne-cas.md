@@ -30,6 +30,7 @@ Un fichier par famille de la carte (§ 4), une liste de cas chacun :
 | `g-examens-enfant.json` | G | examens obligatoires de l'enfant |
 | `h-consultations-longues.json` | H | consultations longues, très complexes, MPH |
 | `i-actes-techniques.json` | I | actes de la CCAM, téléexpertise, modificateur M, P27 |
+| `k-actes-du-cabinet.json` | K | actes de la CCAM du cabinet ajoutés d'après les plaquettes de MG France (14 décembre 2026) |
 | `j-hors-champ.json` | J | DROM, actes datés d'avant le 1er janvier 2026, messages hors champ |
 
 ## Un cas

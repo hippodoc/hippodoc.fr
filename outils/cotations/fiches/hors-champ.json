@@ -2552,7 +2552,28 @@
           {
             "un": [
               {
+                "ligne": "ALQP003"
+              },
+              {
+                "ligne": "ALQP006"
+              },
+              {
+                "ligne": "CDRP002"
+              },
+              {
+                "ligne": "EGFA007"
+              },
+              {
                 "ligne": "GLQP012"
+              },
+              {
+                "ligne": "MGMP001"
+              },
+              {
+                "ligne": "NFMP002"
+              },
+              {
+                "ligne": "QAGA003"
               },
               {
                 "ligne": "QAJA002"
@@ -2907,8 +2928,20 @@
           },
           {
             "non": {
-              "q": "actes",
-              "contient": "ccp"
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "ccp"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "0-5",
+                    "6-15",
+                    "16-25"
+                  ]
+                }
+              ]
             }
           },
           {
@@ -3303,8 +3336,20 @@
           },
           {
             "non": {
-              "q": "actes",
-              "contient": "ccp"
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "ccp"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "0-5",
+                    "6-15",
+                    "16-25"
+                  ]
+                }
+              ]
             }
           },
           {
@@ -3587,8 +3632,20 @@
           },
           {
             "non": {
-              "q": "actes",
-              "contient": "ccp"
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "ccp"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "0-5",
+                    "6-15",
+                    "16-25"
+                  ]
+                }
+              ]
             }
           },
           {
@@ -3880,8 +3937,20 @@
           },
           {
             "non": {
-              "q": "actes",
-              "contient": "ccp"
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "ccp"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "0-5",
+                    "6-15",
+                    "16-25"
+                  ]
+                }
+              ]
             }
           },
           {
@@ -5336,8 +5405,20 @@
           },
           {
             "non": {
-              "q": "actes",
-              "contient": "ccp"
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "ccp"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "0-5",
+                    "6-15",
+                    "16-25"
+                  ]
+                }
+              ]
             }
           },
           {

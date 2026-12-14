@@ -319,6 +319,23 @@
 .co-rapide-rien { padding: 12px 16px; font-size: 0.9375rem; color: var(--ink-2); }
 @media (scripting: none) { .co-rapide { display: none; } }
 
+/* « Mes cas fréquents » (R10) : rien au rendu du build ; le script de tête pose `data-co-cas` sur <html> quand l'appareil
+   en garde, et la place (72 px, hauteur fixe) est là dès le premier affichage. Les pastilles défilent de côté sur une
+   rangée : leur nombre ne change pas la hauteur. Pas de jaune. */
+.co-cas { display: none; }
+html[data-co-cas] .co-cas { display: block; height: 72px; margin-bottom: 12px; }
+.co .co-cas-titre { height: 20px; overflow: hidden; font-size: 0.8125rem; line-height: 20px; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
+.co-cas-nom { font-weight: var(--tb); color: var(--ink); }
+/* `position: relative` : le texte masqué d'« Effacer » (`.co-sr`, en position absolue) reste dans la rangée qui défile. */
+.co .co-cas-liste { position: relative; display: flex; gap: 8px; height: 44px; margin-top: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.co-cas-liste::-webkit-scrollbar { display: none; }
+.co-cas-liste > li { flex: none; }
+.co-cas-pastille { display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: var(--sky-soft); box-shadow: inset 0 0 0 1px var(--line); font: inherit; font-size: 0.9375rem; white-space: nowrap; color: var(--ink); cursor: pointer; touch-action: manipulation; }
+.co-cas-pastille:hover { background: #E2EBFD; }
+.co-cas-effacer { display: inline-flex; align-items: center; height: 44px; padding: 0 8px; border: 0; border-radius: 12px; background: none; font: inherit; font-size: 0.875rem; white-space: nowrap; color: var(--ink-2); text-decoration: underline; text-decoration-color: rgba(58, 75, 120, 0.4); text-underline-offset: 3px; cursor: pointer; }
+.co-cas-effacer:hover { background: var(--sky-soft); color: var(--ink); }
+.co-cas-pastille:focus-visible, .co-cas-effacer:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+
 /* Les situations à repérer (plan 3, tâche 3) : en tête de l'assistant. Au téléphone, un pli fermé (« Voir les N
    situations ») : l'assistant reste dans le premier écran. À partir de 960 px, le titre et la liste ouverte, le
    `<summary>` caché sous `@supports selector(::details-content)` (sans lui, le pli reste et s'ouvre d'un appui).
@@ -334,13 +351,19 @@
 .co .co-situations-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 8px; margin-top: 12px; }
 .co-situation { display: flex; align-items: center; width: 100%; height: 100%; min-height: 44px; box-sizing: border-box; padding: 8px 16px; border-radius: var(--r-sm); background: var(--paper); box-shadow: var(--clay-sm); font-size: 0.9375rem; line-height: 1.3; text-align: left; color: var(--ink); cursor: pointer; text-wrap-style: pretty; }
 .co-situation:hover { background: var(--sky-soft); }
+/* « Voir les N situations » : à partir de 960 px seulement (au téléphone, le pli fermé fait ce travail). */
+.co-situations-voir { display: none; }
+.co-situation-voir { justify-content: center; font-weight: var(--tb); text-align: center; color: var(--brand); }
 @media (prefers-reduced-motion: reduce) { .co-situations-pli > summary > svg { transition: none; } }
 @supports selector(::details-content) {
   @media (min-width: 960px) {
     .co .co-situations-titre { display: block; }
     .co-situations-pli::details-content { content-visibility: visible; display: block; }
     .co-situations-pli > summary { display: none; }
-    .co .co-situations-liste { margin-top: 0; }
+    .co .co-situations-liste { margin-top: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    /* Une rangée : trois situations et « Voir les N » ; le reste d'un appui (R8). */
+    .co-situations-liste:not(.co-situations-toutes) > li:nth-child(n + 4):not(.co-situations-voir) { display: none; }
+    .co-situations-voir { display: block; }
   }
 }
 
@@ -355,6 +378,33 @@
   .co-fiche { padding-inline: 14px; }
 }
 .co .co-fiche-titre { margin: 0 0 2px; font-family: var(--text); font-size: 0.8125rem; font-weight: var(--tb); letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; color: var(--ink-3); }
+/* « Patient suivant » ramène au haut de « Le patient » et y met le focus : sous l'en-tête par le `scroll-padding-top` de
+   la page (84 px), sans marge de plus. */
+.co-fiche:focus { outline: none; }
+.co-fiche:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* La ligne du contexte (§ 9.iy, l'assistant en consultation) : « Aujourd'hui » et « Modifier » sur une rangée, puis
+   « en semaine · 8 h-19 h · métropole » sur toute la largeur, une rangée de hauteur fixe (36 px, la cible des pastilles
+   portée à 44 px) : une pastille de l'horloge s'y ajoute à la fin au montage, le texte cède la place (points de
+   suspension), rien ne passe à la ligne ni ne bouge ; deux pastilles tiennent à 320 px. Une réponse
+   qui n'est pas le défaut est à la couleur de marque. Puis le panneau des quatre questions, et le secteur. */
+.co-resume-tete { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 44px 36px; column-gap: 8px; align-items: center; }
+.co-resume-date { grid-column: 1; grid-row: 1; min-width: 0; font-size: 0.96875rem; font-weight: var(--tb); line-height: 1.35; color: var(--ink); }
+.co-resume-modifier { grid-column: 2; grid-row: 1; flex: none; display: inline-flex; align-items: center; min-height: 44px; margin-right: -8px; padding: 0 8px; border: 0; border-radius: 12px; background: none; font: inherit; font-size: 0.9375rem; font-weight: var(--tb); color: var(--brand); text-decoration: underline; text-decoration-color: rgba(0, 89, 179, 0.4); text-underline-offset: 3px; cursor: pointer; touch-action: manipulation; }
+.co-resume-modifier[hidden] { display: none; }
+.co-resume-modifier:hover { background: var(--sky-soft); text-decoration-color: currentColor; }
+.co-resume-modifier:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.co-resume-ligne { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: 0; height: 36px; }
+.co-resume-texte { flex: 1; min-width: 0; overflow: hidden; font-size: 0.9375rem; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
+.co-resume-change { font-weight: var(--tb); color: var(--brand); }
+.co-resume-suggestion { position: relative; flex: none; display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border: 0; border-radius: var(--r-pill); background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--brand); font: inherit; font-size: 0.875rem; font-weight: var(--tb); white-space: nowrap; color: var(--brand); cursor: pointer; touch-action: manipulation; }
+.co-resume-suggestion::after { content: ""; position: absolute; inset: -4px 0; }
+.co-resume-suggestion:hover { background: var(--sky-soft); }
+.co-resume-suggestion:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.co-resume > .co-signal { margin: 12px 0 8px; }
+.co-q-panneau[hidden] { display: none; }
+.co-q-panneau > .co-q:first-child { margin-top: 4px; }
+.co-resume { padding-bottom: 4px; }
 
 /* Une question. La légende flotte : elle se range comme un bloc ordinaire dans le fieldset. */
 .co-q { position: relative; min-width: 0; margin: 0; padding: 14px 0 16px; border: 0; border-top: 1px solid var(--line); }
@@ -369,6 +419,9 @@
 .co-option:hover { background: #E2EBFD; }
 .co-option:has(input:checked) { background: var(--brand); box-shadow: none; font-weight: var(--tb); color: #fff; }
 .co-option:has(input:focus-visible), .co-pastille:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.co-option-texte { display: flex; flex-direction: column; gap: 4px; }
+.co .co-option-conditions { font-size: 0.8125rem; font-weight: var(--tw); line-height: 1.4; color: var(--ink-2); }
+.co-option:has(input:checked) .co-option-conditions { color: rgba(255, 255, 255, 0.88); }
 .co-precision { clear: both; margin-top: 10px; font-size: 0.875rem; line-height: 1.45; color: var(--ink-2); }
 .co-q[data-manque] > legend { color: var(--wait); }
 .co-a-preciser { display: inline-block; margin-left: 4px; padding: 0 8px; border-radius: var(--r-pill); background: var(--wait-bg); font-size: 0.75rem; font-weight: var(--tb); line-height: 1.6; color: var(--wait); vertical-align: 1px; }
@@ -438,6 +491,8 @@
 .co-res-titre:focus { outline: none; }
 .co-res-titre:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .co-lecture { display: none; }
+/* Le secteur des montants, sous le titre (R2) : 4 px au moins d'encre à encre avec lui (5 px dans Chromium, 4 dans WebKit). */
+.co .co-res-secteur { margin: -7px 0 12px; font-size: 0.8125rem; line-height: 1.4; color: var(--ink-2); }
 .co .co-sous-titre { margin: 0 0 4px; font-family: var(--text); font-size: 0.8125rem; font-weight: var(--tb); letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; color: var(--ink-3); }
 
 .co-signaux { margin: 16px 0 4px; }
@@ -551,6 +606,9 @@
 @media (min-width: 960px) {
   .co-grille { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); align-items: start; gap: 24px; }
   .co-col-res { position: sticky; top: 100px; }
+  /* Sous la dernière fiche, de quoi garder le résultat collé à 100 px quand le médecin répond à la dernière question,
+     à mi-hauteur de la fenêtre (R7 : la colonne butait sur le bas de la grille et passait sous l'en-tête). */
+  .co-questions { padding-bottom: max(0px, calc(50vh - 120px)); }
   /* Son bas à 104 px du bas de la fenêtre : 32 px d'air au-dessus de la bulle (72 px du bas). Une barre de
      défilement fine, sans rail : elle ne double plus le bord arrondi de la fiche. */
   .co-res { max-height: calc(100vh - 204px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(20, 37, 79, 0.24) transparent; }
@@ -560,17 +618,18 @@
 }
 
 /* ───────── Téléphone : la barre du résultat ─────────
-   Collée en bas tant que le résultat est hors de l'écran ; à 88 px du bord droit (16 px de la bulle de chat, loupe § 9.iv), au
-   bord droit de la barre de défilement retirée (CLAUDE.md, § 9.ex). Cachée sur la bannière cookies, le
+   Collée en bas tant que le total n'est pas entier à l'écran (R3) ; à 88 px du bord droit (16 px de la bulle de chat, loupe § 9.iv), au
+   bord droit de la barre de défilement retirée (CLAUDE.md, § 9.ex). Au-dessus de la bannière cookies ; cachée sous le
    tiroir du menu, et quand un champ de texte a le focus (le clavier). */
-.co-barre { position: fixed; z-index: 40; left: max(12px, env(safe-area-inset-left, 0px)); right: calc(88px + var(--removed-body-scroll-bar-size, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 6px 6px 18px; border-radius: var(--r-pill); background: var(--ink); box-shadow: 0 18px 36px -14px rgba(9, 20, 52, 0.6); color: #fff; }
+.co-barre { position: fixed; z-index: 40; left: max(12px, env(safe-area-inset-left, 0px)); right: calc(88px + var(--removed-body-scroll-bar-size, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--co-banniere, 0px)); display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 6px 6px 18px; border-radius: var(--r-pill); background: var(--ink); box-shadow: 0 18px 36px -14px rgba(9, 20, 52, 0.6); color: #fff; }
 .co-barre[hidden] { display: none; }
 .co-barre-texte { display: flex; flex: 1; align-items: baseline; gap: 10px; min-width: 0; overflow: hidden; }
 .co-barre-codes { overflow: hidden; font-size: 0.9375rem; font-weight: var(--tb); text-overflow: ellipsis; white-space: nowrap; }
 .co-barre-total { flex: none; font-weight: var(--tb); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .co-barre .co-btn { flex: none; box-shadow: none; }
-body:has(#cookie-banner:not([hidden])) .co-barre, body:has(#mobile-menu-toggle:checked) .co-barre, .co-ile:has(:read-write:focus) .co-barre { display: none; }
-html:has(.da-fond):has(.co-barre:not([hidden])) { scroll-padding-bottom: 84px; }
+/* La bannière cookies ne la cache plus : elle passe au-dessus (`--co-banniere`, sa hauteur lue par l'îlot ; R3). */
+body:has(#mobile-menu-toggle:checked) .co-barre, .co-ile:has(:read-write:focus) .co-barre { display: none; }
+html:has(.da-fond):has(.co-barre:not([hidden])) { scroll-padding-bottom: calc(84px + var(--co-banniere, 0px)); }
 @media (min-width: 960px) {
   .co-ile .co-barre { display: none; }
   html:has(.da-fond):has(.co-barre:not([hidden])) { scroll-padding-bottom: 0; }
@@ -610,7 +669,7 @@ astro-island[ssr] .co-fiche:first-child::before { content: ""; position: absolut
 /* Contrastes forcés (Windows) : sans fond ni ombre, un contour rend leur forme aux fiches et aux
    boutons ; les boutons radio et les cases natifs reparaissent (le fond coché ne se voit plus). */
 @media (forced-colors: active) {
-  .co-fiche, .co-res, .co-option, .co-pastille, .co-rapide-champ, .co-rapide-liste, .co-situation, .co-situations-pli > summary, .co-btn:not(.co-btn-discret), .co-alternative, .co-barre, .co-jeton, .co.co-bulle, .co-signal, .co-signaux li { border: 1px solid CanvasText; }
+  .co-fiche, .co-res, .co-option, .co-pastille, .co-rapide-champ, .co-rapide-liste, .co-situation, .co-situations-pli > summary, .co-btn:not(.co-btn-discret), .co-alternative, .co-barre, .co-jeton, .co.co-bulle, .co-signal, .co-signaux li, .co-resume-suggestion, .co-cas-pastille { border: 1px solid CanvasText; }
   .co-option.co-suggeree { outline: 2px dashed CanvasText; outline-offset: -4px; }
   .co-cle::before { border: 1px solid CanvasText; }
   .co-option input, .co-pastille input { position: static; flex: none; width: 18px; height: 18px; margin: 0 10px 0 0; opacity: 1; }

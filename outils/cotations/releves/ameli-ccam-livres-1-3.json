@@ -190,6 +190,24 @@
       "extrait": "M | Majoration pour soins d'urgence faits au cabinet du médecin généraliste, du pédiatre ou de la sage-femme, après examen en urgence d'un patient | 26,88 €",
       "version": "2026-11-16",
       "releveLe": "2026-12-07"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1-supplements",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Livre III, article III-3, paragraphe B, point 1 (« Règle générale »), deuxième et troisième alinéas, p. 22 ; dates en marge du paragraphe B : 15/10/13, 17/06/15",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=22",
+      "extrait": "Les gestes complémentaires sont tarifés à taux plein. Les suppléments peuvent être codés et tarifés en sus et à taux plein.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-livres-1-3-p-184-annexe-1-r",
+      "document": "ameli-ccam-livres-1-3",
+      "localisation": "Annexe 1 « Valeur monétaire et pourcentage des modificateurs (Article III-2 du Livre III) », ligne R, colonnes Code | Libellé | Valeur, p. 184 ; aucune date en marge de la ligne",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/codage-actes-medicaux-ccam#page=184",
+      "extrait": "R | Réalisation d'un acte de chirurgie plastique des téguments de la face, du cou, de la main et des doigts, ou d'un acte sur des plaies ou brûlures de la face ou des mains | +50%",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-14"
     }
   ]
 }

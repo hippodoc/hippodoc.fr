@@ -5,8 +5,9 @@
  */
 import { coter, questionsUtiles } from './moteur.ts';
 import { presenter } from './presentation.ts';
-import type { Base, Iso, Reponses, Valeur } from './types.ts';
+import type { Base, Condition, Iso, Reponses, Valeur } from './types.ts';
 import type { Situation } from '../../data/cotations/situations.ts';
+import { DONNEE_PAR } from './consultation.ts';
 
 type BaseIlot = Omit<Base, 'releves'>;
 
@@ -51,20 +52,82 @@ export function situationsPourLaPage<S extends Situation>(base: BaseIlot, liste:
   });
 }
 
+/** Les questions qu'une condition lit sans la nier (une règle « base » ou « ajout » d'un code les demande). */
+function luesSansNegation(c: Condition, vus: Set<string>, nie = false): Set<string> {
+  if ('q' in c && !nie) vus.add(c.q);
+  if ('tous' in c) c.tous.forEach((x) => luesSansNegation(x, vus, nie));
+  if ('un' in c) c.un.forEach((x) => luesSansNegation(x, vus, nie));
+  if ('non' in c) luesSansNegation(c.non, vus, !nie);
+  return vus;
+}
+
+/** Les actes qu'une condition demande d'avoir cochés (sans négation). */
+function actesDemandes(c: Condition, vus: Set<string>, nie = false): Set<string> {
+  if ('contient' in c && c.q === 'actes' && !nie) vus.add(c.contient);
+  if ('tous' in c) c.tous.forEach((x) => actesDemandes(x, vus, nie));
+  if ('un' in c) c.un.forEach((x) => actesDemandes(x, vus, nie));
+  if ('non' in c) actesDemandes(c.non, vus, !nie);
+  return vus;
+}
+
+interface Demandes { parCode: Map<string, Set<string>>; parActes: { actes: Set<string>; lues: Set<string> }[] }
+const memoire = new WeakMap<object, Demandes>();
 /**
- * Où amener le médecin après un appui : la question de la situation (l'adresse, l'âge) si elle est affichée ; sinon la
- * première question que l'acte fait paraître (entre les actes et le choix d'une majoration) et qui n'a pas de réponse ;
- * sinon `null`, le résultat.
+ * Par code : les questions que ses règles de base et d'ajout demandent ; par règle qui demande des actes cochés (de
+ * tout type) : ces actes et les questions qu'elle demande (gardés par base).
  */
-export function questionDeLaSituation(base: BaseIlot, reponses: Reponses, s: Pick<Situation, 'question'>): string | null {
+function questionsDemandees(base: Pick<BaseIlot, 'regles'>): Demandes {
+  let m = memoire.get(base.regles);
+  if (!m) {
+    m = { parCode: new Map(), parActes: [] };
+    for (const r of base.regles) {
+      const lues = luesSansNegation(r.si, new Set());
+      if ((r.type === 'base' || r.type === 'ajout') && r.code !== undefined) {
+        if (!m.parCode.has(r.code)) m.parCode.set(r.code, new Set());
+        lues.forEach((q) => m?.parCode.get(r.code as string)?.add(q));
+      }
+      const actes = actesDemandes(r.si, new Set());
+      if (actes.size > 0) m.parActes.push({ actes, lues });
+    }
+    memoire.set(base.regles, m);
+  }
+  return m;
+}
+
+/** Les questions où l'on n'amène jamais le médecin après une situation : les actes (il vient d'y répondre) et le secteur
+ *  (en tête de l'assistant, retenu sur l'appareil). */
+const JAMAIS_AMENE = new Set(['actes', 'secteur']);
+
+/**
+ * Où amener le médecin après un appui (audit d'usage, R8 : la première question à répondre DANS L'ORDRE DE LA PAGE, pas
+ * la plus basse) : la question de la situation (l'adresse, l'âge) si elle est affichée ; sinon la première question
+ * utile, du patient ou des actes (à partir de l'âge), sans réponse du médecin, que les règles de base et d'ajout des
+ * codes de la situation demandent (l'âge et la relation pour GL1, puis le motif et le délai) ; une question qu'une autre
+ * donne d'elle-même est sautée tant que l'autre est à répondre (`DONNEE_PAR` : l'âge, après le rendez-vous prévention) ;
+ * sinon `null`, le résultat. Les réponses ne sont pas modifiées : rien n'est répondu à la place du médecin.
+ */
+export function questionDeLaSituation(base: BaseIlot, reponses: Reponses, s: Pick<Situation, 'question' | 'codes'> & Partial<Pick<Situation, 'reponses'>>): string | null {
   const utiles = questionsUtiles(base as Base, reponses).map((q) => q.id);
   if (s.question) return utiles.includes(s.question) ? s.question : null;
   const ordre = base.questions.map((q) => q.id);
-  const debut = ordre.indexOf('actes');
-  const fin = ordre.indexOf('choixMajoration');
+  const debut = ordre.indexOf('age');
+  const { parCode, parActes } = questionsDemandees(base);
+  const demandees = new Set(s.codes.flatMap((c) => [...(parCode.get(c) ?? [])]));
+  // Une sous-question d'un acte de la situation, encore « à préciser » (le geste, la plaie, le frottis de dépistage) :
+  // sous les actes, une règle qui demande l'acte la demande aussi, sans négation.
+  // Seulement les règles dont tous les actes demandés sont cochés (le frottis seul n'amène pas à la tranche d'âge du
+  // rendez-vous prévention, qu'une règle du frottis AVEC le rendez-vous demande).
+  const sesActes = Array.isArray(s.reponses?.actes) ? s.reponses.actes : [];
+  const coches = new Set(Array.isArray(reponses.actes) ? reponses.actes : []);
+  const deSesActes = new Set(
+    parActes.filter((x) => sesActes.some((a) => x.actes.has(a)) && [...x.actes].every((a) => coches.has(a))).flatMap((x) => [...x.lues]),
+  );
+  const sousQuestion = (id: string) => ordre.indexOf(id) > ordre.indexOf('actes') && deSesActes.has(id) && base.questions[ordre.indexOf(id)].defaut === 'a-preciser';
   return utiles.find((id) => {
-    const i = ordre.indexOf(id);
-    return i > debut && (fin < 0 || i < fin) && reponses[id] === undefined;
+    if (ordre.indexOf(id) < debut || JAMAIS_AMENE.has(id) || reponses[id] !== undefined) return false;
+    if (!demandees.has(id) && !sousQuestion(id)) return false;
+    const autre = DONNEE_PAR[id];
+    return !(autre && utiles.includes(autre) && reponses[autre] === undefined);
   }) ?? null;
 }
 

@@ -172,7 +172,7 @@ function Lignes({ a, copiee, copier, cle }: { a: Affichage; copiee: string | nul
           );
         })}
       </ul>
-      <p className="co-total">
+      <p className="co-total" data-co-repere>
         <span>Total</span>
         <span className="co-montant">{euros(a.total)}</span>
       </p>
@@ -255,7 +255,7 @@ function Corps({ a, T, copiee, copier }: { a: Affichage; T: Titre; copiee: strin
   if (a.etat === 'alternatives') {
     return (
       <>
-        <p className="co-etat">{etat}</p>
+        <p className="co-etat" data-co-repere>{etat}</p>
         <p className="co-etat-texte">Elles ne se cumulent pas : retiens celle dont les conditions sont remplies. L'outil ne choisit pas pour toi.</p>
         <div className="co-alternatives">
           {a.alternatives.map((x, i) => (
@@ -281,7 +281,7 @@ function Corps({ a, T, copiee, copier }: { a: Affichage; T: Titre; copiee: strin
   }
   return (
     <>
-      <p className="co-etat">{etat}</p>
+      <p className="co-etat" data-co-repere>{etat}</p>
       <ul className="co-raisons" role="list">
         {a.questions.map((x) => (
           <li key={x.texte}>
@@ -296,7 +296,7 @@ function Corps({ a, T, copiee, copier }: { a: Affichage; T: Titre; copiee: strin
   );
 }
 
-export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux, copiee, copier, patientSuivant, copierLien, idTitre, avant }: {
+export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux, copiee, copier, patientSuivant, copierLien, idTitre, avant, secteur }: {
   affichage: Affichage;
   titreNiveau: 2 | 3;
   dateActe: string;
@@ -309,6 +309,8 @@ export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux,
   copierLien?: () => void;
   idTitre: string;
   avant?: ReactNode;
+  /** Le secteur des montants, dit en clair (« Secteur 2 sans OPTAM · tarif opposable ») : toujours écrit (R2). */
+  secteur?: string;
 }) {
   const H = `h${titreNiveau}` as Titre;
   const T = `h${titreNiveau + 1}` as Titre;
@@ -316,6 +318,7 @@ export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux,
   return (
     <section className="co-res" id="co-resultat" aria-labelledby={idTitre}>
       <H className="co-res-titre" id={idTitre} tabIndex={-1}>Ta cotation</H>
+      {secteur && <p className="co-res-secteur">{secteur}</p>}
       {avant}
       <p className="co-lecture">Lecture de ton lien…</p>
       <div className="co-res-corps">

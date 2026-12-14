@@ -10,6 +10,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { SITUATIONS } from '../../../data/cotations/situations.ts';
 import { PAGES_ACTES } from '../../../data/cotations/pages.ts';
 import { avecLaSituation, evenementsDeLaSituation, questionDeLaSituation, sautApresReponse, situationsDeLaBase, situationsPourLaPage } from '../situations.ts';
+import { codesDesActes } from '../recherche.ts';
 import { texteNoue } from '../coupures.ts';
 import { coter, questionsUtiles } from '../moteur.ts';
 import { presenter } from '../presentation.ts';
@@ -89,13 +90,28 @@ test('les pages d’actes ne montrent que les situations qui vont avec leur acte
   assert.deepEqual(situationsPourLaPage(MOTEUR, SITUATIONS, undefined, '2026-12-14').map((s) => s.id), SITUATIONS.map((s) => s.id));
 });
 
-test('après un appui, la question où amener le médecin : celle de la situation, sinon la première que l’acte fait paraître sans réponse, sinon le résultat', () => {
+test('après un appui, la question où amener le médecin : celle de la situation, sinon la première à répondre dans l’ordre de la page, sinon le résultat (§ 9.iy, R8)', () => {
   const q = (id: string) => questionDeLaSituation(MOTEUR, avecLaSituation({ dateActe: '2026-12-14' }, SITUATIONS.find((s) => s.id === id)!), SITUATIONS.find((s) => s.id === id)!);
   assert.equal(q('sas'), 'adresse');
   assert.equal(q('age-80'), 'age');
-  assert.equal(q('apres-hospit'), 'hospitDelai');
+  // L'âge d'abord (GL1), plus haut que le délai : jamais la plus basse des questions.
+  assert.equal(q('apres-hospit'), 'age');
+  const s = SITUATIONS.find((x) => x.id === 'apres-hospit')!;
+  assert.equal(questionDeLaSituation(MOTEUR, avecLaSituation({ dateActe: '2026-12-14', age: '81-plus' }, s), s), 'relation');
+  assert.equal(questionDeLaSituation(MOTEUR, avecLaSituation({ dateActe: '2026-12-14', age: '81-plus', relation: 'mt' }, s), s), 'hospitMotif');
+  // Le rendez-vous prévention : la tranche, qui donne l'âge (l'âge n'est pas demandé deux fois).
   assert.equal(q('rdv'), 'rdvTranche');
-  assert.equal(q('dossier'), 'dossier');
+  assert.equal(q('dossier'), 'age');
+  // Un acte cherché : sa sous-question encore « à préciser » ; rien quand il n'en a pas (le résultat).
+  const codes = codesDesActes(MOTEUR);
+  const a = (acte: string) => {
+    const x = { id: acte, libelle: acte, reponses: { actes: [acte] }, codes: codes[acte] ?? [] };
+    return questionDeLaSituation(MOTEUR, avecLaSituation({ dateActe: '2026-12-14' }, x), x);
+  };
+  assert.equal(a('ecg'), null);
+  assert.equal(a('frottis'), 'frottisDepistage', 'pas la tranche du rendez-vous prévention, qui ne va qu’avec lui');
+  assert.equal(a('suture'), 'plaie');
+  assert.equal(a('oreille'), 'oreilleGeste');
   assert.equal(q('apc'), 'relation');
   for (const s of SITUATIONS) {
     const r = avecLaSituation({ dateActe: '2026-12-14' }, s);

@@ -43,7 +43,9 @@ export interface Datee { depuis: Iso; jusquAu?: Iso; statut: 'en-vigueur' | 'pre
  */
 export interface Question { id: string; libelle: string; type: 'choix' | 'oui-non' | 'date' | 'actes' | 'nombre';
   /** Pour `choix` et `actes` seulement. */
-  options?: { valeur: string; libelle: string }[];
+  /** Pour `choix` et `actes` seulement. `precision` : le libellé entier d'une option au libellé court (affiché sous les
+   *  choix quand elle est cochée). */
+  options?: { valeur: string; libelle: string; precision?: string }[];
   /** Pour `nombre` seulement, et alors tous deux : les bornes entières, comprises. */
   min?: number;
   max?: number;

@@ -13,13 +13,22 @@ import type { Question as Q, Reponses, Valeur } from '@/lib/cotations/types';
 
 /** La disposition des choix d'une question (CSS `co-*`) : contrôle segmenté, grille ou liste. */
 function disposition(q: Q): string {
-  if (q.type === 'oui-non') return 'co-seg co-seg-2';
+  // Oui-non, et un choix dont les réponses sont « oui » et « non » (à préciser tant qu'il n'a pas répondu).
+  if (q.type === 'oui-non' || (q.options ?? []).filter((o) => o.valeur !== 'a-preciser').map((o) => o.valeur).join() === 'oui,non') return 'co-seg co-seg-2';
   if (q.id === 'lieu') return 'co-seg co-seg-4';
   if (q.id === 'territoire') return 'co-seg co-seg-2';
   if (q.id === 'jour' || q.id === 'heure') return 'co-grille-2';
   if (q.id === 'age') return 'co-grille-3';
   return 'co-liste';
 }
+
+/**
+ * Les questions dont les options portent l'argent par des conditions écrites (les motifs d'hospitalisation, MSH et MIC) :
+ * le libellé entier de chaque option (`precision`) s'affiche sous elle, en petit, cochée ou non (relecture du
+ * 14 décembre 2026). Ailleurs, il s'affiche sous les choix une fois l'option cochée, et reste dans l'option pour les
+ * lecteurs d'écran.
+ */
+const CONDITIONS_VISIBLES = new Set(['hospitMotif']);
 
 const OUI_NON = [{ valeur: true, libelle: 'Oui' }, { valeur: false, libelle: 'Non' }];
 
@@ -108,20 +117,22 @@ export function Question({ q, reponses, nom, manque, repondre, suggestion, child
   if (q.type === 'nombre') return <Nombre q={q} valeur={valeur} repondre={repondre} />;
 
   const courts = LIBELLES_COURTS[q.id];
-  const options: { valeur: Valeur; libelle: string; complet?: string }[] =
+  const options: { valeur: Valeur; libelle: string; complet?: string; base?: boolean }[] =
     q.type === 'oui-non'
       ? OUI_NON
       : (q.options ?? [])
           // « à préciser » ne se coche pas : rien n'est coché tant que le médecin n'a pas répondu. Une option
           // « à préciser » qui dit autre chose (« aucune des deux ») se garde.
           .filter((o) => !(o.valeur === 'a-preciser' && o.libelle === 'à préciser'))
-          .map((o) => ({ valeur: o.valeur, libelle: courts?.[o.valeur] ?? o.libelle, complet: courts ? o.libelle : undefined }));
+          .map((o) => ({ valeur: o.valeur, libelle: courts?.[o.valeur] ?? o.libelle, complet: o.precision ?? (courts ? o.libelle : undefined), base: o.precision !== undefined }));
   const choisie = options.find((o) => o.valeur === valeur);
   // La suggestion ne se montre que tant que l'option n'est pas cochée : un liseré sur l'option, une clé au bout
   // de la ligne de la question (hors du flux, comme le liseré : rien ne bouge quand ils paraissent au montage).
   const suggeree = suggestion !== undefined && valeur !== suggestion.valeur && options.some((o) => o.valeur === suggestion.valeur) ? suggestion : null;
-  // Sous un contrôle segmenté, le libellé entier de la base quand il précise quelque chose.
-  const precision = choisie?.complet && /\(|,/.test(choisie.complet) ? choisie.complet : null;
+  // Sous les choix, le libellé entier : celui que la base garde pour une option au libellé court (`precision`), ou celui
+  // d'un contrôle segmenté quand il précise quelque chose.
+  const conditionsVisibles = CONDITIONS_VISIBLES.has(q.id);
+  const precision = !conditionsVisibles && choisie?.complet && (choisie.base || /\(|,/.test(choisie.complet)) ? choisie.complet : null;
 
   return (
     // `ph-no-capture` : un clic sur ces choix n'est jamais envoyé à PostHog (l'âge et la relation au patient
@@ -137,7 +148,16 @@ export function Question({ q, reponses, nom, manque, repondre, suggestion, child
         {options.map((o) => (
           <label className={suggeree && suggeree.valeur === o.valeur ? 'co-option co-suggeree' : 'co-option'} key={String(o.valeur)}>
             <input type="radio" name={`${nom}-${q.id}`} checked={valeur === o.valeur} onChange={() => repondre(q.id, o.valeur)} data-ph={`cotations_${q.id}`} />
-            <span><TexteNoue t={o.libelle} /></span>
+            {o.base && conditionsVisibles ? (
+              <span className="co-option-texte">
+                <span><TexteNoue t={o.libelle} /></span>
+                <span className="co-option-conditions"><TexteNoue t={(o.complet ?? '').charAt(0).toUpperCase() + (o.complet ?? '').slice(1)} /></span>
+              </span>
+            ) : (
+              <span><TexteNoue t={o.libelle} /></span>
+            )}
+            {/* Le libellé entier, dans le HTML et pour les lecteurs d'écran (relecture du 14 décembre 2026). */}
+            {o.base && !conditionsVisibles && <span className="co-sr"> ({o.complet})</span>}
             {suggeree && suggeree.valeur === o.valeur && <span className="co-sr"> : {suggeree.texte}</span>}
           </label>
         ))}
