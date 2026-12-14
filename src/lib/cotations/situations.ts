@@ -75,3 +75,24 @@ export function questionDeLaSituation(base: BaseIlot, reponses: Reponses, s: Pic
 export function sautApresReponse<T>(enAttente: T | null, evenement: 'reponse' | 'situation'): T | null {
   return evenement === 'reponse' ? null : enAttente;
 }
+
+export type EvenementDeSituation = ['cotations_situation', { situation: string }] | ['cotations_acte', { acte: string }];
+
+/**
+ * Les événements de mesure d'un appui sur une situation (relecture finale du plan 3) : `cotations_situation`
+ * ({ situation: id }) si l'appui vient de la liste (pas de la recherche d'un acte), puis `cotations_acte` pour chaque
+ * acte qu'il coche et que le médecin n'avait pas coché. Une situation `sansMesure` (elle dit l'âge du patient :
+ * `age-80`) n'émet RIEN : ni son identifiant, ni un acte.
+ */
+export function evenementsDeLaSituation(
+  avant: Reponses,
+  apres: Reponses,
+  s: Pick<Situation, 'id' | 'sansMesure'>,
+  estUneSituation = true,
+): EvenementDeSituation[] {
+  if (s.sansMesure) return [];
+  const evenements: EvenementDeSituation[] = estUneSituation ? [['cotations_situation', { situation: s.id }]] : [];
+  const deja = Array.isArray(avant.actes) ? avant.actes : [];
+  for (const acte of Array.isArray(apres.actes) ? apres.actes : []) if (!deja.includes(acte)) evenements.push(['cotations_acte', { acte }]);
+  return evenements;
+}

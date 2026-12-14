@@ -53,7 +53,7 @@ import { Situations } from './Situations';
 import { RechercheRapide } from './RechercheRapide';
 import type { Trouve } from '@/lib/cotations/recherche';
 import { SITUATIONS, type Situation } from '@/data/cotations/situations';
-import { avecLaSituation, questionDeLaSituation, sautApresReponse, situationsDeLaBase } from '@/lib/cotations/situations';
+import { avecLaSituation, evenementsDeLaSituation, questionDeLaSituation, sautApresReponse, situationsDeLaBase } from '@/lib/cotations/situations';
 import { TexteNoue } from './TexteNoue';
 
 /** La base de l'îlot (sans les relevés, chargés à la demande). Le moteur ne lit jamais `releves`. */
@@ -273,10 +273,9 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     const apres = avecLaSituation(avant, s);
     setReponses(apres);
     situationChoisie.current = sautApresReponse(s, 'situation');
-    if (estUneSituation) trackEvent('cotations_situation', { situation: s.id });
-    // L'acte coché par la situation compte comme celui coché à la main (série `cotations_acte`).
-    const deja = Array.isArray(avant.actes) ? avant.actes : [];
-    for (const acte of Array.isArray(apres.actes) ? apres.actes : []) if (!deja.includes(acte)) trackEvent('cotations_acte', { acte });
+    // `cotations_situation`, puis l'acte coché par la situation comme celui coché à la main (série `cotations_acte`) ;
+    // rien pour une situation `sansMesure` (elle dit l'âge du patient) : evenementsDeLaSituation, essayée.
+    for (const [nom, proprietes] of evenementsDeLaSituation(avant, apres, s, estUneSituation)) trackEvent(nom, proprietes);
   };
 
   // La recherche rapide (plan 3, tâche 4) : une situation ou un acte pré-remplit comme une situation (mêmes

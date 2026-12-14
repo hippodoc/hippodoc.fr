@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { SITUATIONS } from '../../../data/cotations/situations.ts';
 import { PAGES_ACTES } from '../../../data/cotations/pages.ts';
-import { avecLaSituation, questionDeLaSituation, sautApresReponse, situationsDeLaBase, situationsPourLaPage } from '../situations.ts';
+import { avecLaSituation, evenementsDeLaSituation, questionDeLaSituation, sautApresReponse, situationsDeLaBase, situationsPourLaPage } from '../situations.ts';
 import { texteNoue } from '../coupures.ts';
 import { coter, questionsUtiles } from '../moteur.ts';
 import { presenter } from '../presentation.ts';
@@ -129,4 +129,28 @@ test('l’horloge de l’îlot et la situation choisie : toute réponse annule l
   assert.equal(sautApresReponse({ id: 'rdv' }, 'reponse'), null);
   assert.deepEqual(sautApresReponse({ id: 'rdv' }, 'situation'), { id: 'rdv' });
   assert.equal(sautApresReponse(null, 'situation'), null);
+});
+
+test('mesure : une situation qui dit l’âge (sansMesure) n’émet aucun événement ; les autres, leur identifiant et leurs actes', () => {
+  const muettes = SITUATIONS.filter((s) => s.sansMesure);
+  assert.ok(muettes.some((s) => s.id === 'age-80'), 'age-80 porte sansMesure');
+  for (const s of muettes) {
+    for (const avant of [{}, { actes: ['cso'] }] as Reponses[]) {
+      const apres = avecLaSituation(avant, s);
+      assert.deepEqual(evenementsDeLaSituation(avant, apres, s), [], `${s.id} : rien depuis la liste`);
+      assert.deepEqual(evenementsDeLaSituation(avant, apres, s, false), [], `${s.id} : rien depuis la recherche`);
+    }
+  }
+  // age-80 ne coche aucun acte : aucun cotations_acte ne pourrait en partir.
+  assert.equal((SITUATIONS.find((s) => s.id === 'age-80')!.reponses as Reponses).actes, undefined);
+  for (const s of SITUATIONS.filter((x) => !x.sansMesure)) {
+    const ev = evenementsDeLaSituation({}, avecLaSituation({}, s), s);
+    assert.deepEqual(ev[0], ['cotations_situation', { situation: s.id }]);
+    const actes = Array.isArray(s.reponses.actes) ? s.reponses.actes : [];
+    assert.deepEqual(ev.slice(1), actes.map((acte) => ['cotations_acte', { acte }]), s.id);
+    assert.ok(ev.every(([, p]) => Object.keys(p).length === 1 && !('age' in p)), `${s.id} : une seule propriété, jamais l’âge`);
+  }
+  // Un acte déjà coché ne repart pas ; depuis la recherche, pas d'identifiant de situation.
+  const dossier = SITUATIONS.find((s) => s.id === 'dossier')!;
+  assert.deepEqual(evenementsDeLaSituation({ actes: ['dossier'] }, avecLaSituation({ actes: ['dossier'] }, dossier), dossier, false), []);
 });

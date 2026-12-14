@@ -663,7 +663,7 @@ if (motsAccueil < MOTS_ACCUEIL_MIN) {
 // étaient les deux seuls contrôles de l'en-tête relevés sans nom stable.
 // § 9.il (7 décembre 2026) : Ressources remplacé par Outils gratuits et Blog.
 // § 9.iy, tâche 7 : « Cotations » entre dans la liste, le tiroir et le pied le MENU_COTATIONS_LE
-// (6 janvier 2027, src/lib/menu-outils.ts), date du BUILD lue dans dist/ (`DATE_DU_BUILD`), si les
+// (7 janvier 2027, src/lib/menu-outils.ts), date du BUILD lue dans dist/ (`DATE_DU_BUILD`), si les
 // cotations sont publiées : trois repères de plus, nouvelles séries (`MESURE_COTATIONS`), insérés
 // juste avant « Tous les outils » ; avant, la liste d'avant.
 const MENU_COTATIONS = depuis(MENU_COTATIONS_LE, DATE_DU_BUILD.date) && COTATIONS_PUBLIEES;

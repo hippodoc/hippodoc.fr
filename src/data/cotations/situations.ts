@@ -10,7 +10,8 @@
  *   urgence (aucun contexte de majoration), jamais le secteur.
  * - `question` : la question où amener le médecin quand la situation ne tranche rien (l'adresse, l'âge) ; sinon, la
  *   première question utile, sans réponse, que l'acte fait paraître, ou le résultat.
- * - `id` : fait le `data-ph` (`cotations_situation_<id>`) et l'événement `cotations_situation` ; neutre (la valeur de
+ * - `id` : fait le `data-ph` (`cotations_situation_<id>`) et l'événement `cotations_situation` (pas pour une situation
+ *   `sansMesure`) ; neutre (la valeur de
  *   l'acte, un code ou `age-80`), jamais un mot clinique ; il ne change pas, et un `id` retiré ne se réutilise pas.
  */
 import type { Reponses } from '../../lib/cotations/types.ts';
@@ -22,7 +23,8 @@ export interface Situation {
   /** Les codes que la situation peut faire paraître : tous dans la base, ou la situation n'est pas affichée. */
   codes: string[];
   question?: string;
-  /** Le choix dit l'âge du patient : aucun événement de mesure n'en part (`ph-no-capture`). */
+  /** Le choix dit l'âge du patient : aucune mesure n'en part (`ph-no-capture` sur le bouton ; `evenementsDeLaSituation`
+   *  n'émet ni `cotations_situation` ni `cotations_acte`). */
   sansMesure?: true;
 }
 
@@ -35,7 +37,7 @@ export const SITUATIONS: Situation[] = [
   { id: 'imt', libelle: 'Première fois médecin traitant d’un patient en ALD', reponses: { actes: ['imt'] }, codes: ['IMT'], question: 'relation' },
   { id: 'dossier', libelle: 'Dossier MDPH ou APA', reponses: { actes: ['dossier'] }, codes: ['MPH', 'GL3'] },
   { id: 'apc', libelle: 'Un médecin traitant te demande un avis ponctuel', reponses: { actes: ['avis-consultant'] }, codes: ['APC'], question: 'relation' },
-  { id: 'cso', libelle: 'Enfant de 3 à 12 ans en surpoids ou obèse', reponses: { actes: ['cso'], enfant3a12: 'oui' }, codes: ['CSO'], question: 'age' },
+  { id: 'cso', libelle: 'Enfant de 3 à 12 ans en risque avéré d’obésité', reponses: { actes: ['cso'], enfant3a12: 'oui' }, codes: ['CSO'], question: 'age' },
   { id: 'cte', libelle: 'Repérage d’un trouble du neuro-développement chez un enfant', reponses: { actes: ['cte'] }, codes: ['CTE'], question: 'age' },
   { id: 'cse', libelle: 'Consultation annuelle de suivi d’un enfant autiste', reponses: { actes: ['cse'] }, codes: ['CSE'], question: 'age' },
   { id: 'epg', libelle: 'Examen médical d’un futur coparent', reponses: { actes: ['epg'] }, codes: ['EPG'] },

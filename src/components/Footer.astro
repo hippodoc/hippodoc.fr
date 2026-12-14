@@ -22,7 +22,7 @@ import regionIdf from '@/assets/accueil/partenaires/region-idf.png';
  * du même mot que la liste de l'en-tête : les outils en ligne, puis « Tous les
  * outils » (/outils). Au-delà de sept liens, n'y garder que les plus utilisés
  * et « Tous les outils ». « Cotations », avant « Tous les outils », le
- * 6 janvier 2027 (`MENU_AVEC_COTATIONS`, src/lib/menu-outils.ts) : sept liens.
+ * 7 janvier 2027 (`MENU_AVEC_COTATIONS`, src/lib/menu-outils.ts) : sept liens.
  * La FAQ passe dans « Produit », le blog dans
  * « À propos ».
  * Chaque lien porte un `data-ph="landing_footer_*"` (les liens de colonnes n'en
@@ -66,7 +66,7 @@ const colonnes = [
       { href: '/guide-declarations/calculette', label: 'Calculette fiscale', ph: 'landing_footer_calculette' },
       { href: '/licence-remplacement', label: 'Licence de remplacement', ph: 'landing_footer_licence-remplacement' },
       { href: '/guide', label: 'Guide du remplaçant (PDF)', ph: 'landing_footer_guide-remplacant' },
-      // Le 6 janvier 2027 (src/lib/menu-outils.ts ; § 9.iy, tâche 7) : le septième lien, la limite de la colonne.
+      // Le 7 janvier 2027 (src/lib/menu-outils.ts ; § 9.iy, tâche 7) : le septième lien, la limite de la colonne.
       ...(MENU_AVEC_COTATIONS ? [{ href: '/outils/cotations', label: 'Cotations', ph: 'landing_footer_cotations' }] : []),
       { href: '/outils', label: 'Tous les outils', ph: 'landing_footer_outils' },
     ],

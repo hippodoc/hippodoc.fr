@@ -18405,7 +18405,9 @@ titre « Les situations à repérer », pli « Voir les {n} situations », et do
 6. « Première fois médecin traitant d'un patient en ALD » (coche l'IMT ; amène à la relation) ;
 7. « Dossier MDPH ou APA » (coche le dossier ; amène à « Quel dossier ? ») ;
 8. « Un médecin traitant te demande un avis ponctuel » (coche l'avis ponctuel ; amène à la relation) ;
-9. « Enfant de 3 à 12 ans en surpoids ou obèse » (coche la CSO et répond « oui » à « de 3 à 12 ans » ; amène à l'âge) ;
+9. « Enfant de 3 à 12 ans en risque avéré d’obésité » (coche la CSO et répond « oui » à « de 3 à 12 ans » ; amène à
+   l'âge). **Libellé changé à la relecture finale du plan 3** (14 décembre 2026 ; d'abord « Enfant de 3 à 12 ans en
+   surpoids ou obèse ») : les mots de la NGAP (art. 15.8, « en risque avéré d’obésité ») ; identifiant `cso` inchangé ;
 10. « Repérage d'un trouble du neuro-développement chez un enfant » (coche la CTE ; amène à l'âge) ;
 11. « Consultation annuelle de suivi d'un enfant autiste » (coche la CSE ; amène à l'âge) ;
 12. « Examen médical d'un futur coparent » (coche l'EPG ; amène au résultat).
@@ -18431,7 +18433,19 @@ consultations prévues plutôt qu'oubliées : le propriétaire peut échanger l'
   situation (`cotations_situation_<id>`, autocapture sans texte : racine `ph-sensitive`), `cotations_situations_pli`,
   l'événement `cotations_situation` ({ situation: id }) à chaque appui, et `cotations_acte` ({ acte }) pour l'acte que
   la situation coche, comme une case cochée à la main (la série des actes ne sous-compte pas). `age-80` porte
-  `ph-no-capture` (son appui dirait l'âge ; son événement ne porte que l'identifiant).
+  `ph-no-capture` (son appui dirait l'âge ; son événement ne porte que l'identifiant). **Corrigé à la relecture finale
+  du plan 3** : l'identifiant `age-80` dit lui-même l'âge ; une situation `sansMesure` n'émet plus aucun événement, ni
+  `cotations_situation` ni `cotations_acte` (`evenementsDeLaSituation`, `src/lib/cotations/situations.ts`, essayée ;
+  `age-80` ne coche d'ailleurs aucun acte). Son bouton restant `ph-no-capture`, l'appui sur `age-80` n'est plus
+  mesuré du tout : sa série `cotations_situation` s'arrête, aucune autre ne change.
+- **Laissé, à décider (relecture finale du plan 3)** : juste après un appui sur la CSO, l'âge est encore à sa valeur
+  par défaut (26-79 ans, que le moteur lit comme une réponse), et « Ne pas ajouter » dit « CSO : Réservée aux enfants
+  de 3 à 12 ans » ; l'appui amène le médecin à la question de l'âge (par conception), et la réponse règle la ligne.
+  Le même premier écran vaut pour `ccp` (« Réservée aux moins de 26 ans »), `cte` et `cse` (« Réservée aux
+  enfants »), `apres-hospit` (GL1, plus de 80 ans) et `imt` (relation). Une correction propre ne vise pas la seule
+  CSO : il faudrait que la présentation sache qu'une exclusion repose sur une question restée à son défaut et la
+  rende en « à compléter » ; ni le moteur ni `presenter` (qui ne voit pas les réponses) ne l'expriment aujourd'hui
+  sans toucher à la facturation. Non fait ; un appui ne fixe toujours pas l'âge.
 - **Ronde 1 de relecture** : les libellés perdaient leurs espaces (« 80 anset plus ») : texte et `.nb` posés à même le
   bouton `flex` y faisaient des colonnes ; le libellé passe par `TexteNoue`, dans une seule enveloppe. `nouerUnites`
   tient désormais une tranche (« 18-25 », « 70-75 ans ») sur une ligne, ici et dans les textes de la base. Un appui
@@ -18612,25 +18626,36 @@ change ; angle mort dit dans son en-tête : un bloc retiré l'est en entier, son
 `DATE_DU_RENDU=2026-12-20` (nouveau fil) ; `npm run test:cotations` (466, dont 8 nouveaux :
 `src/lib/cotations/test/date-du-rendu.test.ts`, 12 après la ronde 1). `dist/` laissé construit sans la variable.
 
-#### 9.iy, tâche 7 : « Cotations » dans le menu et le pied, le 6 janvier 2027 (14 décembre 2026)
+#### 9.iy, tâche 7 : « Cotations » dans le menu et le pied, le 7 janvier 2027 (14 décembre 2026)
+
+**Date déplacée au 7 janvier 2027** (relecture finale du plan 3, 14 décembre 2026) : la tâche a d'abord été construite
+pour le 6 janvier, le jour du bilan du simulateur. Mais toute construction de production à partir de la date porte
+le menu (un autre commit fusionné le 6 au matin, un redéploiement), que le bilan ait été fait ou non, ou qu'il ait
+déclenché le repli : une condition ne tient que si la date est repoussée avant elle. D'où `MENU_COTATIONS_LE =
+'2027-01-07'` : le bilan le 6 ; s'il déclenche le repli, sa session fusionne une pull request d'une ligne qui
+repousse la date (par exemple à '2099-12-31', avec un commentaire), puis prévient le propriétaire ; le 7, une session
+à part met le menu en ligne (tâche 8). Les mesures et les preuves plus bas ont été faites avec la date au 6 (builds
+forcés au 6 janvier) ; le menu y est le même, seule la date qui l'ouvre change. Après le déplacement : build forcé au
+6 janvier, menu d'avant ; au 7, menu avec « Cotations » ; `verify-site.mjs` passe sur les deux ; le build du jour est
+identique à celui d'avant le déplacement.
 
 Conception § 8 : l'outil de cotations entre dans la liste « Outils gratuits » de l'en-tête, le tiroir et la colonne
-« Outils gratuits » du pied, pas avant le **6 janvier 2027** (bilan à 30 jours du simulateur). Codé dès maintenant
+« Outils gratuits » du pied, le **7 janvier 2027**, le lendemain du bilan à 30 jours du simulateur. Codé dès maintenant
 derrière la date de la construction ; avant elle, l'en-tête et le pied ne changent pas.
 
-**⚠️ Condition de la mise en ligne** (la session programmée du 6 janvier la vérifie avant de lancer la construction) :
+**⚠️ Condition de la mise en ligne** (le bilan, fait le 6 janvier ; s'il déclenche le repli, la date est repoussée avant le 7) :
 le bilan à 30 jours du simulateur, repli décidé en § 9.il (CLAUDE.md, « Un seul en-tête, un seul pied ») : si les
 clics vers /simulateur depuis les autres pages du site, sur ordinateur, sont tombés de 20 % ou plus avec les
 simulations sur ordinateur en baisse aussi, « Simulateur » reprend dans la barre la place de « Pour qui », et le
 propriétaire tranche avant d'ajouter une entrée à la liste ; `MENU_COTATIONS_LE` se repousse alors (une ligne). Le
 build se lance après 01:00, heure de Paris (date UTC) ; ne jamais revenir à un déploiement construit avant.
 
-**Code** : `src/lib/menu-outils.ts` (nouveau) : `MENU_COTATIONS_LE = '2027-01-06'`, `menuAvecCotations()` (la date
+**Code** : `src/lib/menu-outils.ts` (nouveau) : `MENU_COTATIONS_LE = '2027-01-07'` (d'abord '2027-01-06', voir plus haut), `menuAvecCotations()` (la date
 atteinte ET les cotations publiées, `cotationsIndexees()` : un lien du menu ne mène qu'à un outil en ligne),
 `MENU_AVEC_COTATIONS` (lu une fois par construction). `Header.astro` : l'entrée `COTATIONS` dans `outilsItems`, donc
 dans la liste et le tiroir ; `Footer.astro` : le lien dans la colonne « Outils gratuits ».
 
-**L'entrée** (texte nouveau, à l'écran à partir du 6 janvier) : titre « Cotations » (le titre de la ligne de
+**L'entrée** (texte nouveau, à l'écran à partir du 7 janvier) : titre « Cotations » (le titre de la ligne de
 `/outils`, que « 4 novodecies » exige en tête du titre du menu), explication « La cotation et ses textes, acte par
 acte » (40 signes, entre « Ton conseil de l'Ordre, fac par fac », 35, et « PDF offert : licence, contrat,
 cotisations », 42 ; ni montant, ni code, ni mot de `MOTS_INTERDITS`) ; au pied, « Cotations ».
@@ -18651,7 +18676,7 @@ BUILD lue dans dist/ et la publication des cotations. « 4 novodecies » refuse 
 du pied de plus de sept liens.
 
 **« Tous les outils »** : son explication, « La calculette fiscale, et ceux qui arrivent », nomme ce que la liste ne
-montre pas. Après le 6 janvier, la liste montre les cotations, pas la calculette, et un outil reste en préparation
+montre pas. Après le 7 janvier, la liste montre les cotations, pas la calculette, et un outil reste en préparation
 (le contrat) : elle reste juste, inchangée.
 
 **Mesuré** (build forcé au 6 janvier, contre un témoin construit le même jour sans l'entrée ; Chromium et
@@ -18693,7 +18718,7 @@ le témoin vérifié à la date du 6 janvier échoue (« la mesure diverge de ME
 `npm run test:cotations`.
 
 **Décision du propriétaire (14 décembre 2026) : la licence quitte le tiroir le même jour.** À partir du
-6 janvier 2027, quand « Cotations » entre, « Licence de remplacement » quitte le tiroir du téléphone seulement :
+7 janvier 2027 (date déplacée, plus haut), quand « Cotations » entre, « Licence de remplacement » quitte le tiroir du téléphone seulement :
 elle reste dans la liste « Outils gratuits » de l'ordinateur, dans le pied et sur /outils. Raison : les clics dans le
 tiroir sur 30 jours (PostHog) : Blog environ 13, Guide du remplaçant 9, Guide des déclarations environ 9, Tous les
 outils 3, Licence de remplacement 1 ; une ligne pour une, et le tiroir tient de nouveau sans défiler (option 4
@@ -18701,7 +18726,7 @@ plus haut, retenue ; les autres sont écartées).
 - Code : `horsTiroir: MENU_AVEC_COTATIONS` sur l'entrée de la licence dans `outilsItems` (`Header.astro`) ; le
   tiroir tire sa seconde feuille de `outilsItems` sans le simulateur ni les liens `horsTiroir`. Aucune liste
   recopiée à la main ; avant la date, rien ne change.
-- Séries : `landing_mobile_resource_licence-remplacement` s'arrête le 6 janvier 2027 (aucun nom changé ; elle
+- Séries : `landing_mobile_resource_licence-remplacement` s'arrête le 7 janvier 2027 (aucun nom changé ; elle
   reprendrait si la licence revenait au tiroir) ; `landing_resource_licence-remplacement` (liste de l'ordinateur) et
   `landing_footer_licence-remplacement` continuent ; `landing_resource_cotations`, `landing_mobile_resource_cotations`
   et `landing_footer_cotations` commencent. Le bouton « Outils gratuits » garde `is-current` sur les pages de la
@@ -18749,17 +18774,24 @@ construction du jour (la date de construction, UTC, est alors atteinte : lancer 
    aucune autre page changée (comparaison avec le build de la veille, `scripts/comparer-builds.mjs --sans=fil`).
 6. Rendre compte au propriétaire.
 
-**Le 6 janvier 2027, 09:17 heure de Paris : le menu** (tâche 7), par la tâche programmée existante du « bilan à
-30 jours ».
-1. D'abord le bilan du simulateur (§ 9.il, CLAUDE.md « Un seul en-tête, un seul pied ») : si le repli se déclenche,
-   rien ne part ; le propriétaire tranche (et `MENU_COTATIONS_LE` se repousse d'une ligne s'il le décide).
-2. Sinon, comme le 20 décembre : `main` vérifié (`src/lib/menu-outils.ts`, `MENU_COTATIONS_LE = '2027-01-06'`), une
-   ligne au journal (« 2027-01-06 : mise en ligne du menu »), build et `verify-site.mjs` (« cotations dans le menu »),
-   pull request « Cotations : mise en ligne du 6 janvier (menu) », fusion après l'aperçu Vercel.
+**Le 6 janvier 2027, 09:17 heure de Paris : le bilan** (tâche programmée existante du « bilan à 30 jours »).
+Le bilan du simulateur (§ 9.il, CLAUDE.md « Un seul en-tête, un seul pied »). Rien ne se met en ligne ce jour-là
+(`MENU_COTATIONS_LE = '2027-01-07'`). Si le repli se déclenche : fusionner d'abord une pull request d'une ligne qui
+repousse `MENU_COTATIONS_LE` (par exemple à '2099-12-31', avec un commentaire qui renvoie au bilan), pour qu'aucune
+construction du 7 ne porte le menu, puis prévenir le propriétaire, qui tranche.
+
+**Le 7 janvier 2027, 09:13 heure de Paris : le menu** (tâche 7), par une session programmée à part.
+1. Vérifier que le code du plan 3 est sur `main` et que `MENU_COTATIONS_LE` vaut toujours '2027-01-07' (pas repoussée
+   par le bilan) ; sinon, s'arrêter et prévenir le propriétaire.
+2. Une ligne au journal (« 2027-01-07 : mise en ligne du menu »), build et `verify-site.mjs` (« cotations dans le
+   menu »), pull request « Cotations : mise en ligne du 7 janvier (menu) », fusion après l'aperçu Vercel.
 3. En production : « Cotations » avant « Tous les outils » dans la liste de l'ordinateur et dans le tiroir ;
    « Licence de remplacement » hors du tiroir (toujours dans la liste de l'ordinateur) ; sept liens dans la colonne
    « Outils gratuits » du pied ; seuls l'en-tête et le pied changent (`--sans=entete,pied`).
 4. Rendre compte au propriétaire.
+
+⚠️ Une date de `depuis()` vaut pour toute construction de production de ce jour-là ou après, quelle qu'en soit la
+cause : une condition à remplir avant la mise en ligne ne tient que si la date est repoussée avant elle.
 
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 

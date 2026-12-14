@@ -10,7 +10,8 @@
  * `.nb` posés à même le bouton y devenaient des colonnes, espaces perdues (« 80 anset plus »).
  * Mesure : `data-ph="cotations_situation_<id>"` par l'autocapture (la racine `ph-sensitive` n'envoie aucun texte) et
  * l'événement `cotations_situation` (Assistant.tsx) ; `id` neutre (valeur de l'acte ou code). La situation qui dit
- * l'âge du patient (`age-80`) porte `ph-no-capture`.
+ * l'âge du patient (`age-80`, `sansMesure`) porte `ph-no-capture` et n'émet aucun événement, ni le sien ni
+ * `cotations_acte` (`evenementsDeLaSituation`, src/lib/cotations/situations.ts, essayée).
  */
 import type { Situation } from '@/data/cotations/situations';
 import { TexteNoue } from './TexteNoue';

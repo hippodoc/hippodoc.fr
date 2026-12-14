@@ -90,17 +90,19 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   chacun de ses liens, hors /outils, mène à un outil en ligne de /outils. La FAQ et la
   calculette ne sont plus dans l'en-tête : la FAQ reste dans le pied et sur /tarifs, la
   calculette dans le pied, les pages du guide des déclarations et /outils.
-  **Cotations, le 6 janvier 2027** (§ 9.iy, tâche 7) : « Cotations » (/outils/cotations,
+  **Cotations, le 7 janvier 2027** (§ 9.iy, tâche 7) : « Cotations » (/outils/cotations,
   « La cotation et ses textes, acte par acte ») entre dans la liste, donc dans le tiroir,
   juste avant « Tous les outils », et dans la colonne « Outils gratuits » du pied, avant
   « Tous les outils » (sept liens, la limite) ; séries nouvelles `landing_resource_cotations`,
   `landing_mobile_resource_cotations`, `landing_footer_cotations`. Codé derrière
-  `MENU_AVEC_COTATIONS` (`src/lib/menu-outils.ts` : `depuis('2027-01-06')` et cotations
+  `MENU_AVEC_COTATIONS` (`src/lib/menu-outils.ts` : `depuis('2027-01-07')` et cotations
   publiées) ; `verify-site.mjs` connaît les deux états de `MESURE_ENTETE_PIED` (date du build
-  lue dans dist/). **Condition de la mise en ligne**, vérifiée par la session programmée du
-  6 janvier avant la construction : le bilan à 30 jours du simulateur (repli ci-dessous,
-  § 9.il) ; s'il déclenche le repli, le propriétaire tranche avant, et la date de
-  `MENU_COTATIONS_LE` se repousse. Le même jour, décision du propriétaire du 14 décembre
+  lue dans dist/). **Condition de la mise en ligne** : le bilan à 30 jours du simulateur
+  (repli ci-dessous, § 9.il), fait la veille, le 6 janvier. ⚠️ Toute construction de
+  production à partir du 7 porte le menu : la condition ne tient que si la date est repoussée
+  avant. Si le bilan déclenche le repli, la session du 6 fusionne d'abord une pull request
+  d'une ligne qui repousse `MENU_COTATIONS_LE` (par exemple à '2099-12-31', avec un
+  commentaire), puis le propriétaire tranche. Le même jour que le menu, décision du propriétaire du 14 décembre
   2026 (§ 9.iy, tâche 7 : un clic en 30 jours), « Licence de remplacement » quitte le
   TIROIR seulement (`horsTiroir` de `outilsItems`, sous la même garde ; série
   `landing_mobile_resource_licence-remplacement` arrêtée ce jour-là) : elle reste dans la
@@ -129,7 +131,7 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   l'étiquette « Outils gratuits », puis les autres liens de la liste, dans son ordre et
   avec leur explication, dans une seconde (la liste de l'ordinateur et cette seconde
   feuille se tirent de `outilsItems`, sauf un lien `horsTiroir` : la licence à partir du
-  6 janvier 2027 ; la première feuille, de `navItems` et « Blog » ; « 4 novodecies »
+  7 janvier 2027 ; la première feuille, de `navItems` et « Blog » ; « 4 novodecies »
   vérifie que la seconde feuille est la liste moins le simulateur et ces liens) ;
   en bas, « Essai gratuit 30 jours » sur toute la largeur
   et « Déjà un compte ? Se connecter » (sur une ligne quand la fenêtre fait moins de
@@ -153,7 +155,7 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   (« Produit » : Comment ça marche, Pour qui, Tarifs, FAQ, Comparatif des logiciels ;
   « Outils gratuits », du même mot que la liste : Simulateur Super-Net, Guide des
   déclarations, Calculette fiscale, Licence de remplacement, Guide du remplaçant (PDF),
-  Cotations (à partir du 6 janvier 2027), Tous les outils, et au-delà de sept liens, seulement les plus utilisés et « Tous les
+  Cotations (à partir du 7 janvier 2027), Tous les outils, et au-delà de sept liens, seulement les plus utilisés et « Tous les
   outils » ; « À propos » : Qui sommes-nous ?, Blog, e-mail, téléphone), une bande
   légale ; la marque passe à gauche des
   colonnes à partir de 1 180 px seulement (en dessous, elle n'avait pas la place de la
@@ -580,9 +582,13 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   `verify-site.mjs`, ouvre la pull request, la fusionne après l'aperçu Vercel, vérifie la
   production et rend compte. Le 20 décembre 2026, 09:07 heure de Paris : « Cotations : mise en
   ligne du 20 décembre (fils d'Ariane) ». Le 6 janvier 2027, 09:17 : la tâche existante du
-  « bilan à 30 jours » fait d'abord le bilan du simulateur ; si le repli de § 9.il se
-  déclenche, rien ne part et le propriétaire tranche ; sinon « Cotations : mise en ligne du
-  6 janvier (menu) ».
+  « bilan à 30 jours » fait le bilan du simulateur ; si le repli de § 9.il se déclenche, elle
+  fusionne une pull request d'une ligne qui repousse `MENU_COTATIONS_LE`, puis prévient le
+  propriétaire. Le 7 janvier 2027, 09:13 : sa propre session met le menu en ligne, « Cotations :
+  mise en ligne du 7 janvier (menu) », et vérifie la production. ⚠️ Une date de `depuis()` vaut
+  pour TOUTE construction de production de ce jour-là ou après (un autre commit fusionné, un
+  redéploiement) : une condition à remplir avant (ici, le bilan) ne tient que si la date est
+  repoussée avant elle.
 - **Contrôle « 4 novodecies »** (`verify-site.mjs`, messages « outils : … ») : il échoue si
   /outils manque au sitemap ; si un élément `data-etat="en-ligne"` (lignes et carte du
   simulateur) n'a pas exactement un lien, vers une page du sitemap ; si une ligne
@@ -629,8 +635,8 @@ Plan 1 (§ 9.ir, `docs/superpowers/plans/2026-12-07-cotations-base.md`) : la bas
 (§ 9.iv, `docs/superpowers/plans/2026-12-13-cotations-assistant.md`) : l'assistant « Ma consultation », le
 moyeu `/outils/cotations` et six pages d'actes. **Publiés le 13 décembre 2026** (MIGRATION.md § 9.iv : les
 56 cas courants validés le 13 décembre 2026, feuille remplie à la demande du propriétaire, qui l'a relue et
-accepté d'être nommé en « Relu par » ; `PUBLICATION_COTATIONS = '2026-12-13'`). Plan 3 : menu (pas avant le
-6 janvier 2027), fils d'Ariane des outils existants (le 20 décembre 2026, derrière `depuis()` : § 9.iy, tâche 6), liens des articles.
+accepté d'être nommé en « Relu par » ; `PUBLICATION_COTATIONS = '2026-12-13'`). Plan 3 : menu (le
+7 janvier 2027, lendemain du bilan du simulateur), fils d'Ariane des outils existants (le 20 décembre 2026, derrière `depuis()` : § 9.iy, tâche 6), liens des articles.
 Avant cette date, aucune page publiée n'importait ni n'affichait `src/data/cotations/` ; la garde reste en
 place (un cas courant ajouté sans validation, ou la date retirée, referme tout). La garde (plan 2, tâche 2 ; relecture
 finale, I4) : `etatDePublication()` (`src/lib/cotations/publication.ts`) rend `fermee`, `apercu` ou `publiee`.
@@ -787,7 +793,8 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   dans la base, `MOTS_INTERDITS`, jamais un contexte de majoration ni un hors champ) ; un `id` neutre (valeur de l'acte
   ou code, `age-80` ; aucun mot clinique), qui ne change pas et ne se réutilise pas : `data-ph="cotations_situation_<id>"`
   et l'événement `cotations_situation` ({ situation: id }), plus `cotations_acte` pour l'acte coché ; une situation qui
-  dit l'âge porte `sansMesure` (`ph-no-capture`). Le libellé se rend dans une seule enveloppe (`TexteNoue`) : le
+  dit l'âge porte `sansMesure` : `ph-no-capture` sur son bouton, et aucun événement, ni `cotations_situation` ni
+  `cotations_acte` (`evenementsDeLaSituation`, essayée dans `situations.test.ts`). Le libellé se rend dans une seule enveloppe (`TexteNoue`) : le
   bouton est en `flex`.
 - **La recherche rapide** (§ 9.iy, tâche 4 ; moyeu seulement) : `RechercheRapide.tsx`, une seule recherche avec « Un
   autre acte » (`src/lib/cotations/recherche.ts` : normalisation, règle, `chercherActes`, `rechercheRapide` ;
@@ -803,7 +810,7 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   sans la variable, puis avec `COTATIONS_APERCU=1` (laisser `dist/` sans).
 - **Moteur et caches** : `analyser` garde par tableau de règles (`WeakMap`) les questions lues et les règles
   en vigueur par date ; il suppose une base immuable (ne jamais modifier un tableau de règles après un
-  appel). L'oracle `src/lib/cotations/test/oracle-moteur.json` (2 414 jeux, empreinte de toute la sortie)
+  appel). L'oracle `src/lib/cotations/test/oracle-moteur.json` (2 518 jeux au 14 décembre 2026, empreinte de toute la sortie)
   échoue au premier changement de sortie ; changement voulu : `node src/lib/cotations/test/oracle.ts
   --ecrire`, puis LIRE LE DIFF.
 
