@@ -17,7 +17,7 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { etatDePublication, etatDesCas, marqueursDeLaBase, refusDeTraces, refusDePublication, refusDuCompte, textesDeDist } from '../src/lib/cotations/publication.ts';
+import { etatDePublication, etatDesCas, marqueursDeLaBase, refusDeTraces, refusDePublication, refusDuClient, refusDuCompte, textesDeDist } from '../src/lib/cotations/publication.ts';
 import { lastmodDeLaPage, refusDesExemples } from '../src/lib/cotations/pages.ts';
 import { PAGES_ACTES, cheminDeLaPage } from '../src/data/cotations/pages.ts';
 import { FAQ_MOYEU, RELU_PAR } from '../src/data/cotations/moyeu.ts';
@@ -2200,7 +2200,11 @@ const ADRESSES_DES_OUTILS = [];
      - la garde est fermée et un fichier texte de dist/ (HTML, morceau JS, JSON, XML…), à toute
        adresse, porte un marqueur de la base (`marqueursDeLaBase` : la date `verifieLe` de
        src/data/cotations/moteur.json écrite comme valeur de `verifieLe`, trois identifiants de
-       règle et trois de relevé) : « aucune page n'importe ni n'affiche la base ». */
+       règle et trois de relevé) : « aucune page n'importe ni n'affiche la base » ;
+     - garde ouverte ou fermée, un morceau JS ou un JSON de dist/ porte un marqueur de la base (les mêmes, et la
+       forme d'une condition de règle : `refusDuClient`) : depuis le 14 décembre 2026, le moteur cote dans une
+       fonction de Vercel (`/api/cotations/coter`) et le navigateur ne reçoit jamais la base (MIGRATION.md § 9.iy,
+       « le calcul passe au serveur »). */
 {
   const dossierDesCas = resolve(root, 'outils/cotations/cas');
   const publiees = ETAT_COTATIONS !== 'fermee';
@@ -2215,6 +2219,7 @@ const ADRESSES_DES_OUTILS = [];
     ...refusDuCompte({ courants, valides }),
     ...refusDePublication({ publiees, indexees, sitemap: cheminsSitemap, fichiers: fichiersDist }),
     ...refusDeTraces({ publiees, fichiers: publiees ? [] : textesDeDist(dist), marqueurs }),
+    ...refusDuClient({ fichiers: textesDeDist(dist), marqueurs }),
   ];
   /* Publiées, les pages sont indexables ; en aperçu, `noindex` (BaseLayout : robots « noindex, nofollow »,
      sans canonique). Construites, elles portent `<meta name="referrer" content="origin">` (relecture
