@@ -18,7 +18,7 @@ const N = (nom: string, defaut: number) => Number(process.env[nom] ?? defaut);
 test(`silence : chaque acte × chaque lieu, ${N('COTATIONS_SILENCE', 2)} jeux chacun, aucun acte coché ne disparaît sans un mot`, () => {
   const f = fautes();
   const joues = controlerSilence(BASE, N('COTATIONS_SILENCE', 2), 31, f);
-  assert.equal(joues, 22 * 4 * N('COTATIONS_SILENCE', 2));
+  assert.equal(joues, 27 * 4 * N('COTATIONS_SILENCE', 2));
   assert.deepEqual(lire(f), []);
 });
 

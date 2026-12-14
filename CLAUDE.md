@@ -622,7 +622,8 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   texte et sa source ; `test/couverture.test.mjs` échoue sur un code sans verdict ou un « dans la base » absent de la
   base, `controle-sources.mjs` aussi (contrôle mensuel, § 3 ter). Un code ajouté à la base change sa ligne ici. Le
   rendez-vous prévention (RDV) a ses conditions dans deux arrêtés du Journal officiel (28 mai 2024, 28 juillet 2026),
-  pas dans la NGAP ; ses cas et ceux de l'EPG attendent la validation du propriétaire
+  pas dans la NGAP ; ses cas, ceux de l'EPG, de l'avis ponctuel de consultant (APC, APV) et de CSO, CSE, ASE, CTE
+  (tâche 2b) attendent la validation du propriétaire
   (`docs/cotations/validation-cas-complement.html`), ils ne sont pas `courant`.
 
 - **La chaîne** (`outils/cotations/README.md`) : registre des documents (`sources/index.json`, rang,
@@ -706,7 +707,7 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   résultat. Les boutons en grille, jamais en rangée qui boite. Une marge sur un `p` ou un `ul` de l'îlot ne
   vaut que parce que la remise à zéro est `.co :where(…)` : ne pas la rendre plus lourde.
 - **Le moyeu** : `src/pages/outils/[cotations].astro` (ce nom pour que sa feuille sorte en
-  `_cotations_.*.css`), textes `src/data/cotations/moyeu.ts` (`TABLEAU` : 83 conditions, chacune avec ses
+  `_cotations_.*.css`), textes `src/data/cotations/moyeu.ts` (`TABLEAU` : 89 conditions, chacune avec ses
   relevés ; `refusDuMoyeu` arrête la construction si un code n'a pas sa ligne ou un relevé manque ;
   `PAGES_D_ACTES`, `RELU_PAR` = Dr. Ryan Goburdhun, le 13 décembre 2026, avec son accord écrit : son nom,
   clé de `AUTEURS` de `src/lib/site.ts`, mène à sa fiche de /qui-sommes-nous, `relecteur()` sinon arrête

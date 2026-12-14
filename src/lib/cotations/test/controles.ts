@@ -506,13 +506,14 @@ const CODES_DES_ACTES: Record<string, string[]> = {
   'soins-palliatifs': ['VSP'], imt: ['IMT'], ccp: ['CCP'], annonce: ['MIS', 'PIV'], 'adressage-4j': ['MUT'], 'teleexpertise-donnee': ['TE2'],
   'teleexpertise-demandee': ['RQD'], ecg: ['DEQP003'], frottis: ['JKHD001'], articulaire: GESTES_ARTICULAIRES, diu: ['JKLD001', 'JKKD001', 'JKGD001', 'JKGD004'],
   implant: ['QZLA004', 'QZGA002'], suture: [...GAGNE_G.slice(0, 12), 'QZJA002'], biopsie: ['QZHA001'], spirometrie: ['GLQP012'],
-  epg: ['EPG'], rdv: ['RDV'],
+  epg: ['EPG'], rdv: ['RDV'], 'avis-consultant': ['APC', 'APV'], cso: ['CSO'], cse: ['CSE'], ase: ['ASE'], cte: ['CTE'],
 };
 /** Les mots qui nomment chaque acte : au début d'un mot, sans la casse (« articul », pas « particulier »). */
 const MOTS_DES_ACTES: Record<string, string[]> = {
   'examen-enfant': ['examen obligatoire'], 'apres-hospit': ['séjour'], dossier: ['dossier'], 'visite-longue': ['visite longue'], annonce: ['pathologie annoncée'],
   ecg: ['ECG'], frottis: ['frottis'], articulaire: ['articul'], diu: ['stérilet'], implant: ['implant'], suture: ['plaie', 'suture'], biopsie: ['biopsie'],
-  spirometrie: ['spirom'], epg: ['coparent'], rdv: ['rendez-vous prévention'],
+  spirometrie: ['spirom'], epg: ['coparent'], rdv: ['rendez-vous prévention'], 'avis-consultant': ['avis ponctuel'], cso: ['obésité'], cse: ['autiste'],
+  ase: ['protection de l'], cte: ['repérage'],
 };
 const echapper = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 

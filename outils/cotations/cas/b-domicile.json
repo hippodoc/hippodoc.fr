@@ -2174,5 +2174,84 @@
       "jo-convention-2024-06-04-p-122-art-74-reference"
     ],
     "valideParMedecin": null
+  },
+  {
+    "id": "bter-avis-ponctuel-visite",
+    "titre": "Avis ponctuel de consultant en visite justifiée, à 7 km, demandé par le médecin traitant",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "81-plus",
+      "relation": "autre-mt",
+      "justifiee": true,
+      "mu": false,
+      "actes": [
+        "avis-consultant"
+      ],
+      "memeAgglomeration": false,
+      "zoneMontagne": "aucun",
+      "distanceAller": 7,
+      "avisDemandeMt": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "APV",
+          "montant": 60
+        }
+      ],
+      "total": 60,
+      "nePasAjouter": [
+        "VG",
+        "MD",
+        "IK"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ngap-p-81-art-18-b-apc-apv",
+      "ameli-ngap-p-78-79-art-18-b-non-cumul",
+      "ameli-ngap-p-80-art-18-b-champ-a",
+      "ameli-ngap-p-78-art-18-b-principe",
+      "ameli-ngap-p-78-art-18-b-4-mois",
+      "ameli-tarifs-mg-p-3-apc",
+      "jo-convention-2024-06-04-p-127-art-79-1-apc"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "bter-avis-ponctuel-associe",
+    "titre": "Avis ponctuel à domicile pour le patient d’un associé : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "81-plus",
+      "relation": "associe",
+      "actes": [
+        "avis-consultant"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-80-art-18-b-champ-a"
+    ],
+    "valideParMedecin": null
   }
 ]

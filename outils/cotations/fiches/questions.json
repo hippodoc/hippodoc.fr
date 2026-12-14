@@ -493,6 +493,26 @@
         {
           "valeur": "rdv",
           "libelle": "Rendez-vous prévention (Mon bilan prévention)"
+        },
+        {
+          "valeur": "avis-consultant",
+          "libelle": "Avis ponctuel de consultant, à la demande explicite de son médecin traitant"
+        },
+        {
+          "valeur": "cso",
+          "libelle": "Suivi de l'obésité de l'enfant (3 à 12 ans), comme médecin traitant"
+        },
+        {
+          "valeur": "cse",
+          "libelle": "Consultation annuelle de suivi d'un enfant autiste"
+        },
+        {
+          "valeur": "ase",
+          "libelle": "Bilan de santé à l'entrée d'un mineur dans la protection de l'enfance"
+        },
+        {
+          "valeur": "cte",
+          "libelle": "Repérage d'un trouble du neuro-développement ou de la relation précoce parents-enfant"
         }
       ],
       "defaut": [],
@@ -548,6 +568,40 @@
         "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins",
         "jo-arrete-2024-05-28-rdv-prevention-art-5-un-seul",
         "jo-arrete-2026-07-28-rdv-prevention-art-6-un-seul"
+      ]
+    },
+    {
+      "id": "enfant3a12",
+      "libelle": "L'enfant a-t-il de 3 à 12 ans inclus ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "oui",
+          "libelle": "oui, de 3 à 12 ans inclus"
+        },
+        {
+          "valeur": "non",
+          "libelle": "non"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ngap-p-55-art-15-8-cso"
+      ]
+    },
+    {
+      "id": "avisDemandeMt",
+      "libelle": "Son médecin traitant t'a demandé explicitement cet avis, et tu lui adresses tes conclusions écrites ?",
+      "type": "oui-non",
+      "defaut": false,
+      "aide": "L'avis ponctuel de consultant est donné « à la demande explicite du médecin traitant », qui reçoit « ses conclusions et propositions thérapeutiques ».",
+      "sources": [
+        "ameli-ngap-p-78-art-18-b-principe",
+        "ameli-ngap-p-78-art-18-b-conclusions"
       ]
     },
     {

@@ -18290,6 +18290,50 @@ les autres, réservés à une autre spécialité (la phrase est dans `couverture
    par l'Ordre des médecins, agissant à titre de consultants ») ; IKS ; et s'il veut un chantier IVG en ville.
 4. Fournir une nouvelle page des tarifs d'ameli au moins une fois par trimestre (`controle-mensuel.md`, § 3 ter).
 
+#### 9.iy, tâche 2b : les codes « à ajouter » de la couverture (14 décembre 2026)
+
+Les sept codes « à ajouter » de `couverture.md` : six entrent dans la base, IKS passe « hors champ, à décider ». Contenu
+nouveau du moyeu : six lignes au tableau (89), une entrée de « Ce qui a changé » (14 décembre 2026) ;
+`COTATIONS_LAST_UPDATED_ISO` = 2026-12-14. Sources relues dans le PDF de la NGAP du 16 novembre 2026 (article 18 B,
+p. 78-81 ; article 15.8, p. 54-56 ; article 15.9, p. 71), la page des tarifs (p. 3, 7-9) et la convention (article
+79-1, p. 127 : « L’avis ponctuel de consultant APC est revalorisé à 60 € »).
+
+- **APC, APV** (avis ponctuel de consultant, 60 €) : ouvert aux « médecins spécialistes qualifiés en médecine générale
+  par l’Ordre des médecins, agissant à titre de consultants, à la demande explicite du médecin traitant ». Un acte de
+  la liste, `avis-consultant`, et une question à part, `avisDemandeMt` (« non » par défaut), posée sous les actes :
+  `adresseParMt` (MCG), lue au-dessus des actes, se serait affichée sur des chemins qui ne la posaient pas (vérifié sur
+  les jeux de l'oracle). APC au cabinet, APV à domicile (premier patient ou patient suivant d'un établissement),
+  seulement pour le patient d'un autre médecin traitant ; son patient, un patient sans médecin traitant ou qui le
+  choisit : ⊘ ; patient d'un associé : non couvert. « ? » : les 4 mois avant et après, les conclusions écrites, pas de
+  soins continus, pas de soins protocolisés, la dérogation a). Majorations (MCG, MCU, nuit, dimanche, MD…) et
+  indemnités de déplacement (IK, ID) : deux lectures (« ne se cumulent pas avec ceux d'autres actes » : une majoration
+  n'est pas un acte, ou rien ne s'ajoute), non ajoutées (M12). Biopsie QZHA001 : à 50 % (« dans ce cas, l’acte
+  technique est tarifé à 50% de sa valeur »). ECG et frottis : non couverts (le 50 % vaut-il pour eux ?) ; autre acte :
+  non couvert (non-cumul, et la dérogation b) pour les actes nécessaires au diagnostic) ; téléconsultation : ⊘ (mémo).
+  La radiographie pulmonaire et l'ostéodensitométrie, exceptions d'autres spécialités, ne sont pas dans la liste.
+- **CSO, CSE, ASE, CTE** : consultations complexes (CCX, 47,50 €) et très complexe (CTE, CCE, 60 €), au cabinet, à
+  tarif opposable. CSO : médecin traitant (`relation` = `mt`), 3 à 12 ans inclus (question `enfant3a12`), deux par an
+  (« ? »). CSE : une par an et par médecin (« ? »), retour au médecin traitant (« ? »). ASE : à l'entrée du mineur.
+  CTE : une par enfant, formation spécifique pour le TND (« ? »), retour au médecin traitant (« ? »). Toutes : ⊘ G,
+  MEG, MCG, SNP, SHE ; adulte : ⊘ ; 16 à 25 ans : non ajoutée et « ? » (« enfant » sans borne d'âge, « mineur ») ;
+  domicile : non couvert ; téléconsultation : ⊘ ; garde régulée : non couvert (comme la CCP) ; avec un autre acte :
+  non couvert. Code prestation de la CSE : CCX (NGAP) ; le mémo de facturation écrit CCE : la NGAP l'emporte.
+- **IKS** : hors champ, à décider (une question du mode de déplacement à chaque visite avec IK).
+- **L'âge par défaut et la tranche du RDV** : `age` vaut `26-79` par défaut ; la tranche 18-25 choisie sans toucher
+  l'âge donnait « corrige l'un des deux ». La contradiction ne se dit plus qu'avec un âge qui ne peut pas être dans
+  une tranche (moins de 16 ans, 80 ans et plus) ou `16-25` avec une tranche de 45 ans et plus ; `26-79` avec 18-25 :
+  la tranche, plus précise, l'emporte (rien n'est ajouté par un défaut : la tranche est une réponse). Poser
+  `rdvTranche` avant `age` aurait déplacé l'âge sous les actes pour tous les patients. Cas `a28-rdv-age-et-tranche`
+  réécrit (6-15 ans et tranche 45-50), cas `a26-rdv-18-ans-age-par-defaut` ajouté.
+- **Les listes existantes** : les nouveaux actes entrent dans les listes d'actes des règles qui les énumèrent (sans le
+  patient, téléexpertises, garde régulée, ECG, suture et implant avec un autre acte, EPG et RDV avec un autre acte,
+  P27, « Précise la relation » pour CSO et l'avis ponctuel, « ? » de la SNP).
+- **Cas** : 20 cas d'école nouveaux (non courants), 12 négatifs, et `a28-rdv-age-et-tranche` réécrit ; 372 cas, 54 % de
+  négatifs. Feuille de validation : 15 cas. Cas de chemin : 18 de plus, rien de retiré ni de changé.
+- **Oracle** : sur les 2 385 jeux de l'oracle d'avant, ancienne et nouvelle base rendent la même sortie, sauf
+  `cas:a28-rdv-age-et-tranche` dans sa forme d'avant (âge par défaut, tranche 18-25 : RDV 30 € au lieu de « corrige »),
+  le changement voulu. Les jeux tirés changent (trois questions et cinq actes de plus).
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

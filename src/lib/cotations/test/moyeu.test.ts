@@ -92,12 +92,12 @@ test('tarifsAffiches : un tarif commun, deux tarifs, le secteur 1 seul, aucun, u
 test('lignesDuTableau et dateCommune : la base réelle, la date d’effet commune', () => {
   const groupes = lignesDuTableau(MOTEUR, TABLEAU, '2026-12-13');
   const lignes = groupes.flatMap((g) => g.lignes);
-  assert.equal(lignes.length, 83);
+  assert.equal(lignes.length, 89);
   const g = lignes.find((l) => l.code === 'G')!;
   assert.equal(g.libelle, 'consultation au cabinet du médecin généraliste');
   assert.equal(g.ancre, 'code-g');
   assert.deepEqual(g.tarifs.lignes, [{ montant: 30, depuis: '2026-01-01' }]);
-  assert.equal(new Set(lignes.map((l) => l.ancre)).size, 83, 'une ancre par ligne');
+  assert.equal(new Set(lignes.map((l) => l.ancre)).size, 89, 'une ancre par ligne');
   assert.equal(dateCommune(lignes), '2026-01-01');
   assert.equal(lignes.find((l) => l.code === 'IK')!.unite, 'le km');
 });

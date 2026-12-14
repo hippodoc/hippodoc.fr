@@ -26,5 +26,10 @@ export const SYNONYMES: Record<string, string[]> = {
   'teleexpertise-donnee': ['téléexpertise', 'avis', 'donner un avis'],
   'teleexpertise-demandee': ['téléexpertise', 'demande d\'avis'],
   epg: ['co-parent', 'futur parent', 'second parent', 'grossesse', 'préparation à la naissance'],
+  'avis-consultant': ['avis de consultant', 'avis ponctuel', 'consultant', 'demande d\'avis du médecin traitant', 'second avis', 'visite de consultant'],
+  cso: ['obésité de l\'enfant', 'obésité', 'surpoids', 'courbe de corpulence', 'IMC'],
+  cse: ['autisme', 'TSA', 'trouble du spectre de l\'autisme', 'enfant autiste'],
+  ase: ['aide sociale à l\'enfance', 'protection de l\'enfance', 'placement', 'enfant placé', 'bilan d\'entrée'],
+  cte: ['troubles du neuro-développement', 'TND', 'neurodéveloppement', 'retard de développement', 'relation parents-enfant', 'dépistage TND'],
   rdv: ['bilan prévention', 'Mon bilan prévention', 'prévention', 'rendez-vous', 'entretien de prévention', 'bilan de santé'],
 };

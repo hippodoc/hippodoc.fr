@@ -433,6 +433,60 @@
       "extrait": "RDV : rendez-vous prévention (tarif par arrêté) | 30,00 | 31,50 | 31,50 | 31,50",
       "version": "2026-12-03",
       "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-3-apc",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 3, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=3",
+      "extrait": "APC (ou APV à domicile) : avis ponctuel de consultant hors gériatre, psychiatre ou neurologue | 60,00 | 72,00 | 72,00 | 72,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-7-cso",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 7, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=7",
+      "extrait": "CSO : consultation de suivi et coordination de la prise en charge des enfants de 3 à 12 ans en risque avéré d’obésité par le médecin traitant | 47,50 | 57,00 | 57,00 | 57,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-7-ase",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 7, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=7",
+      "extrait": "ASE : consultation complexe à l’entrée du mineur dans le dispositif de protection de l’enfance | 47,50 | 57,00 | 57,00 | 57,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-7-8-cse",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Pages 7 et 8 (la ligne passe d’une page à l’autre), tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=7",
+      "extrait": "CSE : consultation de suivi et de coordination de la prise en charge d’un enfant autiste par un généraliste, pédiatre ou psychiatre | 47,50 | 57,00 | 57,00 | 57,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-9-cte-tnd",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 9, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=9",
+      "extrait": "CTE : consultation de repérage des signes de trouble du neurodéveloppement | 60,00 | 72,00 | 72,00 | 72,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-tarifs-mg-p-9-cte-relation",
+      "document": "ameli-tarifs-mg",
+      "localisation": "Page 9, tableau « Actes/consultations », colonnes Actes/consultations | Métropole | Guadeloupe Martinique | Guyane Réunion | Mayotte",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=9",
+      "extrait": "CTE : consultation de repérage d’un trouble de la relation précoce parents-enfant | 60,00 | 72,00 | 72,00 | 72,00",
+      "version": "2026-12-03",
+      "releveLe": "2026-12-13"
     }
   ]
 }

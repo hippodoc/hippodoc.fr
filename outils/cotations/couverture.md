@@ -24,8 +24,9 @@ médecins d'ameli (`ameli-tarifs-mg`, page du 3 décembre 2026, rangée au regis
   d'honoraires, patient hospitalisé, IVG sous convention…), avec la phrase qui le dit.
 
 Au 13 décembre 2026 : 144 codes sur la page (un code qui revient, comme CS, TCS ou MN, ne compte qu'une
-fois ; APV et AVY, écrits « à domicile » à côté d'APC et d'APY, comptent chacun) ; **52 dans la base**
-(50 avant cette tâche, plus RDV et EPG), **7 à ajouter**, **85 hors champ**.
+fois ; APV et AVY, écrits « à domicile » à côté d'APC et d'APY, comptent chacun) ; **58 dans la base**
+(50 avant la tâche 2, plus RDV et EPG, puis APC, APV, CSO, CSE, ASE et CTE à la tâche 2b), **0 à ajouter**, **86 hors champ**
+(IKS y est passé à la tâche 2b).
 
 Sources : « TAR p. N » est la page N du PDF de la page des tarifs (`ameli-tarifs-mg`) ; « NGAP p. N », la
 page de la NGAP du 16 novembre 2026 (`ameli-ngap`) ; un identifiant (`ameli-tarifs-mg-p-2-g`) est un
@@ -57,23 +58,31 @@ de la page des tarifs.
   100% sur le risque maternité », « ne se cumule avec aucune majoration conventionnelle ou définie en
   NGAP ». Au cabinet seulement (« réalisé au cabinet ») ; avec un autre acte coché, non couvert (le texte
   ne dit pas ce qui s'y ajoute).
-- **CSO, CSE, ASE, CTE** (à ajouter, pas encore). Le généraliste les cote (NGAP, articles 15.8 et 15.9),
-  mais ce sont des consultations complexes ou très complexes, avec leurs non-cumuls (pas de MEG, pas de
-  majoration de coordination, pas entre elles, pas avec une majoration complexe ou très complexe), leurs
-  limites (deux CSO par an, une CSE par an, une CTE par enfant) et, pour la CTE du trouble du
-  neurodéveloppement, une formation exigée. Bien faites, elles demandent le travail de la CCP (une
-  centaine de règles, dont les cumuls avec chaque acte de la CCAM) : à décider par le propriétaire,
-  l'une après l'autre.
-- **APC, APV, avis ponctuel de consultant** (à ajouter, pas encore). La NGAP (p. 80, article 18 B,
-  « Champ et honoraires ») l'ouvre aux « médecins spécialistes qualifiés en médecine générale par l'Ordre
-  des médecins, agissant à titre de consultants, à la demande explicite du médecin traitant » : un
-  généraliste peut le coter. Ses conditions (patient non vu dans les 4 mois, conclusions écrites au médecin
-  traitant, pas de soins continus, non-cumuls de la p. 78) ne se demandent pas en une question, et le
-  tarif de la page des tarifs dit « hors gériatre, psychiatre ou neurologue » sans le réserver : à
-  construire, avec une question au propriétaire sur la pratique (qui reçoit, comme généraliste, un avis
-  ponctuel ?). Pas de ligne « Ne pas ajouter » : ce serait dire qu'il ne se cote pas.
-- **IKS** (à ajouter, pas encore) : l'indemnité « à pied ou à ski » ; l'outil ne demande pas le mode de
-  déplacement (carte, § 3).
+- **CSO, CSE, ASE, CTE** (ajoutés à la tâche 2b, 14 décembre 2026). Consultations complexes (CCX, 47,50 €) et très
+  complexe (CTE, CCE, 60 €) de l'enfant, au cabinet, à tarif opposable. Ce que la base écrit, texte par texte :
+  la CSO « réalisée par le médecin traitant de l'enfant », « réservée aux enfants de 3 à 12 ans inclus » (une question,
+  `enfant3a12`, la question `age` ne coupe pas à 3 et 12 ans), deux par an (« ? ») ; la CSE, une fois par an par
+  médecin (« ? »), retour au médecin traitant (« ? ») ; l'ASE à l'entrée du « mineur » ; la CTE, une par enfant, et
+  la formation spécifique pour le repérage d'un TND (« ? »). Toutes : pas de MEG, pas de majoration de coordination
+  (« n'ouvrent pas droit… », « pas cumulables avec les majorations de coordination »), pas de SNP ni de SHE ;
+  au-delà de l'enfance, ⊘ ; de 16 à 25 ans (« enfant » sans borne, « mineur » à 16 ou 17 ans seulement) : non
+  ajoutée et « ? » ; à domicile : non couvert (le texte parle d'une consultation) ; en téléconsultation : ⊘ (mémo
+  de télémédecine) ; avec un autre acte : non couvert (seul l'acte le plus élevé est noté, et les consultations
+  complexes « ne se cumulent pas entre elles » : l'outil n'écrit pas ces paires) ; en garde régulée : non couvert,
+  comme la CCP.
+- **APC, APV, avis ponctuel de consultant** (ajoutés à la tâche 2b). La NGAP (article 18 B, p. 78-81) l'ouvre aux
+  « médecins spécialistes qualifiés en médecine générale par l'Ordre des médecins, agissant à titre de consultants, à
+  la demande explicite du médecin traitant ». La base : APC au cabinet, APV au domicile (premier patient du
+  déplacement, ou patient suivant d'un établissement), 60 € ; patient d'un autre médecin traitant (`relation` =
+  `autre-mt`) qui l'a demandé (nouvelle question `avisDemandeMt`, « non » par défaut) ; son propre patient, un
+  patient sans médecin traitant ou qui le choisit : ⊘ ; patient d'un associé : non couvert ; la règle des 4 mois,
+  avant et après, les conclusions écrites, les soins protocolisés : « ? » (l'outil ne peut pas le savoir) ;
+  majorations et indemnités de déplacement : deux lectures (une majoration n'est pas un « acte »), non ajoutées
+  (M12) ; biopsie QZHA001 : à 50 % ; ECG ou frottis : non couvert (« dans ce cas, l'acte technique est tarifé à 50% »
+  se lit pour les biopsies seules ou pour toutes les exceptions) ; un autre acte : non couvert (non-cumul, et la
+  dérogation b) pour les actes nécessaires au diagnostic) ; en téléconsultation : ⊘.
+- **IKS** (hors champ, à décider, tâche 2b) : l'indemnité « à pied ou à ski » ; la base devrait demander le mode de
+  déplacement à chaque visite avec des IK, une question de plus pour toutes les visites.
 - **IVG médicamenteuse en ville (IC, ICS, JC, JCS, IPE, FHV, FMV, IVE)** : hors champ. Un généraliste les
   cote, mais seulement « dans le cadre d'une convention passée avec un établissement de santé » (note (3),
   « Tarif non conventionnel ») ; FHV et FMV sont des forfaits, pas une consultation. À décider par le
@@ -107,8 +116,8 @@ n'a pas de liste de codes qui se lise d'une seule façon. Il se refait à chaque
 | TCH | hors champ | « Acte de téléconsultation du pédiatre » | TAR p. 3 | une autre spécialité |
 | TCK | hors champ | « Acte de téléconsultation du pédiatre » | TAR p. 3 | une autre spécialité |
 | TCS | hors champ | « Acte de téléconsultation du médecin spécialiste (1) - hors psychiatrie, neurologie et gynécologie médicale (code spécialité 70 ou 79, de médecine générale) » | TAR p. 3 | Le généraliste cote TCG. |
-| APC | à ajouter | « L’avis ponctuel de consultant est accessible aux spécialistes suivants : […] médecins spécialistes qualifiés en médecine générale par l’Ordre des médecins, agissant à titre de consultants, à la demande explicite du médecin traitant. » | NGAP p. 80, art. 18 B, « Champ et honoraires », a) | Un généraliste le cote, comme consultant, à la demande explicite du médecin traitant (NGAP p. 78-81, art. 18 B). Conditions : « Le médecin consultant ne doit pas avoir reçu le patient dans les 4 mois précédant l’avis ponctuel de consultant et ne doit pas le revoir dans les 4 mois suivants pour la même pathologie » ; il adresse au médecin traitant « ses conclusions et propositions thérapeutiques » et « s’engage à ne pas donner au patient de soins continus ». Non-cumul : « Les honoraires des avis ponctuels de consultant ne se cumulent pas avec ceux d'autres actes effectués dans le même temps », sauf la radiographie pulmonaire (pneumologue), l’ostéodensitométrie (rhumatologue, MPR), l’électrocardiogramme, le prélèvement cervicovaginal JKHD001 (dépistage selon la HAS) et dix biopsies dont QZHA001, « dans ce cas, l’acte technique est tarifé à 50% de sa valeur » (p. 78-79). Le médecin traitant ne le sollicite pas « plus d’une fois tous les 4 mois » pour la même pathologie ; pas pour des soins protocolisés. Dérogations a) à e) (bilan complémentaire, actes techniques, consultation complexe ou très complexe, téléexpertise suivie d’un avis dans les 3 mois) : p. 79-80. Pas encore dans la base : ces faits ne se demandent pas en une question ; à construire, avec une question au propriétaire. |
-| APV | à ajouter | « L’avis ponctuel de consultant est accessible aux spécialistes suivants : […] médecins spécialistes qualifiés en médecine générale par l’Ordre des médecins, agissant à titre de consultants, à la demande explicite du médecin traitant. » | NGAP p. 80, art. 18 B, « Champ et honoraires », a) | Un généraliste le cote, comme consultant, à la demande explicite du médecin traitant (NGAP p. 78-81, art. 18 B). Conditions : « Le médecin consultant ne doit pas avoir reçu le patient dans les 4 mois précédant l’avis ponctuel de consultant et ne doit pas le revoir dans les 4 mois suivants pour la même pathologie » ; il adresse au médecin traitant « ses conclusions et propositions thérapeutiques » et « s’engage à ne pas donner au patient de soins continus ». Non-cumul : « Les honoraires des avis ponctuels de consultant ne se cumulent pas avec ceux d'autres actes effectués dans le même temps », sauf la radiographie pulmonaire (pneumologue), l’ostéodensitométrie (rhumatologue, MPR), l’électrocardiogramme, le prélèvement cervicovaginal JKHD001 (dépistage selon la HAS) et dix biopsies dont QZHA001, « dans ce cas, l’acte technique est tarifé à 50% de sa valeur » (p. 78-79). Le médecin traitant ne le sollicite pas « plus d’une fois tous les 4 mois » pour la même pathologie ; pas pour des soins protocolisés. Dérogations a) à e) (bilan complémentaire, actes techniques, consultation complexe ou très complexe, téléexpertise suivie d’un avis dans les 3 mois) : p. 79-80. Pas encore dans la base : ces faits ne se demandent pas en une question ; à construire, avec une question au propriétaire. |
+| APC | dans la base | « APC (ou APV à domicile) : avis ponctuel de consultant hors gériatre, psychiatre ou neurologue » | ameli-tarifs-mg-p-3-apc | Ajouté le 14 décembre 2026 (tâche 2b, § « Les choix ») ; conditions : NGAP p. 78-81, article 18 B (ameli-ngap-p-80-art-18-b-champ-a : « médecins spécialistes qualifiés en médecine générale par l’Ordre des médecins, agissant à titre de consultants, à la demande explicite du médecin traitant »). |
+| APV | dans la base | « APC (ou APV à domicile) : avis ponctuel de consultant hors gériatre, psychiatre ou neurologue » | ameli-tarifs-mg-p-3-apc | Ajouté le 14 décembre 2026 (tâche 2b) ; « APV : Avis ponctuel de consultant pour une visite au domicile du malade » (ameli-ngap-p-81-art-18-b-apc-apv). |
 | APY | hors champ | « APY: Avis ponctuel de consultant pour une consultation au cabinet d'un psychiatre, neuropsychiatre, d'un neurologue ou d’un gériatre » | NGAP p. 81, art. 18 B | une autre spécialité |
 | AVY | hors champ | « APY: Avis ponctuel de consultant pour une consultation au cabinet d'un psychiatre, neuropsychiatre, d'un neurologue ou d’un gériatre » | NGAP p. 81, art. 18 B | une autre spécialité |
 | APU | hors champ | « avis ponctuel de consultant par un professeur des universités-praticien hospitalier » | TAR p. 4 | Réservé aux PU-PH. |
@@ -134,9 +143,9 @@ n'a pas de liste de codes qui se lise d'une seule façon. Il se refait à chaque
 | MCY | hors champ | « consultation réalisée au cabinet par un psychiatre » | TAR p. 7 | une autre spécialité |
 | CSC | hors champ | « par un médecin spécialiste en pathologie cardiovasculaire » | TAR p. 7 | une autre spécialité |
 | CCP | dans la base | « CCP : première consultation de santé sexuelle, de contraception et de prévention des maladies sexuellement transmissibles (prévue à l’article 14.8 de la NGAP) » | TAR p. 7 | |
-| CSO | à ajouter | « Cette consultation complexe, réalisée par le médecin traitant de l’enfant, est dénommée Consultation Suivi de l’Obésité (CSO). » | NGAP p. 55, art. 15.8 | Enfants de 3 à 12 ans, deux fois par an au plus, code prestation CCX. Pas encore dans la base : consultation complexe à construire sur le modèle de la CCP (non-cumuls de l’article 15.8). |
-| ASE | à ajouter | « Cette consultation est réalisée par le médecin généraliste ou le pédiatre. » | NGAP p. 54, art. 15.8 | Entrée du mineur dans le dispositif de protection de l’enfance, CCX. Pas encore dans la base (même modèle que la CSO). |
-| CSE | à ajouter | « Elle ne peut être facturée qu’une seule fois par an par un médecin généraliste, pédiatre ou psychiatre. » | NGAP p. 56, art. 15.8 | Enfant autiste, une fois par an, CCX. Pas encore dans la base (même modèle que la CSO). |
+| CSO | dans la base | « CSO : consultation de suivi et coordination de la prise en charge des enfants de 3 à 12 ans en risque avéré d’obésité par le médecin traitant » | ameli-tarifs-mg-p-7-cso | Ajouté le 14 décembre 2026 (tâche 2b) ; NGAP p. 55, article 15.8. |
+| ASE | dans la base | « ASE : consultation complexe à l’entrée du mineur dans le dispositif de protection de l’enfance » | ameli-tarifs-mg-p-7-ase | Ajouté le 14 décembre 2026 (tâche 2b) ; NGAP p. 54, article 15.8. |
+| CSE | dans la base | « CSE : consultation de suivi et de coordination de la prise en charge d’un enfant autiste par un généraliste, pédiatre ou psychiatre » | ameli-tarifs-mg-p-7-8-cse | Ajouté le 14 décembre 2026 (tâche 2b) ; NGAP p. 56, article 15.8. Code prestation : CCX (NGAP, rang 2) ; le mémo de facturation d’ameli écrit « code CCE pour FSP » (rang 3) : la NGAP l’emporte. |
 | CSM | hors champ | « Cette consultation réalisée par pédiatre doit donner lieu à l’inscription dans le dossier médical du patient du code consultation CSM. » | NGAP p. 55, art. 15.8 | une autre spécialité |
 | CBX | hors champ | « des médecins stomatologistes et spécialistes en chirurgie orale ou maxillo-faciale » | TAR p. 8 | une autre spécialité |
 | VL | dans la base | « VL : consultation très complexe réalisée au domicile du patient (prévue à l’article 15.2.3 de la NGAP) » | ameli-tarifs-mg-p-8-vl | |
@@ -147,7 +156,7 @@ n'a pas de liste de codes qui se lise d'une seule façon. Il se refait à chaque
 | GL3 | dans la base | « GL3 : consultation longue du médecin traitant pour les patients de plus de 80 ans - consultation d'orientation vers un parcours médicosocial » | TAR p. 9 | |
 | EPH | hors champ | « Consultation très complexe de prise en charge d’un enfant présentant une pathologie chronique grave ou un handicap neurosensoriel sévère nécessitant un suivi régulier par le pédiatre ou par le médecin spécialiste en médecine physique et réadaptation. » | NGAP p. 69, art. 15.9 | une autre spécialité |
 | CGP | hors champ | « Cette consultation réalisée par le pédiatre doit donner lieu à l’inscription dans le dossier médical du patient du code consultation CGP. » | NGAP p. 70, art. 15.9 | une autre spécialité |
-| CTE | à ajouter | « Cette consultation très complexe est réalisée par un médecin généraliste ou un pédiatre » | NGAP p. 71, art. 15.9 | Repérage d’un TND ou d’un trouble de la relation précoce parents-enfant, une fois par enfant, code prestation CCE, formation exigée pour le TND. Pas encore dans la base (modèle de la MPH). |
+| CTE | dans la base | « CTE : consultation de repérage des signes de trouble du neurodéveloppement » ; « CTE : consultation de repérage d’un trouble de la relation précoce parents-enfant » | ameli-tarifs-mg-p-9-cte-tnd, ameli-tarifs-mg-p-9-cte-relation | Ajouté le 14 décembre 2026 (tâche 2b) ; NGAP p. 71, article 15.9. |
 | MPH | dans la base | « MPH : consultation très complexe dans le cadre de l’amélioration de la prise en charge des personnes avec handicap ou des personnes en perte d'autonomie » | TAR p. 9 | |
 | STH | hors champ | « STH : forfait de surveillance thermal (prévu au titre XV chapitre 4, article 2 de la NGAP) » | TAR p. 9 | Hors champ, à décider : la carte ne le cite pas ; c’est le forfait du médecin qui surveille une cure thermale, une activité de station thermale et non de cabinet de médecine générale, qu’aucune question de l’outil ne décrit. |
 | HS | hors champ | « L’honoraire de surveillance HS est un forfait journalier versé au médecin par patient hospitalisé pour lequel il assure la surveillance. » | NGAP p. 84 | Patient hospitalisé : hors du périmètre (carte, § 1, « Le périmètre » : « Patient non hospitalisé »). |
@@ -237,5 +246,5 @@ n'a pas de liste de codes qui se lise d'une seule façon. Il se refait à chaque
 | ID | dans la base | « ID : indemnité forfaitaire de déplacement pour des actes effectués à domicile autre que la visite pour le médecin généraliste (prévue à l’article 13 de la NGAP) » | ameli-tarifs-mg-p-23-id | |
 | IK | dans la base | « IK : indemnité kilométrique en plaine (prévue à l’article 13 de la NGAP) » | ameli-tarifs-mg-p-23-ik | |
 | IKM | dans la base | « IKM : indemnité kilométrique en montagne (prévue à l’article 13 de la NGAP) » | ameli-tarifs-mg-p-23-ikm | |
-| IKS | à ajouter | « Pour l'indemnité kilométrique « à pied ou à ski » le code à facturer est IKS. » | NGAP p. 19, art. 13 | Le généraliste peut la coter ; l’outil ne demande pas le mode de déplacement (carte, § 3, « Les IK » : hors du lot 1). À décider. |
+| IKS | hors champ | « Pour l'indemnité kilométrique « à pied ou à ski » le code à facturer est IKS. » | NGAP p. 19, art. 13 | Hors champ, à décider (tâche 2b) : le généraliste peut la coter, mais la base devrait demander le mode de déplacement (à pied, à ski) à chaque visite avec des IK, une question de plus pour toutes les visites ; et son tarif s’applique aussi aux déplacements en pirogue de Guyane (NGAP p. 19), hors de la métropole. |
 

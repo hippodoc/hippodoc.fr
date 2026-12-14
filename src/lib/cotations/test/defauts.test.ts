@@ -12,8 +12,8 @@ import { controlerDefauts } from './controles.ts';
 
 test('défauts : chaque lieu × chaque acte (et aucun) × deux secteurs, puis chaque paire d\'actes × chaque lieu : aucune majoration, aucun forfait, aucune indemnité', () => {
   const { joues, fautes } = controlerDefauts(BASE);
-  assert.equal(joues.seuls, 4 * 23 * 2);
-  assert.equal(joues.paires, 4 * (22 * 21) / 2);
+  assert.equal(joues.seuls, 4 * 28 * 2);
+  assert.equal(joues.paires, 4 * (27 * 26) / 2);
   assert.deepEqual(fautes, []);
 });
 

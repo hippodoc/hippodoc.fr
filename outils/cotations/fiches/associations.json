@@ -72777,6 +72777,16 @@
           {
             "tous": [
               {
+                "ligne": "APC"
+              },
+              {
+                "ligne": "QZHA001"
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
                 "ligne": "DEQP003"
               },
               {
@@ -72876,7 +72886,8 @@
       "statut": "en-vigueur",
       "sources": [
         "jo-decision-uncam-2024-10-29-art-5-iii",
-        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ngap-p-78-79-art-18-b-non-cumul"
       ]
     },
     {
@@ -73945,6 +73956,26 @@
               {
                 "q": "actes",
                 "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
               }
             ]
           }
@@ -74048,6 +74079,26 @@
               {
                 "q": "actes",
                 "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
               }
             ]
           }
@@ -74116,6 +74167,26 @@
               {
                 "q": "actes",
                 "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
               }
             ]
           }
@@ -76519,6 +76590,28 @@
         "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
         "ameli-ngap-p-229-annexe-2-vl",
         "ameli-ngap-p-18-art-13-a-visite"
+      ]
+    },
+    {
+      "id": "association-qzha001-avis-consultant",
+      "type": "association",
+      "si": {
+        "tous": [
+          {
+            "ligne": "APC"
+          },
+          {
+            "ligne": "QZHA001"
+          }
+        ]
+      },
+      "code": "QZHA001",
+      "taux": 0.5,
+      "raison": "Biopsie avec l’avis ponctuel : à 50 %",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-78-79-art-18-b-non-cumul"
       ]
     }
   ]

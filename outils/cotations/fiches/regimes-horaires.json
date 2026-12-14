@@ -1868,10 +1868,50 @@
                       {
                         "q": "actes",
                         "contient": "soins-palliatifs"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "avis-consultant"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "cso"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "cse"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "ase"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "cte"
                       }
                     ]
                   }
                 ]
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
               }
             ]
           }
@@ -12410,6 +12450,24 @@
                 },
                 {
                   "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
                 }
               ]
             }
@@ -12510,6 +12568,24 @@
                 },
                 {
                   "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
                 }
               ]
             }
@@ -12662,6 +12738,24 @@
                 },
                 {
                   "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
                 }
               ]
             }
@@ -12767,6 +12861,24 @@
                 },
                 {
                   "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
                 }
               ]
             }
@@ -12938,6 +13050,24 @@
                 },
                 {
                   "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
                 }
               ]
             }
@@ -13063,6 +13193,24 @@
                 },
                 {
                   "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
                 }
               ]
             }
@@ -13244,6 +13392,24 @@
                 },
                 {
                   "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
                 }
               ]
             }
@@ -13374,6 +13540,24 @@
                 },
                 {
                   "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
                 }
               ]
             }
@@ -13518,6 +13702,24 @@
                 },
                 {
                   "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
                 }
               ]
             }
@@ -13619,6 +13821,24 @@
                 },
                 {
                   "ligne": "VSP"
+                },
+                {
+                  "ligne": "APC"
+                },
+                {
+                  "ligne": "APV"
+                },
+                {
+                  "ligne": "CSO"
+                },
+                {
+                  "ligne": "CSE"
+                },
+                {
+                  "ligne": "ASE"
+                },
+                {
+                  "ligne": "CTE"
                 }
               ]
             }
@@ -15129,6 +15349,14 @@
                       "contient": "soins-palliatifs"
                     }
                   ]
+                },
+                {
+                  "q": "actes",
+                  "contient": "avis-consultant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "cso"
                 }
               ]
             }
@@ -15234,6 +15462,14 @@
                       "contient": "soins-palliatifs"
                     }
                   ]
+                },
+                {
+                  "q": "actes",
+                  "contient": "avis-consultant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "cso"
                 }
               ]
             }
@@ -15334,6 +15570,14 @@
                       "contient": "soins-palliatifs"
                     }
                   ]
+                },
+                {
+                  "q": "actes",
+                  "contient": "avis-consultant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "cso"
                 }
               ]
             }
@@ -15439,6 +15683,14 @@
                       "contient": "soins-palliatifs"
                     }
                   ]
+                },
+                {
+                  "q": "actes",
+                  "contient": "avis-consultant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "cso"
                 }
               ]
             }
@@ -15537,6 +15789,14 @@
                       "contient": "soins-palliatifs"
                     }
                   ]
+                },
+                {
+                  "q": "actes",
+                  "contient": "avis-consultant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "cso"
                 }
               ]
             }
@@ -15635,6 +15895,14 @@
                       "contient": "soins-palliatifs"
                     }
                   ]
+                },
+                {
+                  "q": "actes",
+                  "contient": "avis-consultant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "cso"
                 }
               ]
             }

@@ -2910,6 +2910,36 @@
           {
             "q": "soinsUrgence",
             "egal": false
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "avis-consultant"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "cso"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "cse"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ase"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "cte"
+            }
           }
         ]
       },
@@ -3284,6 +3314,36 @@
           {
             "q": "soinsUrgence",
             "egal": false
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "avis-consultant"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "cso"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "cse"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ase"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "cte"
+            }
           }
         ]
       },
@@ -3546,6 +3606,36 @@
           {
             "q": "soinsUrgence",
             "egal": false
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "avis-consultant"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "cso"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "cse"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ase"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "cte"
+            }
           }
         ]
       },
@@ -3812,6 +3902,36 @@
             "non": {
               "q": "actes",
               "contient": "ccp"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "avis-consultant"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "cso"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "cse"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ase"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "cte"
             }
           }
         ]
@@ -5278,6 +5398,36 @@
             "non": {
               "q": "actes",
               "contient": "ccp"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "avis-consultant"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "cso"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "cse"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ase"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "cte"
             }
           }
         ]

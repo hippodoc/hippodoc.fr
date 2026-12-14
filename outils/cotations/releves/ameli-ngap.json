@@ -1063,6 +1063,222 @@
       "extrait": "EPG – Examen médical du futur co-parent réalisé au cabinet",
       "version": "2026-11-16",
       "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-78-art-18-b-principe",
+      "document": "ameli-ngap",
+      "localisation": "Article 18 B (avis ponctuel de consultant), « Principes », premier alinéa, p. 78",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=78",
+      "extrait": "L’avis ponctuel de consultant est un avis donné par un médecin spécialiste à la demande explicite du médecin traitant ou, par dérogation pour le médecin spécialiste en stomatologie ou en chirurgie orale/chirurgie maxillo-faciale, à la demande explicite du chirurgien-dentiste.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-78-art-18-b-conclusions",
+      "document": "ameli-ngap",
+      "localisation": "Article 18 B, « Principes », deuxième alinéa, p. 78",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=78",
+      "extrait": "Le médecin correspondant, sollicité pour cet avis ponctuel de consultant, adresse au médecin traitant ou au chirurgien-dentiste ses conclusions et propositions thérapeutiques. Il s’engage à ne pas donner au patient de soins continus et à laisser au médecin traitant ou au chirurgien-dentiste la charge de surveiller l’application de ses prescriptions.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-78-art-18-b-4-mois",
+      "document": "ameli-ngap",
+      "localisation": "Article 18 B, « Principes », troisième alinéa, p. 78",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=78",
+      "extrait": "Le médecin consultant ne doit pas avoir reçu le patient dans les 4 mois précédant l’avis ponctuel de consultant et ne doit pas le revoir dans les 4 mois suivants pour la même pathologie.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-78-79-art-18-b-non-cumul",
+      "document": "ameli-ngap",
+      "localisation": "Article 18 B, « Principes », quatrième alinéa et sa liste (pages 78 et 79), p. 78-79",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=78",
+      "extrait": "Les honoraires des avis ponctuels de consultant ne se cumulent pas avec ceux d'autres actes effectués dans le même temps, à l’exception : - de la radiographie pulmonaire pour le pneumologue ; - de l’ostéodensitométrie sur deux sites par méthode biphotonique pour les rhumatologues et les médecins de médecine physique et de réadaptation ; - de l’électrocardiogramme ; - du prélèvement cervicovaginal (JKHD001). Ce prélèvement n’est pris en charge que dans le cadre du dépistage du cancer du col utérin selon les recommandations de la HAS en vigueur. - des actes de biopsies suivants : QZHA001 : Biopsie dermoépidermique, par abord direct QZHA005 : Biopsie des tissus souscutanés susfasciaux, par abord direct BAHA001 : Biopsie unilatérale ou bilatérale de paupière CAHA001 : Biopsie unilatérale ou bilatérale de la peau de l'oreille externe CAHA002 : Biopsie unilatérale ou bilatérale du cartilage de l'oreille externe GAHA001 : Biopsie de la peau du nez et/ou de la muqueuse narinaire HAHA002 : Biopsie de lèvre QEHA001 : Biopsie de la plaque aréolomamelonnaire JHHA001 : Biopsie du pénis JMHA001 : Biopsie de la vulve dans ce cas, l’acte technique est tarifé à 50% de sa valeur.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-79-art-18-b-sollicitation",
+      "document": "ameli-ngap",
+      "localisation": "Article 18 B, « Principes », alinéa sur le médecin traitant, p. 79",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=79",
+      "extrait": "Le médecin traitant ou le chirurgien-dentiste s’engage par ailleurs à ne pas solliciter, pour un patient donné, un avis ponctuel de consultant de même spécialité et pour la même pathologie, plus d’une fois tous les 4 mois ; dans le cas où il juge nécessaire de solliciter un nouvel avis ponctuel dans ce délai, il en informe dans le même temps le service du contrôle médical.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-79-art-18-b-protocolisees",
+      "document": "ameli-ngap",
+      "localisation": "Article 18 B, « Principes », dernier alinéa, p. 79",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=79",
+      "extrait": "La cotation d’un avis ponctuel de consultant ne s'applique pas aux consultations réalisées dans le cadre de prises en charge protocolisées (soins itératifs) ou de séquences de soins nécessitant l'intervention successive de plusieurs intervenants sans passage par le médecin traitant.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-79-art-18-b-a",
+      "document": "ameli-ngap",
+      "localisation": "Article 18 B, « Dérogations », a), p. 79",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=79",
+      "extrait": "a) Lorsqu’un médecin spécialiste correspondant a besoin d’un bilan complémentaire effectué par un autre professionnel de santé pour élaborer son avis ponctuel de consultant, il peut revoir son patient lors d’une nouvelle consultation. Dans ce cas, la première consultation est cotée via un code prestation d’avis ponctuel de consultant et la seconde est valorisée par une CS. Ce médecin ne facture jamais d’actes techniques dans le cadre de cet avis ponctuel de consultant, autres que ceux autorisés, comme le précisent les principes ci-dessus.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-80-art-18-b-b",
+      "document": "ameli-ngap",
+      "localisation": "Article 18 B, « Dérogations », b), p. 80",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=80",
+      "extrait": "b) Lorsque le médecin spécialiste a besoin d’actes techniques complémentaires pour élaborer son avis ponctuel de consultant, il peut facturer les actes techniques strictement nécessaires à l’établissement de son diagnostic. Dans ce cas, la première consultation est cotée via un code prestation d’avis ponctuel de consultant et les actes techniques sont facturés selon les règles de facturation en vigueur. Ce médecin ne facture jamais de CS dans le cadre de cet avis ponctuel de consultant.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-80-art-18-b-champ-a",
+      "document": "ameli-ngap",
+      "localisation": "Article 18 B, « Champ et honoraires », a) Médecins spécialistes, p. 80",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=80",
+      "extrait": "L’avis ponctuel de consultant est accessible aux spécialistes suivants : médecins anciens internes d'un centre hospitalier régional faisant partie d'un centre hospitalier universitaire, médecins titulaires d'un certificat d'études spécialisées ou d'un diplôme d'études spécialisées et ayant obtenu à ce titre la qualification de spécialiste dans la discipline où ils sont consultés, médecins spécialistes qualifiés en médecine générale par l’Ordre des médecins, agissant à titre de consultants, à la demande explicite du médecin traitant.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-81-art-18-b-apc-apv",
+      "document": "ameli-ngap",
+      "localisation": "Article 18 B, « Champ et honoraires », b) Honoraires, deux premiers points de la liste, p. 81",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=81",
+      "extrait": "- APC : Avis ponctuel de consultant pour une consultation au cabinet du médecin spécialiste - APV : Avis ponctuel de consultant pour une visite au domicile du malade",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-54-art-15-8-ase",
+      "document": "ameli-ngap",
+      "localisation": "Article 15.8, consultation complexe à l’entrée du mineur dans le dispositif de protection de l’enfance, premier alinéa, p. 54",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=54",
+      "extrait": "Cette consultation est dénommée Aide sociale à l’enfance (ASE). Elle permet d’effectuer le bilan de santé et de prévention obligatoire prévu à l’entrée du mineur dans le dispositif de protection de l’enfance selon la loi du 14 mars 2016. Ce bilan permet de repérer les besoins en termes de prévention et de soins, qui sont inscrits dans le projet pour l’enfant (PPE). Cette consultation est réalisée par le médecin généraliste ou le pédiatre.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-54-art-15-8-ase-ccx",
+      "document": "ameli-ngap",
+      "localisation": "Article 15.8, ASE, deuxième et troisième alinéas, p. 54",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=54",
+      "extrait": "Elle doit donner lieu à l’inscription dans le dossier médical du patient du code consultation ASE. Afin de facturer la consultation complexe correspondante le code prestation agrégé à transmettre à l’Assurance Maladie sur la feuille des soins (électronique ou papier) est CCX.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-55-art-15-8-cso",
+      "document": "ameli-ngap",
+      "localisation": "Article 15.8, consultation de suivi de l’obésité de l’enfant (CSO), premier et deuxième alinéas, p. 55",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=55",
+      "extrait": "Cette consultation complexe, réalisée par le médecin traitant de l’enfant, est dénommée Consultation Suivi de l’Obésité (CSO). Cette consultation est réservée aux enfants de 3 à 12 ans inclus et en risque avéré d’obésité sur la base du suivi de la courbe de corpulence.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-55-art-15-8-cso-deux-fois",
+      "document": "ameli-ngap",
+      "localisation": "Article 15.8, CSO, deux derniers alinéas, p. 55",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=55",
+      "extrait": "Elle ne peut être facturée plus de deux fois par an et par enfant de 3 à 12 ans inclus. Afin de facturer la consultation complexe correspondante, le code prestation agrégé à transmettre à l’Assurance Maladie sur la feuille des soins (électronique ou papier) est CCX.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-56-art-15-8-cse",
+      "document": "ameli-ngap",
+      "localisation": "Article 15.8, consultation de suivi d’un enfant autiste (CSE), premier alinéa, p. 56",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=56",
+      "extrait": "Lors de cette consultation annuelle complexe de suivi d’un enfant autiste, dénommée CSE, le médecin généraliste, pédiatre ou psychiatre, en lien avec les professionnels de deuxième ligne :",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-56-art-15-8-cse-retour",
+      "document": "ameli-ngap",
+      "localisation": "Article 15.8, CSE, alinéa du retour au médecin traitant, p. 56",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=56",
+      "extrait": "Le cas échéant, un retour au médecin traitant désigné pour le suivi de l’enfant doit être réalisé par courrier ou voie électronique sécurisée. Cette consultation doit donner lieu à l’inscription du code consultation CSE dans le dossier médical du patient.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-56-art-15-8-cse-une-fois",
+      "document": "ameli-ngap",
+      "localisation": "Article 15.8, CSE, dernier alinéa, p. 56",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=56",
+      "extrait": "Elle ne peut être facturée qu’une seule fois par an par un médecin généraliste, pédiatre ou psychiatre. Afin de facturer la consultation complexe correspondante, le code prestation agrégé à transmettre à l’Assurance Maladie sur la feuille des soins (électronique ou papier) est CCX.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-71-art-15-9-a-cte-tnd",
+      "document": "ameli-ngap",
+      "localisation": "Article 15.9, a), consultation de repérage des signes de trouble du neuro-développement (CTE), premier alinéa, p. 71",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=71",
+      "extrait": "Cette consultation très complexe est réalisée par un médecin généraliste ou un pédiatre, dans le but de confirmer ou d'infirmer un risque de TND chez un enfant, présentant des signes inhabituels du développement, à partir de signes d'alerte selon les recommandations HAS.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-71-art-15-9-a-cte-formation",
+      "document": "ameli-ngap",
+      "localisation": "Article 15.9, a), CTE (TND), troisième alinéa, p. 71",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=71",
+      "extrait": "Le médecin doit être en capacité de réaliser et interpréter ces différents tests de repérage par le biais d'une formation spécifique.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-71-art-15-9-a-cte-cce",
+      "document": "ameli-ngap",
+      "localisation": "Article 15.9, a), CTE (TND), quatrième alinéa, p. 71",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=71",
+      "extrait": "Le cas échéant, le médecin engage le parcours de bilan et d'intervention précoce et adresse la famille à la structure pluriprofessionnelle chargée de le coordonner ou oriente vers la 2e ligne. Si le médecin n'est pas le médecin traitant de l'enfant, il fait un retour au médecin traitant désigné pour le suivi de l'enfant par courrier ou voie électronique sécurisée. Cette consultation doit donner lieu à l'inscription du code consultation CTE dans le dossier médical du patient. Afin de facturer la consultation très complexe correspondante, le code prestation à transmettre à l'assurance maladie sur la feuille des soins (électronique ou papier) est CCE. Une consultation au plus par patient peut être facturée.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-71-art-15-9-a-cte-une-seule",
+      "document": "ameli-ngap",
+      "localisation": "Article 15.9, a), CTE (TND), dernier alinéa, p. 71",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=71",
+      "extrait": "Quel que soit le motif médical de la consultation, une seule consultation de repérage CTE peut être facturée par enfant.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-71-art-15-9-a-cte-relation",
+      "document": "ameli-ngap",
+      "localisation": "Article 15.9, a), consultation de repérage d’un trouble de la relation précoce parents-enfant (CTE), premier alinéa, p. 71",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=71",
+      "extrait": "Cette consultation très complexe est réalisée par un médecin généraliste ou un pédiatre, dans le but de confirmer ou d'infirmer un risque de trouble de la relation précoce parents-enfant chez un enfant présentant des signes inhabituels du développement.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-228-annexe-2-apc",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne APC, p. 228",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=228",
+      "extrait": "APC – Avis ponctuel de consultant pour une consultation au cabinet du médecin spécialiste",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-228-annexe-2-apv",
+      "document": "ameli-ngap",
+      "localisation": "Annexe 2 (lettres clés), ligne APV, p. 228",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=228",
+      "extrait": "APV – Avis ponctuel de consultant pour une visite au domicile du malade",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-13"
     }
   ]
 }
