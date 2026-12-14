@@ -156,7 +156,7 @@ const plus =
                 <legend class="ai-groupe-t">{g.titre}</legend>
                 {g.questions.map((q) => (
                   <>
-                    <label class="ai-q" for={`q-${q.id}`}>
+                    <label class:list={['ai-q', q.sous && 'ai-q-sous']} for={`q-${q.id}`} data-q={q.id}>
                       <input type="checkbox" id={`q-${q.id}`} />
                       <span class="ai-case" aria-hidden="true"></span>
                       <span class="ai-q-txt">

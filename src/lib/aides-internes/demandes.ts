@@ -19,6 +19,7 @@ export const CHAMPS_IDENTITE = [
   { id: 'annee', libelle: 'Année d’internat', vide: 'ton année', exemple: '2e année' },
   { id: 'ufr', libelle: 'Ton UFR (« UFR de … »)', vide: 'ton UFR', exemple: 'médecine de Lille' },
   { id: 'chu', libelle: 'Ville de ton CHU de rattachement', vide: 'la ville de ton CHU', exemple: 'Lille' },
+  { id: 'payeur', libelle: 'Hôpital qui te paie ce semestre', vide: 'l’hôpital qui te paie', exemple: 'CHU de Lille, ou CH de Roubaix (ta fiche de paie le dit)' },
   { id: 'stageLieu', libelle: 'Lieu de stage', vide: 'ton lieu de stage', exemple: 'cabinet du Dr Martin' },
   { id: 'stageAdresse', libelle: 'Adresse du stage', vide: 'l’adresse du stage' },
   { id: 'stageDebut', libelle: 'Début du stage', vide: 'la date de début', type: 'date' },
@@ -61,6 +62,8 @@ export interface Demande {
   etapes?: string[];
   /** Pour les étapes : le site où les faire. */
   lien?: Source;
+  /** Ce qui s'ajoute au message envoyé par la messagerie (pas à la lettre imprimée). */
+  noteMessage?: string;
   /** Modèle recopié mot pour mot d'un texte officiel. */
   officiel?: Source;
   source: Source;
@@ -115,6 +118,7 @@ export const DEMANDES: Demande[] = [
       'La demande, datée et signée : c’est le modèle officiel, imprime-la',
       'Souvent demandés par les CHU : un justificatif de domicile et l’adresse du lieu de stage',
     ],
+    noteMessage: 'Vous trouverez ci-joint ma demande datée et signée.',
     officiel: { texte: 'arrêté du 4 mars 2014, annexe', url: `${LEGI}LEGIARTI000028690357` },
     source: { texte: 'Arrêté du 4 mars 2014, article 3', url: `${LEGI}LEGIARTI000028690360` },
   },
@@ -143,7 +147,7 @@ export const DEMANDES: Demande[] = [
     aides: ['abonnement'],
     forme: 'lettre',
     quand: 'Au service des affaires médicales, dès que tu as ton abonnement.',
-    destinataire: 'Direction des affaires médicales – CHU de {chu}',
+    destinataire: 'Direction des affaires médicales – {payeur}',
     objet: 'Prise en charge partielle de mon abonnement de transport',
     modele:
       'Madame, Monsieur,\n\nJe suis interne en {specialite} ({annee}), avec pour CHU de rattachement celui de {chu}. J’utilise les transports en commun pour me rendre sur mon lieu de travail, {stageLieu}.\n\nJe vous prie de bien vouloir mettre en place la prise en charge partielle de mon abonnement, à hauteur de 75 % de son prix, prévue par le décret n° 2010-676 du 21 juin 2010.\n\nVous trouverez ci-joint mon titre d’abonnement, établi à mon nom.' +
@@ -158,7 +162,7 @@ export const DEMANDES: Demande[] = [
     aides: ['mobilite'],
     forme: 'lettre',
     quand: 'À ton hôpital employeur, au plus tard le 31 décembre de l’année.',
-    destinataire: 'Direction des affaires médicales – CHU de {chu}',
+    destinataire: 'Direction des affaires médicales – {payeur}',
     objet: 'Forfait mobilités durables {anneeFmd} : déclaration sur l’honneur',
     champs: [
       { id: 'anneeFmd', libelle: 'Année concernée', vide: 'l’année', exemple: '2026' },
@@ -178,7 +182,7 @@ export const DEMANDES: Demande[] = [
     aides: ['logement-repas', 'logement', 'repas'],
     forme: 'lettre',
     quand: 'Au service des affaires médicales, si la ligne manque sur ta fiche de paie.',
-    destinataire: 'Direction des affaires médicales – CHU de {chu}',
+    destinataire: 'Direction des affaires médicales – {payeur}',
     objet: 'Indemnité compensatrice d’avantages en nature',
     champs: [
       {
@@ -186,12 +190,12 @@ export const DEMANDES: Demande[] = [
         libelle: 'Ta situation',
         vide: 'ta situation',
         type: 'choix',
-        options: ['ni logé ni nourri', 'nourri mais pas logé', 'logé mais pas nourri'],
+        options: ['ne me loge pas et ne me nourrit pas', 'me nourrit mais ne me loge pas', 'me loge mais ne me nourrit pas'],
       },
       { id: 'moisAN', libelle: 'Bulletins concernés', vide: 'les mois concernés', exemple: 'novembre et décembre 2026' },
     ],
     modele:
-      'Madame, Monsieur,\n\nJe suis interne en {specialite} ({annee}), avec pour CHU de rattachement celui de {chu}. Depuis le {stageDebut}, je ne suis {situationAN} par l’établissement.\n\nOr l’indemnité compensatrice d’avantages en nature prévue à l’article D. 6153-10-1 du code de la santé publique n’apparaît pas sur mes bulletins de paie de {moisAN}. Je vous remercie de bien vouloir la régulariser.' +
+      'Madame, Monsieur,\n\nJe suis interne en {specialite} ({annee}), avec pour CHU de rattachement celui de {chu}. Depuis le {stageDebut}, l’établissement {situationAN}.\n\nOr l’indemnité compensatrice d’avantages en nature prévue à l’article D. 6153-10-1 du code de la santé publique n’apparaît pas sur mes bulletins de paie de {moisAN}. Je vous remercie de bien vouloir la régulariser.' +
       FORMULE +
       SIGNATURE,
     pieces: ['Tes bulletins de paie des mois concernés'],
@@ -203,7 +207,7 @@ export const DEMANDES: Demande[] = [
     aides: ['gardes'],
     forme: 'lettre',
     quand: 'Au service des affaires médicales, à réception d’un bulletin de paie incomplet.',
-    destinataire: 'Direction des affaires médicales – CHU de {chu}',
+    destinataire: 'Direction des affaires médicales – {payeur}',
     objet: 'Indemnisation de gardes supplémentaires – {moisGardes}',
     champs: [
       { id: 'moisGardes', libelle: 'Mois des gardes', vide: 'le mois', exemple: 'novembre 2026' },
@@ -292,7 +296,7 @@ export function texte(morceaux: Morceau[]): string {
 
 /** Le lien `mailto:` : objet et texte remplis, destinataire laissé à l'interne. */
 export function lienMessagerie(objet: string, corps: string): string {
-  return `mailto:?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps)}`;
+  return `mailto:?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps.replace(/\r?\n/g, '\r\n'))}`;
 }
 
 /** Les champs encore vides d'une demande (pour « Il te manque : … »). */

@@ -99,7 +99,17 @@ export default function DemandesAides() {
     };
     suivre();
     window.addEventListener('hashchange', suivre);
-    return () => window.removeEventListener('hashchange', suivre);
+    // Un lien « Préparer ma demande » recliqué ne change pas l'ancre : on lit aussi le clic.
+    const clic = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href^="#demande-"]');
+      const id = a?.getAttribute('href')?.slice('#demande-'.length);
+      if (id && DEMANDES.some((d) => d.id === id)) setChoix(id);
+    };
+    document.addEventListener('click', clic);
+    return () => {
+      window.removeEventListener('hashchange', suivre);
+      document.removeEventListener('click', clic);
+    };
   }, []);
 
   const changer = (id: string, v: string) => {
@@ -268,7 +278,7 @@ export default function DemandesAides() {
                 {/* ph-no-capture : l'autocapture enverrait l'adresse du lien, qui porte toute la lettre. */}
                 <a
                   className="btn btn-line ph-no-capture"
-                  href={lienMessagerie(texte(objet), texte(corps))}
+                  href={lienMessagerie(texte(objet), d.noteMessage ? `${texte(corps)}\n\n${d.noteMessage}` : texte(corps))}
                   data-ph={`aides_internes_demande_messagerie_${d.id}`}
                   onClick={() => mesurer('messagerie')}
                 >
@@ -278,6 +288,7 @@ export default function DemandesAides() {
                   Imprimer pour signer
                 </button>
               </div>
+              <p className="ai-dem-aide">« Ouvrir dans ma messagerie » ouvre ton application de mail, si tu en as une ; sinon, copie la demande et colle-la dans ton e-mail.</p>
               <p className="ai-dem-retour" role="status">
                 {retour?.id === d.id ? retour.texte : ''}
               </p>

@@ -19729,6 +19729,44 @@ Accord du propriétaire (« Oui pour tout ») sur les points restants de l'audit
 - **Non fait, par choix** : un lien depuis `/tarifs` (page de conversion : un outil gratuit y détournerait du
   bouton de l'offre). Le salaire net : aucune source officielle ne le donne.
 
+### 9.ji Aides de l'interne : salaire net, impression, copie, et la revue indépendante (14 décembre 2026)
+
+Demande du propriétaire : « Pourquoi on a pas les salaires en net ? […] tes options de copie ou impression
+ne fonctionnent pas bien. On ne peut pas se le permettre. Il faut que cette page soit parfaite de bout en
+bout » ; revue indépendante demandée au modèle Fable 5.2 (« /advisor fable 5.2 »).
+
+- **Salaire net** : colonne « Net par mois, environ », calculée (`netAvantImpot`) avec les retenues 2026
+  d'un agent contractuel de droit public (vieillesse 7,30 %, IRCANTEC 2,84 %, CSG et CRDS 9,7 % sur
+  98,25 %) ; 1 649 € en 1re année, recoupé (Thotis ≈ 1 650 €, Lonasanté ≈ 1 620 €). Note sous le tableau ;
+  phrase dans la question « Combien gagne un interne ». Sous 560 px, la colonne « Brut par an » se masque
+  (le tableau défilait de côté).
+- **Impression** : 9 pages (dont 8 blanches, `visibility: hidden` garde la place) → 1 page : une zone
+  `#ai-impression-zone` posée dans `<body>` le temps de l'impression (expéditeur, destinataire, objet,
+  texte), le reste en `display: none`.
+- **Copie** : le bouton dit « Demande copiée » 4 s, une ligne sous les boutons (« Remplace les crochets avant
+  de l'envoyer ») ; repli par `execCommand` si le presse-papiers est refusé. Une phrase dit ce que fait
+  « Ouvrir dans ma messagerie » (rien sans application de mail). Retours à la ligne du `mailto:` en CRLF ;
+  la demande de transport ajoute « Vous trouverez ci-joint ma demande datée et signée. » au message.
+- **Revue indépendante, bloquants corrigés** :
+  - hébergement : ZIP **ou ZAC** (1° de L1434-4) ; le tableur avait raison (sources.md corrigé) ;
+  - docteur junior : transport et hébergement retirés seulement avec la prime de 1 000 € (ZIP), plus dans
+    tous les cas ; case « C'est une ZIP, pas une ZAC » ;
+  - lettre « logement ou repas » : « l'établissement me nourrit mais ne me loge pas » (la phrase était fausse) ;
+  - indemnité de transport de 130 € : ni remboursement d'abonnement ni forfait mobilités avec elle (D6153-10-1, 7°).
+- **Revue, importants corrigés** : plis « outre-mer » (indemnité de 40 % des émoluments, voyage) et
+  « famille » (supplément familial) ; APL au conditionnel dans sa fiche ; barre du téléphone au-dessus de la
+  bannière cookies ; sous-questions (15 km, SASPAS, zone sous les stages ambulatoires ; âge sous le loyer ;
+  ZIP stricte sous la zone et le docteur junior), une garde de construction l'exige des aides ; SASPAS
+  retiré au docteur junior ; destinataire « l'hôpital qui te paie » (champ nouveau) pour l'abonnement, le
+  forfait, le logement-repas et les gardes ; titres de groupe dans leur fiche (`<legend>` flottant) ;
+  « Préparer ma demande » recliqué ; total « en plus de ton salaire et des gardes de ton service normal » ;
+  source de la prime SASPAS (copie du JO).
+- **Revue, laissés** : carte des zones (lien vers un outil de l'ARS non vérifié), prix réel de l'abonnement
+  (la fourchette reste 0 à 104 €), lettre de rappel des mois oubliés (prescription quadriennale, texte non
+  relu), exemple chiffré, calendrier de stage, Visale.
+- Vérifié : Chromium et WebKit (sept combinaisons), téléphone (bannière, barre, sous-questions), impression
+  1 page, copie ; Lighthouse 99 / 100 / 100 / 100. `PLANCHER_FAQ` : 645 (base).
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

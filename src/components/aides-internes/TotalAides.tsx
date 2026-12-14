@@ -51,7 +51,7 @@ export default function TotalAides({ forme }: { forme: 'carte' | 'barre' }) {
     <div className="ai-total" aria-live="polite">
       <p className="ai-total-n">{somme}</p>
       <p className="ai-total-p">
-        brut par mois en plus de ton salaire
+        brut par mois en plus de ton salaire et des gardes de ton service normal
         {t.bas !== t.haut && !t.auMoins ? ', selon ton abonnement et tes trajets' : ''}.
       </p>
       {t.caf && <p className="ai-total-caf">Et peut-être la CAF (APL, prime d’activité) : seule ta demande le dira.</p>}

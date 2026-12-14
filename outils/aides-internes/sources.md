@@ -12,7 +12,7 @@ Les extraits de Légifrance viennent de l'API Légifrance (PISTE/DILA), qui rend
 |---|---|
 | Transports en commun « plutôt 50 % pour les internes » | 75 % depuis le 1er septembre 2023 (décret 2023-812) |
 | Indemnité de transport : tout stage hors CHU, CH compris | Stage **ambulatoire** seulement (D6153-10-1, 7° ; arrêté du 4 mars 2014) |
-| Hébergement : ZIP et ZAC | Zone du 1° de L1434-4 (zones d'intervention prioritaire) |
+| Hébergement : ZIP et ZAC | Juste : zones du 1° de L1434-4, qui comprennent les ZIP et les ZAC (corrigé le 14 décembre 2026, § 9.ji ; seule la prime des docteurs juniors, D6153-1-8, 11°, vise la ZIP) |
 | « Pas nourri 336,32 € ; pas logé 674,31 € » (accueil) | Inversé : non logé mais nourri 336,32 € ; logé mais non nourri 674,31 € |
 | APL « jusqu'à 30 ans » | Forfait étudiant jusqu'à 28 ans (R822-20 CCH, renvoi aux bourses) |
 | Prime d'activité : seulement les 3 premiers mois | Ouverte à l'étudiant dont le revenu dépasse 1 162,80 €/mois (L842-2 CSS ; F33375) : un interne le dépasse |
@@ -224,3 +224,17 @@ Le net de la page est calculé (`netAvantImpot`), « environ », avant impôt. R
 Lonasanté « ≈ 1 620 € » (retenues incomplètes, de son propre aveu « environ 21 % »).
 Urssaf, IRCANTEC et Légifrance non joignables ce jour-là : taux à recouper sur le BOSS à la prochaine
 vérification.
+
+## Revue indépendante (14 décembre 2026, nuit ; MIGRATION.md § 9.ji)
+
+- Hébergement : D6153-10-1, 8° vise « une zone géographique prévue au 1° de l'article L. 1434-4 » ; les ARS
+  classent dans le 1° deux catégories, ZIP et ZAC (pages des ARS Centre-Val de Loire, Nouvelle-Aquitaine,
+  Normandie : https://centre-val-de-loire.ars.sante.fr/media/98716/download?inline=). La prime des docteurs
+  juniors (D6153-1-8, 11°) vise, elle, la « zone d'intervention prioritaire » seule, et seule elle n'est pas
+  cumulable avec le transport et l'hébergement (« Cette indemnité n'est pas cumulable avec les indemnités
+  prévues aux 6° et 7° du présent article »).
+- Outre-mer : D6153-10-1, 9° : « Une indemnité spéciale mensuelle, non soumise à cotisation au régime de
+  retraite complémentaire et égale à 40 % des émoluments mentionnés au 1° de l'article R. 6153-10, pour les
+  internes qui exercent leurs fonctions dans un lieu de stage agréé […] ».
+- Famille : R6153-10, 1° : les émoluments « sont majorés, pour les internes chargés de famille, d'un
+  supplément dont le montant est calculé selon les règles […] pour le supplément familial de traitement ».

@@ -32,9 +32,11 @@
 /* Les questions : une fiche par groupe, une case par ligne. */
 .ai-questions { display: grid; gap: 14px; }
 .ai-groupe { min-width: 0; margin: 0; padding: 14px 18px 6px; border: 0; border-radius: 24px; background: var(--paper); box-shadow: var(--clay-sm); }
-.ai .ai-groupe .ai-groupe-t { padding: 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; color: var(--ink-3); }
+.ai .ai-groupe .ai-groupe-t { float: left; width: 100%; padding: 0 0 4px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; color: var(--ink-3); }
 .ai-q { position: relative; display: flex; gap: 12px; align-items: flex-start; min-height: 52px; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; }
-.ai-groupe-t + .ai-q { border-top: 0; }
+.ai-groupe-t + .ai-q { clear: left; border-top: 0; }
+/* Une sous-question : sous sa question, en retrait. */
+.ai-q-sous { margin-left: 38px; border-top-style: dashed; }
 /* La vraie case reste dans la page (clavier, lecteur d'écran), sous son dessin. */
 .ai-q input { position: absolute; top: 12px; left: 0; width: 26px; height: 26px; margin: 0; opacity: 0; cursor: pointer; }
 .ai-case { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 26px; height: 26px; border: 2px solid var(--ink-3); border-radius: 8px; background: var(--paper); transition: background-color 0.15s, border-color 0.15s; }
@@ -46,6 +48,9 @@
 .ai-q-txt { display: grid; gap: 2px; padding-top: 1px; }
 .ai-q-t { font-weight: 560; line-height: 1.4; color: var(--ink); }
 .ai-q-p { font-size: 0.9375rem; line-height: 1.45; color: var(--ink-2); }
+
+/* Tant que la bannière cookies est là (premier passage), la barre passe au-dessus d'elle. */
+body:has(#cookie-banner:not([hidden])) .ai .ai-recap { bottom: 170px; }
 
 /* La barre du téléphone : collée au bas de l'écran tant que les questions défilent ; 72 px libres
    à droite pour la bulle de chat (CLAUDE.md, « Bulle de chat sur téléphone »). Masquée sans
@@ -155,6 +160,7 @@
 .ai-dem-etapes li:first-child { border-top: 0; }
 .ai-dem-n { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 0.875rem; font-weight: var(--tb); }
 .ai .ai-dem-fiche .ai-dem-source { font-size: 0.875rem; color: var(--ink-2); }
+.ai .ai-dem-fiche .ai-dem-aide { margin-top: -6px; font-size: 0.875rem; line-height: 1.45; color: var(--ink-2); }
 .ai .ai-dem-fiche .ai-dem-retour { min-height: 1.5em; margin-top: -6px; font-size: 0.9375rem; font-weight: var(--tb); color: var(--ink); }
 .ai-dem-annonce { min-height: 1.5em; margin: 0; font-size: 0.9375rem; font-weight: var(--tb); color: var(--ink); }
 @media (min-width: 640px) {
