@@ -211,6 +211,18 @@ export const AIDES: Aide[] = [
     source: { texte: 'Article R822-20 du code de la construction et de l’habitation', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041419188' },
   },
   {
+    id: 'apl-28',
+    titre: 'APL ou ALS',
+    montant: 'Souvent faible',
+    si: { loyer: true, age: false },
+    demarche: 'Fais quand même la demande sur caf.fr : seule elle dit si tu touches quelque chose, et combien.',
+    question: 'Interne de 28 ans ou plus : ai-je encore droit aux APL ?',
+    reponse:
+      'Le forfait étudiant ne s’applique plus : la CAF compte tes salaires des 12 derniers mois. Avec un salaire d’interne, l’aide est souvent faible ou nulle ; elle dépend du loyer, de la ville et du foyer, et seule la demande le dit.',
+    source: { texte: 'Service-public.fr, fiche F12006', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F12006' },
+    variante: true,
+  },
+  {
     id: 'prime-activite',
     titre: 'Prime d’activité',
     montant: 'Selon ton foyer',
@@ -223,6 +235,28 @@ export const AIDES: Aide[] = [
     source: { texte: 'Article L842-2 du code de la sécurité sociale ; service-public.fr, fiche F33375', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F33375' },
   },
 ];
+
+/**
+ * Le salaire de l'interne (arrêté du 8 juillet 2022 relatif aux émoluments, annexe X, montants au
+ * 1er juillet 2023 ; outils/aides-internes/sources.md). Les montants mensuels se calculent ici
+ * (annuel ÷ 12), jamais à la main.
+ */
+export const SALAIRE = {
+  source: { texte: 'Arrêté du 8 juillet 2022 relatif aux émoluments, annexe X', url: `${LEGI}LEGIARTI000047847275` },
+  annees: [
+    { annee: '1re année', annuel: 19406.35 },
+    { annee: '2e année', annuel: 21483.24 },
+    { annee: '3e année', annuel: 28408.3 },
+    { annee: '4e année', annuel: 28430.36 },
+    { annee: '5e année', annuel: 28448.22 },
+  ],
+  /** Indemnité de sujétions particulières, brut par mois, du 1er au 4e semestre. */
+  sujetion: 435.18,
+};
+
+/** Un montant en euros à la française : « 1 617,20 € » (espaces insécables). */
+export const euros = (n: number, decimales = 2): string =>
+  `${n.toFixed(decimales).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')}\u00a0€`;
 
 /** Le nombre d'aides distinctes (la preuve de la ligne de /outils). */
 export const NB_AIDES = AIDES.filter((a) => !a.variante).length;
@@ -285,8 +319,9 @@ const reponses = (r: Record<string, boolean>) =>
 
 /**
  * Les règles du questionnaire, tirées des données : une aide s'affiche quand ses réponses sont
- * réunies, et pose alors sa part mensuelle (`--ai-m-<id>`) sur `.ai` ; le total est la somme de ces
- * parts, lue par un compteur (`counter-reset` en `calc()`). Pas de `counter-increment` sur les aides
+ * réunies, et pose alors sa part mensuelle (`--ai-m-<id>`) et un (`--ai-n-<id>`) sur `.ai` ; le total
+ * et le nombre d'aides (barre du téléphone) sont la somme de ces parts, lue par un compteur
+ * (`counter-reset` en `calc()`). Pas de `counter-increment` sur les aides
  * affichées : le moteur de Safari ne recompte pas quand `:has()` en affiche ou en masque une
  * (essayé le 13 décembre 2026 : « 0 € »). Sans `:has()`, toutes les aides restent affichées et le
  * total est masqué (règles de `aides-internes.css`).
@@ -296,10 +331,12 @@ export function reglesDuQuestionnaire(): string {
     const quand = `.ai${reponses(a.si)}${a.saufSi ? `:not(${reponses(a.saufSi)})` : ''}`;
     return [
       `${quand} .ai-aide[data-aide="${a.id}"] { display: flex; }`,
-      ...(a.mensuel ? [`${quand} { --ai-m-${a.id}: ${a.mensuel}; }`] : []),
+      `${quand} { --ai-n-${a.id}: 1;${a.mensuel ? ` --ai-m-${a.id}: ${a.mensuel};` : ''} }`,
     ];
   });
   const somme = AIDES.filter((a) => a.mensuel).map((a) => `var(--ai-m-${a.id}, 0)`).join(' + ');
-  const total = `.ai .ai-total-n::before { counter-reset: ai-total calc(${somme}); content: counter(ai-total) "\\00a0€"; }`;
-  return `@supports selector(:has(*)) {\n.ai .ai-aide { display: none; }\n${regles.join('\n')}\n${total}\n}`;
+  const nombre = AIDES.map((a) => `var(--ai-n-${a.id}, 0)`).join(' + ');
+  const total = `.ai :is(.ai-total-n, .ai-recap-n)::before { counter-reset: ai-total calc(${somme}); content: counter(ai-total) "\\00a0€"; }`;
+  const compte = `.ai .ai-recap-c::before { counter-reset: ai-nb calc(${nombre}); content: "(" counter(ai-nb) ")"; }`;
+  return `@supports selector(:has(*)) {\n.ai .ai-aide { display: none; }\n${regles.join('\n')}\n${total}\n${compte}\n}`;
 }

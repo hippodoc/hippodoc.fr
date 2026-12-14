@@ -47,6 +47,17 @@
 .ai-q-t { font-weight: 560; line-height: 1.4; color: var(--ink); }
 .ai-q-p { font-size: 0.9375rem; line-height: 1.45; color: var(--ink-2); }
 
+/* La barre du téléphone : collée au bas de l'écran tant que les questions défilent ; 72 px libres
+   à droite pour la bulle de chat (CLAUDE.md, « Bulle de chat sur téléphone »). Masquée sans
+   :has() (le total n'y serait pas) et à partir de 900 px (le résultat est à côté). */
+.ai-recap { display: none; }
+@supports selector(:has(*)) {
+  .ai .ai-recap { position: sticky; bottom: 12px; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 4px 56px 0 0; padding: 10px 16px; border-radius: 20px; background: var(--ink); color: var(--paper); box-shadow: var(--clay); }
+}
+.ai-recap-n::before { font-family: var(--display); font-size: 1.375rem; font-weight: var(--dw); line-height: 1.1; letter-spacing: -0.01em; }
+.ai-recap-p { font-size: 0.9375rem; }
+.ai-recap-lien { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -10px 0 -10px auto; font-size: 0.9375rem; font-weight: var(--tb); color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+
 /* Le résultat : une fiche blanche ; le total s'affiche en tête (son nombre : la somme écrite par
    `reglesDuQuestionnaire`, dans <head>). */
 .ai-res { display: flex; flex-direction: column; align-self: start; padding: 22px 20px 18px; border-radius: 28px; background: var(--paper); box-shadow: var(--clay); }
@@ -103,6 +114,7 @@
 }
 @media (min-width: 900px) {
   .ai .ai-tete { padding: 148px 0 124px; }
+  .ai .ai-recap { display: none; }
   .ai-outil { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
   .ai-deux { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 28px 56px; align-items: start; }
   .ai-deux > .band-head { position: sticky; top: 104px; }
@@ -112,7 +124,7 @@
   .ai-case { transition: none; }
 }
 @media (forced-colors: active) {
-  .ai-groupe, .ai-res, .ai-suite, .ai-appel, .ai-pastille, .ai-total { border: 1px solid CanvasText; }
+  .ai-groupe, .ai-res, .ai-suite, .ai-appel, .ai-pastille, .ai-total, .ai-recap { border: 1px solid CanvasText; }
   .ai-case { forced-color-adjust: none; border-color: CanvasText; background: Canvas; }
   .ai-q input:checked + .ai-case { background: Highlight; border-color: Highlight; }
   .ai-case::after { border-color: Canvas; }

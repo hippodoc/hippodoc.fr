@@ -99,7 +99,7 @@ const plus =
           <p class="ai-pastille">Montants vérifiés le {verifie}</p>
           <h1 class="aff">{fr('Tes aides d’interne : à quoi as-tu droit ?')}</h1>
           <p class="lead">
-            {fr('Coche ce qui te ressemble ce semestre. La liste de tes aides se fait sous tes yeux : le montant, à qui la demander et le piège à éviter.')}
+            {fr('Coche ce qui te ressemble ce semestre, laisse vide le reste. La liste de tes aides se fait sous tes yeux : le montant, à qui la demander et le piège à éviter.')}
           </p>
         </div>
 
@@ -120,6 +120,13 @@ const plus =
                 ))}
               </fieldset>
             ))}
+            {/* Au téléphone, le résultat est sous les questions : cette barre suit les cases et dit
+                le total au fil des réponses (masquée sans :has() et à partir de 900 px). */}
+            <p class="ai-recap" aria-hidden="true">
+              <span class="ai-recap-n"></span>
+              <span class="ai-recap-p">brut par mois</span>
+              <a href="#ai-res-t" class="ai-recap-lien" tabindex="-1" data-ph="aides_internes_recap">Voir mes aides <span class="ai-recap-c"></span></a>
+            </p>
           </div>
 
           <section class="ai-res" aria-labelledby="ai-res-t">
