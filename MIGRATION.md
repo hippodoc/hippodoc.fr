@@ -18895,6 +18895,180 @@ relecteur de la facturation : `actes-mgf-rapport.md` (scratchpad de la session).
   La même forme (« acte coché » au lieu d'« acte dû ») reste dans d'autres listes (CSO, CSE, ASE, CTE, avis ponctuel) ;
   aucune faute trouvée là par les contrôles.
 
+#### 9.iy, l'assistant en consultation (14 décembre 2026)
+
+Le propriétaire, médecin généraliste : « il faut surtout que tu te mettes à la place du jeune médecin dans son cabinet ou
+en remplacement, qui doit avoir un outil intuitif qui lui permette de penser rapidement à telle ou telle cotation, sans
+avoir à lire toute notre page à chaque fois devant le patient. » Cible : une cotation en 10 à 20 secondes au téléphone,
+sans lire la page. Point de départ : l'audit d'usage fait sur la production le 14 décembre 2026 (huit scénarios, au
+téléphone et à l'ordinateur ; rapport et captures dans le scratchpad de la session, `ux/rapport.md`). Ses huit
+changements, puis R9 et R10, sont faits ; le texte du moyeu et des pages d'actes (hors de l'îlot) ne change pas, octet
+pour octet, sauf l'attribut `data-cotations-exemple` de l'exemple « hors du dépistage » de `/outils/cotations/frottis`
+(il porte maintenant `frottisDepistage=non`, voir plus bas). Rien ne change hors des pages des cotations ; la feuille
+commune garde son nom (`comparer-builds.mjs` : 11 différences, toutes sous `/outils/cotations` ou dans l'îlot).
+
+- **R1, la ligne du contexte** (`Contexte.tsx`, `src/lib/cotations/consultation.ts`). La date, le territoire, le jour et
+  l'heure tiennent dans une ligne : « Aujourd'hui · en semaine · 8 h-19 h · métropole », et « Modifier » (un vrai
+  bouton, `aria-expanded`, le focus dans le panneau) ouvre leurs quatre questions. Le panneau s'ouvre seul si l'une
+  d'elles manque (la date effacée). Une réponse qui n'est pas le défaut (un lien reçu, une nuit, un dimanche) est à la
+  couleur de marque dans la ligne. Les suggestions de l'horloge restent des suggestions : une pastille au trait
+  (« Dimanche ? », « 21 h-minuit ? ») que le médecin touche ; rien n'est répondu sans cet appui (le liseré et la clé
+  restent sur les options, panneau ouvert). La seconde rangée a une hauteur fixe : la pastille s'y ajoute au montage, le
+  texte cède la place ; deux pastilles tiennent à 320 px. Au téléphone, l'âge passe de 1 529 à 1 013 px, la relation
+  de 1 749 à 1 233 px, les actes de 2 177 à 1 635 px.
+- **R2, le secteur** : en tête, sous la ligne, « Ton secteur : 1 ou OPTAM / 2 sans OPTAM » (le libellé entier de la base
+  pour les lecteurs d'écran), retenu sur l'appareil (`SECTEUR_RETENU`), défaut S2 inchangé ; la question ne paraît plus
+  sous les actes. Le résultat dit toujours le secteur de ses montants, sous son titre : « Secteur 2 sans OPTAM · tarif
+  opposable » ou « Secteur 1, ou secteur 2 avec OPTAM ».
+- **R3, la barre du téléphone** : elle reste tant que le total (ou la phrase de l'état) n'est pas entier à l'écran, sous
+  l'en-tête et au-dessus d'elle (`[data-co-repere]`, `IntersectionObserver` à seuil 1) ; à la première visite, elle
+  passe au-dessus de la bannière cookies (`--co-banniere`, la hauteur de la bannière lue par l'îlot) au lieu de se
+  cacher. Mesuré : barre de 635 à 691 px, bannière à 704 px.
+- **R4, la recherche rapide** (`recherche.ts`, une seule recherche) : « ecg », « EKG » trouvent l'ECG ; les mots du
+  contexte (`MOTS_DES_QUESTIONS` de `synonymes.ts` : domicile, téléconsultation, TC, dimanche, férié, nuit, garde,
+  PDSA, SAS, 15, âge, médecin traitant, C2S, secteur, OPTAM, montagne, km…) et les codes du contexte (VG, TCG, MD, MN,
+  MM, F, CRN, CRD, SNP, MRT, MOP, MCG, IK…) mènent à LA QUESTION (focus, le panneau ouvert s'il le faut), jamais à une
+  réponse ; une question qui ne se pose pas encore mène à sa question de repli (« garde » : « Quel jour ? », et le
+  résultat le dit) ; la C2S, qui ne se pose qu'après une hospitalisation en secteur 2, ne mène nulle part et la
+  recherche le dit (« … : la question paraît seulement quand elle change la cotation »). Aucun acte de vaccination dans
+  la base : « vaccin » ne trouve rien, et le message reste « Rien dans l'outil pour « vaccin » ». Ordre : situations,
+  actes, questions, puis en dernier les lignes du tableau : la page ne descend au tableau (2 400 px) que si le médecin
+  choisit une ligne. Les actes du 14 décembre (bouchon, cérumen, canal carpien, attelle, panaris, MMS, surdité) se
+  trouvent (essai).
+- **R5, « Patient suivant »** : la page va au haut de « Le patient » (sous l'en-tête), qui prend le focus, avant
+  l'affichage ; plus de saut de 798 px vers le haut avec le focus resté en bas. Second patient semblable (SAS, autre
+  médecin traitant, ECG) : 2 248 px de défilement au téléphone avant, 1 072 après ; 958 et 979 à l'ordinateur : l'adresse
+  (SAS), remise à zéro, est dans « La consultation », juste au-dessus de « Le patient » ; à décider si « Patient
+  suivant » doit plutôt amener à la première question remise à zéro (l'adresse).
+- **R6, les libellés longs** (fiches, voir « Contenu modifié » plus bas) : la garde, la relation, l'adresse, le parcours
+  de la téléconsultation, le motif de l'hospitalisation. Le libellé entier reste dans la base : pour une option, son
+  nouveau champ `precision` (assembleur : texte, mots interdits), affiché sous les choix quand elle est cochée, comme
+  pour le lieu ; pour une question, son `aide` (« En entier : … »).
+- **R7, la colonne collée de l'ordinateur** : sous la dernière fiche, `calc(50vh - 120px)` d'air ; le titre du résultat
+  reste à 120 px, sous l'en-tête (70 px), à 1 280 × 800 comme à 1 440 × 900 (scénarios 2, 3, 5, 6 ; avant : titre à
+  −90 px au scénario 6, à 66 et 16 px au scénario 2).
+- **R8, les situations** : après un appui (situation, acte cherché, cas fréquent), la PREMIÈRE question à répondre dans
+  l'ordre de la page : celle de la situation, sinon, à partir de l'âge, une question sans réponse que les règles de
+  base et d'ajout de ses codes demandent, ou une sous-question de ses actes encore « à préciser » ; « Sorti de
+  l'hôpital » amène à l'âge (puis la relation, le motif, le délai, plus bas), plus au délai 1 450 px sous l'âge. « SAS
+  ou le 15 » et « 80 ans et plus » amènent à leur question, focus sur elle : leur réponse est l'appui suivant, sans
+  jamais être donnée. À partir de 960 px, une rangée : trois situations et « Voir les 12 situations »
+  (`cotations_situations_voir`), 140 px rendus au formulaire (le premier contrôle de « La consultation » à 633 px au
+  lieu de 760) ; au téléphone, le pli.
+- **R9** : sur la page du frottis, « Frottis de dépistage… ? » n'est plus répondu « Non » d'office (voir « Base »
+  plus bas) ; « Une réponse à corriger » ne s'affiche plus quand il ne manque qu'une précision (les règles
+  `hors-champ-*-a-preciser` : « À compléter », la précision seule ; `presentation.ts`, classe `precision`) ; la tranche
+  du rendez-vous prévention répond à l'âge (« de 18 à 25 ans » → « de 16 à 25 ans », les trois autres → « de 26 à 79
+  ans », `avecLesReponsesDonnees`), et après le rendez-vous l'îlot amène à la tranche, pas à l'âge : l'âge n'est demandé
+  qu'une fois.
+- **R10, « Mes cas fréquents »** (décision du propriétaire du 14 décembre 2026) : `CasFrequents.tsx`, clé
+  `hippodoc.cotations.cas` de `localStorage`, sur l'appareil seulement. Les cinq derniers cas distincts : les actes
+  cochés et le lieu, jamais l'âge, la relation, la garde, l'adresse, le secteur, un montant ni une date (`casDe`,
+  `lireLesCas`, essais). Gardés à « Copier » et à « Patient suivant » (la liste affichée ne change qu'au patient suivant
+  ou au chargement : rien ne bouge sous les yeux), en pastilles d'un appui en tête de l'assistant, qui pré-remplissent
+  ces réponses comme une situation, jamais plus ; « Effacer » et « gardés sur cet appareil seulement » visibles.
+  Mesure : `cotations_cas_frequent` ({ index } seulement) et `cotations_cas_frequents_effaces` (rien) ; les pastilles
+  `ph-no-capture`. Rien au rendu du build : `SCRIPT_DU_LIEN` pose `data-co-cas` sur `<html>` quand la clé existe, et la
+  feuille réserve 72 px (une rangée qui défile de côté) avant le premier affichage : CLS 0 mesuré avec quatre cas.
+- **Mesure, nouveaux noms** (aucun ancien `data-ph` renommé ni réutilisé) : `cotations_contexte_modifier`,
+  `cotations_suggestion_jour`, `cotations_suggestion_heure`, `cotations_situations_voir`, `cotations_cas_frequent`,
+  `cotations_cas_frequents_effacer` ; le secteur garde `cotations_secteur`. Aucun âge, aucune relation, aucun montant,
+  aucun texte tapé dans un événement.
+
+**Base (passée par la chaîne : fiches, assembleur, cas de chemin, oracle).**
+
+- `frottisDepistage` devient un choix « à préciser / oui / non », défaut « à préciser » (comme `avisDemandeMt`) : tant
+  que le médecin n'a pas répondu, la ligne reste celle de « non » (seul l'acte le plus élevé : la règle
+  `exclusion-g-jkhd001` lit `dans [a-preciser, non]` ; un défaut n'ajoute jamais d'argent), et une règle nouvelle,
+  `verification-frottis-depistage-a-preciser`, dit en « À vérifier » : « Précise si le frottis est fait dans le cadre du
+  dépistage du cancer du col utérin selon les recommandations de la HAS : il se cumule alors à 100 % avec la
+  consultation (CCAM, livre III, article III-3, A, 5). D'ici là, l'outil ne l'ajoute pas. » (relevé
+  `ameli-ccam-livres-1-3-p-20-art-iii-3-a-5`). Les cas qui répondaient `true` / `false` répondent `"oui"` / `"non"`
+  (neuf, dont les deux validés, `i2-frottis-depistage-s1` et `i3-frottis-hors-depistage` : même réponse, même attendu,
+  la feuille de validation les affichait déjà « oui » et « non ») ; un cas d'école nouveau,
+  `i3b-frottis-depistage-a-preciser` (non courant). Les liens déjà partagés (`frottisDepistage=oui`) se relisent à
+  l'identique.
+- **Cas de chemin** : un retiré (`n-exclusion-g-jkhd001`, désormais exercé par les cas d'école). **Oracle** : 2 581
+  empreintes changent (les libellés et options rendus par `questionsUtiles`) ; trois résumés changent, tous du même jeu
+  tiré (`hasard:494`, aux trois dates) : il tirait `frottisDepistage: true`, il tire maintenant dans les trois options
+  de la question, et sort G au lieu de G + JKHD001. Aucune autre sortie ne change.
+
+**Contenu modifié (libellés de la base, à relire par le propriétaire).** Le libellé entier reste affiché sous les
+choix (option cochée) ou dans l'aide (question).
+
+| Question | Avant | Après |
+|---|---|---|
+| `garde` (question) | Tu interviens à la demande du médecin chargé de la régulation ou du centre d'appel de l'association de permanence des soins (tu es de garde, ou tu remplaces le médecin de garde indisponible) ? | Tu interviens à la demande de la régulation de la garde (permanence des soins) ? — aide : « En entier : tu interviens à la demande du médecin chargé… indisponible) ? » |
+| `relation`, `associe` | celui d'un associé (même cabinet ou maison de santé) | celui d'un associé |
+| `relation`, `autre-mt` | celui d'un autre médecin traitant (de passage) | celui d'un autre médecin traitant |
+| `relation`, `choisit` | il me choisit aujourd'hui comme médecin traitant (ou le médecin que je remplace) | il me choisit aujourd'hui comme médecin traitant |
+| `adresse`, `sas` | le SAS (service d'accès aux soins), pour une prise en charge sous 48 heures | le SAS, pour une prise en charge sous 48 heures |
+| `adresse`, `15` | le 15 (régulation médicale de l'aide médicale urgente) | le 15 |
+| `tcParcours` (question) | Le patient t'est-il orienté par son médecin traitant, ou relève-t-il d'une exception au parcours de soins, organisée dans un cadre territorial ? | Orienté par son médecin traitant, ou exception au parcours de soins ? — aide : « En entier : le patient t'est-il orienté… territorial ? » |
+| `tcParcours`, `exception` | exception organisée dans un cadre territorial (moins de 16 ans ; pas de médecin traitant désigné, ou médecin traitant pas disponible dans le délai compatible avec son état ; urgence ; établissement pour personnes âgées dépendantes ou pour adultes handicapés ; personne écrouée) | exception organisée dans un cadre territorial |
+| `hospitMotif`, `insuffisance-cardiaque` | insuffisant cardiaque polypathologique et polymédicamenté, hospitalisé en unité de court séjour pour un épisode de décompensation de sa pathologie (consultation en présence des aidants habituels) | insuffisant cardiaque, hospitalisé pour une décompensation |
+| `hospitMotif`, `severe` | patient polypathologique, présentant une altération de l'autonomie nécessitant un suivi médical rapproché spécifique et la coordination avec au moins un intervenant paramédical, après un séjour en court séjour ou en psychiatrie avec intervention chirurgicale, ou pendant lequel a été diagnostiquée une pathologie chronique grave ou la décompensation d'une pathologie chronique grave préexistante | polypathologique, autonomie altérée, après une chirurgie ou une pathologie chronique grave |
+| `frottisDepistage` | oui / non, défaut non | à préciser / oui / non, défaut à préciser (le libellé de la question ne change pas) |
+
+⚠️ À relire en priorité : les deux motifs d'hospitalisation, dont le libellé court résume des conditions (le texte entier
+s'affiche dès que l'option est cochée, et c'est lui qui fait foi) ; « la régulation de la garde » pour le médecin
+régulateur ou le centre d'appel de l'association.
+
+Textes nouveaux de l'îlot (hors base) : « Modifier » / « Fermer » ; les parties de la ligne (« Aujourd'hui », « Le
+13 décembre 2026 », « en semaine », « samedi matin », « samedi après-midi », « veille ou lendemain de férié », « dimanche
+ou férié », « 8 h-19 h », « 19 h-20 h », « 20 h-21 h », « 21 h-minuit », « minuit-6 h », « 6 h-8 h », « métropole »,
+« outre-mer », « Date à préciser ») ; les pastilles (« Dimanche ? », « Férié ? », « Samedi matin ? », « Samedi
+après-midi ? », « 19 h-20 h ? »…) ; « Ton secteur », « 1 ou OPTAM », « 2 sans OPTAM » ; « Secteur 2 sans OPTAM · tarif
+opposable », « Secteur 1, ou secteur 2 avec OPTAM » ; « Voir les 12 situations », « Moins de situations » ; « Mes cas
+fréquents · gardés sur cet appareil seulement », « Effacer » ; les noms des questions dans la recherche
+(`MOTS_DES_QUESTIONS`) et « … : réponds d'abord à « … » », « … : la question paraît seulement quand elle change la
+cotation. »
+
+**Avant / après** (Playwright et Chromium, build local du commit `71d1c64` contre celui de la branche ; même harnais,
+`js2/scen.js` du scratchpad ; téléphone : iPhone 13, 390 × 844, tactile ; ordinateur : 1 280 × 800 ; « mots » : les
+mots visibles du `<main>` au-dessus du premier contrôle touché ; « total » : le total à l'écran à la fin, ou la barre
+qui le donne).
+
+| Scénario | Téléphone avant | Téléphone après | Ordinateur avant | Ordinateur après |
+|---|---|---|---|---|
+| 1 adulte, cabinet | 0 appui ; barre | 0 ; barre | 0 ; total | 0 ; total |
+| 1b « le mien » | 1 appui, 1 404 px, 173 mots | 1, 888 px, 103 mots | 1, 1 360 px | 1, 796 px |
+| 2 85 ans, hospitalisation, direct | 6 + 6 touches, 2 764 px, 160 mots ; **ni total ni barre** | 6 + 6, 1 989 px, 90 mots ; barre « GL1 60,00 € » | 6 + 6, 2 396 px | 6 + 6, 1 741 px |
+| 2 par « Sorti de l'hôpital » | 6, **5 389 px** ; ni total ni barre | 6, 2 525 px ; barre | 5, 3 918 px | 5, 1 583 px |
+| 3 dimanche, garde, visite (horloge un lundi) | 4, 2 342 px | 5 (« Modifier »), 1 942 px | 4, 1 444 px | 5, 1 361 px |
+| 3 le même, un dimanche à 11 h (horloge) | 4, 2 342 px | 4 (pastille « Dimanche ? »), 1 253 px | 4, 1 444 px | 4, 737 px |
+| 4 SAS, 19 h 30 (horloge un lundi matin) | 3, 1 534 px, 74 mots | 4 (« Modifier »), 1 737 px, 20 mots | 3, 1 464 px | 4, 1 554 px |
+| 4 le même, à 19 h 30 (horloge) | 3, 1 534 px | 3 (pastille « 19 h-20 h ? »), 1 049 px | 3, 1 464 px | 3, 930 px |
+| 5 suture et ECG | 4, 2 740 px, 224 mots | 4, 2 199 px, 140 mots | 4, 2 463 px | 4, 1 899 px |
+| 6 enfant de 4 ans | 3, 2 353 px, 141 mots | 3, 1 811 px, 71 mots | 3, 2 134 px ; **titre sous l'en-tête** | 3, 1 570 px ; total à l'écran |
+| 7 téléconsultation | 2, 1 404 px | 2, 888 px | 2, 1 360 px | 2, 796 px |
+| 8 bilan prévention (« Un autre acte ») | 3 + 10, 2 436 px, 238 mots ; **ni total ni barre** | 3 + 10, 1 894 px, 154 mots ; barre « RDV 30,00 € » | 3 + 10, 1 868 px | 3 + 10, 1 304 px |
+| 8 par la recherche rapide | 3 + 10, 2 322 px ; ni total ni barre | 3 + 10, 1 780 px ; barre | 3 + 10, 2 066 px | 3 + 10, 1 502 px |
+| « Adressé par le SAS ou le 15 », puis « le SAS » | 3 (le pli), 1 622 px | 3 (le pli), 1 128 px | 2, 969 px | 2, 420 px |
+| « 80 ans et plus », puis « 81 ans et plus » | 3 (le pli), 1 911 px | 3 (le pli), 1 410 px | 2, 1 213 px | 2, 664 px |
+| « ecg » dans la recherche rapide | rien trouvé | 2 + 3, le résultat amené (G + DEQP003) | rien trouvé | 2 + 3, 258 px |
+| Patient suivant semblable | 4, 2 248 px (saut de −798 px, focus en bas) | 4, 1 072 px (focus sur « Le patient ») | 4, 958 px | 4, 979 px |
+| Page de l'ECG (85 ans, le mien, S1) | 4, 5 444 px | 4, 4 674 px | 4, 3 971 px | 4, 3 220 px |
+| Page du frottis | « Non » coché d'office, « Ne pas ajouter JKHD001 » | rien de coché, « Précise si le frottis est fait dans le cadre du dépistage… » | idem | idem |
+
+Le contexte replié coûte un appui (« Modifier ») quand le jour ou l'heure diffèrent de ceux que l'horloge suggère
+(scénarios 3 et 4 rejoués un lundi matin) ; à l'heure où la consultation a lieu, la pastille de l'horloge rend cet
+appui, et le défilement baisse de moitié.
+
+**Contrôles.** `npm run test:cotations` (483 essais), `npm run test:cotations:lourd` (20 tranches, aucune faute),
+`assembler.mjs` (base valide, chaque règle exercée), `npm run build` (124 pages) et `verify-site.mjs`, sans la variable et
+avec `COTATIONS_APERCU=1` : tout passe. Loupe des espacements (celle du § 9.iv, plus la ligne du contexte, son panneau
+ouvert et « Mes cas fréquents », de 320 à 1 440 px) : 0 défaut avant, 0 après, dans Chromium ; WebKitGTK (moteur de
+Safari) : 0 défaut de 320 à 1 440 px, et la colonne collée sous l'en-tête jamais (titre à 120 px à 1 280 et 1 440 px de
+large). Elle a trouvé, en route : la pastille de l'heure sur « Modifier » à 320 px (deux pastilles et le bouton sur une
+rangée ; « Modifier » est passé sur la rangée de la date) ; le texte masqué d'« Effacer » qui sortait de la rangée qui
+défile et élargissait la page ; 3 px au lieu de 4 entre « Ta cotation » et le secteur dans WebKit. CLS : 0 de 320 à
+1 440 px (dix largeurs), sur le moyeu et la page de l'ECG, avec et sans cas fréquents gardés. Lighthouse téléphone (build
+local servi en HTTP/1.1) : moyeu 96 à 99 après (97 à 100 avant ; FCP de 1,2 à 1,5-1,7 s en simulation, à revoir sur un
+aperçu Vercel), page de l'ECG 99 avant et après ; accessibilité, bonnes pratiques et SEO à 100. Îlot : 110,9 Ko en gzip
+(106,4 avant).
+
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
