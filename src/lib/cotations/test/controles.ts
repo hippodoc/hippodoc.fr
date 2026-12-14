@@ -59,10 +59,18 @@ const parmi = <T>(h: () => number, l: readonly T[]): T => l[Math.floor(h() * l.l
 const optionsDe = (base: Base, id: string): string[] => (base.questions.find((q) => q.id === id)?.options ?? []).map((o) => o.valeur);
 
 /** Les actes de la liste qui mènent à la CCAM. */
-const ACTES_CCAM = ['ecg', 'frottis', 'articulaire', 'diu', 'implant', 'suture', 'biopsie', 'spirometrie'];
+const ACTES_CCAM = ['ecg', 'frottis', 'articulaire', 'diu', 'implant', 'suture', 'biopsie', 'spirometrie', 'oreille', 'canal-carpien', 'test-evaluation', 'depistage-enfant', 'traumatologie', 'petit-geste'];
 const GESTES_ARTICULAIRES = ['MZHB002', 'NZHB002', 'MZJB001', 'NZJB001', 'MZLB001', 'NZLB001', 'LHLB001'];
 /** Les actes de la CCAM qui l'emportent sur G seule (carte I29 à I40, QZGA002, GLQP012 hors BPCO). */
-const GAGNE_G = ['QZJA017', 'QZJA015', 'QAJA013', 'QAJA005', 'QAJA002', 'QZJA016', 'QZJA012', 'QZJA001', 'QAJA004', 'QAJA006', 'QAJA012', 'QCJA001', 'QZGA002'];
+const GAGNE_G = [
+  'QZJA017', 'QZJA015', 'QAJA013', 'QAJA005', 'QAJA002', 'QZJA016', 'QZJA012', 'QZJA001', 'QAJA004', 'QAJA006', 'QAJA012', 'QCJA001', 'QZGA002',
+  // Les actes des plaquettes de MG France (14 décembre 2026) qui l'emportent sur G seule dans les deux grilles (CAGD002 : en secteur 1 seulement).
+  'AHLB006', 'ALQP003', 'ALQP006', 'CDRP002', 'MADP001', 'MEEP002', 'MFEP001', 'MZMP001', 'MGMP001', 'NFMP001', 'NFMP002', 'NGMP002', 'MJPA010', 'EGFA007', 'QAGA003',
+];
+/** Les actes des plaquettes de MG France qui portent le modificateur M (liste entre crochets de la CCAM) et l'emportent sur G seule. */
+const M_DU_CABINET = ['MADP001', 'MEEP002', 'MZMP001', 'NFMP001'];
+/** Les suppléments de la CCAM : une ligne à plein tarif, en sus de l'acte (CCAM, livre III, article III-3 B 1), pas un second acte. */
+const SUPPLEMENTS = ['YYYY490'];
 const CONSULTATIONS = ['G', 'VG', 'TCG', 'COE', 'COD', 'COB', 'GL1', 'GL2', 'GL3', 'IMT', 'MPH', 'CCP', 'VL', 'VSP', 'TE2', 'RQD'];
 const NUIT = ['20-21', '21-24', '0-6', '6-8'];
 const CR = ['CRN', 'CRM', 'CRD', 'CRS', 'VRN', 'VRM', 'VRD', 'VRS'];
@@ -224,7 +232,13 @@ function apparaitQuand(base: Base): Record<string, (e: Eff) => boolean> {
     distanceAller: (e) => e.memeAgglomeration === false,
     c2s: (e) => e.secteur === 's2' && a(e, 'apres-hospit'),
     plaieLongueur: (e) => a(e, 'suture') && ['superficielle-face', 'superficielle-ailleurs', 'profonde-face', 'profonde-ailleurs'].includes(e.plaie as string),
-    soinsUrgence: (e) => a(e, 'suture') || (a(e, 'implant') && e.implantGeste === 'ablation-changement' && (nuit(e) || e.jour === 'dimanche-ferie')),
+    soinsUrgence: (e) =>
+      a(e, 'suture') || (a(e, 'implant') && e.implantGeste === 'ablation-changement' && (nuit(e) || e.jour === 'dimanche-ferie')) ||
+      (a(e, 'traumatologie') && ['clavicule', 'epaule', 'contention-membre-superieur', 'contention-genou', 'contention-cheville'].includes(e.traumaGeste as string)) ||
+      (a(e, 'petit-geste') && e.petitGeste === 'tamponnement'),
+    oreilleGeste: (e) => a(e, 'oreille'), testEvaluation: (e) => a(e, 'test-evaluation'), depistageEnfant: (e) => a(e, 'depistage-enfant'),
+    traumaGeste: (e) => a(e, 'traumatologie'), petitGeste: (e) => a(e, 'petit-geste'),
+    ecgDomicile: (e) => e.lieu === 'domicile' && e.rangDomicile === 'premier' && a(e, 'ecg'),
     secteur: (e) => ACTES_CCAM.some((x) => a(e, x)) || ['80', '81-plus'].includes(e.age as string) || a(e, 'apres-hospit') || a(e, 'annonce'),
   };
 }
@@ -355,7 +369,7 @@ function lignesDesFamilles(base: Base, e: Eff, res: Resultat, faute: (sorte: str
   const ccam = c.filter((x) => CCAM.has(x));
   if (ccam.length > 0 && !CONSULTATIONS.some(has) && c.some((x) => MAJ_NGAP.has(x))) faute(`majoration NGAP sans consultation, sur un acte CCAM : ${ligne}`);
   if (has('G') && GAGNE_G.some(has)) faute(`G avec un acte qui l’emporte : ${ligne}`);
-  if (has('M') && (has('G') || has('DEQP003') || !GAGNE_G.slice(0, 12).some(has))) faute(`M hors de son contexte : ${ligne}`);
+  if (has('M') && (has('G') || has('DEQP003') || ![...GAGNE_G.slice(0, 12), ...M_DU_CABINET].some(has))) faute(`M hors de son contexte : ${ligne}`);
   if (has('M') && !(e.lieu === 'cabinet' && e.soinsUrgence === true && ['ouvre', 'samedi-matin'].includes(e.jour as string) && ['jour', '19-20'].includes(e.heure as string))) faute('M hors du cabinet en journée, ou sans urgence');
   if (ccam.length > 0 && e.lieu === 'teleconsultation') faute('acte CCAM en téléconsultation');
   if (has('JKGD004')) faute('JKGD004 sur la ligne');
@@ -375,7 +389,8 @@ function lignesDesFamilles(base: Base, e: Eff, res: Resultat, faute: (sorte: str
     faute(`« ? » à deux lectures de l’ECG sans acte à cumul propre : ${ligne}`);
   }
   if (res.aVerifier.some((v) => /garde régulée \(CRN, CRM, CRD\) ne nomment|le texte ne dit rien de la téléconsultation/.test(v.question))) faute('ancien « ? » de la téléconsultation régulée');
-  const actesCcam = ccam.filter((x) => x !== 'M');
+  const actesCcam = ccam.filter((x) => x !== 'M' && !SUPPLEMENTS.includes(x));
+  if (has('YYYY490') && !(has('DEQP003') && e.lieu === 'domicile' && e.rangDomicile === 'premier' && e.ecgDomicile === 'domicile')) faute(`YYYY490 hors de l’ECG chez le patient : ${ligne}`);
   if (actesCcam.length > 2) faute(`trois actes CCAM : ${ligne}`);
   if (actesCcam.length === 2) {
     const l = res.lignes.filter((x) => actesCcam.includes(x.code));
@@ -507,13 +522,16 @@ const CODES_DES_ACTES: Record<string, string[]> = {
   'teleexpertise-demandee': ['RQD'], ecg: ['DEQP003'], frottis: ['JKHD001'], articulaire: GESTES_ARTICULAIRES, diu: ['JKLD001', 'JKKD001', 'JKGD001', 'JKGD004'],
   implant: ['QZLA004', 'QZGA002'], suture: [...GAGNE_G.slice(0, 12), 'QZJA002'], biopsie: ['QZHA001'], spirometrie: ['GLQP012'],
   epg: ['EPG'], rdv: ['RDV'], 'avis-consultant': ['APC', 'APV'], cso: ['CSO'], cse: ['CSE'], ase: ['ASE'], cte: ['CTE'],
+  oreille: ['CAGD001', 'CAGD002'], 'canal-carpien': ['AHLB006'], 'test-evaluation': ['ALQP003', 'ALQP006'], 'depistage-enfant': ['CDRP002', 'BLQP010'],
+  traumatologie: ['MADP001', 'MEEP002', 'MFEP001', 'MZMP001', 'MGMP001', 'NFMP001', 'NFMP002', 'NGMP001', 'NGMP002'], 'petit-geste': ['MJPA010', 'EGFA007', 'QAGA003', 'GABD002'],
 };
 /** Les mots qui nomment chaque acte : au début d'un mot, sans la casse (« articul », pas « particulier »). */
 const MOTS_DES_ACTES: Record<string, string[]> = {
   'examen-enfant': ['examen obligatoire'], 'apres-hospit': ['séjour'], dossier: ['dossier'], 'visite-longue': ['visite longue'], annonce: ['pathologie annoncée'],
   ecg: ['ECG'], frottis: ['frottis'], articulaire: ['articul'], diu: ['stérilet'], implant: ['implant'], suture: ['plaie', 'suture'], biopsie: ['biopsie'],
   spirometrie: ['spirom'], epg: ['coparent'], rdv: ['rendez-vous prévention'], 'avis-consultant': ['avis ponctuel'], cso: ['obésité'], cse: ['autiste'],
-  ase: ['protection de l'], cte: ['repérage'],
+  ase: ['protection de l'], cte: ['repérage'], oreille: ['bouchon'], 'canal-carpien': ['canal carpien'], 'test-evaluation': ['test'],
+  'depistage-enfant': ['dépistage'], traumatologie: ['contention', 'attelle', 'réduction'], 'petit-geste': ['petit geste', 'panaris', 'tamponnement'],
 };
 const echapper = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 

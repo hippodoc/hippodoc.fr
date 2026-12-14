@@ -1,0 +1,1461 @@
+[
+  {
+    "id": "k1-cerumen",
+    "titre": "Bouchon de cérumen retiré au cabinet, en semaine, secteur 1 : la consultation seule",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "oreille"
+      ],
+      "oreilleGeste": "cerumen",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "CAGD001"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-annexe-24-p-30-cagd001",
+      "ameli-ccam-complete-l-3569",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k2-bouchon-epidermique-s1",
+    "titre": "Bouchon épidermique extrait au cabinet, secteur 1 : l’acte seul",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "oreille"
+      ],
+      "oreilleGeste": "epidermique",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "CAGD002",
+          "montant": 31.2
+        }
+      ],
+      "total": 31.2,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-30-cagd002",
+      "ameli-ccam-complete-l-3571",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k2-bouchon-epidermique-s2",
+    "titre": "Bouchon épidermique extrait au cabinet, secteur 2 : la consultation seule",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "oreille"
+      ],
+      "oreilleGeste": "epidermique",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "CAGD002"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-annexe-24-p-30-cagd002",
+      "ameli-ccam-complete-l-3571",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k3-oreille-a-preciser",
+    "titre": "Bouchon d’oreille sans préciser lequel : la consultation, et « précise »",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "oreille"
+      ],
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-complete-l-3569",
+      "ameli-ccam-complete-l-3571",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k4-canal-carpien",
+    "titre": "Infiltration du canal carpien au cabinet, secteur 2 : l’acte seul",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "canal-carpien"
+      ],
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "AHLB006",
+          "montant": 30.8
+        }
+      ],
+      "total": 30.8,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-13-ahlb006",
+      "ameli-ccam-complete-l-1477",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k5-test-depression",
+    "titre": "Test d’évaluation d’une dépression au cabinet, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "test-evaluation"
+      ],
+      "testEvaluation": "depression",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "ALQP003",
+          "montant": 69.12
+        }
+      ],
+      "total": 69.12,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-17-alqp003",
+      "ameli-ccam-complete-l-447",
+      "ameli-ccam-complete-l-448",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k5-test-cognitif-81-ans",
+    "titre": "Test d’évaluation d’un déficit cognitif chez un patient de 85 ans sans médecin traitant, secteur 1 : ni G ni MOP",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "test-evaluation"
+      ],
+      "testEvaluation": "cognitif",
+      "age": "81-plus",
+      "relation": "sans-mt",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "ALQP006",
+          "montant": 69.12
+        }
+      ],
+      "total": 69.12,
+      "nePasAjouter": [
+        "G",
+        "MOP"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-17-alqp006",
+      "ameli-ccam-complete-l-441",
+      "ameli-ccam-complete-l-442",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k6-test-a-preciser",
+    "titre": "Test d’évaluation sans préciser lequel : la consultation, et « précise »",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "test-evaluation"
+      ],
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-complete-l-447",
+      "ameli-ccam-complete-l-441",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k7-surdite-s1",
+    "titre": "Épreuves de dépistage de la surdité chez un enfant de 2 ans, secteur 1 : l’acte seul, sans G ni MEG",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "depistage-enfant"
+      ],
+      "depistageEnfant": "surdite",
+      "age": "0-5",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "CDRP002",
+          "montant": 50.4
+        }
+      ],
+      "total": 50.4,
+      "nePasAjouter": [
+        "G",
+        "MEG"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-33-cdrp002",
+      "ameli-ccam-complete-l-3484",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k7-surdite-s2",
+    "titre": "Le même dépistage de la surdité, secteur 2",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "depistage-enfant"
+      ],
+      "depistageEnfant": "surdite",
+      "age": "0-5",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "CDRP002",
+          "montant": 41.33
+        }
+      ],
+      "total": 41.33,
+      "nePasAjouter": [
+        "G",
+        "MEG"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-33-cdrp002",
+      "ameli-ccam-complete-l-3484",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k8-surdite-7-ans",
+    "titre": "Dépistage de la surdité chez un enfant de 7 ans : avant 3 ans seulement, la consultation",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "depistage-enfant"
+      ],
+      "depistageEnfant": "surdite",
+      "age": "6-15",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "CDRP002"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-complete-l-3484",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k9-vision",
+    "titre": "Examen de la vision binoculaire chez un enfant de 4 ans : la consultation l’emporte",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "depistage-enfant"
+      ],
+      "depistageEnfant": "vision",
+      "age": "0-5",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MEG",
+          "montant": 5
+        }
+      ],
+      "total": 35,
+      "nePasAjouter": [
+        "BLQP010"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-annexe-24-p-29-blqp010",
+      "ameli-ccam-complete-l-2030",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g",
+      "ameli-ngap-p-31-art-14-7"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k10-surdite-et-vision",
+    "titre": "Dépistage de la surdité et examen de la vision binoculaire chez un enfant de 2 ans et demi, secteur 1 : CDRP002, la vision en « À vérifier »",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "depistage-enfant"
+      ],
+      "depistageEnfant": "les-deux",
+      "age": "0-5",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "CDRP002",
+          "montant": 50.4
+        }
+      ],
+      "total": 50.4,
+      "nePasAjouter": [
+        "G",
+        "MEG",
+        "BLQP010"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-annexe-24-p-33-cdrp002",
+      "ameli-ccam-complete-l-3484",
+      "ameli-ccam-annexe-24-p-29-blqp010",
+      "ameli-ccam-complete-l-2030",
+      "mgfrance-plaquette-metropole-2026-p-11-cdrp002-blqp010"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k11-clavicule",
+    "titre": "Contention d’une fracture de la clavicule au cabinet, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "clavicule",
+      "soinsUrgence": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MADP001",
+          "montant": 41.8
+        }
+      ],
+      "total": 41.8,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-194-madp001",
+      "ameli-ccam-complete-l-22768",
+      "ameli-ccam-complete-l-22770",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k12-clavicule-urgence",
+    "titre": "Contention d’une fracture de la clavicule en urgence au cabinet, un lundi à 11 h : l’acte et M",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "clavicule",
+      "soinsUrgence": true,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MADP001",
+          "montant": 41.8
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 68.68,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+      "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+      "ameli-ccam-complete-l-30783",
+      "ameli-ccam-annexe-24-p-194-madp001",
+      "ameli-ccam-complete-l-22768",
+      "ameli-ccam-complete-l-22769",
+      "ameli-ccam-complete-l-22770"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k13-epaule-urgence-s2",
+    "titre": "Réduction d’une luxation de l’épaule en urgence au cabinet, secteur 2 : l’acte et M",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "epaule",
+      "soinsUrgence": true,
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MEEP002",
+          "montant": 37.17
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 64.05,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+      "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+      "ameli-ccam-complete-l-30783",
+      "ameli-ccam-annexe-24-p-200-meep002",
+      "ameli-ccam-complete-l-23363",
+      "ameli-ccam-complete-l-23364"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k14-pronation-enfant",
+    "titre": "Réduction d’une pronation douloureuse chez un enfant de 3 ans : l’acte, sans G ni MEG",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "pronation",
+      "age": "0-5",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MFEP001",
+          "montant": 31.35
+        }
+      ],
+      "total": 31.35,
+      "nePasAjouter": [
+        "G",
+        "MEG"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-202-mfep001",
+      "ameli-ccam-complete-l-23548",
+      "ameli-ccam-complete-l-23549",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k15-pronation-adulte",
+    "titre": "Réduction d’une pronation douloureuse déclarée pour un adulte de 40 ans : réservée à l’enfant, la consultation",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "pronation",
+      "age": "26-79",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "MFEP001"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-complete-l-23549",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k16-pronation-20-ans",
+    "titre": "Réduction d’une pronation douloureuse à 20 ans : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "pronation",
+      "age": "16-25",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-complete-l-23549"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k17-attelle-poignet-s2",
+    "titre": "Attelle du poignet au cabinet, secteur 2",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "attelle-poignet",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MGMP001",
+          "montant": 35.98
+        }
+      ],
+      "total": 35.98,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-204-mgmp001",
+      "ameli-ccam-complete-l-24356",
+      "ameli-ccam-complete-l-24357",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k18-attelle-genou-s1",
+    "titre": "Attelle du genou au cabinet, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "attelle-genou",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "NFMP002",
+          "montant": 49.7
+        }
+      ],
+      "total": 49.7,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-225-nfmp002",
+      "ameli-ccam-complete-l-26613",
+      "ameli-ccam-complete-l-26614",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k19-genou-urgence",
+    "titre": "Contention souple du genou en urgence au cabinet, un samedi à 10 h : l’acte et M",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-07",
+      "lieu": "cabinet",
+      "jour": "samedi-matin",
+      "heure": "jour",
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "contention-genou",
+      "soinsUrgence": true,
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "NFMP001",
+          "montant": 41.8
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 68.68,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+      "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+      "ameli-ccam-complete-l-30783",
+      "ameli-ccam-annexe-24-p-225-nfmp001",
+      "ameli-ccam-complete-l-26595",
+      "ameli-ccam-complete-l-26596"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k20-cheville",
+    "titre": "Contention souple de la cheville au cabinet : la consultation l’emporte",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "contention-cheville",
+      "soinsUrgence": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "NGMP001"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-annexe-24-p-227-ngmp001",
+      "ameli-ccam-complete-l-26597",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k21-cheville-urgence",
+    "titre": "Contention souple de la cheville en urgence au cabinet : deux lectures, non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "contention-cheville",
+      "soinsUrgence": true,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-livres-1-3-p-12-art-i-9",
+      "ameli-ccam-complete-l-26597",
+      "ameli-ccam-complete-l-26598",
+      "ameli-ngap-p-15-art-11-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k22-membre-superieur",
+    "titre": "Contention souple du coude au cabinet, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "contention-membre-superieur",
+      "soinsUrgence": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MZMP001",
+          "montant": 31.35
+        }
+      ],
+      "total": 31.35,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-211-mzmp001",
+      "ameli-ccam-complete-l-24343",
+      "ameli-ccam-complete-l-24344",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k23-attelle-cheville-s2",
+    "titre": "Attelle de la cheville au cabinet, secteur 2",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "attelle-cheville",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "NGMP002",
+          "montant": 33.54
+        }
+      ],
+      "total": 33.54,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-227-ngmp002",
+      "ameli-ccam-complete-l-26615",
+      "ameli-ccam-complete-l-26616",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k24-traumatologie-a-preciser",
+    "titre": "Contention ou attelle sans préciser le geste : la consultation, et « précise »",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "traumatologie"
+      ],
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-complete-l-22768",
+      "ameli-ccam-complete-l-24343",
+      "ameli-ccam-complete-l-26597",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k25-panaris",
+    "titre": "Incision d’un panaris superficiel au cabinet, secteur 1",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "petit-geste"
+      ],
+      "petitGeste": "panaris",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MJPA010",
+          "montant": 39.91
+        }
+      ],
+      "total": 39.91,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-209-mjpa010",
+      "ameli-ccam-complete-l-24175",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k26-thrombose",
+    "titre": "Excision d’une thrombose hémorroïdaire au cabinet, secteur 2",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "petit-geste"
+      ],
+      "petitGeste": "thrombose",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "EGFA007",
+          "montant": 62.7
+        }
+      ],
+      "total": 62.7,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-69-egfa007",
+      "ameli-ccam-complete-l-8093",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k27-corps-etranger-s2",
+    "titre": "Ablation d’un corps étranger superficiel de la main, secteur 2",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "petit-geste"
+      ],
+      "petitGeste": "corps-etranger",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QAGA003",
+          "montant": 41.88
+        }
+      ],
+      "total": 41.88,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-237-qaga003",
+      "ameli-ccam-complete-l-27519",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k28-tamponnement",
+    "titre": "Tamponnement nasal antérieur au cabinet : la consultation l’emporte",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "petit-geste"
+      ],
+      "petitGeste": "tamponnement",
+      "soinsUrgence": false,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "GABD002"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-annexe-24-p-80-gabd002",
+      "ameli-ccam-complete-l-10348",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k29-tamponnement-urgence",
+    "titre": "Tamponnement nasal antérieur en urgence au cabinet : deux lectures, non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "petit-geste"
+      ],
+      "petitGeste": "tamponnement",
+      "soinsUrgence": true,
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-livres-1-3-p-12-art-i-9",
+      "ameli-ccam-complete-l-10348",
+      "ameli-ccam-complete-l-10349",
+      "ameli-ngap-p-15-art-11-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k30-genou-20h",
+    "titre": "Contention souple du genou à 20 h 30 un jour de semaine : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "20-21",
+      "garde": false,
+      "urgence": false,
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "contention-genou",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-16-art-iii-2-p"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k31-oreille-domicile",
+    "titre": "Bouchon épidermique retiré à domicile : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "jour": "ouvre",
+      "heure": "jour",
+      "rangDomicile": "premier",
+      "justifiee": false,
+      "actes": [
+        "oreille"
+      ],
+      "oreilleGeste": "epidermique",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-18-art-13-a-visite",
+      "ameli-ngap-p-19-art-13-c"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k32-test-et-ecg",
+    "titre": "Test d’évaluation d’une dépression et ECG dans la même séance : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "actes": [
+        "test-evaluation",
+        "ecg"
+      ],
+      "testEvaluation": "depression",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+      "ameli-ngap-p-15-art-11-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k33-canal-carpien-sas",
+    "titre": "Infiltration du canal carpien pour un patient adressé par le SAS : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "sas",
+      "relation": "sans-mt",
+      "actes": [
+        "canal-carpien"
+      ],
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-26-art-14-1-3",
+      "ameli-ngap-p-15-art-11-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k34-clavicule-mcu",
+    "titre": "Contention de la clavicule, patient sans médecin traitant adressé dans les 4 jours ouvrés (MCU), secteur 2 : non couvert",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "sans-mt",
+      "sollicite4j": true,
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "clavicule",
+      "soinsUrgence": false,
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-27-28-art-14-1-6",
+      "ameli-ngap-p-15-art-11-a"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "k35-test-mcu",
+    "titre": "Test d’évaluation d’un déficit cognitif, patient d’un autre médecin traitant adressé dans les 4 jours ouvrés (MCU), secteur 1 : l’acte seul",
+    "courant": false,
+    "negatif": false,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "relation": "autre-mt",
+      "adresseParMt": false,
+      "sollicite4j": true,
+      "actes": [
+        "test-evaluation"
+      ],
+      "testEvaluation": "cognitif",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "ALQP006",
+          "montant": 69.12
+        }
+      ],
+      "total": 69.12,
+      "nePasAjouter": [
+        "G",
+        "MCU"
+      ],
+      "aVerifier": 2
+    },
+    "sources": [
+      "ameli-ccam-annexe-24-p-17-alqp006",
+      "ameli-ccam-complete-l-441",
+      "ameli-ngap-p-27-28-art-14-1-6",
+      "ameli-ngap-p-15-art-11-a",
+      "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+      "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+    ],
+    "valideParMedecin": null
+  }
+]

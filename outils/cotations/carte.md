@@ -41,6 +41,7 @@ calcule ; aucun total n'est un chiffre du texte, sauf mention).
 | **VLV** | `ameli-facturation-visites-longues-vsp.pdf` | 3 | « Facturation : 22 décembre 2024 » |
 | **V85** | `ameli-ccam-v85-2026-12-15.xls` : « CNAM - CCAM version 85 applicable 15/12/2026 » (« CCAM à imprimer », Excel, feuille « CCAM ») | 2 | version 85, applicable le 15/12/2026 |
 | **TAR** | `ameli-tarifs-conventionnels-mg-2026-12-03.pdf` : page « Tarifs conventionnels des médecins généralistes et spécialistes » d'ameli, enregistrée en PDF par le propriétaire le 7 décembre 2026 | 3 | « 03 décembre 2026 » ; tableau « Actes/consultations » (p. 1-12, sans titre d'unité) et tableau « Majorations/indemnités », « Tarifs en euros au 1er janvier 2026 » (p. 13-24) ; colonne « Métropole » |
+| **MGF** | `mgfrance-plaquette-metropole-2026.pdf` : « Cotation pratique du spécialiste en médecine générale », MG France, France métropolitaine, secteur 1 (plaquette DROM à côté, hors périmètre) ; recoupement seulement | 4 | « au 1er janvier 2026 » |
 | **Relevé …** | un relevé déjà fait du Journal officiel (`releves/jo-*.json`, tâche 1) | 1 | — |
 
 - « p. » : le rang de la page dans le fichier PDF. Pour la NGAP, c'est aussi le numéro imprimé en
@@ -978,6 +979,59 @@ pourquoi.
   la ligne de l'acte ; rien dans la `saisie` de l'acte (le code de l'acte est le même avec ou sans M).
 - **JKGD004** : un code sans tarif (`"tarifs": []`), que l'assembleur n'admet qu'en « Ne pas ajouter »
   (M9).
+
+### K. Actes du cabinet d'après les plaquettes de MG France (14 décembre 2026)
+
+Vingt actes de la CCAM que la plaquette de MG France (MGF, rang 4) cote et que la base n'avait pas, écrits d'après la V85
+(libellé, tarifs S1 et S2), datés par l'A24 (colonne « au 01/07/25 », P16) ; fiche `actes-du-cabinet.json`, cas
+`k-actes-du-cabinet.json`. Aucun n'est dans les dérogations de cumul (LAP p. 20-22, points 1 à 13) : avec la consultation,
+« Seul l'acte dont les honoraires sont les plus élevés est noté » (NGAP p. 15), l'acte comparé à G seule (P27, tranché pour
+les majorations « en sus » : MEG, MOP, MCG ; par analogie pour MCU : non couvert quand l'acte vaut moins que G + MCU,
+45,00 €).
+
+**Contexte couvert** : au cabinet ; jour ouvré ou samedi matin, de 8 h à 20 h (le contexte du modificateur M) ; adressé par
+personne (`adresse` = `non`) ; aucun autre acte coché. Ailleurs, non couvert : à domicile (l'ID ou les IK, NGAP art. 13),
+en téléconsultation ou sans le patient, la nuit, le samedi après midi, un jour de pont, le dimanche ou un jour férié
+(majorations de la consultation et modificateurs F, P, S, U), adressé par le SAS ou le 15 (SNP, MRT, SHE), avec un autre
+acte (paires non écrites ; avec l'ECG ou un autre acte technique, l'association de la CCAM).
+
+| n° | Situation | Cotation attendue | ⊘ et ? | Sources |
+|---|---|---|---|---|
+| K1 | `oreille`, `cerumen` | **G = 30,00 €** | ⊘ CAGD001 (20,00 € / 17,65 €) | V85 l. 3569 ; A24 p. 30 ; NGAP p. 15 |
+| K2 | `oreille`, `epidermique` | **CAGD002 = 31,20 €** en S1 ; **G = 30,00 €** en S2 | ⊘ G en S1 ; ⊘ CAGD002 (22,13 €) en S2 | V85 l. 3571 ; A24 p. 30 |
+| K3 | `canal-carpien` | **AHLB006 = 30,80 €** | ⊘ G et ses majorations | V85 l. 1477 ; A24 p. 13 |
+| K4 | `test-evaluation`, `depression` ou `cognitif` | **ALQP003** ou **ALQP006 = 69,12 €** | ⊘ G ; ? « Selon les recommandations de la HAS en vigueur » (V85 l. 448, l. 442) ; MGF écrit « 1 fois/an » pour ALQP003 : aucun texte d'ameli ne le dit, non repris | V85 l. 447, l. 441 ; A24 p. 17 |
+| K5 | `depistage-enfant`, `surdite`, moins de 6 ans | **CDRP002 = 50,40 € / 41,33 €** | ⊘ G, MEG ; au-delà de 5 ans, ⊘ CDRP002 (« avant l'âge de 3 ans ») et G | V85 l. 3484 ; A24 p. 33 |
+| K6 | `depistage-enfant`, `vision` | **G = 30,00 €** (+ MEG) | ⊘ BLQP010 (26,02 €) | V85 l. 2030 ; A24 p. 29 |
+| K7 | `depistage-enfant`, `les-deux`, moins de 6 ans | **CDRP002 = 50,40 € / 41,33 €** | ⊘ G, MEG ; ⊘ BLQP010 « Non ajoutée : voir « À vérifier » » ; ? deux lectures (P13 bis) | LAP p. 22, p. 25 ; NGAP p. 15 ; MGF p. 11 |
+| K8 | `traumatologie` : `clavicule`, `epaule`, `contention-membre-superieur`, `contention-genou` | **MADP001 = 41,80 €**, **MEEP002 = 41,38 € / 37,17 €**, **MZMP001 = 31,35 €**, **NFMP001 = 41,80 €** ; en urgence (`soinsUrgence`), **+ M = 26,88 €** | ⊘ G ; ? immobilisation provisoire (MADP001, MZMP001) ; ? de M | V85 ; A24 p. 194, 200, 211, 225 ; LAP p. 17, p. 183 |
+| K9 | `traumatologie` : `attelle-poignet`, `attelle-genou`, `attelle-cheville` | **MGMP001 = 46,90 € / 35,98 €**, **NFMP002 = 49,70 € / 41,99 €**, **NGMP002 = 42,70 € / 33,54 €** (pas de M dans leur liste) | ⊘ G ; ? « l'immobilisation provisoire préalable à un traitement sanglant ne peut pas être facturée » | V85 ; A24 p. 204, 225, 227 |
+| K10 | `traumatologie`, `pronation` | de 0 à 15 ans : **MFEP001 = 31,35 €** ; 16 à 25 ans : non couvert ; 26 ans et plus : **G**, ⊘ MFEP001 (« Indication : pronation douloureuse chez l'enfant ») | ⊘ G, MEG | V85 l. 23548-23549 ; A24 p. 202 |
+| K11 | `traumatologie`, `contention-cheville` ; `petit-geste`, `tamponnement` | **G = 30,00 €** | ⊘ NGMP001 (20,90 €), GABD002 (28,80 € / 24,77 €) ; en urgence : non couvert, comme I42 (deux lectures du M) | V85 ; A24 p. 227, p. 80 |
+| K12 | `petit-geste` : `panaris`, `thrombose`, `corps-etranger` | **MJPA010 = 39,91 € / 31,93 €**, **EGFA007 = 62,70 €**, **QAGA003 = 49,51 € / 41,88 €** | ⊘ G | V85 ; A24 p. 209, 69, 237 |
+| K13 | une question de geste à `a-preciser` | **G = 30,00 €** | ? Précise | M5 |
+| K14 | MCU (`sollicite4j`), acte de plus de 45,00 € (ALQP003, ALQP006, EGFA007 ; CDRP002, MGMP001, NFMP002, QAGA003 en S1) | l'acte seul | ⊘ G, MCU ; ? P27 de la MCU | NGAP p. 27-28 |
+| K15 | MCU, acte de 30,00 € à 45,00 € | **non couvert** (P27) | — | NGAP p. 27-28 |
+
+**P13 bis (deux lectures) : CDRP002 et BLQP010 dans la même séance.** MGF : « Cumul dépistage surdité et examen vision en
+cotant à la consultation des 2 ans ½ | CDRP002 + ½ BLQP010 | 50,40 + 26,02/2 = 63,41 ». Aucune des deux épreuves n'a de
+dérogation de cumul : la consultation ne s'y ajoute dans aucune lecture. Lecture A, l'association de deux actes (« L'association
+de deux actes au plus […] peut être tarifée », LAP p. 22 ; codes 1 et 2, LAP p. 25) : CDRP002 à 100 % et BLQP010 à 50 %
+(13,01 €). Lecture B, l'article 11 A lu à la lettre (« Seul l'acte dont les honoraires sont les plus élevés est noté », NGAP
+p. 15) : CDRP002 seul. M12 : la ligne porte CDRP002 ; BLQP010 « Non ajoutée ». La lecture A est celle de MG France ; P13 (le
+contrôleur) tient le texte pour muet sur deux actes de la CCAM avec la consultation : à trancher par le propriétaire.
+
+**YYYY490, le supplément de l'ECG à domicile** (correction de B13) : « Supplément pour électrocardiographie réalisée au
+domicile du patient » (V85 l. 30612, 9,60 €, A24 p. 253), « Facturation : en dehors de tout établissement de soins »
+(l. 30613) ; « Les suppléments peuvent être codés et tarifés en sus et à taux plein » (LAP p. 22). Avec l'ECG à domicile
+(premier patient), sur la question `ecgDomicile` : chez le patient, **VG + MD + DEQP003 + YYYY490 = 64,37 € (S1)** (MGF p. 8
+écrit le même total) ; dans un établissement pour personnes âgées, deux lectures (un EHPAD est-il un établissement de soins ?) :
+YYYY490 « Non ajoutée » et « ? » ; à préciser (le défaut) : rien de plus, « ? Précise ». Avec VL ou VSP, l'ECG n'est pas noté
+(B22) : son supplément non plus.
+
+**I41 revu (14 décembre 2026)** : la plaie superficielle de la main reste non couverte (le modificateur R est un pourcentage,
++50 %, LAP p. 184, et le moteur ne porte que des montants écrits) ; la raison dit désormais le code selon la longueur
+(QZJA002, QZJA017 ou QZJA015) et que R s'y ajoute.
 
 ### J. Hors champ et non couvert
 

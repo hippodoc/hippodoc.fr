@@ -76613,6 +76613,98 @@
       "sources": [
         "ameli-ngap-p-78-79-art-18-b-non-cumul"
       ]
+    },
+    {
+      "id": "exclusion-deqp003-yyyy490-etablissement",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "ecgDomicile",
+            "egal": "etablissement"
+          }
+        ]
+      },
+      "garde": "DEQP003",
+      "retire": "YYYY490",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-30613"
+      ]
+    },
+    {
+      "id": "exclusion-vl-yyyy490",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          }
+        ]
+      },
+      "garde": "VL",
+      "retire": "YYYY490",
+      "raison": "ECG non noté : son supplément non plus",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-complete-l-30612"
+      ]
+    },
+    {
+      "id": "exclusion-vsp-yyyy490",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "ecg"
+          },
+          {
+            "q": "actes",
+            "contient": "soins-palliatifs"
+          }
+        ]
+      },
+      "garde": "VSP",
+      "retire": "YYYY490",
+      "raison": "ECG non noté : son supplément non plus",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a-3",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-complete-l-30612"
+      ]
     }
   ]
 }

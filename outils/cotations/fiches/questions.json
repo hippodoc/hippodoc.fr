@@ -513,6 +513,30 @@
         {
           "valeur": "cte",
           "libelle": "Repérage d'un trouble du neuro-développement ou de la relation précoce parents-enfant"
+        },
+        {
+          "valeur": "oreille",
+          "libelle": "Bouchon de l'oreille (cérumen ou bouchon épidermique)"
+        },
+        {
+          "valeur": "canal-carpien",
+          "libelle": "Infiltration du canal carpien"
+        },
+        {
+          "valeur": "test-evaluation",
+          "libelle": "Test d'évaluation d'une dépression ou d'un déficit cognitif"
+        },
+        {
+          "valeur": "depistage-enfant",
+          "libelle": "Dépistage de la surdité (avant 3 ans) ou examen de la vision binoculaire"
+        },
+        {
+          "valeur": "traumatologie",
+          "libelle": "Contention, attelle ou réduction (clavicule, épaule, coude, poignet, genou, cheville)"
+        },
+        {
+          "valeur": "petit-geste",
+          "libelle": "Panaris, thrombose hémorroïdaire, corps étranger de la peau, tamponnement nasal"
         }
       ],
       "defaut": [],
@@ -826,6 +850,175 @@
       ]
     },
     {
+      "id": "oreilleGeste",
+      "libelle": "Quel bouchon ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "cerumen",
+          "libelle": "bouchon de cérumen, ou corps étranger du conduit auditif"
+        },
+        {
+          "valeur": "epidermique",
+          "libelle": "bouchon épidermique"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ccam-complete-l-3569",
+        "ameli-ccam-complete-l-3571"
+      ]
+    },
+    {
+      "id": "testEvaluation",
+      "libelle": "Quel test ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "depression",
+          "libelle": "test d'évaluation d'une dépression"
+        },
+        {
+          "valeur": "cognitif",
+          "libelle": "test d'évaluation d'un déficit cognitif"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ccam-complete-l-447",
+        "ameli-ccam-complete-l-441"
+      ]
+    },
+    {
+      "id": "depistageEnfant",
+      "libelle": "Quel dépistage ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "surdite",
+          "libelle": "épreuves de dépistage de la surdité, enfant de moins de 3 ans"
+        },
+        {
+          "valeur": "vision",
+          "libelle": "examen de la vision binoculaire"
+        },
+        {
+          "valeur": "les-deux",
+          "libelle": "les deux, dans la même séance"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ccam-complete-l-3484",
+        "ameli-ccam-complete-l-2030"
+      ]
+    },
+    {
+      "id": "traumaGeste",
+      "libelle": "Quel geste ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "clavicule",
+          "libelle": "contention orthopédique d'une fracture de la clavicule"
+        },
+        {
+          "valeur": "epaule",
+          "libelle": "réduction orthopédique d'une luxation de l'épaule (scapulohumérale)"
+        },
+        {
+          "valeur": "pronation",
+          "libelle": "réduction d'une pronation douloureuse du coude (enfant)"
+        },
+        {
+          "valeur": "contention-membre-superieur",
+          "libelle": "contention souple d'une articulation du membre supérieur"
+        },
+        {
+          "valeur": "attelle-poignet",
+          "libelle": "attelle de posture ou de mobilisation du poignet et/ou de la main"
+        },
+        {
+          "valeur": "contention-genou",
+          "libelle": "contention souple du genou"
+        },
+        {
+          "valeur": "attelle-genou",
+          "libelle": "attelle de posture ou de mobilisation du genou"
+        },
+        {
+          "valeur": "contention-cheville",
+          "libelle": "contention souple de la cheville et/ou du pied, ou semelle plâtrée"
+        },
+        {
+          "valeur": "attelle-cheville",
+          "libelle": "attelle de posture ou de mobilisation de la cheville"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ccam-complete-l-22768",
+        "ameli-ccam-complete-l-23363",
+        "ameli-ccam-complete-l-23548",
+        "ameli-ccam-complete-l-24343",
+        "ameli-ccam-complete-l-24356",
+        "ameli-ccam-complete-l-26595",
+        "ameli-ccam-complete-l-26613",
+        "ameli-ccam-complete-l-26597",
+        "ameli-ccam-complete-l-26615"
+      ]
+    },
+    {
+      "id": "petitGeste",
+      "libelle": "Quel geste ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "panaris",
+          "libelle": "incision ou excision d'un panaris superficiel"
+        },
+        {
+          "valeur": "thrombose",
+          "libelle": "excision d'une thrombose hémorroïdaire"
+        },
+        {
+          "valeur": "corps-etranger",
+          "libelle": "ablation d'un corps étranger superficiel de la peau du visage ou des mains"
+        },
+        {
+          "valeur": "tamponnement",
+          "libelle": "tamponnement nasal antérieur"
+        }
+      ],
+      "defaut": "a-preciser",
+      "sources": [
+        "ameli-ccam-complete-l-24175",
+        "ameli-ccam-complete-l-8093",
+        "ameli-ccam-complete-l-27519",
+        "ameli-ccam-complete-l-10348"
+      ]
+    },
+    {
       "id": "soinsUrgence",
       "libelle": "Soins faits en urgence ?",
       "type": "oui-non",
@@ -844,6 +1037,31 @@
       "defaut": false,
       "sources": [
         "jo-decision-uncam-2024-10-29-art-5-iv-11"
+      ]
+    },
+    {
+      "id": "ecgDomicile",
+      "libelle": "Où as-tu fait l'électrocardiogramme ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "domicile",
+          "libelle": "chez le patient"
+        },
+        {
+          "valeur": "etablissement",
+          "libelle": "dans un établissement pour personnes âgées (EHPAD…)"
+        }
+      ],
+      "defaut": "a-preciser",
+      "aide": "Le supplément de l'ECG à domicile se facture « en dehors de tout établissement de soins » (CCAM).",
+      "sources": [
+        "ameli-ccam-complete-l-30612",
+        "ameli-ccam-complete-l-30613"
       ]
     },
     {

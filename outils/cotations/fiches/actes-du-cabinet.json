@@ -1,0 +1,6896 @@
+{
+  "codes": [
+    {
+      "code": "CAGD001",
+      "nomenclature": "CCAM",
+      "libelle": "Ablation unilatérale ou bilatérale de bouchon de cérumen ou de corps étranger du méat acoustique externe",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 20.0,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-30-cagd001",
+            "ameli-ccam-complete-l-3569"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 17.65,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-30-cagd001",
+            "ameli-ccam-complete-l-3569"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-3569"
+      ]
+    },
+    {
+      "code": "CAGD002",
+      "nomenclature": "CCAM",
+      "libelle": "Extraction unilatérale ou bilatérale de bouchon épidermique du méat acoustique externe",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 31.2,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-30-cagd002",
+            "ameli-ccam-complete-l-3571"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 22.13,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-30-cagd002",
+            "ameli-ccam-complete-l-3571"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-3571"
+      ]
+    },
+    {
+      "code": "AHLB006",
+      "nomenclature": "CCAM",
+      "libelle": "Infiltration thérapeutique du nerf médian dans le canal carpien",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 30.8,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-13-ahlb006",
+            "ameli-ccam-complete-l-1477"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 30.8,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-13-ahlb006",
+            "ameli-ccam-complete-l-1477"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-1477"
+      ]
+    },
+    {
+      "code": "ALQP003",
+      "nomenclature": "CCAM",
+      "libelle": "Test d'évaluation d'une dépression",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 69.12,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-17-alqp003",
+            "ameli-ccam-complete-l-447"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 69.12,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-17-alqp003",
+            "ameli-ccam-complete-l-447"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-447"
+      ]
+    },
+    {
+      "code": "ALQP006",
+      "nomenclature": "CCAM",
+      "libelle": "Test d'évaluation d'un déficit cognitif",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 69.12,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-17-alqp006",
+            "ameli-ccam-complete-l-441"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 69.12,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-17-alqp006",
+            "ameli-ccam-complete-l-441"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-441"
+      ]
+    },
+    {
+      "code": "CDRP002",
+      "nomenclature": "CCAM",
+      "libelle": "Épreuves de dépistage de surdité avant l'âge de 3 ans",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 50.4,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-33-cdrp002",
+            "ameli-ccam-complete-l-3484"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 41.33,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-33-cdrp002",
+            "ameli-ccam-complete-l-3484"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-3484"
+      ]
+    },
+    {
+      "code": "BLQP010",
+      "nomenclature": "CCAM",
+      "libelle": "Examen de la vision binoculaire",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 26.02,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-29-blqp010",
+            "ameli-ccam-complete-l-2030"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 26.02,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-29-blqp010",
+            "ameli-ccam-complete-l-2030"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-2030"
+      ]
+    },
+    {
+      "code": "MADP001",
+      "nomenclature": "CCAM",
+      "libelle": "Contention orthopédique unilatérale ou bilatérale de fracture de la clavicule",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 41.8,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-194-madp001",
+            "ameli-ccam-complete-l-22768"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 41.8,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-194-madp001",
+            "ameli-ccam-complete-l-22768"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-22768"
+      ]
+    },
+    {
+      "code": "MEEP002",
+      "nomenclature": "CCAM",
+      "libelle": "Réduction orthopédique d'une luxation scapulohumérale",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 41.38,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-200-meep002",
+            "ameli-ccam-complete-l-23363"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 37.17,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-200-meep002",
+            "ameli-ccam-complete-l-23363"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-23363"
+      ]
+    },
+    {
+      "code": "MFEP001",
+      "nomenclature": "CCAM",
+      "libelle": "Réduction orthopédique d'une pronation douloureuse du coude",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 31.35,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-202-mfep001",
+            "ameli-ccam-complete-l-23548"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 31.35,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-202-mfep001",
+            "ameli-ccam-complete-l-23548"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-23548"
+      ]
+    },
+    {
+      "code": "MZMP001",
+      "nomenclature": "CCAM",
+      "libelle": "Confection d'une contention souple d'une articulation du membre supérieur",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 31.35,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-211-mzmp001",
+            "ameli-ccam-complete-l-24343"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 31.35,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-211-mzmp001",
+            "ameli-ccam-complete-l-24343"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-24343"
+      ]
+    },
+    {
+      "code": "MGMP001",
+      "nomenclature": "CCAM",
+      "libelle": "Confection d'une attelle de posture ou de mobilisation du poignet et/ou de la main",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 46.9,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-204-mgmp001",
+            "ameli-ccam-complete-l-24356"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 35.98,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-204-mgmp001",
+            "ameli-ccam-complete-l-24356"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-24356"
+      ]
+    },
+    {
+      "code": "NFMP001",
+      "nomenclature": "CCAM",
+      "libelle": "Confection d'une contention souple du genou",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 41.8,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-225-nfmp001",
+            "ameli-ccam-complete-l-26595"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 41.8,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-225-nfmp001",
+            "ameli-ccam-complete-l-26595"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-26595"
+      ]
+    },
+    {
+      "code": "NFMP002",
+      "nomenclature": "CCAM",
+      "libelle": "Confection d'une attelle de posture ou de mobilisation du genou",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 49.7,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-225-nfmp002",
+            "ameli-ccam-complete-l-26613"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 41.99,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-225-nfmp002",
+            "ameli-ccam-complete-l-26613"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-26613"
+      ]
+    },
+    {
+      "code": "NGMP001",
+      "nomenclature": "CCAM",
+      "libelle": "Confection d'une contention souple de la cheville et/ou du pied, ou confection d'une semelle plâtrée",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 20.9,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-227-ngmp001",
+            "ameli-ccam-complete-l-26597"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 20.9,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-227-ngmp001",
+            "ameli-ccam-complete-l-26597"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-26597"
+      ]
+    },
+    {
+      "code": "NGMP002",
+      "nomenclature": "CCAM",
+      "libelle": "Confection d'une attelle de posture ou de mobilisation de la cheville",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 42.7,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-227-ngmp002",
+            "ameli-ccam-complete-l-26615"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 33.54,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-227-ngmp002",
+            "ameli-ccam-complete-l-26615"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-26615"
+      ]
+    },
+    {
+      "code": "MJPA010",
+      "nomenclature": "CCAM",
+      "libelle": "Incision ou excision d'un panaris superficiel",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 39.91,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-209-mjpa010",
+            "ameli-ccam-complete-l-24175"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 31.93,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-209-mjpa010",
+            "ameli-ccam-complete-l-24175"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-24175"
+      ]
+    },
+    {
+      "code": "EGFA007",
+      "nomenclature": "CCAM",
+      "libelle": "Excision d'une thrombose hémorroïdaire",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 62.7,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-69-egfa007",
+            "ameli-ccam-complete-l-8093"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 62.7,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-69-egfa007",
+            "ameli-ccam-complete-l-8093"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-8093"
+      ]
+    },
+    {
+      "code": "QAGA003",
+      "nomenclature": "CCAM",
+      "libelle": "Ablation d'un corps étranger superficiel de la peau du visage ou des mains",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 49.51,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-237-qaga003",
+            "ameli-ccam-complete-l-27519"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 41.88,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-237-qaga003",
+            "ameli-ccam-complete-l-27519"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-27519"
+      ]
+    },
+    {
+      "code": "GABD002",
+      "nomenclature": "CCAM",
+      "libelle": "Tamponnement nasal antérieur",
+      "nature": "acte",
+      "saisie": {
+        "activite": "1",
+        "phase": "0"
+      },
+      "tarifs": [
+        {
+          "secteur": "s1",
+          "montant": 28.8,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-80-gabd002",
+            "ameli-ccam-complete-l-10348"
+          ]
+        },
+        {
+          "secteur": "s2",
+          "montant": 24.77,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-ccam-annexe-24-p-80-gabd002",
+            "ameli-ccam-complete-l-10348"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ccam-complete-l-10348"
+      ]
+    }
+  ],
+  "regles": [
+    {
+      "id": "ajout-cagd001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "oreilleGeste",
+                "egal": "cerumen"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "CAGD001",
+      "raison": "Ablation d’un bouchon de cérumen",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-3569",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-3570"
+      ]
+    },
+    {
+      "id": "exclusion-g-cagd001",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "oreilleGeste",
+                "egal": "cerumen"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "CAGD001",
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-3569",
+        "ameli-ccam-annexe-24-p-30-cagd001"
+      ]
+    },
+    {
+      "id": "ajout-cagd002",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "oreilleGeste",
+                "egal": "epidermique"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "CAGD002",
+      "raison": "Extraction d’un bouchon épidermique",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-3571",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-3572"
+      ]
+    },
+    {
+      "id": "exclusion-cagd002-g",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "oreilleGeste",
+                "egal": "epidermique"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "CAGD002",
+      "retire": "G",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-3571",
+        "ameli-ccam-annexe-24-p-30-cagd002"
+      ]
+    },
+    {
+      "id": "exclusion-cagd002-meg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "oreilleGeste",
+                "egal": "epidermique"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "CAGD002",
+      "retire": "MEG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-cagd002-mop",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "oreilleGeste",
+                "egal": "epidermique"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "CAGD002",
+      "retire": "MOP",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-cagd002-mcg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "oreilleGeste",
+                "egal": "epidermique"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "CAGD002",
+      "retire": "MCG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mcu-cagd002",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "oreilleGeste",
+                "egal": "epidermique"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MCU : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MCU compte dans les honoraires de G, son article ne disant pas « en sus » : G et MCU. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "exclusion-g-cagd002",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "oreilleGeste",
+                "egal": "epidermique"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "CAGD002",
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-3571",
+        "ameli-ccam-annexe-24-p-30-cagd002"
+      ]
+    },
+    {
+      "id": "ajout-ahlb006",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "canal-carpien"
+          }
+        ]
+      },
+      "code": "AHLB006",
+      "raison": "Infiltration du canal carpien",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-1477",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-ahlb006-g",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "canal-carpien"
+          }
+        ]
+      },
+      "garde": "AHLB006",
+      "retire": "G",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-1477",
+        "ameli-ccam-annexe-24-p-13-ahlb006"
+      ]
+    },
+    {
+      "id": "exclusion-ahlb006-meg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "canal-carpien"
+          }
+        ]
+      },
+      "garde": "AHLB006",
+      "retire": "MEG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-ahlb006-mop",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "canal-carpien"
+          }
+        ]
+      },
+      "garde": "AHLB006",
+      "retire": "MOP",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-ahlb006-mcg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "canal-carpien"
+          }
+        ]
+      },
+      "garde": "AHLB006",
+      "retire": "MCG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mcu-ahlb006",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "canal-carpien"
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MCU : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MCU compte dans les honoraires de G, son article ne disant pas « en sus » : G et MCU. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "ajout-alqp003",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "testEvaluation",
+                "egal": "depression"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ALQP003",
+      "raison": "Test d’évaluation d’une dépression",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-447",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-448"
+      ]
+    },
+    {
+      "id": "exclusion-alqp003-g",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "testEvaluation",
+                "egal": "depression"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "ALQP003",
+      "retire": "G",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-447",
+        "ameli-ccam-annexe-24-p-17-alqp003"
+      ]
+    },
+    {
+      "id": "exclusion-alqp003-meg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "testEvaluation",
+                "egal": "depression"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "ALQP003",
+      "retire": "MEG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-alqp003-mop",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "testEvaluation",
+                "egal": "depression"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "ALQP003",
+      "retire": "MOP",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-alqp003-mcg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "testEvaluation",
+                "egal": "depression"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "ALQP003",
+      "retire": "MCG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-alqp003-mcu",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "testEvaluation",
+                "egal": "depression"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "ALQP003",
+      "retire": "MCU",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "ajout-alqp006",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "testEvaluation",
+                "egal": "cognitif"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "ALQP006",
+      "raison": "Test d’évaluation d’un déficit cognitif",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-441",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-442"
+      ]
+    },
+    {
+      "id": "exclusion-alqp006-g",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "testEvaluation",
+                "egal": "cognitif"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "ALQP006",
+      "retire": "G",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-441",
+        "ameli-ccam-annexe-24-p-17-alqp006"
+      ]
+    },
+    {
+      "id": "exclusion-alqp006-meg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "testEvaluation",
+                "egal": "cognitif"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "ALQP006",
+      "retire": "MEG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-alqp006-mop",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "testEvaluation",
+                "egal": "cognitif"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "ALQP006",
+      "retire": "MOP",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-alqp006-mcg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "testEvaluation",
+                "egal": "cognitif"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "ALQP006",
+      "retire": "MCG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-alqp006-mcu",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "testEvaluation",
+                "egal": "cognitif"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "ALQP006",
+      "retire": "MCU",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "ajout-cdrp002",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "depistageEnfant",
+                "dans": [
+                  "surdite",
+                  "les-deux"
+                ]
+              },
+              {
+                "q": "age",
+                "egal": "0-5"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "CDRP002",
+      "raison": "Dépistage de la surdité avant 3 ans",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-3484",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-3485"
+      ]
+    },
+    {
+      "id": "exclusion-cdrp002-g",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "depistageEnfant",
+                "dans": [
+                  "surdite",
+                  "les-deux"
+                ]
+              },
+              {
+                "q": "age",
+                "egal": "0-5"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "CDRP002",
+      "retire": "G",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-3484",
+        "ameli-ccam-annexe-24-p-33-cdrp002"
+      ]
+    },
+    {
+      "id": "exclusion-cdrp002-meg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "depistageEnfant",
+                "dans": [
+                  "surdite",
+                  "les-deux"
+                ]
+              },
+              {
+                "q": "age",
+                "egal": "0-5"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "CDRP002",
+      "retire": "MEG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-cdrp002-mop",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "depistageEnfant",
+                "dans": [
+                  "surdite",
+                  "les-deux"
+                ]
+              },
+              {
+                "q": "age",
+                "egal": "0-5"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "CDRP002",
+      "retire": "MOP",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-cdrp002-mcg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "depistageEnfant",
+                "dans": [
+                  "surdite",
+                  "les-deux"
+                ]
+              },
+              {
+                "q": "age",
+                "egal": "0-5"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "CDRP002",
+      "retire": "MCG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-cdrp002-mcu",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "depistageEnfant",
+                "dans": [
+                  "surdite",
+                  "les-deux"
+                ]
+              },
+              {
+                "q": "age",
+                "egal": "0-5"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "CDRP002",
+      "retire": "MCU",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mcu-cdrp002",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "depistageEnfant",
+                "dans": [
+                  "surdite",
+                  "les-deux"
+                ]
+              },
+              {
+                "q": "age",
+                "egal": "0-5"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MCU : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MCU compte dans les honoraires de G, son article ne disant pas « en sus » : G et MCU. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "ajout-blqp010",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "un": [
+                  {
+                    "q": "depistageEnfant",
+                    "egal": "vision"
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "depistageEnfant",
+                        "egal": "les-deux"
+                      },
+                      {
+                        "non": {
+                          "q": "age",
+                          "egal": "0-5"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "BLQP010",
+      "raison": "Examen de la vision binoculaire",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-2030",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-2031"
+      ]
+    },
+    {
+      "id": "exclusion-g-blqp010",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "un": [
+                  {
+                    "q": "depistageEnfant",
+                    "egal": "vision"
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "depistageEnfant",
+                        "egal": "les-deux"
+                      },
+                      {
+                        "non": {
+                          "q": "age",
+                          "egal": "0-5"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "BLQP010",
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-2030",
+        "ameli-ccam-annexe-24-p-29-blqp010"
+      ]
+    },
+    {
+      "id": "ajout-madp001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "clavicule"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MADP001",
+      "raison": "Contention d’une fracture de la clavicule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-22768",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-22769"
+      ]
+    },
+    {
+      "id": "exclusion-madp001-g",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "clavicule"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MADP001",
+      "retire": "G",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-22768",
+        "ameli-ccam-annexe-24-p-194-madp001"
+      ]
+    },
+    {
+      "id": "exclusion-madp001-meg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "clavicule"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MADP001",
+      "retire": "MEG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-madp001-mop",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "clavicule"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MADP001",
+      "retire": "MOP",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-madp001-mcg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "clavicule"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MADP001",
+      "retire": "MCG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mcu-madp001",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "clavicule"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MCU : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MCU compte dans les honoraires de G, son article ne disant pas « en sus » : G et MCU. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "ajout-m-madp001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "clavicule"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "M",
+      "raison": "Soins d’urgence au cabinet : modificateur M",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-complete-l-22769"
+      ]
+    },
+    {
+      "id": "ajout-meep002",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "epaule"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MEEP002",
+      "raison": "Réduction d’une luxation de l’épaule",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-23363",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-23364"
+      ]
+    },
+    {
+      "id": "exclusion-meep002-g",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "epaule"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MEEP002",
+      "retire": "G",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-23363",
+        "ameli-ccam-annexe-24-p-200-meep002"
+      ]
+    },
+    {
+      "id": "exclusion-meep002-meg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "epaule"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MEEP002",
+      "retire": "MEG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-meep002-mop",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "epaule"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MEEP002",
+      "retire": "MOP",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-meep002-mcg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "epaule"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MEEP002",
+      "retire": "MCG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mcu-meep002",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "epaule"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MCU : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MCU compte dans les honoraires de G, son article ne disant pas « en sus » : G et MCU. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "ajout-m-meep002",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "epaule"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "M",
+      "raison": "Soins d’urgence au cabinet : modificateur M",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-complete-l-23364"
+      ]
+    },
+    {
+      "id": "ajout-mfep001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "pronation"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MFEP001",
+      "raison": "Réduction d’une pronation douloureuse",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-23548",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-23549"
+      ]
+    },
+    {
+      "id": "exclusion-mfep001-g",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "pronation"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MFEP001",
+      "retire": "G",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-23548",
+        "ameli-ccam-annexe-24-p-202-mfep001"
+      ]
+    },
+    {
+      "id": "exclusion-mfep001-meg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "pronation"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MFEP001",
+      "retire": "MEG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mfep001-mop",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "pronation"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MFEP001",
+      "retire": "MOP",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mfep001-mcg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "pronation"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MFEP001",
+      "retire": "MCG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mcu-mfep001",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "pronation"
+              },
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MCU : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MCU compte dans les honoraires de G, son article ne disant pas « en sus » : G et MCU. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "ajout-mzmp001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "contention-membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MZMP001",
+      "raison": "Contention souple du membre supérieur",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-24343",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-24344"
+      ]
+    },
+    {
+      "id": "exclusion-mzmp001-g",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "contention-membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZMP001",
+      "retire": "G",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-24343",
+        "ameli-ccam-annexe-24-p-211-mzmp001"
+      ]
+    },
+    {
+      "id": "exclusion-mzmp001-meg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "contention-membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZMP001",
+      "retire": "MEG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mzmp001-mop",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "contention-membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZMP001",
+      "retire": "MOP",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mzmp001-mcg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "contention-membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MZMP001",
+      "retire": "MCG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mcu-mzmp001",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "contention-membre-superieur"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MCU : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MCU compte dans les honoraires de G, son article ne disant pas « en sus » : G et MCU. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "ajout-m-mzmp001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "contention-membre-superieur"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "M",
+      "raison": "Soins d’urgence au cabinet : modificateur M",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-complete-l-24344"
+      ]
+    },
+    {
+      "id": "ajout-mgmp001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-poignet"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MGMP001",
+      "raison": "Attelle du poignet ou de la main",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-24356",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-24357"
+      ]
+    },
+    {
+      "id": "exclusion-mgmp001-g",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-poignet"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MGMP001",
+      "retire": "G",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-24356",
+        "ameli-ccam-annexe-24-p-204-mgmp001"
+      ]
+    },
+    {
+      "id": "exclusion-mgmp001-meg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-poignet"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MGMP001",
+      "retire": "MEG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mgmp001-mop",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-poignet"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MGMP001",
+      "retire": "MOP",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mgmp001-mcg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-poignet"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MGMP001",
+      "retire": "MCG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mgmp001-mcu",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-poignet"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "MGMP001",
+      "retire": "MCU",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mcu-mgmp001",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-poignet"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MCU : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MCU compte dans les honoraires de G, son article ne disant pas « en sus » : G et MCU. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "ajout-nfmp001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "contention-genou"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "NFMP001",
+      "raison": "Contention souple du genou",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-26595",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-26596"
+      ]
+    },
+    {
+      "id": "exclusion-nfmp001-g",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "contention-genou"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NFMP001",
+      "retire": "G",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-26595",
+        "ameli-ccam-annexe-24-p-225-nfmp001"
+      ]
+    },
+    {
+      "id": "exclusion-nfmp001-meg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "contention-genou"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NFMP001",
+      "retire": "MEG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nfmp001-mop",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "contention-genou"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NFMP001",
+      "retire": "MOP",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nfmp001-mcg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "contention-genou"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NFMP001",
+      "retire": "MCG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mcu-nfmp001",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "contention-genou"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MCU : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MCU compte dans les honoraires de G, son article ne disant pas « en sus » : G et MCU. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "ajout-m-nfmp001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "contention-genou"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "code": "M",
+      "raison": "Soins d’urgence au cabinet : modificateur M",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m",
+        "ameli-ccam-livres-1-3-p-183-annexe-1-m",
+        "ameli-ccam-complete-l-30783",
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-complete-l-26596"
+      ]
+    },
+    {
+      "id": "ajout-nfmp002",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-genou"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "NFMP002",
+      "raison": "Attelle du genou",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-26613",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-26614"
+      ]
+    },
+    {
+      "id": "exclusion-nfmp002-g",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-genou"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NFMP002",
+      "retire": "G",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-26613",
+        "ameli-ccam-annexe-24-p-225-nfmp002"
+      ]
+    },
+    {
+      "id": "exclusion-nfmp002-meg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-genou"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NFMP002",
+      "retire": "MEG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nfmp002-mop",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-genou"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NFMP002",
+      "retire": "MOP",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nfmp002-mcg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-genou"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NFMP002",
+      "retire": "MCG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-nfmp002-mcu",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-genou"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "NFMP002",
+      "retire": "MCU",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mcu-nfmp002",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-genou"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MCU : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MCU compte dans les honoraires de G, son article ne disant pas « en sus » : G et MCU. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "ajout-ngmp001",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "contention-cheville"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "NGMP001",
+      "raison": "Contention souple de la cheville",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-26597",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-26598"
+      ]
+    },
+    {
+      "id": "exclusion-g-ngmp001",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "contention-cheville"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "NGMP001",
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-26597",
+        "ameli-ccam-annexe-24-p-227-ngmp001"
+      ]
+    },
+    {
+      "id": "hors-champ-urgence-ngmp001",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "contention-cheville"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte soigné en urgence, qui vaut moins que la consultation seule : deux lectures. A : les honoraires de l’acte comprennent le modificateur M, et NGMP001 avec M l’emporte sur la consultation : NGMP001 et M, sans G. B : on compare NGMP001 seul à G (30,00 €), qui l’emporte : G, sans NGMP001 ni M. Une seule est juste. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-complete-l-26597",
+        "ameli-ccam-complete-l-26598",
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m"
+      ]
+    },
+    {
+      "id": "ajout-ngmp002",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-cheville"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "NGMP002",
+      "raison": "Attelle de la cheville",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-26615",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-26616"
+      ]
+    },
+    {
+      "id": "exclusion-ngmp002-g",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-cheville"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NGMP002",
+      "retire": "G",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-26615",
+        "ameli-ccam-annexe-24-p-227-ngmp002"
+      ]
+    },
+    {
+      "id": "exclusion-ngmp002-meg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-cheville"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NGMP002",
+      "retire": "MEG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-ngmp002-mop",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-cheville"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NGMP002",
+      "retire": "MOP",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-ngmp002-mcg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-cheville"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "NGMP002",
+      "retire": "MCG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mcu-ngmp002",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "traumaGeste",
+                "egal": "attelle-cheville"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MCU : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MCU compte dans les honoraires de G, son article ne disant pas « en sus » : G et MCU. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "ajout-mjpa010",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "panaris"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "MJPA010",
+      "raison": "Incision ou excision d’un panaris",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-24175",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-24176"
+      ]
+    },
+    {
+      "id": "exclusion-mjpa010-g",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "panaris"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MJPA010",
+      "retire": "G",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-24175",
+        "ameli-ccam-annexe-24-p-209-mjpa010"
+      ]
+    },
+    {
+      "id": "exclusion-mjpa010-meg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "panaris"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MJPA010",
+      "retire": "MEG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mjpa010-mop",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "panaris"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MJPA010",
+      "retire": "MOP",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-mjpa010-mcg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "panaris"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "MJPA010",
+      "retire": "MCG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mcu-mjpa010",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "panaris"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MCU : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MCU compte dans les honoraires de G, son article ne disant pas « en sus » : G et MCU. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "ajout-egfa007",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "thrombose"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "EGFA007",
+      "raison": "Excision d’une thrombose hémorroïdaire",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-8093",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-8094"
+      ]
+    },
+    {
+      "id": "exclusion-egfa007-g",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "thrombose"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "EGFA007",
+      "retire": "G",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-8093",
+        "ameli-ccam-annexe-24-p-69-egfa007"
+      ]
+    },
+    {
+      "id": "exclusion-egfa007-meg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "thrombose"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "EGFA007",
+      "retire": "MEG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-egfa007-mop",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "thrombose"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "EGFA007",
+      "retire": "MOP",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-egfa007-mcg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "thrombose"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "EGFA007",
+      "retire": "MCG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-egfa007-mcu",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "thrombose"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "EGFA007",
+      "retire": "MCU",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "ajout-qaga003",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "corps-etranger"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "QAGA003",
+      "raison": "Ablation d’un corps étranger de la peau",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-27519",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-27520"
+      ]
+    },
+    {
+      "id": "exclusion-qaga003-g",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "corps-etranger"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "QAGA003",
+      "retire": "G",
+      "plusEleve": true,
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-27519",
+        "ameli-ccam-annexe-24-p-237-qaga003"
+      ]
+    },
+    {
+      "id": "exclusion-qaga003-meg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "corps-etranger"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "QAGA003",
+      "retire": "MEG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-qaga003-mop",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "corps-etranger"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "QAGA003",
+      "retire": "MOP",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-qaga003-mcg",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "corps-etranger"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "QAGA003",
+      "retire": "MCG",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "exclusion-qaga003-mcu",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "corps-etranger"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s1"
+          }
+        ]
+      },
+      "garde": "QAGA003",
+      "retire": "MCU",
+      "raison": "Majoration de la NGAP : pas sur un acte CCAM",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mcu-qaga003",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "corps-etranger"
+              }
+            ]
+          },
+          {
+            "q": "secteur",
+            "egal": "s2"
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MCU : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MCU compte dans les honoraires de G, son article ne disant pas « en sus » : G et MCU. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "ajout-gabd002",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "tamponnement"
+              }
+            ]
+          }
+        ]
+      },
+      "code": "GABD002",
+      "raison": "Tamponnement nasal antérieur",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-10348",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-10349"
+      ]
+    },
+    {
+      "id": "exclusion-g-gabd002",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "tamponnement"
+              }
+            ]
+          }
+        ]
+      },
+      "garde": "G",
+      "retire": "GABD002",
+      "raison": "Seul l'acte le plus élevé est noté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-complete-l-10348",
+        "ameli-ccam-annexe-24-p-80-gabd002"
+      ]
+    },
+    {
+      "id": "hors-champ-urgence-gabd002",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              },
+              {
+                "q": "petitGeste",
+                "egal": "tamponnement"
+              }
+            ]
+          },
+          {
+            "q": "soinsUrgence",
+            "egal": true
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte soigné en urgence, qui vaut moins que la consultation seule : deux lectures. A : les honoraires de l’acte comprennent le modificateur M, et GABD002 avec M l’emporte sur la consultation : GABD002 et M, sans G. B : on compare GABD002 seul à G (30,00 €), qui l’emporte : G, sans GABD002 ni M. Une seule est juste. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-12-art-i-9",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-complete-l-10348",
+        "ameli-ccam-complete-l-10349",
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-m"
+      ]
+    },
+    {
+      "id": "verification-precise-oreillegeste",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "oreille"
+          },
+          {
+            "q": "oreilleGeste",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Précise le bouchon d’oreille (cérumen ou épidermique) : le code en dépend.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-3569",
+        "ameli-ccam-complete-l-3571"
+      ]
+    },
+    {
+      "id": "verification-precise-testevaluation",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "test-evaluation"
+          },
+          {
+            "q": "testEvaluation",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Précise le test (dépression ou déficit cognitif) : le code en dépend.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-447",
+        "ameli-ccam-complete-l-441"
+      ]
+    },
+    {
+      "id": "verification-precise-depistageenfant",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "depistage-enfant"
+          },
+          {
+            "q": "depistageEnfant",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Précise le dépistage (surdité, vision binoculaire, ou les deux) : le code en dépend.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-3484",
+        "ameli-ccam-complete-l-2030"
+      ]
+    },
+    {
+      "id": "verification-precise-traumageste",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "traumatologie"
+          },
+          {
+            "q": "traumaGeste",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Précise le geste (contention, attelle ou réduction, et où) : le code en dépend.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-22768",
+        "ameli-ccam-complete-l-24343",
+        "ameli-ccam-complete-l-26597"
+      ]
+    },
+    {
+      "id": "verification-precise-petitgeste",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "petit-geste"
+          },
+          {
+            "q": "petitGeste",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Précise le petit geste (panaris, thrombose, corps étranger, tamponnement) : le code en dépend.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-24175",
+        "ameli-ccam-complete-l-8093",
+        "ameli-ccam-complete-l-27519",
+        "ameli-ccam-complete-l-10348"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-cdrp002-age",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "depistage-enfant"
+          },
+          {
+            "q": "depistageEnfant",
+            "dans": [
+              "surdite",
+              "les-deux"
+            ]
+          },
+          {
+            "non": {
+              "q": "age",
+              "egal": "0-5"
+            }
+          }
+        ]
+      },
+      "code": "CDRP002",
+      "raison": "Dépistage de la surdité : avant 3 ans seulement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-3484"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-blqp010-deux-lectures",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "depistage-enfant"
+          },
+          {
+            "q": "depistageEnfant",
+            "egal": "les-deux"
+          },
+          {
+            "q": "age",
+            "egal": "0-5"
+          }
+        ]
+      },
+      "code": "BLQP010",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "verification-depistage-deux-actes",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "depistage-enfant"
+          },
+          {
+            "q": "depistageEnfant",
+            "egal": "les-deux"
+          },
+          {
+            "q": "age",
+            "egal": "0-5"
+          }
+        ]
+      },
+      "raison": "Dépistage de la surdité et examen de la vision dans la même séance : deux lectures, et la ligne ne porte que ce que les deux facturent (CDRP002 seul). A : les deux actes s’associent, le second à 50 % (« L'association de deux actes au plus […] peut être tarifée », CCAM, livre III, article III-3 B) : CDRP002 + BLQP010 à 50 % (13,01 €), sans la consultation ; c’est la lecture de la plaquette de MG France. B : « Seul l'acte dont les honoraires sont les plus élevés est noté » (NGAP, article 11 A) : CDRP002 seul. BLQP010 n’est pas ajouté.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
+        "ameli-ccam-livres-1-3-p-25-art-iii-3-codes-1-2",
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "mgfrance-plaquette-metropole-2026-p-11-cdrp002-blqp010"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-mfep001-adulte",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "traumatologie"
+          },
+          {
+            "q": "traumaGeste",
+            "egal": "pronation"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "26-79",
+              "80",
+              "81-plus"
+            ]
+          }
+        ]
+      },
+      "code": "MFEP001",
+      "raison": "Indication : pronation douloureuse chez l’enfant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-23549"
+      ]
+    },
+    {
+      "id": "hors-champ-mfep001-16-25",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "traumatologie"
+          },
+          {
+            "q": "traumaGeste",
+            "egal": "pronation"
+          },
+          {
+            "q": "age",
+            "egal": "16-25"
+          }
+        ]
+      },
+      "raison": "Réduction d’une pronation douloureuse de 16 à 25 ans : la CCAM la réserve à l’enfant (« Indication : pronation douloureuse chez l'enfant ») ; l’outil ne sait pas si ton patient l’est encore. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-23549"
+      ]
+    },
+    {
+      "id": "verification-test-recommandations-has",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "ligne": "ALQP003"
+          },
+          {
+            "ligne": "ALQP006"
+          }
+        ]
+      },
+      "raison": "Test d’évaluation : « Selon les recommandations de la HAS en vigueur » (CCAM, sous le libellé de l’acte).",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-448",
+        "ameli-ccam-complete-l-442"
+      ]
+    },
+    {
+      "id": "verification-immobilisation-provisoire",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "ligne": "MADP001"
+          },
+          {
+            "ligne": "MZMP001"
+          },
+          {
+            "ligne": "MGMP001"
+          },
+          {
+            "ligne": "NFMP002"
+          },
+          {
+            "ligne": "NGMP002"
+          }
+        ]
+      },
+      "raison": "Contention ou attelle : « l'immobilisation provisoire préalable à un traitement sanglant ne peut pas être facturée » (CCAM).",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ccam-complete-l-22770",
+        "ameli-ccam-complete-l-24344",
+        "ameli-ccam-complete-l-24357",
+        "ameli-ccam-complete-l-26614",
+        "ameli-ccam-complete-l-26616"
+      ]
+    },
+    {
+      "id": "hors-champ-actes-cabinet-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "actes",
+                "contient": "canal-carpien"
+              },
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Bouchon d’oreille, canal carpien, test, dépistage, contention, attelle, réduction ou petit geste à domicile : un acte autre que la visite ouvre l’indemnité de déplacement ou les indemnités kilométriques selon d’autres règles (NGAP, article 13), que l’outil n’écrit pas pour ces actes. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-18-art-13-a-visite",
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
+      ]
+    },
+    {
+      "id": "hors-champ-actes-cabinet-hors-plage",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "actes",
+                "contient": "canal-carpien"
+              },
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "jour",
+                  "dans": [
+                    "ouvre",
+                    "samedi-matin"
+                  ]
+                },
+                {
+                  "q": "heure",
+                  "dans": [
+                    "jour",
+                    "19-20"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "raison": "La nuit, le samedi après midi, un jour de pont, le dimanche ou un jour férié : pour cet acte, l’outil n’écrit pas encore la comparaison avec la consultation et ses majorations de nuit, de garde ou d’urgence, ni les modificateurs d’urgence de la CCAM (F, P, S, U). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-16-art-iii-2-p",
+        "ameli-ccam-livres-1-3-p-16-17-art-iii-2-s",
+        "ameli-ccam-livres-1-3-p-17-art-iii-2-f"
+      ]
+    },
+    {
+      "id": "hors-champ-actes-cabinet-adresse",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "tous": [
+              {
+                "q": "jour",
+                "dans": [
+                  "ouvre",
+                  "samedi-matin"
+                ]
+              },
+              {
+                "q": "heure",
+                "dans": [
+                  "jour",
+                  "19-20"
+                ]
+              }
+            ]
+          },
+          {
+            "q": "adresse",
+            "dans": [
+              "sas",
+              "15"
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "actes",
+                "contient": "canal-carpien"
+              },
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Patient adressé par le SAS ou par le 15 : l’outil n’écrit pas encore cet acte face à la consultation et ses majorations SNP, MRT ou SHE. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-26-art-14-1-3",
+        "ameli-ngap-p-89-90-art-22-2-mrt"
+      ]
+    },
+    {
+      "id": "hors-champ-oreille-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "oreille"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "ecg"
+              },
+              {
+                "q": "actes",
+                "contient": "frottis"
+              },
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-donnee"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "epg"
+              },
+              {
+                "q": "actes",
+                "contient": "rdv"
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
+              },
+              {
+                "q": "actes",
+                "contient": "canal-carpien"
+              },
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Bouchon d’oreille et un autre acte coché : l’outil n’écrit pas encore ces paires (avec la consultation, seul l’acte le plus élevé est noté ; avec un autre acte technique, les règles d’association de la CCAM). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
+      ]
+    },
+    {
+      "id": "hors-champ-canal-carpien-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "canal-carpien"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "ecg"
+              },
+              {
+                "q": "actes",
+                "contient": "frottis"
+              },
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-donnee"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "epg"
+              },
+              {
+                "q": "actes",
+                "contient": "rdv"
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
+              },
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Infiltration du canal carpien et un autre acte coché : l’outil n’écrit pas encore ces paires (avec la consultation, seul l’acte le plus élevé est noté ; avec un autre acte technique, les règles d’association de la CCAM). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
+      ]
+    },
+    {
+      "id": "hors-champ-test-evaluation-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "test-evaluation"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "ecg"
+              },
+              {
+                "q": "actes",
+                "contient": "frottis"
+              },
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-donnee"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "epg"
+              },
+              {
+                "q": "actes",
+                "contient": "rdv"
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
+              },
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "actes",
+                "contient": "canal-carpien"
+              },
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Test d’évaluation et un autre acte coché : l’outil n’écrit pas encore ces paires (avec la consultation, seul l’acte le plus élevé est noté ; avec un autre acte technique, les règles d’association de la CCAM). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
+      ]
+    },
+    {
+      "id": "hors-champ-depistage-enfant-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "depistage-enfant"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "ecg"
+              },
+              {
+                "q": "actes",
+                "contient": "frottis"
+              },
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-donnee"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "epg"
+              },
+              {
+                "q": "actes",
+                "contient": "rdv"
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
+              },
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "actes",
+                "contient": "canal-carpien"
+              },
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              },
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Dépistage de la surdité ou de la vision et un autre acte coché : l’outil n’écrit pas encore ces paires (avec la consultation, seul l’acte le plus élevé est noté ; avec un autre acte technique, les règles d’association de la CCAM). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
+      ]
+    },
+    {
+      "id": "hors-champ-traumatologie-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "traumatologie"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "ecg"
+              },
+              {
+                "q": "actes",
+                "contient": "frottis"
+              },
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-donnee"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "epg"
+              },
+              {
+                "q": "actes",
+                "contient": "rdv"
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
+              },
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "actes",
+                "contient": "canal-carpien"
+              },
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "petit-geste"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Contention, attelle ou réduction et un autre acte coché : l’outil n’écrit pas encore ces paires (avec la consultation, seul l’acte le plus élevé est noté ; avec un autre acte technique, les règles d’association de la CCAM). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
+      ]
+    },
+    {
+      "id": "hors-champ-petit-geste-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "petit-geste"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "ecg"
+              },
+              {
+                "q": "actes",
+                "contient": "frottis"
+              },
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-donnee"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "epg"
+              },
+              {
+                "q": "actes",
+                "contient": "rdv"
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
+              },
+              {
+                "q": "actes",
+                "contient": "oreille"
+              },
+              {
+                "q": "actes",
+                "contient": "canal-carpien"
+              },
+              {
+                "q": "actes",
+                "contient": "test-evaluation"
+              },
+              {
+                "q": "actes",
+                "contient": "depistage-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "traumatologie"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Petit geste (panaris, thrombose, corps étranger, tamponnement) et un autre acte coché : l’outil n’écrit pas encore ces paires (avec la consultation, seul l’acte le plus élevé est noté ; avec un autre acte technique, les règles d’association de la CCAM). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
+        "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
+        "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1"
+      ]
+    }
+  ]
+}

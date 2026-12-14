@@ -122,7 +122,19 @@ test('actes : les huit pastilles existent dans la base, la recherche lit libell�
   for (const a of ACTES_FREQUENTS) assert.ok(valeurs.has(a.valeur), a.valeur);
   for (const id of Object.keys(SYNONYMES)) assert.ok(valeurs.has(id), `synonyme d'un acte inconnu : ${id}`);
   const codes = codesDesActes(MOTEUR);
-  assert.deepEqual(codes.ecg, ['DEQP003']);
+  // Le supplément de l'ECG à domicile (YYYY490) trouve l'ECG : un forfait de la CCAM, pas une majoration.
+  assert.deepEqual(codes.ecg, ['DEQP003', 'YYYY490']);
+  // Les actes des plaquettes de MG France (14 décembre 2026) se trouvent par les mots du médecin.
+  assert.deepEqual(chercherActes(MOTEUR, 'test cognitif'), ['test-evaluation']);
+  assert.deepEqual(chercherActes(MOTEUR, 'MMS'), ['test-evaluation']);
+  assert.deepEqual(chercherActes(MOTEUR, 'Hamilton'), ['test-evaluation']);
+  assert.deepEqual(chercherActes(MOTEUR, 'cérumen'), ['oreille']);
+  assert.deepEqual(chercherActes(MOTEUR, 'surdité'), ['depistage-enfant']);
+  assert.deepEqual(chercherActes(MOTEUR, 'Lang'), ['depistage-enfant']);
+  assert.deepEqual(chercherActes(MOTEUR, 'attelle'), ['traumatologie']);
+  assert.deepEqual(chercherActes(MOTEUR, 'contention'), ['traumatologie']);
+  assert.deepEqual(chercherActes(MOTEUR, 'MADP001'), ['traumatologie']);
+  assert.deepEqual(chercherActes(MOTEUR, 'panaris'), ['petit-geste']);
   // Majorations et indemnités ne désignent pas un acte (MD, IK : une visite longue, pas que).
   assert.ok(!codes['visite-longue'].includes('IK') && codes['visite-longue'].includes('VL'));
   assert.deepEqual(chercherActes(MOTEUR, 'deqp'), ['ecg']);

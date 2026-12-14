@@ -166,6 +166,27 @@ export const TABLEAU: GroupeDuTableau[] = [
       L('QAJA006', SUTURE, PLAIES, ART_11_A),
       L('QAJA012', SUTURE, PLAIES, ART_11_A),
       L('QCJA001', SUTURE, PLAIES, ART_11_A),
+      L('YYYY490', 'Supplément de l’ECG fait au domicile du patient, en sus et à plein tarif ; « en dehors de tout établissement de soins »', 'ameli-ccam-complete-l-30613', 'ameli-ccam-livres-1-3-p-22-art-iii-3-b-1-supplements'),
+      L('CAGD001', 'Bouchon de cérumen ou corps étranger du conduit auditif ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-3569', ART_11_A),
+      L('CAGD002', 'Bouchon épidermique du conduit auditif ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-3571', ART_11_A),
+      L('AHLB006', 'Infiltration du canal carpien : hors des cumuls avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-1477', ART_11_A, CUMUL_ARTICULAIRE),
+      L('ALQP003', 'Test d’évaluation d’une dépression, selon les recommandations de la HAS ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-448', ART_11_A),
+      L('ALQP006', 'Test d’évaluation d’un déficit cognitif, selon les recommandations de la HAS ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-442', ART_11_A),
+      L('CDRP002', 'Dépistage de la surdité avant l’âge de 3 ans ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-3484', ART_11_A),
+      L('BLQP010', 'Examen de la vision binoculaire ; avec la consultation, seul le plus élevé est noté ; avec le dépistage de la surdité, deux lectures (à vérifier)', 'ameli-ccam-complete-l-2030', ART_11_A, 'ameli-ccam-livres-1-3-p-22-art-iii-3-b-1'),
+      L('MADP001', 'Contention d’une fracture de la clavicule, avec ou sans réduction ; pas l’immobilisation provisoire avant une chirurgie', 'ameli-ccam-complete-l-22769', 'ameli-ccam-complete-l-22770', ART_11_A),
+      L('MEEP002', 'Réduction orthopédique d’une luxation de l’épaule ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-23363', ART_11_A),
+      L('MFEP001', 'Réduction d’une pronation douloureuse, chez l’enfant ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-23549', ART_11_A),
+      L('MZMP001', 'Contention souple d’une articulation du membre supérieur ; pas l’immobilisation provisoire avant une chirurgie', 'ameli-ccam-complete-l-24344', ART_11_A),
+      L('MGMP001', 'Attelle du poignet ou de la main ; pas l’immobilisation provisoire avant une chirurgie', 'ameli-ccam-complete-l-24357', ART_11_A),
+      L('NFMP001', 'Contention souple du genou ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-26595', ART_11_A),
+      L('NFMP002', 'Attelle du genou ; pas l’immobilisation provisoire avant une chirurgie', 'ameli-ccam-complete-l-26614', ART_11_A),
+      L('NGMP001', 'Contention souple de la cheville ou du pied, ou semelle plâtrée ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-26597', ART_11_A),
+      L('NGMP002', 'Attelle de la cheville ; pas l’immobilisation provisoire avant une chirurgie', 'ameli-ccam-complete-l-26616', ART_11_A),
+      L('MJPA010', 'Panaris superficiel ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-24175', ART_11_A),
+      L('EGFA007', 'Thrombose hémorroïdaire ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-8093', ART_11_A),
+      L('QAGA003', 'Corps étranger superficiel de la peau du visage ou des mains ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-27519', ART_11_A),
+      L('GABD002', 'Tamponnement nasal antérieur ; avec la consultation, seul le plus élevé est noté', 'ameli-ccam-complete-l-10348', ART_11_A),
       L('M', 'Modificateur des soins d’urgence au cabinet ; aussi pour une suture en urgence à domicile', 'ameli-ccam-livres-1-3-p-17-art-iii-2-m'),
     ],
   },
@@ -199,6 +220,12 @@ export interface Changement { le: Iso; texte: string; releves?: string[] }
  * (`verifieLe` de la base). Retouche du 14 décembre 2026 (MIGRATION.md § 9.iy).
  */
 export const CHANGEMENTS: Changement[] = [
+  // Les actes des plaquettes de MG France (MIGRATION.md § 9.iy, « actes ajoutés d'après les plaquettes de MG France »).
+  {
+    le: '2026-12-14',
+    texte: typographier('Vingt actes de la CCAM ajoutés, au cabinet, en semaine de 8 h à 20 h : bouchon d’oreille (CAGD001, CAGD002), infiltration du canal carpien (AHLB006), tests d’évaluation d’une dépression et d’un déficit cognitif (ALQP003, ALQP006), dépistage de la surdité et vision binoculaire de l’enfant (CDRP002, BLQP010), contentions, attelles et réductions (MADP001, MEEP002, MFEP001, MZMP001, MGMP001, NFMP001, NFMP002, NGMP001, NGMP002), panaris, thrombose hémorroïdaire, corps étranger et tamponnement nasal (MJPA010, EGFA007, QAGA003, GABD002). Et le supplément de l’ECG fait chez le patient (YYYY490), qui manquait.'),
+    releves: ['ameli-ccam-annexe-24-p-30-cagd001', 'ameli-ccam-annexe-24-p-17-alqp003', 'ameli-ccam-annexe-24-p-33-cdrp002', 'ameli-ccam-annexe-24-p-194-madp001', 'ameli-ccam-complete-l-30612', 'ameli-ccam-livres-1-3-p-22-art-iii-3-b-1-supplements'],
+  },
   // Plan 3, tâche 2b : les codes « à ajouter » de la couverture.
   {
     le: '2026-12-14',

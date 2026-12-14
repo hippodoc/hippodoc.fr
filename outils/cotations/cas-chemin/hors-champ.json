@@ -138,46 +138,6 @@
     }
   },
   {
-    "id": "n-hors-champ-p27-mcu-spirometrie",
-    "regle": "hors-champ-p27-mcu-spirometrie",
-    "sens": "negatif",
-    "attenduDe": "moteur",
-    "reponses": {
-      "dateActe": "2026-03-02",
-      "lieu": "cabinet",
-      "jour": "ouvre",
-      "heure": "jour",
-      "adresse": "non",
-      "age": "0-5",
-      "relation": "autre-mt",
-      "sollicite4j": true,
-      "actes": [
-        "ecg",
-        "spirometrie"
-      ]
-    },
-    "attendu": {
-      "statut": "ok",
-      "lignes": [
-        {
-          "code": "DEQP003",
-          "montant": 6.91
-        },
-        {
-          "code": "GLQP012",
-          "montant": 38.8
-        }
-      ],
-      "total": 45.71,
-      "nePasAjouter": [
-        "G",
-        "MCU",
-        "MEG"
-      ],
-      "aVerifier": 3
-    }
-  },
-  {
     "id": "n-hors-champ-p27-mcu-spirometrie-26-ans-et-plus",
     "regle": "hors-champ-p27-mcu-spirometrie-26-ans-et-plus",
     "sens": "negatif",

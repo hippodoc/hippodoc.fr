@@ -107,6 +107,48 @@ téléconsultation et téléexpertise, majorations). Ce rapprochement-là n'est 
 n'a pas de liste de codes qui se lise d'une seule façon. Il se refait à chaque nouvelle version de la NGAP
 (contrôle mensuel, § 5).
 
+## Les plaquettes de MG France (14 décembre 2026)
+
+Le propriétaire a apporté les plaquettes « Cotation pratique du spécialiste en médecine générale » de MG France
+(métropole et DROM, tarifs « au 1er janvier 2026 », registre : `mgfrance-plaquette-metropole-2026`,
+`mgfrance-plaquette-drom-2026`, rang 4). Elles servent de liste de contrôle et de recoupement, jamais de source :
+chaque code ajouté l'est d'après la CCAM version 85 (`ameli-ccam-complete`), daté par l'annexe 24 (`ameli-ccam-annexe-24`,
+colonne « au 01/07/25 », P16) et coté par le livre III de la CCAM et l'article 11 A de la NGAP. Les codes de la plaquette de
+métropole qui n'étaient pas dans la base, avec leur verdict (la plaquette DROM porte les mêmes codes, aux tarifs des DROM,
+hors du périmètre) ; liste à puces, hors du tableau de la page des tarifs que garde l'essai :
+
+- **Ajoutés à la base** (fiche `actes-du-cabinet.json`, cas `k-actes-du-cabinet.json`), au cabinet, du lundi au samedi
+  midi de 8 h à 20 h, sans autre acte coché, sans adressage du SAS ou du 15 : `CAGD001` et `CAGD002` (bouchons d'oreille),
+  `AHLB006` (canal carpien), `ALQP003` et `ALQP006` (tests d'évaluation), `CDRP002` et `BLQP010` (dépistage de la
+  surdité, vision binoculaire), `MADP001`, `MEEP002`, `MFEP001`, `MZMP001`, `MGMP001`, `NFMP001`, `NFMP002`, `NGMP001`,
+  `NGMP002` (contentions, attelles, réductions), `MJPA010`, `EGFA007`, `QAGA003`, `GABD002` (panaris, thrombose
+  hémorroïdaire, corps étranger, tamponnement nasal). Aucun n'est dans les dérogations de cumul de la CCAM (livre III,
+  article III-3 A, points 1 à 13) : avec la consultation, seul l'acte le plus élevé (NGAP, article 11 A). La nuit, le
+  week-end, à domicile, adressé par le SAS ou le 15, avec un autre acte : non couvert, la raison le dit.
+- **Ajouté, correction d'une ligne existante** : `YYYY490`, « Supplément pour électrocardiographie réalisée au domicile du
+  patient » (V85 l. 30612, 9,60 €, A24 p. 253), « en dehors de tout établissement de soins » (l. 30613) ; la plaquette
+  l'écrit avec VG + MD + DEQP003, la base ne l'avait pas. Une question, `ecgDomicile` (chez le patient, ou en établissement
+  pour personnes âgées : deux lectures, non ajouté, « ? »).
+- **À fournir par le propriétaire** : `K9`, `K16` (brûlures, NGAP p. 97 : « Nettoyage ou pansement d'une brûlure », K 9 et
+  K 16, majorés de 50 % pour la face ou les mains). La NGAP ne donne que le coefficient et la page des tarifs la valeur de
+  la lettre (1,92) ; aucun document de rang 1 à 3 du registre n'écrit 17,28 € ni 30,72 € (`consigne-releve.md`, règle 2 ;
+  la plaquette les écrit, rang 4). Il faudrait un mémo ou un tableau d'ameli qui écrive ces montants.
+- **Hors champ, à décider** : les échographies `ZCQM008`, `GFQM001`, `ZCQM003`, `JAQM003`, `JDQM001`, `QZQM001`,
+  `PBQM002` et `JNQM001` (échographie de datation de la grossesse), et `GLQP007` (polygraphie respiratoire nocturne) :
+  appareil, formation et compte rendu que l'outil ne peut pas demander honnêtement (la plaquette elle-même pose des
+  « pré requis » : assurance, formation, appareil homologué, compte rendu complet) ; les échographies ont leurs propres
+  règles d'association (livre III, article III-3 B 2 d), et la dérogation de cumul de `GFQM001` (point 13) ne vaut que pour
+  les pneumologues. `CERP002` (« Séance de rééducation de la fonction vestibulaire labyrinthique », V85 l. 3950 ; la
+  plaquette le range en neurologie) : une rééducation en séances. `QZFA036` avec le forfait `FSD` (exérèse de lésion
+  superficielle, « Forfait Sécurité Dermatologie », 45 €, livre III) : le forfait demande l'anesthésie locale et une liste
+  d'actes du livre II, et « les actes à visée esthétique ne peuvent pas être facturés » (V85 l. 27743). `YYYY010`
+  (traitement de premier recours de détresse) : « facturé dans les situations où l'intervention du médecin est suivie d'un
+  passage aux urgences et/ou d'une hospitalisation », sans autre acte technique que l'ECG (V85 l. 30154) ; rarement au
+  cabinet, à décider. Les modificateurs `P`, `S`, `U`, `F` de la CCAM (nuit, dimanche) : hors du lot 1 (carte, N5). Le
+  certificat de décès (100 €, plaquette p. 9) : un forfait hors NGAP et hors CCAM, aucun document du registre.
+- **Déjà dans la base sous un autre nom** : `MTX`, `CCX`, `CCE` (codes prestations de MIS et PIV, de CSO et CSE, de MPH),
+  `IKS` (hors champ, à décider, plus bas).
+
 ## Le tableau
 
 | Code | Verdict | Ce que dit le texte | Source | Remarque |

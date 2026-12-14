@@ -271,6 +271,195 @@
       "extrait": "(2) Les mesures tarifaires prévues entrent en vigueur le 1er janvier 2025 ou à la date d’échéance du délai de 6 mois susmentionné si elle est postérieure",
       "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
       "releveLe": "2026-12-08"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-30-cagd001",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 30 du fichier (aucun numéro de page imprimé), ligne CAGD001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=30",
+      "extrait": "CAGD001 | 1 | 0 | 1.03 | 19,25 | 17,21 | 19,63 | 17,43 | 20,00 | 17,65 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-30-cagd002",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 30 du fichier (aucun numéro de page imprimé), ligne CAGD002, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=30",
+      "extrait": "CAGD002 | 1 | 0 | 1.03 | 30,03 | 21,45 | 30,62 | 21,79 | 31,20 | 22,13 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-13-ahlb006",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 13 du fichier (aucun numéro de page imprimé), ligne AHLB006, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=13",
+      "extrait": "AHLB006 | 1 | 0 | 1.03 | 29,48 | 29,48 | 30,14 | 30,14 | 30,80 | 30,80 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-17-alqp003",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 17 du fichier (aucun numéro de page imprimé), ligne ALQP003, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=17",
+      "extrait": "ALQP003 | 1 | 0 | 1.03 | 69,12 | 69,12 | 69,12 | 69,12 | 69,12 | 69,12 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-17-alqp006",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 17 du fichier (aucun numéro de page imprimé), ligne ALQP006, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=17",
+      "extrait": "ALQP006 | 1 | 0 | 1.03 | 69,12 | 69,12 | 69,12 | 69,12 | 69,12 | 69,12 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-33-cdrp002",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 33 du fichier (aucun numéro de page imprimé), ligne CDRP002, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=33",
+      "extrait": "CDRP002 | 1 | 0 | 1.03 | 48,51 | 40,23 | 49,46 | 40,78 | 50,40 | 41,33 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-29-blqp010",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 29 du fichier (aucun numéro de page imprimé), ligne BLQP010, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=29",
+      "extrait": "BLQP010 | 1 | 0 | 1.03 | 25,32 | 25,32 | 25,67 | 25,67 | 26,02 | 26,02 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-194-madp001",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 194 du fichier (aucun numéro de page imprimé), ligne MADP001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=194",
+      "extrait": "MADP001 | 1 | 0 | 1.03 | 41,80 | 41,80 | 41,80 | 41,80 | 41,80 | 41,80 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-200-meep002",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 200 du fichier (aucun numéro de page imprimé), ligne MEEP002, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=200",
+      "extrait": "MEEP002 | 1 | 0 | 1.03 | 39,70 | 36,20 | 40,54 | 36,68 | 41,38 | 37,17 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-202-mfep001",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 202 du fichier (aucun numéro de page imprimé), ligne MFEP001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=202",
+      "extrait": "MFEP001 | 1 | 0 | 1.03 | 31,35 | 31,35 | 31,35 | 31,35 | 31,35 | 31,35 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-211-mzmp001",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 211 du fichier (aucun numéro de page imprimé), ligne MZMP001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=211",
+      "extrait": "MZMP001 | 1 | 0 | 1.03 | 31,35 | 31,35 | 31,35 | 31,35 | 31,35 | 31,35 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-204-mgmp001",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 204 du fichier (aucun numéro de page imprimé), ligne MGMP001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=204",
+      "extrait": "MGMP001 | 1 | 0 | 1.03 | 44,89 | 34,82 | 45,90 | 35,40 | 46,90 | 35,98 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-225-nfmp001",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 225 du fichier (aucun numéro de page imprimé), ligne NFMP001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=225",
+      "extrait": "NFMP001 | 1 | 0 | 1.03 | 41,80 | 41,80 | 41,80 | 41,80 | 41,80 | 41,80 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-225-nfmp002",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 225 du fichier (aucun numéro de page imprimé), ligne NFMP002, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=225",
+      "extrait": "NFMP002 | 1 | 0 | 1.03 | 47,57 | 40,76 | 48,64 | 41,38 | 49,70 | 41,99 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-227-ngmp001",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 227 du fichier (aucun numéro de page imprimé), ligne NGMP001, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=227",
+      "extrait": "NGMP001 | 1 | 0 | 1.03 | 20,90 | 20,90 | 20,90 | 20,90 | 20,90 | 20,90 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-227-ngmp002",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 227 du fichier (aucun numéro de page imprimé), ligne NGMP002, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=227",
+      "extrait": "NGMP002 | 1 | 0 | 1.03 | 40,87 | 32,48 | 41,79 | 33,02 | 42,70 | 33,54 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-209-mjpa010",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 209 du fichier (aucun numéro de page imprimé), ligne MJPA010, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=209",
+      "extrait": "MJPA010 | 1 | 0 | 1.03 | 38,29 | 30,99 | 39,10 | 31,46 | 39,91 | 31,93 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-69-egfa007",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 69 du fichier (aucun numéro de page imprimé), ligne EGFA007, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=69",
+      "extrait": "EGFA007 | 1 | 0 | 1.03 | 62,70 | 62,70 | 62,70 | 62,70 | 62,70 | 62,70 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-237-qaga003",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 237 du fichier (aucun numéro de page imprimé), ligne QAGA003, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=237",
+      "extrait": "QAGA003 | 1 | 0 | 1.03 | 47,50 | 40,72 | 48,51 | 41,30 | 49,51 | 41,88 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-80-gabd002",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 80 du fichier (aucun numéro de page imprimé), ligne GABD002, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=80",
+      "extrait": "GABD002 | 1 | 0 | 1.03 | 27,72 | 24,14 | 28,26 | 24,45 | 28,80 | 24,77 | 1.04",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
+      "id": "ameli-ccam-annexe-24-p-253-yyyy490",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Article 1 « Tarifs CCAM », tableau, page 253 du fichier (aucun numéro de page imprimé), ligne YYYY490, activité 1 ; colonnes (intitulés de la page 1, que le tableau ne répète pas ; « Acti vité » et « Pha se » y sont écrits sur deux lignes, dans des cases étroites) : Code Acte | Activité | Phase | Coef DROM en vigueur (1) | TARIF en vigueur Secteur 1/adhérent OPTAM/ OPTAM-CO (en euro) | TARIF en vigueur hors Secteur 1/ hors adhérent OPTAM/ OPTAM-CO (en euro) | TARIF au 01/01/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) (2) | TARIF au 01/01/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) (2) | TARIF au 01/07/25 Secteur 1/adhérent OPTAM / OPTAM-ACO (en euro) | TARIF au 01/07/25 hors Secteur 1/ hors adhérent OPTAM/ OPTAM-ACO (en euro) | Coef DROM au 01/01/26 (1)",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=253",
+      "extrait": "YYYY490 | 1 | 0 | 1 | 9,60 | 9,60 | 9,60 | 9,60 | 9,60 | 9,60 | 1",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
     }
   ]
 }

@@ -27,9 +27,9 @@ for (const [profil, graine] of [['tout', 701], ['visite', 702], ['ccam', 703]] a
   });
 }
 
-test('actes par paires : les 351 paires d’actes cochés ensemble, un jeu chacune, mêmes contrôles', () => {
+test('actes par paires : les 528 paires d’actes cochés ensemble, un jeu chacune, mêmes contrôles', () => {
   const f = fautes();
-  assert.equal(controlerPaires(BASE, 1, 704, false, f), 351);
+  assert.equal(controlerPaires(BASE, 1, 704, false, f), 528);
   assert.deepEqual(lire(f), []);
 });
 

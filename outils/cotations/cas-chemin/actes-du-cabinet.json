@@ -1,0 +1,710 @@
+[
+  {
+    "id": "n-hors-champ-p27-mcu-ahlb006",
+    "regle": "hors-champ-p27-mcu-ahlb006",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "non",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": []
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MCU",
+          "montant": 15
+        }
+      ],
+      "total": 45,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mcu-cagd002",
+    "regle": "hors-champ-p27-mcu-cagd002",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "non",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "oreille"
+      ],
+      "oreilleGeste": "epidermique",
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MCU",
+          "montant": 15
+        }
+      ],
+      "total": 45,
+      "nePasAjouter": [
+        "CAGD002"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mcu-cdrp002",
+    "regle": "hors-champ-p27-mcu-cdrp002",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "non",
+      "age": "0-5",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "depistage-enfant"
+      ],
+      "depistageEnfant": "surdite",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "CDRP002",
+          "montant": 50.4
+        }
+      ],
+      "total": 50.4,
+      "nePasAjouter": [
+        "G",
+        "MCU",
+        "MEG"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mcu-madp001",
+    "regle": "hors-champ-p27-mcu-madp001",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "non",
+      "relation": "sans-mt",
+      "sollicite4j": true,
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "a-preciser",
+      "soinsUrgence": false,
+      "secteur": "s2"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MCU",
+          "montant": 15
+        }
+      ],
+      "total": 45,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mcu-mfep001",
+    "regle": "hors-champ-p27-mcu-mfep001",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "non",
+      "age": "0-5",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "a-preciser"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MCU",
+          "montant": 15
+        },
+        {
+          "code": "MEG",
+          "montant": 5
+        }
+      ],
+      "total": 50,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mcu-mjpa010",
+    "regle": "hors-champ-p27-mcu-mjpa010",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "non",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "petit-geste"
+      ],
+      "petitGeste": "a-preciser"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "MCU",
+          "montant": 15
+        }
+      ],
+      "total": 45,
+      "nePasAjouter": [],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "n-hors-champ-p27-mcu-qaga003",
+    "regle": "hors-champ-p27-mcu-qaga003",
+    "sens": "negatif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "adresse": "non",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "petit-geste"
+      ],
+      "petitGeste": "corps-etranger",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QAGA003",
+          "montant": 49.51
+        }
+      ],
+      "total": 49.51,
+      "nePasAjouter": [
+        "G",
+        "MCU"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-ajout-m-mzmp001",
+    "regle": "ajout-m-mzmp001",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "contention-membre-superieur",
+      "soinsUrgence": true
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MZMP001",
+          "montant": 31.35
+        },
+        {
+          "code": "M",
+          "montant": 26.88
+        }
+      ],
+      "total": 58.23,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 2
+    }
+  },
+  {
+    "id": "p-exclusion-mgmp001-mcu",
+    "regle": "exclusion-mgmp001-mcu",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "attelle-poignet",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "MGMP001",
+          "montant": 46.9
+        }
+      ],
+      "total": 46.9,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-exclusion-qaga003-mcu",
+    "regle": "exclusion-qaga003-mcu",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "petit-geste"
+      ],
+      "petitGeste": "corps-etranger",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "QAGA003",
+          "montant": 49.51
+        }
+      ],
+      "total": 49.51,
+      "nePasAjouter": [
+        "G"
+      ],
+      "aVerifier": 0
+    }
+  },
+  {
+    "id": "p-hors-champ-canal-carpien-autre-acte",
+    "regle": "hors-champ-canal-carpien-autre-acte",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "ecg",
+        "canal-carpien"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-depistage-enfant-autre-acte",
+    "regle": "hors-champ-depistage-enfant-autre-acte",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "ecg",
+        "depistage-enfant"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-oreille-autre-acte",
+    "regle": "hors-champ-oreille-autre-acte",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "ecg",
+        "oreille"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mcu-ahlb006",
+    "regle": "hors-champ-p27-mcu-ahlb006",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "canal-carpien"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mcu-cagd002",
+    "regle": "hors-champ-p27-mcu-cagd002",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "oreille"
+      ],
+      "oreilleGeste": "epidermique",
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mcu-cdrp002",
+    "regle": "hors-champ-p27-mcu-cdrp002",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "0-5",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "depistage-enfant"
+      ],
+      "depistageEnfant": "surdite"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mcu-meep002",
+    "regle": "hors-champ-p27-mcu-meep002",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "epaule"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mcu-mfep001",
+    "regle": "hors-champ-p27-mcu-mfep001",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "age": "0-5",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "pronation"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mcu-mgmp001",
+    "regle": "hors-champ-p27-mcu-mgmp001",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "attelle-poignet"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mcu-mjpa010",
+    "regle": "hors-champ-p27-mcu-mjpa010",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "petit-geste"
+      ],
+      "petitGeste": "panaris"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mcu-mzmp001",
+    "regle": "hors-champ-p27-mcu-mzmp001",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "contention-membre-superieur"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mcu-nfmp001",
+    "regle": "hors-champ-p27-mcu-nfmp001",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "contention-genou"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mcu-nfmp002",
+    "regle": "hors-champ-p27-mcu-nfmp002",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "attelle-genou"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mcu-ngmp002",
+    "regle": "hors-champ-p27-mcu-ngmp002",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "traumatologie"
+      ],
+      "traumaGeste": "attelle-cheville"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-p27-mcu-qaga003",
+    "regle": "hors-champ-p27-mcu-qaga003",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "autre-mt",
+      "sollicite4j": true,
+      "actes": [
+        "petit-geste"
+      ],
+      "petitGeste": "corps-etranger"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-petit-geste-autre-acte",
+    "regle": "hors-champ-petit-geste-autre-acte",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "ecg",
+        "petit-geste"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-traumatologie-autre-acte",
+    "regle": "hors-champ-traumatologie-autre-acte",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "actes": [
+        "ecg",
+        "traumatologie"
+      ]
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  }
+]
