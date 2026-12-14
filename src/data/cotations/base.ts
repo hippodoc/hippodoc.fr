@@ -1121,7 +1121,7 @@ export const BASE: Base = {
       "min": 0,
       "max": 300,
       "defaut": 0,
-      "aide": "En kilomètres entiers, arrondis à l'unité inférieure. Remplaçant : depuis le cabinet du médecin que tu remplaces, ou depuis ton propre domicile professionnel : le texte se lit des deux façons ; compte depuis le plus proche des deux. À pied ou à ski : « le code à facturer est IKS », que l'outil ne cote pas.",
+      "aide": "En kilomètres entiers, arrondis à l'unité inférieure. Remplaçant : depuis le cabinet du médecin que tu remplaces, ou depuis ton propre domicile professionnel : le texte se lit des deux façons ; compte depuis le plus proche des deux. À pied ou à ski, les kilomètres se comptent de même, mais « le code à facturer est IKS » : l'outil ne le cote pas, et sa ligne d'IK ne vaut alors pas pour toi.",
       "sources": [
         "ameli-ngap-p-19-art-13-c-1",
         "jo-convention-2024-06-04-p-9-art-10-4",
@@ -102276,18 +102276,79 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "un": [
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15",
+              "16-25"
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRD : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRD compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRD. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-crd-spirometrie-26-ans-et-plus",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
               {
-                "q": "spiroBpco",
-                "egal": false
+                "q": "lieu",
+                "egal": "cabinet"
               },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "dimanche-ferie"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "tous": [
               {
                 "q": "age",
                 "dans": [
-                  "0-5",
-                  "6-15",
-                  "16-25"
+                  "26-79",
+                  "80",
+                  "81-plus"
                 ]
+              },
+              {
+                "q": "spiroBpco",
+                "egal": false
               }
             ]
           }
@@ -102565,18 +102626,76 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "un": [
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15",
+              "16-25"
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRM : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRM compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRM. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-crm-spirometrie-26-ans-et-plus",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
               {
-                "q": "spiroBpco",
-                "egal": false
+                "q": "lieu",
+                "egal": "cabinet"
               },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "0-6"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "tous": [
               {
                 "q": "age",
                 "dans": [
-                  "0-5",
-                  "6-15",
-                  "16-25"
+                  "26-79",
+                  "80",
+                  "81-plus"
                 ]
+              },
+              {
+                "q": "spiroBpco",
+                "egal": false
               }
             ]
           }
@@ -102973,18 +103092,80 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "un": [
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15",
+              "16-25"
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRN : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRN compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRN. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-crn-spirometrie-26-ans-et-plus",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
               {
-                "q": "spiroBpco",
-                "egal": false
+                "q": "lieu",
+                "egal": "cabinet"
               },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "egal": "ouvre"
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "20-21",
+                      "21-24",
+                      "6-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "tous": [
               {
                 "q": "age",
                 "dans": [
-                  "0-5",
-                  "6-15",
-                  "16-25"
+                  "26-79",
+                  "80",
+                  "81-plus"
                 ]
+              },
+              {
+                "q": "spiroBpco",
+                "egal": false
               }
             ]
           }
@@ -103393,18 +103574,82 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "un": [
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15",
+              "16-25"
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration CRS : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, CRS compte dans les honoraires de G, son article ne disant pas « en sus » : G et CRS. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-90-art-22-3"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-crs-spirometrie-26-ans-et-plus",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
               {
-                "q": "spiroBpco",
-                "egal": false
+                "q": "lieu",
+                "egal": "cabinet"
               },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "samedi-aprem",
+                      "pont"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "tous": [
               {
                 "q": "age",
                 "dans": [
-                  "0-5",
-                  "6-15",
-                  "16-25"
+                  "26-79",
+                  "80",
+                  "81-plus"
                 ]
+              },
+              {
+                "q": "spiroBpco",
+                "egal": false
               }
             ]
           }
@@ -103721,18 +103966,96 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
-            "un": [
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15",
+              "16-25"
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MCU : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MCU compte dans les honoraires de G, son article ne disant pas « en sus » : G et MCU. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-28-art-14-1-6"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mcu-spirometrie-26-ans-et-plus",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
               {
-                "q": "spiroBpco",
-                "egal": false
+                "q": "lieu",
+                "egal": "cabinet"
               },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "dans": [
+                      "jour",
+                      "19-20"
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "adresse",
+                "dans": [
+                  "non",
+                  "15"
+                ]
+              },
+              {
+                "q": "relation",
+                "dans": [
+                  "autre-mt",
+                  "sans-mt"
+                ]
+              },
+              {
+                "q": "sollicite4j",
+                "egal": true
+              }
+            ]
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "tous": [
               {
                 "q": "age",
                 "dans": [
-                  "0-5",
-                  "6-15",
-                  "16-25"
+                  "26-79",
+                  "80",
+                  "81-plus"
                 ]
+              },
+              {
+                "q": "spiroBpco",
+                "egal": false
               }
             ]
           }
@@ -103945,6 +104268,222 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-1-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "egal": "20-21"
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -104065,6 +104604,229 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-10-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "samedi-matin"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "aucun"
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -104181,6 +104943,225 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-11-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "samedi-matin"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -104301,6 +105282,229 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-12-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "samedi-matin"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "aucun"
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -104413,6 +105617,221 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-13-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "samedi-aprem"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "20-21",
+              "21-24"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -104529,6 +105948,225 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-14-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "samedi-aprem"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "20-21",
+              "21-24"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -104643,6 +106281,223 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-15-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "20-21",
+              "21-24",
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -104765,6 +106620,231 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-16-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "20-21",
+              "21-24",
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "aucun"
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -104883,6 +106963,227 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-17-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "20-21",
+              "21-24",
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -105005,6 +107306,231 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-18-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "pont"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "20-21",
+              "21-24",
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "aucun"
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -105110,6 +107636,214 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-19-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "dimanche-ferie"
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -105231,6 +107965,230 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-2-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "egal": "20-21"
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "aucun"
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -105348,6 +108306,226 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-3-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "egal": "20-21"
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -105469,6 +108647,230 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-4-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "egal": "20-21"
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "non"
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "aucun"
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -105582,6 +108984,222 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-5-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "21-24",
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -105703,6 +109321,230 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-6-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "21-24",
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "aucun"
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -105820,6 +109662,226 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-7-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "21-24",
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -105941,6 +110003,230 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-8-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "21-24",
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "justifiee",
+            "egal": true
+          },
+          {
+            "q": "zoneMontagne",
+            "egal": "aucun"
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -106053,6 +110339,221 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MHP : l’ordre change selon la lecture. Si MHP est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MHP l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-184-annexe-1-art-2-mhp",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-domicile-9-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "samedi-matin"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "0-6",
+              "6-8"
+            ]
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "q": "justifiee",
+            "egal": false
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -106121,18 +110622,115 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15",
+              "16-25"
+            ]
+          },
+          {
             "un": [
               {
-                "q": "spiroBpco",
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "adressage-4j"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "secteur",
+                            "egal": "s2"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MHP : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MHP compte dans les honoraires de G, son article ne disant pas « en sus » : G et MHP. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-soir-spirometrie-26-ans-et-plus",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
                 "egal": false
               },
               {
+                "q": "adresse",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "tous": [
+              {
                 "q": "age",
                 "dans": [
-                  "0-5",
-                  "6-15",
-                  "16-25"
+                  "26-79",
+                  "80",
+                  "81-plus"
                 ]
+              },
+              {
+                "q": "spiroBpco",
+                "egal": false
               }
             ]
           },
@@ -106311,18 +110909,119 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15",
+              "16-25"
+            ]
+          },
+          {
             "un": [
               {
-                "q": "spiroBpco",
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "adressage-4j"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "secteur",
+                            "egal": "s2"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MHP : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MHP compte dans les honoraires de G, son article ne disant pas « en sus » : G et MHP. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-soir-urgence-appel-avant-19h-spirometrie-26-ans-et-plus",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
+              },
+              {
+                "tous": [
+                  {
+                    "q": "jour",
+                    "dans": [
+                      "ouvre",
+                      "samedi-matin"
+                    ]
+                  },
+                  {
+                    "q": "heure",
+                    "egal": "20-21"
+                  }
+                ]
+              },
+              {
+                "q": "garde",
                 "egal": false
               },
               {
+                "q": "adresse",
+                "egal": "non"
+              }
+            ]
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "tous": [
+              {
                 "q": "age",
                 "dans": [
-                  "0-5",
-                  "6-15",
-                  "16-25"
+                  "26-79",
+                  "80",
+                  "81-plus"
                 ]
+              },
+              {
+                "q": "spiroBpco",
+                "egal": false
               }
             ]
           },
@@ -106567,18 +111266,181 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15",
+              "16-25"
+            ]
+          },
+          {
             "un": [
               {
-                "q": "spiroBpco",
-                "egal": false
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "adressage-4j"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "secteur",
+                            "egal": "s2"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MHP : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MHP compte dans les honoraires de G, son article ne disant pas « en sus » : G et MHP. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-spirometrie-26-ans-et-plus",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
               },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "20-21",
+                          "21-24",
+                          "6-8"
+                        ]
+                      },
+                      {
+                        "non": {
+                          "tous": [
+                            {
+                              "q": "jour",
+                              "dans": [
+                                "ouvre",
+                                "samedi-matin"
+                              ]
+                            },
+                            {
+                              "q": "heure",
+                              "egal": "20-21"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "non": {
+                          "q": "jour",
+                          "egal": "dimanche-ferie"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "heure",
+                        "egal": "0-6"
+                      },
+                      {
+                        "non": {
+                          "q": "jour",
+                          "egal": "dimanche-ferie"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "jour",
+                        "egal": "dimanche-ferie"
+                      },
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "jour",
+                          "19-20"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "jour",
+                        "egal": "dimanche-ferie"
+                      },
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "20-21",
+                          "21-24",
+                          "0-6",
+                          "6-8"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              }
+            ]
+          },
+          {
+            "q": "urgence",
+            "egal": false
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "tous": [
               {
                 "q": "age",
                 "dans": [
-                  "0-5",
-                  "6-15",
-                  "16-25"
+                  "26-79",
+                  "80",
+                  "81-plus"
                 ]
+              },
+              {
+                "q": "spiroBpco",
+                "egal": false
               }
             ]
           },
@@ -106895,18 +111757,191 @@ export const BASE: Base = {
             "contient": "spirometrie"
           },
           {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15",
+              "16-25"
+            ]
+          },
+          {
             "un": [
               {
-                "q": "spiroBpco",
-                "egal": false
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "adressage-4j"
+                  },
+                  {
+                    "q": "relation",
+                    "egal": "mt"
+                  },
+                  {
+                    "un": [
+                      {
+                        "tous": [
+                          {
+                            "q": "secteur",
+                            "egal": "s2"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Acte de la CCAM face à G et sa majoration MHP : deux lectures, et l’ordre change. Lecture A, comme pour les majorations que la NGAP met « en sus des honoraires » : l’acte face à G seule, l’acte seul. Lecture B, MHP compte dans les honoraires de G, son article ne disant pas « en sus » : G et MHP. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-91-art-22-4"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mhp-urgence-appel-avant-19h-spirometrie-26-ans-et-plus",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "tous": [
+              {
+                "q": "lieu",
+                "egal": "cabinet"
               },
+              {
+                "un": [
+                  {
+                    "tous": [
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "20-21",
+                          "21-24",
+                          "6-8"
+                        ]
+                      },
+                      {
+                        "non": {
+                          "tous": [
+                            {
+                              "q": "jour",
+                              "dans": [
+                                "ouvre",
+                                "samedi-matin"
+                              ]
+                            },
+                            {
+                              "q": "heure",
+                              "egal": "20-21"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "non": {
+                          "q": "jour",
+                          "egal": "dimanche-ferie"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "heure",
+                        "egal": "0-6"
+                      },
+                      {
+                        "non": {
+                          "q": "jour",
+                          "egal": "dimanche-ferie"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "jour",
+                        "egal": "dimanche-ferie"
+                      },
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "jour",
+                          "19-20"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tous": [
+                      {
+                        "q": "jour",
+                        "egal": "dimanche-ferie"
+                      },
+                      {
+                        "q": "heure",
+                        "dans": [
+                          "20-21",
+                          "21-24",
+                          "0-6",
+                          "6-8"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q": "garde",
+                "egal": false
+              }
+            ]
+          },
+          {
+            "q": "urgence",
+            "egal": true
+          },
+          {
+            "q": "appel19h7h",
+            "egal": false
+          },
+          {
+            "non": {
+              "q": "jour",
+              "egal": "dimanche-ferie"
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "ecg"
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "spirometrie"
+          },
+          {
+            "tous": [
               {
                 "q": "age",
                 "dans": [
-                  "0-5",
-                  "6-15",
-                  "16-25"
+                  "26-79",
+                  "80",
+                  "81-plus"
                 ]
+              },
+              {
+                "q": "spiroBpco",
+                "egal": false
               }
             ]
           },
@@ -107389,6 +112424,234 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MVR : l’ordre change selon la lecture. Si MVR est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MVR l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-art-14-1-5",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-mvr",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mvr-domicile-1-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "dans": [
+              "jour",
+              "19-20"
+            ]
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -107515,6 +112778,235 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MVR : l’ordre change selon la lecture. Si MVR est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MVR l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-art-14-1-5",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-mvr",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mvr-domicile-2-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "ouvre"
+          },
+          {
+            "q": "heure",
+            "egal": "20-21"
+          },
+          {
+            "q": "garde",
+            "egal": false
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -107637,6 +113129,231 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
+          }
+        ]
+      },
+      "raison": "Geste articulaire à domicile, qui vaut plus que VG seule et moins que VG et sa majoration MVR : l’ordre change selon la lecture. Si MVR est comptée à côté des honoraires, comme les majorations que la NGAP met « en sus des honoraires », l’acte l’emporte sur VG seule ; si elle compte dans les honoraires de VG, son article ne disant pas « en sus », VG et MVR l’emportent sur l’acte. Seul l’acte le plus élevé est noté (NGAP, article 11 A) : cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-24-art-14-a-1",
+        "ameli-ngap-p-27-art-14-1-5",
+        "jo-convention-2024-06-04-p-181-annexe-1-art-2-g-vg",
+        "jo-convention-2024-06-04-p-188-annexe-1-art-2-mvr",
+        "ameli-ccam-annexe-24-p-211-mzhb002",
+        "ameli-ccam-annexe-24-p-232-nzhb002",
+        "ameli-ccam-annexe-24-p-232-nzlb001",
+        "ameli-ccam-annexe-24-p-188-lhlb001"
+      ]
+    },
+    {
+      "id": "hors-champ-p27-mvr-domicile-3-visite-longue",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "egal": "premier"
+          },
+          {
+            "q": "jour",
+            "egal": "samedi-matin"
+          },
+          {
+            "q": "heure",
+            "egal": "jour"
+          },
+          {
+            "q": "adresse",
+            "egal": "sas"
+          },
+          {
+            "q": "sas24h",
+            "egal": true
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-superieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "ponction"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  },
+                  {
+                    "q": "secteur",
+                    "egal": "s1"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "membre-inferieur"
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "articulaire"
+                  },
+                  {
+                    "q": "articulaireGeste",
+                    "egal": "injection"
+                  },
+                  {
+                    "q": "articulaireSiege",
+                    "egal": "rachis"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "q": "actes",
+            "contient": "visite-longue"
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "neurodegeneratif"
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "mt"
+                    },
+                    {
+                      "q": "vlContexte",
+                      "egal": "80-ald"
+                    },
+                    {
+                      "q": "age",
+                      "dans": [
+                        "80",
+                        "81-plus"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tous": [
+                    {
+                      "q": "relation",
+                      "egal": "choisit"
+                    },
+                    {
+                      "un": [
+                        {
+                          "q": "vlContexte",
+                          "egal": "premiere-visite-ald"
+                        },
+                        {
+                          "tous": [
+                            {
+                              "q": "vlContexte",
+                              "egal": "premiere-visite-80"
+                            },
+                            {
+                              "q": "age",
+                              "egal": "81-plus"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -107774,6 +113491,26 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
           }
         ]
       },
@@ -107925,6 +113662,26 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
           }
         ]
       },
@@ -108065,6 +113822,26 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
           }
         ]
       },
@@ -108206,6 +113983,26 @@ export const BASE: Base = {
                 ]
               }
             ]
+          },
+          {
+            "non": {
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "relation",
+                  "egal": "mt"
+                }
+              ]
+            }
+          },
+          {
+            "non": {
+              "q": "actes",
+              "contient": "visite-longue"
+            }
           }
         ]
       },

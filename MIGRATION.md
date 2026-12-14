@@ -18357,6 +18357,37 @@ p. 78-81 ; article 15.8, p. 54-56 ; article 15.9, p. 71), la page des tarifs (p.
   `cas:a28-rdv-age-et-tranche` dans sa forme d'avant (âge par défaut, tranche 18-25 : RDV 30 € au lieu de « corrige »),
   le changement voulu. Les jeux tirés changent (deux questions et cinq actes de plus).
 
+#### 9.iy, tâche 2c : les trois fautes anciennes des contrôles lourds (14 décembre 2026)
+
+Trois fautes que les contrôles lourds trouvaient sur la base d'avant le plan 3 (a9b5834 : même sortie, mêmes questions),
+atteintes par d'autres tirages quand la liste des questions a grandi. Chacune est épinglée sur son jeu exact dans un essai
+léger (`src/lib/cotations/test/fautes-lourdes.test.ts`, dans `npm run test:cotations`).
+
+- **spiroBpco affichée avant 26 ans** (ecrans tout, graine 2 ; avant, paires, graine 14). La cause est dans la base : les
+  règles P27 de la spirométrie lisent `un [spiroBpco = non, âge de moins de 26 ans]`, et celle de la MHP lit aussi le
+  secteur, posé plus bas ; tant que le secteur n'est pas répondu, la règle est indécise et le moteur affiche toute question
+  qu'elle lit (consigne-fiches.md, « L'ordre compte » : une telle règle se scinde par chemin). Les neuf règles
+  `hors-champ-p27-*-spirometrie` sont scindées : moins de 26 ans (sans spiroBpco), et `…-26-ans-et-plus` (âge, puis
+  spiroBpco). Même cotation partout ; spiroBpco ne s'affiche plus avant 26 ans, comme le dit la carte (question 28).
+- **La raison de la bande sans visite VG** (m12dom, graine 5). Les règles de la bande (`hors-champ-p27-{vrn,vrm,vrd,vrs,
+  mhp,mvr}-domicile*`, 26 règles : le geste vaut plus que VG seule et moins que VG et sa majoration) s'appliquaient quand
+  une VSP ou une VL due remplace la visite : la cotation sortait « non couvert » avec un texte sur VG. Une VSP ou une VL
+  due les écarte maintenant, et le geste suit les règles de la VSP et de la VL (« Pas une visite de référence : seul l'acte
+  le plus élevé ») : le jeu de la faute cote **VSP + MVR = 70 €** au lieu de « non couvert ». Pour ne pas lire
+  `vlContexte` hors de son chemin, chaque règle a une forme sans visite longue et une forme `…-visite-longue` ; celles des
+  quatre majorations de garde régulée sont retirées (une visite longue en garde régulée est déjà hors champ,
+  `hors-champ-garde-autre-consultation`, qui cache les questions du geste : ces formes étaient mortes).
+- **Le « ? » de MSH et MIC qui nomme la VSP sur la ligne** (paires, graine 12). Le texte relu : les consultations
+  complexes et très complexes « ne sont pas facturables avec une majoration complexe ou très complexe » (NGAP, 15.8 et
+  15.9), MSH et MIC (15.5) accompagnent une « consultation longue et complexe » sans être dans leurs listes ; le « ? »
+  porte sur MSH et MIC, et la VSP (consultation très complexe de 15.2.3) est due dans les deux lectures, comme VL, MPH et
+  CCP. Entrée de `LECTURES_RELUES` pour la règle, avec ces phrases ; rien ne change dans la base.
+- L'aide de `distanceAller` : à pied ou à ski, les kilomètres se comptent de même, mais « le code à facturer est IKS »,
+  que l'outil ne cote pas, et sa ligne d'IK ne vaut alors pas pour le médecin.
+- Oracle : sur les jeux de l'oracle d'avant, aucune ligne, aucun « Ne pas ajouter », aucun « ? » ni aucune question ne
+  change. Une seule ligne change, hors oracle : la VSP avec un geste articulaire et la MVR (le jeu de la faute m12dom).
+  Cas de chemin : la scission et les formes nouvelles (41 de plus, 3 négatifs retirés, devenus inutiles, 13 réécrits).
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

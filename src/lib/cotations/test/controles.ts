@@ -85,7 +85,7 @@ const CODE_DU_GESTE: Record<string, string> = {
   'evacuation membre-inferieur': 'NZJB001', 'injection membre-superieur': 'MZLB001', 'injection membre-inferieur': 'NZLB001', 'injection rachis': 'LHLB001',
 };
 /** Le début de la raison hors champ d'un geste articulaire à domicile dans la bande (fiche `hors-champ.json`). */
-const RAISON_BANDE = /^Geste articulaire à domicile, qui vaut plus que VG seule/;
+export const RAISON_BANDE = /^Geste articulaire à domicile, qui vaut plus que VG seule/;
 
 // ——— Les périodes de la base ———
 
@@ -631,6 +631,13 @@ export function controlerM12Domicile(base: Base, n: number, graine: number, f: F
       else if (q.type === 'nombre') r[q.id] = parmi(h, [0, 2, 3, 7, 12]);
       else if (q.type === 'actes') r[q.id] = ['articulaire', ...optionsDe(base, q.id).filter((v) => v !== 'articulaire' && h() < 0.03)];
     }
+    controlerM12DomicileJeu(base, r, f);
+  }
+}
+
+/** Le contrôle M12 à domicile sur un jeu de réponses (plan 3, tâche 2c : sorti de la boucle, pour épingler un jeu dans les essais légers). */
+export function controlerM12DomicileJeu(base: Base, r: Reponses, f: Fautes): void {
+  {
     const x = coter(base, r);
     // Tâche 7, ronde 1 : dans la bande (plus que VG seule, moins que VG et sa majoration), aucune ligne ; la raison de la bande
     // seulement dans la bande.
@@ -640,9 +647,9 @@ export function controlerM12Domicile(base: Base, n: number, graine: number, f: F
     // la raison de la bande peut s'y ajouter aux autres, la cotation n'en dépend pas.
     const horsChampSansGeste = !bd && coter(base, { ...r, actes: (r.actes as string[]).filter((v) => v !== 'articulaire') }).statut === 'hors-champ';
     if (!bd?.dans && !horsChampSansGeste && x.aVerifier.some((v) => RAISON_BANDE.test(v.question))) noter(f, `raison de la bande hors de la bande : ${bd ? `${bd.acte} (${bd.montant}), visite ${bd.visite}` : 'sans visite VG'}`, r);
-    if (x.statut !== 'ok') continue;
+    if (x.statut !== 'ok') return;
     const b = coter(base, { ...r, actes: (r.actes as string[]).filter((v) => v !== 'articulaire') });
-    if (b.statut !== 'ok') continue;
+    if (b.statut !== 'ok') return;
     const lb = new Set(b.lignes.map((l) => l.code));
     const acte = x.lignes.find((l) => GESTES_ARTICULAIRES.includes(l.code));
     for (const npa of x.nePasAjouter) {
@@ -700,6 +707,7 @@ export const LECTURES_RELUES: Record<string, { codes: string[]; raison: string }
     raison: 'geste articulaire à domicile : la ligne porte la visite et ce qu’elle ouvre quand VG seule vaut au moins l’acte (les deux lectures la facturent alors) ; l’acte seul et les IK que la visite ouvre aussi quand il vaut plus que VG et les majorations VRN, VRM, VRD, VRS, MHP ou MVR qu’elle porterait ; entre les deux, l’ordre change selon la lecture : non couvert, sans ligne (famille 6 ; tâche 7, ronde 1 ; contrôle M12 à domicile)',
   },
   'verification-cse-frequence': { codes: ['CSE'], raison: 'CSE : « une par an » se lit par médecin ou pour l’enfant ; quand aucune autre CSE n’a été facturée cette année pour l’enfant, les deux lectures la facturent, et le « ? » demande de le vérifier (tâche 2b, ronde 1)' },
+  'verification-msh-mic-consultation-complexe': { codes: ['VL', 'VSP', 'MPH', 'CCP'], raison: 'le « ? » porte sur MSH et MIC : les consultations complexes et très complexes « ne sont pas facturables avec une majoration complexe ou très complexe » (NGAP, 15.8 et 15.9), et MSH, MIC (15.5) ne sont pas dans leurs listes ; la consultation elle-même (VL, VSP, MPH, CCP) est due dans les deux lectures, seule la majoration est contestée (tâche 2c)' },
   'verification-gl1-80-ans': { codes: ['MSH', 'MIC'], raison: 'P11 : la GL1 est contestée ; G et la MSH ou la MIC, quand elles sont dues, le sont dans les deux lectures (famille 6)' },
   'verification-gl3-80-ans': { codes: ['MPH'], raison: 'P11, P12 : la GL3 est contestée ; la MPH du dossier APA est due dans les deux lectures (famille 6)' },
   'verification-gl-teleconsultation': { codes: ['TCG'], raison: 'C9 : la GL est contestée en téléconsultation ; la TCG est due dans les deux lectures' },
