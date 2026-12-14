@@ -264,6 +264,15 @@
       "releveLe": "2026-12-07"
     },
     {
+      "id": "ameli-ccam-annexe-24-p-260-note-1",
+      "document": "ameli-ccam-annexe-24",
+      "localisation": "Notes sous le tableau de l'article 1 « Tarifs CCAM », note (1), page 260 du fichier (aucun numéro de page imprimé) ; l'appel (1) est porté, page 1, par les deux colonnes « Coef DROM en vigueur » et « Coef DROM au 01/01/26 »",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/tarifs/tarifs-conventionnels-medecins-generalistes-specialistes#page=260",
+      "extrait": "(1) Coefficients de majoration pour les Antilles, la Guyane, la réunion et Mayotte applicables aux tarifs de remboursement « métropole »",
+      "version": "sans date imprimée ; colonnes « en vigueur », « au 01/01/25 », « au 01/07/25 »",
+      "releveLe": "2026-12-14"
+    },
+    {
       "id": "ameli-ccam-annexe-24-p-260-note-2",
       "document": "ameli-ccam-annexe-24",
       "localisation": "Notes sous le tableau de l'article 1 « Tarifs CCAM », note (2), page 260 du fichier (aucun numéro de page imprimé) ; l'appel (2) est porté, page 1, par les deux colonnes « TARIF au 01/01/25 », pas par les colonnes « TARIF au 01/07/25 »",
