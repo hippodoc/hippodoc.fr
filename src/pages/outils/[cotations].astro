@@ -39,6 +39,11 @@ import Assistant from '@/components/cotations/Assistant.tsx';
 import moteur from '@/data/cotations/moteur.json';
 import releves from '@/data/cotations/releves.json';
 import controles from '../../../outils/cotations/sources/controles.json';
+import relevesTarifs from '../../../outils/cotations/releves/ameli-tarifs-mg.json';
+import relevesAnnexe24 from '../../../outils/cotations/releves/ameli-ccam-annexe-24.json';
+import registre from '../../../outils/cotations/sources/index.json';
+import { DOCUMENT_DES_REPERES, REPERES_OUTRE_MER, TERRITOIRES } from '@/data/cotations/drom';
+import { lignesOutreMer, refusDesReperes, relevesParId } from '@/lib/cotations/drom';
 import { CHANGEMENTS, FAQ_MOYEU, PAGES_D_ACTES, RELU_PAR, TABLEAU, TEXTES, UNITES } from '@/data/cotations/moyeu';
 import { anneeDesDonnees, dateCommune, journalDesChangements, lignesDuTableau, refusDuMoyeu, relecteur, relecture, type Controle, type TarifAffiche } from '@/lib/cotations/moyeu';
 import { cotationsIndexees, cotationsPubliees, DATE_DU_RENDU, etatDesCas } from '@/lib/cotations/publication';
@@ -54,7 +59,7 @@ export function getStaticPaths() {
 }
 
 const base = moteur as { verifieLe: string; questions: { id: string }[]; codes: Code[] };
-const refus = refusDuMoyeu(base, releves, TABLEAU);
+const refus = [...refusDuMoyeu(base, releves, TABLEAU), ...refusDesReperes(base, relevesParId(relevesTarifs, relevesAnnexe24), REPERES_OUTRE_MER)];
 if (refus.length > 0) throw new Error(refus.join('\n'));
 
 /* La date de la construction (`DATE_DU_RENDU`, la même que celle des pages d'actes et de la garde) : celle
@@ -81,6 +86,14 @@ const dernierControle = [...lesControles].sort((a, b) => (a.le < b.le ? -1 : 1))
 const relu = relecture(RELU_PAR, etatDesCas());
 /* Le relecteur nommé : un lien vers sa fiche de /qui-sommes-nous, et `reviewedBy` du WebPage (§ 9.iv). */
 const fiche = relu ? relecteur(relu.nom) : null;
+
+/* Les repères outre-mer (src/data/cotations/drom.ts) : lecture seule, sous le tableau des codes ; la page d'ameli
+   d'où viennent leurs montants, son adresse et sa date. */
+const outreMer = lignesOutreMer(base, TABLEAU, REPERES_OUTRE_MER, UNITES);
+const nbOutreMer = outreMer.reduce((n, g) => n + g.lignes.length, 0);
+const pageAmeli = (registre as { id: string; adresse: string; version: string }[]).find((d) => d.id === DOCUMENT_DES_REPERES)!;
+const MG_FRANCE_DROM = 'https://www.mgfrance.org/cotation/publication/plaquettes-tarifaires';
+const eurosOutreMer = (m: number | null) => (m === null ? TEXTES.reperes.sansMontant : euros(m));
 
 const reglage = (t: TarifAffiche) => (t.depuis !== depuisCommun ? TEXTES.depuis(dateEnClair(t.depuis)) : null);
 
@@ -178,6 +191,7 @@ const faqSchema = {
           <nav aria-label={TEXTES.groupesNav}>
             <ul class="co-sauts" role="list">
               {groupes.map((g) => <li><a href={`#groupe-${g.id}`} data-ph="cotations_tableau_groupe">{TEXTES.groupeLien(g.titre, g.lignes.length)}</a></li>)}
+              <li><a href="#reperes-outre-mer" data-ph="cotations_reperes_outre_mer_saut">{TEXTES.reperes.saut}</a></li>
             </ul>
           </nav>
         </div>
@@ -241,6 +255,56 @@ const faqSchema = {
           </details>
           </div>
         ))}
+
+        {/* Repères outre-mer (MIGRATION.md § 9.iy) : les tarifs de référence d'ameli pour l'outre-mer, en lecture seule,
+            après le tableau. Le pli, comme ceux des groupes : fermé au téléphone, montré ouvert à partir de 640 px ; le
+            lien « Voir les repères outre-mer » du résultat (`#reperes-outre-mer`) l'ouvre par `:target` (cotations.css).
+            Aucun montant dans un attribut ; sous 640 px, chaque ligne en fiche, le nom du territoire au-dessus de son
+            montant (`aria-hidden` : l'en-tête de colonne le dit déjà). */}
+        <section class="co-drom" id="reperes-outre-mer" aria-labelledby="reperes-outre-mer-titre">
+          <h2 id="reperes-outre-mer-titre" class="co-drom-titre">{TEXTES.reperes.titre}</h2>
+          <p class="co-chapo">{TEXTES.reperes.chapo(dateEnClair(pageAmeli.version))}</p>
+          <p class="co-drom-mgf">{TEXTES.reperes.mgFranceAvant}<a class="co-lien-texte" href={MG_FRANCE_DROM} target="_blank" rel="noopener noreferrer" data-ph="cotations_reperes_mgfrance">{TEXTES.reperes.mgFrance}</a>.</p>
+          <details class="co-pli co-drom-pli">
+            <summary data-ph="cotations_reperes_pli">
+              <span>{TEXTES.reperes.pli(nbOutreMer)}</span>
+              <svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg>
+            </summary>
+            <div class="co-drom-corps">
+              <table class="co-drom-table" role="table" aria-labelledby="reperes-outre-mer-titre">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader" class="co-d-code">{TEXTES.reperes.colonnes.code}</th>
+                    <th scope="col" role="columnheader" class="co-d-acte">{TEXTES.reperes.colonnes.acte}</th>
+                    {TERRITOIRES.map((t) => <th scope="col" role="columnheader" class="co-d-montant">{t.titre}</th>)}
+                  </tr>
+                </thead>
+                {outreMer.map((g) => (
+                  <tbody role="rowgroup">
+                    <tr role="row" class="co-d-groupe">
+                      <th scope="colgroup" colspan="5" role="columnheader">{g.titre}</th>
+                    </tr>
+                    {g.lignes.map((l) => (
+                      <tr role="row">
+                        <th scope="row" role="rowheader" class="co-d-code"><span class="co-jeton">{l.code}</span></th>
+                        <td role="cell" class="co-d-acte">{l.libelle}</td>
+                        {l.montants.map((m, i) => (
+                          <td role="cell" class="co-d-montant">
+                            <span class="co-d-zone" aria-hidden="true">{TERRITOIRES[i].titre}</span>
+                            <span class="co-d-euros">{eurosOutreMer(m)}{m !== null && l.unite && <span class="co-d-unite"> {l.unite}</span>}</span>
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                ))}
+              </table>
+            </div>
+          </details>
+          <p class="co-drom-note">{TEXTES.reperes.noteTiret}</p>
+          <p class="co-drom-note">{TEXTES.reperes.noteCcam}</p>
+          <p class="co-drom-source">{TEXTES.reperes.sourceAvant}<a class="co-lien-texte" href={pageAmeli.adresse} target="_blank" rel="noopener noreferrer" data-ph="cotations_reperes_source">{TEXTES.reperes.sourceLien}</a>{TEXTES.reperes.sourceApres(dateEnClair(pageAmeli.version))}</p>
+        </section>
       </div>
     </section>
 
@@ -267,6 +331,7 @@ const faqSchema = {
           </details>
           <h3>{TEXTES.nonCouvertTitre}</h3>
           <ul class="co-hors" role="list">
+            <li>{TEXTES.nonCouvertOutreMer.avant}<a class="co-lien-texte" href="#reperes-outre-mer" data-ph="cotations_non_couvert_outre_mer">{TEXTES.nonCouvertOutreMer.lien}</a>{TEXTES.nonCouvertOutreMer.apres}</li>
             {TEXTES.nonCouvert.map((t) => <li>{t}</li>)}
           </ul>
           {relu && fiche && <p class="co-relu">{TEXTES.reluParAvant}<a href={fiche.lien} data-ph="cotations_relu_par">{relu.nom}</a>{TEXTES.reluParApres(dateEnClair(relu.le))}</p>}

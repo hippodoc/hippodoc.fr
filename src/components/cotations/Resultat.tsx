@@ -239,7 +239,7 @@ export function titreDEtat(a: Affichage): string | null {
   return ETATS[a.etat];
 }
 
-function Corps({ a, T, copiee, copier }: { a: Affichage; T: Titre; copiee: string | null; copier: Copier }) {
+function Corps({ a, T, copiee, copier, reperesOutreMer }: { a: Affichage; T: Titre; copiee: string | null; copier: Copier; reperesOutreMer?: string }) {
   const etat = titreDEtat(a);
   if (a.etat === 'cotation') {
     return (
@@ -290,13 +290,19 @@ function Corps({ a, T, copiee, copier }: { a: Affichage; T: Titre; copiee: strin
           </li>
         ))}
       </ul>
+      {/* L'outre-mer n'est pas coté : le lien mène aux repères du moyeu, les tarifs de référence d'ameli (§ 9.iy). */}
+      {a.etat === 'hors-champ' && reperesOutreMer && (
+        <p className="co-reperes">
+          <a className="co-lien" href={reperesOutreMer} data-ph="cotations_reperes_outre_mer">Voir les repères outre-mer</a>
+        </p>
+      )}
       <NePasAjouter a={a} T={T} />
       <Liste titre="Rappels" items={a.rappels} T={T} classe="co-rappels" />
     </>
   );
 }
 
-export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux, copiee, copier, patientSuivant, copierLien, idTitre, avant, secteur }: {
+export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux, copiee, copier, patientSuivant, copierLien, idTitre, avant, secteur, reperesOutreMer }: {
   affichage: Affichage;
   titreNiveau: 2 | 3;
   dateActe: string;
@@ -311,6 +317,8 @@ export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux,
   avant?: ReactNode;
   /** Le secteur des montants, dit en clair (« Secteur 2 sans OPTAM · tarif opposable ») : toujours écrit (R2). */
   secteur?: string;
+  /** L'adresse des repères outre-mer du moyeu, quand le médecin exerce outre-mer (le cas n'est pas coté). */
+  reperesOutreMer?: string;
 }) {
   const H = `h${titreNiveau}` as Titre;
   const T = `h${titreNiveau + 1}` as Titre;
@@ -322,7 +330,7 @@ export function Resultat({ affichage, titreNiveau, dateActe, verifieLe, signaux,
       {avant}
       <p className="co-lecture">Lecture de ton lien…</p>
       <div className="co-res-corps">
-        <Corps a={affichage} T={T} copiee={copiee} copier={copier} />
+        <Corps a={affichage} T={T} copiee={copiee} copier={copier} reperesOutreMer={reperesOutreMer} />
         <div className="co-actions">
           {affichage.texteCopie && (
             <button type="button" className="co-btn co-btn-plein" onClick={() => copier(affichage.texteCopie, 'tout', 'tout')} data-ph="cotations_copie">

@@ -543,6 +543,8 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   // Le résultat ne se redessine que quand il change (pas à chaque appui, avant que le calcul ne suive).
   const cleSignaux = signaux.map((x) => x.texte).join('|');
   const secteurDuResultat = secteurEnClair(qSecteur ? valeurAffichee(qSecteur, calculees) : undefined);
+  // Outre-mer : le cas n'est pas coté ; le résultat mène aux repères du moyeu (sur une page d'acte, au moyeu).
+  const reperesOutreMer = calculees.territoire === 'drom' ? (pageActe === undefined ? '#reperes-outre-mer' : '/outils/cotations#reperes-outre-mer') : undefined;
   const resultat = useMemo(
     () => (
       <Resultat
@@ -557,10 +559,11 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
         copierLien={copierLien}
         idTitre={idTitre}
         secteur={secteurDuResultat}
+        reperesOutreMer={reperesOutreMer}
       />
     ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [affichage, titreNiveau, dateCalculee, cleSignaux, copiee, idTitre, secteurDuResultat],
+    [affichage, titreNiveau, dateCalculee, cleSignaux, copiee, idTitre, secteurDuResultat, reperesOutreMer],
   );
 
   const fiche = (titre: string, questions: Q[], classe: string, avant?: ReactNode) =>
