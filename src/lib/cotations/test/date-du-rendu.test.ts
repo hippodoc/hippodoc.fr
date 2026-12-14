@@ -124,3 +124,16 @@ test('dateDuBuild : un moyeu construit sans date arrête le contrôle, jamais l�
 test('le moyeu construit porte sa date (si dist/ est là)', { skip: !existsSync('dist/outils/cotations/index.html') }, () => {
   assert.ok(estDateIso(dateDuBuildDansLeHtml(readFileSync('dist/outils/cotations/index.html', 'utf8'))));
 });
+
+// ——— Le menu (plan 3, tâche 7) : « Cotations » le 6 janvier 2027, cotations publiées ———
+import { MENU_AVEC_COTATIONS, MENU_COTATIONS_LE, menuAvecCotations } from '../../menu-outils.ts';
+
+test('menu : « Cotations » le 6 janvier 2027, et seulement si les cotations sont publiées', () => {
+  assert.equal(MENU_COTATIONS_LE, '2027-01-06');
+  assert.equal(menuAvecCotations('2027-01-05', true), false, 'la veille');
+  assert.equal(menuAvecCotations('2027-01-06', true), true, 'le jour même');
+  assert.equal(menuAvecCotations('2027-03-01', true), true);
+  assert.equal(menuAvecCotations('2027-01-06', false), false, 'garde des cotations fermée : pas de lien vers une page absente');
+  assert.equal(menuAvecCotations('2027-01-06'), true, 'le dépôt : cotations publiées depuis le 13 décembre 2026');
+  assert.equal(MENU_AVEC_COTATIONS, menuAvecCotations(DATE_DU_RENDU));
+});

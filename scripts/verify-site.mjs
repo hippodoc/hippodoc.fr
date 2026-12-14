@@ -23,7 +23,8 @@ import { PAGES_ACTES, cheminDeLaPage } from '../src/data/cotations/pages.ts';
 import { FAQ_MOYEU, RELU_PAR } from '../src/data/cotations/moyeu.ts';
 import { relecteur, relecture, tarifsPlusRecentsQueLaPage } from '../src/lib/cotations/moyeu.ts';
 import { FIL_DES_OUTILS_LE, MAILLON_OUTILS, filParLesOutils } from '../src/lib/fil-des-outils.ts';
-import { dateDuBuild } from '../src/lib/date-du-rendu.ts';
+import { dateDuBuild, depuis } from '../src/lib/date-du-rendu.ts';
+import { MENU_COTATIONS_LE } from '../src/lib/menu-outils.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /* La garde de publication des cotations (bloc « cotations », plus bas) : le plancher des FAQ et le
@@ -661,7 +662,20 @@ if (motsAccueil < MOTS_ACCUEIL_MIN) {
 // Logo et bouton « Ressources » nommés en § 9.hw (1er décembre 2026) : ils
 // étaient les deux seuls contrôles de l'en-tête relevés sans nom stable.
 // § 9.il (7 décembre 2026) : Ressources remplacé par Outils gratuits et Blog.
-const MESURE_ENTETE_PIED = [
+// § 9.iy, tâche 7 : « Cotations » entre dans la liste, le tiroir et le pied le MENU_COTATIONS_LE
+// (6 janvier 2027, src/lib/menu-outils.ts), date du BUILD lue dans dist/ (`DATE_DU_BUILD`), si les
+// cotations sont publiées : trois repères de plus, nouvelles séries (`MESURE_COTATIONS`), insérés
+// juste avant « Tous les outils » ; avant, la liste d'avant.
+const MENU_COTATIONS = depuis(MENU_COTATIONS_LE, DATE_DU_BUILD.date) && COTATIONS_PUBLIEES;
+const MESURE_COTATIONS = {
+  'header : a | /outils | landing_resource_outils |  |  | Tous les outils La calculette fiscale, et ceux qui arrivent':
+    'header : a | /outils/cotations | landing_resource_cotations |  |  | Cotations La cotation et ses textes, acte par acte',
+  'header : a | /outils | landing_mobile_resource_outils |  |  | Tous les outils La calculette fiscale, et ceux qui arrivent':
+    'header : a | /outils/cotations | landing_mobile_resource_cotations |  |  | Cotations La cotation et ses textes, acte par acte',
+  'footer : a | /outils | landing_footer_outils |  |  | Tous les outils':
+    'footer : a | /outils/cotations | landing_footer_cotations |  |  | Cotations',
+};
+const MESURE_ENTETE_PIED_AVANT = [
   'header : a | / | landing_nav_logo |  |  | Hippodoc',
   'header : a | /#sous-la-surface | landing_nav_comment_ca_marche |  |  | Comment ça marche',
   'header : a | /#parcours | landing_nav_pour_qui |  |  | Pour qui',
@@ -714,6 +728,8 @@ const MESURE_ENTETE_PIED = [
   'footer : a | /rgpd | landing_footer_rgpd |  |  | RGPD',
   'footer : button |  |  |  | data-cookie-prefs | Préférences cookies',
 ];
+const MESURE_ENTETE_PIED = MESURE_ENTETE_PIED_AVANT.flatMap((r) => (MENU_COTATIONS && MESURE_COTATIONS[r] ? [MESURE_COTATIONS[r], r] : [r]));
+if (Object.keys(MESURE_COTATIONS).some((r) => !MESURE_ENTETE_PIED_AVANT.includes(r))) fail('en-tête et pied : MESURE_COTATIONS vise un repère absent de MESURE_ENTETE_PIED_AVANT');
 // Pages sans l'en-tête ni le pied du site, et pourquoi.
 const PAGES_SANS_ENTETE = new Set([
   '/essai/index.html',         // page de campagne, noindex : son propre en-tête, sans menu
@@ -2129,6 +2145,8 @@ const ADRESSES_DES_OUTILS = [];
     else {
       const colonne = html.slice(debutColonne, finColonne);
       const liens = [...colonne.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
+      // Au-delà de sept liens, seulement les plus utilisés et « Tous les outils » (CLAUDE.md, § 9.il).
+      if (liens.length > 7) fail(`outils : la colonne « Outils gratuits » du pied a ${liens.length} liens, sept au plus (les plus utilisés et « Tous les outils »)`);
       if (!liens.some((m) => /\bhref="\/outils"/.test(m[1]))) fail(`outils : la colonne « Outils gratuits » du pied ne mène pas à /outils`);
       for (const [, attrs, interieur] of liens) {
         const href = attrs.match(/\bhref="([^"]*)"/)?.[1];
@@ -2138,7 +2156,7 @@ const ADRESSES_DES_OUTILS = [];
         else if (!libelle.startsWith(titreDeLaPage.get(href))) fail(`outils : le pied libelle ${href} « ${libelle} », /outils « ${titreDeLaPage.get(href)} » : le libellé du pied doit commencer par le titre de la page`);
       }
     }
-    if (errors.length === avant) console.log(`Outils : ${enLigne.length} en ligne, ${enPreparation} en préparation, mêmes adresses dans la page, le JSON-LD et le menu`);
+    if (errors.length === avant) console.log(`Outils : ${enLigne.length} en ligne, ${enPreparation} en préparation, mêmes adresses dans la page, le JSON-LD et le menu ; cotations ${MENU_COTATIONS ? '' : 'pas encore '}dans le menu (le ${MENU_COTATIONS_LE}, date du build ${DATE_DU_BUILD.date})`);
   }
 }
 /* Cotations : publication (MIGRATION.md § 9.ir ; plan 2 des cotations, tâche 2). Arrêt B : aucune

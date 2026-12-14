@@ -18612,6 +18612,86 @@ change ; angle mort dit dans son en-tête : un bloc retiré l'est en entier, son
 `DATE_DU_RENDU=2026-12-20` (nouveau fil) ; `npm run test:cotations` (466, dont 8 nouveaux :
 `src/lib/cotations/test/date-du-rendu.test.ts`, 12 après la ronde 1). `dist/` laissé construit sans la variable.
 
+#### 9.iy, tâche 7 : « Cotations » dans le menu et le pied, le 6 janvier 2027 (14 décembre 2026)
+
+Conception § 8 : l'outil de cotations entre dans la liste « Outils gratuits » de l'en-tête, le tiroir et la colonne
+« Outils gratuits » du pied, pas avant le **6 janvier 2027** (bilan à 30 jours du simulateur). Codé dès maintenant
+derrière la date de la construction ; avant elle, l'en-tête et le pied ne changent pas.
+
+**⚠️ Condition de la mise en ligne** (la session programmée du 6 janvier la vérifie avant de lancer la construction) :
+le bilan à 30 jours du simulateur, repli décidé en § 9.il (CLAUDE.md, « Un seul en-tête, un seul pied ») : si les
+clics vers /simulateur depuis les autres pages du site, sur ordinateur, sont tombés de 20 % ou plus avec les
+simulations sur ordinateur en baisse aussi, « Simulateur » reprend dans la barre la place de « Pour qui », et le
+propriétaire tranche avant d'ajouter une entrée à la liste ; `MENU_COTATIONS_LE` se repousse alors (une ligne). Le
+build se lance après 01:00, heure de Paris (date UTC) ; ne jamais revenir à un déploiement construit avant.
+
+**Code** : `src/lib/menu-outils.ts` (nouveau) : `MENU_COTATIONS_LE = '2027-01-06'`, `menuAvecCotations()` (la date
+atteinte ET les cotations publiées, `cotationsIndexees()` : un lien du menu ne mène qu'à un outil en ligne),
+`MENU_AVEC_COTATIONS` (lu une fois par construction). `Header.astro` : l'entrée `COTATIONS` dans `outilsItems`, donc
+dans la liste et le tiroir ; `Footer.astro` : le lien dans la colonne « Outils gratuits ».
+
+**L'entrée** (texte nouveau, à l'écran à partir du 6 janvier) : titre « Cotations » (le titre de la ligne de
+`/outils`, que « 4 novodecies » exige en tête du titre du menu), explication « La cotation et ses textes, acte par
+acte » (40 signes, entre « Ton conseil de l'Ordre, fac par fac », 35, et « PDF offert : licence, contrat,
+cotisations », 42 ; ni montant, ni code, ni mot de `MOTS_INTERDITS`) ; au pied, « Cotations ».
+
+**Sa place : juste avant « Tous les outils »**, dans la liste, le tiroir et le pied. Raisons : les outils déjà là
+gardent leur rang, donc leurs clics restent comparables avant et après (le bilan du simulateur et des autres
+entrées se lit sur des séries continues, § 9.il) ; la liste n'est pas rangée par groupe de `/outils` (le simulateur,
+« Cotisations et impôts », est en tête, puis le guide des déclarations, puis deux « Contrats et démarches ») mais
+par ancienneté dans le menu après le simulateur ; et l'outil vise aussi les médecins installés, quand les entrées
+d'avant parlent d'abord aux remplaçants. Le pied passe à sept liens, la limite (« au-delà de sept liens, seulement
+les plus utilisés ») : aucun retrait.
+
+**Mesure** : trois séries nouvelles, du nom de leurs voisines : `landing_resource_cotations` (liste),
+`landing_mobile_resource_cotations` (tiroir, `phMobile`), `landing_footer_cotations` (pied). Aucune série existante
+ne change de nom ni de place relative. `verify-site.mjs` : `MESURE_ENTETE_PIED_AVANT` (la liste d'avant) et
+`MESURE_COTATIONS` (les trois repères, insérés devant ceux de « Tous les outils ») ; le choix se fait sur la date du
+BUILD lue dans dist/ et la publication des cotations. « 4 novodecies » refuse aussi une colonne « Outils gratuits »
+du pied de plus de sept liens.
+
+**« Tous les outils »** : son explication, « La calculette fiscale, et ceux qui arrivent », nomme ce que la liste ne
+montre pas. Après le 6 janvier, la liste montre les cotations, pas la calculette, et un outil reste en préparation
+(le contrat) : elle reste juste, inchangée.
+
+**Mesuré** (build forcé au 6 janvier, contre un témoin construit le même jour sans l'entrée ; Chromium et
+WebKitGTK 2.52 ; `/tarifs` ; 320 × 640, 360 × 740, 390 × 844, 600 × 960, 960 × 800, 1 024 × 768, 1 180 × 820 ; police
+chargée et bloquée, espacement de texte agrandi WCAG 1.4.12) :
+- liste (≥ 960 px) : six liens, titres alignés sur le mot « Outils » (à 0,1 px), aucun chevauchement, aucun texte
+  qui déborde, bas de la liste à 457 px (Chromium ; 451 WebKit) dans une fenêtre de 768 px ; avec l'espacement
+  agrandi, 615 px, l'explication des cotations sur deux lignes comme les autres ;
+- pied : sept liens, cibles de 44 px, aucun chevauchement ni débordement ; colonnes de 289 à 333 px de haut à
+  partir de 960 px (+ 44 px) ; pied de 887 à 931 px à 960 px, de 532 à 576 px à 1 180 px ; 1 205 à 1 249 px à 390 px ;
+- tiroir : aucune page qui déborde, aucun chevauchement, aucun texte coupé ; l'explication des cotations tient sur
+  une ligne à partir de 360 px, deux à 320 px (comme les autres) ;
+- **⚠️ le tiroir à 390 × 844 ne tient plus sans défiler** : place libre au bas du milieu + 11,2 px avant (Chromium ;
+  + 14 WebKit), − 49,8 px après (− 47 WebKit) : la ligne de 60 px et son filet. « Tous les outils » passe sous le
+  fondu, à moitié visible (capture `le06-tiroir-390x844-chargee-chromium.png`) ; le milieu défile et le fondu le
+  dit, comme déjà à 320 × 640 et 360 × 740. 600 × 960 tient (+ 66 px, + 127 avant). Avec l'espacement agrandi, le
+  tiroir défilait déjà (− 149 px à 390 × 844), il défile de 236 px.
+
+**À décider par le propriétaire avant le 6 janvier** (rien n'est raccourci sans lui) :
+1. accepter le défilement à 390 × 844 (le fondu le signale ; c'est déjà le cas sous 375 px) ;
+2. ôter les explications de la seconde feuille du tiroir (pas de la liste de l'ordinateur) : environ 19 px par ligne,
+   cinq lignes, + 45 px de place libre ; les titres seuls disent moins ;
+3. resserrer les lignes de la seconde feuille (60 → 52 px de haut, comme la première) : 40 px, encore − 10 px ;
+4. sortir « Guide du remplaçant » du tiroir (il reste dans le pied et sur /outils) : + 11 px, comme avant ;
+5. sortir « Cotations » du tiroir seulement (liste et pied l'ont) : rien ne change au téléphone.
+
+**Preuves** (`scripts/comparer-builds.mjs`, qui gagne `--sans=entete,pied` : `<header class="hd">` et
+`<footer class="ft">` retirés des deux côtés, et, pour chaque changement, les liens ajoutés ou retirés et l'ordre des
+autres) :
+- build du 14 décembre contre celui d'avant la tâche : identique, 1 483 fichiers, aucune différence ;
+- build forcé au 6 janvier 2027 contre un témoin au même jour forcé, `MENU_COTATIONS_LE` reporté à 2099 :
+  **122 pages** (toutes celles qui ont l'en-tête et le pied) changent, et seulement par eux ; l'en-tête gagne deux
+  liens (la liste et le tiroir, juste avant « Tous les outils »), le pied un (avant « Tous les outils ») ; les autres
+  liens sont les mêmes, dans le même ordre ; aucune feuille, aucun script, aucun autre fichier.
+
+**Vérifié** : build (124 pages) et `verify-site.mjs`, sans la variable (menu d'avant) et avec
+`DATE_DU_RENDU=2027-01-06` (menu avec les cotations ; aussi sans la variable sur ce build : la date se lit dans dist/) ;
+le témoin vérifié à la date du 6 janvier échoue (« la mesure diverge de MESURE_ENTETE_PIED au repère 10 ») ;
+`npm run test:cotations`.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

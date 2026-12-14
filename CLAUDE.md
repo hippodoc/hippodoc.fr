@@ -90,6 +90,19 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   chacun de ses liens, hors /outils, mène à un outil en ligne de /outils. La FAQ et la
   calculette ne sont plus dans l'en-tête : la FAQ reste dans le pied et sur /tarifs, la
   calculette dans le pied, les pages du guide des déclarations et /outils.
+  **Cotations, le 6 janvier 2027** (§ 9.iy, tâche 7) : « Cotations » (/outils/cotations,
+  « La cotation et ses textes, acte par acte ») entre dans la liste, donc dans le tiroir,
+  juste avant « Tous les outils », et dans la colonne « Outils gratuits » du pied, avant
+  « Tous les outils » (sept liens, la limite) ; séries nouvelles `landing_resource_cotations`,
+  `landing_mobile_resource_cotations`, `landing_footer_cotations`. Codé derrière
+  `MENU_AVEC_COTATIONS` (`src/lib/menu-outils.ts` : `depuis('2027-01-06')` et cotations
+  publiées) ; `verify-site.mjs` connaît les deux états de `MESURE_ENTETE_PIED` (date du build
+  lue dans dist/). **Condition de la mise en ligne**, vérifiée par la session programmée du
+  6 janvier avant la construction : le bilan à 30 jours du simulateur (repli ci-dessous,
+  § 9.il) ; s'il déclenche le repli, le propriétaire tranche avant, et la date de
+  `MENU_COTATIONS_LE` se repousse. ⚠️ Mesuré : avec elle, le tiroir à 390 × 844 ne tient
+  plus sans défiler (− 50 px, contre + 11 px avant) : décision du propriétaire en § 9.iy,
+  tâche 7, avant la date.
   Fermée, la liste n'est que transparente et sans clic (`opacity: 0`,
   `pointer-events: none`), jamais masquée par `visibility` : un lecteur d'écran qui lit à
   la flèche atteint ses liens, et le focus de l'un d'eux l'ouvre (survol et
@@ -133,7 +146,7 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   (« Produit » : Comment ça marche, Pour qui, Tarifs, FAQ, Comparatif des logiciels ;
   « Outils gratuits », du même mot que la liste : Simulateur Super-Net, Guide des
   déclarations, Calculette fiscale, Licence de remplacement, Guide du remplaçant (PDF),
-  Tous les outils, et au-delà de sept liens, seulement les plus utilisés et « Tous les
+  Cotations (à partir du 6 janvier 2027), Tous les outils, et au-delà de sept liens, seulement les plus utilisés et « Tous les
   outils » ; « À propos » : Qui sommes-nous ?, Blog, e-mail, téléphone), une bande
   légale ; la marque passe à gauche des
   colonnes à partir de 1 180 px seulement (en dessous, elle n'avait pas la place de la
