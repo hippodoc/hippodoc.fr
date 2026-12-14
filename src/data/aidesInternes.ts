@@ -303,6 +303,8 @@ export const SALAIRE = {
   sujetion: 435.18,
   /** Prime de responsabilité, brut par an. */
   responsabilite: { '4e année': 2154.1, '5e année': 4273.93 } as Record<string, number>,
+  /** Gardes (arrêté du 20 mai 2016, art. 1 et 2, montants du 1er janvier 2024) : brut par garde. */
+  gardes: { semaine: 234.8, demiSemaine: 117.39, dimanche: 256.86, demiDimanche: 128.43 },
   /** Docteur junior, toutes spécialités, médecine générale comprise : annexe XI du même arrêté (année de
       phase 3) et prime d'autonomie supervisée (arrêté du 11 février 2020, article 2). L'instruction DGOS
       du 21 mai 2026 donne 2 375 € par mois pour la médecine générale, l'arrondi de ce montant. */

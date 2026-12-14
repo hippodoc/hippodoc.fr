@@ -539,11 +539,12 @@ if (!/<a\b[^>]*href="\/faq"[^>]*data-ph="landing_faq_all"/.test(questionsAccueil
 if (!questionsAccueil.includes('data-calendly="faq_accueil"')) {
   fail('accueil, questions : le lien de rendez-vous data-calendly="faq_accueil" a disparu de la fin de la FAQ');
 }
-// Guides (DA 2026, phase 3) : six liens internes, en chemins relatifs.
+// Guides (DA 2026, phase 3) : sept liens internes, en chemins relatifs (six jusqu'au 14 décembre 2026 ;
+// les aides de l'interne entrent en quatrième outil, MIGRATION.md § 9.jh).
 const guidesAccueil = accueil.match(/<section\b[^>]*data-landing-section="guides"[\s\S]*?<\/section>/)?.[0] ?? '';
 const liensGuides = [...guidesAccueil.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].map((m) => m[1]);
-if (liensGuides.length !== 6 || liensGuides.some((h) => !h.startsWith('/')) || new Set(liensGuides).size !== 6) {
-  fail(`accueil, guides : 6 liens internes distincts attendus, en chemins relatifs — trouvé ${liensGuides.join(', ') || 'aucun'}`);
+if (liensGuides.length !== 7 || liensGuides.some((h) => !h.startsWith('/')) || new Set(liensGuides).size !== 7) {
+  fail(`accueil, guides : 7 liens internes distincts attendus, en chemins relatifs — trouvé ${liensGuides.join(', ') || 'aucun'}`);
 }
 // Scène finale (DA 2026, phase 3) : une seule demande, l'inscription. Pas de lien de
 // rendez-vous sous un bouton principal (§ 9.r : zéro clic en 150 jours).
