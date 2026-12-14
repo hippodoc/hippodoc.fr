@@ -1029,6 +1029,9 @@ domicile du patient » (V85 l. 30612, 9,60 €, A24 p. 253), « Facturation : en
 YYYY490 « Non ajoutée » et « ? » ; à préciser (le défaut) : rien de plus, « ? Précise ». Avec VL ou VSP, l'ECG n'est pas noté
 (B22) : son supplément non plus.
 
+**I53 revu (14 décembre 2026)** : la CCP ne retire l'implant du P27 que quand elle est due (moins de 26 ans) ; cochée pour
+un adulte, le retrait d'implant face à G et sa majoration de garde ou MCU sort non couvert, comme sans elle.
+
 **I41 revu (14 décembre 2026)** : la plaie superficielle de la main reste non couverte (le modificateur R est un pourcentage,
 +50 %, LAP p. 184, et le moteur ne porte que des montants écrits) ; la raison dit désormais le code selon la longueur
 (QZJA002, QZJA017 ou QZJA015) et que R s'y ajoute.

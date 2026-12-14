@@ -35,6 +35,7 @@
       "jour": "dimanche-ferie",
       "heure": "jour",
       "garde": true,
+      "age": "26-79",
       "actes": [
         "implant"
       ],
@@ -113,6 +114,7 @@
       "jour": "ouvre",
       "heure": "jour",
       "adresse": "non",
+      "age": "26-79",
       "relation": "autre-mt",
       "sollicite4j": true,
       "actes": [

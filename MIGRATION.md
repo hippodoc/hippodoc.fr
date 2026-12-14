@@ -18888,6 +18888,12 @@ relecteur de la facturation : `actes-mgf-rapport.md` (scratchpad de la session).
   changent toutes : les réponses effectives portent les défauts des six questions nouvelles ; les jeux tirés changent
   (six actes de plus).
 - **Poids** : `moteur.json` 90 Ko en gzip (82 Ko avant ; plafond 100 Ko).
+- **Faute ancienne révélée par les contrôles lourds** (les tirages ont changé avec les actes nouveaux) : retrait d'implant avec
+  la CCP cochée pour un patient de 26 ans et plus (CCP non due), patient adressé sous 4 jours (MCU) : QZGA002 seul
+  (41,80 €) alors que G + MCU (45,00 €) le dépasse. Les cinq règles `hors-champ-p27-*-implant` n'écartaient la CCP que
+  cochée ; elles l'écartent maintenant quand elle est due (moins de 26 ans) : le cas sort non couvert, comme sans la CCP.
+  La même forme (« acte coché » au lieu d'« acte dû ») reste dans d'autres listes (CSO, CSE, ASE, CTE, avis ponctuel) ;
+  aucune faute trouvée là par les contrôles.
 
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 

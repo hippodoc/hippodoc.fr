@@ -107593,8 +107593,20 @@ export const BASE: Base = {
           },
           {
             "non": {
-              "q": "actes",
-              "contient": "ccp"
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "ccp"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "0-5",
+                    "6-15",
+                    "16-25"
+                  ]
+                }
+              ]
             }
           },
           {
@@ -107946,8 +107958,20 @@ export const BASE: Base = {
           },
           {
             "non": {
-              "q": "actes",
-              "contient": "ccp"
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "ccp"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "0-5",
+                    "6-15",
+                    "16-25"
+                  ]
+                }
+              ]
             }
           },
           {
@@ -108408,8 +108432,20 @@ export const BASE: Base = {
           },
           {
             "non": {
-              "q": "actes",
-              "contient": "ccp"
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "ccp"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "0-5",
+                    "6-15",
+                    "16-25"
+                  ]
+                }
+              ]
             }
           },
           {
@@ -108892,8 +108928,20 @@ export const BASE: Base = {
           },
           {
             "non": {
-              "q": "actes",
-              "contient": "ccp"
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "ccp"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "0-5",
+                    "6-15",
+                    "16-25"
+                  ]
+                }
+              ]
             }
           },
           {
@@ -109493,8 +109541,20 @@ export const BASE: Base = {
           },
           {
             "non": {
-              "q": "actes",
-              "contient": "ccp"
+              "tous": [
+                {
+                  "q": "actes",
+                  "contient": "ccp"
+                },
+                {
+                  "q": "age",
+                  "dans": [
+                    "0-5",
+                    "6-15",
+                    "16-25"
+                  ]
+                }
+              ]
             }
           },
           {
