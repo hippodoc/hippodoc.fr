@@ -19573,11 +19573,19 @@ mot ajouté, `updatedDate` au 14 décembre 2026 (frontmatter et `src/generated/b
 - `guide-impots-internes-remplacants`, partie sur la déclaration : « ton **salaire d'interne** » →
   `/outils/aides-internes#salaire`.
 
-**Signalé, non corrigé** (décision du propriétaire) : dans `frais-pros-medecins-salaries-internes-2026`,
-« Prime de responsabilité SASPAS : 125 €/mois brut en médecine générale, à partir de la 4e année ».
-L'annexe X de l'arrêté du 8 juillet 2022 (montants au 1er juillet 2023) donne une prime de
-responsabilité de 2 154,10 € brut par an en 4e année (environ 180 € par mois) et 4 273,93 € en 5e année
-(outils/aides-internes/sources.md). Et « avec logement à titre onéreux » (indemnité d'hébergement) n'est
+**Correction factuelle** (accord du propriétaire, 14 décembre 2026 : « corrige la prime de
+responsabilité ») : dans `frais-pros-medecins-salaries-internes-2026`, « **Prime de responsabilité
+SASPAS** : 125 €/mois brut en médecine générale, à partir de la 4e année. » devient « **Prime de
+responsabilité** : 2 154,10 €/an brut en 4e année (environ 180 €/mois), 4 273,93 €/an en 5e année. »
+Source : annexe X de l'arrêté du 8 juillet 2022, montants au 1er juillet 2023 (« V-Montant brut annuel
+de la prime de responsabilité / internes en médecine de 5e année 4 273,93 / internes en médecine et en
+pharmacie de 4e année 2 154,10 » ; outils/aides-internes/sources.md). 125 € par mois, soit 1 500 € par
+an, était le montant d'avant cette revalorisation ; la prime vaut pour tous les internes de 4e et
+5e année, pas pour le seul SASPAS. **Reste au propriétaire** : l'image 15 du diaporama
+(`frais-pros-medecins-salaries-internes-2026-slide-15.png`) montre encore « Prime de responsabilité
+SASPAS · 125 € brut / mois » ; une image ne se retouche pas ici, elle se refait avec le kit de fiche.
+
+**Signalé, non corrigé** : « avec logement à titre onéreux » (indemnité d'hébergement) n'est
 pas dans le texte relu (D6153-10-1, 8° ; arrêté du 3 juillet 2018) : condition peut-être tirée du
 formulaire de demande, non vérifiée. La page des aides ne la mentionne pas.
 
