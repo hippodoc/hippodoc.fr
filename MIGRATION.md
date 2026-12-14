@@ -18026,6 +18026,20 @@ conseil du tableur sur le nombre de jours « déclaratif » du forfait mobilité
 - **Preuve « pages inchangées »** : construit contre `main`, seuls diffèrent `/outils`, `llms.txt`,
   le sitemap, et s'ajoutent la page, sa feuille et son image de partage.
 
+**Relecture du 14 décembre 2026** (question du propriétaire : « complet, à jour, intuitif, fluide,
+stylé, pertinent et cohérent ? ») :
+- Au téléphone, le résultat était sous dix cases : une barre collée au bas des questions dit le total et
+  le nombre d'aides au fil des réponses et mène au résultat (72 px libres à droite pour la bulle).
+- Section « Ton salaire d'interne, année par année » (tableau de la 1re à la 5e année, docteur junior
+  de médecine générale, sujétions et primes de responsabilité) et sa question « Combien gagne un
+  interne en médecine ? ». Titre de la page : « Aides, primes et salaire de l'interne en médecine ».
+- Question « Tu es docteur junior de médecine générale » : prime de 1 000 € par mois en ZIP, qui
+  remplace les indemnités de transport et d'hébergement (elles ne s'affichent plus avec elle).
+- Plis CESP (1 200 € par mois, arrêté du 16 octobre 2026) et aides des collectivités (L1511-8 CGCT),
+  fiche « APL ou ALS » à 28 ans ou plus ; « laisse vide le reste » dans le chapô.
+- Le total passe 1 000 € : milliers écrits à part (compteurs et `mod()`), vérifié dans Chromium et
+  WebKit (84, 514, 1 084, 1 028, 486 €). Preuve de /outils : « 11 aides ». `PLANCHER_FAQ` : 642.
+
 **Ce qui reste au propriétaire**
 1. Le nom du syndicat, et s'il faut le citer (« d'après le tableur de … ») : la page ne le cite pas.
 2. Le fil d'Ariane des outils existants : c'est la première page publiée sous `/outils/` ; la
@@ -18034,8 +18048,9 @@ conseil du tableur sur le nombre de jours « déclaratif » du forfait mobilité
 3. Points sans texte clair, dits comme tels sur la page : l'interne au forfait étudiant de la CAF
    (déduit de son inscription en DES), la date de la limite de 28 ans, le cumul du forfait mobilités
    durables avec l'indemnité de transport de 130 € (la page ne l'affirme pas).
-4. Étape 2 possible : une page par grosse aide, la grille de salaire de l'interne par année (les
-   montants de l'annexe X de l'arrêté du 8 juillet 2022 sont déjà relevés dans le rapport de session).
+4. Étape 2 possible : une page par grosse aide (le salaire est sur la page depuis le 14 décembre).
+6. Liens depuis les articles `frais-pros-medecins-salaries-internes-2026` et
+   `guide-impots-internes-remplacants` vers la page : contenu d'article modifié, à décider.
 5. L'entrée dans la liste « Outils gratuits » de l'en-tête ou le pied : non faite (mesure aux sept
    largeurs exigée) ; le `<h1>` de `/outils` reste sans « Tous » (six outils désormais : à décider).
 

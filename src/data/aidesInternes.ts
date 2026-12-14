@@ -52,6 +52,7 @@ export const GROUPES: Groupe[] = [
       { id: 'ambu', libelle: 'C’est un stage ambulatoire', aide: 'Chez un praticien : cabinet, maison de santé, SASPAS…' },
       { id: 'km15', libelle: 'Il est à plus de 15 km de ton CHU et de chez toi' },
       { id: 'zip', libelle: 'Il est en zone d’intervention prioritaire', aide: 'La ZIP de la carte de ton ARS.' },
+      { id: 'dj', libelle: 'Tu es docteur junior de médecine générale', aide: 'La 4e année du DES, depuis novembre 2026.' },
     ],
   },
   {
@@ -102,6 +103,7 @@ export const AIDES: Aide[] = [
     montant: '300 € brut par mois',
     mensuel: 300,
     si: { ambu: true, zip: true },
+    saufSi: { dj: true },
     demarche: 'Demande-la au service des affaires médicales de ton CHU de rattachement, avec le formulaire de ton CHU.',
     piege: 'La zone, c’est celle de ton stage, pas celle de ton logement. Vérifie-la sur la carte de ton ARS avant le début du semestre.',
     question: 'Combien vaut l’indemnité d’hébergement de l’interne en stage ambulatoire ?',
@@ -115,12 +117,29 @@ export const AIDES: Aide[] = [
     montant: '130 € brut par mois',
     mensuel: 130,
     si: { ambu: true, km15: true },
+    saufSi: { dj: true },
     demarche: 'Demande-la à ton CHU de rattachement avec le formulaire de l’arrêté, l’adresse du stage et un justificatif de domicile.',
     piege: 'Tu attestes ne toucher aucune autre prise en charge de tes trajets : c’est elle ou le remboursement de ton abonnement, pas les deux.',
     question: 'Qui a droit à l’indemnité de transport de 130 € de l’interne ?',
     reponse:
       'L’interne en stage ambulatoire dont le lieu de stage est à plus de 15 km à la fois de son CHU de rattachement et de son domicile. Elle vaut 130 € brut par mois. Un stage dans un hôpital périphérique n’y ouvre pas droit : le texte vise le stage ambulatoire. Dans ta demande, tu attestes ne bénéficier d’aucun autre dispositif de prise en charge de tes frais de transport pendant le stage.',
     source: { texte: 'Arrêté du 4 mars 2014 et article D6153-10-1 du code de la santé publique', url: `${LEGI}LEGIARTI000028690357` },
+  },
+  {
+    id: 'dj-zip',
+    titre: 'Prime des docteurs juniors en ZIP',
+    montant: '1 000 € brut par mois',
+    mensuel: 1000,
+    si: { dj: true, zip: true },
+    demarche: 'Elle est versée avec ta rémunération pour chaque mois de stage en zone d’intervention prioritaire : vérifie qu’elle apparaît sur ta fiche de paie.',
+    piege: 'Elle remplace les indemnités de transport (130 €) et d’hébergement (300 €) : pas de cumul.',
+    question: 'Combien touche un docteur junior de médecine générale en zone sous-dense ?',
+    reponse:
+      '1 000 € brut par mois de stage en zone d’intervention prioritaire, en plus de sa rémunération de 2 375 € brut par mois et de sa prime d’autonomie supervisée de 5 000 € brut par an. Elle ne se cumule pas avec les indemnités de transport et d’hébergement des internes. S’y ajoute une prime de 500 € brut par semestre à partir de 200 actes ou consultations par mois en moyenne.',
+    source: {
+      texte: 'Arrêté du 27 août 2025 relatif au régime indemnitaire des docteurs juniors de médecine générale ; instruction DGOS du 21 mai 2026',
+      url: 'https://www.fhf.fr/expertises/ressources-humaines/developpement-des-competences-formation-etudiants-en-sante/ajout-dune-4e-annee-au-des-de-medecine-generale-publication-des-textes-concernant-la-remuneration',
+    },
   },
   {
     id: 'logement-repas',
@@ -242,7 +261,7 @@ export const AIDES: Aide[] = [
  * (annuel ÷ 12), jamais à la main.
  */
 export const SALAIRE = {
-  source: { texte: 'Arrêté du 8 juillet 2022 relatif aux émoluments, annexe X', url: `${LEGI}LEGIARTI000047847275` },
+  source: { texte: 'Arrêté du 8 juillet 2022 relatif aux émoluments, annexe X (montants au 1er juillet 2023)', url: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047774474' },
   annees: [
     { annee: '1re année', annuel: 19406.35 },
     { annee: '2e année', annuel: 21483.24 },
@@ -252,14 +271,36 @@ export const SALAIRE = {
   ],
   /** Indemnité de sujétions particulières, brut par mois, du 1er au 4e semestre. */
   sujetion: 435.18,
+  /** Prime de responsabilité, brut par an. */
+  responsabilite: { '4e année': 2154.1, '5e année': 4273.93 } as Record<string, number>,
+  /** Docteur junior de médecine générale (instruction DGOS du 21 mai 2026, VI.a). */
+  docteurJuniorMG: { mensuel: 2375, primeAutonomie: 5000 },
 };
 
 /** Un montant en euros à la française : « 1 617,20 € » (espaces insécables). */
 export const euros = (n: number, decimales = 2): string =>
   `${n.toFixed(decimales).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')}\u00a0€`;
 
+/** Deux aides qui ne dépendent pas d'une case : elles se demandent, et engagent. Des plis aussi. */
+export const AUTRES_AIDES: NonAide[] = [
+  {
+    id: 'cesp',
+    question: 'Qu’est-ce que le contrat d’engagement de service public (CESP) ?',
+    reponse:
+      'Une allocation de 1 200 € brut par mois pendant tes études, contre l’engagement d’exercer ensuite en zone sous-dense, en secteur 1, aussi longtemps que tu l’as touchée et deux ans au moins. Tu candidates auprès de ta faculté ; une commission où siège l’ARS choisit. Rompre le contrat coûte cher : tu rembourses l’allocation, avec une pénalité.',
+    source: { texte: 'Arrêté du 16 octobre 2026 relatif au contrat d’engagement de service public, article 7', url: 'https://www.fhf.fr/sites/default/files/2026-10/Arr%C3%AAt%C3%A9%20du%2016%20octobre%20-%20CESP.pdf' },
+  },
+  {
+    id: 'collectivites',
+    question: 'Ma commune ou mon département peuvent-ils m’aider pendant un stage en zone sous-dense ?',
+    reponse:
+      'Oui, s’ils le décident : la loi leur permet d’accorder aux internes des indemnités de logement et de déplacement pendant un stage en zone sous-dotée, et une indemnité d’étude contre un engagement d’y exercer. Il n’y a pas de montant national ; l’indemnité de logement ne peut pas dépasser 20 % du salaire mensuel d’un interne de 3e année. Renseigne-toi auprès du département, de la commune ou de l’ARS de ton lieu de stage.',
+    source: { texte: 'Article L1511-8 du code général des collectivités territoriales', url: 'https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633' },
+  },
+];
+
 /** Le nombre d'aides distinctes (la preuve de la ligne de /outils). */
-export const NB_AIDES = AIDES.filter((a) => !a.variante).length;
+export const NB_AIDES = AIDES.filter((a) => !a.variante).length + AUTRES_AIDES.length;
 
 /** Ce à quoi l'interne n'a pas droit : des plis aussi, dans la même FAQ. */
 export interface NonAide {
@@ -297,7 +338,7 @@ export const NON_AIDES: NonAide[] = [
    identifiant en double ou un montant mensuel non entier arrêtent la construction. */
 const idsQuestions = new Set(GROUPES.flatMap((g) => g.questions.map((q) => q.id)));
 const vus = new Set<string>();
-for (const a of [...AIDES, ...NON_AIDES]) {
+for (const a of [...AIDES, ...AUTRES_AIDES, ...NON_AIDES]) {
   if (vus.has(a.id)) throw new Error(`aidesInternes.ts : identifiant « ${a.id} » en double`);
   vus.add(a.id);
   if (!a.source?.texte || !/^https:\/\//.test(a.source.url)) throw new Error(`aidesInternes.ts : « ${a.id} » sans source`);
@@ -319,24 +360,54 @@ const reponses = (r: Record<string, boolean>) =>
 
 /**
  * Les règles du questionnaire, tirées des données : une aide s'affiche quand ses réponses sont
- * réunies, et pose alors sa part mensuelle (`--ai-m-<id>`) et un (`--ai-n-<id>`) sur `.ai` ; le total
- * et le nombre d'aides (barre du téléphone) sont la somme de ces parts, lue par un compteur
- * (`counter-reset` en `calc()`). Pas de `counter-increment` sur les aides
- * affichées : le moteur de Safari ne recompte pas quand `:has()` en affiche ou en masque une
- * (essayé le 13 décembre 2026 : « 0 € »). Sans `:has()`, toutes les aides restent affichées et le
- * total est masqué (règles de `aides-internes.css`).
+ * réunies, et pose alors un (`--ai-n-<id>`) et sa part mensuelle sur `.ai` ; le total et le nombre
+ * d'aides (barre du téléphone) sont la somme de ces parts, lue par un compteur (`counter-reset` en
+ * `calc()`). Pas de `counter-increment` sur les aides affichées : le moteur de Safari ne recompte
+ * pas quand `:has()` en affiche ou en masque une (essayé le 13 décembre 2026 : « 0 € »).
+ * Milliers : un compteur n'écrit pas « 1 084 ». Une aide de 1 000 € ou plus pose ses milliers à part
+ * (`--ai-k-<id>`) et son reste dans la somme ; quand elle est affichée, le total s'écrit milliers,
+ * espace insécable, puis le reste en trois chiffres (centaines, dizaines, unités, par `mod()`). La
+ * construction vérifie que les aides qui peuvent s'afficher avec elle font moins de 1 000 € à elles
+ * toutes (sinon le reste aurait quatre chiffres). Sans `:has()`, toutes les aides restent affichées
+ * et le total est masqué (règles de `aides-internes.css`).
  */
+const MILLE = 1000;
+const quandAffichee = (a: Aide) => `.ai${reponses(a.si)}${a.saufSi ? `:not(${reponses(a.saufSi)})` : ''}`;
+/** `b` peut-elle s'afficher en même temps que `a` ? (prudent : « oui » sauf contradiction certaine) */
+const compatibles = (a: Aide, b: Aide) => {
+  const r = { ...a.si };
+  for (const [q, v] of Object.entries(b.si)) if (q in r && r[q] !== v) return false;
+  Object.assign(r, b.si);
+  const exclue = (x: Aide) => !!x.saufSi && Object.entries(x.saufSi).every(([q, v]) => r[q] === v);
+  return !exclue(a) && !exclue(b);
+};
+const grandes = AIDES.filter((a) => (a.mensuel ?? 0) >= MILLE);
+for (const g of grandes) {
+  const reste = AIDES.filter((a) => a !== g && a.mensuel && compatibles(g, a)).reduce((n, a) => n + a.mensuel!, 0) + (g.mensuel! % MILLE);
+  if (reste >= MILLE) throw new Error(`aidesInternes.ts : avec « ${g.id} », le reste du total peut atteindre ${reste} € : le total s'écrirait mal`);
+  for (const h of grandes) if (h !== g && compatibles(g, h)) throw new Error(`aidesInternes.ts : « ${g.id} » et « ${h.id} » (1 000 € ou plus) peuvent s'afficher ensemble`);
+}
+
 export function reglesDuQuestionnaire(): string {
   const regles = AIDES.flatMap((a) => {
-    const quand = `.ai${reponses(a.si)}${a.saufSi ? `:not(${reponses(a.saufSi)})` : ''}`;
-    return [
-      `${quand} .ai-aide[data-aide="${a.id}"] { display: flex; }`,
-      `${quand} { --ai-n-${a.id}: 1;${a.mensuel ? ` --ai-m-${a.id}: ${a.mensuel};` : ''} }`,
-    ];
+    const m = a.mensuel ?? 0;
+    const parts = [`--ai-n-${a.id}: 1;`];
+    if (m % MILLE) parts.push(`--ai-m-${a.id}: ${m % MILLE};`);
+    if (m >= MILLE) parts.push(`--ai-k-${a.id}: ${Math.floor(m / MILLE)};`);
+    return [`${quandAffichee(a)} .ai-aide[data-aide="${a.id}"] { display: flex; }`, `${quandAffichee(a)} { ${parts.join(' ')} }`];
   });
-  const somme = AIDES.filter((a) => a.mensuel).map((a) => `var(--ai-m-${a.id}, 0)`).join(' + ');
-  const nombre = AIDES.map((a) => `var(--ai-n-${a.id}, 0)`).join(' + ');
-  const total = `.ai :is(.ai-total-n, .ai-recap-n)::before { counter-reset: ai-total calc(${somme}); content: counter(ai-total) "\\00a0€"; }`;
-  const compte = `.ai .ai-recap-c::before { counter-reset: ai-nb calc(${nombre}); content: "(" counter(ai-nb) ")"; }`;
-  return `@supports selector(:has(*)) {\n.ai .ai-aide { display: none; }\n${regles.join('\n')}\n${total}\n${compte}\n}`;
+  const S = AIDES.filter((a) => (a.mensuel ?? 0) % MILLE).map((a) => `var(--ai-m-${a.id}, 0)`).join(' + ');
+  const K = grandes.map((a) => `var(--ai-k-${a.id}, 0)`).join(' + ') || '0';
+  const N = AIDES.map((a) => `var(--ai-n-${a.id}, 0)`).join(' + ');
+  const cibles = ':is(.ai-total-n, .ai-recap-n)::before';
+  const total = [
+    `.ai { --ai-s: calc(${S}); }`,
+    // Les chiffres des milliers sur le parent : sans mod() (navigateurs d'avant 2024), seule cette
+    // règle tombe, et le total ordinaire s'écrit encore.
+    `.ai :is(.ai-total, .ai-recap) { counter-reset: ai-k calc(${K}) ai-c calc((var(--ai-s) - mod(var(--ai-s), 100)) / 100) ai-d calc((mod(var(--ai-s), 100) - mod(var(--ai-s), 10)) / 10) ai-u calc(mod(var(--ai-s), 10)); }`,
+    `.ai ${cibles} { counter-reset: ai-total var(--ai-s); content: counter(ai-total) "\\00a0€"; }`,
+    ...grandes.map((g) => `${quandAffichee(g)} ${cibles} { content: counter(ai-k) "\\00a0" counter(ai-c) counter(ai-d) counter(ai-u) "\\00a0€"; }`),
+  ];
+  const compte = `.ai .ai-recap-c::before { counter-reset: ai-nb calc(${N}); content: "(" counter(ai-nb) ")"; }`;
+  return `@supports selector(:has(*)) {\n.ai .ai-aide { display: none; }\n${regles.join('\n')}\n${total.join('\n')}\n${compte}\n}`;
 }

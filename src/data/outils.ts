@@ -161,7 +161,7 @@ export const OUTILS: Outil[] = [
   {
     id: 'aides-internes',
     titre: 'Aides de l’interne',
-    phrase: 'Hébergement, transport, gardes, APL\u00a0: coche ta situation, vois ce que tu touches et à qui le demander.',
+    phrase: 'Hébergement, transport, gardes, APL, salaire\u00a0: coche ta situation, vois ce que tu touches et à qui le demander.',
     groupe: 'carriere',
     etat: 'en-ligne',
     href: '/outils/aides-internes',

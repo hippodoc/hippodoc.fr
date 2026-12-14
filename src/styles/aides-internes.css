@@ -87,6 +87,17 @@
 .ai .ai-faq .ai-src { margin-top: 10px; font-size: 0.9375rem; color: var(--ink-2); }
 .ai-src a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
 
+/* Le salaire : un tableau sur une fiche blanche, qui défile de côté s'il manque de place. */
+.ai-table { overflow-x: auto; border-radius: 26px; background: var(--paper); box-shadow: var(--clay-sm); }
+.ai-table table { width: 100%; border-collapse: collapse; font-size: 0.96875rem; line-height: 1.4; }
+.ai-table th, .ai-table td { padding: 12px 14px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--ink); }
+.ai-table thead th { border-top: 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.ai-table tbody th { font-weight: var(--tb); }
+.ai-table td { white-space: nowrap; }
+.ai-plus { display: block; margin-top: 2px; font-size: 0.875rem; color: var(--ink-2); white-space: normal; }
+.ai-faq-seule { margin-top: 14px; }
+.ai .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* La suite : des lignes fléchées. */
 .ai-suite { display: grid; margin: 0; padding: 4px 20px; border-radius: 26px; background: var(--paper); box-shadow: var(--clay-sm); }
 .ai-lien { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 0; border-top: 1px solid var(--line); font-weight: 560; line-height: 1.4; color: var(--ink); text-decoration: none; }
@@ -124,7 +135,7 @@
   .ai-case { transition: none; }
 }
 @media (forced-colors: active) {
-  .ai-groupe, .ai-res, .ai-suite, .ai-appel, .ai-pastille, .ai-total, .ai-recap { border: 1px solid CanvasText; }
+  .ai-groupe, .ai-res, .ai-suite, .ai-appel, .ai-pastille, .ai-total, .ai-recap, .ai-table { border: 1px solid CanvasText; }
   .ai-case { forced-color-adjust: none; border-color: CanvasText; background: Canvas; }
   .ai-q input:checked + .ai-case { background: Highlight; border-color: Highlight; }
   .ai-case::after { border-color: Canvas; }

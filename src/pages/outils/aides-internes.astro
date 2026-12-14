@@ -22,25 +22,47 @@ import Footer from '@/components/Footer.astro';
 import '@/styles/aides-internes.css';
 import { APP_URL, SITE_URL } from '@/lib/site';
 import { dateLongue } from '@/lib/licence-conseils';
-import { AIDES, AIDES_INTERNES_LAST_UPDATED_ISO, GROUPES, NON_AIDES, fr, reglesDuQuestionnaire } from '@/data/aidesInternes';
+import { AIDES, AIDES_INTERNES_LAST_UPDATED_ISO, AUTRES_AIDES, GROUPES, NON_AIDES, SALAIRE, euros, fr, reglesDuQuestionnaire } from '@/data/aidesInternes';
 
 const path = '/outils/aides-internes';
-const title = 'Aides et primes de l’interne en médecine';
+const title = 'Aides, primes et salaire de l’interne en médecine';
 const description = fr(
-  'Hébergement, transport, gardes, logement, APL, mobilité : coche ta situation et vois les aides d’interne auxquelles tu as droit, combien, et à qui les demander.',
+  'Hébergement, transport, gardes, APL, CESP, et le salaire année par année : coche ta situation et vois les aides d’interne auxquelles tu as droit, et à qui les demander.',
 );
 const verifie = dateLongue(AIDES_INTERNES_LAST_UPDATED_ISO);
 
 /* Les plis : une aide ou une non-aide par pli ; le schéma dit exactement le texte du pli. */
 const plis = (liste: { id: string; question: string; reponse: string; source: { texte: string; url: string } }[]) =>
   liste.map((a) => ({ id: a.id, question: fr(a.question), reponse: fr(a.reponse), source: { texte: fr(a.source.texte), url: a.source.url } }));
-const plisAides = plis(AIDES);
+const plisAides = plis([...AIDES, ...AUTRES_AIDES]);
 const plisNon = plis(NON_AIDES);
+
+/* Le salaire : le tableau et sa question, tirés de SALAIRE (aucun montant écrit ici). */
+const lignesSalaire = SALAIRE.annees.map((a, i) => ({
+  annee: a.annee,
+  annuel: euros(a.annuel),
+  mensuel: euros(a.annuel / 12),
+  plus:
+    i < 2
+      ? `+ ${euros(SALAIRE.sujetion)} de sujétions par mois`
+      : SALAIRE.responsabilite[a.annee]
+        ? `+ ${euros(SALAIRE.responsabilite[a.annee])} de prime par an`
+        : '',
+}));
+const [a1, a2, a3, a4, a5] = SALAIRE.annees.map((a) => euros(a.annuel));
+const pliSalaire = {
+  id: 'salaire',
+  question: fr('Combien gagne un interne en médecine ?'),
+  reponse: fr(
+    `${a1} brut par an en 1re année, soit environ ${euros(SALAIRE.annees[0].annuel / 12)} par mois, ${a2} en 2e année, ${a3} en 3e, ${a4} en 4e et ${a5} en 5e année. Les quatre premiers semestres, s’y ajoute une indemnité de sujétions de ${euros(SALAIRE.sujetion)} brut par mois ; en 4e et 5e année, une prime de responsabilité de ${euros(SALAIRE.responsabilite['4e année'])} et ${euros(SALAIRE.responsabilite['5e année'])} brut par an. Le docteur junior de médecine générale touche ${euros(SALAIRE.docteurJuniorMG.mensuel, 0)} brut par mois et une prime d’autonomie supervisée de ${euros(SALAIRE.docteurJuniorMG.primeAutonomie, 0)} brut par an. Les gardes et les aides de cette page viennent en plus.`,
+  ),
+  source: { texte: fr(SALAIRE.source.texte), url: SALAIRE.source.url },
+};
 
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [...plisAides, ...plisNon].map((q) => ({
+  mainEntity: [pliSalaire, ...plisAides, ...plisNon].map((q) => ({
     '@type': 'Question',
     name: q.question,
     acceptedAnswer: { '@type': 'Answer', text: `${q.reponse} Source : ${q.source.texte}.` },
@@ -153,7 +175,52 @@ const plus =
       </div>
     </section>
 
-    <section class="band da-bloc" aria-labelledby="detail">
+    <section class="band da-bloc" aria-labelledby="salaire">
+      <div class="wrap ai-deux">
+        <div class="band-head">
+          <h2 id="salaire">Ton salaire d’interne, année par année</h2>
+          <p class="lead">{fr('Le brut fixé par l’arrêté des émoluments, avant cotisations, sans les gardes ni les aides.')}</p>
+        </div>
+        <div>
+          <div class="ai-table">
+            <table>
+              <caption class="sr">Salaire brut de l’interne en médecine par année d’internat</caption>
+              <thead>
+                <tr><th scope="col">Année</th><th scope="col">Brut par an</th><th scope="col">Brut par mois</th></tr>
+              </thead>
+              <tbody>
+                {lignesSalaire.map((l) => (
+                  <tr>
+                    <th scope="row">{l.annee}</th>
+                    <td>{l.annuel}</td>
+                    <td>{l.mensuel}{l.plus && <span class="ai-plus">{l.plus}</span>}</td>
+                  </tr>
+                ))}
+                <tr>
+                  <th scope="row">Docteur junior de médecine générale</th>
+                  <td>environ {euros(SALAIRE.docteurJuniorMG.mensuel * 12, 0)}</td>
+                  <td>{euros(SALAIRE.docteurJuniorMG.mensuel, 0)}<span class="ai-plus">+ {euros(SALAIRE.docteurJuniorMG.primeAutonomie, 0)} de prime par an</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ai-faq ai-faq-seule">
+            <details class="qa">
+              <summary>
+                <span class="qa-t">{pliSalaire.question}</span>
+                <Fragment set:html={plus} />
+              </summary>
+              <div class="qa-in" id="aide-salaire">
+                <p>{pliSalaire.reponse}</p>
+                <p class="ai-src">Source{'\u00a0'}: <a href={pliSalaire.source.url} target="_blank" rel="noopener" data-ph="aides_internes_source_salaire">{pliSalaire.source.texte}</a>.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band ai-ciel da-bloc" aria-labelledby="detail">
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="detail">Chaque aide, en détail</h2>
@@ -176,7 +243,7 @@ const plus =
       </div>
     </section>
 
-    <section class="band ai-ciel da-bloc" aria-labelledby="pas-droit">
+    <section class="band da-bloc" aria-labelledby="pas-droit">
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="pas-droit">{fr('Ce à quoi tu n’as pas droit')}</h2>
@@ -199,7 +266,7 @@ const plus =
       </div>
     </section>
 
-    <section class="band ai-fin da-bloc" aria-labelledby="ensuite">
+    <section class="band ai-ciel ai-fin da-bloc" aria-labelledby="ensuite">
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="ensuite">Pour aller plus loin</h2>

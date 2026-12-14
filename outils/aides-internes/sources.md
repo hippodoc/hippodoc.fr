@@ -112,3 +112,44 @@ Les extraits de Légifrance viennent de l'API Légifrance (PISTE/DILA), qui rend
 - Chômage : CSP non ; Code du travail L5424-1 et L5424-2 (auto-assurance du CHU) ; CE, 2 avril 2021,
   n° 428312 (refus de renouvellement : pas de privation involontaire). La page dit seulement que c'est
   l'hôpital, pas France Travail, qui instruit, et qu'un poste refusé peut fermer le droit.
+
+## Ajouts du 14 décembre 2026
+
+### Salaire (annexe X de l'arrêté du 8 juillet 2022, montants au 1er juillet 2023)
+Arrêté du 29 juin 2023 modifiant l'arrêté du 8 juillet 2022 (JO du 2 juillet 2023),
+https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047774474 :
+« internes de 5e année 28 448,22 internes de 4e année 28 430,36 internes et résidents de 3e année
+28 408,30 internes et résidents de 2e année 21 483,24 internes et résidents de 1re année 19 406,35 » ;
+« V-Montant brut annuel de la prime de responsabilité / internes en médecine de 5e année 4 273,93 /
+internes en médecine et en pharmacie de 4e année 2 154,10 » ; « Montant brut mensuel de l'indemnité de
+sujétions particulières allouée : . aux internes et résidents pour les 1er, 2e, 3e et 4e semestres
+435,18 ». Aucune revalorisation de l'annexe X trouvée depuis (point d'indice gelé depuis le
+1er juillet 2023) : à relire sur Légifrance avant chaque rentrée.
+
+### Docteurs juniors de médecine générale (4e année, depuis le 1er novembre 2026)
+- Instruction DGOS/RH2/DGESIP/2026/44 du 21 mai 2026, VI.a : « une rémunération fixe composée de
+  2 375 € bruts d'émoluments mensuels et de 5 000 € bruts de prime d'autonomie supervisée annuelle ».
+  Le salaire annuel affiché (« environ 28 500 € ») est 2 375 × 12, calculé ici.
+- Arrêté du 27 août 2025 relatif au régime indemnitaire des docteurs juniors de la spécialité de
+  médecine générale : « 500 euros bruts par semestre » (200 actes ou consultations par mois en
+  moyenne) ; « 1 000 euros bruts par mois de stage » en zone d'intervention prioritaire, sans cumul
+  avec les indemnités de transport et d'hébergement.
+  https://www.fhf.fr/expertises/ressources-humaines/developpement-des-competences-formation-etudiants-en-sante/ajout-dune-4e-annee-au-des-de-medecine-generale-publication-des-textes-concernant-la-remuneration
+
+### CESP
+Arrêté du 16 octobre 2026 relatif au contrat d'engagement de service public (JO du 20 octobre 2026),
+art. 7 : « Le montant de l'allocation prévue par l'article R. 631-24-6 du code de l'éducation s'élève à
+1 200 euros brut par mois pendant toute la durée des études ou du parcours de consolidation des
+compétences. » Code de l'éducation L632-6 : « La durée de leur engagement est égale à celle pendant
+laquelle l'allocation leur a été versée et ne peut être inférieure à deux ans. » Gestion : Agence de
+services et de paiement (D631-24-16, décret n° 2026-4). Demande auprès du directeur de l'UFR (R631-24-2).
+https://www.fhf.fr/sites/default/files/2026-10/Arr%C3%AAt%C3%A9%20du%2016%20octobre%20-%20CESP.pdf
+
+### Aides des collectivités
+CGCT L1511-8, I : « Les collectivités territoriales et leurs groupements peuvent également accorder des
+indemnités de logement et de déplacement aux étudiants de troisième cycle de médecine générale, de
+chirurgie dentaire ou de toute autre spécialité lorsqu'ils effectuent leurs stages dans les zones […]
+dans lesquelles est constaté un déficit en matière d'offre de soins. » D1511-52 : « Le montant mensuel
+de cette indemnité ne peut excéder 20 % des émoluments forfaitaires mensuels de troisième année
+d'internat ». (Textes lus sur codes.droit.org, édition du 1er décembre 2026 ; Légifrance indisponible
+ce jour-là. Le lien de la page mène au CGCT sur Légifrance.)
