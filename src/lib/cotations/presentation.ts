@@ -109,7 +109,7 @@ export const PREFIXES_COCHE_UN_SEUL: readonly string[] = [
  */
 export const NE_PAS_AJOUTER_MAX = 3;
 
-type Classe = 'rappel' | 'coche-un-seul' | 'question';
+type Classe = 'rappel' | 'coche-un-seul' | 'precision' | 'question';
 type BaseAffichee = Omit<Base, 'releves'>;
 type TypeLu = 'verification' | 'hors-champ';
 
@@ -117,7 +117,9 @@ const commencePar = (prefixes: readonly string[], id: string) => prefixes.some((
 
 function classeDeRegle(type: TypeLu, id: string): Classe {
   if (type === 'verification' && commencePar(PREFIXES_RAPPEL, id)) return 'rappel';
-  if (type === 'hors-champ' && commencePar(PREFIXES_COCHE_UN_SEUL, id)) return 'coche-un-seul';
+  // Une précision qui manque (« précise l'acte », « précise la tranche d'âge »), pas une réponse à corriger (audit
+  // d'usage, R9 : « Une réponse à corriger » s'affichait quand il ne manquait que la plaie).
+  if (type === 'hors-champ' && commencePar(PREFIXES_COCHE_UN_SEUL, id)) return id.endsWith('-a-preciser') ? 'precision' : 'coche-un-seul';
   return 'question';
 }
 
@@ -275,14 +277,18 @@ export function presenter(base: BaseAffichee, resultat: Resultat): Affichage {
   if (resultat.statut === 'ok') etat = 'cotation';
   // « Une réponse à corriger » seulement quand TOUTES les raisons le sont : une seule raison « Cas non
   // couvert » fait un hors champ (relecture finale, T4b).
-  else if (resultat.statut === 'hors-champ') etat = items.length > 0 && items.every((x) => x.classe === 'coche-un-seul') ? 'coche-un-seul' : 'hors-champ';
+  // Quand il ne manque que des précisions : « À compléter » (R9).
+  else if (resultat.statut === 'hors-champ') {
+    const aCorriger = items.length > 0 && items.every((x) => x.classe === 'coche-un-seul' || x.classe === 'precision');
+    etat = !aCorriger ? 'hors-champ' : items.every((x) => x.classe === 'precision') ? 'a-completer' : 'coche-un-seul';
+  }
   else if (alternatives.length > 0) etat = 'alternatives';
   else if (reponses.length > 0) etat = 'a-completer';
   else if (tarifs.length === 0 && resultat.nePasAjouter.length > 0) etat = 'rien-de-plus';
   else etat = 'hors-champ';
 
   // Jamais une zone vide : ce qui manque, ou pourquoi rien ne se cote, en une phrase.
-  if (etat === 'a-completer') questions.push({ texte: reponses.includes('dateActe') ? MANQUE_DATE : MANQUE_REPONSE, sources: [] });
+  if (etat === 'a-completer' && (resultat.statut !== 'hors-champ' || questions.length === 0)) questions.push({ texte: reponses.includes('dateActe') ? MANQUE_DATE : MANQUE_REPONSE, sources: [] });
   if (etat === 'hors-champ' && questions.length === 0) {
     if (tarifs.length > 0) questions.push(...tarifs.map((t) => ({ texte: sansTarif(t.slice('tarif:'.length)), sources: [] })));
     else if (!base.regles.some((r) => enVigueur(r, resultat.dateValeurs))) questions.push({ texte: AUCUNE_REGLE, sources: [] });

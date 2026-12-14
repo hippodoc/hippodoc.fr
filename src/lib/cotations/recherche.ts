@@ -5,7 +5,7 @@
  * moyeu (`rechercheRapide`). Une entrée lit son libellé, les mots du médecin (`SYNONYMES`, jamais affichés) et ses
  * codes. TypeScript pur, sans DOM : l'îlot n'embarque aucune donnée de plus que la base qu'il a déjà.
  */
-import { SYNONYMES } from '../../data/cotations/synonymes.ts';
+import { MOTS_DES_QUESTIONS, SYNONYMES } from '../../data/cotations/synonymes.ts';
 import type { Situation } from '../../data/cotations/situations.ts';
 import type { Base, Condition } from './types.ts';
 
@@ -70,25 +70,58 @@ export function chercherActes(base: Pick<BaseIlot, 'questions' | 'regles' | 'cod
 }
 
 export interface Trouve {
-  sorte: 'situation' | 'acte' | 'ligne';
-  /** L'identifiant de la situation, la valeur de l'acte, ou le code de la ligne. */
+  sorte: 'situation' | 'acte' | 'question' | 'ligne';
+  /** L'identifiant de la situation, la valeur de l'acte, la question où mener, ou le code de la ligne. */
   id: string;
   libelle: string;
   /** Pour une ligne : l'ancre de sa ligne dans le tableau du moyeu (`code-g`). */
   ancre?: string;
 }
 
-/** Combien de résultats de chaque sorte (douze au plus en tout). */
-export const PLAFONDS = { situation: 4, acte: 4, ligne: 4 } as const;
+/** Combien de résultats de chaque sorte (quatorze au plus en tout). */
+export const PLAFONDS = { situation: 4, acte: 4, question: 2, ligne: 4 } as const;
+
+/**
+ * Les questions du contexte que trouvent les mots (ou un code de contexte : VG, MN, SNP…), dans l'ordre de la page ;
+ * chacune mène à elle-même si elle se pose (`utiles`), sinon à sa question de repli, sinon à rien. Sans `utiles`
+ * (une page sans l'îlot), toutes.
+ */
+export function questionsTrouvees(base: Pick<BaseIlot, 'questions'>, cherches: string[], utiles?: readonly string[]): { id: string; vers: string; nom: string }[] {
+  const ids = new Set(base.questions.map((q) => q.id));
+  const posee = (id: string) => ids.has(id) && (utiles === undefined || utiles.includes(id));
+  const trouvees: { id: string; vers: string; nom: string }[] = [];
+  for (const q of base.questions) {
+    const m = MOTS_DES_QUESTIONS[q.id];
+    if (!m || !chercher(cherches, mots([...m.mots, ...(m.codes ?? [])].join(' ')))) continue;
+    const vers = posee(q.id) ? q.id : m.repli && posee(m.repli) ? m.repli : null;
+    if (vers && !trouvees.some((t) => t.vers === vers)) trouvees.push({ id: q.id, vers, nom: m.nom });
+  }
+  return trouvees;
+}
+
+/**
+ * Les mots qui disent une question du contexte qui ne se pose pas avec ces réponses (la complémentaire santé solidaire,
+ * hors d'une sortie d'hospitalisation) : la recherche le dit au lieu de « rien dans l'outil ».
+ */
+export function questionsEnAttente(base: Pick<BaseIlot, 'questions'>, texte: string, utiles: readonly string[]): string[] {
+  const cherches = mots(texte);
+  if (cherches.length === 0) return [];
+  const trouvees = new Set(questionsTrouvees(base, cherches, utiles).map((t) => t.id));
+  return base.questions
+    .filter((q) => MOTS_DES_QUESTIONS[q.id] && !trouvees.has(q.id) && chercher(cherches, mots([...MOTS_DES_QUESTIONS[q.id].mots, ...(MOTS_DES_QUESTIONS[q.id].codes ?? [])].join(' '))))
+    .map((q) => MOTS_DES_QUESTIONS[q.id].nom);
+}
 
 /**
  * La recherche rapide du moyeu : les situations (leur libellé, leurs codes, et les mots de leurs actes), puis les
- * actes, puis les lignes du tableau (le code et son libellé ; le code tapé en entier d'abord). Une base vide (garde
- * fermée) ne trouve rien ; une situation dont un code manque à la base non plus.
+ * actes, puis les questions du contexte (audit d'usage, R4 : « garde », « nuit », « VG » mènent à la question, jamais à
+ * une réponse), puis, en dernier, les lignes du tableau (le code et son libellé ; le code tapé en entier d'abord) : une
+ * ligne mène au tableau, plus bas dans la page, seulement si le médecin la choisit. Une base vide (garde fermée) ne
+ * trouve rien ; une situation dont un code manque à la base non plus. `utiles` : les questions affichées.
  */
-export function rechercheRapide(base: BaseIlot, situations: Situation[], texte: string): Trouve[] {
+export function rechercheRapide(base: BaseIlot, situations: Situation[], texte: string, utiles?: readonly string[]): Trouve[] {
   const cherches = mots(texte);
-  if (cherches.length === 0) return [];
+  if (cherches.length === 0 || base.codes.length === 0) return [];
   const actes = entreesDesActes(base);
   const motsDeLActe = new Map(actes.map((e) => [e.id, e.mots]));
   const codesDeLaBase = new Set(base.codes.map((c) => c.code));
@@ -104,11 +137,17 @@ export function rechercheRapide(base: BaseIlot, situations: Situation[], texte: 
     .filter((e) => chercher(cherches, e.mots))
     .slice(0, PLAFONDS.acte)
     .map((e): Trouve => ({ sorte: 'acte', id: e.id, libelle: e.libelle }));
+  const deQuestion = questionsTrouvees(base, cherches, utiles)
+    .slice(0, PLAFONDS.question)
+    .map((t): Trouve => {
+      const vers = base.questions.find((q) => q.id === t.vers);
+      return { sorte: 'question', id: t.vers, libelle: t.vers === t.id || !vers ? t.nom : `${t.nom} : réponds d’abord à « ${vers.libelle} »` };
+    });
   const tape = normaliser(texte).replace(/[^a-z0-9]/g, '');
   const deLigne = base.codes
     .filter((c) => chercher(cherches, mots(`${c.code} ${c.libelle}`)))
     .sort((a, b) => Number(normaliser(b.code) === tape) - Number(normaliser(a.code) === tape))
     .slice(0, PLAFONDS.ligne)
     .map((c): Trouve => ({ sorte: 'ligne', id: c.code, libelle: c.libelle, ancre: `code-${c.code.toLowerCase()}` }));
-  return [...deSituation, ...deActe, ...deLigne];
+  return [...deSituation, ...deActe, ...deQuestion, ...deLigne];
 }
