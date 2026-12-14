@@ -19589,6 +19589,40 @@ SASPAS · 125 € brut / mois » ; une image ne se retouche pas ici, elle se ref
 pas dans le texte relu (D6153-10-1, 8° ; arrêté du 3 juillet 2018) : condition peut-être tirée du
 formulaire de demande, non vérifiée. La page des aides ne la mentionne pas.
 
+### 9.jb Les aides de l'interne : les demandes prêtes à envoyer (14 décembre 2026)
+
+Demande du propriétaire : « ce qui aurait été stylé c'est qu'on leur mâche le travail pour demander
+les aides » ; « Go, je te fais full confiance, t'es le boss, pense à tout ». Conception :
+`docs/superpowers/specs/2026-12-14-demandes-aides-internes-design.md`.
+
+- **Section « Tes demandes, prêtes à envoyer »** sur `/outils/aides-internes`, entre le questionnaire et
+  le salaire : îlot React `src/components/aides-internes/DemandesAides.tsx` (`client:visible`, rendu au
+  build), logique pure `src/lib/aides-internes/demandes.ts` (`npm run test:aides-internes`, 9 essais).
+  Huit demandes : indemnité de transport (le modèle officiel de l'annexe de l'arrêté du 4 mars 2014, mot
+  pour mot, `outils/aides-internes/modeles/transport-annexe.txt`, que le test compare), indemnité
+  d'hébergement (lettre avec l'attestation sur l'honneur de l'article 2 de l'arrêté du 3 juillet 2018),
+  remboursement de l'abonnement, forfait mobilités durables, indemnité d'avantages en nature absente,
+  gardes supplémentaires mal payées ; APL et prime d'activité en pas-à-pas de la CAF.
+- Pour chaque lettre : les seuls champs qu'elle utilise (gardés dans `localStorage`, clé
+  `hippodoc-aides-internes`, bouton « Effacer mes informations »), le texte qui se complète (champs vides
+  en évidence), « Il te manque : … », les pièces à joindre, « Copier la demande », « Ouvrir dans ma
+  messagerie » (`mailto:` sans destinataire), « Imprimer pour signer » (feuille d'impression qui ne garde
+  que la lettre, classe `ai-impression` posée le temps de l'impression).
+- Chaque carte de « Tu y as droit » qui a une demande porte « Préparer ma demande » (`#demande-<id>`,
+  qui choisit la demande). Une demande qui cite une aide inconnue arrête la construction.
+- **Rien ne part** : pas d'e-mail demandé (décision prise sur délégation du propriétaire) ; champs,
+  lettre et lien de messagerie (son adresse porte la lettre) en `ph-no-capture` ; événement
+  `aides_internes_demande` (`demande`, `action` : copier, messagerie, imprimer, site) sans valeur saisie.
+- **Contenu corrigé sur la page** : l'indemnité d'hébergement demande une attestation sur l'honneur que
+  l'interne paie son logement, et ne se verse pas à l'interne logé par une collectivité ou un hôpital,
+  aidé par une collectivité, ou logé gratuitement (D6153-10-1, 8°) ; le pli des collectivités le dit
+  aussi. La condition « logement à titre onéreux » de l'article des frais pros (signalée en § 9.ja)
+  était donc juste.
+- Champs : le CHU et l'UFR se saisissent comme le modèle officiel les lit (« CHU de {ville} », « UFR de
+  {médecine de Lille} »).
+- Limites : les écrans de caf.fr n'ont pas pu être lus (anti-robot) ; le pas-à-pas suit service-public.fr.
+  Les pièces « souvent demandées par les CHU » ne sont pas dans les textes et le disent.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

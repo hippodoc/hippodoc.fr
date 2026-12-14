@@ -6,8 +6,10 @@
  *
  * Un questionnaire en cases à cocher, sans JS : les règles qui affichent chaque aide se tirent des
  * données (`reglesDuQuestionnaire`, dans `<head>`), le total mensuel est un compteur CSS. Sans
- * `:has()`, toutes les aides s'affichent et le total est masqué. Puis une fiche dépliable par aide
- * (FAQPage, le texte qui porte la page), ce à quoi l'interne n'a pas droit, la fin.
+ * `:has()`, toutes les aides s'affichent et le total est masqué. Puis « Tes demandes, prêtes à
+ * envoyer », le seul îlot de la page (`DemandesAides.tsx`, `client:visible` ; conception :
+ * docs/superpowers/specs/2026-12-14-demandes-aides-internes-design.md), le salaire, une fiche
+ * dépliable par aide (FAQPage, le texte qui porte la page), ce à quoi l'interne n'a pas droit, la fin.
  *
  * Mesure : les cases sont sous `ph-no-capture` (rien de la situation de l'interne ne part) ;
  * `aides_internes_detail_<id>` (lien de la carte vers sa fiche), `aides_internes_source_<id>`,

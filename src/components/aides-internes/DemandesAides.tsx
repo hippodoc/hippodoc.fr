@@ -206,7 +206,7 @@ export default function DemandesAides() {
 
             {vides.length > 0 && (
               <p className="ai-dem-manque">
-                Il te manque : {vides.map((c) => c.libelle.toLowerCase()).join(', ')}. Tu peux aussi compléter les crochets à la main.
+                Il te manque {vides.map((c) => c.vide).join(', ')}. Tu peux aussi compléter les crochets à la main, une fois le texte copié.
               </p>
             )}
 
@@ -248,6 +248,14 @@ export default function DemandesAides() {
               </li>
             ))}
           </ol>
+        )}
+
+        {d.lien && (
+          <p className="ai-dem-actions">
+            <a className="btn btn-line" href={d.lien.url} target="_blank" rel="noopener" data-ph={`aides_internes_demande_lien_${d.id}`} onClick={() => mesurer('site')}>
+              {d.lien.texte}
+            </a>
+          </p>
         )}
 
         <p className="ai-dem-source">

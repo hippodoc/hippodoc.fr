@@ -104,12 +104,12 @@ export const AIDES: Aide[] = [
     mensuel: 300,
     si: { ambu: true, zip: true },
     saufSi: { dj: true },
-    demarche: 'Demande-la au service des affaires médicales de ton CHU de rattachement, avec le formulaire de ton CHU.',
-    piege: 'La zone, c’est celle de ton stage, pas celle de ton logement. Vérifie-la sur la carte de ton ARS avant le début du semestre.',
+    demarche: 'Demande-la au CHU dont tu dépends pour ta paie, avec une attestation sur l’honneur que tu paies ton logement : ta demande est prête plus bas.',
+    piege: 'Logé par une collectivité ou un hôpital, aidé par une collectivité pour ton logement, ou logé gratuitement : tu n’y as pas droit. Et la zone, c’est celle du stage, pas du logement.',
     question: 'Combien vaut l’indemnité d’hébergement de l’interne en stage ambulatoire ?',
     reponse:
-      '300 € brut par mois. Elle est versée à l’interne qui fait un stage ambulatoire situé en zone d’intervention prioritaire (ZIP), la zone la plus sous-dotée de la carte de l’ARS. Ton logement n’a pas besoin d’être dans la zone. Tu la demandes au CHU dont tu dépends pour ta paie, qui la verse avec ton salaire.',
-    source: { texte: 'Arrêté du 3 juillet 2018, articles 1 et 2', url: `${LEGI}LEGIARTI000042480349` },
+      '300 € brut par mois. Elle est versée à l’interne qui fait un stage ambulatoire situé en zone d’intervention prioritaire (ZIP), la zone la plus sous-dotée de la carte de l’ARS. Ton logement n’a pas besoin d’être dans la zone, mais tu dois payer pour te loger : tu le certifies par une attestation sur l’honneur jointe à ta demande. L’interne logé par une collectivité ou un établissement public, aidé par une collectivité pour son logement, ou logé gratuitement, ne la touche pas. Tu la demandes au CHU dont tu dépends pour ta paie, qui la verse avec ton salaire.',
+    source: { texte: 'Arrêté du 3 juillet 2018, articles 1 et 2 ; article D6153-10-1 du code de la santé publique, 8°', url: `${LEGI}LEGIARTI000042480349` },
   },
   {
     id: 'transport',
@@ -118,7 +118,7 @@ export const AIDES: Aide[] = [
     mensuel: 130,
     si: { ambu: true, km15: true },
     saufSi: { dj: true },
-    demarche: 'Demande-la à ton CHU de rattachement avec le formulaire de l’arrêté, l’adresse du stage et un justificatif de domicile.',
+    demarche: 'Demande-la à ton CHU de rattachement, avec le modèle officiel de l’arrêté : il est prêt plus bas, à ton nom.',
     piege: 'Tu attestes ne toucher aucune autre prise en charge de tes trajets : c’est elle ou le remboursement de ton abonnement, pas les deux.',
     question: 'Qui a droit à l’indemnité de transport de 130 € de l’interne ?',
     reponse:
@@ -294,7 +294,7 @@ export const AUTRES_AIDES: NonAide[] = [
     id: 'collectivites',
     question: 'Ma commune ou mon département peuvent-ils m’aider pendant un stage en zone sous-dense ?',
     reponse:
-      'Oui, s’ils le décident : la loi leur permet d’accorder aux internes des indemnités de logement et de déplacement pendant un stage en zone sous-dotée, et une indemnité d’étude contre un engagement d’y exercer. Il n’y a pas de montant national ; l’indemnité de logement ne peut pas dépasser 20 % du salaire mensuel d’un interne de 3e année. Renseigne-toi auprès du département, de la commune ou de l’ARS de ton lieu de stage.',
+      'Oui, s’ils le décident : la loi leur permet d’accorder aux internes des indemnités de logement et de déplacement pendant un stage en zone sous-dotée, et une indemnité d’étude contre un engagement d’y exercer. Il n’y a pas de montant national ; l’indemnité de logement ne peut pas dépasser 20 % du salaire mensuel d’un interne de 3e année. Une aide au logement d’une collectivité ferme le droit à l’indemnité d’hébergement de 300 € du CHU. Renseigne-toi auprès du département, de la commune ou de l’ARS de ton lieu de stage.',
     source: { texte: 'Article L1511-8 du code général des collectivités territoriales', url: 'https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633' },
   },
 ];

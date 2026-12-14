@@ -39,7 +39,7 @@ brut, JSON-LD parsable. Le lancer avant tout commit qui touche aux pages.
   § 9.t), le script inline de tête de `BaseLayout.astro` (jetons de connexion Supabase
   renvoyés vers l'app — MIGRATION.md § 9.ea ; à garder en premier dans `<head>`), l'îlot
   des cotations (sans la base : il demande chaque calcul à la fonction `/api/cotations/coter`,
-  § 9.iy), le script inline du moyeu `/outils/cotations` (après l'îlot : pose `data-lien`
+  § 9.iy), l'îlot des demandes des aides de l'interne (`DemandesAides.tsx`, § 9.jb), le script inline du moyeu `/outils/cotations` (après l'îlot : pose `data-lien`
   sur `#co-hote` quand le lien reçu porte une réponse, retiré par l'îlot au premier calcul, ou
   après 8 s — MIGRATION.md § 9.iv, § 9.iy) et
   le script inline de tête des pages des cotations (`SCRIPT_DU_LIEN`, créneau « head », après celui
@@ -631,9 +631,13 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
   la page, jamais celle d'un build ; le changement de l'en-tête ne touche le `lastmod` d'aucune
   page.
 
-## Les aides de l'interne (§ 9.iz)
+## Les aides de l'interne (§ 9.iz, § 9.jb)
 
-`/outils/aides-internes` : un questionnaire à cocher, sans JS, et une fiche par aide. Données
+`/outils/aides-internes` : un questionnaire à cocher, sans JS, une fiche par aide, et « Tes demandes,
+prêtes à envoyer » (§ 9.jb), un îlot React (`src/components/aides-internes/DemandesAides.tsx`, logique
+`src/lib/aides-internes/demandes.ts`, `npm run test:aides-internes`) : un modèle officiel se recopie mot
+pour mot dans `outils/aides-internes/modeles/` et le test le compare ; rien de saisi ne part (champs,
+lettre et lien `mailto:` en `ph-no-capture`) ; aucun `<details>` dans l'îlot (contrôle FAQ). Données
 `src/data/aidesInternes.ts` (les règles CSS du questionnaire s'en tirent : `reglesDuQuestionnaire`),
 page et feuille `aides-internes.*`, exclues du `content` de Tailwind. Chaque montant vient d'un texte
 cité mot pour mot dans `outils/aides-internes/sources.md` ; le tableur du syndicat qui en est le point

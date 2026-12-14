@@ -1,7 +1,8 @@
 /** Les demandes prêtes à envoyer : `node --test src/lib/aides-internes/test/` (npm run test:aides-internes). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEMANDES, champsDe, champsVides, dateFr, lienMessagerie, remplir, texte } from '../demandes.ts';
+import { readFileSync } from 'node:fs';
+import { ANNEXE_TRANSPORT, DEMANDES, REMPLACEMENTS_TRANSPORT, champsDe, champsDuModeleOfficiel, champsVides, dateFr, lienMessagerie, remplir, texte } from '../demandes.ts';
 
 test('chaque modèle, objet et destinataire ne nomme que des champs connus', () => {
   for (const d of DEMANDES) {
@@ -49,4 +50,21 @@ test('« il te manque » liste les champs vides que la demande utilise, et eux s
   assert.ok(vides.includes('nbGardes') && vides.includes('chu'));
   assert.ok(!vides.includes('prenom'));
   assert.ok(!vides.includes('stageAdresse'), 'la demande des gardes n’utilise pas l’adresse du stage');
+});
+
+test('le modèle officiel du transport est l’annexe de l’arrêté, mot pour mot', () => {
+  const fichier = readFileSync(new URL('../../../../outils/aides-internes/modeles/transport-annexe.txt', import.meta.url), 'utf8').trim();
+  assert.equal(ANNEXE_TRANSPORT, fichier);
+  const d = DEMANDES.find((x) => x.id === 'transport')!;
+  assert.ok(d.officiel);
+  // Défaire les remplacements redonne l'annexe : rien d'autre n'a changé.
+  let t = d.modele!;
+  for (const [de, vers] of REMPLACEMENTS_TRANSPORT) t = t.replace(vers, de);
+  assert.equal(t, ANNEXE_TRANSPORT);
+  assert.throws(() => champsDuModeleOfficiel('rien', [['absent', 'x']]), /pas une fois/);
+});
+
+test('la demande d’hébergement porte l’attestation de l’article 2 de l’arrêté', () => {
+  const d = DEMANDES.find((x) => x.id === 'hebergement')!;
+  assert.match(d.modele!, /certifie sur l’honneur supporter la charge d’un logement à titre onéreux/);
 });

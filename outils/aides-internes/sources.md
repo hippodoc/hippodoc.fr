@@ -153,3 +153,35 @@ dans lesquelles est constaté un déficit en matière d'offre de soins. » D1511
 de cette indemnité ne peut excéder 20 % des émoluments forfaitaires mensuels de troisième année
 d'internat ». (Textes lus sur codes.droit.org, édition du 1er décembre 2026 ; Légifrance indisponible
 ce jour-là. Le lien de la page mène au CGCT sur Légifrance.)
+
+## Ajouts du 14 décembre 2026 (soir) : les demandes prêtes à envoyer
+
+Textes lus au Journal officiel (copies diffusées par la FHF ; Légifrance consolidé indisponible ce
+jour-là) et sur codes.droit.org (CSP, mise à jour du 11 décembre 2026).
+
+- **Transport** : arrêté du 4 mars 2014, JORF n° 0055 du 6 mars 2014, texte 19, NOR AFSH1400797A.
+  Art. 2 : « Cette indemnité est fixée mensuellement à 130 [€] brut. » Art. 3 : « […] en formule la
+  demande auprès du centre hospitalier universitaire de rattachement dont il relève pour le versement
+  des éléments de rémunération et s'engage à ne bénéficier d'aucun autre dispositif de prise en charge
+  totale ou partielle de frais de transport. […] La demande d'indemnité forfaitaire de transport est
+  établie conformément au modèle fixé en annexe du présent arrêté. » Annexe : `modeles/transport-annexe.txt`.
+- **Hébergement** : arrêté du 3 juillet 2018 (JORF du 5 juillet 2018, NOR SSAH1817600A) modifié par
+  l'arrêté du 29 octobre 2020 (NOR SSAH2024295A). Art. 2 : « L'étudiant qui souhaite bénéficier de
+  l'indemnité forfaitaire d'hébergement en formule la demande auprès du centre hospitalier universitaire
+  dont il relève pour le versement des éléments de rémunération. Il fournit une attestation sur
+  l'honneur au centre hospitalier universitaire par laquelle il certifie supporter la charge d'un
+  logement à titre onéreux. » Pas d'annexe. CSP D6153-10-1, 8° : « Les internes qui bénéficient d'un
+  hébergement octroyé par une collectivité territoriale ou un établissement public, ou qui bénéficient
+  d'une aide financière versée par une collectivité territoriale pour un hébergement, ou qui disposent
+  d'un logement à titre gratuit, ne perçoivent pas cette indemnité. »
+- **Abonnement** : décret 2010-676, art. 5 : versée « sur présentation du ou des justificatifs de
+  transport » ; les titres « doivent être nominatifs » ; « Les agents doivent signaler tout changement
+  de leur situation individuelle […] ».
+- **Forfait mobilités durables** : décret 2020-1554, art. 4 (modifié 2022) : la déclaration sur
+  l'honneur « certifie l'utilisation de l'un ou des moyens de transport mentionnés à l'article 1er
+  ainsi que le nombre de jours de déplacements réalisés à l'aide de ces moyens de transport durant
+  l'année civile au titre de laquelle le forfait est versé ». Pas de modèle officiel.
+- **CAF** : service-public.fr, F12006 (vérifiée le 1er juillet 2026) et F2882 (vérifiée le
+  1er décembre 2026) ; intitulés des téléservices : « Demande d'aide personnelle au logement (APL, ALF,
+  ALS) », « Vérifier vos droits à la prime d'activité », « Demande de prime d'activité ». Les écrans de
+  caf.fr n'ont pas pu être lus (anti-robot) : la page ne dit pas où se trouve chaque case.
