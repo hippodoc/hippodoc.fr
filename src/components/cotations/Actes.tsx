@@ -7,7 +7,8 @@
  */
 import { useId, useState } from 'react';
 import { ACTES_FREQUENTS, chercherActes } from '@/lib/cotations/assistant';
-import type { Base, Question } from '@/lib/cotations/types';
+import type { Question } from '@/lib/cotations/types';
+import type { BaseDeRecherche } from '@/lib/cotations/recherche';
 import { TexteNoue } from './TexteNoue';
 
 /** Le libellé de la base sans sa parenthèse (« Consultation longue de déprescription »). */
@@ -15,7 +16,7 @@ const court = (libelle: string) => libelle.split(' (')[0];
 
 export function Actes({ q, base, coches, basculer }: {
   q: Question;
-  base: Omit<Base, 'releves'>;
+  base: BaseDeRecherche;
   coches: string[];
   basculer: (acte: string, coche: boolean) => void;
 }) {

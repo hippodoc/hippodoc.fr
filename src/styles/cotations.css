@@ -559,7 +559,6 @@ html[data-co-cas] .co-cas { display: block; height: 72px; margin-bottom: 12px; }
 .co .co-res-titre { margin: 0 0 12px; font-family: var(--display); font-size: 1.375rem; font-weight: var(--dw); letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); scroll-margin-top: 96px; }
 .co-res-titre:focus { outline: none; }
 .co-res-titre:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.co-lecture { display: none; }
 /* Le secteur des montants, sous le titre (R2) : 4 px au moins d'encre à encre avec lui (5 px dans Chromium, 4 dans WebKit). */
 .co .co-res-secteur { margin: -7px 0 12px; font-size: 0.8125rem; line-height: 1.4; color: var(--ink-2); }
 .co .co-sous-titre { margin: 0 0 4px; font-family: var(--text); font-size: 0.8125rem; font-weight: var(--tb); letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; color: var(--ink-3); }
@@ -706,13 +705,32 @@ html:has(.da-fond):has(.co-barre:not([hidden])) { scroll-padding-bottom: calc(84
   html:has(.da-fond):has(.co-barre:not([hidden])) { scroll-padding-bottom: 0; }
 }
 
-/* ───────── Le lien du moyeu, avant l'hydratation ─────────
+/* ───────── Le lien du moyeu, jusqu'à son premier calcul ─────────
    Le script en ligne de la page pose `data-lien` sur l'hôte quand l'adresse porte des réponses : le HTML du
-   build montre les réponses par défaut, pas celles du lien. Jusqu'à l'hydratation, le résultat cède la
-   place à « Lecture de ton lien… » (posé sur lui, hors du flux : rien ne bouge) et les questions pâlissent. */
-.co-hote[data-lien] astro-island[ssr] .co-lecture { position: absolute; top: 60px; left: 20px; right: 20px; display: block; font-size: 1rem; font-weight: var(--tb); color: var(--ink-2); }
-.co-hote[data-lien] astro-island[ssr] .co-res-corps { visibility: hidden; }
-.co-hote[data-lien] astro-island[ssr] .co-questions { opacity: 0.45; }
+   build montre les réponses par défaut, pas celles du lien. Depuis le 14 décembre 2026 (MIGRATION.md § 9.iy, « le
+   calcul passe au serveur »), le calcul du lien vient du serveur après l'hydratation : jusqu'à lui, les questions et
+   le résultat sont masqués (`visibility`, leur place gardée) et « Lecture de ton lien… » se pose en haut de la grille,
+   hors du flux. L'îlot retire `data-lien` quand le calcul arrive (ou qu'il ne vient pas) ; le script, après 8 s au
+   plus. Masqués, questions et résultat changent de forme sans décaler rien de visible (le lien qui change les
+   questions décalait le résultat de 0,33 au téléphone quand le calcul mettait plus d'une demi-seconde). */
+.co-lecture-lien { display: none; }
+.co-hote[data-lien] .co-lecture-lien { position: absolute; z-index: 1; display: block; margin: 8px 0 0 4px; font-size: 1rem; font-weight: var(--tb); color: var(--ink-2); }
+.co-hote[data-lien] .co-grille { visibility: hidden; }
+
+/* ───────── Le calcul vient du serveur (MIGRATION.md § 9.iy, 14 décembre 2026) ─────────
+   Pendant qu'il arrive (`aria-busy`), l'ancien résultat reste à sa place, voilé, et « mise à jour… » se pose à
+   droite du titre, hors du flux : rien ne bouge. Le voile et le mot n'arrivent qu'après 250 ms (une réponse rapide
+   ne fait rien clignoter). Les copies sont inactives pendant l'attente. */
+.co .co-maj { position: absolute; top: 25px; right: 20px; margin: 0; font-size: 0.8125rem; line-height: 1.2; color: var(--ink-2); visibility: hidden; }
+.co-res[aria-busy="true"] .co-maj { visibility: visible; transition: visibility 0s 250ms; }
+.co-res .co-res-corps { transition: opacity 120ms; }
+.co-res[aria-busy="true"] .co-res-corps { opacity: 0.5; transition: opacity 160ms 250ms; }
+.co-res button:disabled { cursor: progress; }
+.co-panne .co-btn { margin-top: 12px; }
+.co-barre[data-attente] .co-barre-texte { opacity: 0.6; transition: opacity 160ms 250ms; }
+@media (prefers-reduced-motion: reduce) {
+  .co-res .co-res-corps, .co-res[aria-busy="true"] .co-res-corps, .co-barre[data-attente] .co-barre-texte { transition-property: none; }
+}
 
 /* ───────── Avant l'hydratation (CLAUDE.md, « Outils », § 9.er, § 9.et) ─────────
    Astro garde l'attribut `ssr` sur <astro-island> tant que React n'a pas pris l'îlot : les contrôles ne

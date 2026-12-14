@@ -286,7 +286,15 @@ const blocs = [
           <p class="co-chapo">{T.assistantChapo}</p>
         </div>
         <div class="co-hote">
-          <Assistant client:visible dateDuRendu={dateDuRendu} preRempli={page.preRempli} pageActe={path} titreNiveau={3} situations={situationsDeLaPage(page)} />
+          <Assistant
+            client:visible
+            dateDuRendu={dateDuRendu}
+            preRempli={page.preRempli}
+            pageActe={path}
+            titreNiveau={3}
+            situations={situationsDeLaPage(page)}
+            verifieLe={base.verifieLe}
+          />
         </div>
       </div>
     </section>

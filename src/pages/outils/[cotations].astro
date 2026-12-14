@@ -27,9 +27,10 @@
  * `window.__cotationsLien` et remet l'adresse nue avant toute mesure ; la page demande un référent réduit à
  * l'origine (relecture finale, I1). Le HTML du build montre les réponses par défaut (G) : quand le lien porte
  * des réponses, le petit script en ligne qui suit l'îlot pose `data-lien` sur son hôte avant le premier
- * affichage, et cotations.css montre « Lecture de ton
- * lien… » à la place du résultat jusqu'à l'hydratation (jamais une mauvaise réponse le temps du chargement),
- * 8 s au plus : un îlot qui ne s'hydrate pas laisse reparaître le résultat du build.
+ * affichage, et cotations.css masque questions et résultat sous « Lecture de ton lien… » jusqu'au premier calcul
+ * du lien, qui vient du serveur après l'hydratation (MIGRATION.md § 9.iy ; jamais une mauvaise réponse le temps du
+ * chargement) : l'îlot retire `data-lien` quand il arrive, le script après 8 s au plus (un îlot qui ne s'hydrate pas
+ * laisse reparaître le résultat du build). L'îlot ne reçoit pas la base : seulement `verifieLe` par ses propriétés.
  */
 import '@/styles/cotations.css';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -164,7 +165,7 @@ const faqSchema = {
         </nav>
         <h1 class="aff co-h1">Cotations en médecine générale</h1>
         <div class="co-hote" id="co-hote">
-          <Assistant client:visible dateDuRendu={dateDuRendu} />
+          <Assistant client:visible dateDuRendu={dateDuRendu} verifieLe={base.verifieLe} />
         </div>
         <script is:inline define:vars={{ idsDesQuestions }}>
           (function () {

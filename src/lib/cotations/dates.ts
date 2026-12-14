@@ -160,7 +160,19 @@ export type SignalDeDate = { code: 'apres-verification' | 'prevue-echue' | 'avan
  *   d'avant n'est pas concerné : l'ancienne valeur vaut pour lui) ; un signal par date.
  * Une date de l'acte illisible ne fait rien dire (le moteur réclame la date).
  */
-export function signauxDeDate(base: Pick<Base, 'verifieLe' | 'codes' | 'regles'>, dateActe: Iso, aujourdhui: Iso): SignalDeDate[] {
+/** Les dates (« AAAA-MM-JJ ») où une valeur annoncée (tarif ou règle `prevue`) doit entrer en vigueur, sans doublon, rangées. */
+export function datesPrevues(base: Pick<Base, 'codes' | 'regles'>): Iso[] {
+  const dates = [...base.codes.flatMap((c) => c.tarifs), ...base.regles].filter((v) => v.statut === 'prevue').map((v) => v.depuis);
+  return [...new Set(dates)].sort();
+}
+
+/**
+ * La base que lisent les signaux : la date de vérification, et les valeurs annoncées, lues dans la base entière (à la
+ * construction, dans les essais) ou déjà réduites à leurs dates (`datesPrevues`, l'îlot : src/lib/cotations/ilot.ts).
+ */
+export type BaseDesSignaux = Pick<Base, 'verifieLe'> & (Pick<Base, 'codes' | 'regles'> | { datesPrevues: Iso[] });
+
+export function signauxDeDate(base: BaseDesSignaux, dateActe: Iso, aujourdhui: Iso): SignalDeDate[] {
   if (!estDate(dateActe)) return [];
   const signaux: SignalDeDate[] = [];
   if (dateActe < '2026-01-01') signaux.push({ code: 'avant-2026', texte: "L'outil couvre les actes depuis le 1er janvier 2026." });
@@ -170,9 +182,7 @@ export function signauxDeDate(base: Pick<Base, 'verifieLe' | 'codes' | 'regles'>
       texte: `Cette date est après la dernière vérification des textes (le ${dateEnClair(base.verifieLe)}) : un tarif ou une règle a pu changer depuis.`,
     });
   }
-  const echues = [...base.codes.flatMap((c) => c.tarifs), ...base.regles]
-    .filter((v) => v.statut === 'prevue' && v.depuis <= aujourdhui && v.depuis <= dateActe)
-    .map((v) => v.depuis);
+  const echues = ('datesPrevues' in base ? base.datesPrevues : datesPrevues(base)).filter((depuis) => depuis <= aujourdhui && depuis <= dateActe);
   for (const depuis of [...new Set(echues)].sort()) {
     signaux.push({
       code: 'prevue-echue',

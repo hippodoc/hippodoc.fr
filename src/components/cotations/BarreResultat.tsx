@@ -7,10 +7,18 @@
 import { codesDeLaBarre, type Affichage } from '@/lib/cotations/presentation';
 import { euros, titreDEtat } from './Resultat';
 
-export function BarreResultat({ affichage, visible, detail }: { affichage: Affichage; visible: boolean; detail: () => void }) {
-  const etat = titreDEtat(affichage);
+export function BarreResultat({ affichage, visible, detail, enCours = false, panne = null }: {
+  affichage: Affichage;
+  visible: boolean;
+  detail: () => void;
+  /** Le calcul des dernières réponses est en route (§ 9.iy) : la barre se voile, comme le résultat. */
+  enCours?: boolean;
+  /** Le calcul ne vient pas : la barre le dit, le détail est dans le résultat. */
+  panne?: string | null;
+}) {
+  const etat = panne ? 'Calcul indisponible' : titreDEtat(affichage);
   return (
-    <div className="co-barre" hidden={!visible}>
+    <div className="co-barre" hidden={!visible} data-attente={enCours && !panne ? '' : undefined}>
       <p className="co-barre-texte" aria-hidden="true">
         {etat === null ? (
           <>

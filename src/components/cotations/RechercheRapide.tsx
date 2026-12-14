@@ -13,7 +13,7 @@
  */
 import { useEffect, useId, useMemo, useState, type KeyboardEvent } from 'react';
 import { questionsEnAttente, rechercheRapide, type Trouve } from '@/lib/cotations/recherche';
-import type { Base } from '@/lib/cotations/types';
+import type { BaseDeRecherche } from '@/lib/cotations/recherche';
 import type { Situation } from '@/data/cotations/situations';
 import { trackEvent } from '@/lib/analytics';
 import { TexteNoue } from './TexteNoue';
@@ -21,7 +21,7 @@ import { TexteNoue } from './TexteNoue';
 const SORTES: Record<Trouve['sorte'], string> = { situation: 'Situation', acte: 'Acte', question: 'Question', ligne: 'Tableau' };
 
 export function RechercheRapide({ base, situations, choisir, utiles }: {
-  base: Omit<Base, 'releves'>;
+  base: BaseDeRecherche;
   situations: Situation[];
   choisir: (t: Trouve) => void;
   /** Les questions affichées : un mot du contexte mène à sa question si elle se pose, sinon à sa question de repli. */
