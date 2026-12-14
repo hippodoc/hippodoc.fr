@@ -99,6 +99,17 @@ export function avecLesReponsesDonnees(reponses: Reponses, id: string, v: Valeur
  */
 export const DONNEE_PAR: Readonly<Record<string, string>> = { age: 'rdvTranche' };
 
+/**
+ * Où « Patient suivant » amène le médecin (décision du coordinateur du 14 décembre 2026) : la PREMIÈRE question qu'il a
+ * effacée dans « La consultation » (avant l'âge, dans l'ordre de la page : l'adresse du SAS), sinon `null`, le haut de
+ * « Le patient ». Une question effacée : répondue avant, sans réponse après.
+ */
+export function premiereEffaceeDuContexte(base: Pick<BaseIlot, 'questions'>, avant: Reponses, apres: Reponses): string | null {
+  const ordre = base.questions.map((q) => q.id);
+  const fin = ordre.indexOf('age');
+  return ordre.slice(0, fin < 0 ? ordre.length : fin).find((id) => avant[id] !== undefined && apres[id] === undefined) ?? null;
+}
+
 // ——— « Mes cas fréquents » (audit d'usage, R10 ; décision du propriétaire du 14 décembre 2026) ———
 
 /** La clé de `localStorage` : les derniers cas du médecin, sur cet appareil seulement. */

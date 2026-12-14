@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { coter, questionsUtiles } from '../moteur.ts';
 import {
-  AGE_DE_LA_TRANCHE, avecLeCas, avecLesReponsesDonnees, CAS_MAX, casDe, libelleDuCas, lireLesCas, QUESTIONS_REPLIEES, reponsesDuCas, resumeDuContexte, secteurEnClair,
+  AGE_DE_LA_TRANCHE, premiereEffaceeDuContexte, avecLeCas, avecLesReponsesDonnees, CAS_MAX, casDe, libelleDuCas, lireLesCas, QUESTIONS_REPLIEES, reponsesDuCas, resumeDuContexte, secteurEnClair,
 } from '../consultation.ts';
 import { avecLaSituation } from '../situations.ts';
 import type { Base } from '../types.ts';
@@ -102,4 +102,12 @@ test('un cas fréquent pré-remplit ses actes et son lieu comme une situation, j
   assert.equal(libelleDuCas(MOTEUR, { actes: ['ecg'], lieu: 'cabinet' }, { ecg: 'ECG' }), 'ECG');
   assert.equal(libelleDuCas(MOTEUR, { actes: [], lieu: 'teleconsultation' }, {}), 'Téléconsultation');
   assert.equal(libelleDuCas(MOTEUR, { actes: ['oreille'], lieu: 'cabinet' }, {}), 'Bouchon de l\'oreille');
+});
+
+test('« Patient suivant » : la première question effacée de la consultation (l’adresse), sinon le haut de « Le patient »', async () => {
+  const { patientSuivant } = await import('../etat.ts');
+  const avant = { dateActe: '2026-12-14', heure: '19-20', adresse: 'sas', relation: 'autre-mt', age: '81-plus', actes: ['ecg'] };
+  assert.equal(premiereEffaceeDuContexte(MOTEUR, avant, patientSuivant(avant)), 'adresse');
+  const sansContexte = { dateActe: '2026-12-14', lieu: 'domicile', relation: 'mt', actes: ['ecg'] };
+  assert.equal(premiereEffaceeDuContexte(MOTEUR, sansContexte, patientSuivant(sansContexte)), null);
 });

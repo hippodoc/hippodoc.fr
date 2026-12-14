@@ -63,7 +63,7 @@ import { SITUATIONS, type Situation } from '@/data/cotations/situations';
 import { avecLaSituation, evenementsDeLaSituation, questionDeLaSituation, sautApresReponse, situationsDeLaBase } from '@/lib/cotations/situations';
 import { codesDesActes } from '@/lib/cotations/recherche';
 import {
-  avecLeCas, avecLesReponsesDonnees, CAS_FREQUENTS, casDe, libelleDuCas, lireLesCas, QUESTIONS_REPLIEES, reponsesDuCas, resumeDuContexte, secteurEnClair,
+  avecLeCas, avecLesReponsesDonnees, CAS_FREQUENTS, casDe, libelleDuCas, lireLesCas, premiereEffaceeDuContexte, QUESTIONS_REPLIEES, reponsesDuCas, resumeDuContexte, secteurEnClair,
   type CasFrequent,
 } from '@/lib/cotations/consultation';
 import { ACTES_FREQUENTS, valeurAffichee } from '@/lib/cotations/assistant';
@@ -136,7 +136,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   /** La question où mettre le focus au prochain rendu (après l'ouverture du panneau). */
   const questionVisee = useRef<string | null>(null);
   /** « Patient suivant » : ramener à « Le patient » quand le calcul a suivi. */
-  const versLePatient = useRef(false);
+  const versLePatient = useRef<{ question: string | null } | null>(null);
   const aujourdhuiLu = useRef(dateDuRendu);
   const jourDonne = useRef(false);
   /** Quand l'heure a été répondue (ou reçue du lien), en millisecondes ; `null` sans réponse (`heureDeNuitEchue`). */
@@ -366,8 +366,10 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   const suivant = () => {
     premierAppui();
     garderLeCas(true);
-    versLePatient.current = true;
-    setReponses(patientSuivant(relireHorloge()));
+    const avant = relireHorloge();
+    const apres = patientSuivant(avant);
+    versLePatient.current = { question: premiereEffaceeDuContexte(BASE, avant, apres) };
+    setReponses(apres);
     trackEvent('cotations_patient_suivant');
   };
 
@@ -477,11 +479,19 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [calculees]);
 
-  // « Patient suivant » (R5) : le haut de la fiche « Le patient » (ou, sans elle, celle des actes), et le focus sur elle ;
-  // avant l'affichage, pour que la page ne saute pas ailleurs entre-temps.
+  // « Patient suivant » (R5) : la première question effacée de « La consultation » (l'adresse du SAS), focus sur elle ;
+  // sinon le haut de la fiche « Le patient » (ou, sans elle, celle des actes), et le focus sur elle ; avant l'affichage,
+  // pour que la page ne saute pas ailleurs entre-temps.
   useLayoutEffect(() => {
-    if (!versLePatient.current || calculees !== reponsesActuelles.current) return;
-    versLePatient.current = false;
+    const vise = versLePatient.current;
+    if (!vise || calculees !== reponsesActuelles.current) return;
+    versLePatient.current = null;
+    const question = vise.question ? racine.current?.querySelector<HTMLElement>(`[data-q="${vise.question}"]`) : null;
+    if (question) {
+      question.scrollIntoView({ block: 'start' });
+      premierControle(question)?.focus({ preventScroll: true });
+      return;
+    }
     const fiche = racine.current?.querySelector<HTMLElement>('.co-fiche-patient, .co-fiche-actes');
     if (!fiche) return;
     fiche.scrollIntoView({ block: 'start' });
