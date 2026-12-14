@@ -9722,11 +9722,12 @@
       },
       "garde": "APC",
       "retire": "MCG",
-      "raison": "Non ajoutée : voir « À vérifier »",
+      "raison": "Pas de majoration de coordination avec l’avis",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-78-79-art-18-b-non-cumul"
+        "ameli-ngap-p-7-art-2-bis",
+        "ameli-ngap-p-79-art-18-b-protocolisees"
       ]
     },
     {
@@ -10232,11 +10233,12 @@
       },
       "garde": "APV",
       "retire": "MCG",
-      "raison": "Non ajoutée : voir « À vérifier »",
+      "raison": "Pas de majoration de coordination avec l’avis",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-78-79-art-18-b-non-cumul"
+        "ameli-ngap-p-7-art-2-bis",
+        "ameli-ngap-p-79-art-18-b-protocolisees"
       ]
     },
     {

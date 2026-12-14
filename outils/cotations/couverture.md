@@ -60,15 +60,21 @@ de la page des tarifs.
   ne dit pas ce qui s'y ajoute).
 - **CSO, CSE, ASE, CTE** (ajoutés à la tâche 2b, 14 décembre 2026). Consultations complexes (CCX, 47,50 €) et très
   complexe (CTE, CCE, 60 €) de l'enfant, au cabinet, à tarif opposable. Ce que la base écrit, texte par texte :
-  la CSO « réalisée par le médecin traitant de l'enfant », « réservée aux enfants de 3 à 12 ans inclus » (une question,
+  la CSO « réalisée par le médecin traitant de l'enfant » (patient d'un associé ou qui te choisit aujourd'hui : deux
+  lectures, non ajoutée, « ? »), « réservée aux enfants de 3 à 12 ans inclus » (une question,
   `enfant3a12`, la question `age` ne coupe pas à 3 et 12 ans), deux par an (« ? ») ; la CSE, une fois par an par
   médecin (« ? »), retour au médecin traitant (« ? ») ; l'ASE à l'entrée du « mineur » ; la CTE, une par enfant, et
   la formation spécifique pour le repérage d'un TND (« ? »). Toutes : pas de MEG, pas de majoration de coordination
   (« n'ouvrent pas droit… », « pas cumulables avec les majorations de coordination »), pas de SNP ni de SHE ;
   au-delà de l'enfance, ⊘ ; de 16 à 25 ans (« enfant » sans borne, « mineur » à 16 ou 17 ans seulement) : non
   ajoutée et « ? » ; à domicile : non couvert (le texte parle d'une consultation) ; en téléconsultation : ⊘ (mémo
-  de télémédecine) ; avec un autre acte : non couvert (seul l'acte le plus élevé est noté, et les consultations
-  complexes « ne se cumulent pas entre elles » : l'outil n'écrit pas ces paires) ; en garde régulée : non couvert,
+  de télémédecine) ; avec un autre acte, quand la consultation est due : non couvert (seul l'acte le plus élevé est noté, et les
+  consultations complexes « ne se cumulent pas entre elles » : l'outil n'écrit pas ces paires) ; quand elle n'est pas
+  due, G et l'acte. **Écart voulu avec la CCP** : la CCP a ses paires avec chaque acte de la CCAM (exclusions « seul l'acte
+  le plus élevé », et les règles « -enfant » des gestes articulaires, du DIU, du frottis et de la biopsie) ; pour les
+  quatre consultations, ces paires sont « non couvert » plutôt qu'écrites à moitié. MSH et MIC (« ? » des consultations
+  complexes) ne peuvent pas être sur une ligne avec elles : elles demandent l'acte `apres-hospit`, qui rend la
+  consultation non couverte quand elle est due ; en garde régulée : non couvert,
   comme la CCP.
 - **APC, APV, avis ponctuel de consultant** (ajoutés à la tâche 2b). La NGAP (article 18 B, p. 78-81) l'ouvre aux
   « médecins spécialistes qualifiés en médecine générale par l'Ordre des médecins, agissant à titre de consultants, à
@@ -77,8 +83,10 @@ de la page des tarifs.
   `autre-mt`) qui l'a demandé (nouvelle question `avisDemandeMt`, « non » par défaut) ; son propre patient, un
   patient sans médecin traitant ou qui le choisit : ⊘ ; patient d'un associé : non couvert ; la règle des 4 mois,
   avant et après, les conclusions écrites, les soins protocolisés : « ? » (l'outil ne peut pas le savoir) ;
-  majorations et indemnités de déplacement : deux lectures (une majoration n'est pas un « acte »), non ajoutées
-  (M12) ; biopsie QZHA001 : à 50 % ; ECG ou frottis : non couvert (« dans ce cas, l'acte technique est tarifé à 50% »
+  MCG : ⊘ (l'article 2 bis la réserve aux consultations du parcours qu'il liste, et l'article 18 B exclut les « prises en
+  charge protocolisées (soins itératifs) ») ; autres majorations et indemnités de déplacement : deux lectures (une
+  majoration n'est pas un « acte »), non ajoutées (M12) ; question `avisDemandeMt` « à préciser » par défaut (G et « ? ») ;
+  avec un autre acte, seulement quand l'avis est dû (sinon G et l'acte, ⊘ APC) ; biopsie QZHA001 : à 50 % ; ECG ou frottis : non couvert (« dans ce cas, l'acte technique est tarifé à 50% »
   se lit pour les biopsies seules ou pour toutes les exceptions) ; un autre acte : non couvert (non-cumul, et la
   dérogation b) pour les actes nécessaires au diagnostic) ; en téléconsultation : ⊘.
 - **IKS** (hors champ, à décider, tâche 2b) : l'indemnité « à pied ou à ski » ; la base devrait demander le mode de

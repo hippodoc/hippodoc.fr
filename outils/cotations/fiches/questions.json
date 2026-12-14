@@ -589,6 +589,7 @@
         }
       ],
       "defaut": "a-preciser",
+      "aide": "La CSO « est réservée aux enfants de 3 à 12 ans inclus et en risque avéré d’obésité sur la base du suivi de la courbe de corpulence ».",
       "sources": [
         "ameli-ngap-p-55-art-15-8-cso"
       ]
@@ -596,8 +597,22 @@
     {
       "id": "avisDemandeMt",
       "libelle": "Son médecin traitant t'a demandé explicitement cet avis, et tu lui adresses tes conclusions écrites ?",
-      "type": "oui-non",
-      "defaut": false,
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "oui",
+          "libelle": "oui"
+        },
+        {
+          "valeur": "non",
+          "libelle": "non"
+        }
+      ],
+      "defaut": "a-preciser",
       "aide": "L'avis ponctuel de consultant est donné « à la demande explicite du médecin traitant », qui reçoit « ses conclusions et propositions thérapeutiques ».",
       "sources": [
         "ameli-ngap-p-78-art-18-b-principe",
@@ -1095,10 +1110,11 @@
       "min": 0,
       "max": 300,
       "defaut": 0,
-      "aide": "En kilomètres entiers, arrondis à l'unité inférieure. Remplaçant : depuis le cabinet du médecin que tu remplaces, ou depuis ton propre domicile professionnel : le texte se lit des deux façons ; compte depuis le plus proche des deux.",
+      "aide": "En kilomètres entiers, arrondis à l'unité inférieure. Remplaçant : depuis le cabinet du médecin que tu remplaces, ou depuis ton propre domicile professionnel : le texte se lit des deux façons ; compte depuis le plus proche des deux. À pied ou à ski : « le code à facturer est IKS », que l'outil ne cote pas.",
       "sources": [
         "ameli-ngap-p-19-art-13-c-1",
-        "jo-convention-2024-06-04-p-9-art-10-4"
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "ameli-ngap-p-19-art-13-c"
       ]
     },
     {

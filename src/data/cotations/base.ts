@@ -9,7 +9,7 @@
 import type { Base } from '../../lib/cotations/types.ts';
 
 export const BASE: Base = {
-  "verifieLe": "2026-12-13",
+  "verifieLe": "2026-12-14",
   "questions": [
     {
       "id": "dateActe",
@@ -600,6 +600,7 @@ export const BASE: Base = {
         }
       ],
       "defaut": "a-preciser",
+      "aide": "La CSO « est réservée aux enfants de 3 à 12 ans inclus et en risque avéré d’obésité sur la base du suivi de la courbe de corpulence ».",
       "sources": [
         "ameli-ngap-p-55-art-15-8-cso"
       ]
@@ -607,8 +608,22 @@ export const BASE: Base = {
     {
       "id": "avisDemandeMt",
       "libelle": "Son médecin traitant t'a demandé explicitement cet avis, et tu lui adresses tes conclusions écrites ?",
-      "type": "oui-non",
-      "defaut": false,
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "oui",
+          "libelle": "oui"
+        },
+        {
+          "valeur": "non",
+          "libelle": "non"
+        }
+      ],
+      "defaut": "a-preciser",
       "aide": "L'avis ponctuel de consultant est donné « à la demande explicite du médecin traitant », qui reçoit « ses conclusions et propositions thérapeutiques ».",
       "sources": [
         "ameli-ngap-p-78-art-18-b-principe",
@@ -1106,10 +1121,11 @@ export const BASE: Base = {
       "min": 0,
       "max": 300,
       "defaut": 0,
-      "aide": "En kilomètres entiers, arrondis à l'unité inférieure. Remplaçant : depuis le cabinet du médecin que tu remplaces, ou depuis ton propre domicile professionnel : le texte se lit des deux façons ; compte depuis le plus proche des deux.",
+      "aide": "En kilomètres entiers, arrondis à l'unité inférieure. Remplaçant : depuis le cabinet du médecin que tu remplaces, ou depuis ton propre domicile professionnel : le texte se lit des deux façons ; compte depuis le plus proche des deux. À pied ou à ski : « le code à facturer est IKS », que l'outil ne cote pas.",
       "sources": [
         "ameli-ngap-p-19-art-13-c-1",
-        "jo-convention-2024-06-04-p-9-art-10-4"
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "ameli-ngap-p-19-art-13-c"
       ]
     },
     {
@@ -3676,7 +3692,7 @@ export const BASE: Base = {
           },
           {
             "q": "avisDemandeMt",
-            "egal": true
+            "egal": "oui"
           }
         ]
       },
@@ -3716,7 +3732,7 @@ export const BASE: Base = {
           },
           {
             "q": "avisDemandeMt",
-            "egal": true
+            "egal": "oui"
           }
         ]
       },
@@ -19160,11 +19176,12 @@ export const BASE: Base = {
       },
       "garde": "APC",
       "retire": "MCG",
-      "raison": "Non ajoutée : voir « À vérifier »",
+      "raison": "Pas de majoration de coordination avec l’avis",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-78-79-art-18-b-non-cumul"
+        "ameli-ngap-p-7-art-2-bis",
+        "ameli-ngap-p-79-art-18-b-protocolisees"
       ]
     },
     {
@@ -19670,11 +19687,12 @@ export const BASE: Base = {
       },
       "garde": "APV",
       "retire": "MCG",
-      "raison": "Non ajoutée : voir « À vérifier »",
+      "raison": "Pas de majoration de coordination avec l’avis",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
-        "ameli-ngap-p-78-79-art-18-b-non-cumul"
+        "ameli-ngap-p-7-art-2-bis",
+        "ameli-ngap-p-79-art-18-b-protocolisees"
       ]
     },
     {
@@ -95416,6 +95434,14 @@ export const BASE: Base = {
             "contient": "avis-consultant"
           },
           {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "q": "avisDemandeMt",
+            "egal": "oui"
+          },
+          {
             "un": [
               {
                 "q": "actes",
@@ -95860,6 +95886,13 @@ export const BASE: Base = {
             "contient": "ase"
           },
           {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15"
+            ]
+          },
+          {
             "un": [
               {
                 "q": "actes",
@@ -96043,6 +96076,14 @@ export const BASE: Base = {
             "contient": "avis-consultant"
           },
           {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "q": "avisDemandeMt",
+            "egal": "oui"
+          },
+          {
             "un": [
               {
                 "q": "actes",
@@ -96160,6 +96201,14 @@ export const BASE: Base = {
           {
             "q": "actes",
             "contient": "avis-consultant"
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "q": "avisDemandeMt",
+            "egal": "oui"
           },
           {
             "un": [
@@ -96533,6 +96582,13 @@ export const BASE: Base = {
             "contient": "cse"
           },
           {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15"
+            ]
+          },
+          {
             "un": [
               {
                 "q": "actes",
@@ -96686,6 +96742,21 @@ export const BASE: Base = {
             "contient": "cso"
           },
           {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15"
+            ]
+          },
+          {
+            "q": "enfant3a12",
+            "egal": "oui"
+          },
+          {
             "un": [
               {
                 "q": "actes",
@@ -96837,6 +96908,13 @@ export const BASE: Base = {
           {
             "q": "actes",
             "contient": "cte"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15"
+            ]
           },
           {
             "un": [
@@ -110579,7 +110657,7 @@ export const BASE: Base = {
           },
           {
             "q": "avisDemandeMt",
-            "egal": false
+            "egal": "non"
           }
         ]
       },
@@ -110681,7 +110759,7 @@ export const BASE: Base = {
           },
           {
             "q": "avisDemandeMt",
-            "egal": false
+            "egal": "non"
           }
         ]
       },
@@ -111144,7 +111222,7 @@ export const BASE: Base = {
       ]
     },
     {
-      "id": "ne-pas-ajouter-cso-relation",
+      "id": "ne-pas-ajouter-cso-associe-choisit",
       "type": "ne-pas-ajouter",
       "si": {
         "tous": [
@@ -111160,9 +111238,37 @@ export const BASE: Base = {
             "q": "relation",
             "dans": [
               "associe",
-              "autre-mt",
-              "sans-mt",
               "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "CSO",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-55-art-15-8-cso"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-cso-relation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cso"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
             ]
           }
         ]
@@ -122323,6 +122429,19 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-ase-une-fois",
+      "type": "verification",
+      "si": {
+        "ligne": "ASE"
+      },
+      "raison": "Une ASE, à l’entrée : c’est le « bilan de santé et de prévention obligatoire prévu à l’entrée du mineur dans le dispositif de protection de l’enfance ».",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-54-art-15-8-ase"
+      ]
+    },
+    {
       "id": "verification-avis-consultant-conditions",
       "type": "verification",
       "si": {
@@ -122346,6 +122465,39 @@ export const BASE: Base = {
       ]
     },
     {
+      "id": "verification-avis-consultant-demande",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "avis-consultant"
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "q": "avisDemandeMt",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Précise si son médecin traitant t’a demandé cet avis : l’avis ponctuel de consultant est donné « à la demande explicite du médecin traitant ».",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-78-art-18-b-principe"
+      ]
+    },
+    {
       "id": "verification-avis-consultant-majorations",
       "type": "verification",
       "si": {
@@ -122358,7 +122510,7 @@ export const BASE: Base = {
           }
         ]
       },
-      "raison": "Majorations et frais de déplacement avec l’avis ponctuel : ses honoraires « ne se cumulent pas avec ceux d'autres actes effectués dans le même temps » (NGAP, article 18 B). Lecture A : une majoration (nuit, dimanche, coordination…) ou une indemnité de déplacement n’est pas un acte, elle s’ajoute. Lecture B : rien ne s’ajoute. L’outil ne les ajoute pas.",
+      "raison": "Majorations et frais de déplacement avec l’avis ponctuel : ses honoraires « ne se cumulent pas avec ceux d'autres actes effectués dans le même temps » (NGAP, article 18 B). Lecture A : une majoration (nuit, dimanche, urgence, enfant…) ou une indemnité de déplacement n’est pas un acte, elle s’ajoute. Lecture B : rien ne s’ajoute. L’outil ne les ajoute pas.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -122500,7 +122652,7 @@ export const BASE: Base = {
       "si": {
         "ligne": "CSE"
       },
-      "raison": "Première CSE de l’année pour toi ? Elle « ne peut être facturée qu’une seule fois par an par un médecin généraliste, pédiatre ou psychiatre ».",
+      "raison": "Une CSE par an : « Elle ne peut être facturée qu’une seule fois par an par un médecin généraliste, pédiatre ou psychiatre. » Deux lectures : une par an pour chaque médecin, ou une par an pour l’enfant, quel que soit le médecin qui la facture. Si une autre a été facturée cette année pour cet enfant, vérifie avant de la coter.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
@@ -122576,6 +122728,60 @@ export const BASE: Base = {
       "statut": "en-vigueur",
       "sources": [
         "ameli-ngap-p-55-art-15-8-cso"
+      ]
+    },
+    {
+      "id": "verification-cso-associe",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cso"
+          },
+          {
+            "q": "relation",
+            "egal": "associe"
+          }
+        ]
+      },
+      "raison": "Patient d’un associé : la CSO est celle du médecin traitant de l’enfant, et l’associé n’y est assimilé que « dans le cadre du parcours de soins », quand le médecin traitant est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "ameli-ngap-p-55-art-15-8-cso"
+      ]
+    },
+    {
+      "id": "verification-cso-choisit",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cso"
+          },
+          {
+            "q": "relation",
+            "egal": "choisit"
+          }
+        ]
+      },
+      "raison": "L’enfant te choisit aujourd’hui comme médecin traitant : la CSO est celle du médecin traitant, et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si la CSO t’est ouverte dès cette consultation : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-55-art-15-8-cso",
+        "jo-convention-2024-06-04-p-18-art-18-2"
       ]
     },
     {
@@ -131566,17 +131772,21 @@ export const BASE: Base = {
               },
               {
                 "ligne": "MUT"
+              },
+              {
+                "ligne": "CSO"
               }
             ]
           }
         ]
       },
-      "raison": "Si tu remplaces son médecin traitant : les codes du médecin traitant (GL1 à GL3, VL, VSP, MSH, MIC, MRT, MUT) te sont ouverts pour ses patients : le remplaçant « adopte la situation du remplacé », et « Son activité est assimilée à celle du médecin remplacé au regard de la facturation à l’Assurance maladie » (convention, article 10-4). Lecture à confirmer.",
+      "raison": "Si tu remplaces son médecin traitant : les codes du médecin traitant (GL1 à GL3, VL, VSP, MSH, MIC, MRT, MUT, CSO) te sont ouverts pour ses patients : le remplaçant « adopte la situation du remplacé », et « Son activité est assimilée à celle du médecin remplacé au regard de la facturation à l’Assurance maladie » (convention, article 10-4). Lecture à confirmer.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "jo-convention-2024-06-04-p-9-art-10-4",
-        "jo-convention-2024-06-04-p-18-19-art-18-3"
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "ameli-ngap-p-55-art-15-8-cso"
       ]
     },
     {
@@ -135302,6 +135512,14 @@ export const BASE: Base = {
       "localisation": "Première partie, article 15.9, a, consultation MPH, contexte 3, p. 69",
       "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=69",
       "extrait": "3) Remplissage du dossier pour l’obtention de l’allocation personnalisée d’autonomie (APA) La MPH est facturable une seule fois par patient au titre du remplissage du dossier pour l’obtention de l’APA. Pour un même patient une seule cotation MPH ou GL3 (article 15-2) peut être facturée.",
+      "version": "2026-11-16"
+    },
+    "ameli-ngap-p-7-art-2-bis": {
+      "document": "ameli-ngap",
+      "titreDocument": "Nomenclature générale des actes professionnels (NGAP), version en vigueur du 16/11/2026",
+      "localisation": "Première partie, article 2 bis (majorations de coordination), premier alinéa et sa liste, p. 7",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=7",
+      "extrait": "Dans le cadre du parcours de soins coordonnés (consultations à la demande du médecin traitant pour des soins itératifs, consultations de médecin en accès spécifique, consultations à la demande du médecin correspondant) le médecin qui procède à un retour d’information vers le médecin traitant facture en sus de la consultation une majoration de coordination : - MCS pour le médecin spécialiste correspondant ; - MCC pour le cardiologue en cumul avec la CSC ; - MCG pour le médecin généraliste.",
       "version": "2026-11-16"
     },
     "ameli-ngap-p-71-art-15-9-a-cte-cce": {

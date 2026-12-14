@@ -1279,6 +1279,15 @@
       "extrait": "APV – Avis ponctuel de consultant pour une visite au domicile du malade",
       "version": "2026-11-16",
       "releveLe": "2026-12-13"
+    },
+    {
+      "id": "ameli-ngap-p-7-art-2-bis",
+      "document": "ameli-ngap",
+      "localisation": "Première partie, article 2 bis (majorations de coordination), premier alinéa et sa liste, p. 7",
+      "adresse": "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/consultations-actes/nomenclatures-codage/ngap#page=7",
+      "extrait": "Dans le cadre du parcours de soins coordonnés (consultations à la demande du médecin traitant pour des soins itératifs, consultations de médecin en accès spécifique, consultations à la demande du médecin correspondant) le médecin qui procède à un retour d’information vers le médecin traitant facture en sus de la consultation une majoration de coordination : - MCS pour le médecin spécialiste correspondant ; - MCC pour le cardiologue en cumul avec la CSC ; - MCG pour le médecin généraliste.",
+      "version": "2026-11-16",
+      "releveLe": "2026-12-14"
     }
   ]
 }

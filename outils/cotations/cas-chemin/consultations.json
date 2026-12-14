@@ -17,7 +17,7 @@
       "actes": [
         "avis-consultant"
       ],
-      "avisDemandeMt": false,
+      "avisDemandeMt": "a-preciser",
       "zoneMontagne": "aucun",
       "memeAgglomeration": false,
       "distanceAller": 7
@@ -39,10 +39,8 @@
         }
       ],
       "total": 46.1,
-      "nePasAjouter": [
-        "APV"
-      ],
-      "aVerifier": 2
+      "nePasAjouter": [],
+      "aVerifier": 3
     }
   },
   {
@@ -188,8 +186,31 @@
     "reponses": {
       "dateActe": "2026-03-02",
       "lieu": "domicile",
+      "rangDomicile": "premier",
+      "relation": "autre-mt",
       "actes": [
         "ecg",
+        "avis-consultant"
+      ],
+      "avisDemandeMt": "oui"
+    },
+    "attendu": {
+      "statut": "hors-champ",
+      "lignes": [],
+      "total": 0,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-hors-champ-apv-rang",
+    "regle": "hors-champ-apv-rang",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "actes": [
         "avis-consultant"
       ]
     },
@@ -198,7 +219,7 @@
       "lignes": [],
       "total": 0,
       "nePasAjouter": [],
-      "aVerifier": 2
+      "aVerifier": 1
     }
   },
   {
@@ -228,10 +249,12 @@
     "attenduDe": "moteur",
     "reponses": {
       "dateActe": "2026-03-02",
+      "relation": "autre-mt",
       "actes": [
         "articulaire",
         "avis-consultant"
-      ]
+      ],
+      "avisDemandeMt": "oui"
     },
     "attendu": {
       "statut": "hors-champ",
@@ -316,6 +339,7 @@
     "attenduDe": "moteur",
     "reponses": {
       "dateActe": "2026-03-02",
+      "age": "0-5",
       "actes": [
         "ecg",
         "cse"
@@ -356,10 +380,13 @@
     "attenduDe": "moteur",
     "reponses": {
       "dateActe": "2026-03-02",
+      "age": "0-5",
+      "relation": "mt",
       "actes": [
         "ecg",
         "cso"
-      ]
+      ],
+      "enfant3a12": "oui"
     },
     "attendu": {
       "statut": "hors-champ",
@@ -376,6 +403,7 @@
     "attenduDe": "moteur",
     "reponses": {
       "dateActe": "2026-03-02",
+      "age": "0-5",
       "actes": [
         "ecg",
         "cte"
@@ -640,6 +668,37 @@
     }
   },
   {
+    "id": "p-ne-pas-ajouter-apv-sans-demande",
+    "regle": "ne-pas-ajouter-apv-sans-demande",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "domicile",
+      "rangDomicile": "premier",
+      "relation": "autre-mt",
+      "actes": [
+        "avis-consultant"
+      ],
+      "avisDemandeMt": "non"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "VG",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "APV",
+        "ID"
+      ],
+      "aVerifier": 1
+    }
+  },
+  {
     "id": "p-ne-pas-ajouter-ase-teleconsultation",
     "regle": "ne-pas-ajouter-ase-teleconsultation",
     "sens": "positif",
@@ -820,6 +879,33 @@
       ],
       "total": 35,
       "nePasAjouter": [],
+      "aVerifier": 1
+    }
+  },
+  {
+    "id": "p-verification-cso-choisit",
+    "regle": "verification-cso-choisit",
+    "sens": "positif",
+    "attenduDe": "moteur",
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "relation": "choisit",
+      "actes": [
+        "cso"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "CSO"
+      ],
       "aVerifier": 1
     }
   },

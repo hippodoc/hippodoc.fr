@@ -1337,17 +1337,21 @@
               },
               {
                 "ligne": "MUT"
+              },
+              {
+                "ligne": "CSO"
               }
             ]
           }
         ]
       },
-      "raison": "Si tu remplaces son médecin traitant : les codes du médecin traitant (GL1 à GL3, VL, VSP, MSH, MIC, MRT, MUT) te sont ouverts pour ses patients : le remplaçant « adopte la situation du remplacé », et « Son activité est assimilée à celle du médecin remplacé au regard de la facturation à l’Assurance maladie » (convention, article 10-4). Lecture à confirmer.",
+      "raison": "Si tu remplaces son médecin traitant : les codes du médecin traitant (GL1 à GL3, VL, VSP, MSH, MIC, MRT, MUT, CSO) te sont ouverts pour ses patients : le remplaçant « adopte la situation du remplacé », et « Son activité est assimilée à celle du médecin remplacé au regard de la facturation à l’Assurance maladie » (convention, article 10-4). Lecture à confirmer.",
       "depuis": "2026-01-01",
       "statut": "en-vigueur",
       "sources": [
         "jo-convention-2024-06-04-p-9-art-10-4",
-        "jo-convention-2024-06-04-p-18-19-art-18-3"
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "ameli-ngap-p-55-art-15-8-cso"
       ]
     },
     {

@@ -18318,7 +18318,7 @@ p. 78-81 ; article 15.8, p. 54-56 ; article 15.9, p. 71), la page des tarifs (p.
   MEG, MCG, SNP, SHE ; adulte : ⊘ ; 16 à 25 ans : non ajoutée et « ? » (« enfant » sans borne d'âge, « mineur ») ;
   domicile : non couvert ; téléconsultation : ⊘ ; garde régulée : non couvert (comme la CCP) ; avec un autre acte :
   non couvert. Code prestation de la CSE : CCX (NGAP) ; le mémo de facturation écrit CCE : la NGAP l'emporte.
-- **IKS** : hors champ, à décider (une question du mode de déplacement à chaque visite avec IK).
+- **IKS** : hors champ, à décider (une question du mode de déplacement à chaque visite avec IK) ; l'aide de `distanceAller` le dit (« le code à facturer est IKS »), sans question de plus.
 - **L'âge par défaut et la tranche du RDV** : `age` vaut `26-79` par défaut ; la tranche 18-25 choisie sans toucher
   l'âge donnait « corrige l'un des deux ». La contradiction ne se dit plus qu'avec un âge qui ne peut pas être dans
   une tranche (moins de 16 ans, 80 ans et plus) ou `16-25` avec une tranche de 45 ans et plus ; `26-79` avec 18-25 :
@@ -18329,10 +18329,33 @@ p. 78-81 ; article 15.8, p. 54-56 ; article 15.9, p. 71), la page des tarifs (p.
   patient, téléexpertises, garde régulée, ECG, suture et implant avec un autre acte, EPG et RDV avec un autre acte,
   P27, « Précise la relation » pour CSO et l'avis ponctuel, « ? » de la SNP).
 - **Cas** : 20 cas d'école nouveaux (non courants), 12 négatifs, et `a28-rdv-age-et-tranche` réécrit ; 372 cas, 54 % de
-  négatifs. Feuille de validation : 15 cas. Cas de chemin : 18 de plus, rien de retiré ni de changé.
+  négatifs (376 après la ronde 1). Feuille de validation : 15 cas (44 après la ronde 1). Cas de chemin : 18 de plus, rien de retiré ni de changé.
+- **Ronde 1 de relecture** (14 décembre 2026) :
+  - CSO : ⊘ ferme pour `autre-mt` et `sans-mt` ; pour `associe` (P3) et `choisit` (P2, « la date de signature du
+    formulaire », convention article 18-2) : « Non ajoutée : voir « À vérifier » » et un « ? » ; CSO ajoutée au « ? » du
+    remplaçant (P22).
+  - APC, APV : la MCG est un ⊘ ferme (article 2 bis, relevé `ameli-ngap-p-7-art-2-bis` : la majoration de coordination
+    des consultations du parcours qu'il liste ; article 18 B : pas de « prises en charge protocolisées (soins
+    itératifs) ») ; deux lectures gardées pour F, MN, MM, MCU, MEG, SNP, MD, IK… ; `avisDemandeMt` devient « à préciser »
+    par défaut (G et « ? »).
+  - CSE : le « ? » de la fréquence donne les deux lectures (une par an et par médecin, ou une par an pour l'enfant).
+  - ASE : « ? » « une, à l'entrée ».
+  - Les « non couvert » avec un autre acte (APC, CSO, CSE, ASE, CTE) ne valent plus que quand le code est dû ; sinon,
+    G et l'acte, ⊘ pour le code (APC + ECG pour son propre patient : G + DEQP003 ; CSO + ECG pour un adulte : G + DEQP003).
+  - Écart voulu avec la CCP : les paires avec les actes de la CCAM ne sont pas écrites (non couvert), dit dans
+    `couverture.md` ; MSH et MIC ne peuvent pas être sur une ligne avec les nouvelles consultations.
+  - IKS : rappel dans l'aide de `distanceAller` ; un « ? » sur chaque ligne d'IK aurait changé l'attendu de trois cas
+    courants déjà validés.
+  - Limite connue (relecture, M6) : le moteur ne distingue pas une réponse d'un défaut ; une contradiction entre l'âge
+    par défaut et une autre réponse ne peut donc pas être reconnue comme « l'âge n'a pas été donné ».
+  - Cas : 4 de plus (APC + ECG pour son patient, avis à préciser, CSO d'un associé, CSO d'un adulte avec ECG) ;
+    `a31-cso` (« ? » du remplaçant) et `a33-ase` (« ? » de l'entrée) ont un « ? » de plus. Feuille de validation : les
+    44 cas nouveaux des tâches 2 et 2b, rangés par code.
+  - Oracle : sur les jeux de l'oracle d'avant sans acte nouveau, aucune ligne ne change ; 90 jeux changent par le texte
+    du « ? » du remplaçant (CSO ajoutée). Avec un acte nouveau non dû, les jeux passent de « non couvert » à G et l'acte.
 - **Oracle** : sur les 2 385 jeux de l'oracle d'avant, ancienne et nouvelle base rendent la même sortie, sauf
   `cas:a28-rdv-age-et-tranche` dans sa forme d'avant (âge par défaut, tranche 18-25 : RDV 30 € au lieu de « corrige »),
-  le changement voulu. Les jeux tirés changent (trois questions et cinq actes de plus).
+  le changement voulu. Les jeux tirés changent (deux questions et cinq actes de plus).
 
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 

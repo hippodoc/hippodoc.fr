@@ -699,6 +699,7 @@ export const LECTURES_RELUES: Record<string, { codes: string[]; raison: string }
     codes: ['VG', 'MD', 'MDM', 'MDN', 'MDI', 'MDD', 'MHP', 'MN', 'MM', 'F', 'IK'],
     raison: 'geste articulaire à domicile : la ligne porte la visite et ce qu’elle ouvre quand VG seule vaut au moins l’acte (les deux lectures la facturent alors) ; l’acte seul et les IK que la visite ouvre aussi quand il vaut plus que VG et les majorations VRN, VRM, VRD, VRS, MHP ou MVR qu’elle porterait ; entre les deux, l’ordre change selon la lecture : non couvert, sans ligne (famille 6 ; tâche 7, ronde 1 ; contrôle M12 à domicile)',
   },
+  'verification-cse-frequence': { codes: ['CSE'], raison: 'CSE : « une par an » se lit par médecin ou pour l’enfant ; quand aucune autre CSE n’a été facturée cette année pour l’enfant, les deux lectures la facturent, et le « ? » demande de le vérifier (tâche 2b, ronde 1)' },
   'verification-gl1-80-ans': { codes: ['MSH', 'MIC'], raison: 'P11 : la GL1 est contestée ; G et la MSH ou la MIC, quand elles sont dues, le sont dans les deux lectures (famille 6)' },
   'verification-gl3-80-ans': { codes: ['MPH'], raison: 'P11, P12 : la GL3 est contestée ; la MPH du dossier APA est due dans les deux lectures (famille 6)' },
   'verification-gl-teleconsultation': { codes: ['TCG'], raison: 'C9 : la GL est contestée en téléconsultation ; la TCG est due dans les deux lectures' },

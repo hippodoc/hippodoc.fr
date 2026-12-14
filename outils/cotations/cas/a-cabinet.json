@@ -1967,7 +1967,7 @@
       "actes": [
         "avis-consultant"
       ],
-      "avisDemandeMt": true
+      "avisDemandeMt": "oui"
     },
     "attendu": {
       "statut": "ok",
@@ -2012,7 +2012,7 @@
         "biopsie"
       ],
       "secteur": "s1",
-      "avisDemandeMt": true
+      "avisDemandeMt": "oui"
     },
     "attendu": {
       "statut": "ok",
@@ -2059,7 +2059,7 @@
       "actes": [
         "avis-consultant"
       ],
-      "avisDemandeMt": false
+      "avisDemandeMt": "non"
     },
     "attendu": {
       "statut": "ok",
@@ -2144,7 +2144,7 @@
         "avis-consultant",
         "ecg"
       ],
-      "avisDemandeMt": true
+      "avisDemandeMt": "oui"
     },
     "attendu": {
       "statut": "hors-champ",
@@ -2187,7 +2187,7 @@
       "nePasAjouter": [
         "G"
       ],
-      "aVerifier": 2
+      "aVerifier": 3
     },
     "sources": [
       "ameli-ngap-p-55-art-15-8-cso",
@@ -2443,7 +2443,7 @@
       "nePasAjouter": [
         "G"
       ],
-      "aVerifier": 0
+      "aVerifier": 1
     },
     "sources": [
       "ameli-ngap-p-54-art-15-8-ase",
@@ -2630,6 +2630,169 @@
       "jo-arrete-2024-05-28-rdv-prevention-art-2",
       "jo-arrete-2024-05-28-rdv-prevention-art-4-i",
       "ameli-tarifs-mg-p-11-rdv"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a30-avis-ponctuel-son-medecin-traitant-ecg",
+    "titre": "Avis ponctuel et ECG pour un patient dont tu es le médecin traitant : la consultation et l’ECG, pas d’APC",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "relation": "mt",
+      "actes": [
+        "avis-consultant",
+        "ecg"
+      ],
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "DEQP003",
+          "montant": 14.77
+        }
+      ],
+      "total": 44.77,
+      "nePasAjouter": [
+        "APC"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ngap-p-80-art-18-b-champ-a",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g",
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a30-avis-ponctuel-demande-a-preciser",
+    "titre": "Avis ponctuel, sans dire si le médecin traitant l’a demandé : la consultation, et « ? »",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "relation": "autre-mt",
+      "actes": [
+        "avis-consultant"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [],
+      "aVerifier": 1
+    },
+    "sources": [
+      "ameli-ngap-p-78-art-18-b-principe",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a31-cso-patient-d-un-associe",
+    "titre": "Suivi de l’obésité de l’enfant d’un associé : non ajoutée, deux lectures",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "6-15",
+      "relation": "associe",
+      "actes": [
+        "cso"
+      ]
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        }
+      ],
+      "total": 30,
+      "nePasAjouter": [
+        "CSO"
+      ],
+      "aVerifier": 1
+    },
+    "sources": [
+      "jo-convention-2024-06-04-p-18-19-art-18-3",
+      "ameli-ngap-p-55-art-15-8-cso",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g"
+    ],
+    "valideParMedecin": null
+  },
+  {
+    "id": "a31-cso-adulte-ecg",
+    "titre": "CSO cochée pour un adulte, avec un ECG : la consultation et l’ECG, pas de CSO",
+    "courant": false,
+    "negatif": true,
+    "reponses": {
+      "dateActe": "2026-03-02",
+      "lieu": "cabinet",
+      "jour": "ouvre",
+      "heure": "jour",
+      "age": "26-79",
+      "relation": "mt",
+      "actes": [
+        "cso",
+        "ecg"
+      ],
+      "secteur": "s1"
+    },
+    "attendu": {
+      "statut": "ok",
+      "lignes": [
+        {
+          "code": "G",
+          "montant": 30
+        },
+        {
+          "code": "DEQP003",
+          "montant": 14.77
+        }
+      ],
+      "total": 44.77,
+      "nePasAjouter": [
+        "CSO"
+      ],
+      "aVerifier": 0
+    },
+    "sources": [
+      "ameli-ngap-p-55-art-15-8-cso",
+      "ameli-ngap-p-226-annexe-2-g",
+      "ameli-tarifs-mg-p-2-g",
+      "ameli-ccam-annexe-24-p-44-deqp003",
+      "ameli-ccam-complete-l-3983"
     ],
     "valideParMedecin": null
   }
