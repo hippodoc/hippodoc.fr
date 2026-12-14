@@ -2,8 +2,9 @@
  * Cotations (plan 3, tâche 4) : la recherche rapide, en tête de l'assistant du moyeu. Un code (« MSH »), un mot
  * (« sortie », « bilan prévention »), une situation (« SAS ») donnent en direct les situations, puis les actes, puis
  * les lignes du tableau (`rechercheRapide`, src/lib/cotations/recherche.ts : la même recherche que « Un autre acte »).
- * Un appui sur une situation ou un acte pré-remplit l'assistant (comme les situations) ; sur une ligne, la page va à
- * son ancre (`#code-…`) et le pli de son groupe s'ouvre seul.
+ * Un appui sur une situation ou un acte pré-remplit l'assistant (comme les situations) ; sur une question du contexte
+ * (« garde », « nuit », « VG », « C2S » : audit d'usage, R4), le focus va à la question, sans y répondre ; sur une ligne
+ * du tableau, toujours en dernier, la page va à son ancre (`#code-…`) et le pli de son groupe s'ouvre seul.
  *
  * Liste de choix (combobox) : flèches, Entrée, Échap qui efface ; le nombre de résultats annoncé poliment. Le champ
  * et la liste sont `ph-no-capture` : ni le texte tapé ni le résultat choisi ne partent par l'autocapture ; l'événement
@@ -11,24 +12,27 @@
  * (cotations.css, `scripting: none`).
  */
 import { useEffect, useId, useMemo, useState, type KeyboardEvent } from 'react';
-import { rechercheRapide, type Trouve } from '@/lib/cotations/recherche';
+import { questionsEnAttente, rechercheRapide, type Trouve } from '@/lib/cotations/recherche';
 import type { Base } from '@/lib/cotations/types';
 import type { Situation } from '@/data/cotations/situations';
 import { trackEvent } from '@/lib/analytics';
 import { TexteNoue } from './TexteNoue';
 
-const SORTES: Record<Trouve['sorte'], string> = { situation: 'Situation', acte: 'Acte', ligne: 'Tableau' };
+const SORTES: Record<Trouve['sorte'], string> = { situation: 'Situation', acte: 'Acte', question: 'Question', ligne: 'Tableau' };
 
-export function RechercheRapide({ base, situations, choisir }: {
+export function RechercheRapide({ base, situations, choisir, utiles }: {
   base: Omit<Base, 'releves'>;
   situations: Situation[];
   choisir: (t: Trouve) => void;
+  /** Les questions affichées : un mot du contexte mène à sa question si elle se pose, sinon à sa question de repli. */
+  utiles?: readonly string[];
 }) {
   const nom = useId();
   const [texte, setTexte] = useState('');
   const [actif, setActif] = useState(0);
   const [annonce, setAnnonce] = useState('');
-  const resultats = useMemo(() => rechercheRapide(base, situations, texte), [base, situations, texte]);
+  const resultats = useMemo(() => rechercheRapide(base, situations, texte, utiles), [base, situations, texte, utiles]);
+  const enAttente = useMemo(() => (resultats.length === 0 && utiles ? questionsEnAttente(base, texte, utiles) : []), [base, texte, utiles, resultats.length]);
   const ouverte = texte.trim() !== '';
 
   // Le nombre de résultats, annoncé et mesuré une fois la frappe posée ; jamais le texte tapé.
@@ -98,7 +102,13 @@ export function RechercheRapide({ base, situations, choisir }: {
         data-ph="cotations_recherche_rapide"
       />
       <ul className="co-rapide-liste" id={`${nom}-liste`} role="listbox" aria-label="Résultats" hidden={!ouverte}>
-        {ouverte && resultats.length === 0 && <li className="co-rapide-rien" role="presentation">Rien dans l'outil pour « {texte.trim()} ».</li>}
+        {ouverte && resultats.length === 0 && (
+          <li className="co-rapide-rien" role="presentation">
+            {enAttente.length > 0
+              ? `${enAttente[0]} : la question paraît seulement quand elle change la cotation.`
+              : `Rien dans l'outil pour « ${texte.trim()} ».`}
+          </li>
+        )}
         {resultats.map((t, i) => (
           <li
             key={`${t.sorte}:${t.id}`}

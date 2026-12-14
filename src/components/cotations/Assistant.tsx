@@ -27,19 +27,26 @@
  *   dit (`nouvelleJournee`). Un lien sans date dont le jour ne va pas avec aujourd'hui le signale. Le même jour,
  *   une heure de nuit répondue il y a plus de six heures pour un acte d'aujourd'hui fait de même, avec le même
  *   message ; l'horloge se relit aussi au début de chaque réponse (`horlogeRelue`, plan 3, tâche 1).
+ * - Au cabinet, devant le patient (MIGRATION.md § 9.iy, « l'assistant en consultation », 14 décembre 2026) : la date,
+ *   le territoire, le jour et l'heure tiennent dans une ligne (`LigneDuContexte`), que « Modifier » ouvre ; le secteur
+ *   se règle en tête, une fois ; la barre du téléphone reste tant que le total n'est pas à l'écran, et passe au-dessus
+ *   de la bannière cookies ; « Patient suivant » ramène à « Le patient » ; une situation, une recherche ou un cas
+ *   fréquent amènent à la première question à répondre dans l'ordre de la page, sans jamais y répondre ; « Mes cas
+ *   fréquents » (`CasFrequents`) gardent sur l'appareil les actes et le lieu des derniers cas.
  * - Mesure : `cotations_contexte` (lieu, jour, heure, garde), `cotations_acte`, `cotations_copie` (portée
  *   « tout », « code », « alternative » ou « lien »),
- *   `cotations_patient_suivant`, `cotations_depuis_page` ; jamais l'âge, la relation ni un montant. La
+ *   `cotations_patient_suivant`, `cotations_depuis_page`, `cotations_cas_frequent` (son rang seulement) ; jamais l'âge,
+ *   la relation, un montant ni un texte tapé. La
  *   racine porte `ph-sensitive` (aucun texte de l'îlot ne part par l'autocapture), les choix
  *   `ph-no-capture` (Questions.tsx).
  */
-import { useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useDeferredValue, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import moteurJson from '@/data/cotations/moteur.json';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { coter, questionsUtiles, Q_SECTEUR } from '@/lib/cotations/moteur';
 import { presenter } from '@/lib/cotations/presentation';
 import { lienDuCas, patientSuivant, SECTEUR_RETENU } from '@/lib/cotations/etat';
-import { signalDuJour, signalDuJourDuLien, signauxDeDate } from '@/lib/cotations/dates';
+import { natureDu, signalDuJour, signalDuJourDuLien, signauxDeDate } from '@/lib/cotations/dates';
 import {
   avecDate, contexteMesure, groupesDeQuestions, horlogeRelue, lienSansDate, NOUVELLE_JOURNEE, reponsesAuMontage, suggestionDeNuit, suggestionDuJour,
 } from '@/lib/cotations/assistant';
@@ -54,12 +61,36 @@ import { RechercheRapide } from './RechercheRapide';
 import type { Trouve } from '@/lib/cotations/recherche';
 import { SITUATIONS, type Situation } from '@/data/cotations/situations';
 import { avecLaSituation, evenementsDeLaSituation, questionDeLaSituation, sautApresReponse, situationsDeLaBase } from '@/lib/cotations/situations';
+import { codesDesActes } from '@/lib/cotations/recherche';
+import {
+  avecLeCas, avecLesReponsesDonnees, CAS_FREQUENTS, casDe, libelleDuCas, lireLesCas, QUESTIONS_REPLIEES, reponsesDuCas, resumeDuContexte, secteurEnClair,
+  type CasFrequent,
+} from '@/lib/cotations/consultation';
+import { ACTES_FREQUENTS, valeurAffichee } from '@/lib/cotations/assistant';
 import { TexteNoue } from './TexteNoue';
+import { LigneDuContexte, type SuggestionDeLaLigne } from './Contexte';
+import { CasFrequents } from './CasFrequents';
 
 /** La base de l'îlot (sans les relevés, chargés à la demande). Le moteur ne lit jamais `releves`. */
 const BASE = moteurJson as unknown as Base;
 
 const CONTEXTE_MESURE = ['lieu', 'jour', 'heure', 'garde'];
+
+/** Les libellés courts des actes (les pastilles), pour nommer un cas fréquent. */
+const ACTES_COURTS: Record<string, string> = Object.fromEntries(ACTES_FREQUENTS.map((a) => [a.valeur, a.libelle]));
+
+/** Ce que la pastille de la ligne du contexte dit d'une suggestion de l'horloge. */
+const SUGGESTIONS_DU_JOUR: Record<string, string> = { dimanche: 'Dimanche ?', ferie: 'Férié ?', 'samedi-matin': 'Samedi matin ?', 'samedi-aprem': 'Samedi après-midi ?' };
+const cleDuJour = (reponse: string, aujourdhui: string) => (reponse === 'dimanche-ferie' ? natureDu(aujourdhui) ?? '' : reponse);
+const SUGGESTIONS_DE_L_HEURE: Record<string, string> = { '19-20': '19 h-20 h ?', '20-21': '20 h-21 h ?', '21-24': '21 h-minuit ?', '0-6': 'Minuit-6 h ?', '6-8': '6 h-8 h ?' };
+
+/** La place gardée pour « Mes cas fréquents » : le script de tête la pose sur <html> avant le premier affichage. */
+const MARQUE_CAS = 'data-co-cas';
+
+const doux = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Le premier contrôle d'une question (la réponse cochée d'abord), pour y mettre le focus. */
+const premierControle = (el: HTMLElement) => el.querySelector<HTMLElement>('input:checked, input, button:not(.co-aide)');
 
 /** La date locale du jour, « AAAA-MM-JJ ». */
 const isoLocal = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -98,6 +129,14 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   const [resultatEnVue, setResultatEnVue] = useState(true);
   const [lienSansSaDate, setLienSansSaDate] = useState(false);
   const [journeeNouvelle, setJourneeNouvelle] = useState(false);
+  /** Le panneau des quatre questions repliées (date, territoire, jour, heure) : ouvert par « Modifier ». */
+  const [contexteOuvert, setContexteOuvert] = useState(false);
+  /** « Mes cas fréquents », lus au montage (rien au rendu du build). */
+  const [cas, setCas] = useState<CasFrequent[]>([]);
+  /** La question où mettre le focus au prochain rendu (après l'ouverture du panneau). */
+  const questionVisee = useRef<string | null>(null);
+  /** « Patient suivant » : ramener à « Le patient » quand le calcul a suivi. */
+  const versLePatient = useRef(false);
   const aujourdhuiLu = useRef(dateDuRendu);
   const jourDonne = useRef(false);
   /** Quand l'heure a été répondue (ou reçue du lien), en millisecondes ; `null` sans réponse (`heureDeNuitEchue`). */
@@ -135,6 +174,14 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     aujourdhuiLu.current = isoLocal(d);
     setAujourdhui(isoLocal(d));
     setMaintenant({ heures: d.getHours(), minutes: d.getMinutes() });
+    let lus: CasFrequent[] = [];
+    try {
+      lus = lireLesCas(BASE, window.localStorage.getItem(CAS_FREQUENTS));
+    } catch {
+      /* stockage refusé : aucun cas */
+    }
+    setCas(lus);
+    if (lus.length === 0) document.documentElement.removeAttribute(MARQUE_CAS);
     setMonte(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -206,13 +253,38 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     return () => clearTimeout(t);
   }, [affichage, reponses]);
 
-  // La barre du téléphone : tant que le résultat n'est pas à l'écran.
+  // La barre du téléphone : tant que le total (ou la phrase de l'état) n'est pas entier à l'écran, sous l'en-tête et
+  // au-dessus de la barre elle-même (audit d'usage, R3 : elle partait dès que le titre « Ta cotation » paraissait).
   useEffect(() => {
-    const el = colonneResultat.current;
+    const el = colonneResultat.current?.querySelector('[data-co-repere]');
     if (!el || typeof IntersectionObserver === 'undefined') return;
-    const o = new IntersectionObserver(([e]) => setResultatEnVue(e.isIntersecting), { threshold: 0 });
+    const o = new IntersectionObserver(([e]) => setResultatEnVue(e.isIntersecting && e.intersectionRatio > 0.99), { threshold: [0, 1], rootMargin: '-72px 0px -84px 0px' });
     o.observe(el);
     return () => o.disconnect();
+  }, [affichage.etat]);
+
+  // La bannière cookies (première visite) : la barre passe au-dessus d'elle au lieu de se cacher (R3). Sa hauteur, lue
+  // ici, va dans une propriété de la racine (`--co-banniere`) ; rien d'autre.
+  useEffect(() => {
+    const banniere = document.getElementById('cookie-banner');
+    const ile = racine.current;
+    if (!banniere || !ile) return;
+    const lire = () => {
+      const r = banniere.getBoundingClientRect();
+      if (banniere.hidden || r.height === 0) ile.style.removeProperty('--co-banniere');
+      else ile.style.setProperty('--co-banniere', `${Math.max(0, Math.round(window.innerHeight - r.top))}px`);
+    };
+    lire();
+    const m = new MutationObserver(lire);
+    m.observe(banniere, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
+    const r = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(lire);
+    r?.observe(banniere);
+    window.addEventListener('resize', lire);
+    return () => {
+      m.disconnect();
+      r?.disconnect();
+      window.removeEventListener('resize', lire);
+    };
   }, []);
 
   const { copiee, copier: copierTexte } = useCopie(annoncer);
@@ -236,11 +308,13 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     if (id === 'heure') heureRepondueA.current = v === undefined ? null : Date.now();
     // Le jour (ou la date) répondu ici n'est plus celui du lien.
     if (id === 'jour' || id === 'dateActe') setLienSansSaDate(false);
-    const suivantes: Reponses = id === 'dateActe' ? avecDate(reponses, String(v ?? ''), jourDonne.current) : { ...reponses };
+    let suivantes: Reponses = id === 'dateActe' ? avecDate(reponses, String(v ?? ''), jourDonne.current) : { ...reponses };
     if (id !== 'dateActe') {
       if (v === undefined) delete suivantes[id];
       else suivantes[id] = v;
     }
+    // La réponse qu'elle donne d'elle-même : la tranche du rendez-vous prévention dit l'âge (R9, l'âge une seule fois).
+    suivantes = avecLesReponsesDonnees(suivantes, id, v);
     setReponses(suivantes);
     if (id === Q_SECTEUR && typeof v === 'string') {
       try {
@@ -259,8 +333,40 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     if (coche) trackEvent('cotations_acte', { acte });
   };
 
+  // « Mes cas fréquents » : le cas coté (ses actes et son lieu) est gardé sur l'appareil à la copie et au patient suivant ;
+  // la liste affichée ne change qu'au patient suivant (et au prochain chargement) : rien ne bouge sous les yeux.
+  const garderLeCas = (afficher: boolean) => {
+    if (affichage.etat !== 'cotation') return;
+    const c = casDe(BASE, reponsesActuelles.current);
+    if (!c) return;
+    let liste: CasFrequent[] = cas;
+    try {
+      liste = avecLeCas(lireLesCas(BASE, window.localStorage.getItem(CAS_FREQUENTS)), c);
+      window.localStorage.setItem(CAS_FREQUENTS, JSON.stringify(liste));
+    } catch {
+      return;
+    }
+    if (afficher) {
+      setCas(liste);
+      document.documentElement.setAttribute(MARQUE_CAS, '');
+    }
+  };
+
+  const effacerLesCas = () => {
+    try {
+      window.localStorage.removeItem(CAS_FREQUENTS);
+    } catch {
+      /* stockage refusé */
+    }
+    setCas([]);
+    document.documentElement.removeAttribute(MARQUE_CAS);
+    trackEvent('cotations_cas_frequents_effaces');
+  };
+
   const suivant = () => {
     premierAppui();
+    garderLeCas(true);
+    versLePatient.current = true;
     setReponses(patientSuivant(relireHorloge()));
     trackEvent('cotations_patient_suivant');
   };
@@ -285,7 +391,11 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
       const s = situations.find((x) => x.id === t.id);
       if (s) choisirSituation(s);
     } else if (t.sorte === 'acte') {
-      choisirSituation({ id: t.id, libelle: t.libelle, reponses: { actes: [t.id] }, codes: [] }, false);
+      choisirSituation({ id: t.id, libelle: t.libelle, reponses: { actes: [t.id] }, codes: codesDesActes(BASE)[t.id] ?? [] }, false);
+    } else if (t.sorte === 'question') {
+      // Une question du contexte (« garde », « nuit », « VG ») : le focus sur elle, ouverte s'il le faut ; jamais une
+      // réponse (aucune majoration ne se répond à la place du médecin).
+      allerALaQuestion(t.id);
     } else if (t.ancre) {
       // Une autre ancre : la navigation ouvre le pli. La même : on l'ouvre et on y retourne. Puis le focus va à la
       // ligne (lecteurs d'écran, clavier) : `tabindex="-1"` posé ici, jamais dans le HTML du build.
@@ -304,8 +414,46 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   const copier: typeof copierTexte = (texte, cle, portee) => {
     premierAppui();
     copierTexte(texte, cle, portee);
+    if (portee === 'tout') garderLeCas(false);
     trackEvent('cotations_copie', { portee });
   };
+
+  // Un cas fréquent : ses actes et son lieu, pré-remplis comme une situation (rien d'autre), puis la question suivante.
+  const choisirCas = (i: number) => {
+    const c = cas[i];
+    if (!c) return;
+    const codes = codesDesActes(BASE);
+    choisirSituation({ id: 'cas', libelle: '', reponses: reponsesDuCas(c), codes: c.actes.flatMap((a) => codes[a] ?? []) }, false);
+    trackEvent('cotations_cas_frequent', { index: i });
+  };
+
+  /** Le focus sur une question (ouverte dans le panneau du contexte s'il le faut), la page amenée jusqu'à elle. */
+  const allerALaQuestion = (id: string) => {
+    if (QUESTIONS_REPLIEES.includes(id) && !contexteOuvert) {
+      questionVisee.current = id;
+      setContexteOuvert(true);
+      return;
+    }
+    const el = racine.current?.querySelector<HTMLElement>(`[data-q="${id}"]`);
+    if (!el) return;
+    el.scrollIntoView({ behavior: doux() ? 'smooth' : 'auto', block: 'center' });
+    premierControle(el)?.focus({ preventScroll: true });
+  };
+
+  // Le panneau ouvert par « Modifier » ou par une question visée : le focus va dedans (au premier contrôle, ou à la
+  // question visée).
+  const panneauOuvertParLeBouton = useRef(false);
+  useEffect(() => {
+    if (!contexteOuvert) return;
+    const id = questionVisee.current;
+    questionVisee.current = null;
+    if (id) return allerALaQuestion(id);
+    if (!panneauOuvertParLeBouton.current) return;
+    panneauOuvertParLeBouton.current = false;
+    const panneau = racine.current?.querySelector<HTMLElement>('.co-q-panneau');
+    panneau?.querySelector<HTMLElement>('input, button:not(.co-aide)')?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [contexteOuvert]);
 
   // Le lien du cas, construit au clic seulement (I1) : jamais écrit dans l'adresse visible.
   const copierLien = () => copier(lienDuCas(window.location.origin, BASE, reponsesActuelles.current, aujourdhuiLu.current), 'lien', 'lien');
@@ -313,8 +461,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   const detail = () => {
     const titre = document.getElementById(idTitre);
     if (!titre) return;
-    const doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    titre.scrollIntoView({ behavior: doux ? 'smooth' : 'auto', block: 'start' });
+    titre.scrollIntoView({ behavior: doux() ? 'smooth' : 'auto', block: 'start' });
     titre.focus({ preventScroll: true });
   };
 
@@ -325,12 +472,20 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     if (!s || calculees !== reponsesActuelles.current) return;
     situationChoisie.current = null;
     const cible = questionDeLaSituation(BASE, calculees, s);
-    const el = cible ? racine.current?.querySelector<HTMLElement>(`[data-q="${cible}"]`) : null;
-    if (!el) return detail();
-    const doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollIntoView({ behavior: doux ? 'smooth' : 'auto', block: 'center' });
-    el.querySelector<HTMLElement>('input:checked, input, button')?.focus({ preventScroll: true });
+    if (!cible || !racine.current?.querySelector(`[data-q="${cible}"]`)) return detail();
+    allerALaQuestion(cible);
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [calculees]);
+
+  // « Patient suivant » (R5) : le haut de la fiche « Le patient » (ou, sans elle, celle des actes), et le focus sur elle ;
+  // avant l'affichage, pour que la page ne saute pas ailleurs entre-temps.
+  useLayoutEffect(() => {
+    if (!versLePatient.current || calculees !== reponsesActuelles.current) return;
+    versLePatient.current = false;
+    const fiche = racine.current?.querySelector<HTMLElement>('.co-fiche-patient, .co-fiche-actes');
+    if (!fiche) return;
+    fiche.scrollIntoView({ block: 'start' });
+    fiche.focus({ preventScroll: true });
   }, [calculees]);
 
   const T = `h${titreNiveau}` as 'h2' | 'h3';
@@ -341,6 +496,19 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   const signalJour = monte ? signalDuJour(dateActe, reponses.jour) ?? (lienSansSaDate ? signalDuJourDuLien(dateActe, reponses.jour) : null) : null;
   const dateCalculee = typeof calculees.dateActe === 'string' ? calculees.dateActe : '';
   const signaux = monte ? signauxDeDate(BASE, dateCalculee, aujourdhui) : [];
+
+  const utilesIds = useMemo(() => [...utiles.map((q) => q.id), Q_SECTEUR], [utiles]);
+  const qSecteur = BASE.questions.find((q) => q.id === Q_SECTEUR);
+  const parties = resumeDuContexte(BASE, reponses, aujourdhui, utilesIds);
+  const suggestions: SuggestionDeLaLigne[] = [
+    ...(jourDuJour && SUGGESTIONS_DU_JOUR[cleDuJour(jourDuJour.reponse, aujourdhui)]
+      ? [{ question: 'jour' as const, valeur: jourDuJour.reponse, libelle: SUGGESTIONS_DU_JOUR[cleDuJour(jourDuJour.reponse, aujourdhui)], texte: jourDuJour.texte }]
+      : []),
+    ...(nuit && SUGGESTIONS_DE_L_HEURE[nuit.tranche] ? [{ question: 'heure' as const, valeur: nuit.tranche, libelle: SUGGESTIONS_DE_L_HEURE[nuit.tranche], texte: nuit.texte }] : []),
+  ];
+  // Le panneau s'ouvre seul quand l'une de ses questions manque (la date effacée) : rien ne reste caché qui bloque.
+  const panneauOuvert = contexteOuvert || affichage.manque.some((m) => QUESTIONS_REPLIEES.includes(m));
+  const casAffiches = useMemo(() => cas.map((c) => ({ libelle: libelleDuCas(BASE, c, ACTES_COURTS) })), [cas]);
 
   const dessiner = (q: Q) => {
     if (q.type === 'actes') {
@@ -360,6 +528,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
 
   // Le résultat ne se redessine que quand il change (pas à chaque appui, avant que le calcul ne suive).
   const cleSignaux = signaux.map((x) => x.texte).join('|');
+  const secteurDuResultat = secteurEnClair(qSecteur ? valeurAffichee(qSecteur, calculees) : undefined);
   const resultat = useMemo(
     () => (
       <Resultat
@@ -373,32 +542,57 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
         patientSuivant={suivant}
         copierLien={copierLien}
         idTitre={idTitre}
+        secteur={secteurDuResultat}
       />
     ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [affichage, titreNiveau, dateCalculee, cleSignaux, copiee, idTitre],
+    [affichage, titreNiveau, dateCalculee, cleSignaux, copiee, idTitre, secteurDuResultat],
   );
 
   const fiche = (titre: string, questions: Q[], classe: string, avant?: ReactNode) =>
-    questions.length === 0 ? null : (
-      <section className={`co-fiche ${classe}`} aria-label={titre}>
+    questions.length === 0 && !avant ? null : (
+      <section className={`co-fiche ${classe}`} aria-label={titre} tabIndex={-1}>
         <T className="co-fiche-titre">{titre}</T>
         {avant}
         {questions.map(dessiner)}
       </section>
     );
 
+  const sansRepliees = (qs: Q[]) => qs.filter((q) => !QUESTIONS_REPLIEES.includes(q.id) && q.id !== Q_SECTEUR);
+  const repliees = groupes.contexte.filter((q) => QUESTIONS_REPLIEES.includes(q.id));
+  const signalSous = journeeNouvelle ? <p className="co-signal">{NOUVELLE_JOURNEE}</p> : signalJour && !panneauOuvert ? <p className="co-signal"><TexteNoue t={signalJour.texte} /></p> : null;
+  const ligne = (
+    <LigneDuContexte
+      parties={parties}
+      suggestions={suggestions}
+      ouvert={panneauOuvert}
+      basculer={() => {
+        panneauOuvertParLeBouton.current = !contexteOuvert;
+        setContexteOuvert((x) => !x);
+      }}
+      idPanneau={`${nom}-contexte`}
+      secteur={qSecteur}
+      valeurSecteur={qSecteur ? valeurAffichee(qSecteur, reponses) : undefined}
+      nom={nom}
+      repondre={repondre}
+      sous={signalSous}
+    >
+      {repliees.map(dessiner)}
+    </LigneDuContexte>
+  );
+
   return (
     <TooltipProvider delayDuration={200}>
       <div className="co co-ile ph-sensitive" ref={racine}>
         <a className="co-evite" href="#co-resultat" data-ph="cotations_evitement">Aller au résultat</a>
-        {pageActe === undefined && BASE.codes.length > 0 && <RechercheRapide base={BASE} situations={situations} choisir={choisirTrouve} />}
+        {pageActe === undefined && BASE.codes.length > 0 && <RechercheRapide base={BASE} situations={situations} choisir={choisirTrouve} utiles={utilesIds} />}
+        <CasFrequents cas={monte ? casAffiches : []} choisir={choisirCas} effacer={effacerLesCas} />
         <Situations situations={situations} choisir={choisirSituation} titreId={`${nom}-situations`} T={T} />
         <div className="co-grille">
           <div className="co-questions">
-            {fiche('La consultation', groupes.contexte, 'co-fiche-contexte', journeeNouvelle ? <p className="co-signal">{NOUVELLE_JOURNEE}</p> : null)}
+            {fiche('La consultation', sansRepliees(groupes.contexte), 'co-fiche-contexte', ligne)}
             {fiche('Le patient', groupes.patient, 'co-fiche-patient')}
-            {fiche('Les actes', groupes.actes, 'co-fiche-actes')}
+            {fiche('Les actes', sansRepliees(groupes.actes), 'co-fiche-actes')}
           </div>
           <div className="co-col-res" ref={colonneResultat}>{resultat}</div>
         </div>
