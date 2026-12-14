@@ -285,8 +285,35 @@ test('verify-site : la base échappée dans un JSON.parse("…") (forme de Vite 
   assert.ok(MARQUEURS.filter((m) => m.nom.startsWith('relevé')).every((m) => m.motif.test(echappe(RELEVES))));
 });
 
+/**
+ * Ce que dit l'essai du dernier build quand son dist/ porte la base garde fermée (plan 3, tâche 1) : un dist/ d'aperçu
+ * (`COTATIONS_APERCU=1 npm run build` : le moyeu construit en noindex) n'est pas une fuite, il faut seulement le
+ * reconstruire ; sinon, la garde fuit. Vide quand il n'y a rien à refuser.
+ */
+function conseilDuDernierBuild(dist: string, refus: string[]): string {
+  if (refus.length === 0) return '';
+  const moyeu = join(dist, 'outils/cotations/index.html');
+  const apercu = existsSync(moyeu) && /<meta name="robots" content="noindex/.test(readFileSync(moyeu, 'utf8'));
+  const faire = apercu
+    ? `Le dist/ vient d'un aperçu (COTATIONS_APERCU=1 npm run build) : relance « npm run build » sans la variable (ou supprime dist/), puis « npm run test:cotations ». Ce n'est pas une fuite de la base.`
+    : `Le dist/ porte la base alors que la garde est fermée : relance « npm run build » sans COTATIONS_APERCU, puis « node scripts/verify-site.mjs » ; si l'erreur reste, la garde fuit (gardeDeLaBase, astro.config.mjs).`;
+  return `${faire}\n${refus.join('\n')}`;
+}
+
+test('l\'essai du dernier build dit quoi faire : un dist/ d\'aperçu se reconstruit, un autre dist/ est une fuite', () => {
+  const page = (robots: string) => `<!doctype html><html lang="fr"><head>${robots}<title>Cotations</title></head></html>`;
+  const apercu = fauxDist({ 'outils/cotations/index.html': page('<meta name="robots" content="noindex, nofollow">'), '_astro/moteur.js': JSON.stringify(MOTEUR) });
+  const refus = refusDeTraces({ publiees: false, fichiers: textesDeDist(apercu), marqueurs: MARQUEURS });
+  assert.ok(refus.length > 0);
+  assert.match(conseilDuDernierBuild(apercu, refus), /^Le dist\/ vient d'un aperçu \(COTATIONS_APERCU=1 npm run build\) : relance « npm run build » sans la variable/);
+  const fuite = fauxDist({ '_astro/moteur.js': JSON.stringify(MOTEUR) });
+  assert.match(conseilDuDernierBuild(fuite, refus), /^Le dist\/ porte la base alors que la garde est fermée : relance « npm run build » sans COTATIONS_APERCU/);
+  assert.equal(conseilDuDernierBuild(fuite, []), '');
+});
+
 test('verify-site : le dist/ du dernier build ne porte pas la base', { skip: !existsSync('dist/index.html') && 'pas de build' }, () => {
-  assert.deepEqual(refusDeTraces({ publiees: cotationsPubliees(), fichiers: textesDeDist('dist'), marqueurs: MARQUEURS }), []);
+  const refus = refusDeTraces({ publiees: cotationsPubliees(), fichiers: textesDeDist('dist'), marqueurs: MARQUEURS });
+  assert.deepEqual(refus, [], conseilDuDernierBuild('dist', refus));
 });
 
 test('garde fermée : l\'îlot reçoit une base vide à la construction, la vraie quand la garde est ouverte', () => {

@@ -24,7 +24,9 @@
  *   /outils/cotations, l'adresse ne part jamais vers la mesure (`caviarderUrl`, `scrub`).
  * - Le retour sur l'onglet un autre jour (`visibilitychange`, focus) : la date du jour est relue ; un acte
  *   daté de la veille pré-remplie passe au jour, `jour` et `heure` reviennent au défaut, et un message le
- *   dit (`nouvelleJournee`). Un lien sans date dont le jour ne va pas avec aujourd'hui le signale.
+ *   dit (`nouvelleJournee`). Un lien sans date dont le jour ne va pas avec aujourd'hui le signale. Le même jour,
+ *   une heure de nuit répondue il y a plus de six heures pour un acte d'aujourd'hui fait de même, avec le même
+ *   message ; l'horloge se relit aussi au début de chaque réponse (`horlogeRelue`, plan 3, tâche 1).
  * - Mesure : `cotations_contexte` (lieu, jour, heure, garde), `cotations_acte`, `cotations_copie` (portée
  *   « tout », « code », « alternative » ou « lien »),
  *   `cotations_patient_suivant`, `cotations_depuis_page` ; jamais l'âge, la relation ni un montant. La
@@ -39,7 +41,7 @@ import { presenter } from '@/lib/cotations/presentation';
 import { lienDuCas, patientSuivant, SECTEUR_RETENU } from '@/lib/cotations/etat';
 import { signalDuJour, signalDuJourDuLien, signauxDeDate } from '@/lib/cotations/dates';
 import {
-  avecDate, contexteMesure, groupesDeQuestions, lienSansDate, nouvelleJournee, NOUVELLE_JOURNEE, reponsesAuMontage, suggestionDeNuit, suggestionDuJour,
+  avecDate, contexteMesure, groupesDeQuestions, horlogeRelue, lienSansDate, NOUVELLE_JOURNEE, reponsesAuMontage, suggestionDeNuit, suggestionDuJour,
 } from '@/lib/cotations/assistant';
 import { trackEvent } from '@/lib/analytics';
 import type { Base, Question as Q, Reponses, Valeur } from '@/lib/cotations/types';
@@ -47,6 +49,12 @@ import { Question } from './Questions';
 import { Actes } from './Actes';
 import { Resultat, useCopie } from './Resultat';
 import { BarreResultat } from './BarreResultat';
+import { Situations } from './Situations';
+import { RechercheRapide } from './RechercheRapide';
+import type { Trouve } from '@/lib/cotations/recherche';
+import { SITUATIONS, type Situation } from '@/data/cotations/situations';
+import { avecLaSituation, evenementsDeLaSituation, questionDeLaSituation, sautApresReponse, situationsDeLaBase } from '@/lib/cotations/situations';
+import { TexteNoue } from './TexteNoue';
 
 /** La base de l'îlot (sans les relevés, chargés à la demande). Le moteur ne lit jamais `releves`. */
 const BASE = moteurJson as unknown as Base;
@@ -72,9 +80,14 @@ export interface PropsAssistant {
   pageActe?: string;
   /** La date de la construction de la page (« AAAA-MM-JJ ») : celle du rendu du build. */
   dateDuRendu: string;
+  /**
+   * Les situations à repérer de la page (identifiants), choisies au build par `situationsPourLaPage` (page d'acte) ;
+   * absent : toutes celles de la base (le moyeu).
+   */
+  situations?: string[];
 }
 
-export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDuRendu }: PropsAssistant) {
+export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDuRendu, situations: situationsDeLaPage }: PropsAssistant) {
   const nom = useId();
   const idTitre = `${nom}-resultat`;
   const [reponses, setReponses] = useState<Reponses>(() => reponsesDuRendu(preRempli, dateDuRendu));
@@ -87,11 +100,21 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
   const [journeeNouvelle, setJourneeNouvelle] = useState(false);
   const aujourdhuiLu = useRef(dateDuRendu);
   const jourDonne = useRef(false);
+  /** Quand l'heure a été répondue (ou reçue du lien), en millisecondes ; `null` sans réponse (`heureDeNuitEchue`). */
+  const heureRepondueA = useRef<number | null>(null);
   const interagi = useRef(false);
   const depuisPage = useRef(false);
   /** Une phrase à dire avant la prochaine annonce de la cotation (« Nouvelle journée… »). */
   const avantAnnonce = useRef('');
   const colonneResultat = useRef<HTMLDivElement>(null);
+  const racine = useRef<HTMLDivElement>(null);
+  /** La situation choisie, en attente du calcul pour amener le médecin à la question suivante ou au résultat. */
+  const situationChoisie = useRef<Situation | null>(null);
+  // Les situations à repérer (plan 3, tâche 3) : celles de la base, et sur une page d'acte celles que le build a gardées.
+  const situations = useMemo(() => {
+    const deLaBase = situationsDeLaBase(BASE, SITUATIONS);
+    return situationsDeLaPage ? deLaBase.filter((s) => situationsDeLaPage.includes(s.id)) : deLaBase;
+  }, [situationsDeLaPage]);
 
   // Le montage : l'horloge, l'appareil et l'adresse entrent ici, jamais au rendu.
   useEffect(() => {
@@ -106,6 +129,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     const lien = pageActe === undefined ? ((window as unknown as { __cotationsLien?: string }).__cotationsLien ?? '') : null;
     const m = reponsesAuMontage({ base: BASE, aujourdhui: isoLocal(d), preRempli, adresse: lien, secteurRetenu: secteur });
     jourDonne.current = m.jourDonne;
+    heureRepondueA.current = m.reponses.heure === undefined ? null : d.getTime();
     setLienSansSaDate(lienSansDate(BASE, lien));
     setReponses(m.reponses);
     aujourdhuiLu.current = isoLocal(d);
@@ -132,28 +156,37 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     window.setTimeout(() => setAnnonce(t), 50);
   }, []);
 
-  // Le retour sur l'onglet (I5) : l'heure et la date du jour sont relues ; un autre jour, l'acte daté de
-  // l'ancien aujourd'hui passe au nouveau, jour et heure reviennent au défaut, et un message le dit.
+  // L'horloge relue (I5 ; plan 3, tâche 1) : l'heure et la date du jour sont relues ; un autre jour, l'acte daté de
+  // l'ancien aujourd'hui passe au nouveau, jour et heure reviennent au défaut, et un message le dit ; le même jour,
+  // une heure de nuit répondue il y a plus de six heures fait de même. Au retour sur l'onglet, et au début de
+  // chaque réponse (un onglet resté ouvert et au premier plan). Rend les réponses sur lesquelles répondre.
+  const relireHorloge = useCallback((): Reponses => {
+    const d = new Date();
+    const nouveau = isoLocal(d);
+    setMaintenant({ heures: d.getHours(), minutes: d.getMinutes() });
+    const ancien = aujourdhuiLu.current;
+    if (nouveau !== ancien) {
+      aujourdhuiLu.current = nouveau;
+      setAujourdhui(nouveau);
+    }
+    const r = horlogeRelue(reponsesActuelles.current, ancien, nouveau, heureRepondueA.current, d.getTime());
+    if (!r.remis) return reponsesActuelles.current;
+    jourDonne.current = false;
+    heureRepondueA.current = null;
+    reponsesActuelles.current = r.reponses;
+    setLienSansSaDate(false);
+    setReponses(r.reponses);
+    setJourneeNouvelle(true);
+    // Après un appui, l'annonce de la cotation suit le changement : la phrase la précède ; sinon, seule.
+    if (interagi.current) avantAnnonce.current = NOUVELLE_JOURNEE;
+    else annoncer(NOUVELLE_JOURNEE);
+    return r.reponses;
+  }, [annoncer]);
+
   useEffect(() => {
     if (!monte) return;
     const relire = () => {
-      if (document.visibilityState === 'hidden') return;
-      const d = new Date();
-      const nouveau = isoLocal(d);
-      setMaintenant({ heures: d.getHours(), minutes: d.getMinutes() });
-      const ancien = aujourdhuiLu.current;
-      if (nouveau === ancien) return;
-      aujourdhuiLu.current = nouveau;
-      setAujourdhui(nouveau);
-      const r = nouvelleJournee(reponsesActuelles.current, ancien, nouveau);
-      if (!r.remis) return;
-      jourDonne.current = false;
-      setLienSansSaDate(false);
-      setReponses(r.reponses);
-      setJourneeNouvelle(true);
-      // Après un appui, l'annonce de la cotation suit le changement : la phrase la précède ; sinon, seule.
-      if (interagi.current) avantAnnonce.current = NOUVELLE_JOURNEE;
-      else annoncer(NOUVELLE_JOURNEE);
+      if (document.visibilityState !== 'hidden') relireHorloge();
     };
     document.addEventListener('visibilitychange', relire);
     window.addEventListener('focus', relire);
@@ -161,7 +194,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
       document.removeEventListener('visibilitychange', relire);
       window.removeEventListener('focus', relire);
     };
-  }, [monte, annoncer]);
+  }, [monte, relireHorloge]);
 
   // L'annonce, 600 ms après le dernier appui : la zone `role="status"` lit la cotation, pas toute la zone.
   useEffect(() => {
@@ -195,7 +228,12 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
 
   const repondre = (id: string, v: Valeur | undefined) => {
     premierAppui();
+    // Un onglet resté ouvert : l'horloge se relit avant la réponse (plan 3, tâche 1).
+    const reponses = relireHorloge();
+    // Une réponse annule le saut d'une situation encore en attente : le focus ne saute jamais en retard.
+    situationChoisie.current = sautApresReponse(situationChoisie.current, 'reponse');
     if (id === 'jour') jourDonne.current = true;
+    if (id === 'heure') heureRepondueA.current = v === undefined ? null : Date.now();
     // Le jour (ou la date) répondu ici n'est plus celui du lien.
     if (id === 'jour' || id === 'dateActe') setLienSansSaDate(false);
     const suivantes: Reponses = id === 'dateActe' ? avecDate(reponses, String(v ?? ''), jourDonne.current) : { ...reponses };
@@ -223,8 +261,44 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
 
   const suivant = () => {
     premierAppui();
-    setReponses(patientSuivant(reponsesActuelles.current));
+    setReponses(patientSuivant(relireHorloge()));
     trackEvent('cotations_patient_suivant');
+  };
+
+  // Un appui sur une situation : ses réponses s'ajoutent à celles du médecin (rien ne se décoche), puis, le calcul fait,
+  // la question suivante ou le résultat (effet plus bas).
+  const choisirSituation = (s: Situation, estUneSituation = true) => {
+    premierAppui();
+    const avant = relireHorloge();
+    const apres = avecLaSituation(avant, s);
+    setReponses(apres);
+    situationChoisie.current = sautApresReponse(s, 'situation');
+    // `cotations_situation`, puis l'acte coché par la situation comme celui coché à la main (série `cotations_acte`) ;
+    // rien pour une situation `sansMesure` (elle dit l'âge du patient) : evenementsDeLaSituation, essayée.
+    for (const [nom, proprietes] of evenementsDeLaSituation(avant, apres, s, estUneSituation)) trackEvent(nom, proprietes);
+  };
+
+  // La recherche rapide (plan 3, tâche 4) : une situation ou un acte pré-remplit comme une situation (mêmes
+  // événements) ; une ligne du tableau mène à son ancre, dont le pli s'ouvre seul (navigation native).
+  const choisirTrouve = (t: Trouve) => {
+    if (t.sorte === 'situation') {
+      const s = situations.find((x) => x.id === t.id);
+      if (s) choisirSituation(s);
+    } else if (t.sorte === 'acte') {
+      choisirSituation({ id: t.id, libelle: t.libelle, reponses: { actes: [t.id] }, codes: [] }, false);
+    } else if (t.ancre) {
+      // Une autre ancre : la navigation ouvre le pli. La même : on l'ouvre et on y retourne. Puis le focus va à la
+      // ligne (lecteurs d'écran, clavier) : `tabindex="-1"` posé ici, jamais dans le HTML du build.
+      const ligne = document.getElementById(t.ancre);
+      if (window.location.hash === `#${t.ancre}` && ligne) {
+        ligne.closest('details')?.setAttribute('open', '');
+        ligne.scrollIntoView({ block: 'start' });
+      } else window.location.hash = t.ancre;
+      if (ligne) {
+        ligne.setAttribute('tabindex', '-1');
+        ligne.focus({ preventScroll: true });
+      }
+    }
   };
 
   const copier: typeof copierTexte = (texte, cle, portee) => {
@@ -244,6 +318,21 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     titre.focus({ preventScroll: true });
   };
 
+  // Après une situation, quand le calcul a suivi : la question où l'amener (focus, la page défile jusqu'à elle), ou le
+  // résultat (« Détail »).
+  useEffect(() => {
+    const s = situationChoisie.current;
+    if (!s || calculees !== reponsesActuelles.current) return;
+    situationChoisie.current = null;
+    const cible = questionDeLaSituation(BASE, calculees, s);
+    const el = cible ? racine.current?.querySelector<HTMLElement>(`[data-q="${cible}"]`) : null;
+    if (!el) return detail();
+    const doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: doux ? 'smooth' : 'auto', block: 'center' });
+    el.querySelector<HTMLElement>('input:checked, input, button')?.focus({ preventScroll: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [calculees]);
+
   const T = `h${titreNiveau}` as 'h2' | 'h3';
   const heureUtile = utiles.some((q) => q.id === 'heure');
   const jourUtile = utiles.some((q) => q.id === 'jour');
@@ -257,7 +346,7 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
     if (q.type === 'actes') {
       return <Actes key={q.id} q={q} base={BASE} coches={Array.isArray(reponses.actes) ? reponses.actes : []} basculer={basculerActe} />;
     }
-    const sous: ReactNode = q.id === 'jour' && signalJour ? <p className="co-signal">{signalJour.texte}</p> : null;
+    const sous: ReactNode = q.id === 'jour' && signalJour ? <p className="co-signal"><TexteNoue t={signalJour.texte} /></p> : null;
     const suggestion =
       q.id === 'jour' && jourDuJour ? { valeur: jourDuJour.reponse, badge: jourDuJour.badge, texte: jourDuJour.texte }
         : q.id === 'heure' && nuit ? { valeur: nuit.tranche, badge: nuit.badge, texte: nuit.texte }
@@ -301,8 +390,10 @@ export default function Assistant({ preRempli, titreNiveau = 2, pageActe, dateDu
 
   return (
     <TooltipProvider delayDuration={200}>
-      <div className="co co-ile ph-sensitive">
+      <div className="co co-ile ph-sensitive" ref={racine}>
         <a className="co-evite" href="#co-resultat" data-ph="cotations_evitement">Aller au résultat</a>
+        {pageActe === undefined && BASE.codes.length > 0 && <RechercheRapide base={BASE} situations={situations} choisir={choisirTrouve} />}
+        <Situations situations={situations} choisir={choisirSituation} titreId={`${nom}-situations`} T={T} />
         <div className="co-grille">
           <div className="co-questions">
             {fiche('La consultation', groupes.contexte, 'co-fiche-contexte', journeeNouvelle ? <p className="co-signal">{NOUVELLE_JOURNEE}</p> : null)}

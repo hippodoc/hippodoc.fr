@@ -246,6 +246,199 @@
       "sources": [
         "ameli-ngap-p-228-annexe-2-ccp"
       ]
+    },
+    {
+      "code": "EPG",
+      "nomenclature": "NGAP",
+      "libelle": "Examen médical du futur co-parent réalisé au cabinet",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 30,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-tarifs-mg-p-11-epg",
+            "ameli-ngap-p-123-titre-xi-ch-2-epg-reference"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-228-annexe-2-epg",
+        "ameli-ngap-p-123-titre-xi-ch-2-epg"
+      ]
+    },
+    {
+      "code": "RDV",
+      "nomenclature": "NGAP",
+      "libelle": "rendez-vous prévention",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 30,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "jo-arrete-2024-05-28-rdv-prevention-art-4-i",
+            "jo-arrete-2026-07-28-rdv-prevention-art-5-i",
+            "ameli-tarifs-mg-p-11-rdv",
+            "jo-arrete-2024-05-28-rdv-prevention-art-4-iii",
+            "jo-arrete-2026-07-28-rdv-prevention-art-5-iii"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-tarifs-mg-p-11-rdv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-i-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-i-tableau-medecins"
+      ]
+    },
+    {
+      "code": "CSO",
+      "nomenclature": "NGAP",
+      "libelle": "consultation de suivi et coordination de la prise en charge des enfants de 3 à 12 ans en risque avéré d’obésité par le médecin traitant",
+      "nature": "acte",
+      "saisie": {
+        "codePrestation": "CCX"
+      },
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 47.5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-tarifs-mg-p-7-cso"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-tarifs-mg-p-7-cso",
+        "ameli-ngap-p-55-art-15-8-cso-deux-fois"
+      ]
+    },
+    {
+      "code": "CSE",
+      "nomenclature": "NGAP",
+      "libelle": "consultation de suivi et de coordination de la prise en charge d’un enfant autiste par un généraliste, pédiatre ou psychiatre",
+      "nature": "acte",
+      "saisie": {
+        "codePrestation": "CCX"
+      },
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 47.5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-tarifs-mg-p-7-8-cse"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-tarifs-mg-p-7-8-cse",
+        "ameli-ngap-p-56-art-15-8-cse-une-fois"
+      ]
+    },
+    {
+      "code": "ASE",
+      "nomenclature": "NGAP",
+      "libelle": "consultation complexe à l’entrée du mineur dans le dispositif de protection de l’enfance",
+      "nature": "acte",
+      "saisie": {
+        "codePrestation": "CCX"
+      },
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 47.5,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-tarifs-mg-p-7-ase"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-tarifs-mg-p-7-ase",
+        "ameli-ngap-p-54-art-15-8-ase-ccx"
+      ]
+    },
+    {
+      "code": "CTE",
+      "nomenclature": "NGAP",
+      "libelle": "consultation de repérage",
+      "nature": "acte",
+      "saisie": {
+        "codePrestation": "CCE"
+      },
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 60,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-tarifs-mg-p-9-cte-tnd",
+            "ameli-tarifs-mg-p-9-cte-relation"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-tarifs-mg-p-9-cte-tnd",
+        "ameli-tarifs-mg-p-9-cte-relation",
+        "ameli-ngap-p-71-art-15-9-a-cte-cce"
+      ]
+    },
+    {
+      "code": "APC",
+      "nomenclature": "NGAP",
+      "libelle": "Avis ponctuel de consultant pour une consultation au cabinet du médecin spécialiste",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 60,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-tarifs-mg-p-3-apc",
+            "jo-convention-2024-06-04-p-127-art-79-1-apc"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-228-annexe-2-apc",
+        "ameli-ngap-p-81-art-18-b-apc-apv"
+      ]
+    },
+    {
+      "code": "APV",
+      "nomenclature": "NGAP",
+      "libelle": "Avis ponctuel de consultant pour une visite au domicile du malade",
+      "nature": "acte",
+      "saisie": {},
+      "tarifs": [
+        {
+          "secteur": "tous",
+          "montant": 60,
+          "depuis": "2026-01-01",
+          "statut": "en-vigueur",
+          "sources": [
+            "ameli-tarifs-mg-p-3-apc"
+          ]
+        }
+      ],
+      "sources": [
+        "ameli-ngap-p-228-annexe-2-apv",
+        "ameli-ngap-p-81-art-18-b-apc-apv"
+      ]
     }
   ],
   "regles": [
@@ -1397,6 +1590,14 @@
                     "contient": "soins-palliatifs"
                   }
                 ]
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
               }
             ]
           }
@@ -3933,6 +4134,3256 @@
       "sources": [
         "jo-decision-uncam-2024-10-29-art-7-viii",
         "ameli-memo-facturation-mg-p-6-gl1"
+      ]
+    },
+    {
+      "id": "ajout-epg",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "epg"
+          }
+        ]
+      },
+      "code": "EPG",
+      "raison": "Examen médical du futur coparent",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg",
+        "ameli-tarifs-mg-p-11-epg"
+      ]
+    },
+    {
+      "id": "exclusion-epg-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "EPG",
+      "retire": "G",
+      "raison": "L'EPG remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg",
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-reference"
+      ]
+    },
+    {
+      "id": "hors-champ-epg-hors-cabinet",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "epg"
+          }
+        ]
+      },
+      "raison": "L’examen du futur coparent se facture « réalisé au cabinet » (NGAP) : à domicile ou en téléconsultation, le texte ne dit pas comment le coter. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg"
+      ]
+    },
+    {
+      "id": "hors-champ-epg-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "epg"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "ecg"
+              },
+              {
+                "q": "actes",
+                "contient": "frottis"
+              },
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-donnee"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "rdv"
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Examen du futur coparent et un autre acte coché : l’EPG « est valorisé comme une consultation de référence » (NGAP), et le texte ne dit pas ce qui s’y ajoute. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-reference",
+        "ameli-ngap-p-15-art-11-a"
+      ]
+    },
+    {
+      "id": "verification-epg-assurance",
+      "type": "verification",
+      "si": {
+        "ligne": "EPG"
+      },
+      "raison": "Futur coparent : l’examen est pris en charge à 100 % sur le risque maternité.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-123-titre-xi-ch-2-epg-reference"
+      ]
+    },
+    {
+      "id": "ajout-rdv",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          }
+        ]
+      },
+      "code": "RDV",
+      "raison": "Rendez-vous prévention",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-i",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-i",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iii",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iii"
+      ]
+    },
+    {
+      "id": "exclusion-rdv-g",
+      "type": "exclusion",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "q": "rdvConsultation",
+            "egal": false
+          }
+        ]
+      },
+      "garde": "RDV",
+      "retire": "G",
+      "raison": "Le rendez-vous remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-rdv-tranche",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "autre"
+          }
+        ]
+      },
+      "code": "RDV",
+      "raison": "Hors des tranches d'âge de l'arrêté",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3"
+      ]
+    },
+    {
+      "id": "verification-rdv-tranche",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Précise l’âge du patient : le rendez-vous prévention se facture de 18 à 25 ans, de 45 à 50 ans, de 60 à 65 ans et de 70 à 75 ans (bornes incluses), seul, sans majoration (« Aucune majoration ne peut être facturée en sus de ces tarifs ») ; hors de ces âges, c’est une consultation. D’ici là, l’outil n’ajoute aucune majoration.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "verification-rdv-une-fois",
+      "type": "verification",
+      "si": {
+        "ligne": "RDV"
+      },
+      "raison": "Premier rendez-vous prévention de ce patient dans cette tranche d’âge ? Il ne se facture « qu'une fois par individu et par tranche d'âge, quel que soit le professionnel effecteur ».",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-vi",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-vi"
+      ]
+    },
+    {
+      "id": "verification-rdv-majorations-consultation",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "ligne": "RDV"
+          },
+          {
+            "ligne": "G"
+          }
+        ]
+      },
+      "raison": "Majorations de la consultation ajoutée au rendez-vous : l’arrêté dit « Aucune majoration ne peut être facturée en sus de ces tarifs ». Lecture A : aucune majoration, même sur la consultation. Lecture B : la consultation garde les siennes, seul le tarif du rendez-vous n’en prend pas. L’outil ne les ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "hors-champ-rdv-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          }
+        ]
+      },
+      "raison": "Rendez-vous prévention à domicile : l’arrêté permet des frais de déplacement « dans les conditions prévues par les conventions nationales », que l’outil n’écrit pas pour un entretien. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-iv",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-iv"
+      ]
+    },
+    {
+      "id": "hors-champ-rdv-teleconsultation",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          }
+        ]
+      },
+      "raison": "Rendez-vous prévention en téléconsultation : l’arrêté n’en dit rien. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3",
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-i",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-i"
+      ]
+    },
+    {
+      "id": "hors-champ-rdv-un-seul-complement",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "un": [
+              {
+                "tous": [
+                  {
+                    "q": "rdvConsultation",
+                    "egal": true
+                  },
+                  {
+                    "un": [
+                      {
+                        "q": "actes",
+                        "contient": "frottis"
+                      },
+                      {
+                        "q": "actes",
+                        "contient": "ecg"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "actes",
+                    "contient": "frottis"
+                  },
+                  {
+                    "q": "actes",
+                    "contient": "ecg"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Rendez-vous prévention : « Une seule consultation, acte technique ou prestation est facturable en complément » (arrêté). Garde un seul complément : la consultation, le frottis ou l’électrocardiogramme.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-un-seul",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-un-seul"
+      ]
+    },
+    {
+      "id": "hors-champ-rdv-un-seul-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-donnee"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "epg"
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Rendez-vous prévention et un autre acte : il « n'est pas cumulable avec la facturation d'un autre acte », sauf une consultation, un frottis ou un électrocardiogramme (arrêté). Coche l’un ou l’autre.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-v",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-v",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "verification-rdv-complement-besoin",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "ligne": "RDV"
+          },
+          {
+            "un": [
+              {
+                "ligne": "JKHD001"
+              },
+              {
+                "ligne": "DEQP003"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Frottis ou électrocardiogramme avec le rendez-vous prévention : seulement « dans le cas où un besoin est identifié lors du déroulement de l'entretien de prévention » (arrêté).",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins"
+      ]
+    },
+    {
+      "id": "hors-champ-rdv-age-tranche",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "dans": [
+              "18-25",
+              "45-50",
+              "60-65",
+              "70-75"
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "age",
+                "dans": [
+                  "0-5",
+                  "6-15",
+                  "80",
+                  "81-plus"
+                ]
+              },
+              {
+                "tous": [
+                  {
+                    "q": "age",
+                    "egal": "16-25"
+                  },
+                  {
+                    "q": "rdvTranche",
+                    "dans": [
+                      "45-50",
+                      "60-65",
+                      "70-75"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "L’âge du patient et la tranche d’âge du rendez-vous prévention ne vont pas ensemble : corrige l’un des deux.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3"
+      ]
+    },
+    {
+      "id": "hors-champ-rdv-tranche-a-preciser-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "rdv"
+          },
+          {
+            "q": "rdvTranche",
+            "egal": "a-preciser"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-donnee"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "epg"
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Rendez-vous prévention et un autre acte : précise l’âge du patient. Dans une tranche de l’arrêté, l’autre acte ne s’ajoute pas au rendez-vous (« n'est pas cumulable ») ; hors des tranches, c’est une consultation, avec ses règles.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-4-v",
+        "jo-arrete-2026-07-28-rdv-prevention-art-5-v",
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3"
+      ]
+    },
+    {
+      "id": "ajout-cso",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cso"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15"
+            ]
+          },
+          {
+            "q": "enfant3a12",
+            "egal": "oui"
+          }
+        ]
+      },
+      "code": "CSO",
+      "raison": "Suivi de l'obésité de l'enfant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-55-art-15-8-cso",
+        "ameli-ngap-p-55-art-15-8-cso-deux-fois",
+        "ameli-tarifs-mg-p-7-cso"
+      ]
+    },
+    {
+      "id": "exclusion-cso-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "CSO",
+      "retire": "G",
+      "raison": "La consultation CSO remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-55-art-15-8-cso",
+        "ameli-ngap-p-55-art-15-8-cso-deux-fois"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-cso-adulte",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "cso"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "26-79",
+              "80",
+              "81-plus",
+              "16-25"
+            ]
+          }
+        ]
+      },
+      "code": "CSO",
+      "raison": "Réservée aux enfants de 3 à 12 ans",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-55-art-15-8-cso"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-cso-teleconsultation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "actes",
+            "contient": "cso"
+          }
+        ]
+      },
+      "code": "CSO",
+      "raison": "Consultation complexe : hors du champ de la téléconsultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-memo-telemedecine-p-1-consultations-complexes"
+      ]
+    },
+    {
+      "id": "hors-champ-cso-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "cso"
+          }
+        ]
+      },
+      "raison": "Consultation CSO à domicile : le texte parle d’une consultation et ne dit rien du lieu. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-55-art-15-8-cso"
+      ]
+    },
+    {
+      "id": "hors-champ-cso-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cso"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15"
+            ]
+          },
+          {
+            "q": "enfant3a12",
+            "egal": "oui"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "ecg"
+              },
+              {
+                "q": "actes",
+                "contient": "frottis"
+              },
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-donnee"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "epg"
+              },
+              {
+                "q": "actes",
+                "contient": "rdv"
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Consultation CSO et un autre acte coché : seul l’acte le plus élevé est noté, et les consultations complexes et très complexes « ne se cumulent pas entre elles » ; l’outil n’écrit pas ces paires. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-54-art-15-8-a-a-non-cumul"
+      ]
+    },
+    {
+      "id": "verification-cso-frequence",
+      "type": "verification",
+      "si": {
+        "ligne": "CSO"
+      },
+      "raison": "Deux CSO par an au plus pour cet enfant ? Elle « ne peut être facturée plus de deux fois par an et par enfant de 3 à 12 ans inclus ».",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-55-art-15-8-cso-deux-fois"
+      ]
+    },
+    {
+      "id": "ajout-cse",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cse"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15"
+            ]
+          }
+        ]
+      },
+      "code": "CSE",
+      "raison": "Suivi annuel d'un enfant autiste",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-56-art-15-8-cse",
+        "ameli-ngap-p-56-art-15-8-cse-une-fois",
+        "ameli-tarifs-mg-p-7-8-cse"
+      ]
+    },
+    {
+      "id": "exclusion-cse-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "CSE",
+      "retire": "G",
+      "raison": "La consultation CSE remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-56-art-15-8-cse",
+        "ameli-ngap-p-56-art-15-8-cse-une-fois"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-cse-adulte",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "cse"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "26-79",
+              "80",
+              "81-plus"
+            ]
+          }
+        ]
+      },
+      "code": "CSE",
+      "raison": "Réservée aux enfants",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-56-art-15-8-cse"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-cse-teleconsultation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "actes",
+            "contient": "cse"
+          }
+        ]
+      },
+      "code": "CSE",
+      "raison": "Consultation complexe : hors du champ de la téléconsultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-memo-telemedecine-p-1-consultations-complexes"
+      ]
+    },
+    {
+      "id": "hors-champ-cse-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "cse"
+          }
+        ]
+      },
+      "raison": "Consultation CSE à domicile : le texte parle d’une consultation et ne dit rien du lieu. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-56-art-15-8-cse"
+      ]
+    },
+    {
+      "id": "hors-champ-cse-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cse"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15"
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "ecg"
+              },
+              {
+                "q": "actes",
+                "contient": "frottis"
+              },
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-donnee"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "epg"
+              },
+              {
+                "q": "actes",
+                "contient": "rdv"
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Consultation CSE et un autre acte coché : seul l’acte le plus élevé est noté, et les consultations complexes et très complexes « ne se cumulent pas entre elles » ; l’outil n’écrit pas ces paires. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-54-art-15-8-a-a-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-cse-16-25",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cse"
+          },
+          {
+            "q": "age",
+            "egal": "16-25"
+          }
+        ]
+      },
+      "code": "CSE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-56-art-15-8-cse"
+      ]
+    },
+    {
+      "id": "verification-cse-16-25",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cse"
+          },
+          {
+            "q": "age",
+            "egal": "16-25"
+          }
+        ]
+      },
+      "raison": "Patient de 16 à 25 ans : la consultation CSE vise un « enfant », et la NGAP n’écrit pas jusqu’à quel âge. L’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-56-art-15-8-cse"
+      ]
+    },
+    {
+      "id": "verification-cse-frequence",
+      "type": "verification",
+      "si": {
+        "ligne": "CSE"
+      },
+      "raison": "Une CSE par an : « Elle ne peut être facturée qu’une seule fois par an par un médecin généraliste, pédiatre ou psychiatre. » Deux lectures : une par an pour chaque médecin, ou une par an pour l’enfant, quel que soit le médecin qui la facture. Si une autre a été facturée cette année pour cet enfant, vérifie avant de la coter.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-56-art-15-8-cse-une-fois"
+      ]
+    },
+    {
+      "id": "ajout-ase",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ase"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15"
+            ]
+          }
+        ]
+      },
+      "code": "ASE",
+      "raison": "Entrée en protection de l'enfance",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-54-art-15-8-ase",
+        "ameli-ngap-p-54-art-15-8-ase-ccx",
+        "ameli-tarifs-mg-p-7-ase"
+      ]
+    },
+    {
+      "id": "exclusion-ase-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "ASE",
+      "retire": "G",
+      "raison": "La consultation ASE remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-54-art-15-8-ase",
+        "ameli-ngap-p-54-art-15-8-ase-ccx"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ase-adulte",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "ase"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "26-79",
+              "80",
+              "81-plus"
+            ]
+          }
+        ]
+      },
+      "code": "ASE",
+      "raison": "Réservée aux mineurs",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-54-art-15-8-ase"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ase-teleconsultation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "actes",
+            "contient": "ase"
+          }
+        ]
+      },
+      "code": "ASE",
+      "raison": "Consultation complexe : hors du champ de la téléconsultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-memo-telemedecine-p-1-consultations-complexes"
+      ]
+    },
+    {
+      "id": "hors-champ-ase-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "ase"
+          }
+        ]
+      },
+      "raison": "Consultation ASE à domicile : le texte parle d’une consultation et ne dit rien du lieu. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-54-art-15-8-ase"
+      ]
+    },
+    {
+      "id": "hors-champ-ase-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ase"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15"
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "ecg"
+              },
+              {
+                "q": "actes",
+                "contient": "frottis"
+              },
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-donnee"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "epg"
+              },
+              {
+                "q": "actes",
+                "contient": "rdv"
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Consultation ASE et un autre acte coché : seul l’acte le plus élevé est noté, et les consultations complexes et très complexes « ne se cumulent pas entre elles » ; l’outil n’écrit pas ces paires. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-54-art-15-8-a-a-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-ase-16-25",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ase"
+          },
+          {
+            "q": "age",
+            "egal": "16-25"
+          }
+        ]
+      },
+      "code": "ASE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-54-art-15-8-ase"
+      ]
+    },
+    {
+      "id": "verification-ase-16-25",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "ase"
+          },
+          {
+            "q": "age",
+            "egal": "16-25"
+          }
+        ]
+      },
+      "raison": "Patient de 16 à 25 ans : la consultation ASE est celle de « l’entrée du mineur dans le dispositif de protection de l’enfance » ; à 16 ou 17 ans elle se facture, à partir de 18 ans non. L’outil ne sait pas lequel : il ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-54-art-15-8-ase"
+      ]
+    },
+    {
+      "id": "ajout-cte",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cte"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15"
+            ]
+          }
+        ]
+      },
+      "code": "CTE",
+      "raison": "Repérage d'un trouble du développement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-71-art-15-9-a-cte-tnd",
+        "ameli-ngap-p-71-art-15-9-a-cte-relation",
+        "ameli-ngap-p-71-art-15-9-a-cte-cce",
+        "ameli-tarifs-mg-p-9-cte-tnd"
+      ]
+    },
+    {
+      "id": "exclusion-cte-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "CTE",
+      "retire": "G",
+      "raison": "La consultation CTE remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-71-art-15-9-a-cte-tnd",
+        "ameli-ngap-p-71-art-15-9-a-cte-relation",
+        "ameli-ngap-p-71-art-15-9-a-cte-cce"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-cte-adulte",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile",
+              "teleconsultation"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "cte"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "26-79",
+              "80",
+              "81-plus"
+            ]
+          }
+        ]
+      },
+      "code": "CTE",
+      "raison": "Réservée aux enfants",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-71-art-15-9-a-cte-tnd"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-cte-teleconsultation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "actes",
+            "contient": "cte"
+          }
+        ]
+      },
+      "code": "CTE",
+      "raison": "Consultation complexe : hors du champ de la téléconsultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-memo-telemedecine-p-1-consultations-complexes"
+      ]
+    },
+    {
+      "id": "hors-champ-cte-domicile",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "cte"
+          }
+        ]
+      },
+      "raison": "Consultation CTE à domicile : le texte parle d’une consultation et ne dit rien du lieu. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-71-art-15-9-a-cte-tnd"
+      ]
+    },
+    {
+      "id": "hors-champ-cte-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cte"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15"
+            ]
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "ecg"
+              },
+              {
+                "q": "actes",
+                "contient": "frottis"
+              },
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-donnee"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "epg"
+              },
+              {
+                "q": "actes",
+                "contient": "rdv"
+              },
+              {
+                "q": "actes",
+                "contient": "avis-consultant"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Consultation CTE et un autre acte coché : seul l’acte le plus élevé est noté, et les consultations complexes et très complexes « ne se cumulent pas entre elles » ; l’outil n’écrit pas ces paires. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-15-art-11-a",
+        "ameli-ngap-p-67-art-15-9-a-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-cte-16-25",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cte"
+          },
+          {
+            "q": "age",
+            "egal": "16-25"
+          }
+        ]
+      },
+      "code": "CTE",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-71-art-15-9-a-cte-tnd"
+      ]
+    },
+    {
+      "id": "verification-cte-16-25",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cte"
+          },
+          {
+            "q": "age",
+            "egal": "16-25"
+          }
+        ]
+      },
+      "raison": "Patient de 16 à 25 ans : la consultation CTE vise un « enfant », et la NGAP n’écrit pas jusqu’à quel âge. L’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-71-art-15-9-a-cte-tnd"
+      ]
+    },
+    {
+      "id": "verification-cte-frequence",
+      "type": "verification",
+      "si": {
+        "ligne": "CTE"
+      },
+      "raison": "Première consultation de repérage de cet enfant ? « une seule consultation de repérage CTE peut être facturée par enfant », quel qu’en soit le motif.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-71-art-15-9-a-cte-une-seule"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-cso-relation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cso"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "autre-mt",
+              "sans-mt"
+            ]
+          }
+        ]
+      },
+      "code": "CSO",
+      "raison": "Réservée au médecin traitant de l'enfant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-55-art-15-8-cso"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-cso-3-12-ans",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cso"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15"
+            ]
+          },
+          {
+            "q": "enfant3a12",
+            "egal": "non"
+          }
+        ]
+      },
+      "code": "CSO",
+      "raison": "Réservée aux enfants de 3 à 12 ans",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-55-art-15-8-cso"
+      ]
+    },
+    {
+      "id": "verification-cso-3-12-ans",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cso"
+          },
+          {
+            "q": "relation",
+            "egal": "mt"
+          },
+          {
+            "q": "age",
+            "dans": [
+              "0-5",
+              "6-15"
+            ]
+          },
+          {
+            "q": "enfant3a12",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Précise l’âge de l’enfant : la CSO « est réservée aux enfants de 3 à 12 ans inclus et en risque avéré d’obésité sur la base du suivi de la courbe de corpulence ».",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-55-art-15-8-cso"
+      ]
+    },
+    {
+      "id": "verification-cso-courbe",
+      "type": "verification",
+      "si": {
+        "ligne": "CSO"
+      },
+      "raison": "Risque avéré d’obésité « sur la base du suivi de la courbe de corpulence » ? Conclusions inscrites dans le dossier médical de l’enfant.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-55-art-15-8-cso"
+      ]
+    },
+    {
+      "id": "verification-cte-formation",
+      "type": "verification",
+      "si": {
+        "ligne": "CTE"
+      },
+      "raison": "Repérage d’un trouble du neuro-développement : « Le médecin doit être en capacité de réaliser et interpréter ces différents tests de repérage par le biais d'une formation spécifique. »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-71-art-15-9-a-cte-formation"
+      ]
+    },
+    {
+      "id": "verification-cte-retour",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cte"
+          },
+          {
+            "ligne": "CTE"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "autre-mt",
+              "sans-mt",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "raison": "Tu n’es pas son médecin traitant : retour au médecin traitant désigné pour le suivi de l’enfant, par courrier ou voie électronique sécurisée.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-71-art-15-9-a-cte-cce"
+      ]
+    },
+    {
+      "id": "verification-cse-retour",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cse"
+          },
+          {
+            "ligne": "CSE"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "autre-mt",
+              "sans-mt",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "raison": "Tu n’es pas son médecin traitant : « un retour au médecin traitant désigné pour le suivi de l’enfant doit être réalisé par courrier ou voie électronique sécurisée ».",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-56-art-15-8-cse-retour"
+      ]
+    },
+    {
+      "id": "ajout-apc",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "avis-consultant"
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "q": "avisDemandeMt",
+            "egal": "oui"
+          }
+        ]
+      },
+      "code": "APC",
+      "raison": "Avis ponctuel de consultant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-80-art-18-b-champ-a",
+        "ameli-ngap-p-78-art-18-b-principe",
+        "ameli-tarifs-mg-p-3-apc"
+      ]
+    },
+    {
+      "id": "ajout-apv",
+      "type": "ajout",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "avis-consultant"
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "q": "avisDemandeMt",
+            "egal": "oui"
+          }
+        ]
+      },
+      "code": "APV",
+      "raison": "Avis ponctuel de consultant, en visite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-80-art-18-b-champ-a",
+        "ameli-ngap-p-78-art-18-b-principe",
+        "ameli-ngap-p-81-art-18-b-apc-apv"
+      ]
+    },
+    {
+      "id": "exclusion-apc-g",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "APC",
+      "retire": "G",
+      "raison": "L’avis ponctuel remplace la consultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-80-art-18-b-champ-a",
+        "ameli-ngap-p-78-art-18-b-principe"
+      ]
+    },
+    {
+      "id": "exclusion-apv-vg",
+      "type": "exclusion",
+      "si": {
+        "toujours": true
+      },
+      "garde": "APV",
+      "retire": "VG",
+      "raison": "L’avis ponctuel remplace la visite",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-80-art-18-b-champ-a",
+        "ameli-ngap-p-78-art-18-b-principe"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-apc-sans-demande",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "avis-consultant"
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "q": "avisDemandeMt",
+            "egal": "non"
+          }
+        ]
+      },
+      "code": "APC",
+      "raison": "Sans demande explicite de son médecin traitant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-80-art-18-b-champ-a",
+        "ameli-ngap-p-78-art-18-b-principe"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-apv-sans-demande",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "avis-consultant"
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "q": "avisDemandeMt",
+            "egal": "non"
+          }
+        ]
+      },
+      "code": "APV",
+      "raison": "Sans demande explicite de son médecin traitant",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-80-art-18-b-champ-a",
+        "ameli-ngap-p-78-art-18-b-principe"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-apc-relation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "avis-consultant"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "mt",
+              "sans-mt",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "APC",
+      "raison": "À la demande de son médecin traitant seulement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-80-art-18-b-champ-a",
+        "ameli-ngap-p-78-art-18-b-principe",
+        "ameli-ngap-p-78-art-18-b-conclusions"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-apv-relation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "rangDomicile",
+            "dans": [
+              "premier",
+              "etablissement"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "avis-consultant"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "mt",
+              "sans-mt",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "APV",
+      "raison": "À la demande de son médecin traitant seulement",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-80-art-18-b-champ-a",
+        "ameli-ngap-p-78-art-18-b-principe",
+        "ameli-ngap-p-78-art-18-b-conclusions"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-apc-teleconsultation",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "teleconsultation"
+          },
+          {
+            "q": "actes",
+            "contient": "avis-consultant"
+          }
+        ]
+      },
+      "code": "APC",
+      "raison": "Hors du champ de la téléconsultation",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-memo-telemedecine-p-1-consultations-complexes"
+      ]
+    },
+    {
+      "id": "hors-champ-avis-consultant-associe",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "avis-consultant"
+          },
+          {
+            "q": "relation",
+            "egal": "associe"
+          }
+        ]
+      },
+      "raison": "Avis ponctuel pour le patient d’un associé : la NGAP le réserve au consultant sollicité « à la demande explicite du médecin traitant » et ne dit rien d’un associé du même cabinet. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-80-art-18-b-champ-a",
+        "ameli-ngap-p-78-art-18-b-principe"
+      ]
+    },
+    {
+      "id": "hors-champ-apv-rang",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "avis-consultant"
+          },
+          {
+            "non": {
+              "q": "rangDomicile",
+              "dans": [
+                "premier",
+                "etablissement"
+              ]
+            }
+          }
+        ]
+      },
+      "raison": "Avis ponctuel à domicile : l’outil ne le cote que pour le premier patient du déplacement ou un patient suivant d’un établissement (2e ou 3e) ; précise le rang, sinon cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-81-art-18-b-apc-apv",
+        "ameli-ngap-p-77-art-16"
+      ]
+    },
+    {
+      "id": "verification-avis-consultant-conditions",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "ligne": "APC"
+          },
+          {
+            "ligne": "APV"
+          }
+        ]
+      },
+      "raison": "Avis ponctuel de consultant : tu n’as pas reçu le patient dans les 4 mois précédents et ne le reverras pas dans les 4 mois suivants pour la même pathologie ; tu adresses au médecin traitant tes conclusions et propositions thérapeutiques, sans soins continus ; pas pour des soins protocolisés (soins itératifs). Revoir le patient pour un bilan complémentaire : dérogation a) de l’article 18 B.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-78-art-18-b-4-mois",
+        "ameli-ngap-p-78-art-18-b-conclusions",
+        "ameli-ngap-p-79-art-18-b-protocolisees",
+        "ameli-ngap-p-79-art-18-b-a"
+      ]
+    },
+    {
+      "id": "verification-avis-consultant-majorations",
+      "type": "verification",
+      "si": {
+        "un": [
+          {
+            "ligne": "APC"
+          },
+          {
+            "ligne": "APV"
+          }
+        ]
+      },
+      "raison": "Majorations et frais de déplacement avec l’avis ponctuel : ses honoraires « ne se cumulent pas avec ceux d'autres actes effectués dans le même temps » (NGAP, article 18 B). Lecture A : une majoration (nuit, dimanche, urgence, enfant…) ou une indemnité de déplacement n’est pas un acte, elle s’ajoute. Lecture B : rien ne s’ajoute. L’outil ne les ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-78-79-art-18-b-non-cumul"
+      ]
+    },
+    {
+      "id": "hors-champ-avis-consultant-ecg-frottis",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "avis-consultant"
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "q": "avisDemandeMt",
+            "egal": "oui"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "ecg"
+              },
+              {
+                "q": "actes",
+                "contient": "frottis"
+              }
+            ]
+          },
+          {
+            "non": {
+              "un": [
+                {
+                  "q": "actes",
+                  "contient": "articulaire"
+                },
+                {
+                  "q": "actes",
+                  "contient": "diu"
+                },
+                {
+                  "q": "actes",
+                  "contient": "implant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "suture"
+                },
+                {
+                  "q": "actes",
+                  "contient": "biopsie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "spirometrie"
+                },
+                {
+                  "q": "actes",
+                  "contient": "examen-enfant"
+                },
+                {
+                  "q": "actes",
+                  "contient": "apres-hospit"
+                },
+                {
+                  "q": "actes",
+                  "contient": "deprescription"
+                },
+                {
+                  "q": "actes",
+                  "contient": "dossier"
+                },
+                {
+                  "q": "actes",
+                  "contient": "visite-longue"
+                },
+                {
+                  "q": "actes",
+                  "contient": "soins-palliatifs"
+                },
+                {
+                  "q": "actes",
+                  "contient": "imt"
+                },
+                {
+                  "q": "actes",
+                  "contient": "ccp"
+                },
+                {
+                  "q": "actes",
+                  "contient": "annonce"
+                },
+                {
+                  "q": "actes",
+                  "contient": "adressage-4j"
+                },
+                {
+                  "q": "actes",
+                  "contient": "teleexpertise-donnee"
+                },
+                {
+                  "q": "actes",
+                  "contient": "teleexpertise-demandee"
+                },
+                {
+                  "q": "actes",
+                  "contient": "epg"
+                },
+                {
+                  "q": "actes",
+                  "contient": "rdv"
+                },
+                {
+                  "q": "actes",
+                  "contient": "cso"
+                },
+                {
+                  "q": "actes",
+                  "contient": "cse"
+                },
+                {
+                  "q": "actes",
+                  "contient": "ase"
+                },
+                {
+                  "q": "actes",
+                  "contient": "cte"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "raison": "Avis ponctuel avec l’électrocardiogramme ou le frottis : ce sont des exceptions au non-cumul, mais « dans ce cas, l’acte technique est tarifé à 50% de sa valeur » se lit pour les biopsies seules (l’acte à 100 %) ou pour toutes les exceptions (à 50 %). Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-78-79-art-18-b-non-cumul"
+      ]
+    },
+    {
+      "id": "hors-champ-avis-consultant-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "avis-consultant"
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "q": "avisDemandeMt",
+            "egal": "oui"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-donnee"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "epg"
+              },
+              {
+                "q": "actes",
+                "contient": "rdv"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Avis ponctuel et un autre acte coché : ses honoraires « ne se cumulent pas avec ceux d'autres actes effectués dans le même temps », sauf l’ECG, le frottis et des biopsies ; la dérogation b) permet « les actes techniques strictement nécessaires à l'établissement de son diagnostic ». L’outil n’écrit pas ces paires. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-78-79-art-18-b-non-cumul",
+        "ameli-ngap-p-80-art-18-b-b"
+      ]
+    },
+    {
+      "id": "hors-champ-apv-autre-acte",
+      "type": "hors-champ",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "domicile"
+          },
+          {
+            "q": "actes",
+            "contient": "avis-consultant"
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "q": "avisDemandeMt",
+            "egal": "oui"
+          },
+          {
+            "un": [
+              {
+                "q": "actes",
+                "contient": "ecg"
+              },
+              {
+                "q": "actes",
+                "contient": "frottis"
+              },
+              {
+                "q": "actes",
+                "contient": "articulaire"
+              },
+              {
+                "q": "actes",
+                "contient": "diu"
+              },
+              {
+                "q": "actes",
+                "contient": "implant"
+              },
+              {
+                "q": "actes",
+                "contient": "suture"
+              },
+              {
+                "q": "actes",
+                "contient": "biopsie"
+              },
+              {
+                "q": "actes",
+                "contient": "spirometrie"
+              },
+              {
+                "q": "actes",
+                "contient": "examen-enfant"
+              },
+              {
+                "q": "actes",
+                "contient": "apres-hospit"
+              },
+              {
+                "q": "actes",
+                "contient": "deprescription"
+              },
+              {
+                "q": "actes",
+                "contient": "dossier"
+              },
+              {
+                "q": "actes",
+                "contient": "visite-longue"
+              },
+              {
+                "q": "actes",
+                "contient": "soins-palliatifs"
+              },
+              {
+                "q": "actes",
+                "contient": "imt"
+              },
+              {
+                "q": "actes",
+                "contient": "ccp"
+              },
+              {
+                "q": "actes",
+                "contient": "annonce"
+              },
+              {
+                "q": "actes",
+                "contient": "adressage-4j"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-donnee"
+              },
+              {
+                "q": "actes",
+                "contient": "teleexpertise-demandee"
+              },
+              {
+                "q": "actes",
+                "contient": "epg"
+              },
+              {
+                "q": "actes",
+                "contient": "rdv"
+              },
+              {
+                "q": "actes",
+                "contient": "cso"
+              },
+              {
+                "q": "actes",
+                "contient": "cse"
+              },
+              {
+                "q": "actes",
+                "contient": "ase"
+              },
+              {
+                "q": "actes",
+                "contient": "cte"
+              }
+            ]
+          }
+        ]
+      },
+      "raison": "Avis ponctuel en visite et un autre acte coché : ses honoraires « ne se cumulent pas avec ceux d'autres actes effectués dans le même temps », sauf des exceptions ; l’outil n’écrit pas ces paires à domicile. Cas non couvert.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-78-79-art-18-b-non-cumul"
+      ]
+    },
+    {
+      "id": "ne-pas-ajouter-cso-associe-choisit",
+      "type": "ne-pas-ajouter",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cso"
+          },
+          {
+            "q": "relation",
+            "dans": [
+              "associe",
+              "choisit"
+            ]
+          }
+        ]
+      },
+      "code": "CSO",
+      "raison": "Non ajoutée : voir « À vérifier »",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-55-art-15-8-cso"
+      ]
+    },
+    {
+      "id": "verification-cso-associe",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cso"
+          },
+          {
+            "q": "relation",
+            "egal": "associe"
+          }
+        ]
+      },
+      "raison": "Patient d’un associé : la CSO est celle du médecin traitant de l’enfant, et l’associé n’y est assimilé que « dans le cadre du parcours de soins », quand le médecin traitant est indisponible (convention, article 18-3). Le texte se lit des deux façons : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "jo-convention-2024-06-04-p-18-19-art-18-3",
+        "ameli-ngap-p-55-art-15-8-cso"
+      ]
+    },
+    {
+      "id": "verification-cso-choisit",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "egal": "cabinet"
+          },
+          {
+            "q": "actes",
+            "contient": "cso"
+          },
+          {
+            "q": "relation",
+            "egal": "choisit"
+          }
+        ]
+      },
+      "raison": "L’enfant te choisit aujourd’hui comme médecin traitant : la CSO est celle du médecin traitant, et le choix prend effet à la date de signature du formulaire (convention, article 18-2). Le texte ne dit pas si la CSO t’est ouverte dès cette consultation : l’outil ne l’ajoute pas.",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-55-art-15-8-cso",
+        "jo-convention-2024-06-04-p-18-art-18-2"
+      ]
+    },
+    {
+      "id": "verification-avis-consultant-demande",
+      "type": "verification",
+      "si": {
+        "tous": [
+          {
+            "q": "lieu",
+            "dans": [
+              "cabinet",
+              "domicile"
+            ]
+          },
+          {
+            "q": "actes",
+            "contient": "avis-consultant"
+          },
+          {
+            "q": "relation",
+            "egal": "autre-mt"
+          },
+          {
+            "q": "avisDemandeMt",
+            "egal": "a-preciser"
+          }
+        ]
+      },
+      "raison": "Précise si son médecin traitant t’a demandé cet avis : l’avis ponctuel de consultant est donné « à la demande explicite du médecin traitant ».",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-78-art-18-b-principe"
+      ]
+    },
+    {
+      "id": "verification-ase-une-fois",
+      "type": "verification",
+      "si": {
+        "ligne": "ASE"
+      },
+      "raison": "Une ASE, à l’entrée : c’est le « bilan de santé et de prévention obligatoire prévu à l’entrée du mineur dans le dispositif de protection de l’enfance ».",
+      "depuis": "2026-01-01",
+      "statut": "en-vigueur",
+      "sources": [
+        "ameli-ngap-p-54-art-15-8-ase"
       ]
     }
   ]

@@ -76,3 +76,18 @@ test('« Copier le lien du cas » : un bouton mesuré, sans réponse ni montant 
   assert.equal(bouton[1], 'Copier le lien du cas');
   assert.ok(!/age|0-5|€/.test(bouton[0].replace(/>[^<]*<\/button>$/, '')));
 });
+
+test('plan 3 : les raisons sont nouées au rendu (« 19 h », « 20 % », « ? »), sans un caractère changé', async () => {
+  const rendre = await rendu();
+  // Cas d4-tc-sas-choisit-20-21 : « de 19 h à 21 h », « sous 20 % », trois « ? ».
+  const reponses = { dateActe: '2026-03-02', lieu: 'teleconsultation', tcParcours: 'oriente', jour: 'ouvre', heure: '20-21', garde: false, adresse: 'sas', relation: 'choisit' };
+  const a = presenter(MOTEUR, coter(MOTEUR as Base, reponses));
+  const html = rendre(reponses);
+  assert.match(html, /<span class="nb">19 h<\/span>/);
+  assert.match(html, /<span class="nb">20 %<\/span>/);
+  assert.match(html, /<span class="num">lui \?<\/span>/);
+  const texte = html.replace(/<[^>]+>/g, '').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  for (const t of [...a.lignes.map((l) => l.raison), ...a.nePasAjouter.map((n) => n.raison), ...a.rappels.map((x) => x.texte), ...a.questions.map((x) => x.texte)]) {
+    assert.ok(texte.includes(t), t);
+  }
+});

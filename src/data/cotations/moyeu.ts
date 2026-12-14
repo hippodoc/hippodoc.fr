@@ -70,6 +70,14 @@ export const TABLEAU: GroupeDuTableau[] = [
       L('IMT', 'Le patient en ALD te déclare médecin traitant ; une seule fois par patient, à tarif opposable', 'ameli-ngap-p-83-art-18-2'),
       L('MPH', 'Premier certificat complet de la MDPH, passage de dossier d’un handicap sévère, ou dossier d’APA', 'ameli-ngap-p-68-art-15-9-a-mph-1', 'ameli-ngap-p-69-art-15-9-a-mph-2', 'jo-convention-2024-06-04-p-126-art-78-1-mph-apa'),
       L('CCP', 'Santé sexuelle, contraception et prévention, patient de moins de 26 ans ; une fois par patient', 'ameli-ngap-p-31-art-14-8', 'ameli-ngap-p-31-art-14-8-une-fois'),
+      L('RDV', 'Rendez-vous prévention, de 18 à 25, 45 à 50, 60 à 65 ou 70 à 75 ans ; une fois par tranche d’âge ; sans majoration ; en plus, une seule consultation, un frottis ou un ECG, pour un besoin repéré', 'jo-arrete-2026-07-28-rdv-prevention-art-3', 'jo-arrete-2026-07-28-rdv-prevention-art-5-vi', 'jo-arrete-2026-07-28-rdv-prevention-art-5-iv', 'jo-arrete-2026-07-28-rdv-prevention-art-6', 'jo-arrete-2026-07-28-rdv-prevention-art-6-un-seul'),
+      L('EPG', 'Examen médical du futur coparent, au cabinet, comme une consultation de référence à tarif opposable ; aucune majoration', 'ameli-ngap-p-123-titre-xi-ch-2-epg', 'ameli-ngap-p-123-titre-xi-ch-2-epg-reference', 'ameli-ngap-p-123-titre-xi-ch-2-epg-non-cumul'),
+      L('APC', 'Avis ponctuel de consultant, à la demande explicite du médecin traitant du patient ; patient non vu dans les 4 mois avant, ni revu dans les 4 mois après pour la même pathologie ; conclusions écrites au médecin traitant', 'ameli-ngap-p-80-art-18-b-champ-a', 'ameli-ngap-p-78-art-18-b-4-mois', 'ameli-ngap-p-78-art-18-b-conclusions'),
+      L('APV', 'Le même avis ponctuel de consultant, en visite au domicile du patient', 'ameli-ngap-p-81-art-18-b-apc-apv', 'ameli-ngap-p-80-art-18-b-champ-a'),
+      L('CSO', 'Médecin traitant, enfant de 3 à 12 ans inclus en risque avéré d’obésité ; deux fois par an au plus ; à tarif opposable', 'ameli-ngap-p-55-art-15-8-cso', 'ameli-ngap-p-55-art-15-8-cso-deux-fois', 'ameli-ngap-p-54-art-15-8-a-a-meg-coordination'),
+      L('CSE', 'Suivi annuel d’un enfant autiste, une fois par an par médecin ; retour au médecin traitant si ce n’est pas toi ; à tarif opposable', 'ameli-ngap-p-56-art-15-8-cse', 'ameli-ngap-p-56-art-15-8-cse-une-fois', 'ameli-ngap-p-56-art-15-8-cse-retour'),
+      L('ASE', 'Bilan de santé et de prévention à l’entrée du mineur dans le dispositif de protection de l’enfance ; à tarif opposable', 'ameli-ngap-p-54-art-15-8-ase', 'ameli-ngap-p-54-art-15-8-ase-ccx'),
+      L('CTE', 'Repérage d’un trouble du neuro-développement (formation spécifique) ou de la relation précoce parents-enfant ; une seule par enfant ; à tarif opposable', 'ameli-ngap-p-71-art-15-9-a-cte-tnd', 'ameli-ngap-p-71-art-15-9-a-cte-relation', 'ameli-ngap-p-71-art-15-9-a-cte-une-seule', 'ameli-ngap-p-71-art-15-9-a-cte-formation'),
       L('COD', 'Examen obligatoire de l’enfant de moins de 6 ans, hors examens du nourrisson (COE)', 'jo-decision-uncam-2024-10-29-art-7-vii-b'),
       L('COB', 'Examen obligatoire de l’enfant à partir de 6 ans', 'jo-decision-uncam-2024-10-29-art-7-vii-b'),
       L('COE', 'Examen obligatoire du nourrisson : 8 premiers jours, entre 8 et 10 mois, entre 23 et 25 mois', 'ameli-ngap-p-32-art-14-9-coe'),
@@ -186,6 +194,18 @@ export interface Changement { le: Iso; texte: string; releves?: string[] }
 
 /** « Ce qui a changé » : les changements de tarifs ou de règles, le plus récent d'abord. */
 export const CHANGEMENTS: Changement[] = [
+  // Plan 3, tâche 2b : les codes « à ajouter » de la couverture.
+  {
+    le: '2026-12-14',
+    texte: typographier('Six codes ajoutés : l’avis ponctuel de consultant du généraliste (APC, APV) et quatre consultations de l’enfant, le suivi de l’obésité (CSO), de l’enfant autiste (CSE), l’entrée en protection de l’enfance (ASE) et le repérage des troubles du neuro-développement (CTE).'),
+    releves: ['ameli-ngap-p-80-art-18-b-champ-a', 'ameli-ngap-p-55-art-15-8-cso', 'ameli-ngap-p-56-art-15-8-cse', 'ameli-ngap-p-54-art-15-8-ase', 'ameli-ngap-p-71-art-15-9-a-cte-tnd'],
+  },
+  // Plan 3, tâche 2 : la page des tarifs rapprochée de la base, code par code (outils/cotations/couverture.md).
+  {
+    le: '2026-12-13',
+    texte: typographier('Deux codes ajoutés : le rendez-vous prévention (RDV, arrêtés du 28 mai 2024 et du 28 juillet 2026) et l’examen médical du futur coparent (EPG).'),
+    releves: ['jo-arrete-2026-07-28-rdv-prevention-art-5-i', 'ameli-ngap-p-123-titre-xi-ch-2-epg'],
+  },
   // La base du plan 1, achevée le 13 décembre 2026 (MIGRATION.md § 9.ir).
   { le: '2026-12-13', texte: typographier('Première version : NGAP et CCAM en vigueur au 1er janvier 2026.') },
 ];
@@ -208,6 +228,8 @@ export const TEXTES = {
   /** Le nom de la liste des groupes, sous le chapô (le tableau est long au téléphone). */
   groupesNav: 'Les groupes de codes',
   groupeLien: (titre: string, n: number) => `${titre} (${n})`,
+  /** Le libellé du pli d'un groupe, au téléphone (plan 3, tâche 1). */
+  groupePli: (n: number) => `Les ${n} codes`,
   /** `n` codes ; `depuis` : la date d'effet commune, en clair. */
   tableauChapo: (n: number, depuis: string) =>
     typographier(

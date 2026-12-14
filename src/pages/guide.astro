@@ -29,6 +29,7 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import BlogCtaBand from '@/components/BlogCtaBand.astro';
 import { SITE_URL } from '@/lib/site';
+import { elementsDuFil, filParLesOutils } from '@/lib/fil-des-outils';
 import { GUIDE_REMPLACANT } from '@/lib/guide-remplacant';
 import couverture from '@/assets/guide/couverture.png';
 import apercuRegles from '@/assets/guide/apercu-7-regles.png';
@@ -116,6 +117,20 @@ const guideSchema = {
   audience: { '@type': 'Audience', audienceType: 'Internes en médecine et jeunes médecins remplaçants' },
 };
 
+/* La page n'a pas de fil d'Ariane à l'écran, ni de BreadcrumbList jusqu'au 19 décembre 2026. À partir du
+   20 décembre (src/lib/fil-des-outils.ts), le fil des outils gratuits dans le JSON-LD seulement, comme
+   /simulateur : Accueil › Outils gratuits › Guide du remplaçant. */
+const breadcrumbSchema = filParLesOutils()
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: elementsDuFil([
+        { name: 'Accueil', item: SITE_URL },
+        { name: 'Guide du remplaçant', item: `${SITE_URL}${path}` },
+      ], SITE_URL, true),
+    }
+  : null;
+
 /* Les flèches et les points de suspension du menu d'Instagram ne sont pas dans
    la police : dessinés, le caractère reste dans le texte, masqué à l'œil. */
 const iconeTelechargement =
@@ -130,7 +145,7 @@ const troisPoints =
   {title}
   {description}
   {path}
-  jsonLd={[guideSchema]}
+  jsonLd={breadcrumbSchema ? [guideSchema, breadcrumbSchema] : [guideSchema]}
   bodyClass="da-fond"
 >
   <Fragment slot="head">

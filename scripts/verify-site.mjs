@@ -21,15 +21,24 @@ import { etatDePublication, etatDesCas, marqueursDeLaBase, refusDeTraces, refusD
 import { lastmodDeLaPage, refusDesExemples } from '../src/lib/cotations/pages.ts';
 import { PAGES_ACTES, cheminDeLaPage } from '../src/data/cotations/pages.ts';
 import { FAQ_MOYEU, RELU_PAR } from '../src/data/cotations/moyeu.ts';
-import { relecteur, relecture } from '../src/lib/cotations/moyeu.ts';
+import { relecteur, relecture, tarifsPlusRecentsQueLaPage } from '../src/lib/cotations/moyeu.ts';
+import { FIL_DES_OUTILS_LE, MAILLON_OUTILS, filParLesOutils } from '../src/lib/fil-des-outils.ts';
+import { dateDuBuild, depuis } from '../src/lib/date-du-rendu.ts';
+import { MENU_COTATIONS_LE } from '../src/lib/menu-outils.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /* La garde de publication des cotations (bloc « cotations », plus bas) : le plancher des FAQ et le
    registre des outils dépendent de la publication (pages au sitemap) ; un aperçu (`COTATIONS_APERCU=1`)
    construit les pages, en `noindex` et hors sitemap. */
-const ETAT_COTATIONS = etatDePublication(process.env, resolve(root, 'outils/cotations/cas'));
-const COTATIONS_PUBLIEES = ETAT_COTATIONS === 'publiee';
 const dist = resolve(root, 'dist');
+/* La date du BUILD, pas l'horloge du contrôle (plan 3 des cotations, tâche 6) : lue dans l'îlot du moyeu
+   des cotations quand il est construit (`dateDuBuild`, src/lib/date-du-rendu.ts), sinon `DATE_DU_RENDU`
+   (l'horloge, ou la variable du même nom). Un build de 23 h 59 UTC vérifié après minuit garde sa date ; une
+   variable `DATE_DU_RENDU` qui ne dit pas la date du build est une faute (plus bas). */
+const fichierDuMoyeu = resolve(dist, 'outils/cotations/index.html');
+const DATE_DU_BUILD = dateDuBuild(existsSync(fichierDuMoyeu) ? readFileSync(fichierDuMoyeu, 'utf8') : null);
+const ETAT_COTATIONS = etatDePublication(process.env, resolve(root, 'outils/cotations/cas'), { aujourdhui: DATE_DU_BUILD.date });
+const COTATIONS_PUBLIEES = ETAT_COTATIONS === 'publiee';
 const SITE = 'https://www.hippodoc.fr';
 
 const errors = [];
@@ -37,6 +46,8 @@ const warnings = [];
 
 function fail(msg) { errors.push(msg); }
 function warn(msg) { warnings.push(msg); }
+DATE_DU_BUILD.refus.forEach(fail);
+console.log(`Date du build : ${DATE_DU_BUILD.date} (${DATE_DU_BUILD.source === 'build' ? 'lue dans dist/outils/cotations/index.html' : 'horloge ou DATE_DU_RENDU, le moyeu des cotations n\'est pas construit'})`);
 
 /* 1. URLs du sitemap */
 const indexXml = readFileSync(resolve(dist, 'sitemap-index.xml'), 'utf8');
@@ -651,7 +662,20 @@ if (motsAccueil < MOTS_ACCUEIL_MIN) {
 // Logo et bouton « Ressources » nommés en § 9.hw (1er décembre 2026) : ils
 // étaient les deux seuls contrôles de l'en-tête relevés sans nom stable.
 // § 9.il (7 décembre 2026) : Ressources remplacé par Outils gratuits et Blog.
-const MESURE_ENTETE_PIED = [
+// § 9.iy, tâche 7 : « Cotations » entre dans la liste, le tiroir et le pied le MENU_COTATIONS_LE
+// (7 janvier 2027, src/lib/menu-outils.ts), date du BUILD lue dans dist/ (`DATE_DU_BUILD`), si les
+// cotations sont publiées : trois repères de plus, nouvelles séries (`MESURE_COTATIONS`), insérés
+// juste avant « Tous les outils » ; avant, la liste d'avant.
+const MENU_COTATIONS = depuis(MENU_COTATIONS_LE, DATE_DU_BUILD.date) && COTATIONS_PUBLIEES;
+const MESURE_COTATIONS = {
+  'header : a | /outils | landing_resource_outils |  |  | Tous les outils La calculette fiscale, et ceux qui arrivent':
+    'header : a | /outils/cotations | landing_resource_cotations |  |  | Cotations La cotation et ses textes, acte par acte',
+  'header : a | /outils | landing_mobile_resource_outils |  |  | Tous les outils La calculette fiscale, et ceux qui arrivent':
+    'header : a | /outils/cotations | landing_mobile_resource_cotations |  |  | Cotations La cotation et ses textes, acte par acte',
+  'footer : a | /outils | landing_footer_outils |  |  | Tous les outils':
+    'footer : a | /outils/cotations | landing_footer_cotations |  |  | Cotations',
+};
+const MESURE_ENTETE_PIED_AVANT = [
   'header : a | / | landing_nav_logo |  |  | Hippodoc',
   'header : a | /#sous-la-surface | landing_nav_comment_ca_marche |  |  | Comment ça marche',
   'header : a | /#parcours | landing_nav_pour_qui |  |  | Pour qui',
@@ -704,6 +728,14 @@ const MESURE_ENTETE_PIED = [
   'footer : a | /rgpd | landing_footer_rgpd |  |  | RGPD',
   'footer : button |  |  |  | data-cookie-prefs | Préférences cookies',
 ];
+// Décision du propriétaire du 14 décembre 2026 (§ 9.iy, tâche 7) : le même jour, la licence quitte le tiroir
+// seulement ; sa série du tiroir s'arrête, celle de la liste de l'ordinateur continue.
+const HORS_TIROIR = ['header : a | /licence-remplacement | landing_mobile_resource_licence-remplacement |  |  | Licence de remplacement Ton conseil de l’Ordre, fac par fac'];
+const MESURE_ENTETE_PIED = MESURE_ENTETE_PIED_AVANT
+  .filter((r) => !(MENU_COTATIONS && HORS_TIROIR.includes(r)))
+  .flatMap((r) => (MENU_COTATIONS && MESURE_COTATIONS[r] ? [MESURE_COTATIONS[r], r] : [r]));
+if (HORS_TIROIR.some((r) => !MESURE_ENTETE_PIED_AVANT.includes(r))) fail('en-tête et pied : HORS_TIROIR vise un repère absent de MESURE_ENTETE_PIED_AVANT');
+if (Object.keys(MESURE_COTATIONS).some((r) => !MESURE_ENTETE_PIED_AVANT.includes(r))) fail('en-tête et pied : MESURE_COTATIONS vise un repère absent de MESURE_ENTETE_PIED_AVANT');
 // Pages sans l'en-tête ni le pied du site, et pourquoi.
 const PAGES_SANS_ENTETE = new Set([
   '/essai/index.html',         // page de campagne, noindex : son propre en-tête, sans menu
@@ -1985,6 +2017,9 @@ for (const url of urls) {
     }
   }
 }
+// Les adresses des outils en ligne de /outils (lignes et carte du simulateur), relevées en « 4 novodecies »
+// et lues en « 4 unvicies » (fils d'Ariane des outils).
+const ADRESSES_DES_OUTILS = [];
 /* 4 novodecies. La page des outils gratuits (MIGRATION.md § 9.il).
    /outils range les outils par besoin, d'après le registre src/data/outils.ts : une ligne
    (`<li data-outil data-etat>`) par outil, la carte du simulateur en tête. La page, son JSON-LD et
@@ -2046,6 +2081,7 @@ for (const url of urls) {
         if (!cheminsSitemap.has(chemin)) fail(`outils : la ligne « ${outil} » mène à ${href}, qui n'est pas une page du sitemap`);
         enLigne.push(`${SITE}${chemin === '/' ? '' : chemin}`);
         hrefsEnLigne.add(href);
+        ADRESSES_DES_OUTILS.push(chemin);
         const titre = el.match(/<(?:a|h2)\b[^>]*\bclass="[^"]*\bou-(?:ligne|sim)-t\b[^"]*"[^>]*>([\s\S]*?)<\/(?:a|h2)>/i)?.[1];
         if (!titre) fail(`outils : la ligne « ${outil} » n'a pas de titre (ou-ligne-t, ou-sim-t)`);
         else titreDeLaPage.set(href, net(titre));
@@ -2108,6 +2144,24 @@ for (const url of urls) {
         if (!t.startsWith(titreDeLaPage.get(href))) fail(`outils : l'en-tête titre ${href} « ${t} », /outils « ${titreDeLaPage.get(href)} » : le titre du menu doit commencer par celui de la page`);
       }
     }
+    // Le tiroir (§ 9.iy, tâche 7) : sous « Outils gratuits », les liens de la liste de l'ordinateur, dans son
+    // ordre, sans le simulateur (en carte, en tête) ; à partir du MENU_COTATIONS_LE, sans la licence aussi
+    // (décision du propriétaire du 14 décembre 2026), qui reste dans la liste. Et le bouton « Outils
+    // gratuits » prend `is-current` sur une fiche de la licence, qui reste dans la liste.
+    {
+      const tiroir = html.match(/<nav\b[^>]*\sclass="hd-drawer-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
+      const feuille = tiroir.split(/class="hd-item hd-drawer-label"/)[1] ?? '';
+      const liensTiroir = [...feuille.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].map((m) => m[1]);
+      const attendus = liensMenu.filter((h) => h !== '/simulateur' && !(MENU_COTATIONS && h === '/licence-remplacement'));
+      if (liensTiroir.join(' ') !== attendus.join(' ')) fail(`outils : le tiroir, sous « Outils gratuits », mène à ${liensTiroir.join(', ') || 'rien'} ; attendu ${attendus.join(', ')} (la liste de l'ordinateur sans le simulateur${MENU_COTATIONS ? ', ni la licence depuis le ' + MENU_COTATIONS_LE : ''})`);
+      if (MENU_COTATIONS && !liensMenu.includes('/licence-remplacement')) fail('outils : la licence a quitté la liste « Outils gratuits » de l\'ordinateur : elle ne quitte que le tiroir (§ 9.iy, tâche 7)');
+      const fiche = [...cheminsSitemap].find((c) => c.startsWith('/licence-remplacement/'));
+      const hf = fiche ? readFileSync(resolve(dist, fiche.slice(1), 'index.html'), 'utf8') : '';
+      // Le bouton par son data-ph, puis la classe par jeton : ni l'ordre des attributs ni d'autres classes n'y changent rien.
+      const bouton = [...hf.matchAll(/<button\b[^>]*>/g)].map((m) => m[0]).find((b) => /\sdata-ph="landing_nav_outils"/.test(b)) ?? '';
+      const classes = (bouton.match(/\sclass="([^"]*)"/)?.[1] ?? '').split(/\s+/);
+      if (fiche && !classes.includes('is-current')) fail(`outils : sur ${fiche}, le bouton « Outils gratuits » n'a pas is-current (la licence est dans la liste)`);
+    }
     // La colonne « Outils gratuits » du pied : mêmes outils, mêmes noms (le libellé peut les prolonger).
     const debutColonne = html.search(/<h3\b[^>]*>\s*Outils gratuits\s*<\/h3>/i);
     const finColonne = debutColonne < 0 ? -1 : html.indexOf('</ul>', debutColonne);
@@ -2115,6 +2169,8 @@ for (const url of urls) {
     else {
       const colonne = html.slice(debutColonne, finColonne);
       const liens = [...colonne.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
+      // Au-delà de sept liens, seulement les plus utilisés et « Tous les outils » (CLAUDE.md, § 9.il).
+      if (liens.length > 7) fail(`outils : la colonne « Outils gratuits » du pied a ${liens.length} liens, sept au plus (les plus utilisés et « Tous les outils »)`);
       if (!liens.some((m) => /\bhref="\/outils"/.test(m[1]))) fail(`outils : la colonne « Outils gratuits » du pied ne mène pas à /outils`);
       for (const [, attrs, interieur] of liens) {
         const href = attrs.match(/\bhref="([^"]*)"/)?.[1];
@@ -2124,7 +2180,7 @@ for (const url of urls) {
         else if (!libelle.startsWith(titreDeLaPage.get(href))) fail(`outils : le pied libelle ${href} « ${libelle} », /outils « ${titreDeLaPage.get(href)} » : le libellé du pied doit commencer par le titre de la page`);
       }
     }
-    if (errors.length === avant) console.log(`Outils : ${enLigne.length} en ligne, ${enPreparation} en préparation, mêmes adresses dans la page, le JSON-LD et le menu`);
+    if (errors.length === avant) console.log(`Outils : ${enLigne.length} en ligne, ${enPreparation} en préparation, mêmes adresses dans la page, le JSON-LD et le menu ; cotations ${MENU_COTATIONS ? '' : 'pas encore '}dans le menu (le ${MENU_COTATIONS_LE}, date du build ${DATE_DU_BUILD.date})`);
   }
 }
 /* Cotations : publication (MIGRATION.md § 9.ir ; plan 2 des cotations, tâche 2). Arrêt B : aucune
@@ -2200,6 +2256,12 @@ for (const url of urls) {
       if (indexees && (!attendu || lastmod !== attendu)) refus.push(`cotations : lastmod de /outils/cotations ${lastmod ?? 'absent'}, pages-lastmod.ts dit ${attendu ?? '(illisible)'}`);
       const app = ldDe(html).find((b) => b['@type'] === 'WebApplication');
       if (!app || app.dateModified !== attendu) refus.push(`cotations : dateModified du WebApplication de /outils/cotations ${app?.dateModified ?? 'absent'}, attendu ${attendu}`);
+      /* Plan 3, tâche 1 : un tarif que le tableau montre en vigueur depuis une date d'après COTATIONS_LAST_UPDATED_ISO
+         (`tarifsPlusRecentsQueLaPage`) : la page a changé sans le dire. Avertissement. */
+      const moteurDuMoyeu = JSON.parse(readFileSync(resolve(root, 'src/data/cotations/moteur.json'), 'utf8'));
+      for (const { depuis, codes } of attendu ? tarifsPlusRecentsQueLaPage(moteurDuMoyeu, attendu, DATE_DU_BUILD.date) : []) {
+        warn(`cotations : /outils/cotations montre le tarif de ${codes.join(', ')} en vigueur depuis le ${depuis}, après COTATIONS_LAST_UPDATED_ISO (${attendu}) : relever COTATIONS_LAST_UPDATED_ISO (src/lib/pages-lastmod.ts) et écrire le changement dans « Ce qui a changé » (CHANGEMENTS, src/data/cotations/moyeu.ts)`);
+      }
       if (app?.aggregateRating) refus.push('cotations : le WebApplication de /outils/cotations porte une note');
       refus.push(...refusDuRelecteur('/outils/cotations', ldDe(html)));
       const lienRelu = personneAttendue && `<a href="${relecteur(reluAttendu.nom).lien}" data-ph="cotations_relu_par">${reluAttendu.nom}</a>`;
@@ -2252,6 +2314,65 @@ for (const url of urls) {
     const pages = [...cheminsSitemap].filter((c) => c.startsWith('/outils/cotations')).length;
     const raison = ETAT_COTATIONS === 'apercu' ? 'aperçu (COTATIONS_APERCU=1, noindex, hors sitemap)' : indexees ? 'publiée (cas courants validés, date de publication atteinte)' : 'fermée';
     console.log(`Cotations : publication ${raison}, ${valides}/${courants} cas courants validés, ${pages} page(s) au sitemap${publiees ? '' : `, base absente du build (${marqueurs.length} marqueurs)`}`);
+  }
+}
+
+/* 4 unvicies. Les fils d'Ariane des outils (plan 3 des cotations, tâche 6 ; MIGRATION.md § 9.iy).
+   Décidé avant la première page /outils/… (CLAUDE.md, « Les outils gratuits ») : le fil des outils
+   existants devient Accueil › Outils gratuits › outil (› page) le `FIL_DES_OUTILS_LE` (20 décembre 2026),
+   date de la construction (`DATE_DU_BUILD`, lue dans le build, plus haut) passée à `filParLesOutils()`
+   (src/lib/fil-des-outils.ts).
+   Les pages : celles du sitemap dont l'adresse est celle d'un outil en ligne de /outils (relevées en
+   « 4 novodecies »), ou en dessous, hors /outils/cotations (qui a déjà ce fil). Le contrôle échoue si :
+     - un outil en ligne n'a aucune page au sitemap (le contrôle passerait à vide), ou aucune page n'est lue ;
+     - à partir de la date : une page n'a pas exactement un BreadcrumbList ; ses positions ne vont pas de 1
+       à n ; la position 2 n'est pas « Outils gratuits » → ${SITE}/outils ; le dernier maillon n'est pas la
+       page elle-même ; son fil à l'écran (s'il en a un) n'est pas Accueil (/) puis Outils gratuits
+       (/outils) en tête ;
+     - avant la date : un BreadcrumbList ou le fil à l'écran passe par /outils (le fil ne change pas avant
+       le jour dit) ; un BreadcrumbList n'a pas la page pour dernier maillon, ou plus d'un par page.
+   Les règles de § 9.in (Accueil = la canonique de l'accueil, aucune barre finale) sont vérifiées pour
+   toutes les pages au début du script. */
+{
+  const parLesOutils = filParLesOutils(DATE_DU_BUILD.date);
+  const outils = [...new Set(ADRESSES_DES_OUTILS)].filter((h) => h !== '/outils' && !h.startsWith('/outils/'));
+  const sousOutil = (chemin) => outils.some((h) => chemin === h || chemin.startsWith(`${h}/`));
+  const pages = [...cheminsSitemap].filter(sousOutil).sort();
+  const avant = errors.length;
+  for (const h of outils) if (!pages.some((c) => c === h || c.startsWith(`${h}/`))) fail(`fil des outils : l'outil ${h} n'a aucune page au sitemap`);
+  if (!pages.length) fail('fil des outils : aucune page d\'outil lue (les adresses des outils de /outils sont introuvables)');
+  const outilsUrl = `${SITE}${MAILLON_OUTILS.chemin}`;
+  for (const chemin of pages) {
+    const fichier = resolve(dist, chemin.replace(/^\//, ''), 'index.html');
+    if (!existsSync(fichier)) { fail(`fil des outils : ${chemin} n'est pas construite`); continue; }
+    const html = readFileSync(fichier, 'utf8');
+    const url = `${SITE}${chemin}`;
+    const fils = ldDe(html).filter((b) => b['@type'] === 'BreadcrumbList');
+    const nav = html.match(/<nav aria-label="Fil d(?:'|&#39;|&#x27;)Ariane"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    const liens = nav === undefined ? null : [...nav.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)].map(([, h, t]) => [h, texteDe(t)]);
+    if (fils.length > 1) fail(`fil des outils : ${chemin} a ${fils.length} BreadcrumbList, un seul attendu`);
+    const maillons = [...(fils[0]?.itemListElement ?? [])].sort((a, b) => a.position - b.position);
+    const cible = (m) => (typeof m?.item === 'string' ? m.item : m?.item?.['@id']);
+    if (fils.length && (maillons.some((m, i) => m.position !== i + 1) || cible(maillons.at(-1)) !== url)) {
+      fail(`fil des outils : ${chemin} : BreadcrumbList aux positions ${maillons.map((m) => m.position).join(', ')}, dernier maillon ${cible(maillons.at(-1))} (attendu : 1 à n, puis la page, ${url})`);
+    }
+    if (parLesOutils) {
+      if (fils.length !== 1) { fail(`fil des outils : ${chemin} sans BreadcrumbList à partir du ${FIL_DES_OUTILS_LE}`); continue; }
+      const deux = maillons[1];
+      if (maillons.length < 3 || deux.name !== MAILLON_OUTILS.nom || cible(deux) !== outilsUrl) {
+        fail(`fil des outils : ${chemin} : BreadcrumbList, position 2 « ${deux?.name} » → ${cible(deux)} ; attendu « ${MAILLON_OUTILS.nom} » → ${outilsUrl} à partir du ${FIL_DES_OUTILS_LE}`);
+      }
+      if (liens && (liens[0]?.[0] !== '/' || liens[1]?.[0] !== MAILLON_OUTILS.chemin || liens[1]?.[1] !== MAILLON_OUTILS.nom)) {
+        fail(`fil des outils : ${chemin} : fil à l'écran ${liens.map(([h, t]) => `« ${t} » (${h})`).join(' › ')} ; attendu Accueil (/) › ${MAILLON_OUTILS.nom} (${MAILLON_OUTILS.chemin}) en tête à partir du ${FIL_DES_OUTILS_LE}`);
+      }
+    } else {
+      if (maillons.some((m) => cible(m) === outilsUrl || m.name === MAILLON_OUTILS.nom)) fail(`fil des outils : ${chemin} : le BreadcrumbList passe par ${MAILLON_OUTILS.nom} avant le ${FIL_DES_OUTILS_LE}`);
+      if (liens?.some(([h]) => h === MAILLON_OUTILS.chemin)) fail(`fil des outils : ${chemin} : le fil à l'écran passe par ${MAILLON_OUTILS.chemin} avant le ${FIL_DES_OUTILS_LE}`);
+    }
+  }
+  if (errors.length === avant) {
+    const ecrans = pages.filter((c) => /<nav aria-label="Fil d(?:'|&#39;|&#x27;)Ariane"/.test(readFileSync(resolve(dist, c.replace(/^\//, ''), 'index.html'), 'utf8'))).length;
+    console.log(`Fils des outils : ${pages.length} pages de ${outils.length} outils (${ecrans} avec un fil à l'écran), ${parLesOutils ? `Accueil › ${MAILLON_OUTILS.nom} › outil (depuis le ${FIL_DES_OUTILS_LE})` : `fil d'avant (jusqu'au ${FIL_DES_OUTILS_LE} exclu)`}`);
   }
 }
 

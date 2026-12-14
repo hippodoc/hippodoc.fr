@@ -70,6 +70,7 @@ export const PREFIXES_RAPPEL: readonly string[] = [
   'verification-ik-distance', // comment se compte la distance des IK
   'verification-garde-regulee', // dispense d'avance de frais, pas de forfait de régulation
   'verification-coe-maternite', // prise en charge au titre de l'assurance maternité
+  'verification-epg-assurance', // examen du futur coparent : pris en charge à 100 % sur le risque maternité
   'verification-mph-deux-medecins-traitants', // l'ancien et le nouveau médecin traitant facturent chacun
   'verification-ccp-anonymat', // NIR anonyme si le patient le demande
   'verification-arrondi-demi-tarif', // l'arrondi du demi-tarif, à recouper avec le logiciel
@@ -87,6 +88,9 @@ export const PREFIXES_COCHE_UN_SEUL: readonly string[] = [
   'hors-champ-imt-et-mph',
   'hors-champ-te2-et-rqd',
   'hors-champ-vl-et-vsp',
+  'hors-champ-rdv-un-seul-', // rendez-vous prévention : un seul complément, ou l'autre acte
+  'hors-champ-rdv-age-tranche', // l'âge et la tranche d'âge du rendez-vous ne vont pas ensemble
+  'hors-champ-rdv-tranche-a-preciser', // rendez-vous et un autre acte : précise la tranche d'âge
   'hors-champ-sans-patient-sans-acte', // coche la téléexpertise donnée ou la demande
   'hors-champ-samedi-', // samedi matin le soir, samedi après-midi avant 8 h : choisis l'autre tranche
   // ECG et un second acte à décrire (« précise l'acte ») ; pas `hors-champ-ecg-`, qui vise aussi des cas
@@ -99,7 +103,9 @@ export const PREFIXES_COCHE_UN_SEUL: readonly string[] = [
 
 /**
  * « Ne pas ajouter » : trois codes au plus (conception, § 6), ceux qu'on ajouterait de bonne foi : les actes
- * d'abord (une consultation, un acte fait), puis majorations et indemnités, chacun dans l'ordre du moteur.
+ * d'abord (une consultation, un acte fait), puis majorations et indemnités, chacun dans l'ordre du moteur ; parmi
+ * celles-ci, un code « dû dans aucune lecture » passe après ceux qu'une lecture facture (plan 3, tâche 1 : la MHP
+ * que la MN exclut ne passe plus devant la MN de nuit, « Non ajoutée : voir « À vérifier » »).
  */
 export const NE_PAS_AJOUTER_MAX = 3;
 
@@ -227,6 +233,10 @@ function lignesAffichees(base: BaseAffichee, lignesDuMoteur: Ligne[]): LigneAffi
   return tete.flatMap((l) => [l, ...affichees.filter((x) => x.rattacheeA === l.code)]);
 }
 
+/** Les codes de la cotation pour la barre du téléphone, avec leur quantité comme sur la ligne : « VG + MD + IK × 10 ». */
+export const codesDeLaBarre = (a: Pick<Affichage, 'lignes'>): string =>
+  a.lignes.map((l) => (l.quantite === undefined ? l.code : `${l.code} × ${l.quantite}`)).join(' + ');
+
 const NOMBRES = ['', '', 'Deux', 'Trois', 'Quatre', 'Cinq'];
 const noms = (a: Affichage) => a.lignes.map((l) => l.nomAccessible).join(' plus ');
 
@@ -238,10 +248,17 @@ const AUCUNE_COTATION = "Aucune cotation de l'outil ne correspond à ces répons
 const AUCUNE_LIGNE = 'Aucun code ne reste sur la ligne : voir « Ne pas ajouter ».';
 const sansTarif = (code: string) => `${code} n'a pas de tarif en vigueur à la date de l'acte.`;
 
-/** Les actes d'abord, puis le reste ; l'ordre du moteur dans chaque groupe (tri stable). */
-function actesDAbord<T extends { code: string }>(base: BaseAffichee, liste: T[]): T[] {
+/** Le début de la raison d'un code qu'aucune lecture ne facture (« Due dans aucune lecture : la MN l'exclut »). */
+const DUE_DANS_AUCUNE = /^Due dans aucune lecture/;
+
+/**
+ * Les actes d'abord, puis le reste, les codes « dus dans aucune lecture » en dernier ; l'ordre du moteur dans
+ * chaque groupe (tri stable).
+ */
+function actesDAbord<T extends { code: string; raison: string }>(base: BaseAffichee, liste: T[]): T[] {
   const estActe = (c: string) => base.codes.find((x) => x.code === c)?.nature === 'acte';
-  return [...liste.filter((n) => estActe(n.code)), ...liste.filter((n) => !estActe(n.code))];
+  const autres = liste.filter((n) => !estActe(n.code));
+  return [...liste.filter((n) => estActe(n.code)), ...autres.filter((n) => !DUE_DANS_AUCUNE.test(n.raison)), ...autres.filter((n) => DUE_DANS_AUCUNE.test(n.raison))];
 }
 
 /** Le résultat du moteur, prêt à afficher. Ne jette pas : tout résultat du moteur a un état et une phrase. */

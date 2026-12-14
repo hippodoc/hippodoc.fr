@@ -2,7 +2,7 @@
 title: "Réussir son remplacement : avant, pendant, après"
 description: "Avant le premier patient, pendant les consultations, après le remplacement : la checklist pour réussir ton rempla, jusqu'à la facture de rétrocession."
 pubDate: "2025-10-06"
-updatedDate: "2026-09-25"
+updatedDate: "2026-12-14"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Fiche Pratique"
@@ -54,7 +54,7 @@ relatedArticles:
 💡 **Astuce pro** : Consulte rapidement le dossier médical du patient AVANT son entrée pour être parfaitement informé(e).\
 ✅ **💊 Gestion administrative simplifiée** : Prépare ton tampon personnel à l'avance pour gagner du temps.\
 ✅ **🔄 Continuité irréprochable des soins** : Respecte scrupuleusement les habitudes du cabinet et note minutieusement toute modification dans les dossiers médicaux.\
-✅ **🧾 Facturation efficace** : Assure-toi de bien connaître les cotations et tarifs habituels pour éviter tout malentendu. Et facture avec **ta propre carte CPS**, jamais celle du remplacé — [le détail dans la checklist du jour J](/blog/checklist-premier-jour-remplacement).\
+✅ **🧾 Facturation efficace** : Assure-toi de bien connaître les cotations et tarifs habituels pour éviter tout malentendu. Et facture avec **ta propre carte CPS**, jamais celle du remplacé — [le détail dans la checklist du jour J](/blog/checklist-premier-jour-remplacement). Pour un acte que tu ne sais pas coter, [l'outil de cotations de médecine générale](/outils/cotations) te donne la cotation, le texte qui la fonde et ce qu'il ne faut pas ajouter.\
 ✅ **📞 Contacts indispensables** : Garde à portée de main les numéros de téléphone du médecin titulaire ou d'un confrère pour une assistance rapide en cas de doute.\
 ✅ **💪 [Aie confiance en toi](/blog/syndrome-imposteur-5-astuces) !** : Reste calme, prends ton temps, et n'hésite jamais à demander conseil si besoin.
 

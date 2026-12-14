@@ -267,35 +267,6 @@
       ]
     },
     {
-      "id": "zoneMontagne",
-      "libelle": "Ton cabinet et le domicile du patient sont-ils en zone de montagne (loi Montagne) ?",
-      "type": "choix",
-      "options": [
-        {
-          "valeur": "aucun",
-          "libelle": "ni l’un ni l’autre"
-        },
-        {
-          "valeur": "un-seul",
-          "libelle": "un seul des deux"
-        },
-        {
-          "valeur": "les-deux",
-          "libelle": "les deux"
-        }
-      ],
-      "defaut": "aucun",
-      "aide": "Toute la Corse en relève depuis le 1er janvier 2026.",
-      "sources": [
-        "ameli-ngap-p-29-art-14-2-5",
-        "jo-decision-uncam-2024-10-29-art-8-ii",
-        "jo-convention-2024-06-04-p-128-art-80-3",
-        "ameli-ngap-p-19-art-13-c",
-        "ameli-ngap-p-19-art-13-c-1",
-        "ameli-ngap-p-21-art-13-c-4"
-      ]
-    },
-    {
       "id": "appel19h7h",
       "libelle": "La demande t'est parvenue entre 19 h et 7 h ?",
       "type": "oui-non",
@@ -514,10 +485,139 @@
         {
           "valeur": "teleexpertise-demandee",
           "libelle": "Demande de téléexpertise à un médecin ou à une sage-femme"
+        },
+        {
+          "valeur": "epg",
+          "libelle": "Examen médical du futur coparent (au cabinet)"
+        },
+        {
+          "valeur": "rdv",
+          "libelle": "Rendez-vous prévention (Mon bilan prévention)"
+        },
+        {
+          "valeur": "avis-consultant",
+          "libelle": "Avis ponctuel de consultant, à la demande explicite de son médecin traitant"
+        },
+        {
+          "valeur": "cso",
+          "libelle": "Suivi de l'obésité de l'enfant (3 à 12 ans), comme médecin traitant"
+        },
+        {
+          "valeur": "cse",
+          "libelle": "Consultation annuelle de suivi d'un enfant autiste"
+        },
+        {
+          "valeur": "ase",
+          "libelle": "Bilan de santé à l'entrée d'un mineur dans la protection de l'enfance"
+        },
+        {
+          "valeur": "cte",
+          "libelle": "Repérage d'un trouble du neuro-développement ou de la relation précoce parents-enfant"
         }
       ],
       "defaut": [],
       "sources": []
+    },
+    {
+      "id": "rdvTranche",
+      "libelle": "Âge du patient pour le rendez-vous prévention",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "18-25",
+          "libelle": "de 18 à 25 ans"
+        },
+        {
+          "valeur": "45-50",
+          "libelle": "de 45 à 50 ans"
+        },
+        {
+          "valeur": "60-65",
+          "libelle": "de 60 à 65 ans"
+        },
+        {
+          "valeur": "70-75",
+          "libelle": "de 70 à 75 ans"
+        },
+        {
+          "valeur": "autre",
+          "libelle": "un autre âge"
+        }
+      ],
+      "defaut": "a-preciser",
+      "aide": "Les tranches d'âge de l'arrêté, bornes incluses.",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-2",
+        "jo-arrete-2026-07-28-rdv-prevention-art-3"
+      ]
+    },
+    {
+      "id": "rdvConsultation",
+      "libelle": "Un besoin repéré pendant l'entretien t'a fait faire aussi une consultation ?",
+      "type": "oui-non",
+      "defaut": false,
+      "aide": "L'arrêté permet d'ajouter au rendez-vous une seule consultation, un frottis ou un électrocardiogramme, quand un besoin est repéré pendant l'entretien.",
+      "sources": [
+        "jo-arrete-2024-05-28-rdv-prevention-art-5",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-tableau-medecins",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-tableau-medecins",
+        "jo-arrete-2024-05-28-rdv-prevention-art-5-un-seul",
+        "jo-arrete-2026-07-28-rdv-prevention-art-6-un-seul"
+      ]
+    },
+    {
+      "id": "enfant3a12",
+      "libelle": "L'enfant a-t-il de 3 à 12 ans inclus ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "oui",
+          "libelle": "oui, de 3 à 12 ans inclus"
+        },
+        {
+          "valeur": "non",
+          "libelle": "non"
+        }
+      ],
+      "defaut": "a-preciser",
+      "aide": "La CSO « est réservée aux enfants de 3 à 12 ans inclus et en risque avéré d’obésité sur la base du suivi de la courbe de corpulence ».",
+      "sources": [
+        "ameli-ngap-p-55-art-15-8-cso"
+      ]
+    },
+    {
+      "id": "avisDemandeMt",
+      "libelle": "Son médecin traitant t'a demandé explicitement cet avis, et tu lui adresses tes conclusions écrites ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "a-preciser",
+          "libelle": "à préciser"
+        },
+        {
+          "valeur": "oui",
+          "libelle": "oui"
+        },
+        {
+          "valeur": "non",
+          "libelle": "non"
+        }
+      ],
+      "defaut": "a-preciser",
+      "aide": "L'avis ponctuel de consultant est donné « à la demande explicite du médecin traitant », qui reçoit « ses conclusions et propositions thérapeutiques ».",
+      "sources": [
+        "ameli-ngap-p-78-art-18-b-principe",
+        "ameli-ngap-p-78-art-18-b-conclusions"
+      ]
     },
     {
       "id": "frottisDepistage",
@@ -872,6 +972,35 @@
       ]
     },
     {
+      "id": "zoneMontagne",
+      "libelle": "Ton cabinet et le domicile du patient sont-ils en zone de montagne (loi Montagne) ?",
+      "type": "choix",
+      "options": [
+        {
+          "valeur": "aucun",
+          "libelle": "ni l’un ni l’autre"
+        },
+        {
+          "valeur": "un-seul",
+          "libelle": "un seul des deux"
+        },
+        {
+          "valeur": "les-deux",
+          "libelle": "les deux"
+        }
+      ],
+      "defaut": "aucun",
+      "aide": "Toute la Corse en relève depuis le 1er janvier 2026.",
+      "sources": [
+        "ameli-ngap-p-29-art-14-2-5",
+        "jo-decision-uncam-2024-10-29-art-8-ii",
+        "jo-convention-2024-06-04-p-128-art-80-3",
+        "ameli-ngap-p-19-art-13-c",
+        "ameli-ngap-p-19-art-13-c-1",
+        "ameli-ngap-p-21-art-13-c-4"
+      ]
+    },
+    {
       "id": "vlContexte",
       "libelle": "Pour quelle raison ?",
       "type": "choix",
@@ -981,10 +1110,11 @@
       "min": 0,
       "max": 300,
       "defaut": 0,
-      "aide": "En kilomètres entiers, arrondis à l'unité inférieure. Remplaçant : depuis le cabinet du médecin que tu remplaces, ou depuis ton propre domicile professionnel : le texte se lit des deux façons ; compte depuis le plus proche des deux.",
+      "aide": "En kilomètres entiers, arrondis à l'unité inférieure. Remplaçant : depuis le cabinet du médecin que tu remplaces, ou depuis ton propre domicile professionnel : le texte se lit des deux façons ; compte depuis le plus proche des deux. À pied ou à ski, les kilomètres se comptent de même, mais « le code à facturer est IKS » : l'outil ne le cote pas, et sa ligne d'IK ne vaut alors pas pour toi.",
       "sources": [
         "ameli-ngap-p-19-art-13-c-1",
-        "jo-convention-2024-06-04-p-9-art-10-4"
+        "jo-convention-2024-06-04-p-9-art-10-4",
+        "ameli-ngap-p-19-art-13-c"
       ]
     },
     {

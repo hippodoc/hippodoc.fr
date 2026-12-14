@@ -44,6 +44,9 @@ test('signalDuJour : « du lundi au vendredi » un dimanche, un samedi ou un jou
   assert.match(signalDuJour('2026-03-07', 'ouvre')?.texte ?? '', /samedi/);
   assert.equal(signalDuJour('2026-03-08', 'ouvre')?.code, 'jour-ouvre');
   assert.equal(signalDuJour('2026-03-04', 'samedi-aprem')?.code, 'pas-un-samedi');
+  // Plan 3, tâche 1 : un jour férié en semaine n'est pas un samedi (le 14 juillet 2026, un mardi ; le 25 décembre 2026, un vendredi).
+  assert.equal(signalDuJour('2026-07-14', 'samedi-matin')?.code, 'pas-un-samedi');
+  assert.equal(signalDuJour('2026-12-25', 'samedi-aprem')?.code, 'pas-un-samedi');
   assert.equal(signalDuJour('2026-03-09', 'ouvre'), null);
   assert.equal(signalDuJour('2026-03-08', 'dimanche-ferie'), null);
   assert.equal(signalDuJour('2026-03-07', 'samedi-matin'), null);

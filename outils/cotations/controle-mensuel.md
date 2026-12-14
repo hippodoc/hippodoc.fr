@@ -158,6 +158,30 @@ rien de nouveau au Journal officiel : sinon un mois calme ferait avancer la date
 d'une nouveauté que la base n'applique pas encore. Le compte rendu rappelle ce qui reste en attente.
 Seule l'entrée qui accompagne la résolution (§ 5, point 7) repasse à `true`.
 
+## 3 ter. La page des tarifs : chaque code a son verdict
+
+`controle-sources.mjs` vérifie aussi la couverture (`couverture.md`, plan 3, tâche 2) : la liste des codes de la
+page des tarifs d'ameli (`couverture-codes.json`) doit être tirée du PDF rangé au registre (`ameli-tarifs-mg`,
+même empreinte), et chaque code de la liste doit avoir son verdict (« dans la base », « à ajouter », « hors
+champ ») ; un code « dans la base » doit y être. ameli refuse les téléchargements automatiques : la page se relit
+quand le propriétaire en fournit une nouvelle version (d'habitude avec la NGAP, § 5), et au moins une fois par
+trimestre, lui demander la page du jour pour la comparer à celle du registre.
+
+Quand une nouvelle page des tarifs arrive :
+
+1. la ranger au registre (`sources/documents/`, empreinte, version imprimée), comme au § 5 ;
+2. `node outils/cotations/couverture-codes.mjs` (il faut `pdftotext`, de poppler) : la liste est réécrite ; son
+   diff montre les codes apparus ou disparus ;
+3. `node outils/cotations/controle-sources.mjs` : chaque code nouveau sans verdict sort en écart
+   (« couverture.md : le code … de la page des tarifs n'a pas de verdict ») ;
+4. **ne rien trancher seul** : inscrire au journal, entrée à `"baseAJour": false`, chaque code nouveau (« codes
+   nouveaux sur la page des tarifs du … : … ; verdict à donner ») et le dire dans le compte rendu au
+   propriétaire ; le verdict se donne ensuite d'après le texte (NGAP, Journal officiel), avec la phrase qui le
+   dit, et un code « à ajouter » suit la chaîne habituelle (relevé, fiche, cas, `couverture.md`).
+
+Un code qui disparaît de la page sort aussi en écart (« … n'est pas un code de la page des tarifs ») : sa ligne
+de `couverture.md` se retire, et s'il est dans la base, son tarif se relit (une fin, `jusquAu`).
+
 ## 4. Rien de nouveau
 
 0. **La branche** : partir de `main` à jour. Si une pull request « Cotations : contrôle du … » est encore
@@ -205,6 +229,12 @@ Quand les documents arrivent :
 
 1. le registre (`sources/index.json` : version, empreinte, `present`), les relevés (`releves/`,
    `consigne-releve.md`), les fiches (`fiches/`, `consigne-fiches.md`) ;
+1 bis. **une nouvelle NGAP : les codes qui ne sont pas sur la page des tarifs** (à la main ; aucun essai ne le
+   garde, `couverture.md`, « La NGAP au-delà de la page des tarifs ») : parcourir l'annexe 2 (lettres clés et codes
+   prestations, p. 226 et suivantes) et le sommaire des articles modifiés par la décision de l'UNCAM ; pour chaque
+   code qui n'est ni dans `couverture-codes.json` ni dans la base, chercher dans le texte qui peut le coter ; un code
+   qu'un généraliste cote s'écrit dans la section « La NGAP au-delà de la page des tarifs » de `couverture.md`, avec
+   la phrase qui le dit et sa page, et se signale au propriétaire (à ajouter, ou hors champ, avec la raison) ;
 2. `node outils/cotations/assembler.mjs` ;
 3. `node outils/cotations/cas-chemin.mjs`, puis **lire le diff de `cas-chemin/`** : un cas de chemin fige
    la sortie du moteur ; le régénérer sans le lire, c'est accepter un défaut ;

@@ -45,6 +45,7 @@ import { APP_URL, CALENDLY_URL, SITE_URL } from '@/lib/site';
 import { getDeclarationParams } from '@/lib/declarationParams';
 import { getMicroBncCeiling, getPlafondEpargneRetraite } from '@/lib/baremes-ir';
 import { SIMULATEUR_LAST_UPDATED_ISO } from '@/lib/pages-lastmod';
+import { elementsDuFil } from '@/lib/fil-des-outils';
 
 const title = 'Simulateur revenus médecin gratuit | Hippodoc';
 const description =
@@ -162,10 +163,11 @@ const faqSchema = {
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
-    { '@type': 'ListItem', position: 2, name: 'Simulateur', item: `${SITE_URL}${path}` },
-  ],
+  /* Accueil › Outils gratuits › Simulateur à partir du 20 décembre 2026 (src/lib/fil-des-outils.ts). */
+  itemListElement: elementsDuFil([
+    { name: 'Accueil', item: SITE_URL },
+    { name: 'Simulateur', item: `${SITE_URL}${path}` },
+  ], SITE_URL),
 };
 
 const jsonLd = [webAppSchema, faqSchema, breadcrumbSchema];

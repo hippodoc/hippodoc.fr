@@ -198,6 +198,12 @@ html:has(.da-fond):has(.gd-rech-liste :focus) { scroll-padding-top: 134px; }
 .gd .gd-ariane a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
 .gd .gd-ariane a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .gd .gd-ariane .ici { font-weight: var(--tb); color: var(--ink); }
+/* Le fil des outils (à partir du 20 décembre 2026, MIGRATION.md § 9.iy, tâche 6) : un maillon de plus,
+   qui passe plus souvent à la ligne. Comme `.li-fil` de la licence, la cible de 44 px des liens déborde
+   de leur ligne (marge négative) : les lignes du fil ont toutes la même hauteur ; le remplissage de la
+   liste rend à la première ligne ses 44 px, et la place avant le titre ne change pas. */
+.gd .gd-ariane-outils ol { padding-block: 10px; }
+.gd .gd-ariane-outils a { margin-block: -10px; }
 .gd.gd-fille .gd-tete { padding-bottom: 128px; }
 .gd.gd-fille .gd-tete h1 { margin: 0; max-width: 18em; }
 .gd.gd-fille .gd-signe { margin: 16px 0 0; }

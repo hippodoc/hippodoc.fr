@@ -2,7 +2,7 @@
 title: "PDSA : exonération d'impôt des gardes régulées"
 description: "Astreinte et majorations régulées exonérées d'impôt jusqu'à 60 jours, remplaçants compris, mais pas de cotisations : ce qui l'est et comment le déclarer."
 pubDate: "2026-01-28"
-updatedDate: "2026-11-15"
+updatedDate: "2026-12-14"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Fiche Fiscalité"
@@ -79,6 +79,8 @@ Uniquement les **rémunérations spécifiques PDSA** :
 **Exemples simples :**\
 → G + CRD → seul CRD peut être exonéré, pas le G\
 → G + F → rien n'est exonéré au titre de la PDSA
+
+Pour coter l'acte de garde lui-même, majoration CR ou VR comprise, [l'outil de cotations de médecine générale](/outils/cotations) te donne la ligne, le texte qui la fonde et ce qu'il ne faut pas ajouter.
 
 ## 4️⃣ Les conditions
 

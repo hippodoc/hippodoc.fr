@@ -2,7 +2,7 @@
 title: "15 outils numériques du médecin généraliste"
 description: "Ordonnances, antibiothérapie, interactions, pédiatrie, grossesse, télé-expertise : la sélection d'outils préférée chez Hippodoc, gratuits et payants signalés."
 pubDate: "2025-10-06"
-updatedDate: "2026-09-25"
+updatedDate: "2026-12-14"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Fiche Pratique"
@@ -101,7 +101,7 @@ Aucun partenariat ni lien commercial avec les outils mentionnés ci-dessus. Les 
 
 🔥 **Liste non exhaustive !** Quels outils numériques utilises-tu quotidiennement ? N'hésite pas à explorer ces ressources pour améliorer ta pratique au quotidien ! 💙
 
-Pour la gestion de ton activité (cotisations, impôts, licence de remplacement), retrouve [les outils gratuits d’Hippodoc](/outils).
+Pour la gestion de ton activité (cotisations, impôts, licence de remplacement), retrouve [les outils gratuits d’Hippodoc](/outils). Pour coter une consultation, [l'outil de cotations de médecine générale](/outils/cotations) te donne la cotation, le texte qui la fonde et ce qu'il ne faut pas ajouter.
 
 ## 📚 Sources (vérifiées au 25 septembre 2026)
 

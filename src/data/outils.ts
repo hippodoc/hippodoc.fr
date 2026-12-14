@@ -154,7 +154,7 @@ export const OUTILS: Outil[] = [
     etat: ETAT_COTATIONS,
     profils: ['remplacant', 'installe'],
     requete: 'cotation médecine générale',
-    articlesVoisins: [],
+    articlesVoisins: ['pdsa-exoneration-gardes-regulees', 'maitrise-ton-logiciel-metier-en-30-min', 'checklist-ultime-medecin-remplacant'],
     ...(COTATIONS_EN_LIGNE ? cotationsEnLigne() : {}),
   },
   {

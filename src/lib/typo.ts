@@ -47,3 +47,17 @@ export const nouerNombres = (html: string) =>
 /** Un titre est du texte, pas du HTML : il est échappé avant d'être noué. */
 export const echapper = (texte: string) =>
   texte.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/**
+ * Cotations (plan 3, tâche 1) : un nombre et son unité ne se coupent pas (« 6 h », « 23 h 40 », « 48 heures »,
+ * « 81 ans », « 3 cm », « 53,00 € », « 1er janvier »), ni l'unité et la ponctuation qui la suit (« 6 h ? »).
+ * Chacun tient dans un <span class="nb"> (blanc insécable par la feuille), sans changer un caractère ; les
+ * balises sont laissées telles quelles. À appliquer à du texte échappé, avant `nouer`.
+ */
+const UNITES =
+  /(?<![\p{L}\p{N}])(?:\d+-\d+(?: ans)?|(?:\d+(?:,\d+)?|1er) (?:h(?: \d{2}(?![\p{L}\p{N}]))?|heures?|ans?|jours?|mois|semaines?|minutes?|min|km|cm|lignes|paquets|%|€|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre))(?![\p{L}\p{N}])(?: [?!:;»](?=\s|$))?/gu;
+export const nouerUnites = (html: string) =>
+  html
+    .split(/(<[^>]+>)/)
+    .map((morceau) => (morceau.startsWith('<') ? morceau : morceau.replace(UNITES, '<span class="nb">$&</span>')))
+    .join('');

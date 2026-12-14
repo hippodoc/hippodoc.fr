@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  anneeDesDonnees, dateCommune, journalDesChangements, lignesDuTableau, refusDuMoyeu, relecture, tarifsAffiches,
+  anneeDesDonnees, dateCommune, journalDesChangements, lignesDuTableau, refusDuMoyeu, relecture, tarifsAffiches, tarifsPlusRecentsQueLaPage,
 } from '../moyeu.ts';
 import { CHANGEMENTS, FAQ_MOYEU, TABLEAU, TEXTES, typographier } from '../../../data/cotations/moyeu.ts';
 import type { Code } from '../types.ts';
@@ -92,12 +92,12 @@ test('tarifsAffiches : un tarif commun, deux tarifs, le secteur 1 seul, aucun, u
 test('lignesDuTableau et dateCommune : la base réelle, la date d’effet commune', () => {
   const groupes = lignesDuTableau(MOTEUR, TABLEAU, '2026-12-13');
   const lignes = groupes.flatMap((g) => g.lignes);
-  assert.equal(lignes.length, 81);
+  assert.equal(lignes.length, 89);
   const g = lignes.find((l) => l.code === 'G')!;
   assert.equal(g.libelle, 'consultation au cabinet du médecin généraliste');
   assert.equal(g.ancre, 'code-g');
   assert.deepEqual(g.tarifs.lignes, [{ montant: 30, depuis: '2026-01-01' }]);
-  assert.equal(new Set(lignes.map((l) => l.ancre)).size, 81, 'une ancre par ligne');
+  assert.equal(new Set(lignes.map((l) => l.ancre)).size, 89, 'une ancre par ligne');
   assert.equal(dateCommune(lignes), '2026-01-01');
   assert.equal(lignes.find((l) => l.code === 'IK')!.unite, 'le km');
 });
@@ -127,4 +127,20 @@ test('relecture : seulement avec un nom et tous les cas courants validés', () =
 test('anneeDesDonnees : l’année de la vérification', () => {
   assert.equal(anneeDesDonnees('2026-12-13'), '2026');
   assert.equal(anneeDesDonnees(MOTEUR.verifieLe), MOTEUR.verifieLe.slice(0, 4));
+});
+
+test('plan 3 : les tarifs affichés plus récents que COTATIONS_LAST_UPDATED_ISO, une entrée par date (l’avertissement de verify-site)', () => {
+  const base = { codes: [
+    code({ code: 'G', tarifs: [tarif('tous', 30, '2026-01-01', { jusquAu: '2027-01-01' }), tarif('tous', 31, '2027-01-01')] }),
+    code({ code: 'VG', tarifs: [tarif('tous', 30, '2026-01-01', { jusquAu: '2027-01-01' }), tarif('tous', 31, '2027-01-01')] }),
+    code({ code: 'MOP', tarifs: [tarif('s1', 5, '2026-01-01'), tarif('s1', 6, '2027-03-01', { statut: 'prevue' })] }),
+  ] };
+  // Le jour de la construction, avant le changement : rien (le tarif de 2027 est « suivant », pas affiché comme en vigueur).
+  assert.deepEqual(tarifsPlusRecentsQueLaPage(base, '2026-12-13', '2026-12-20'), []);
+  // Après : G et VG à 31 € depuis le 1er janvier 2027, la page datée d'avant ; la valeur prévue ne s'affiche jamais en vigueur.
+  assert.deepEqual(tarifsPlusRecentsQueLaPage(base, '2026-12-13', '2027-04-01'), [{ depuis: '2027-01-01', codes: ['G', 'VG'] }]);
+  // La page relevée au 1er janvier 2027 : rien.
+  assert.deepEqual(tarifsPlusRecentsQueLaPage(base, '2027-01-01', '2027-04-01'), []);
+  // La vraie base, au jour de COTATIONS_LAST_UPDATED_ISO : rien.
+  assert.deepEqual(tarifsPlusRecentsQueLaPage(MOTEUR, '2026-12-13', '2026-12-13'), []);
 });

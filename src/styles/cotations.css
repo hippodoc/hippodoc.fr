@@ -43,20 +43,52 @@
 .co-page .co-sable { background: var(--sand); }
 
 /* Le tableau des codes : une feuille blanche par groupe. */
-/* Les groupes, en pastilles sous le chapô : le tableau fait plus de 10 000 px au téléphone. */
+/* Les groupes, en pastilles sous le chapô : chacune ouvre son pli et y mène. */
 .co-sauts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .co-sauts a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--r-pill); background: var(--paper); box-shadow: var(--clay-sm); font-size: 0.9375rem; font-weight: var(--tb); color: var(--ink); text-decoration: none; }
 .co-sauts a:hover { background: var(--sky-soft); }
-/* Hors de l'écran, un groupe n'est ni mis en page ni peint (`content-visibility`) : le tableau entier se
-   remettait en page à l'hydratation de l'îlot (Lighthouse, téléphone : 300 ms de blocage, note de 92). Il
-   reste dans le HTML, trouvable dans la page et lu par les lecteurs d'écran ; sa hauteur, estimée d'abord,
-   est retenue après son premier affichage (`auto`). Une adresse à ancre (`#code-deqp003`, `#groupe-…`)
-   rend tout : avec des hauteurs estimées, le navigateur posait la ligne visée 3 000 px trop haut. */
-.co-groupe { content-visibility: auto; contain-intrinsic-size: auto 2400px; }
+/* Hors de l'écran, le tableau d'un groupe n'est ni mis en page ni peint (`content-visibility`) : le tableau
+   entier se remettait en page à l'hydratation de l'îlot (Lighthouse, téléphone : 300 ms de blocage, note de
+   92). Il reste dans le HTML, trouvable dans la page et lu par les lecteurs d'écran ; sa hauteur, estimée
+   d'abord, est retenue après son premier affichage (`auto`). Une adresse à ancre (`#code-deqp003`,
+   `#groupe-…`) rend tout : avec des hauteurs estimées, le navigateur posait la ligne visée 3 000 px trop haut.
+   Plié (téléphone), un groupe est estimé à la hauteur de son titre (60 px) ; montré ouvert (à partir de 640 px), à
+   2 400 px, comme avant le pli. Sur le contenu du pli seul, la règle laissait le tableau plié se mettre en forme à
+   la première mesure de la page (Lighthouse, téléphone : 100 ms de blocage de plus, note de 94). */
+.co-groupe { content-visibility: auto; contain-intrinsic-size: auto 104px; }
+@media (min-width: 640px) { .co-groupe { contain-intrinsic-size: auto 2400px; } }
 .co-page:has(:target) .co-groupe { content-visibility: visible; }
-@media print { .co-groupe { content-visibility: visible; } }
-.co-groupe + .co-groupe { margin-top: 40px; }
-.co-groupe > h3 { margin-bottom: 14px; }
+/* Un pli par groupe (plan 3, tâche 1 ; le tableau faisait environ 10 000 px au téléphone). Le titre du groupe est un
+   titre, devant le pli ; au téléphone, le pli fermé est une fiche blanche « Les N codes » et le signe « + », qui tourne
+   à l'ouverture (pas de jaune, CLAUDE.md « Les cotations »). Une ancre vers une ligne ou un groupe ouvre le pli sans
+   script. */
+.co-groupe + .co-groupe { margin-top: 28px; }
+.co-pli { margin-top: 12px; }
+.co-pli > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 8px 8px 8px 16px; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--clay-sm); font-size: 1rem; font-weight: var(--tb); color: var(--ink); cursor: pointer; list-style: none; }
+.co-pli > summary::-webkit-details-marker { display: none; }
+.co-pli > summary > svg { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: var(--sky); color: var(--ink); transition: rotate 0.2s var(--ease); }
+.co-pli[open] > summary > svg { rotate: 45deg; }
+.co-pli > summary:hover { background: var(--sky-soft); }
+.co-pli > summary:focus-visible { outline-offset: -3px; }
+.co-groupe-corps { padding-top: 12px; scroll-margin-top: 140px; }
+@media (prefers-reduced-motion: reduce) { .co-pli > summary > svg { transition: none; } }
+/* À partir de 640 px, le contenu se montre sans que le pli s'ouvre (`::details-content`, Chromium 131, Safari
+   18.4, Firefox 143), et le `<summary>` disparaît (ni arrêt de tabulation mort, ni pli annoncé fermé) : le tableau
+   suit le titre comme avant. Un navigateur sans `::details-content` garde le `<summary>`, qui ouvre le pli. */
+@supports selector(::details-content) {
+  @media (min-width: 640px) {
+    .co-pli { margin-top: 0; }
+    .co-pli::details-content { content-visibility: visible; display: block; }
+    .co-pli > summary { display: none; }
+    .co-groupe-corps { padding-top: 14px; scroll-margin-top: 110px; }
+    .co-groupe + .co-groupe { margin-top: 40px; }
+  }
+}
+@media print {
+  .co-pli::details-content { content-visibility: visible; display: block; }
+  .co-pli > summary { display: none; }
+  .co-groupe { content-visibility: visible; }
+}
 /* `table-layout: fixed` : les colonnes ont leur largeur écrite, le navigateur ne mesure pas chaque cellule
    (la mise en page des quatre tableaux coûtait plus de 100 ms de blocage à l'hydratation de l'îlot). */
 .co-table { width: 100%; table-layout: fixed; border-collapse: collapse; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--clay-sm); font-size: 0.9375rem; line-height: 1.45; color: var(--ink); }
@@ -254,9 +286,55 @@
 .co-ile { position: relative; font-size: 1rem; line-height: 1.5; color: var(--ink); }
 .co :where(p, ul, ol, blockquote) { margin: 0; }
 .co :where(ul, ol) { padding: 0; list-style: none; }
+/* Un nombre et son unité, un mot et le « ? » qui le suit (`TexteNoue`, plan 3, tâche 1) : sur une ligne. */
+.co :is(.nb, .num) { white-space: nowrap; }
 .co-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .co-grille { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .co-questions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+
+/* La recherche rapide (plan 3, tâche 4) : en tête de l'assistant du moyeu, au-dessus des situations. Un champ de
+   48 px ; la liste se déroule dans le flux sous lui (un appui du médecin l'ouvre : aucun décalage subi). Sans script,
+   rien ne se montre. Pas de jaune. */
+.co-rapide { margin-bottom: 12px; }
+.co-rapide-champ { box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid rgba(20, 37, 79, 0.22); border-radius: var(--r-sm); background: var(--paper); box-shadow: var(--clay-sm); font: inherit; font-size: 1rem; color: var(--ink); }
+.co-rapide-champ::placeholder { color: var(--ink-3); opacity: 1; }
+.co-rapide-champ:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.co .co-rapide-liste { margin-top: 8px; overflow: hidden; border-radius: var(--r-sm); background: var(--paper); box-shadow: var(--clay-sm); }
+.co-rapide-liste[hidden] { display: none; }
+.co-rapide-option { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; font-size: 0.9375rem; line-height: 1.35; color: var(--ink); cursor: pointer; }
+.co-rapide-option + .co-rapide-option { border-top: 1px solid var(--line); }
+.co-rapide-option:hover, .co-rapide-active { background: var(--sky-soft); }
+.co-rapide-active { box-shadow: inset 3px 0 0 var(--brand); }
+.co-rapide-sorte { flex: none; min-width: 5.5rem; font-size: 0.75rem; font-weight: var(--tb); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+.co-rapide-sorte .co-jeton { text-transform: none; letter-spacing: 0; }
+.co-rapide-libelle { min-width: 0; }
+.co-rapide-rien { padding: 12px 16px; font-size: 0.9375rem; color: var(--ink-2); }
+@media (scripting: none) { .co-rapide { display: none; } }
+
+/* Les situations à repérer (plan 3, tâche 3) : en tête de l'assistant. Au téléphone, un pli fermé (« Voir les N
+   situations ») : l'assistant reste dans le premier écran. À partir de 960 px, le titre et la liste ouverte, le
+   `<summary>` caché sous `@supports selector(::details-content)` (sans lui, le pli reste et s'ouvre d'un appui).
+   Des boutons en grille, à parts égales ; pas de jaune, aucun montant. */
+.co-situations { margin-bottom: 16px; }
+.co .co-situations-titre { display: none; margin: 0 0 12px; font-family: var(--text); font-size: 0.8125rem; font-weight: var(--tb); letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; color: var(--ink-2); }
+.co-situations-pli > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 8px 8px 8px 16px; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--clay-sm); font-size: 1rem; font-weight: var(--tb); color: var(--ink); cursor: pointer; list-style: none; }
+.co-situations-pli > summary::-webkit-details-marker { display: none; }
+.co-situations-pli > summary > svg { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: var(--sky); color: var(--ink); transition: rotate 0.2s var(--ease); }
+.co-situations-pli[open] > summary > svg { rotate: 45deg; }
+.co-situations-pli > summary:hover { background: var(--sky-soft); }
+.co-situations-pli > summary:focus-visible { outline-offset: -3px; }
+.co .co-situations-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 8px; margin-top: 12px; }
+.co-situation { display: flex; align-items: center; width: 100%; height: 100%; min-height: 44px; box-sizing: border-box; padding: 8px 16px; border-radius: var(--r-sm); background: var(--paper); box-shadow: var(--clay-sm); font-size: 0.9375rem; line-height: 1.3; text-align: left; color: var(--ink); cursor: pointer; text-wrap-style: pretty; }
+.co-situation:hover { background: var(--sky-soft); }
+@media (prefers-reduced-motion: reduce) { .co-situations-pli > summary > svg { transition: none; } }
+@supports selector(::details-content) {
+  @media (min-width: 960px) {
+    .co .co-situations-titre { display: block; }
+    .co-situations-pli::details-content { content-visibility: visible; display: block; }
+    .co-situations-pli > summary { display: none; }
+    .co .co-situations-liste { margin-top: 0; }
+  }
+}
 
 /* Lien d'évitement : hors de l'écran tant qu'il n'a pas le focus (aucun décalage quand il le prend). */
 .co-evite { position: absolute; z-index: 3; top: 8px; left: 8px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: var(--r-pill); background: var(--ink); color: #fff; font-weight: var(--tb); text-decoration: none; }
@@ -524,11 +602,12 @@ astro-island[ssr] .co-fiche:first-child::before { content: ""; position: absolut
 /* Contrastes forcés (Windows) : sans fond ni ombre, un contour rend leur forme aux fiches et aux
    boutons ; les boutons radio et les cases natifs reparaissent (le fond coché ne se voit plus). */
 @media (forced-colors: active) {
-  .co-fiche, .co-res, .co-option, .co-pastille, .co-btn:not(.co-btn-discret), .co-alternative, .co-barre, .co-jeton, .co.co-bulle, .co-signal, .co-signaux li { border: 1px solid CanvasText; }
+  .co-fiche, .co-res, .co-option, .co-pastille, .co-rapide-champ, .co-rapide-liste, .co-situation, .co-situations-pli > summary, .co-btn:not(.co-btn-discret), .co-alternative, .co-barre, .co-jeton, .co.co-bulle, .co-signal, .co-signaux li { border: 1px solid CanvasText; }
   .co-option.co-suggeree { outline: 2px dashed CanvasText; outline-offset: -4px; }
   .co-cle::before { border: 1px solid CanvasText; }
   .co-option input, .co-pastille input { position: static; flex: none; width: 18px; height: 18px; margin: 0 10px 0 0; opacity: 1; }
   .co-seg .co-option { justify-content: flex-start; text-align: left; }
   .co-option:has(input:checked), .co-pastille:has(input:checked) { outline: 2px solid Highlight; outline-offset: 1px; }
   .co-rattachee::before { border-color: CanvasText; }
+  .co-rapide-active { outline: 2px solid Highlight; outline-offset: -2px; }
 }

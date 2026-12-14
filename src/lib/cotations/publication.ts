@@ -22,6 +22,7 @@
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { extname, join, relative, sep } from 'node:path';
+import { DATE_DU_RENDU, estDateIso } from '../date-du-rendu.ts';
 
 export const DOSSIER_DES_CAS = join(process.cwd(), 'outils/cotations/cas');
 
@@ -36,17 +37,11 @@ export const PUBLICATION_COTATIONS: string | null = '2026-12-13';
 /**
  * La date de la construction (« AAAA-MM-JJ », UTC), lue une fois : celle que montrent les pages des
  * cotations (tableau du moyeu, exemples des pages d'actes) et celle à laquelle se compare
- * `PUBLICATION_COTATIONS`. Les deux pages la partagent (une seule horloge par module).
+ * `PUBLICATION_COTATIONS`. Les deux pages la partagent (une seule horloge pour tout le build) ; elle vit
+ * dans `src/lib/date-du-rendu.ts` (plan 3, tâche 6), avec `depuis()` et la variable qui la force pour les
+ * essais (`DATE_DU_RENDU=AAAA-MM-JJ`, hors production).
  */
-export const DATE_DU_RENDU: string = new Date().toISOString().slice(0, 10);
-
-/** Une date « AAAA-MM-JJ » qui existe au calendrier. */
-export function estDateIso(v: unknown): v is string {
-  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
-  const [a, m, j] = v.split('-').map(Number);
-  const d = new Date(Date.UTC(a, m - 1, j));
-  return d.getUTCFullYear() === a && d.getUTCMonth() === m - 1 && d.getUTCDate() === j;
-}
+export { DATE_DU_RENDU, estDateIso } from '../date-du-rendu.ts';
 
 export const MESSAGE_PUBLICATION =
   "les pages des cotations ne se publient qu'après la validation des 56 cas courants (CLAUDE.md, « Les cotations »)";
