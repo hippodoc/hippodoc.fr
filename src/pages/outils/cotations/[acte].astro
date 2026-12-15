@@ -99,6 +99,9 @@ const voisines = page.voisines.map((s) => PAGES_ACTES.find((p) => p.slug === s)!
 const url = `${SITE_URL}${path}`;
 const documents = [...new Map(ids.map((id) => lesReleves[id]).map((r) => [r.document, r])).values()];
 const relu = relecture(RELU_PAR, etatDesCas());
+/* Le relecteur nommé, affiché sous la date de vérification (audit SEO du 14 décembre 2026, A3 ; MIGRATION.md
+   § 9.jk) : le `reviewedBy` du JSON-LD se lit aussi à l'écran, avec le lien vers sa fiche, comme au moyeu. */
+const fiche = relu ? relecteur(relu.nom) : null;
 const webPage = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -121,7 +124,7 @@ const webPage = {
   lastReviewed: base.verifieLe,
   /* Le relecteur nommé, une fois les cas courants validés (`relecture`, comme « Relu par » du moyeu) et la
      page publiée (jamais en aperçu). */
-  ...(relu && !noindex ? { reviewedBy: relecteur(relu.nom).personne } : {}),
+  ...(fiche && !noindex ? { reviewedBy: fiche.personne } : {}),
   dateModified: lastmod,
   citation: documents.map((r) => ({ '@type': 'CreativeWork', name: r.titreDocument, ...(r.adresse ? { url: r.adresse } : {}) })),
 };
@@ -199,6 +202,7 @@ const blocs = [
             )}
           </p>
           <p class="co-reponse-date">{T.vigueur(dateEnClair(depuis), dateEnClair(base.verifieLe))}</p>
+          {relu && fiche && <p class="co-reponse-date co-reponse-relu">{T.reluParAvant}<a href={fiche.lien} data-ph="cotations_page_relu_par">{relu.nom}</a>{T.reluParApres(dateEnClair(relu.le))}</p>}
           <a class="btn btn-line co-reponse-btn" href="#assistant" data-ph="cotations_page_assistant">{T.bouton}</a>
         </div>
 

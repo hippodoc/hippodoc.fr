@@ -23,6 +23,8 @@
 .co-fil a:hover { color: var(--ink); text-decoration-color: currentColor; }
 .co-fil [aria-current] { font-weight: var(--tb); color: var(--ink); }
 .co-page .co-h1 { --corps: var(--h1-page); margin: 12px 0 22px; text-wrap-style: balance; }
+/* Le chapô du moyeu, entre le titre et l'outil (§ 9.jk). */
+.co-page .co-tete .co-intro { margin: 0 0 24px; color: var(--ink); }
 @media (min-width: 900px) {
   .co-page .co-tete { padding-top: 132px; }
   .co-page .co-h1 { margin-bottom: 28px; }
@@ -47,6 +49,13 @@
 .co-sauts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .co-sauts a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--r-pill); background: var(--paper); box-shadow: var(--clay-sm); font-size: 0.9375rem; font-weight: var(--tb); color: var(--ink); text-decoration: none; }
 .co-sauts a:hover { background: var(--sky-soft); }
+/* Les fiches par acte (§ 9.jk), sous les groupes : une liste de liens, deux colonnes à partir de 640 px. */
+.co-page .co-fiches .co-fiches-titre { margin: 8px 0; font-size: 1.0625rem; }
+.co-fiches ul { display: grid; gap: 4px 24px; margin: 0; padding: 0; list-style: none; }
+.co-fiches a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
+@media (min-width: 640px) {
+  .co-fiches ul { grid-template-columns: 1fr 1fr; }
+}
 /* Hors de l'écran, le tableau d'un groupe n'est ni mis en page ni peint (`content-visibility`) : le tableau
    entier se remettait en page à l'hydratation de l'îlot (Lighthouse, téléphone : 300 ms de blocage, note de
    92). Il reste dans le HTML, trouvable dans la page et lu par les lecteurs d'écran ; sa hauteur, estimée
@@ -280,6 +289,10 @@
 .co-reponse-s2 { display: block; margin-top: 2px; font-size: 1rem; color: var(--ink-2); }
 .co-reponse-s2 > .co-montant { color: var(--ink); }
 .co-reponse-date { font-size: 0.875rem; color: var(--ink-2); }
+/* « Relu par » (§ 9.jk) : collé à la date, 4 px entre deux textes d'un bloc ; le nom souligné, comme au moyeu. */
+.co-reponse > .co-reponse-relu { margin-top: 4px; }
+.co-reponse-relu a { color: inherit; text-decoration: underline; text-decoration-color: rgba(58, 75, 120, 0.4); text-underline-offset: 3px; }
+.co-reponse-relu a:hover { color: var(--ink); text-decoration-color: currentColor; }
 .co-reponse .co-reponse-btn { margin-top: 14px; min-height: 48px; font-size: 1rem; }
 @media (max-width: 559px) {
   .co-acte .co-tete { padding-top: 96px; }

@@ -78,8 +78,9 @@ const MDM = 'ameli-ngap-p-29-art-14-2-5';
 const B = (texte: string, ...releves: string[]): Bloc => ({ texte: t(texte), releves });
 const Q = (q: string, r: string, ...releves: string[]) => ({ q: t(q), r: t(r), releves });
 
-/** La date des textes de cette tâche. */
-const TEXTE_LE = '2026-12-13';
+/** La date des textes des pages : celle de leur dernier changement (le 15 décembre 2026 : « Relu par », titres et
+    descriptions de l'audit SEO, MIGRATION.md § 9.jk ; écrites le 13 décembre 2026). */
+const TEXTE_LE = '2026-12-15';
 
 /** La visite justifiée, premier patient vu au domicile. */
 const VISITE_JUSTIFIEE = { lieu: 'domicile', rangDomicile: 'premier', justifiee: true };
@@ -91,7 +92,7 @@ export const PAGES_ACTES: PageActe[] = [
     titre: t('Cotation ECG (DEQP003) : tarif et cumul avec G'),
     h1: t('Cotation de l’ECG (DEQP003)'),
     fil: 'ECG',
-    description: t('L’ECG se cote DEQP003 et se cumule à 100 % avec la consultation G : son tarif en secteur 1 et 2, les associations courantes calculées, les pièges et les textes.'),
+    description: t('L’ECG se cote DEQP003 et se cumule à 100 % avec la consultation G : son tarif en secteur 1 et 2, les associations courantes, les pièges et les textes.'),
     partage: 'ECG (DEQP003) : tarif et cumul avec G',
     texteLe: TEXTE_LE,
     reponse: { actes: ['ecg'] },
@@ -133,10 +134,10 @@ export const PAGES_ACTES: PageActe[] = [
   {
     slug: 'consultation-longue',
     codes: ['GL1', 'GL2', 'GL3'],
-    titre: t('Consultation longue GL1, GL2, GL3 : cotation et tarif'),
+    titre: t('Cotation GL1, GL2, GL3 : consultation longue et tarif'),
     h1: t('Les consultations longues du médecin traitant (GL1, GL2, GL3)'),
     fil: 'Consultations longues',
-    description: t('GL1 après une hospitalisation, GL2 pour déprescrire, GL3 pour le dossier d’APA : qui les facture, pour quel patient, avec quoi elles se cumulent, exemples calculés.'),
+    description: t('GL1 après une hospitalisation, GL2 pour déprescrire, GL3 pour le dossier d’APA : qui les facture, pour quel patient, leurs cumuls et des exemples.'),
     partage: 'Consultations longues GL1, GL2, GL3',
     texteLe: TEXTE_LE,
     reponse: { actes: ['apres-hospit'], relation: 'mt', age: '81-plus', hospitMotif: 'autre', hospitDelai: '30j' },
@@ -182,7 +183,7 @@ export const PAGES_ACTES: PageActe[] = [
     titre: t('Cotation frottis (JKHD001) : tarif et cumul avec G'),
     h1: t('Cotation du frottis (JKHD001)'),
     fil: 'Frottis',
-    description: t('Le frottis de dépistage du cancer du col se cote JKHD001 et se cumule à 100 % avec G : tarif en secteur 1 et 2, cas hors dépistage, avec un ECG, et les textes.'),
+    description: t('Le frottis de dépistage du col se cote JKHD001 et se cumule à 100 % avec G : tarif en secteur 1 et 2, cas hors dépistage, avec un ECG, et les textes.'),
     partage: 'Frottis (JKHD001) : tarif et cumul avec G',
     texteLe: TEXTE_LE,
     reponse: { actes: ['frottis'], frottisDepistage: 'oui' },
@@ -222,10 +223,10 @@ export const PAGES_ACTES: PageActe[] = [
   {
     slug: 'visite-longue',
     codes: ['VL', 'VSP'],
-    titre: t('Visite longue VL et VSP : cotation, tarif et MD'),
+    titre: t('Cotation VL (visite longue) et VSP : tarif et MD'),
     h1: t('Cotation de la visite longue (VL) et de la VSP'),
     fil: 'Visite longue',
-    description: t('La visite longue VL et la visite de soins palliatifs VSP du médecin traitant : les quatre situations, la MD, les limites par an, les pièges et des exemples calculés.'),
+    description: t('La visite longue VL et la visite de soins palliatifs VSP du médecin traitant : les quatre situations, la MD, les limites par an, les pièges, des exemples.'),
     partage: 'Visite longue VL et VSP',
     texteLe: TEXTE_LE,
     reponse: { actes: ['visite-longue'], ...VISITE_JUSTIFIEE, justifiee: false, relation: 'mt', vlContexte: 'neurodegeneratif' },
@@ -274,7 +275,7 @@ export const PAGES_ACTES: PageActe[] = [
     titre: t('Dossier MDPH : cotation MPH (code CCE) et tarif'),
     h1: t('Cotation du dossier MDPH (MPH, code CCE)'),
     fil: 'Dossier MDPH',
-    description: t('Le certificat MDPH se cote MPH, transmis avec le code prestation CCE : ses trois contextes (MDPH, passage de dossier, APA), ses pièges et des exemples calculés.'),
+    description: t('Le certificat MDPH se cote MPH, transmis avec le code prestation CCE : ses trois contextes (MDPH, passage de dossier, APA), ses pièges et des exemples.'),
     partage: 'Dossier MDPH : la MPH (code CCE)',
     texteLe: TEXTE_LE,
     reponse: { actes: ['dossier'], dossier: 'mdph' },
@@ -319,10 +320,10 @@ export const PAGES_ACTES: PageActe[] = [
   {
     slug: 'visite-a-domicile',
     codes: ['VG', 'MD', 'MDM', 'IK', 'IKM'],
-    titre: t('Visite à domicile : cotation VG, MD et IK'),
+    titre: t('Cotation de la visite à domicile : VG, MD et IK'),
     h1: t('Cotation de la visite à domicile (VG, MD, IK)'),
     fil: 'Visite à domicile',
-    description: t('La visite du généraliste : VG, la majoration de déplacement MD ou MDM, les indemnités kilométriques IK et IKM, leur calcul, les pièges et des exemples calculés.'),
+    description: t('La visite du généraliste : VG, la majoration de déplacement MD ou MDM, les indemnités kilométriques IK et IKM, leur calcul, les pièges et des exemples.'),
     partage: 'Visite à domicile : VG, MD et IK',
     texteLe: TEXTE_LE,
     reponse: VISITE_JUSTIFIEE,
@@ -379,6 +380,9 @@ export const TEXTES_PAGE = {
   colonneS1: 'Secteur 1 ou OPTAM',
   colonneS2: 'Secteur 2 sans OPTAM',
   vigueur: (depuis: string, verifie: string) => t(`En vigueur depuis le ${depuis} · vérifié le ${verifie}`),
+  /** « Relu par » en deux morceaux, comme au moyeu : le nom, entre les deux, est un lien vers sa fiche (§ 9.jk). */
+  reluParAvant: 'Relu par ',
+  reluParApres: (le: string) => `, le ${le}.`,
   bouton: 'Coter ma consultation',
   associationsTitre: 'Les associations courantes',
   associationsNote: t('Calculées par l’outil, au tarif opposable, en métropole. Chaque ligne est ce que rend l’assistant pour cette situation.'),

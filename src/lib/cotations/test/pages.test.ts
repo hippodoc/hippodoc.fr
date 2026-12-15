@@ -149,7 +149,7 @@ test('refusDesExemples : une page juste passe ; un montant faussé, un attribut 
 });
 
 test('lastmodDeLaPage : la plus récente des dates d\'effet et de la date du texte', () => {
-  for (const p of PAGES_ACTES) assert.equal(lastmodDeLaPage(MOTEUR, p), '2026-12-13', p.slug);
+  for (const p of PAGES_ACTES) assert.equal(lastmodDeLaPage(MOTEUR, p), '2026-12-15', p.slug); // la date des textes (§ 9.jk)
   assert.equal(lastmodDeLaPage(MOTEUR, { codes: ['DEQP003'], texteLe: '2025-06-01' }), '2026-01-01');
   const autre = structuredClone(MOTEUR);
   autre.codes.find((c) => c.code === 'DEQP003')!.tarifs.push({ secteur: 's1', montant: 20, depuis: '2027-02-01', statut: 'en-vigueur', sources: [] });

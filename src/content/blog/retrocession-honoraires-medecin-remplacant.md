@@ -2,6 +2,7 @@
 title: "Rétrocession d'honoraires : 70, 80 ou 90 % ?"
 description: "Aucun texte ne fixe la rétrocession du médecin remplaçant : 70-90 % en médecine générale, 60-70 % en spécialité, 100 % en garde. 5 leviers pour la négocier."
 pubDate: "2026-09-20"
+updatedDate: "2026-12-15"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Guide et Conseil"
@@ -93,7 +94,7 @@ Pour [les gardes régulées](/blog/pdsa-exoneration-gardes-regulees), l'usage es
 
 ## 💶 Ce que 20 points changent, en chiffres
 
-Prenons une journée à **750 € d'honoraires** — c'est par exemple 25 actes à 30 € en médecine générale, ou environ 13 consultations à 57 € en psychiatrie. Sur **10 jours de remplacement** :
+Prenons une journée à **750 € d'honoraires** — c'est par exemple [25 actes à 30 € en médecine générale](/outils/cotations), ou environ 13 consultations à 57 € en psychiatrie. Sur **10 jours de remplacement** :
 
 | Rétrocession | Par jour | Sur 10 jours |
 |---|---|---|

@@ -57,6 +57,7 @@ import type { Code } from '@/lib/cotations/types';
 import { COTATIONS_LAST_UPDATED_ISO } from '@/lib/pages-lastmod';
 import { nombreFr } from '@/lib/simulateur/nombres';
 import { SITE_URL } from '@/lib/site';
+import { PAGES_ACTES, cheminDeLaPage } from '@/data/cotations/pages';
 
 export function getStaticPaths() {
   return cotationsPubliees() ? [{ params: { cotations: 'cotations' } }] : [];
@@ -172,6 +173,7 @@ const faqSchema = {
           </ol>
         </nav>
         <h1 class="aff co-h1">Cotations en médecine générale</h1>
+        <p class="co-chapo co-intro">{TEXTES.chapo}</p>
         <div class="co-hote" id="co-hote">
           <Assistant client:visible dateDuRendu={dateDuRendu} verifieLe={base.verifieLe} />
         </div>
@@ -201,6 +203,14 @@ const faqSchema = {
             <ul class="co-sauts" role="list">
               {groupes.map((g) => <li><a href={`#groupe-${g.id}`} data-ph="cotations_tableau_groupe">{TEXTES.groupeLien(g.titre, g.lignes.length)}</a></li>)}
               <li><a href="#reperes-outre-mer" data-ph="cotations_reperes_outre_mer_saut">{TEXTES.reperes.saut}</a></li>
+            </ul>
+          </nav>
+          {/* Les pages d'actes, au titre de chacune (audit SEO du 14 décembre 2026, B2 ; MIGRATION.md § 9.jk) : sans
+              elles, le moyeu n'y menait que depuis les cellules du tableau. */}
+          <nav class="co-fiches" aria-labelledby="fiches-par-acte">
+            <h3 id="fiches-par-acte" class="co-fiches-titre">{TEXTES.fichesTitre}</h3>
+            <ul role="list">
+              {PAGES_ACTES.map((p) => <li><a class="co-lien-texte" href={cheminDeLaPage(p.slug)} data-ph="cotations_fiches_page">{p.h1}</a></li>)}
             </ul>
           </nav>
         </div>

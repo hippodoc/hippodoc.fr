@@ -2305,6 +2305,10 @@ const ADRESSES_DES_OUTILS = [];
         if (p.codes.some((c) => !termes.includes(c))) refus.push(`cotations : le WebPage de ${chemin} n'a pas chacun de ses codes en DefinedTerm`);
       }
       refus.push(...refusDuRelecteur(chemin, ldDe(page)));
+      /* « Relu par » à l'écran (§ 9.jk) : le `reviewedBy` du JSON-LD se lit aussi sur la page, le nom lié à sa fiche. */
+      const lienReluPage = personneAttendue && `<a href="${relecteur(reluAttendu.nom).lien}" data-ph="cotations_page_relu_par">${reluAttendu.nom}</a>`;
+      if (lienReluPage && !page.includes(lienReluPage)) refus.push(`cotations : « Relu par » de ${chemin} ne nomme pas ${reluAttendu.nom} avec le lien de sa fiche`);
+      if (indexees && !personneAttendue && /class="[^"]*\bco-reponse-relu\b/.test(page)) refus.push(`cotations : ${chemin} affiche « Relu par » sans relecteur nommé`);
       if (ldDe(page).some((b) => ['Product', 'Offer'].includes(b['@type']))) refus.push(`cotations : ${chemin} porte un Product ou un Offer à la racine (jamais pour un tarif)`);
       const main = page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
       if (/\bclass="[^"]*\bbtn-brand\b/.test(main)) refus.push(`cotations : un bouton jaune (btn-brand) dans le <main> de ${chemin}`);

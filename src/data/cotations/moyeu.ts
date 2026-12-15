@@ -258,6 +258,12 @@ export const RELU_PAR: { nom: string; le: Iso } | null = { nom: 'Dr. Ryan Goburd
 // ——— Les textes de la page ———
 
 export const TEXTES = {
+  /** Le chapô, sous le `<h1>` (audit SEO du 14 décembre 2026, A2 ; MIGRATION.md § 9.jk) : ce que fait l'outil, dit une fois. */
+  chapo: typographier(
+    'Coche les actes de ta consultation : l’outil donne ta cotation de médecin généraliste en codes NGAP et CCAM, avec ce qui se cumule, les majorations, le montant selon ton secteur et le texte officiel de chaque règle. Gratuit, sans compte ; cas courants relus par un médecin.',
+  ),
+  /** Les liens vers les pages d'actes, en tête de la feuille du tableau (audit SEO, B2 ; § 9.jk). */
+  fichesTitre: 'Les fiches par acte',
   tableauTitre: 'Les codes et leurs tarifs',
   /** Le nom de la liste des groupes, sous le chapô (le tableau est long au téléphone). */
   groupesNav: 'Les groupes de codes',
