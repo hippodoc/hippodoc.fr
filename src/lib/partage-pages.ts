@@ -80,6 +80,14 @@ const POSE_ACTE: Record<string, Pick<PartagePage, 'pose' | 'garde'>> = {
   'visite-longue': { pose: 'f-tablette' },
   'dossier-mdph': { pose: 'checklist' },
   'visite-a-domicile': { pose: 'f-marche', ...EN_PIED },
+  // La deuxième vague (§ 9.jm).
+  'sortie-hospitalisation': { pose: 'checklist' },
+  'inscription-medecin-traitant': { pose: 'f-presente', ...EN_PIED },
+  'examens-obligatoires-enfant': { pose: 'f-checklist' },
+  'personne-agee': { pose: 'reflexion' },
+  'sante-sexuelle-jeunes': { pose: 'f-reflexion' },
+  'soins-non-programmes': { pose: 'calcul' },
+  'teleconsultation': { pose: 'f-tablette' },
 };
 
 /** Chemin de la page (comme la prop `path` de BaseLayout) → ce que montre son image. */

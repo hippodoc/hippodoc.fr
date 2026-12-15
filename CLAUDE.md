@@ -854,7 +854,18 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   construction : relevé absent, réponse d'exemple invalide, exemple qui n'est pas une cotation complète en
   S1 et S2…). Sous la date de vérification, « Relu par » (le nom de `RELU_PAR` lié à sa fiche,
   `data-ph="cotations_page_relu_par"`, § 9.jl) : le `reviewedBy` du JSON-LD se lit à l'écran, et `verify-site.mjs`
-  l'exige une fois publiées. Titres : le code le plus cherché en tête. Chaque montant affiché porte `data-cotations-exemple` (l'adresse `versAdresse` de ses
+  l'exige une fois publiées. Titres : le code le plus cherché en tête. **Treize pages** depuis la deuxième vague
+  (§ 9.jm, 15 décembre 2026 : sortie d'hospitalisation MSH et MIC, inscription médecin traitant IMT, examens
+  obligatoires de l'enfant COE COD COB, personne âgée MOP, santé sexuelle des jeunes CCP, soins non programmés SNP
+  MRT SHE MVR, téléconsultation TCG TE2 RQD) ; une page ne se fait que pour des codes dont les cas ne sont pas
+  en attente de validation (`docs/cotations/validation-cas-complement.html` : ni RDV, ni EPG, ni APC et APV, ni
+  CSO, CSE, ASE, CTE tant que le propriétaire ne les a pas validés). Une page d'acte ajoutée : son entrée de
+  `PAGES_ACTES` (et `SlugActe`), ses codes dans `PAGES_D_ACTES` (moyeu), sa pose dans `POSE_ACTE`
+  (`partage-pages.ts`), la liste de `pages.test.ts` ; sitemap, `llms.txt`, « Les fiches par acte » du moyeu,
+  `PLANCHER_FAQ` et l'image de partage en dérivent. Codes qui changent de secteur (MOP, MSH, MIC : pas en secteur 2
+  sans OPTAM, hors C2S pour les deux dernières) : `s2Autre` sur la phrase ou l'association, et la page écrit la
+  ligne du secteur 2 à part (« secteur 2 sans OPTAM : G ») ; sans le drapeau, la construction s'arrête ; avec lui
+  et des codes identiques, aussi. Chaque montant affiché porte `data-cotations-exemple` (l'adresse `versAdresse` de ses
   réponses, date et secteur compris) ; exemples datés du jour de la construction. `lastmod` :
   `lastmodDeLaPage`.
 - **Les situations** (§ 9.iy, tâche 3) : `src/data/cotations/situations.ts` (ordre, libellés, réponses

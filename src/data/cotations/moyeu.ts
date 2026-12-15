@@ -209,6 +209,14 @@ export const PAGES_D_ACTES: Record<string, { href: string; texte: string }> = Ob
     ['visite-longue', ['VL', 'VSP']],
     ['dossier-mdph', ['MPH']],
     ['visite-a-domicile', ['VG', 'MD', 'MDM', 'IK', 'IKM']],
+    // La deuxième vague (§ 9.jm).
+    ['sortie-hospitalisation', ['MSH', 'MIC']],
+    ['inscription-medecin-traitant', ['IMT']],
+    ['examens-obligatoires-enfant', ['COE', 'COD', 'COB']],
+    ['personne-agee', ['MOP']],
+    ['sante-sexuelle-jeunes', ['CCP']],
+    ['soins-non-programmes', ['SNP', 'MRT', 'SHE', 'MVR']],
+    ['teleconsultation', ['TCG', 'TE2', 'RQD']],
   ] as const).flatMap(([slug, codes]) => codes.map((c) => [c, lien(slug)(c)])),
 );
 
