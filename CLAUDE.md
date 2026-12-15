@@ -679,7 +679,7 @@ Avant cette date, aucune page publiée n'importait ni n'affichait `src/data/cota
 place (un cas courant ajouté sans validation, ou la date retirée, referme tout). La garde (plan 2, tâche 2 ; relecture
 finale, I4) : `etatDePublication()` (`src/lib/cotations/publication.ts`) rend `fermee`, `apercu` ou `publiee`.
 Deux conditions distinctes pour publier : la VALIDATION (chaque cas `courant` de `outils/cotations/cas/` a
-`valideParMedecin.le` en `AAAA-MM-JJ`, et il y a au moins `COURANTS_MINIMUM` (56) cas courants : on en
+`valideParMedecin.le` en `AAAA-MM-JJ`, et il y a au moins `COURANTS_MINIMUM` cas courants, 131 depuis le 15 décembre 2026 (56 avant) : on en
 ajoute, on n'en retire jamais ; le nombre ne se baisse pas, et se relève à la main) et la PUBLICATION
 (`PUBLICATION_COTATIONS`, une date `AAAA-MM-JJ`, `'2026-12-13'` depuis la publication, atteinte le jour du build,
 `DATE_DU_RENDU`). `cotationsPubliees()` : les pages se construisent (aperçu ou publiées) ;
@@ -702,7 +702,7 @@ dans `/outils`, absentes de `llms.txt` ; ignoré quand `VERCEL_ENV` vaut `produc
 `/outils/cotations` est au sitemap ou un fichier dans `dist/` ; en aperçu, si
 l'une est au sitemap ou n'est pas `noindex` ; publiées, si une page construite sous `/outils/cotations`
 n'est pas au sitemap ou est `noindex` ; construites, si une page n'a pas `<meta name="referrer"
-content="origin">` ; dans tous les cas, s'il y a moins de 56 cas courants ; et, garde fermée, si un fichier
+content="origin">` ; dans tous les cas, s'il y a moins de `COURANTS_MINIMUM` (131) cas courants ; et, garde fermée, si un fichier
 texte de `dist/` (page, morceau JS, JSON…) porte un marqueur de la base (`marqueursDeLaBase` : `verifieLe` et
 sa date, trois identifiants de règle et trois de relevé) : « la base est dans <fichier> alors que la
 publication est fermée ». Les réponses d'un lien ne restent jamais dans l'adresse (relecture finale, I1) :
@@ -725,9 +725,12 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   texte et sa source ; `test/couverture.test.mjs` échoue sur un code sans verdict ou un « dans la base » absent de la
   base, `controle-sources.mjs` aussi (contrôle mensuel, § 3 ter). Un code ajouté à la base change sa ligne ici. Le
   rendez-vous prévention (RDV) a ses conditions dans deux arrêtés du Journal officiel (28 mai 2024, 28 juillet 2026),
-  pas dans la NGAP ; ses cas, ceux de l'EPG, de l'avis ponctuel de consultant (APC, APV) et de CSO, CSE, ASE, CTE
-  (tâche 2b) attendent la validation du propriétaire
-  (`docs/cotations/validation-cas-complement.html`), ils ne sont pas `courant`.
+  pas dans la NGAP ; ses 16 cas attendent la validation du propriétaire (`docs/cotations/validation-cas-complement.html`) :
+  il pense que G et RDV se facturent l'un après l'autre, sur deux factures (« On peut pas faire G+RDV je crois »),
+  ce que les cas (G + RDV sur un total, lecture des arrêtés) contredisent, et un document d'ameli est attendu ; ils ne sont pas `courant`. Les 75 autres cas de la feuille (EPG, avis ponctuel
+  de consultant APC et APV, CSO, CSE, ASE, CTE, actes de la CCAM des plaquettes de MG France, ECG à domicile) sont
+  validés et courants depuis le 15 décembre 2026, sur un accord global du propriétaire en conversation, pas une
+  relecture cas par cas (MIGRATION.md § 9.jn).
 
 - **La chaîne** (`outils/cotations/README.md`) : registre des documents (`sources/index.json`, rang,
   version, empreinte, état `present`, `texte-en-ligne` ou `a-fournir`) → relevés mot pour mot
@@ -754,7 +757,8 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
 - **Les cas** : cas d'école (`outils/cotations/cas/`, `consigne-cas.md`) écrits d'après la carte et les
   textes, **jamais recopiés du moteur** (un écart se règle sur le texte) ; `courant` pour ceux que le
   propriétaire valide (56, feuille `docs/cotations/validation-cas-courants.html`, validés le 13 décembre
-  2026, § 9.iv) ; au moins 40 % de négatifs. Cas de chemin (`cas-chemin/`) : la sortie du moteur pour les
+  2026, § 9.iv ; 75 de plus, feuille `docs/cotations/validation-cas-complement.html`, le 15 décembre 2026, § 9.jn :
+  131) ; au moins 40 % de négatifs. Cas de chemin (`cas-chemin/`) : la sortie du moteur pour les
   règles que les cas d'école n'exercent pas ; les régénérer, c'est relire leur diff. L'assembleur refuse
   une règle qu'aucun cas n'exerce en positif et en négatif.
 - **`LECTURES_RELUES`** (`src/lib/cotations/test/controles.ts`) : les codes qu'un « ? » à deux lectures
@@ -865,12 +869,13 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   construction : relevé absent, réponse d'exemple invalide, exemple qui n'est pas une cotation complète en
   S1 et S2…). Sous la date de vérification, « Relu par » (le nom de `RELU_PAR` lié à sa fiche,
   `data-ph="cotations_page_relu_par"`, § 9.jl) : le `reviewedBy` du JSON-LD se lit à l'écran, et `verify-site.mjs`
-  l'exige une fois publiées. Titres : le code le plus cherché en tête. **Treize pages** depuis la deuxième vague
+  l'exige une fois publiées. Titres : le code le plus cherché en tête. **Quinze pages** depuis la troisième vague
   (§ 9.jm, 15 décembre 2026 : sortie d'hospitalisation MSH et MIC, inscription médecin traitant IMT, examens
   obligatoires de l'enfant COE COD COB, personne âgée MOP, santé sexuelle des jeunes CCP, soins non programmés SNP
-  MRT SHE MVR, téléconsultation TCG TE2 RQD) ; une page ne se fait que pour des codes dont les cas ne sont pas
-  en attente de validation (`docs/cotations/validation-cas-complement.html` : ni RDV, ni EPG, ni APC et APV, ni
-  CSO, CSE, ASE, CTE tant que le propriétaire ne les a pas validés). Une page d'acte ajoutée : son entrée de
+  MRT SHE MVR, téléconsultation TCG TE2 RQD ; § 9.jn, le même jour : avis ponctuel de consultant APC APV,
+  consultations complexes de l'enfant CSO CTE CSE ASE) ; une page ne se fait que pour des codes dont les cas ne sont
+  pas en attente de validation (`docs/cotations/validation-cas-complement.html` : pas le RDV tant que ses cas
+  attendent ; l'EPG, validé, n'a pas de page faute de demande, « cotation epg » 10 par mois). Une page d'acte ajoutée : son entrée de
   `PAGES_ACTES` (et `SlugActe`), ses codes dans `PAGES_D_ACTES` (moyeu), sa pose dans `POSE_ACTE`
   (`partage-pages.ts`), la liste de `pages.test.ts` ; sitemap, `llms.txt`, « Les fiches par acte » du moyeu,
   `PLANCHER_FAQ` et l'image de partage en dérivent. Codes qui changent de secteur (MOP, MSH, MIC : pas en secteur 2

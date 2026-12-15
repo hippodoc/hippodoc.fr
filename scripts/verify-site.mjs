@@ -2196,7 +2196,7 @@ const ADRESSES_DES_OUTILS = [];
      - en aperçu, une adresse des cotations est au sitemap, ou une page n'est pas noindex ;
      - publiées, une page construite sous /outils/cotations n'est pas au sitemap, ou est noindex ;
      - construite, une page n'a pas <meta name="referrer" content="origin"> ;
-     - il y a moins de `COURANTS_MINIMUM` (56) cas courants, garde ouverte ou non (`refusDuCompte` : un
+     - il y a moins de `COURANTS_MINIMUM` (131 depuis le 15 décembre 2026) cas courants, garde ouverte ou non (`refusDuCompte` : un
        cas non validé retiré, ou passé à `courant: false`, ouvrirait la garde) ;
      - la garde est fermée et un fichier texte de dist/ (HTML, morceau JS, JSON, XML…), à toute
        adresse, porte un marqueur de la base (`marqueursDeLaBase` : la date `verifieLe` de

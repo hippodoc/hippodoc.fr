@@ -13,6 +13,7 @@ import {
 } from '../moyeu.ts';
 import { CHANGEMENTS, FAQ_MOYEU, TABLEAU, TEXTES, typographier } from '../../../data/cotations/moyeu.ts';
 import type { Code } from '../types.ts';
+import { COURANTS_MINIMUM } from '../publication.ts';
 import { MOTS_INTERDITS } from '../../../../outils/cotations/assembler.mjs';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '../../../..');
@@ -121,10 +122,12 @@ test('journalDesChangements : les seuls changements qui touchent la facturation,
 
 test('relecture : seulement avec un nom et tous les cas courants validés', () => {
   const nom = { nom: 'Dr Exemple', le: '2027-01-10' };
-  assert.equal(relecture(null, { courants: 56, valides: 56 }), null);
-  assert.equal(relecture(nom, { courants: 56, valides: 55 }), null);
+  const M = COURANTS_MINIMUM;
+  assert.equal(relecture(null, { courants: M, valides: M }), null);
+  assert.equal(relecture(nom, { courants: M, valides: M - 1 }), null);
   assert.equal(relecture(nom, { courants: 40, valides: 40 }), null, 'moins de cas courants que le minimum');
-  assert.deepEqual(relecture(nom, { courants: 56, valides: 56 }), nom);
+  assert.equal(relecture(nom, { courants: 56, valides: 56 }), null, 'les 56 du 13 décembre ne suffisent plus (§ 9.jn)');
+  assert.deepEqual(relecture(nom, { courants: M, valides: M }), nom);
 });
 
 test('anneeDesDonnees : l’année de la vérification', () => {

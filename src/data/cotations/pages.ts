@@ -122,6 +122,33 @@ const TE2_DELAI = 'ameli-ngap-p-37-art-14-9-4-delai';
 const TE2_COMPTE_RENDU = 'ameli-ngap-p-37-art-14-9-4-compte-rendu';
 const RQD_DOSSIER = 'ameli-ngap-p-39-art-14-9-6-dossier';
 const RQD_LIMITE = 'ameli-ngap-p-39-40-art-14-9-6-limite';
+// La troisième vague (§ 9.jn) : codes dont les cas ont été validés le 15 décembre 2026.
+const APC_PRINCIPE = 'ameli-ngap-p-78-art-18-b-principe';
+const APC_CHAMP = 'ameli-ngap-p-80-art-18-b-champ-a';
+const APC_QUATRE_MOIS = 'ameli-ngap-p-78-art-18-b-4-mois';
+const APC_CONCLUSIONS = 'ameli-ngap-p-78-art-18-b-conclusions';
+const APC_NON_CUMUL = 'ameli-ngap-p-78-79-art-18-b-non-cumul';
+const APC_PROTOCOLISEES = 'ameli-ngap-p-79-art-18-b-protocolisees';
+const APC_DEROGATION_A = 'ameli-ngap-p-79-art-18-b-a';
+const APC_APV = 'ameli-ngap-p-81-art-18-b-apc-apv';
+const APC_TARIF = 'ameli-tarifs-mg-p-3-apc';
+const CSO = 'ameli-ngap-p-55-art-15-8-cso';
+const CSO_DEUX_FOIS = 'ameli-ngap-p-55-art-15-8-cso-deux-fois';
+const CSE = 'ameli-ngap-p-56-art-15-8-cse';
+const CSE_UNE_FOIS = 'ameli-ngap-p-56-art-15-8-cse-une-fois';
+const CSE_RETOUR = 'ameli-ngap-p-56-art-15-8-cse-retour';
+const ASE = 'ameli-ngap-p-54-art-15-8-ase';
+const ASE_CCX = 'ameli-ngap-p-54-art-15-8-ase-ccx';
+const CTE_TND = 'ameli-ngap-p-71-art-15-9-a-cte-tnd';
+const CTE_RELATION = 'ameli-ngap-p-71-art-15-9-a-cte-relation';
+const CTE_FORMATION = 'ameli-ngap-p-71-art-15-9-a-cte-formation';
+const CTE_CCE = 'ameli-ngap-p-71-art-15-9-a-cte-cce';
+const CTE_UNE_SEULE = 'ameli-ngap-p-71-art-15-9-a-cte-une-seule';
+/** Consultations complexes (article 15.8) et très complexes (15.9) : tarif opposable, ni MEG ni coordination ; pas de cumul entre elles. */
+const COMPLEXES_MEG = 'ameli-ngap-p-54-art-15-8-a-a-meg-coordination';
+const TRES_COMPLEXES_MEG = 'ameli-ngap-p-67-art-15-9-a-meg-coordination';
+const COMPLEXES_NON_CUMUL = 'ameli-ngap-p-54-art-15-8-a-a-non-cumul';
+const TRES_COMPLEXES_NON_CUMUL = 'ameli-ngap-p-67-art-15-9-a-non-cumul';
 
 /** Un texte et ses relevés, typographié. */
 const B = (texte: string, ...releves: string[]): Bloc => ({ texte: t(texte), releves });
@@ -132,6 +159,8 @@ const Q = (q: string, r: string, ...releves: string[]) => ({ q: t(q), r: t(r), r
 const TEXTE_LE = '2026-12-15';
 /** La date des textes des pages de la deuxième vague (§ 9.jm). */
 const TEXTE_VAGUE_2 = '2026-12-15';
+/** La date des textes des pages de la troisième vague (§ 9.jn). */
+const TEXTE_VAGUE_3 = '2026-12-15';
 
 /** La visite justifiée, premier patient vu au domicile. */
 const VISITE_JUSTIFIEE = { lieu: 'domicile', rangDomicile: 'premier', justifiee: true };
@@ -419,8 +448,7 @@ export const PAGES_ACTES: PageActe[] = [
     voisines: ['visite-longue', 'ecg'],
     preRempli: { lieu: 'domicile' },
   },  /* ——— La deuxième vague (audit SEO, phase B ; MIGRATION.md § 9.jm, 15 décembre 2026) : des codes déjà dans la
-     base, cas de la base du 13 décembre 2026 ; ni le RDV, ni l’EPG, ni l’APC et l’APV, dont les cas attendent la
-     validation du propriétaire (docs/cotations/validation-cas-complement.html). ——— */
+     base, cas de la base du 13 décembre 2026. ——— */
   {
     slug: 'sortie-hospitalisation',
     codes: ['MSH', 'MIC'],
@@ -735,6 +763,110 @@ export const PAGES_ACTES: PageActe[] = [
     ],
     voisines: ['soins-non-programmes', 'personne-agee', 'inscription-medecin-traitant'],
     preRempli: { lieu: 'teleconsultation' },
+  },
+  /* ——— La troisième vague (MIGRATION.md § 9.jn, 15 décembre 2026) : les codes dont les cas
+     (docs/cotations/validation-cas-complement.html) ont été validés le 15 décembre 2026. Pas le RDV (cas en attente,
+     G + RDV en question), ni l’EPG (« cotation epg » : 10 recherches par mois). ——— */
+  {
+    slug: 'avis-de-consultant',
+    codes: ['APC', 'APV'],
+    titre: t('Cotation APC : avis ponctuel de consultant du généraliste'),
+    h1: t('Cotation de l’avis ponctuel de consultant (APC, APV)'),
+    fil: 'Avis ponctuel de consultant',
+    description: t('L’APC se cote à la place de G quand le médecin traitant du patient te demande explicitement ton avis : la règle des 4 mois, l’APV, les cumuls, des exemples.'),
+    partage: 'APC : avis ponctuel de consultant',
+    texteLe: TEXTE_VAGUE_3,
+    reponse: { actes: ['avis-consultant'], relation: 'autre-mt', avisDemandeMt: 'oui' },
+    phrase: { codes: ['APC'], cumul: B('À la place de la consultation G, à la demande explicite du médecin traitant du patient, à qui tu adresses tes conclusions.', APC_PRINCIPE, APC_CHAMP, APC_CONCLUSIONS) },
+    associations: [
+      { libelle: t('Demandé par son médecin traitant, au cabinet'), reponses: { actes: ['avis-consultant'], relation: 'autre-mt', avisDemandeMt: 'oui' } },
+      { libelle: t('Adressé par son médecin traitant avec un retour écrit : pas de MCG'), reponses: { actes: ['avis-consultant'], relation: 'autre-mt', avisDemandeMt: 'oui', adresseParMt: true }, sans: ['MCG'] },
+      { libelle: t('En visite justifiée : APV, la MD à vérifier'), reponses: { actes: ['avis-consultant'], relation: 'autre-mt', avisDemandeMt: 'oui', ...VISITE_JUSTIFIEE }, sans: ['MD'] },
+      { libelle: t('Avec une biopsie de peau : la biopsie à 50 %'), reponses: { actes: ['biopsie', 'avis-consultant'], relation: 'autre-mt', avisDemandeMt: 'oui' } },
+      { libelle: t('Sans demande de son médecin traitant : une consultation G'), reponses: { actes: ['avis-consultant'], relation: 'autre-mt', avisDemandeMt: 'non' }, sans: ['APC'] },
+      { libelle: t('Ton propre patient : pas d’avis ponctuel'), reponses: { actes: ['avis-consultant'], relation: 'mt' }, sans: ['APC'] },
+    ],
+    conditions: [
+      B('L’avis ponctuel de consultant est un avis donné par un médecin spécialiste à la demande explicite du médecin traitant. Il est accessible aux médecins spécialistes qualifiés en médecine générale par l’Ordre des médecins, agissant à titre de consultants.', APC_PRINCIPE, APC_CHAMP),
+      B('Tu ne dois pas avoir reçu le patient dans les 4 mois précédant l’avis, ni le revoir dans les 4 mois suivants pour la même pathologie.', APC_QUATRE_MOIS),
+      B('Tu adresses au médecin traitant tes conclusions et propositions thérapeutiques ; tu t’engages à ne pas donner au patient de soins continus et à laisser au médecin traitant la charge de surveiller l’application de tes prescriptions.', APC_CONCLUSIONS),
+      B('APC pour une consultation au cabinet, APV pour une visite au domicile du malade ; la page des tarifs d’ameli leur donne une même ligne, hors gériatre, psychiatre ou neurologue.', APC_APV, APC_TARIF),
+      B('Ses honoraires ne se cumulent pas avec ceux d’autres actes faits dans le même temps, sauf des exceptions, dont l’électrocardiogramme, le prélèvement cervicovaginal (JKHD001, pris en charge seulement dans le cadre du dépistage du cancer du col utérin) et une liste de biopsies, parmi lesquelles la biopsie dermoépidermique (QZHA001).', APC_NON_CUMUL),
+      B('L’avis ponctuel de consultant n’entre pas dans le champ de la téléconsultation.', TELECONSULTATION_COMPLEXES),
+    ],
+    pieges: [
+      B('Le coter pour ton propre patient, ou pour un patient sans médecin traitant : l’avis se donne à la demande explicite du médecin traitant. L’outil met la consultation G.', APC_PRINCIPE, APC_CHAMP),
+      B('Le coter sans demande explicite de son médecin traitant : pas d’avis ponctuel, l’outil met la consultation G.', APC_PRINCIPE),
+      B('Suivre le patient : l’avis est ponctuel. Pas de soins continus, ne pas le revoir dans les 4 mois suivants pour la même pathologie ; et pas d’avis ponctuel dans une prise en charge protocolisée (soins itératifs) ni dans une séquence de soins qui fait intervenir plusieurs intervenants l’un après l’autre sans passage par le médecin traitant.', APC_QUATRE_MOIS, APC_CONCLUSIONS, APC_PROTOCOLISEES),
+      B('Ajouter une majoration (nuit, dimanche, enfant…) ou des frais de déplacement : ses honoraires « ne se cumulent pas avec ceux d’autres actes effectués dans le même temps ». Deux lectures : une majoration ou une indemnité n’est pas un acte, elle s’ajoute ; ou rien ne s’ajoute. L’outil ne les ajoute pas et donne les deux lectures en « À vérifier ».', APC_NON_CUMUL),
+      B('Avec un ECG ou un frottis : ce sont des exceptions au non-cumul, mais « dans ce cas, l’acte technique est tarifé à 50% de sa valeur » se lit pour les biopsies seules ou pour toutes les exceptions. L’outil ne couvre pas ce cas ; avec une biopsie de peau, il met la biopsie à 50 %.', APC_NON_CUMUL),
+      B('Le patient d’un associé : la NGAP réserve l’avis à la demande explicite du médecin traitant et ne dit rien d’un associé du même cabinet. L’outil ne couvre pas ce cas.', APC_CHAMP, APC_PRINCIPE),
+    ],
+    caisse: [
+      B('Tes conclusions et propositions thérapeutiques, adressées au médecin traitant.', APC_CONCLUSIONS),
+      B('Besoin d’un bilan complémentaire par un autre professionnel de santé : le texte permet de revoir le patient lors d’une nouvelle consultation ; la première est cotée en avis ponctuel, et la seconde « est valorisée par une CS ».', APC_DEROGATION_A),
+    ],
+    faq: [
+      Q('Un généraliste peut-il coter l’APC ?', 'Oui : l’avis ponctuel de consultant est accessible aux « médecins spécialistes qualifiés en médecine générale par l’Ordre des médecins, agissant à titre de consultants, à la demande explicite du médecin traitant » (NGAP, article 18 B). Pas pour ton propre patient.', APC_CHAMP),
+      Q('APC ou APV ?', 'APC pour une consultation au cabinet, APV pour une visite au domicile du malade (NGAP, article 18 B). En visite, la MD et les indemnités de déplacement se lisent de deux façons : l’outil ne les ajoute pas et donne les deux lectures.', APC_APV, APC_NON_CUMUL),
+      Q('Combien de fois pour un même patient ?', 'L’avis est ponctuel : tu ne dois pas avoir reçu le patient dans les 4 mois précédant l’avis, ni le revoir dans les 4 mois suivants pour la même pathologie (NGAP, article 18 B).', APC_QUATRE_MOIS),
+      Q('Peut-on y ajouter un acte technique ?', 'Ses honoraires ne se cumulent pas avec ceux d’autres actes faits dans le même temps, sauf des exceptions, dont l’électrocardiogramme, le frottis de dépistage et des biopsies (NGAP, article 18 B). Avec une biopsie de peau, l’outil met l’APC et la biopsie à 50 % ; avec un ECG ou un frottis, le texte se lit de deux façons, et l’outil ne couvre pas ce cas.', APC_NON_CUMUL),
+      Q('Et en téléconsultation ?', 'Non : « Les consultations complexes, très complexes et l’avis ponctuel de consultant, par leur nature, ne rentrent pas dans le champ de la téléconsultation » (mémo d’ameli sur la télémédecine).', TELECONSULTATION_COMPLEXES),
+    ],
+    voisines: ['teleconsultation', 'ecg', 'visite-a-domicile'],
+    preRempli: { actes: ['avis-consultant'] },
+  },
+  {
+    slug: 'consultations-complexes-enfant',
+    codes: ['CSO', 'CTE', 'CSE', 'ASE'],
+    titre: t('Cotation CSO, CTE, CSE, ASE : consultations de l’enfant'),
+    h1: t('Cotation des consultations complexes et très complexes de l’enfant (CSO, CTE, CSE, ASE)'),
+    fil: 'Consultations complexes de l’enfant',
+    description: t('CSO pour l’enfant de 3 à 12 ans en risque d’obésité, CTE pour un repérage, CSE pour l’enfant autiste, ASE à l’entrée en protection de l’enfance : les règles.'),
+    partage: 'CSO, CTE, CSE, ASE : consultations de l’enfant',
+    texteLe: TEXTE_VAGUE_3,
+    reponse: { actes: ['cso'], relation: 'mt', age: '6-15', enfant3a12: 'oui' },
+    phrase: { codes: ['CSO'], cumul: B('À la place de la consultation G, à tarif opposable, par le médecin traitant d’un enfant de 3 à 12 ans inclus en risque avéré d’obésité ; deux fois par an au plus.', CSO, CSO_DEUX_FOIS, COMPLEXES_MEG) },
+    associations: [
+      { libelle: t('CSO : enfant de 3 à 12 ans, son médecin traitant'), reponses: { actes: ['cso'], relation: 'mt', age: '6-15', enfant3a12: 'oui' } },
+      { libelle: t('CTE : repérage chez un enfant de moins de 6 ans, pas de MEG'), reponses: { actes: ['cte'], relation: 'mt', age: '0-5' }, sans: ['MEG'] },
+      { libelle: t('CSE : suivi annuel d’un enfant autiste'), reponses: { actes: ['cse'], relation: 'mt', age: '6-15' } },
+      { libelle: t('ASE : bilan à l’entrée dans la protection de l’enfance'), reponses: { actes: ['ase'], age: '6-15' } },
+      { libelle: t('CTE, enfant sans médecin traitant adressé par le SAS : pas de SNP'), reponses: { actes: ['cte'], relation: 'sans-mt', age: '0-5', adresse: 'sas' }, sans: ['SNP'] },
+      { libelle: t('CSO pour l’enfant d’un autre médecin traitant : une consultation G'), reponses: { actes: ['cso'], relation: 'autre-mt', age: '6-15', enfant3a12: 'oui' }, sans: ['CSO'] },
+    ],
+    conditions: [
+      B('CSO : consultation complexe réalisée par le médecin traitant de l’enfant, réservée aux enfants de 3 à 12 ans inclus et en risque avéré d’obésité sur la base du suivi de la courbe de corpulence ; pas plus de deux fois par an et par enfant.', CSO, CSO_DEUX_FOIS),
+      B('CTE : consultation très complexe du médecin généraliste ou du pédiatre, pour confirmer ou infirmer un risque de trouble du neuro-développement (TND) chez un enfant présentant des signes inhabituels du développement, à partir de signes d’alerte selon les recommandations HAS, ou un risque de trouble de la relation précoce parents-enfant. Quel que soit le motif, une seule consultation de repérage CTE par enfant.', CTE_TND, CTE_RELATION, CTE_UNE_SEULE),
+      B('Pour le repérage d’un TND, le médecin doit être en capacité de réaliser et interpréter les tests de repérage par le biais d’une formation spécifique.', CTE_FORMATION),
+      B('CSE : consultation annuelle complexe de suivi d’un enfant autiste, par le médecin généraliste, le pédiatre ou le psychiatre, en lien avec les professionnels de deuxième ligne. Elle « ne peut être facturée qu’une seule fois par an par un médecin généraliste, pédiatre ou psychiatre » : une par an pour chaque médecin, ou une par an pour l’enfant ; le texte se lit des deux façons.', CSE, CSE_UNE_FOIS),
+      B('ASE : le bilan de santé et de prévention obligatoire prévu à l’entrée du mineur dans le dispositif de protection de l’enfance, par le médecin généraliste ou le pédiatre.', ASE),
+      B('Toutes se facturent à tarif opposable ; elles n’ouvrent pas droit aux majorations pédiatriques ni à la MEG, ne se cumulent pas avec les majorations de coordination, ni entre elles.', COMPLEXES_MEG, TRES_COMPLEXES_MEG, COMPLEXES_NON_CUMUL, TRES_COMPLEXES_NON_CUMUL),
+    ],
+    pieges: [
+      B('La CSO pour l’enfant d’un autre médecin traitant : elle est réalisée par le médecin traitant de l’enfant. L’outil met la consultation G.', CSO),
+      B('La CSO pour l’enfant d’un associé : l’associé n’est considéré comme médecin traitant que « dans le cadre du parcours de soins », lorsque le médecin traitant désigné est indisponible. Deux lectures : la CSO lui est ouverte dans ce cas, ou elle reste celle du seul médecin traitant désigné. L’outil ne l’ajoute pas et le signale en « À vérifier ».', CSO, MT_ASSIMILES),
+      B('Ajouter la MEG pour un enfant de moins de 6 ans, ou une majoration de coordination : ces consultations n’y ouvrent pas droit.', COMPLEXES_MEG, TRES_COMPLEXES_MEG),
+      B('Une seconde CTE pour le même enfant : une seule par enfant, que le repérage porte sur un TND ou sur la relation précoce parents-enfant.', CTE_UNE_SEULE),
+      B('Ajouter un ECG ou un autre acte : seul l’acte dont les honoraires sont les plus élevés est noté, et les consultations complexes et très complexes ne se cumulent pas entre elles ; l’outil ne couvre pas ces paires.', ART_11_A, COMPLEXES_NON_CUMUL, TRES_COMPLEXES_NON_CUMUL),
+      B('En téléconsultation : les consultations complexes et très complexes n’entrent pas dans le champ de la téléconsultation. L’outil met la TCG, si le parcours est respecté.', TELECONSULTATION_COMPLEXES),
+      B('L’ASE ou la CSE d’un patient de 16 ans ou plus : l’ASE est celle de l’entrée du mineur, et la CSE vise un enfant sans que la NGAP écrive jusqu’à quel âge. De 16 à 25 ans, l’outil ne les ajoute pas et le signale en « À vérifier ».', ASE, CSE),
+    ],
+    caisse: [
+      B('Sur la feuille de soins, le code prestation transmis est CCX pour la CSO, la CSE et l’ASE, CCE pour la CTE ; la CSE, l’ASE et la CTE donnent lieu à l’inscription de leur code dans le dossier médical du patient.', CSO_DEUX_FOIS, CSE_UNE_FOIS, ASE_CCX, CSE_RETOUR, CTE_CCE),
+      B('CTE : si tu n’es pas le médecin traitant de l’enfant, un retour au médecin traitant désigné pour son suivi, par courrier ou voie électronique sécurisée ; CSE : « le cas échéant », le même retour.', CTE_CCE, CSE_RETOUR),
+      B('CTE : le cas échéant, tu engages le parcours de bilan et d’intervention précoce et adresses la famille à la structure pluriprofessionnelle chargée de le coordonner, ou orientes vers la 2e ligne.', CTE_CCE),
+      B('ASE : le bilan repère les besoins en termes de prévention et de soins, inscrits dans le projet pour l’enfant (PPE).', ASE),
+    ],
+    faq: [
+      Q('Qui peut coter la CSO ?', 'Le médecin traitant de l’enfant, pour un enfant de 3 à 12 ans inclus en risque avéré d’obésité sur la base du suivi de la courbe de corpulence, deux fois par an au plus, à tarif opposable (NGAP, article 15.8).', CSO, CSO_DEUX_FOIS, COMPLEXES_MEG),
+      Q('Combien de CTE par enfant ?', 'Une seule : « Quel que soit le motif médical de la consultation, une seule consultation de repérage CTE peut être facturée par enfant » (NGAP, article 15.9).', CTE_UNE_SEULE),
+      Q('Une CSE par an : pour qui ?', 'Elle « ne peut être facturée qu’une seule fois par an par un médecin généraliste, pédiatre ou psychiatre » (NGAP, article 15.8). Deux lectures : une par an pour chaque médecin, ou une par an pour l’enfant, quel que soit le médecin. Si une autre a été facturée cette année pour cet enfant, vérifie avant de la coter.', CSE_UNE_FOIS),
+      Q('Avec la MEG ?', 'Non : ces consultations n’ouvrent pas droit aux majorations pédiatriques ni à la MEG, et ne se cumulent pas avec les majorations de coordination (NGAP, articles 15.8 et 15.9).', COMPLEXES_MEG, TRES_COMPLEXES_MEG),
+      Q('Quel code prestation transmettre ?', 'CCX pour la CSO, la CSE et l’ASE ; CCE pour la CTE (NGAP, articles 15.8 et 15.9).', CSO_DEUX_FOIS, CSE_UNE_FOIS, ASE_CCX, CTE_CCE),
+    ],
+    voisines: ['examens-obligatoires-enfant', 'sante-sexuelle-jeunes', 'inscription-medecin-traitant'],
+    preRempli: { age: '6-15' },
   },
 ];
 

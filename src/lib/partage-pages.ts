@@ -88,6 +88,9 @@ const POSE_ACTE: Record<string, Pick<PartagePage, 'pose' | 'garde'>> = {
   'sante-sexuelle-jeunes': { pose: 'f-reflexion' },
   'soins-non-programmes': { pose: 'calcul' },
   'teleconsultation': { pose: 'f-tablette' },
+  // La troisième vague (§ 9.jn).
+  'avis-de-consultant': { pose: 'reflexion' },
+  'consultations-complexes-enfant': { pose: 'f-checklist' },
 };
 
 /** Chemin de la page (comme la prop `path` de BaseLayout) → ce que montre son image. */
