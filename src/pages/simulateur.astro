@@ -322,23 +322,29 @@ const fleche =
         </section>
 
         <section class="bareme" aria-labelledby="bareme-title">
-          <h2 id="bareme-title">Tes cotisations au RSPM en {ANNEE_REPERES}, selon tes rétrocessions</h2>
-          <p class="lead">Le RSPM est une option des remplaçants et des régulateurs sans autre activité libérale. Ce que tu paies à l'Urssaf pour l'année, part de la CARMF comprise, selon la couverture d'invalidité-décès que tu choisis.</p>
+          <div class="reperes-tete">
+            <h2 id="bareme-title">Tes cotisations au RSPM en {ANNEE_REPERES}</h2>
+            <p class="lead">Ce que tu paies à l'Urssaf pour l'année, part de la CARMF comprise, selon tes rétrocessions et ta couverture d'invalidité-décès.</p>
+          </div>
           <div class="bareme-cadre">
             <table>
               <caption class="sr">Cotisations au RSPM en {ANNEE_REPERES} selon les rétrocessions de l'année</caption>
               <thead>
-                <tr><th scope="col">Rétrocessions de l'année</th><th scope="col">Invalidité-décès à 25 %</th><th scope="col">À 100 %</th></tr>
+                <tr><th scope="col" rowspan="2">Rétrocessions de l'année</th><th scope="colgroup" colspan="2" class="bareme-groupe">Invalidité-décès à</th></tr>
+                <tr><th scope="col">25{'\u00a0'}%</th><th scope="col">100{'\u00a0'}%</th></tr>
               </thead>
               <tbody>
                 {BAREME_RSPM.map((l) => (
-                  <tr><th scope="row">{nombreFr(l.retro)} €</th><td>{nombreFr(l.quart)} €</td><td>{nombreFr(l.plein)} €</td></tr>
+                  <tr><th scope="row">{nombreFr(l.retro)}{'\u00a0'}€</th><td>{nombreFr(l.quart)}{'\u00a0'}€</td><td>{nombreFr(l.plein)}{'\u00a0'}€</td></tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p class="bareme-note">
-            Le calcul : 13,5 % de tes rétrocessions brutes jusqu'à 19 000 €, 21,2 % sur la part au-dessus, sans déduire tes charges, plus l'invalidité-décès ({nombreFr(RID_RSPM.quart)} € par an à 25 %, {nombreFr(RID_RSPM.plein)} € à 100 %). Le RSPM s'ouvre jusqu'à 19 000 € de rétrocessions ; au-dessus, tu y restes jusqu'au 31 décembre, et tu le quittes au 1er janvier qui suit une année au-dessus de 38 000 €, ou la deuxième de suite au-dessus de 19 000 €. Au régime classique (PAMC), les cotisations dépendent de ton bénéfice, de ton secteur et de ton année d'activité : le simulateur les demande à l'API officielle de l'Urssaf.
+          <p class="reperes-sources bareme-note">
+            13,5{'\u00a0'}% de tes rétrocessions brutes jusqu'à 19{'\u00a0'}000{'\u00a0'}€, 21,2{'\u00a0'}% sur la part au-dessus, sans déduire tes charges, plus l'invalidité-décès ({nombreFr(RID_RSPM.quart)}{'\u00a0'}€ par an à 25{'\u00a0'}%, {nombreFr(RID_RSPM.plein)}{'\u00a0'}€ à 100{'\u00a0'}%).
+          </p>
+          <p class="reperes-sources">
+            Le RSPM est une option des remplaçants et des régulateurs sans autre activité libérale. Il s'ouvre jusqu'à 19{'\u00a0'}000{'\u00a0'}€ de rétrocessions ; au-dessus, tu y restes jusqu'au 31 décembre, et tu le quittes au 1er janvier qui suit une année au-dessus de 38{'\u00a0'}000{'\u00a0'}€, ou la deuxième de suite au-dessus de 19{'\u00a0'}000{'\u00a0'}€. Au régime classique (PAMC), les cotisations dépendent de ton bénéfice, de ton secteur et de ton année d'activité : le simulateur les demande à l'API officielle de l'Urssaf.
           </p>
         </section>
 
@@ -627,18 +633,32 @@ const fleche =
   /* Texte grossi : un mot plus large que sa fiche se coupe au lieu de la pousser
      (la propriété s'hérite : elle vaut aussi dans l'îlot). */
   main { overflow-wrap: break-word; }
-  /* Barème du RSPM (§ 9.jr) */
-  .bareme { margin-top: 3.5rem; }
-  .bareme .lead { margin-top: 0.5rem; }
-  .bareme-cadre { max-width: 46rem; margin-top: 1.25rem; overflow-x: auto; background: var(--paper); border-radius: 1.25rem; border: 1px solid var(--line); }
+  /* Barème du RSPM (§ 9.jr) : la tête et les lignes de sources des six repères, une fiche
+     de papier centrée comme les repères. */
+  .bareme { margin-top: 72px; }
+  .bareme-cadre { max-width: 40rem; margin: 0 auto; overflow-x: auto; background: var(--paper); border-radius: 26px; box-shadow: var(--clay); }
   .bareme-cadre table { width: 100%; border-spacing: 0; font-size: 1rem; }
-  .bareme-cadre :is(th, td) { padding: 0.75rem 1rem; text-align: right; white-space: nowrap; }
-  .bareme-cadre :is(th, td):first-child { text-align: left; }
-  .bareme-cadre thead th { font-size: 0.875rem; font-weight: 660; color: var(--ink-2); white-space: normal; vertical-align: bottom; }
-  @media (max-width: 479px) { .bareme-cadre :is(th, td) { padding: 0.625rem 0.625rem; } .bareme-cadre table { font-size: 0.9375rem; } }
-  .bareme-cadre tbody th { font-weight: 660; }
+  .bareme-cadre :is(th, td) { padding: 14px 22px; text-align: right; white-space: nowrap; }
+  .bareme-cadre tbody th, .bareme-cadre thead th[rowspan] { text-align: left; }
+  /* Les deux colonnes de montants à largeur fixe : l'en-tête « Invalidité-décès à » se tient
+     au-dessus d'elles seules, centré, souligné d'un filet. */
+  .bareme-cadre td, .bareme-cadre thead tr + tr th { width: 7.5rem; }
+  .bareme-cadre thead th { padding-top: 18px; font-size: 0.875rem; font-weight: 660; color: var(--ink-2); white-space: normal; vertical-align: bottom; }
+  .bareme-cadre thead tr + tr th { padding-bottom: 12px; }
+  .bareme-cadre .bareme-groupe { text-align: center; padding-bottom: 8px; box-shadow: inset 0 -1px 0 var(--line); }
+  .bareme-cadre thead tr + tr th { padding-top: 10px; }
+  .bareme-cadre tbody th { font-weight: 660; color: var(--ink); }
+  .bareme-cadre tbody td { color: var(--ink); }
   .bareme-cadre tbody tr > * { border-top: 1px solid var(--line); }
-  .bareme-note { margin-top: 1rem; font-size: 0.9375rem; color: var(--ink-2); max-width: 46rem; }
+  .bareme-cadre tbody tr:last-child > * { padding-bottom: 18px; }
+  .bareme-note { margin-top: 22px; }
+  .bareme .reperes-sources { max-width: 40rem; }
+  .bareme .reperes-sources + .reperes-sources { margin-top: 10px; }
+  @media (max-width: 559px) {
+    .bareme { margin-top: 56px; }
+    .bareme-cadre :is(th, td) { padding-left: 14px; padding-right: 14px; }
+    .bareme-cadre table { font-size: 0.9375rem; }
+  }
   .num { white-space: nowrap; }
   /* Dans un libellé de pli : le groupe reste sur une ligne tant qu'il y tient ;
      plus large que sa fiche (texte grossi), il se coupe au lieu de la pousser. */
