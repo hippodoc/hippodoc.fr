@@ -19894,6 +19894,36 @@ seulement les 7 pages des cotations, les 4 articles, `llms.txt`, `sitemap-0.xml`
 et la feuille des cotations (`lien.*.css`) ; la feuille commune garde son nom. Lighthouse local (téléphone) : moyeu
 99 / 100 / 100 / 100, ECG 100 / 100 / 100 / 100. Titres ≤ 53 signes, descriptions ≤ 154.
 
+### 9.jl Nouvel outil : « Mon premier rempla » (15 décembre 2026)
+
+Demande du propriétaire : « Go pour mon premier rempla […] construis-la dans notre style parfait, stylé, épuré,
+complet, à jour, pertinent et SEO senior friendly ». Conception :
+`docs/superpowers/specs/2026-12-15-premier-remplacement-design.md` ; plan :
+`docs/superpowers/plans/2026-12-15-premier-remplacement.md`.
+
+- Adresse **`/outils/premier-remplacement`** (figée), groupe « Contrats et démarches », `id` `premier-remplacement`
+  (registre, icône, preuve « N démarches · vérifiées le … »). Titre « Premier remplacement : la checklist des
+  démarches » ; `<h1>` « Mon premier rempla : tes démarches, dans l'ordre ». Requête visée : « checklist premier
+  remplacement » ; l'article voisin (`checklist-administrative-medecin-remplacant`, même sujet) garde
+  l'explication et renvoie vers l'outil (« six démarches », lien ajouté sur des mots déjà là, `updatedDate` du
+  15 décembre 2026).
+- Profil sans script (radios, `reglesDuProfil` dans <head>) : interne, docteur junior ou thésé ; RSPM, PAMC ou pas
+  encore choisi. Dix démarches au plus, dans l'ordre (licence ou inscription au tableau, tableau spécial des
+  docteurs juniors, RCP, CPAM, carte et e-CPS, contrat, URSSAF selon le régime, CARMF selon le régime, compte et
+  espace professionnel), puis « à chaque rempla » et « chaque année ». Chaque phrase reprend une formulation
+  retenue de `outils/guide-remplacant/verification/` (date affichée : celle de cette vérification, 15 novembre
+  2026). Textes de liaison nouveaux (chapô, intertitres, « Le piège ») : à relire par le propriétaire.
+- Îlots : `Progression.tsx` (`client:idle` : il rend le profil gardé, en haut de page ; cases et profil dans
+  `localStorage`, clés `hippodoc-premier-rempla` et `-profil`) et `MaFac.tsx` (`client:visible`, dans la carte de
+  la licence : la liste des conseils de la licence fac par fac, comment envoyer, la date de fin, la fiche).
+  Cases, profil et fac sous `ph-no-capture` ; aucun événement. Logique testée : `npm run test:premier-rempla`.
+- Cinq questions (FAQPage, distinctes des étapes). `PLANCHER_FAQ` 105 pages, 654 questions (base).
+- `/outils` : la question « D'où viennent les chiffres ? » nomme la liste ; `OUTILS_LAST_UPDATED_ISO` au
+  15 décembre 2026 ; `llms.txt`, image de partage (sable, `f-checklist`), sitemap (`PREMIER_REMPLA_LAST_UPDATED_ISO`).
+  En-tête et pied non touchés (la liste du menu est pleine ; à décider).
+- Vérifié : essais (9), build, `verify-site.mjs`, feuille commune inchangée, Chromium 390 et 1 440 px (profil,
+  cases gardées, fac, stockage corrompu), WebKit, Lighthouse 100 / 100 / 100 / 100, CLS 0.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le
