@@ -91,7 +91,8 @@ const COE_MEG = 'ameli-ngap-p-33-art-14-9-meg';
 const COE_MEMO = 'ameli-memo-facturation-mg-p-2-coe';
 const COD_COB = 'jo-decision-uncam-2024-10-29-art-7-vii-b';
 const MOP = 'ameli-ngap-p-48-art-15-2-5';
-const MOP_TARIF = 'ameli-tarifs-mg-p-14-15-mop';
+/** La note (6) de la page des tarifs d’ameli, qui borne la MOP au secteur à tarif opposable et à l’OPTAM. */
+const TARIF_NOTE_6 = 'ameli-tarifs-mg-p-24-note-6';
 const CCP = 'ameli-ngap-p-31-art-14-8';
 const CCP_UNE_FOIS = 'ameli-ngap-p-31-art-14-8-une-fois';
 const CCP_ANONYMAT = 'ameli-ngap-p-32-art-14-8-anonymat';
@@ -105,6 +106,7 @@ const MRT_ATTESTER = 'ameli-ngap-p-90-art-22-2-attester';
 const MRT_NON_CUMUL = 'ameli-ngap-p-90-art-22-2-non-cumul';
 const MRT_SHE = 'ameli-ngap-p-90-art-22-2-she';
 const MVR = 'ameli-ngap-p-27-art-14-1-5';
+const MDD_SAMEDI = 'jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2';
 const TCG_PARCOURS = 'jo-convention-2024-06-04-p-134-art-87-3';
 const TCG_ALTERNANCE = 'jo-convention-2024-06-04-p-134-art-87-3-2';
 const TCG_EXCEPTIONS = 'jo-convention-2024-06-04-p-134-135-art-87-4';
@@ -220,7 +222,7 @@ export const PAGES_ACTES: PageActe[] = [
     faq: [
       Q('Qui peut facturer une consultation longue ?', 'Le médecin traitant, pour son patient de plus de 80 ans, au tarif opposable, chacune une fois par an (NGAP, article 15.2, décision de l’UNCAM du 29 octobre 2024). Si tu remplaces le médecin traitant, tu adoptes sa situation : l’outil te les ouvre pour ses patients et le signale en « À vérifier ».', GL, REMPLACANT),
       Q('Mon patient a 80 ans : GL ou pas ?', 'Le texte dit « plus de 80 ans ». Le mémo d’ameli lit « 80 ans ou plus » ; une autre lecture attend le 81e anniversaire. Tant que ce n’est pas tranché, l’outil met la consultation G sur la ligne, que les deux lectures facturent, et donne les deux lectures.', GL, MEMO_GL1),
-      Q('Après une hospitalisation : GL1, MSH ou MIC ?', 'Une seule des trois pour une même hospitalisation. Quand deux sont possibles (hospitalisation avec notion de sévérité, ou insuffisance cardiaque), l’outil montre les deux cotations avec leurs conditions, sans choisir pour toi.', GL1, MSH, MIC),
+      Q('Combien de GL1 par an ?', 'Une par an et par patient de plus de 80 ans, comme la GL2 et la GL3 (décision de l’UNCAM du 29 octobre 2024) ; le mémo d’ameli le redit : « une fois par an et par patient ». Et, pour une même hospitalisation, une seule de GL1, MIC ou MSH : la page de la sortie d’hospitalisation compare les trois.', GL, MEMO_GL1, GL1),
       Q('Dossier d’APA : GL3 ou MPH ?', 'L’une ou l’autre, pas les deux pour un même patient. La convention ouvre la MPH sans condition d’âge ; le mémo d’ameli la réserve au patient dont tu n’es pas le médecin traitant ou qui a moins de 80 ans. La convention est de rang plus haut : l’outil montre les deux codes, et le mémo en « À vérifier ».', GL3, MPH_APA_CONVENTION, MEMO_MPH_APA),
     ],
     voisines: ['dossier-mdph', 'visite-longue', 'ecg'],
@@ -429,7 +431,7 @@ export const PAGES_ACTES: PageActe[] = [
     partage: 'MSH et MIC après une sortie d’hospitalisation',
     texteLe: TEXTE_VAGUE_2,
     reponse: { actes: ['apres-hospit'], relation: 'mt', age: '26-79', hospitMotif: 'severe', hospitDelai: '30j' },
-    phrase: { codes: ['MSH'], s2Autre: true, cumul: B('En sus de la consultation G, par le médecin traitant, dans les 30 jours après l’hospitalisation ; en secteur 2 sans OPTAM, seulement pour un patient bénéficiaire de la complémentaire santé solidaire.', MSH, MSH_C2S) },
+    phrase: { codes: ['MSH'], s2Autre: true, cumul: B('En sus de la consultation ou de la visite, par le médecin traitant, dans les 30 jours après une hospitalisation avec notion de sévérité ; en secteur 2 sans OPTAM, seulement pour un patient bénéficiaire de la complémentaire santé solidaire.', MSH, MSH_C2S) },
     associations: [
       { libelle: t('MSH : séjour avec notion de sévérité, dans les 30 jours'), reponses: { actes: ['apres-hospit'], relation: 'mt', age: '26-79', hospitMotif: 'severe', hospitDelai: '30j' }, s2Autre: true },
       { libelle: t('MIC : insuffisant cardiaque, avant la fin du 2e mois'), reponses: { actes: ['apres-hospit'], relation: 'mt', age: '26-79', hospitMotif: 'insuffisance-cardiaque', hospitDelai: '2mois' }, s2Autre: true },
@@ -443,13 +445,14 @@ export const PAGES_ACTES: PageActe[] = [
       B('MIC : le médecin traitant, au cabinet ou à domicile, en présence des aidants habituels, pour un insuffisant cardiaque polypathologique et polymédicamenté, hospitalisé en court séjour pour une décompensation, avant la fin du 2e mois après sa sortie.', MIC),
       B('Les deux se cotent à tarif opposable, en secteur 1 ou en OPTAM ; en secteur 2 sans OPTAM, seulement pour un bénéficiaire de la complémentaire santé solidaire.', MSH_C2S, MSH_OPPOSABLE),
       B('Une seule des deux par séjour hospitalier ; et une seule de GL1, MIC ou MSH pour une même hospitalisation.', MSH_UN_SEJOUR, GL1),
-      B('Si tu remplaces le médecin traitant, ces codes te sont ouverts pour ses patients : le remplaçant « adopte la situation du remplacé ». L’outil le signale en « À vérifier ».', REMPLACANT),
+      B('Si tu remplaces le médecin traitant : l’outil les ajoute, le remplaçant « adopte la situation du remplacé » et « Son activité est assimilée à celle du médecin remplacé au regard de la facturation à l’Assurance maladie » (convention, article 10-4) ; lecture à confirmer, signalée en « À vérifier ».', REMPLACANT),
     ],
     pieges: [
       B('Les coter pour le patient d’un autre médecin traitant : elles sont réservées au médecin traitant du patient.', MSH, MIC),
-      B('Coter la MSH au-delà de 30 jours : passé ce délai, la consultation reste G. Seule la MIC (insuffisance cardiaque) va jusqu’à la fin du 2e mois.', MSH, MIC),
-      B('Plus de 80 ans : la GL1 (consultation longue de sortie d’hospitalisation, dans les 45 jours) est possible aussi. Une seule des trois pour la même hospitalisation ; quand deux sont possibles, l’outil montre les deux cotations, sans choisir.', GL1, MEMO_GL1),
+      B('Coter la MSH au-delà de 30 jours : passé ce délai, plus de MSH. La MIC (insuffisance cardiaque) va jusqu’à la fin du 2e mois ; la GL1 (patient de plus de 80 ans), dans les 45 jours après la sortie ; sinon, G.', MSH, MIC, GL1),
+      B('Plus de 80 ans : la GL1 (consultation longue de sortie d’hospitalisation, dans les 45 jours ; « une fois par an et par patient », précise le mémo d’ameli) est possible aussi. Une seule des trois pour la même hospitalisation ; quand deux sont possibles, l’outil montre les deux cotations, sans choisir.', GL1, MEMO_GL1),
       B('À domicile, la nuit ou le dimanche : avec la MSH ou la MIC, pas de MDN ni de MDD.', MSH_UN_SEJOUR),
+      B('En téléconsultation, ou pour le patient d’un associé : la TCG ouvre droit aux majorations d’une consultation de référence, mais la MSH et la MIC accompagnent une consultation « longue et complexe », et « Les consultations complexes, très complexes […] ne rentrent pas dans le champ de la téléconsultation » (mémo d’ameli) ; et l’associé n’est considéré comme médecin traitant, dans le parcours de soins, que « Lorsque le médecin traitant désigné est indisponible ». Deux lectures : l’outil ne les ajoute pas.', MSH, MIC, TCG_MAJORATIONS, TELECONSULTATION_COMPLEXES, MT_ASSIMILES),
       B('Ajouter un ECG ou un autre acte technique : le texte ne dit pas si une consultation qui porte la MSH ou la MIC reste la consultation de référence ; l’outil ne couvre pas ce cas.', ECG_POINT_3, REFERENCE),
     ],
     caisse: [
@@ -457,10 +460,10 @@ export const PAGES_ACTES: PageActe[] = [
       B('MIC : le texte décrit ce que tu fais (information du patient, efficacité et tolérance du traitement, plan de soins avec le cardiologue correspondant).', MIC),
     ],
     faq: [
-      Q('Qui peut coter la MSH ?', 'Le médecin traitant du patient, à tarif opposable, en secteur 1 ou en OPTAM ; en secteur 2 sans OPTAM, seulement pour un patient bénéficiaire de la complémentaire santé solidaire (NGAP, article 15.5). Si tu remplaces le médecin traitant, tu adoptes sa situation.', MSH, MSH_C2S, REMPLACANT),
+      Q('Qui peut coter la MSH ?', 'Le médecin traitant du patient, à tarif opposable, en secteur 1 ou en OPTAM ; en secteur 2 sans OPTAM, seulement pour un patient bénéficiaire de la complémentaire santé solidaire (NGAP, article 15.5). Si tu remplaces le médecin traitant, le remplaçant « adopte la situation du remplacé » (convention, article 10-4) : l’outil l’ajoute, lecture à confirmer, signalée en « À vérifier ».', MSH, MSH_C2S, REMPLACANT),
       Q('Dans quel délai après la sortie ?', 'MSH : dans les 30 jours suivant l’hospitalisation. MIC : avant la fin du 2e mois suivant la sortie. GL1, pour un patient de plus de 80 ans : dans les 45 jours.', MSH, MIC, GL1),
       Q('MSH, MIC ou GL1 ?', 'Une seule pour une même hospitalisation (décision de l’UNCAM du 29 octobre 2024, GL1 ; NGAP, article 15.5). Quand deux sont possibles, l’outil montre les deux cotations avec leurs conditions, sans choisir pour toi.', GL1, MSH_UN_SEJOUR),
-      Q('Et en visite à domicile ?', 'La MSH vaut pour une consultation ou une visite, la MIC au cabinet ou à domicile. En visite justifiée, la ligne porte VG, MD et la majoration ; la nuit, le dimanche et le samedi après-midi, pas de MDN ni de MDD avec elles.', MSH, MIC, MSH_UN_SEJOUR),
+      Q('Et en visite à domicile ?', 'La MSH vaut pour une consultation ou une visite, la MIC au cabinet ou à domicile. En visite justifiée, la ligne porte VG, MD et la majoration. Les consultations à domicile avec MSH ou MIC ne se facturent ni avec la MDN, ni avec la MDD, qui s’applique « à partir du samedi midi pour la visite à domicile justifiée ».', MSH, MIC, MSH_UN_SEJOUR, MDD_SAMEDI),
     ],
     voisines: ['consultation-longue', 'visite-a-domicile', 'personne-agee'],
     preRempli: { actes: ['apres-hospit'] },
@@ -494,7 +497,9 @@ export const PAGES_ACTES: PageActe[] = [
       B('La coter deux fois pour le même patient : elle n’est facturable qu’une seule fois par patient.', IMT, IMT_MEMO),
       B('Ajouter la MEG ou la MCG : l’IMT n’y ouvre pas droit.', IMT_TRES_COMPLEXE),
       B('En téléconsultation : la déclaration doit être faite en consultation physique, et les consultations très complexes n’entrent pas dans le champ de la téléconsultation. L’outil met la TCG seule.', MT_DECLARATION, TELECONSULTATION_COMPLEXES),
-      B('Ajouter un ECG ou la SNP : l’IMT n’est pas la consultation de référence, seul l’acte le plus élevé est noté ; et la SNP ne se cumule pas avec les consultations très complexes.', REFERENCE, ART_11_A, SNP_NON_CUMUL),
+      B('Ajouter un ECG ou la SNP : l’IMT n’est pas la consultation de référence, seul l’acte le plus élevé est noté ; et la SNP ne se cumule pas avec « les consultations complexes et très complexes du champ des soins non programmés ».', REFERENCE, ART_11_A, SNP_NON_CUMUL),
+      B('À domicile : le texte de l’IMT parle d’une consultation et ne dit rien du lieu ; l’outil ne couvre pas ce cas. La visite longue (VL) vaut pour la première visite au domicile d’un patient qui va entrer dans ta patientèle médecin traitant, en incapacité de se déplacer pour raison médicale, en ALD exonérante ou âgé de plus de 80 ans.', IMT, VL_D),
+      B('Ajouter la MOP pour un patient de plus de 80 ans qui te choisit aujourd’hui : elle vaut pour les patients dont tu n’es pas le médecin traitant, et le changement prend effet à la date de signature du formulaire. Le texte ne dit pas si elle t’est encore ouverte : l’outil ne l’ajoute pas.', MOP, MT_CHANGEMENT),
     ],
     caisse: [
       B('La déclaration de choix du médecin traitant, en ligne ou sur le formulaire cosigné par le patient et toi.', MT_DECLARATION),
@@ -502,7 +507,7 @@ export const PAGES_ACTES: PageActe[] = [
     ],
     faq: [
       Q('Quand coter l’IMT ?', 'Quand un patient en affection longue durée exonérante te déclare médecin traitant : la consultation se cote IMT, à la place de G, à tarif opposable (NGAP, article 18.2).', IMT),
-      Q('Combien de fois ?', 'Une seule fois par patient (NGAP, article 18.2). L’outil te demande si c’est la première.', IMT, IMT_MEMO),
+      Q('Combien de fois ?', 'Une seule fois par patient (NGAP, article 18.2). L’acte de l’outil est la première consultation comme médecin traitant : à ne cocher qu’une fois pour ce patient.', IMT, IMT_MEMO),
       Q('Peut-on l’ajouter à la MEG ou à la MCG ?', 'Non. Consultation très complexe, elle ne se cumule pas avec une majoration de coordination et n’ouvre pas droit à la MEG (NGAP, article 18.2).', IMT_TRES_COMPLEXE),
       Q('Et en téléconsultation ?', 'Non : la déclaration de choix du médecin traitant s’effectue lors d’une consultation physique (convention, article 18-2), et les consultations très complexes n’entrent pas dans le champ de la téléconsultation.', MT_DECLARATION, TELECONSULTATION_COMPLEXES),
     ],
@@ -515,7 +520,7 @@ export const PAGES_ACTES: PageActe[] = [
     titre: t('Cotation COE : examens obligatoires de l’enfant'),
     h1: t('Cotation des examens obligatoires de l’enfant (COE, COD, COB)'),
     fil: 'Examens obligatoires de l’enfant',
-    description: t('COE pour les trois examens du nourrisson (8 jours, 9e mois, 24e mois), COD avant 6 ans, COB après : fenêtres, MEG, certificat et exemples.'),
+    description: t('COE pour les trois examens du nourrisson (8 premiers jours, 9e ou 10e mois, 24e ou 25e mois), COD avant 6 ans, COB après : MEG, certificat, exemples.'),
     partage: 'COE, COD, COB : examens obligatoires de l’enfant',
     texteLe: TEXTE_VAGUE_2,
     reponse: { actes: ['examen-enfant'], examenEnfant: 'coe-8-10m', age: '0-5' },
@@ -535,7 +540,7 @@ export const PAGES_ACTES: PageActe[] = [
     ],
     pieges: [
       B('Ajouter la MEG : les consultations obligatoires de l’enfant ne se cumulent pas avec elle.', COE_MEG),
-      B('Coter une COE hors de ses fenêtres (après la veille des 10 mois, ou des 25 mois) : ce n’est plus un examen du nourrisson ; selon l’âge, COD ou COB si c’est un autre examen obligatoire, sinon G.', COE, COD_COB),
+      B('Coter une COE hors de ses trois fenêtres (les huit jours suivant la naissance, du jour des 8 mois à la veille des 10 mois, du jour des 23 mois à la veille des 25 mois), avant comme après : ce n’est pas un examen du nourrisson ; selon l’âge, COD ou COB si c’est un autre examen obligatoire, sinon G.', COE, COE_MEMO, COD_COB),
       B('En secteur 2 sans OPTAM, avec dépassement : le généraliste facture COV avant 6 ans et COA ensuite, des codes que l’outil ne couvre pas (il compte au tarif opposable).', COD_COB),
       B('Ajouter un ECG ou un autre acte technique : l’examen obligatoire n’est pas la consultation de référence, seul l’acte le plus élevé est noté.', REFERENCE, ART_11_A, ECG_POINT_3),
       B('À domicile ou en téléconsultation : le texte parle de consultations, il ne dit rien du lieu ; l’outil ne couvre pas ce cas.', COE),
@@ -560,11 +565,11 @@ export const PAGES_ACTES: PageActe[] = [
     titre: t('Cotation MOP : majoration personne âgée de plus de 80 ans'),
     h1: t('Cotation de la majoration personne âgée (MOP)'),
     fil: 'Personne âgée (MOP)',
-    description: t('La MOP s’ajoute à la consultation ou à la visite d’un patient de plus de 80 ans dont tu n’es pas le médecin traitant, en secteur 1 ou OPTAM : les pièges.'),
+    description: t('La MOP, patient de plus de 80 ans, secteur 1 ou OPTAM : quand le généraliste non médecin traitant la cote, les deux lectures du texte, les pièges.'),
     partage: 'MOP : patient de plus de 80 ans',
     texteLe: TEXTE_VAGUE_2,
     reponse: { age: '81-plus', relation: 'sans-mt' },
-    phrase: { codes: ['MOP'], s2Autre: true, cumul: B('En sus de la consultation, de la téléconsultation ou de la visite, en secteur 1 ou en OPTAM, quand tu n’es pas le médecin traitant du patient.', MOP) },
+    phrase: { codes: ['MOP'], s2Autre: true, cumul: B('En sus de la consultation, de la téléconsultation ou de la visite d’un patient de plus de 80 ans, en secteur 1 ou en OPTAM : « pour les patients dont ils ne sont pas le médecin traitant et pour les médecins généralistes en l’absence du médecin traitant » (NGAP, article 15.2.5). Pour un patient sans médecin traitant, toutes les lectures la donnent.', MOP) },
     associations: [
       { libelle: t('Patient de 81 ans sans médecin traitant, au cabinet'), reponses: { age: '81-plus', relation: 'sans-mt' }, s2Autre: true },
       { libelle: t('Le même, en visite justifiée'), reponses: { age: '81-plus', relation: 'sans-mt', ...VISITE_JUSTIFIEE }, s2Autre: true },
@@ -574,22 +579,23 @@ export const PAGES_ACTES: PageActe[] = [
     ],
     conditions: [
       B('La MOP s’ajoute aux consultations, téléconsultations ou visites des patients âgés de plus de 80 ans.', MOP),
-      B('Elle est réservée aux médecins en secteur à honoraires opposables et à ceux qui ont adhéré à l’OPTAM ou à l’OPTAM-ACO : en secteur 2 sans OPTAM, pas de MOP.', MOP, MOP_TARIF),
+      B('Elle est réservée aux médecins en secteur à honoraires opposables et à ceux qui ont adhéré à l’OPTAM ou à l’OPTAM-ACO : en secteur 2 sans OPTAM, pas de MOP.', MOP, TARIF_NOTE_6),
       B('Elle bénéficie aux médecins pour les patients dont ils ne sont pas le médecin traitant, et aux généralistes en l’absence du médecin traitant. Pour un patient sans médecin traitant, toutes les lectures la donnent.', MOP),
     ],
     pieges: [
       B('La coter pour ton propre patient : tu en es le médecin traitant, elle ne s’applique pas.', MOP),
-      B('Le patient de 80 ans, pas encore 81 : le texte dit « plus de 80 ans ». Dès 80 ans ou à partir de 81 ans, il ne le tranche pas : l’outil laisse la MOP hors de la ligne et donne les deux lectures en « À vérifier ».', MOP),
+      B('Le patient de 80 ans, pas encore 81 : le texte dit « plus de 80 ans ». Il ne dit pas si c’est dès 80 ans ou à partir de 81 ans : l’outil laisse la MOP hors de la ligne et donne les deux lectures en « À vérifier ».', MOP),
       B('Le remplaçant, pour un patient du remplacé : il voit le patient en l’absence du médecin traitant, mais il adopte aussi la situation du remplacé et son activité est assimilée à la sienne. Deux lectures : l’outil les donne en « À vérifier ».', MOP, REMPLACANT),
       B('Le patient d’un autre médecin traitant, de passage, ou d’un associé : la seconde phrase du texte se lit comme un ajout ou comme une restriction. L’outil laisse la MOP hors de la ligne et donne les lectures.', MOP, MT_ASSIMILES),
+      B('Le patient qui te choisit aujourd’hui comme médecin traitant : la MOP vaut pour les patients dont tu n’es pas le médecin traitant, et le changement prend effet à la date de signature du formulaire. Le texte ne dit pas si elle t’est encore ouverte : l’outil ne l’ajoute pas.', MOP, MT_CHANGEMENT),
       B('La mettre sur un acte de la CCAM : une majoration de la NGAP ne s’applique pas à un acte technique, elle reste sur la consultation.', ART_11_A),
     ],
     caisse: [
-      B('La MOP se saisit en plus de la consultation (G), de la téléconsultation (TCG) ou de la visite (VG).', MOP, MOP_TARIF),
+      B('La MOP se saisit en plus de la consultation (G), de la téléconsultation (TCG) ou de la visite (VG).', MOP),
       B('Si tu remplaces, ton secteur est celui du remplacé : tu adoptes sa situation.', REMPLACANT),
     ],
     faq: [
-      Q('Qui peut coter la MOP ?', 'Un médecin en secteur 1 ou en OPTAM, pour un patient de plus de 80 ans dont il n’est pas le médecin traitant, ou, pour un généraliste, en l’absence du médecin traitant (NGAP, article 15.2.5).', MOP),
+      Q('Qui peut coter la MOP ?', 'Un médecin en secteur 1 ou en OPTAM, pour un patient de plus de 80 ans dont il n’est pas le médecin traitant, ou, pour un généraliste, en l’absence du médecin traitant (NGAP, article 15.2.5). Cette seconde phrase se lit comme un ajout ou comme une restriction : pour le patient d’un autre médecin traitant, de passage, l’outil n’ajoute pas la MOP et donne les deux lectures.', MOP),
       Q('À partir de quel âge ?', 'Le texte dit « plus de 80 ans ». À 81 ans et plus, aucun doute. À 80 ans, pas encore 81, il se lit de deux façons : l’outil n’ajoute pas la MOP et donne les deux lectures.', MOP),
       Q('En téléconsultation ou en visite ?', 'Oui : elle est facturable en sus des consultations, téléconsultations ou visites (NGAP, article 15.2.5).', MOP),
       Q('Je remplace : MOP pour les patients du médecin remplacé ?', 'Deux lectures. Tu vois le patient en l’absence de son médecin traitant ; mais tu adoptes la situation du remplacé, et ton activité est assimilée à la sienne pour la facturation (convention, article 10-4). L’outil ne tranche pas : il donne les deux lectures en « À vérifier ».', MOP, REMPLACANT),
@@ -601,7 +607,7 @@ export const PAGES_ACTES: PageActe[] = [
     slug: 'sante-sexuelle-jeunes',
     codes: ['CCP'],
     titre: t('Cotation CCP : santé sexuelle et contraception des jeunes'),
-    h1: t('Cotation de la consultation de santé sexuelle et contraception (CCP)'),
+    h1: t('Cotation de la consultation de santé sexuelle et de contraception (CCP)'),
     fil: 'Santé sexuelle (CCP)',
     description: t('La CCP, consultation de santé sexuelle, de contraception et de prévention des moins de 26 ans : une fois par patient, à la place de G, l’anonymat.'),
     partage: 'CCP : santé sexuelle et contraception',
@@ -618,19 +624,19 @@ export const PAGES_ACTES: PageActe[] = [
     conditions: [
       B('La CCP est la consultation de santé sexuelle, de contraception et de prévention, réservée aux jeunes de moins de 26 ans.', CCP),
       B('Elle peut être réalisée par un généraliste, un gynécologue, un pédiatre ou une sage-femme, et ne se facture qu’une seule fois par patient.', CCP_UNE_FOIS),
-      B('Le mémo d’ameli la dit facturée à tarif opposable ; le médecin y donne des informations sur la contraception et les infections sexuellement transmissibles, conseille, prescrit et explique la méthode choisie.', CCP_MEMO),
-      B('Le médecin informe du droit à l’anonymat et respecte la décision du patient, au besoin avec un NIR anonyme.', CCP_ANONYMAT),
+      B('Le mémo d’ameli la dit facturée à tarif opposable ; tu y donnes des informations sur la contraception et les infections sexuellement transmissibles, conseilles, prescris et expliques la méthode choisie.', CCP_MEMO),
+      B('Tu informes du droit à l’anonymat et respectes la décision du patient, au besoin avec un NIR anonyme.', CCP_ANONYMAT),
     ],
     pieges: [
       B('La coter une deuxième fois pour le même patient : une seule CCP par patient ; les consultations suivantes sont des G.', CCP_UNE_FOIS),
       B('Ajouter une majoration de coordination : consultation complexe, la CCP ne se cumule pas avec elle.', CCP_COMPLEXE),
       B('En téléconsultation : les consultations complexes n’entrent pas dans le champ de la téléconsultation. L’outil met la TCG, si le parcours est respecté.', TELECONSULTATION_COMPLEXES),
       B('Ajouter un acte technique (implant, stérilet, ECG) : la CCP n’est pas la consultation de référence, seul l’acte le plus élevé est noté. Avec un frottis ou une biopsie, l’outil ne couvre pas le cas.', REFERENCE, ART_11_A),
-      B('Adressée par le SAS : la SNP ne se cumule pas avec les consultations complexes.', SNP_NON_CUMUL),
+      B('Adressée par le SAS : la SNP ne se cumule pas avec « les consultations complexes et très complexes du champ des soins non programmés ».', SNP_NON_CUMUL),
     ],
     caisse: [
       B('Si le patient demande l’anonymat : le NIR anonyme que donne le mémo d’ameli, un pour la mineure, un pour le mineur.', CCP_MEMO, CCP_ANONYMAT),
-      B('La CCP ne se facture qu’une fois : l’outil te demande si c’est la première pour ce patient.', CCP_UNE_FOIS),
+      B('La CCP ne se facture qu’une fois : l’acte de l’outil est la première consultation de santé sexuelle, à ne cocher qu’une fois pour ce patient.', CCP_UNE_FOIS),
     ],
     faq: [
       Q('Qui peut bénéficier de la CCP ?', 'Les jeunes de moins de 26 ans, filles et garçons (NGAP, article 14.8). À 26 ans et plus, la consultation se cote G.', CCP),
@@ -647,7 +653,7 @@ export const PAGES_ACTES: PageActe[] = [
     titre: t('Cotation SNP, MRT, SHE : soins non programmés et SAS'),
     h1: t('Cotation des soins non programmés : SAS et 15 (SNP, MRT, SHE)'),
     fil: 'Soins non programmés',
-    description: t('SNP quand le SAS t’adresse le patient d’un autre médecin, MRT quand le 15 t’envoie le tien, SHE de 19 h à 21 h, MVR en visite : cumuls et exemples.'),
+    description: t('SNP quand le SAS t’adresse un patient dont tu n’es pas le médecin traitant, MRT quand le 15 t’envoie le tien, SHE de 19 h à 21 h, MVR en visite.'),
     partage: 'SNP, MRT, SHE : soins non programmés',
     texteLe: TEXTE_VAGUE_2,
     reponse: { adresse: 'sas', relation: 'autre-mt' },
@@ -668,16 +674,16 @@ export const PAGES_ACTES: PageActe[] = [
     pieges: [
       B('Coter la SNP pour un patient de ta patientèle médecin traitant : elle en est exclue. Pour ton patient envoyé par le 15, c’est la MRT.', SNP_NON_CUMUL, MRT),
       B('SNP avec la MCG, une majoration d’urgence (MU comprise) ou de permanence des soins, ou la MHP : elles ne se cumulent pas.', SNP_NON_CUMUL),
-      B('SNP avec une consultation complexe ou très complexe (CCP, COE, MPH, IMT, visite longue) : pas de cumul ; la consultation seule.', SNP_NON_CUMUL),
+      B('SNP avec une consultation complexe ou très complexe : le texte exclut « les consultations complexes et très complexes du champ des soins non programmés » ; l’outil n’ajoute pas la SNP à la CCP, la COE, la MPH, l’IMT ou la visite longue, la consultation seule.', SNP_NON_CUMUL),
       B('MRT et SNP ensemble, ou MRT avec une majoration de permanence des soins, d’urgence ou la MHP : pas de cumul.', MRT_NON_CUMUL),
-      B('Le patient d’un associé, adressé par le SAS : la SNP exclut la patientèle médecin traitant, et l’associé peut être considéré comme médecin traitant dans le parcours de soins. Deux lectures : l’outil laisse la SNP hors de la ligne.', SNP_NON_CUMUL, MT_ASSIMILES),
+      B('Le patient d’un associé, adressé par le SAS : la SNP exclut la patientèle médecin traitant, et « Lorsque le médecin traitant désigné est indisponible », un médecin de même spécialité du même cabinet ou de la même maison de santé pluriprofessionnelle peut être considéré comme médecin traitant dans le parcours de soins, « dès lors qu’ils se sont enregistrés » auprès de l’Assurance maladie comme exerçant dans ce cadre. Deux lectures : l’outil laisse la SNP hors de la ligne.', SNP_NON_CUMUL, MT_ASSIMILES),
     ],
     caisse: [
       B('MRT : tu dois pouvoir attester avoir été appelé par la régulation médicale.', MRT_ATTESTER),
       B('SNP : l’outil rappelle la limite de vingt par semaine et le délai de 48 heures.', SNP_LIMITE, SNP),
     ],
     faq: [
-      Q('SNP ou MRT ?', 'SNP quand le régulateur du SAS t’adresse un patient qui n’est pas de ta patientèle médecin traitant (NGAP, article 14.1.3). MRT quand le centre de régulation des urgences te demande de voir ton propre patient dans les 48 heures (NGAP, article 22-2). Jamais les deux.', SNP, MRT, MRT_NON_CUMUL),
+      Q('SNP ou MRT ?', 'SNP quand le régulateur du SAS t’adresse un patient qui n’est pas de ta patientèle médecin traitant (NGAP, article 14.1.3). MRT quand le centre de régulation des urgences te demande de voir ton propre patient : consultation dans les 48 heures, pendant les horaires habituels de tes consultations, à tarif opposable, quel que soit le secteur (NGAP, article 22-2). Jamais les deux.', SNP, MRT, MRT_NON_CUMUL),
       Q('Combien de SNP par semaine ?', 'Vingt au plus, par médecin (NGAP, article 14.1.3).', SNP_LIMITE),
       Q('Et entre 19 h et 21 h ?', 'La SHE s’ajoute, en sus de la SNP (demande du SAS) ou de la MRT (demande de la régulation médicale) (NGAP, articles 14.1.3 et 22-2).', SNP, MRT_SHE),
       Q('La SNP se cumule-t-elle avec la MHP ?', 'Non. La SNP et la SHE ne se cumulent ni avec la MHP, ni avec les majorations d’urgence ou de permanence des soins, ni avec la MCG (NGAP, article 14.1.3).', SNP_NON_CUMUL),
@@ -700,15 +706,15 @@ export const PAGES_ACTES: PageActe[] = [
       { libelle: t('Ton patient (tu es son médecin traitant)'), reponses: { lieu: 'teleconsultation', relation: 'mt' } },
       { libelle: t('Patient orienté par son médecin traitant'), reponses: { lieu: 'teleconsultation', relation: 'autre-mt', tcParcours: 'oriente' } },
       { libelle: t('Enfant de moins de 6 ans, ton patient'), reponses: { lieu: 'teleconsultation', relation: 'mt', age: '0-5' } },
-      { libelle: t('La nuit, sans régulation : pas de MN'), reponses: { lieu: 'teleconsultation', relation: 'mt', heure: '21-24', tcRegulee: 'non' }, sans: ['MN'] },
+      { libelle: t('La nuit, sans régulation : MHP, pas de MN'), reponses: { lieu: 'teleconsultation', relation: 'mt', heure: '21-24', tcRegulee: 'non' }, sans: ['MN'] },
       { libelle: t('Téléexpertise donnée, hors de la présence du patient'), reponses: { lieu: 'sans-patient', actes: ['teleexpertise-donnee'] } },
       { libelle: t('Demande de téléexpertise'), reponses: { lieu: 'sans-patient', actes: ['teleexpertise-demandee'] } },
     ],
     conditions: [
       B('La prise en charge de la téléconsultation suppose le respect cumulé de ses principes : le parcours de soins (le patient est orienté par son médecin traitant quand ce n’est pas lui qui la fait), l’alternance avec des consultations en présentiel, le territoire.', TCG_PARCOURS, TCG_ALTERNANCE, TCG_TERRITOIRE),
-      B('Exceptions au parcours : moins de 16 ans, pas de médecin traitant ou médecin traitant indisponible dans un délai compatible, urgence, résidents d’établissement pour personnes âgées dépendantes ou pour adultes handicapés, patients écroués, dans un cadre territorial organisé.', TCG_EXCEPTIONS),
+      B('Exceptions au parcours : moins de 16 ans, pas de médecin traitant ou médecin traitant indisponible dans un délai compatible, urgence, résidents d’établissement pour personnes âgées dépendantes ou pour adultes handicapés, patients écroués ; dans ces situations, le recours aux téléconsultations doit être organisé dans un cadre territorial (CPTS, ESP, ESS, MSP du territoire, ou organisation territoriale de téléconsultation validée).', TCG_EXCEPTIONS),
       B('La TCG ouvre droit aux majorations d’une consultation de référence, sauf la MCS et les majorations d’urgence (F, MM, MN).', TCG_MAJORATIONS, TCG_URGENCE),
-      B('TE2 : la téléexpertise donnée, hors de la présence du patient, à tarif opposable, quatre par an au plus pour un même patient, sans cumul avec aucun autre acte ou majoration. RQD : la demande du médecin requérant, quatre par an au plus pour un même patient.', TE2_HORS_PRESENCE, TE2_NON_CUMUL, TE2_LIMITE, RQD_LIMITE),
+      B('TE2 : la téléexpertise donnée, hors de la présence du patient, à tarif opposable, quatre par an au plus, par médecin requis, pour un même patient, sans cumul avec aucun autre acte ou majoration. RQD : la demande du médecin requérant, quatre par an au plus, par médecin requérant, pour un même patient, à tarif opposable.', TE2_HORS_PRESENCE, TE2_NON_CUMUL, TE2_LIMITE, RQD_LIMITE),
     ],
     pieges: [
       B('Le patient d’un autre médecin traitant qui ne l’a pas orienté, hors des exceptions : la téléconsultation n’est pas prise en charge.', TCG_PARCOURS, TCG_EXCEPTIONS),
@@ -722,10 +728,10 @@ export const PAGES_ACTES: PageActe[] = [
       B('RQD : la demande rapportée dans le dossier médical du patient (et le DMP s’il est ouvert), après l’avoir informé et recueilli son consentement.', RQD_DOSSIER),
     ],
     faq: [
-      Q('Puis-je téléconsulter un patient dont je ne suis pas le médecin traitant ?', 'Oui, s’il est orienté par son médecin traitant, ou s’il relève d’une exception au parcours de soins : moins de 16 ans, pas de médecin traitant ou médecin traitant indisponible, urgence… (convention, articles 87-3 et 87-4).', TCG_PARCOURS, TCG_EXCEPTIONS),
-      Q('Quelles majorations avec la TCG ?', 'Celles d’une consultation de référence (MEG, MOP, MHP…), sauf la MCS et les majorations d’urgence F, MM et MN (NGAP, article 14.9.3). La MOP, elle, vaut expressément pour les téléconsultations.', TCG_MAJORATIONS, MOP),
+      Q('Puis-je téléconsulter un patient dont je ne suis pas le médecin traitant ?', 'Oui, s’il est orienté par son médecin traitant, ou s’il relève d’une exception au parcours de soins (moins de 16 ans, pas de médecin traitant ou médecin traitant indisponible dans le délai compatible avec son état de santé, urgence…) ; dans ces situations, le recours aux téléconsultations « doit être organisé dans un cadre territorial » (CPTS, ESP, MSP… ; convention, articles 87-3 et 87-4). Et « seul un médecin du même territoire que le patient peut réaliser la téléconsultation », sauf exceptions (NGAP, article 14.9.3).', TCG_PARCOURS, TCG_EXCEPTIONS, TCG_TERRITOIRE),
+      Q('Quelles majorations avec la TCG ?', 'Celles d’une consultation de référence (MEG, MOP…), sauf la MCS et les majorations d’urgence F, MM et MN (NGAP, article 14.9.3). La MOP, elle, vaut expressément pour les téléconsultations.', TCG_MAJORATIONS, MOP),
       Q('Y a-t-il une limite de téléconsultations ?', 'La convention fixe un seuil de 20 % du volume d’activité conventionnée sur l’année civile ; les téléconsultations du médecin traitant pour sa patientèle et les téléexpertises n’entrent pas dans ce compte (article 87-7).', TCG_SEUIL),
-      Q('Comment coter une téléexpertise ?', 'Le médecin requis cote TE2, hors de la présence du patient, quatre fois par an au plus pour un même patient ; le médecin qui la demande cote RQD, quatre fois par an au plus (NGAP, articles 14.9.4 et 14.9.6).', TE2_HORS_PRESENCE, TE2_LIMITE, RQD_LIMITE),
+      Q('Comment coter une téléexpertise ?', 'Le médecin requis cote TE2, hors de la présence du patient, quatre fois par an au plus, par médecin requis, pour un même patient, à tarif opposable ; le médecin qui la demande cote RQD, quatre fois par an au plus, par médecin requérant, pour un même patient, à tarif opposable (NGAP, articles 14.9.4 et 14.9.6).', TE2_HORS_PRESENCE, TE2_LIMITE, TE2_NON_CUMUL, RQD_LIMITE),
     ],
     voisines: ['soins-non-programmes', 'personne-agee', 'inscription-medecin-traitant'],
     preRempli: { lieu: 'teleconsultation' },

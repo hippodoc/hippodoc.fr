@@ -204,7 +204,7 @@ const blocs = [
             {!phraseMemes && (
               <Fragment>
                 {' '}<span class="co-reponse-secteur">{T.s1}</span>
-                <span class="co-reponse-s2">{!phraseMemesCodes && <Fragment><span class="co-reponse-lignes">{lignesEnClair(phrase[1].resultat)}</span>{' = '}</Fragment>}<b class="co-montant" data-cotations-exemple={phrase[1].attribut}>{euros(phrase[1].resultat.total)}</b> {T.s2}</span>
+                {' '}<span class="co-reponse-s2">{!phraseMemesCodes && <Fragment><span class="co-reponse-lignes">{lignesEnClair(phrase[1].resultat)}</span>{' = '}</Fragment>}<b class="co-montant" data-cotations-exemple={phrase[1].attribut}>{euros(phrase[1].resultat.total)}</b> {T.s2}</span>
               </Fragment>
             )}
           </p>
