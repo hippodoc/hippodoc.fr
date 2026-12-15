@@ -647,6 +647,14 @@ cité mot pour mot dans `outils/aides-internes/sources.md` ; le tableur du syndi
 de départ n'est jamais recopié. `AIDES_INTERNES_LAST_UPDATED_ISO` ne se relève qu'après avoir relu
 les textes (gardes, émoluments, APL, prime d'activité : chaque revalorisation et chaque rentrée).
 
+## La santé mentale des médecins (§ 9.jk)
+
+`/sante-mentale-medecins` : les lignes d'écoute des médecins, remplaçants et internes. Page de service, hors de
+`/outils` : sans mesure (`ph-no-capture` sur le `<main>`), sans essai ni jaune. Chaque numéro vient de
+`outils/sante-mentale/sources.md` (page officielle du dispositif ou sante.fr), données
+`src/data/santeMentale.ts` ; `SANTE_MENTALE_LAST_UPDATED_ISO` ne se relève qu'après avoir relu TOUS les numéros
+(chaque trimestre). Aucun numéro ni horaire écrit de mémoire.
+
 ## Les cotations (§ 9.ir, § 9.iv)
 
 L'outil de cotations de médecine générale (conception : `docs/superpowers/specs/2026-12-07-cotations-design.md`).

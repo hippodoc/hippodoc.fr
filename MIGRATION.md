@@ -19791,6 +19791,39 @@ Demande du propriétaire : « Fais tes propositions. Et aussi […] une preuve d
 - Vérifié : `npm run test:aides-internes` (15), build, `verify-site.mjs`, Chromium (abonnement à 50 € :
   total 122 € avec le logement-repas ; liens d'itinéraire ; 5 étapes ; aucune erreur), téléphone.
 
+### 9.jk Nouvelle page : santé mentale des médecins et des internes (15 décembre 2026)
+
+Demande du propriétaire, à partir d'une page de Carabin (sante-mentale.carabinapp.com) : « on reprend
+comme si c'était nous, soit on met le site » ; puis « on fait carrément une autre page » ; « Go. Et la page
+doit être déculpabilisante et stylée, complète, à jour, pertinente, intuitive ».
+
+- Ni copie ni lien vers Carabin : leurs mentions légales interdisent la réutilisation commerciale de leurs
+  textes, et c'est une appli pour internes (même public). Une page à nous, chaque numéro relu sur la page
+  officielle du dispositif ou sur sante.fr (`outils/sante-mentale/sources.md`).
+- Adresse **`/sante-mentale-medecins`** (figée), hors de `/outils` (ce n'est pas un outil). Données
+  `src/data/santeMentale.ts`, page `src/pages/sante-mentale-medecins.astro`, feuille
+  `src/styles/sante-mentale.css` (`sm-*`), exclues du `content` de Tailwind ; feuille commune inchangée.
+- Contenu (texte nouveau, à relire par le propriétaire) : titre, chapô déculpabilisant ; carte des urgences
+  (3114, 15, 114) ; « Des lignes faites pour les médecins et les internes » (Entraide de l'Ordre, MOTS,
+  SPS) ; « Entre internes » (SOS Internes de l'ISNI, page de l'ISNAR-IMG) ; « Juste parler à quelqu'un »
+  (SOS Amitié, Nightline) ; « Te faire suivre » (Mon soutien psy, médecin traitant) ; quatre questions
+  (FAQPage) ; « Pour aller plus loin » ; mention « Hippodoc n'est pas un service d'écoute ni d'urgence ».
+  Ni statistique, ni bouton d'essai, ni jaune.
+- Mesure : aucune (`<main class="sm ph-no-capture">`), aucun `data-ph` dans la page.
+- « Numéros vérifiés le … relus par Dr Ryan Goburdhun » et `reviewedBy` : à confirmer par le propriétaire
+  avant la fusion. `SANTE_MENTALE_LAST_UPDATED_ISO` (pages-lastmod, sitemap), `PARTAGE_PAGES` (ciel,
+  `salut`), `llms.txt`, `PLANCHER_FAQ` 104 pages et 649 questions (base).
+- Lien entrant : `/outils/aides-internes`, « Pour aller plus loin » (`aides_internes_suite_sante_mentale`).
+  Pied de page non touché (à décider : il se mesure à sept largeurs).
+- Vérifié : build, `verify-site.mjs`, Chromium (390 et 1 440 px, sans défilement de côté, aucune erreur),
+  WebKit, Lighthouse 100 / 100 / 100 / 100, CLS 0.
+- Audit SEO (même jour, avant la fusion) : « épuisement, burn-out » dans le chapô (requêtes du public) ;
+  « SOS Interne, de l'ISNI » (nom de l'ISNI) ; `mentions` du WebPage : chaque dispositif en `Organization`, avec
+  son numéro et son site ; liens entrants posés sur des mots déjà là, dans deux articles (`updatedDate` du
+  15 décembre 2026, blog-meta.json) : « une ligne dédiée » (syndrome-imposteur-5-astuces), « santé mentale »
+  (pieges-debut-carriere-remplacant).
+- À relire chaque trimestre : numéros et horaires (MOTS à relire sur son propre site, injoignable le jour du relevé).
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

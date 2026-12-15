@@ -1,0 +1,215 @@
+---
+/**
+ * /sante-mentale-medecins — les lignes d'écoute et d'aide des médecins, des remplaçants et des internes
+ * (MIGRATION.md § 9.jk). Une page de service, pas un outil : hors de /outils, sans bouton d'essai, sans
+ * jaune, sans mesure (le <main> est `ph-no-capture` : aucun clic, aucun appel ne part à PostHog).
+ * Données et sources : src/data/santeMentale.ts, outils/sante-mentale/sources.md.
+ * Habillage : src/styles/sante-mentale.css (classes `sm-*`), aucune classe utilitaire ; fichier exclu du
+ * `content` de Tailwind.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import '@/styles/sante-mentale.css';
+import { SITE_URL } from '@/lib/site';
+import { dateLongue } from '@/lib/licence-conseils';
+import { SANTE_MENTALE_LAST_UPDATED_ISO } from '@/lib/pages-lastmod';
+import { fr } from '@/data/aidesInternes';
+import { GROUPES, QUESTIONS, SUIVI, URGENCES } from '@/data/santeMentale';
+
+const path = '/sante-mentale-medecins';
+const title = 'Santé mentale du médecin et de l’interne : qui appeler';
+const description = fr(
+  'Épuisement, coup dur, idées noires : les lignes d’écoute des médecins, des remplaçants et des internes, gratuites et vérifiées. Urgence : le 3114.',
+);
+const verifie = dateLongue(SANTE_MENTALE_LAST_UPDATED_ISO);
+const questions = QUESTIONS.map((q) => ({ ...q, question: fr(q.question), reponse: fr(q.reponse) }));
+
+const relecteur = {
+  '@type': 'Person',
+  '@id': `${SITE_URL}/qui-sommes-nous#ryan-goburdhun`,
+  name: 'Dr. Ryan Goburdhun',
+  jobTitle: "Médecin remplaçant & fondateur d'Hippodoc",
+};
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${SITE_URL}${path}`,
+  name: title,
+  description,
+  inLanguage: 'fr-FR',
+  dateModified: SANTE_MENTALE_LAST_UPDATED_ISO,
+  lastReviewed: SANTE_MENTALE_LAST_UPDATED_ISO,
+  reviewedBy: relecteur,
+  audience: { '@type': 'Audience', audienceType: 'Médecins, médecins remplaçants et internes en médecine' },
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  /* Les dispositifs de la page, avec leur numéro : ce que la page présente, pas un partenariat. */
+  mentions: GROUPES.flatMap((g) => g.lignes).map((l) => ({
+    '@type': 'Organization',
+    name: l.nom.replace(/’/g, "'"),
+    ...(l.numero ? { telephone: l.numero.affiche } : {}),
+    // Le site du dispositif seulement, pas la liste du ministère qui sert de source.
+    ...(l.lien.url.includes('sante.fr/') ? {} : { url: l.lien.url }),
+  })),
+};
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Santé mentale', item: `${SITE_URL}${path}` },
+  ],
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: questions.map((q) => ({
+    '@type': 'Question',
+    name: q.question,
+    acceptedAnswer: { '@type': 'Answer', text: q.reponse },
+  })),
+};
+
+/* Un mot à trait d'union (« ISNAR-IMG ») tient sur sa ligne, sans changer un caractère. */
+const morceaux = (t: string) => t.split(/(\S+-\S+)/).filter(Boolean).map((m) => ({ m, nb: /\S-\S/.test(m) }));
+
+const tel =
+  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
+const fleche =
+  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+const plus =
+  '<svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg>';
+---
+
+<BaseLayout {title} {description} {path} jsonLd={[pageSchema, breadcrumbSchema, faqSchema]} bodyClass="da-fond">
+  <Fragment slot="head">
+    <meta name="theme-color" content="#C9DEFF" />
+  </Fragment>
+  <Header />
+  <main class="sm ph-no-capture">
+    <section class="sm-tete da-bloc">
+      <div class="wrap">
+        <nav aria-label="Fil d'Ariane" class="sm-fil">
+          <ol role="list">
+            <li><a href="/">Accueil</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page">Santé mentale</li>
+          </ol>
+        </nav>
+        <div class="sm-haut">
+          <div class="sm-intro">
+            <p class="sm-pastille">Numéros vérifiés le {verifie}, relus par <a href="/qui-sommes-nous#ryan-goburdhun">Dr Ryan Goburdhun</a>, médecin</p>
+            <h1 class="aff">{fr('Santé mentale des médecins et des internes : à qui parler')}</h1>
+            <p class="lead">
+              {fr('Épuisement, burn-out, une garde difficile, un doute qui tourne en boucle, ou un coup dur sans nom : en parler n’est ni un échec, ni une faiblesse. Tu prends soin des autres toute la journée ; ces lignes sont là pour prendre soin de toi.')}
+            </p>
+          </div>
+
+          <div class="sm-urgence" role="region" aria-labelledby="sm-urgence-t">
+            <p class="sm-urgence-t" id="sm-urgence-t">{fr('Si tu penses au suicide, ou si tu t’inquiètes pour quelqu’un')}</p>
+            <a class="sm-urgence-btn" href={`tel:${URGENCES.suicide.numero}`}>
+              <Fragment set:html={tel} />
+              <span>Appeler le{' '}<strong>{URGENCES.suicide.numero}</strong></span>
+            </a>
+            <p class="sm-urgence-p">{fr(URGENCES.suicide.quand)}.</p>
+            <ul class="sm-urgence-autres" role="list">
+              <li><span>Danger immédiat</span><a href={`tel:${URGENCES.danger.numero}`}>le{' '}<strong>{URGENCES.danger.numero}</strong></a></li>
+              <li><span>Personne sourde ou malentendante</span><a href={URGENCES.sourds.url} target="_blank" rel="noopener">le{' '}<strong>{URGENCES.sourds.numero}</strong>, par SMS ou en visio</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {GROUPES.map((g, i) => (
+      <section class:list={['band', 'da-bloc', i % 2 === 1 && 'sm-ciel']} aria-labelledby={g.id}>
+        <div class="wrap sm-deux">
+          <div class="band-head">
+            <h2 id={g.id}>{fr(g.titre)}</h2>
+            <p class="lead">{fr(g.chapo)}</p>
+          </div>
+          <ul class="sm-lignes" role="list">
+            {g.lignes.map((l) => (
+              <li class="sm-ligne" id={l.id}>
+                <div class="sm-ligne-haut">
+                  <h3 class="sm-nom">{morceaux(fr(l.nom)).map((x) => (x.nb ? <span class="nb">{x.m}</span> : x.m))}</h3>
+                  {l.numero && (
+                    <a class="sm-tel" href={`tel:${l.numero.tel}`} aria-label={`Appeler ${l.nom} au ${l.numero.affiche}`}>
+                      <Fragment set:html={tel} />
+                      <span class="nb">{l.numero.affiche}</span>
+                    </a>
+                  )}
+                </div>
+                <p class="sm-quoi">{fr(l.quoi)}</p>
+                <dl class="sm-infos">
+                  <div><dt>Quand</dt><dd>{fr(l.quand)}</dd></div>
+                  <div><dt>Pour qui</dt><dd>{fr(l.pourQui)}</dd></div>
+                </dl>
+                {l.note && <p class="sm-note">{fr(l.note)}</p>}
+                <a class="sm-site" href={l.lien.url} target="_blank" rel="noopener">{fr(l.lien.texte)}<Fragment set:html={fleche} /></a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
+
+    <section class="band da-bloc" aria-labelledby="suivi">
+      <div class="wrap sm-deux">
+        <div class="band-head">
+          <h2 id="suivi">Te faire suivre</h2>
+          <p class="lead">{fr('Quand tu veux aller plus loin qu’un appel.')}</p>
+        </div>
+        <ul class="sm-lignes" role="list">
+          <li class="sm-ligne">
+            <h3 class="sm-nom">{fr(SUIVI.psy.titre)}</h3>
+            <p class="sm-quoi">{fr(SUIVI.psy.texte)}</p>
+            <a class="sm-site" href={SUIVI.psy.lien.url} target="_blank" rel="noopener">{SUIVI.psy.lien.texte}<Fragment set:html={fleche} /></a>
+          </li>
+          <li class="sm-ligne">
+            <h3 class="sm-nom">{fr(SUIVI.traitant.titre)}</h3>
+            <p class="sm-quoi">{fr(SUIVI.traitant.texte)}</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band sm-ciel da-bloc" aria-labelledby="questions">
+      <div class="wrap sm-deux">
+        <div class="band-head">
+          <h2 id="questions">{fr('Les questions qu’on n’ose pas poser')}</h2>
+        </div>
+        <div class="sm-faq">
+          {questions.map((q) => (
+            <details class="qa">
+              <summary>
+                <span class="qa-t">{q.question}</span>
+                <Fragment set:html={plus} />
+              </summary>
+              <div class="qa-in" id={`question-${q.id}`}>
+                <p>{q.reponse}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band sm-fin da-bloc" aria-labelledby="ensuite">
+      <div class="wrap sm-deux">
+        <div class="band-head">
+          <h2 id="ensuite">Pour aller plus loin</h2>
+        </div>
+        <div class="sm-suite">
+          <a href="/blog/syndrome-imposteur-5-astuces" class="sm-lien"><span>{fr('Syndrome de l’imposteur du jeune médecin : 5 clés')}</span><Fragment set:html={fleche} /></a>
+          <a href="/blog/realites-remplacement-medical" class="sm-lien"><span>{fr('Médecin remplaçant : ce qu’on ne te dit pas')}</span><Fragment set:html={fleche} /></a>
+          <a href="/outils/aides-internes" class="sm-lien"><span>{fr('Aides, primes et salaire de l’interne')}</span><Fragment set:html={fleche} /></a>
+        </div>
+        <p class="sm-mention">
+          {fr('Hippodoc n’est pas un service d’écoute ni d’urgence : en cas de danger, appelle le 15 ou le 3114. Les numéros viennent du site de chaque dispositif et de la liste du ministère de la Santé (sante.fr).')}
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
