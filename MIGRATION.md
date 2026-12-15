@@ -20185,6 +20185,67 @@ Vérifié : `npm run test:cotations` (530) ; build et `verify-site.mjs` avec pui
 « 134 montants des 13 pages d'actes recotés par le moteur, tous égaux », FAQ visible = `FAQPage`) ;
 `comparer-builds.mjs` contre le build de `9c74672` : changent les sept pages, `consultation-longue`, `ecg` et
 `frottis` (l’espace), le moyeu (le `<h1>` de la CCP dans un lien) et `llms.txt` (quatre descriptions et ce titre).
+### 9.jn Nouvel outil : « Mon premier rempla » (15 décembre 2026)
+
+Demande du propriétaire : « Go pour mon premier rempla […] construis-la dans notre style parfait, stylé, épuré,
+complet, à jour, pertinent et SEO senior friendly ». Conception :
+`docs/superpowers/specs/2026-12-15-premier-remplacement-design.md` ; plan :
+`docs/superpowers/plans/2026-12-15-premier-remplacement.md`.
+
+- Adresse **`/outils/premier-remplacement`** (figée), groupe « Contrats et démarches », `id` `premier-remplacement`
+  (registre, icône, preuve « N démarches · vérifiées le … »). Titre « Premier remplacement : la checklist des
+  démarches » ; `<h1>` « Mon premier rempla : tes démarches, dans l'ordre ». Requête visée : « checklist premier
+  remplacement » ; l'article voisin (`checklist-administrative-medecin-remplacant`, même sujet) garde
+  l'explication et renvoie vers l'outil (« six démarches », lien ajouté sur des mots déjà là, `updatedDate` du
+  15 décembre 2026).
+- Profil sans script (radios, `reglesDuProfil` dans <head>) : interne, docteur junior ou thésé ; RSPM, PAMC ou pas
+  encore choisi. Dix démarches au plus, dans l'ordre (licence ou inscription au tableau, tableau spécial des
+  docteurs juniors, RCP, CPAM, carte et e-CPS, contrat, URSSAF selon le régime, CARMF selon le régime, compte et
+  espace professionnel, déclaration initiale de CFE), puis « à chaque rempla » (CPAM, note de rétrocession, taux) et
+  « chaque année ». Chaque phrase reprend une formulation
+  retenue de `outils/guide-remplacant/verification/` (date affichée : celle de cette vérification, 15 novembre
+  2026). Textes de liaison nouveaux (chapô, intertitres, « Le piège ») : à relire par le propriétaire.
+- Îlots : `Progression.tsx` (`client:idle` : il rend le profil gardé, en haut de page ; cases et profil dans
+  `localStorage`, clés `hippodoc-premier-rempla` et `-profil`) et `MaFac.tsx` (`client:visible`, dans la carte de
+  la licence : la liste des conseils de la licence fac par fac, comment envoyer, la date de fin, la fiche).
+  Cases, profil et fac sous `ph-no-capture` ; aucun événement. Logique testée : `npm run test:premier-rempla`.
+- Cinq questions (FAQPage, distinctes des étapes). `PLANCHER_FAQ` 105 pages, 654 questions (base).
+- `/outils` : la question « D'où viennent les chiffres ? » nomme la liste ; `OUTILS_LAST_UPDATED_ISO` au
+  15 décembre 2026 ; `llms.txt`, image de partage (sable, `f-checklist`), sitemap (`PREMIER_REMPLA_LAST_UPDATED_ISO`).
+  En-tête et pied non touchés (la liste du menu est pleine ; à décider).
+- Revue indépendante (fin de plan), corrigé : `ph-no-capture` sur les seuls contrôles (profil, cases, fac), plus
+  sur toute la liste (les liens des démarches n'étaient plus mesurés) ; dispense de la CARMF avec ses trois
+  conditions (carmf.md, 6) ; déclaration initiale de CFE et note de rétrocession ajoutées (impots.md, 8a, 8b, 11) ;
+  case « remplaçant » du guichet (urssaf.md, 7b) ; choix de l'invalidité-décès « à ta première déclaration »
+  (urssaf.md, 3b) ; preuve de /outils « Jusqu'à N démarches » (le plus grand profil) ; démarche faite grisée par
+  la couleur, plus par l'opacité (contraste des liens) ; sans script, ni compte ni fac. Laissés : décalage à
+  l'arrivée d'un visiteur qui revient (profil et fac gardés), annonce du compte à l'hydratation, « six démarches »
+  de l'article (ses mots).
+- Vérifié : essais (12), build, `verify-site.mjs`, feuille commune inchangée, Chromium 390 et 1 440 px (profil,
+  cases gardées, fac, stockage corrompu), WebKit, Lighthouse 100 / 100 / 100 / 100, CLS 0.
+
+### 9.jo `/outils` rangé en parcours, la santé mentale dedans ; l'autorisation dite simplement (15 décembre 2026)
+
+Demandes du propriétaire : « Je comprends pas ton histoire d'autorisation que le titulaire demande. Pour moi
+c'était le contrat et basta » (réponse : c'est le même envoi, « oui je préfère ») ; « il faut que tous ces outils
+soient dispo de manière intuitive sur notre page d'outils. Range de manière pertinente. Même outil santé mentale
+je le vois pas. »
+
+- **Mon premier rempla** : le piège de la licence, la carte du contrat, l'étape du docteur junior et la question
+  « Qui demande l'autorisation… ? » disent que le titulaire envoie le contrat et la licence à son conseil
+  départemental avant le premier jour, que c'est sa demande d'autorisation (D4131-2), qu'il n'y a rien d'autre à
+  faire et qu'on peut commencer sans attendre la réponse (Ordre : « Le remplacement peut commencer sans attendre la
+  notification officielle de l'autorisation ordinale si le remplaçant est un étudiant », ordre.md, ligne 3).
+  « Contrat et licence dans le même envoi » vient de l'article `checklist-administrative-medecin-remplacant`, pas
+  d'un texte : à confirmer par le propriétaire.
+- **`/outils`** : groupes dans l'ordre d'un parcours (Contrats et démarches, Coter et facturer, Cotisations et
+  impôts, Revenus et carrière, puis le nouveau « Prendre soin de toi ») ; « Mon premier rempla » en tête de son
+  groupe ; la santé mentale entre au registre (`sante-mentale`, icône cœur, preuve « 7 dispositifs · numéros
+  vérifiés le … »), sans changer d'adresse ; son fil d'Ariane passe par « Outils gratuits » le 20 décembre 2026
+  (`elementsDuFil`, contrôle « 4 unvicies » essayé au 21 décembre). Chapô : « Premier rempla, cotations,
+  cotisations, impôts, aides de l'interne : … » (le bouton du simulateur reste à 690 px à 390 × 844, bannière à
+  704). Question « D'où viennent les chiffres ? » : les lignes d'écoute s'ajoutent. À partir de 1 024 px, une
+  feuille seule ne s'étire plus à la hauteur de sa voisine (une carte vide de 400 px). En-tête et pied non touchés.
 
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 

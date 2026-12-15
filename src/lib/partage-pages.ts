@@ -110,8 +110,11 @@ export const PARTAGE_PAGES: Record<string, PartagePage> = {
   // Les outils gratuits, rangés par besoin (§ 9.il) : elle montre la liste (pose large et en pied,
   // réglée comme pour la 2042-C-PRO).
   '/outils': { libelle: 'Outils gratuits', titre: 'Tes outils de médecin, gratuits et au même endroit', fond: 'ciel', pose: 'f-par-ici', hauteur: 0.66, ...EN_PIED },
-  // Les aides de l'interne : sa liste à cocher, sur le sable des explications.
+  // Mon premier rempla : sa liste à cocher, sur le sable des explications (§ 9.jn).
+  '/outils/premier-remplacement': { libelle: 'Outils gratuits', titre: 'Mon premier rempla\u00a0: tes démarches, dans l’ordre', fond: 'sable', pose: 'f-checklist' },
+  // La santé mentale (§ 9.jk) : un salut, sur le ciel.
   '/sante-mentale-medecins': { libelle: 'Santé mentale', titre: 'Santé mentale des médecins et des internes\u00a0: à qui parler', fond: 'ciel', pose: 'salut' },
+  // Les aides de l'interne : sa liste à cocher, sur le sable des explications.
   '/outils/aides-internes': { libelle: 'Outils gratuits', titre: 'Aides, primes et salaire de l’interne\u00a0: à quoi as-tu droit\u00a0?', fond: 'sable', pose: 'checklist' },
   /* Les cotations (plan 2, tâche 6) : seulement quand leurs pages sont publiées (garde de publication,
      CLAUDE.md « Les cotations » ; un aperçu, hors sitemap, garde l'image de l'accueil) ; elle montre sa tablette, sur l'eau de ce qu'Hippodoc calcule. */
