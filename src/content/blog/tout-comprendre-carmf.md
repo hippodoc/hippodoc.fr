@@ -131,6 +131,8 @@ Calculés avec le barème CARMF 2026, hors deux premières années :
 • Secteur 1 ➝ ~19 000 €/an (≈ 21%)\
 • Secteur 2 ➝ ~26 600 €/an (≈ 30%)
 
+Avec tes propres chiffres : [simule tes cotisations CARMF et URSSAF](/simulateur).
+
 :::tip
 **💡** Certaines cotisations étant plafonnées, le pourcentage baisse lorsque tes revenus augmentent.
 :::

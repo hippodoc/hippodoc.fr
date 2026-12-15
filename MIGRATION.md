@@ -20506,3 +20506,45 @@ Les nombres affichés portent une espace insécable (U+00A0) : « 1 200+ » ne s
 Mesuré dans Chromium de 320 à 1 440 px (dix largeurs), police chargée : chaque chiffre tient sur
 une ligne, sans débordement, sur les trois pages. Hors du site (non touchés) : l'application, les
 visuels Instagram et les images de partage, qui ne portent pas ces chiffres.
+
+### 9.jq `/simulateur` : les mots de la recherche (audit SEO, 15 décembre 2026)
+
+Le propriétaire : le simulateur n'est pas référencé, quand ceux de concurrents le sont. Audit : la page
+ne disait pas les mots qu'on cherche (« simulateur URSSAF » : 0 fois ; ni URSSAF, ni CARMF, ni 2026, ni
+remplaçant dans le titre ; un `<h1>` sur « Super-Net », que personne ne tape), et aucune ancre des
+28 articles qui y mènent ne disait « cotisations », « URSSAF » ni « RSPM ». Google n'y amenait qu'environ
+360 pages vues en 90 jours (PostHog). La Search Console n'a pas pu être lue (connecteur expiré).
+
+**Contenu modifié** (« go » du propriétaire) :
+- `title` : « Simulateur revenus médecin gratuit | Hippodoc » → « Simulateur URSSAF médecin remplaçant
+  2026 : RSPM, PAMC ».
+- `description` : « Simule gratuitement ton revenu net de médecin. Compare Micro-BNC et Régime Réel,
+  calcule tes cotisations URSSAF et ton Super-Net en quelques clics. » → « Calcule tes cotisations URSSAF et
+  CARMF 2026 de médecin remplaçant, au RSPM ou en PAMC, et ton revenu net après impôt, en Micro-BNC ou au
+  réel. Gratuit, sans inscription. »
+- `<h1>` : « Simulateur Super-Net : ton revenu net de médecin » → « Simulateur URSSAF, CARMF et impôt du
+  médecin remplaçant ». Le Super-Net passe dans le chapô (sur du jaune), récrit : « Renseigne ta situation
+  en 2 min : le simulateur calcule tes cotisations URSSAF et CARMF, ton impôt, puis ton Super-Net, ce qu'il
+  te reste vraiment. Il te montre aussi le régime le plus rentable entre Micro-BNC et Réel, au RSPM comme
+  en PAMC. »
+- FAQ : trois questions ajoutées (huit au lieu de cinq ; `PLANCHER_FAQ` à 657 questions) : « Comment se
+  calculent les cotisations URSSAF d'un médecin remplaçant ? », « RSPM ou PAMC : lequel coûte le moins
+  cher ? », « Le résultat est-il le même que sur le simulateur de l'Urssaf ? » (règles de § 9.fw, § 9.gp,
+  § 9.fv ; l'Urssaf et la date de début d'activité : § 9.if).
+- JSON-LD `WebApplication` : `alternateName` « Simulateur URSSAF et CARMF du médecin remplaçant ».
+- Image de partage (`PARTAGE_PAGES`) : titre « Simulateur URSSAF du médecin remplaçant » (nouvelle adresse).
+- Ancres de liens vers `/simulateur` dans les articles : `rspm-exemples-concrets`,
+  `cotisations-sociales-vs-impots` (« simulateur Hippodoc » → « simulateur de cotisations URSSAF et
+  CARMF ») ; `regime-fiscal-micro-bnc-vs-reel` (« simulateur Hippodoc » → « simulateur micro-BNC ou réel
+  d'Hippodoc » ; « simulateur intégré » → « simulateur URSSAF et CARMF ») ; `salaires-medecins-remplacants`
+  (« simule ton propre super-net » → « simule tes cotisations et ton revenu net ») ; `salariat-vs-liberal`
+  (« simule ton super-net » → « simule tes cotisations URSSAF et CARMF et ton revenu net »).
+- Une phrase ajoutée à deux articles qui ne liaient pas le simulateur : `tout-comprendre-urssaf` (après « Deux
+  médecins au même CA… ») « Pour voir ce que ça donne avec tes chiffres, au RSPM comme au PAMC : simule tes
+  cotisations URSSAF et CARMF. » ; `tout-comprendre-carmf` (après les exemples) « Avec tes propres chiffres :
+  simule tes cotisations CARMF et URSSAF. »
+
+`SIMULATEUR_LAST_UPDATED_ISO` ne bouge pas (barèmes non relus : § 9.gp). Reste à faire, décidé dans
+l'audit : un tableau des cotisations par niveau de recettes calculé au build, des pages d'entrée par
+intention (simulateur RSPM, RSPM ou PAMC, micro-BNC ou réel), une section « Méthode et sources », des liens
+des syndicats partenaires ; mesurer l'effet sur la Search Console 4 à 6 semaines après la mise en ligne.

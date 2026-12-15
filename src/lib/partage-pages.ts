@@ -95,7 +95,7 @@ const POSE_ACTE: Record<string, Pick<PartagePage, 'pose' | 'garde'>> = {
 
 /** Chemin de la page (comme la prop `path` de BaseLayout) → ce que montre son image. */
 export const PARTAGE_PAGES: Record<string, PartagePage> = {
-  '/simulateur': { libelle: 'Simulateur gratuit', titre: 'Super-Net : ton revenu net de médecin', fond: 'eau', pose: 'f-pouce' },
+  '/simulateur': { libelle: 'Simulateur gratuit', titre: 'Simulateur URSSAF du médecin remplaçant', fond: 'eau', pose: 'f-pouce' },
   '/tarifs': { libelle: 'Tarifs', titre: 'Un outil pro, à un prix humain', fond: 'ciel', pose: 'f-presente', ...EN_PIED , appareils: true },
   '/faq': { libelle: 'FAQ', titre: 'Toutes tes questions sur Hippodoc', fond: 'sable', pose: 'f-reflexion' },
   '/qui-sommes-nous': { libelle: 'Qui sommes-nous', titre: "Hippodoc est né d'une question : « combien je gagne vraiment ? »", fond: 'ciel', pose: 'bras-croises' },
