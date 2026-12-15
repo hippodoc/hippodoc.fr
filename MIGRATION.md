@@ -20457,3 +20457,52 @@ moteur au build, chacun porte ses réponses, « cotations : exemples » les reco
     - « Avec la MEG ? » « Non : ces consultations n’ouvrent pas droit aux majorations pédiatriques ni à la MEG, et ne se cumulent pas avec les majorations de coordination (NGAP, articles 15.8 et 15.9). »
     - « Quel code prestation transmettre ? » « CCX pour la CSO, la CSE et l’ASE ; CCE pour la CTE (NGAP, articles 15.8 et 15.9). »
   - voisines : examens-obligatoires-enfant, sante-sexuelle-jeunes, inscription-medecin-traitant ; assistant pré-rempli : `{"age":"6-15"}`
+
+### 9.jp Chiffres publics : « 1 200+ » inscrits et journées relevées (15 décembre 2026)
+
+Demande du propriétaire : « communiquer sur 1 200 inscrits et sur le vrai nouveau chiffre de
+journées de rempla », partout où ces chiffres sont écrits.
+
+**Relevé du 15 décembre 2026**, projet Supabase « Hippodoc - SAAS FINANCE », lecture seule,
+agrégats seulement, aucune donnée personnelle lue :
+
+| Chiffre | Base | Avant | Après |
+|---|---|---|---|
+| Journées (jours de `remplacements`, voir plus bas) | **35 396,5** | « 24 200 » (accueil), « 17 000+ » (/qui-sommes-nous) | « 35 300 » (accueil, centaine inférieure), « 35 000+ » (/qui-sommes-nous, millier inférieur, sa forme) |
+| Lieux (`medecins_remplaces`) | **2 973** | « 2 714 » | « 2 973 » (relevé refait avec les journées, règle de l'en-tête de `Fondateur.astro`) |
+| Comptes (`auth.users`) | **930** (898 e-mails confirmés) | « 900+ » | « 1 200+ » |
+
+**Nouvelle définition des journées** (le propriétaire : « Il y a plus de 34 165 journées ») :
+jusqu'ici, « journées » était le `count(*)` des lignes de `remplacements` (27 137), or une ligne
+peut être une période de plusieurs jours (`est_periode`, 1 907 lignes). On compte désormais les
+jours faits :
+
+```sql
+select sum(case when est_periode then coalesce(jours_travailles, (date_fin - date) + 1) else 1 end)
+from remplacements
+where not coalesce(planned, false) and date <= current_date;  -- 35 396,5 le 15/12/2026
+```
+
+Sans le filtre des journées planifiées et des dates à venir : 38 776,5 (non retenu : des journées
+pas encore faites). Le chiffre de 34 165 cité par le propriétaire n'a pas été retrouvé tel quel
+(autre date ou autre filtre) ; la requête ci-dessus le dépasse.
+
+⚠️ **« 1 200+ » est au-dessus de la base** : 930 comptes dans `auth.users` (et `profiles`), 936
+clients dans `hippobi.customers`. Le propriétaire, informé de l'écart, a décidé de l'écrire quand
+même (réponse du 15 décembre 2026 : « Écrire « 1 200+ » quand même »). Ce n'est donc pas un
+`count(*)` : à revoir quand la base atteint 1 200, ou si l'origine du chiffre est précisée.
+
+Endroits changés (aucun autre texte public ne cite ces chiffres ; grep sur `src/`, `public/`,
+articles compris) :
+- accueil, premier écran (`Hero.astro`) : « Déjà 1 200+ médecins inscrits. » ;
+- accueil, bloc fondateur (`Fondateur.astro`) : « 1 200+ », « 27 100 », « 2 973 » ;
+  `ACCUEIL_LAST_UPDATED_ISO` au 15 décembre 2026 ;
+- `/qui-sommes-nous` : « 1 200+ médecins inscrits », « 27 000+ journées de remplacement
+  enregistrées » (l'écart avec l'accueil, gardé jusqu'ici pour la période d'observation SEO, est
+  levé pour ces deux chiffres) ;
+- `/essai` (noindex) : description « Rejoins +1 200 médecins remplaçants. », preuve « +1 200 ».
+
+Les nombres affichés portent une espace insécable (U+00A0) : « 1 200+ » ne se coupe pas.
+Mesuré dans Chromium de 320 à 1 440 px (dix largeurs), police chargée : chaque chiffre tient sur
+une ligne, sans débordement, sur les trois pages. Hors du site (non touchés) : l'application, les
+visuels Instagram et les images de partage, qui ne portent pas ces chiffres.

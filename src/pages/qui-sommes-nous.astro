@@ -6,13 +6,13 @@
  *  2. servir de page auteur aux articles du blog et aux guides, dont le JSON-LD
  *     `author` pointe ici : qui écrit, avec quelles sources, soutenu par qui.
  * Chaque information n'apparaît qu'une fois (pas de frise qui redise les soutiens,
- * pas de « 900+ » répété). Zéro JS client.
+ * pas de « 1 200+ » répété). Zéro JS client.
  *
  * Habillée dans la DA 2026 en phase 5b (MIGRATION.md § 9.ee) : seul l'habillage
  * a changé. Textes, chiffres, titres, liens, ancres, ordre des blocs, JSON-LD et
  * attributs de mesure sont ceux d'avant, au caractère près (période
- * d'observation SEO), même là où l'accueil dit autre chose (« 17 000+ »
- * journées ici, « 24 200 » sur l'accueil).
+ * d'observation SEO), sauf les chiffres, relevés le 15 décembre 2026 comme ceux de l'accueil
+ * (« 35 000+ » journées ici, « 35 300 » sur l'accueil ; MIGRATION.md § 9.jp).
  * - Page entièrement dans la DA, comme l'accueil, /tarifs et /faq : fond
  *   `da-fond`, en-tête qui flotte.
  * - Huit blocs, dans l'ordre d'avant : le ciel (titre, portrait du bloc
@@ -146,8 +146,8 @@ const partenaires = [
 ];
 
 const stats = [
-  { icon: 'users', value: '900+', label: 'médecins inscrits' },
-  { icon: 'calendar-check', value: '17 000+', label: 'journées de remplacement enregistrées' },
+  { icon: 'users', value: '1 200+', label: 'médecins inscrits' },
+  { icon: 'calendar-check', value: '35 000+', label: 'journées de remplacement enregistrées' },
   { icon: 'instagram', value: '10 000+', label: 'abonnés sur Instagram' },
   { icon: 'file-check', value: String(articleCount), label: 'guides et articles gratuits' },
 ] as const;
