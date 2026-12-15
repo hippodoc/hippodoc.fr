@@ -12,7 +12,7 @@ Les extraits de Légifrance viennent de l'API Légifrance (PISTE/DILA), qui rend
 |---|---|
 | Transports en commun « plutôt 50 % pour les internes » | 75 % depuis le 1er septembre 2023 (décret 2023-812) |
 | Indemnité de transport : tout stage hors CHU, CH compris | Stage **ambulatoire** seulement (D6153-10-1, 7° ; arrêté du 4 mars 2014) |
-| Hébergement : ZIP et ZAC | Zone du 1° de L1434-4 (zones d'intervention prioritaire) |
+| Hébergement : ZIP et ZAC | Juste : zones du 1° de L1434-4, qui comprennent les ZIP et les ZAC (corrigé le 14 décembre 2026, § 9.ji ; seule la prime des docteurs juniors, D6153-1-8, 11°, vise la ZIP) |
 | « Pas nourri 336,32 € ; pas logé 674,31 € » (accueil) | Inversé : non logé mais nourri 336,32 € ; logé mais non nourri 674,31 € |
 | APL « jusqu'à 30 ans » | Forfait étudiant jusqu'à 28 ans (R822-20 CCH, renvoi aux bourses) |
 | Prime d'activité : seulement les 3 premiers mois | Ouverte à l'étudiant dont le revenu dépasse 1 162,80 €/mois (L842-2 CSS ; F33375) : un interne le dépasse |
@@ -208,3 +208,43 @@ montant brut de la prime de responsabilité prévue au 4° de l'article R. 6153-
 de médecine générale pendant leur stage autonome en soins primaires ambulatoires supervisé est fixé à
 125 € par mois. » L'annexe X de l'arrêté du 8 juillet 2022 (version du 29 juin 2023) n'a pas de ligne
 pour le SASPAS : rien ne remplace ce montant. Légifrance consolidé non joignable ce jour-là.
+
+## Salaire net (14 décembre 2026, nuit)
+
+Retenues salariales 2026 d'un agent contractuel de droit public (régime général et IRCANTEC), note
+« Cotisations et contributions 2026 » du centre de gestion de la Gironde (5 juin 2026, section V),
+https://www.cdg33.fr/wp-content/uploads/ressources/20260605_NIF_cotisationscontributions2026.pdf :
+vieillesse plafonnée 6,90 % (PMSS 2026 : 4 005 €, arrêté du 22 décembre 2025), déplafonnée 0,40 % ;
+IRCANTEC tranche A 2,84 % (« À compter du 1er janvier 2026, les taux d'appel des cotisations IRCANTEC
+augmentent […] 2,84 % (contre 2,80 % jusqu'à présent) ») ; maladie, allocations familiales : pas de part
+salariale. CSG et CRDS : service-public.fr F2971 (vérifiée le 1er décembre 2026) : CSG « 9,2 % », dont
+« 6,8 % » déductible, CRDS « 0,5 % », assiette « 98,25 % du revenu brut ».
+Le net de la page est calculé (`netAvantImpot`), « environ », avant impôt. Recoupement : 1re année,
+2 052,38 € brut (sujétions comprises) → 1 649 € ; Thotis « environ 1 650 euros par mois hors gardes »,
+Lonasanté « ≈ 1 620 € » (retenues incomplètes, de son propre aveu « environ 21 % »).
+Urssaf, IRCANTEC et Légifrance non joignables ce jour-là : taux à recouper sur le BOSS à la prochaine
+vérification.
+
+## Revue indépendante (14 décembre 2026, nuit ; MIGRATION.md § 9.ji)
+
+- Hébergement : D6153-10-1, 8° vise « une zone géographique prévue au 1° de l'article L. 1434-4 » ; les ARS
+  classent dans le 1° deux catégories, ZIP et ZAC (pages des ARS Centre-Val de Loire, Nouvelle-Aquitaine,
+  Normandie : https://centre-val-de-loire.ars.sante.fr/media/98716/download?inline=). La prime des docteurs
+  juniors (D6153-1-8, 11°) vise, elle, la « zone d'intervention prioritaire » seule, et seule elle n'est pas
+  cumulable avec le transport et l'hébergement (« Cette indemnité n'est pas cumulable avec les indemnités
+  prévues aux 6° et 7° du présent article »).
+- Outre-mer : D6153-10-1, 9° : « Une indemnité spéciale mensuelle, non soumise à cotisation au régime de
+  retraite complémentaire et égale à 40 % des émoluments mentionnés au 1° de l'article R. 6153-10, pour les
+  internes qui exercent leurs fonctions dans un lieu de stage agréé […] ».
+- Famille : R6153-10, 1° : les émoluments « sont majorés, pour les internes chargés de famille, d'un
+  supplément dont le montant est calculé selon les règles […] pour le supplément familial de traitement ».
+
+## Distance, Rézone, prix de l'abonnement (14 décembre 2026 ; MIGRATION.md § 9.jj)
+
+- Transport : D6153-10-1, 7° : lieu de stage « situé à plus de 15 kilomètres » du CHU de rattachement et du
+  domicile. Hébergement : 8°, la zone seule (pas de distance). Preuve : itinéraires Google Maps, adresse
+  publique documentée « Maps URLs » (https://developers.google.com/maps/documentation/urls/get-started,
+  `https://www.google.com/maps/dir/?api=1&origin=…&destination=…&travelmode=driving`).
+- Zonage : Rézone, https://rezonemed.ameli.fr/ (l'adresse rezone.ameli.fr/rezone/ répond 404).
+- Abonnement : remboursement de 75 % du prix, au plus 104,04 € par mois en 2026 (voir plus haut) ; le total
+  de la page applique ce calcul au prix saisi.

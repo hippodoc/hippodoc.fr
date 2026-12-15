@@ -28,7 +28,7 @@ import { dateLongue } from '@/lib/licence-conseils';
 import DemandesAides from '@/components/aides-internes/DemandesAides';
 import TotalAides from '@/components/aides-internes/TotalAides';
 import { DEMANDES, demandeDeLAide } from '@/lib/aides-internes/demandes';
-import { AIDES, AIDES_INTERNES_LAST_UPDATED_ISO, AUTRES_AIDES, GROUPES, NON_AIDES, SALAIRE, euros, fr, reglesDuQuestionnaire } from '@/data/aidesInternes';
+import { AIDES, AIDES_INTERNES_LAST_UPDATED_ISO, AUTRES_AIDES, GROUPES, NON_AIDES, SALAIRE, euros, fr, netAvantImpot, reglesDuQuestionnaire } from '@/data/aidesInternes';
 
 const path = '/outils/aides-internes';
 /* L'année du titre est celle de la dernière vérification des montants : elle ne se périme pas sans que
@@ -55,6 +55,8 @@ const lignesSalaire = SALAIRE.annees.map((a, i) => ({
   annee: a.annee,
   annuel: euros(a.annuel),
   mensuel: euros(a.annuel / 12),
+  // Net avant impôt du mois, sujétions comprises les deux premières années (elles sont dans le brut du mois).
+  net: euros(Math.round(netAvantImpot(a.annuel / 12 + (i < 2 ? SALAIRE.sujetion : 0))), 0),
   plus:
     i < 2
       ? `+ ${euros(SALAIRE.sujetion)} de sujétions par mois`
@@ -67,7 +69,7 @@ const pliSalaire = {
   id: 'salaire',
   question: fr('Combien gagne un interne en médecine ?'),
   reponse: fr(
-    `${a1} brut par an en 1re année, soit environ ${euros(SALAIRE.annees[0].annuel / 12)} par mois, ${a2} en 2e année, ${a3} en 3e, ${a4} en 4e et ${a5} en 5e année. Les quatre premiers semestres, s’y ajoute une indemnité de sujétions de ${euros(SALAIRE.sujetion)} brut par mois ; en 4e et 5e année, une prime de responsabilité de ${euros(SALAIRE.responsabilite['4e année'])} et ${euros(SALAIRE.responsabilite['5e année'])} brut par an. En phase 3, le docteur junior, de médecine générale comme des autres spécialités, touche ${euros(SALAIRE.docteurJunior.annuel)} brut par an et une prime d’autonomie supervisée de ${euros(SALAIRE.docteurJunior.primeAutonomie, 0)} brut par an (${euros(SALAIRE.docteurJunior.primeAutonomie2, 0)} la seconde année de phase 3). Les gardes et les aides de cette page viennent en plus.`,
+    `${a1} brut par an en 1re année, soit environ ${euros(SALAIRE.annees[0].annuel / 12)} par mois, ${a2} en 2e année, ${a3} en 3e, ${a4} en 4e et ${a5} en 5e année. Les quatre premiers semestres, s’y ajoute une indemnité de sujétions de ${euros(SALAIRE.sujetion)} brut par mois ; en 4e et 5e année, une prime de responsabilité de ${euros(SALAIRE.responsabilite['4e année'])} et ${euros(SALAIRE.responsabilite['5e année'])} brut par an. En phase 3, le docteur junior, de médecine générale comme des autres spécialités, touche ${euros(SALAIRE.docteurJunior.annuel)} brut par an et une prime d’autonomie supervisée de ${euros(SALAIRE.docteurJunior.primeAutonomie, 0)} brut par an (${euros(SALAIRE.docteurJunior.primeAutonomie2, 0)} la seconde année de phase 3). Les gardes et les aides de cette page viennent en plus. En net avant impôt, cela fait environ ${euros(Math.round(netAvantImpot(SALAIRE.annees[0].annuel / 12 + SALAIRE.sujetion)), 0)} par mois en 1re année, sujétions comprises, et ${euros(Math.round(netAvantImpot(SALAIRE.annees[2].annuel / 12)), 0)} en 3e année.`,
   ),
   source: { texte: fr(SALAIRE.source.texte), url: SALAIRE.source.url },
 };
@@ -154,7 +156,7 @@ const plus =
                 <legend class="ai-groupe-t">{g.titre}</legend>
                 {g.questions.map((q) => (
                   <>
-                    <label class="ai-q" for={`q-${q.id}`}>
+                    <label class:list={['ai-q', q.sous && 'ai-q-sous']} for={`q-${q.id}`} data-q={q.id}>
                       <input type="checkbox" id={`q-${q.id}`} />
                       <span class="ai-case" aria-hidden="true"></span>
                       <span class="ai-q-txt">
@@ -162,6 +164,15 @@ const plus =
                         {q.aide && <span class="ai-q-p">{fr(q.aide)}</span>}
                       </span>
                     </label>
+                    {q.id === 'tc' && (
+                      <label class="ai-q ai-q-sous ai-prix" for="q-tc-prix" data-q="tcPrix">
+                        <span class="ai-q-txt">
+                          <span class="ai-q-t">Son prix par mois</span>
+                          <span class="ai-q-p">Facultatif : le total devient exact (75 % remboursés, au plus 104 €).</span>
+                        </span>
+                        <span class="ai-prix-champ"><input type="number" id="q-tc-prix" inputmode="decimal" min="0" step="0.01" placeholder="Ex. : 50" /> €</span>
+                      </label>
+                    )}
                     {q.id === 'gardes' && (
                       <fieldset class="ai-gardes-n">
                         <legend>Combien de gardes en plus, par mois ?</legend>
@@ -218,7 +229,27 @@ const plus =
       </div>
     </section>
 
-    <section class="band ai-ciel da-bloc" aria-labelledby="salaire">
+    <section class="band ai-ciel da-bloc" aria-labelledby="semestre">
+      <div class="wrap ai-deux">
+        <div class="band-head">
+          <h2 id="semestre">{fr('À chaque changement de stage : la liste')}</h2>
+          <p class="lead">{fr('Cinq gestes, en novembre et en mai, pour ne rien laisser derrière toi.')}</p>
+        </div>
+        <ol class="ai-etapes" role="list">
+          {[
+            'Stage ambulatoire : dès le début, demande l’indemnité de transport (plus de 15 km de ton CHU et de chez toi) et, en ZIP ou ZAC, l’indemnité d’hébergement, au CHU dont tu dépends pour ta paie. Tes demandes sont prêtes plus haut.',
+            'Nouveau logement : déclare ta nouvelle adresse à la CAF, l’aide au logement se recalcule.',
+            'Nouvel abonnement de transport : donne le nouveau titre, à ton nom, à l’hôpital qui te paie.',
+            'Première fiche de paie du semestre : vérifie l’indemnité de logement ou de repas, tes primes (sujétions, SASPAS, responsabilité) et tes gardes. Une ligne manque ? Ta demande est prête plus haut.',
+            'Avant le 31 décembre : déclare tes jours de vélo, de covoiturage ou de trottinette pour le forfait mobilités durables.',
+          ].map((e, i) => (
+            <li><span class="ai-etape-n" aria-hidden="true">{i + 1}</span><span>{fr(e)}</span></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="band da-bloc" aria-labelledby="salaire">
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="salaire">{fr('Salaire de l’interne en médecine, année par année')}</h2>
@@ -229,7 +260,7 @@ const plus =
             <table>
               <caption class="sr">Salaire brut de l’interne en médecine par année d’internat</caption>
               <thead>
-                <tr><th scope="col">Année</th><th scope="col">Brut par an</th><th scope="col">Brut par mois</th></tr>
+                <tr><th scope="col">Année</th><th scope="col">Brut par an</th><th scope="col">Brut par mois</th><th scope="col">Net par mois, environ</th></tr>
               </thead>
               <tbody>
                 {lignesSalaire.map((l) => (
@@ -237,16 +268,21 @@ const plus =
                     <th scope="row">{l.annee}</th>
                     <td>{l.annuel}</td>
                     <td>{l.mensuel}{l.plus && <span class="ai-plus">{l.plus}</span>}</td>
+                    <td class="ai-net">{l.net}</td>
                   </tr>
                 ))}
                 <tr>
                   <th scope="row">Docteur junior (phase 3), médecine générale comprise</th>
                   <td>{euros(SALAIRE.docteurJunior.annuel)}</td>
                   <td>{euros(SALAIRE.docteurJunior.annuel / 12)}<span class="ai-plus">+ {euros(SALAIRE.docteurJunior.primeAutonomie, 0)} de prime par an ({euros(SALAIRE.docteurJunior.primeAutonomie2, 0)} la 2e année)</span></td>
+                  <td class="ai-net">{euros(Math.round(netAvantImpot(SALAIRE.docteurJunior.annuel / 12)), 0)}</td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <p class="ai-gardes-tarifs">
+            {fr(`Le net est avant impôt sur le revenu (prélevé à la source à part), sujétions comprises les deux premières années, sans les primes annuelles ni les gardes. Il se calcule avec les retenues de 2026 : vieillesse 7,30 %, retraite complémentaire IRCANTEC 2,84 %, CSG et CRDS 9,7 % sur 98,25 % du brut, soit environ 19,7 % du brut.`)}
+          </p>
           <p class="ai-gardes-tarifs">
             {fr(`Une garde de nuit : ${euros(SALAIRE.gardes.semaine)} brut en semaine, ${euros(SALAIRE.gardes.dimanche)} la nuit du samedi, un dimanche ou un jour férié, et pour toute garde en plus du service normal. La demi-garde : ${euros(SALAIRE.gardes.demiSemaine)} et ${euros(SALAIRE.gardes.demiDimanche)}.`)}
           </p>
@@ -266,7 +302,7 @@ const plus =
       </div>
     </section>
 
-    <section class="band da-bloc" aria-labelledby="detail">
+    <section class="band ai-ciel da-bloc" aria-labelledby="detail">
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="detail">{fr('Primes et indemnités de l’interne, une par une')}</h2>
@@ -289,7 +325,7 @@ const plus =
       </div>
     </section>
 
-    <section class="band ai-ciel da-bloc" aria-labelledby="pas-droit">
+    <section class="band da-bloc" aria-labelledby="pas-droit">
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="pas-droit">{fr('Ce à quoi tu n’as pas droit')}</h2>
@@ -312,7 +348,7 @@ const plus =
       </div>
     </section>
 
-    <section class="band ai-fin da-bloc" aria-labelledby="ensuite">
+    <section class="band ai-ciel ai-fin da-bloc" aria-labelledby="ensuite">
       <div class="wrap ai-deux">
         <div class="band-head">
           <h2 id="ensuite">Pour aller plus loin</h2>

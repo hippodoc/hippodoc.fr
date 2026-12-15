@@ -41,7 +41,7 @@ test('les dates s’écrivent à la française', () => {
 
 test('le lien de messagerie encode objet et texte, sans destinataire', () => {
   const l = lienMessagerie('Objet : 75 %', 'Ligne 1\nLigne 2 & co');
-  assert.equal(l, 'mailto:?subject=Objet%20%3A%2075%20%25&body=Ligne%201%0ALigne%202%20%26%20co');
+  assert.equal(l, 'mailto:?subject=Objet%20%3A%2075%20%25&body=Ligne%201%0D%0ALigne%202%20%26%20co');
 });
 
 test('« il te manque » liste les champs vides que la demande utilise, et eux seuls', () => {

@@ -30,6 +30,8 @@ export interface Question {
   libelle: string;
   /** Une ligne de précision sous la question, facultative. */
   aide?: string;
+  /** Sous-question : ne s'affiche que quand ces cases sont cochées (et se décale sous elles). */
+  sous?: string[];
 }
 
 export interface Groupe {
@@ -44,17 +46,18 @@ export const GROUPES: Groupe[] = [
       { id: 'loge', libelle: 'L’hôpital te loge', aide: 'Une chambre à l’internat ou un logement fourni.' },
       { id: 'nourri', libelle: 'L’hôpital te nourrit', aide: 'Tes repas sont fournis à l’internat ou au self.' },
       { id: 'loyer', libelle: 'Tu paies un loyer, avec un bail à ton nom' },
-      { id: 'age', libelle: 'Tu as moins de 28 ans' },
+      { id: 'age', libelle: 'Tu as moins de 28 ans', sous: ['loyer'] },
     ],
   },
   {
     titre: 'Ton stage ce semestre',
     questions: [
-      { id: 'ambu', libelle: 'C’est un stage ambulatoire', aide: 'Chez un praticien : cabinet, maison de santé, SASPAS…' },
-      { id: 'km15', libelle: 'Il est à plus de 15 km de ton CHU et de chez toi' },
-      { id: 'saspas', libelle: 'C’est un SASPAS', aide: 'Stage autonome en soins primaires ambulatoires supervisé, en médecine générale.' },
-      { id: 'zip', libelle: 'Il est en zone d’intervention prioritaire', aide: 'La ZIP de la carte de ton ARS.' },
       { id: 'dj', libelle: 'Tu es docteur junior de médecine générale', aide: 'La 4e année du DES de médecine générale, depuis novembre 2026.' },
+      { id: 'ambu', libelle: 'C’est un stage ambulatoire', aide: 'Chez un praticien : cabinet, maison de santé, SASPAS…' },
+      { id: 'km15', libelle: 'Il est à plus de 15 km de ton CHU et de chez toi', sous: ['ambu'] },
+      { id: 'saspas', libelle: 'C’est un SASPAS', aide: 'Stage autonome en soins primaires ambulatoires supervisé, en médecine générale.', sous: ['ambu'] },
+      { id: 'zip', libelle: 'Il est en zone sous-dense de ton ARS', aide: 'Zone d’intervention prioritaire (ZIP) ou d’action complémentaire (ZAC) : cherche la commune du stage sur Rézone, la carte de l’Assurance Maladie, ou sur celle de ton ARS.', sous: ['ambu'] },
+      { id: 'zipStricte', libelle: 'C’est une ZIP, pas une ZAC', aide: 'Seule la ZIP ouvre la prime des docteurs juniors.', sous: ['ambu', 'zip', 'dj'] },
     ],
   },
   {
@@ -112,13 +115,14 @@ export const AIDES: Aide[] = [
     montant: '300 € brut par mois',
     mensuel: 300,
     si: { ambu: true, zip: true },
-    // Docteur junior de MG : prime de 1 000 € à la place ; logé par l'hôpital (établissement public) : exclu (D6153-10-1, 8°).
-    saufSi: [{ dj: true }, { loge: true }],
+    // Docteur junior de MG en ZIP : prime de 1 000 € à la place (D6153-1-8, 11°) ; logé par l'hôpital
+    // (établissement public) : exclu (D6153-10-1, 8°).
+    saufSi: [{ dj: true, zipStricte: true }, { loge: true }],
     demarche: 'Demande-la au CHU dont tu dépends pour ta paie, avec une attestation sur l’honneur que tu paies ton logement : ta demande est prête plus bas.',
-    piege: 'Logé par une collectivité ou un hôpital, aidé par une collectivité pour ton logement, ou logé gratuitement : tu n’y as pas droit. Et la zone, c’est celle du stage, pas du logement.',
+    piege: 'Logé par une collectivité ou un hôpital, aidé par une collectivité pour ton logement, ou logé gratuitement : tu n’y as pas droit. Et la zone, ZIP ou ZAC, c’est celle du stage, pas du logement.',
     question: 'Combien vaut l’indemnité d’hébergement de l’interne en stage ambulatoire ?',
     reponse:
-      '300 € brut par mois. Elle est versée à l’interne qui fait un stage ambulatoire situé en zone d’intervention prioritaire (ZIP), la zone la plus sous-dotée de la carte de l’ARS. Ton logement n’a pas besoin d’être dans la zone, mais tu dois payer pour te loger : tu le certifies par une attestation sur l’honneur jointe à ta demande. L’interne logé par une collectivité ou un établissement public, aidé par une collectivité pour son logement, ou logé gratuitement, ne la touche pas. Tu la demandes au CHU dont tu dépends pour ta paie, qui la verse avec ton salaire.',
+      '300 € brut par mois. Elle est versée à l’interne qui fait un stage ambulatoire en zone sous-dense, au sens du 1° de l’article L. 1434-4 du code de la santé publique : sur la carte de l’ARS, une zone d’intervention prioritaire (ZIP) ou une zone d’action complémentaire (ZAC). Ton logement n’a pas besoin d’être dans la zone, mais tu dois payer pour te loger : tu le certifies par une attestation sur l’honneur jointe à ta demande. L’interne logé par une collectivité ou un établissement public, aidé par une collectivité pour son logement, ou logé gratuitement, ne la touche pas. Tu la demandes au CHU dont tu dépends pour ta paie, qui la verse avec ton salaire.',
     source: { texte: 'Arrêté du 3 juillet 2018, articles 1 et 2 ; article D6153-10-1 du code de la santé publique, 8°', url: `${LEGI}LEGIARTI000042480349` },
   },
   {
@@ -127,7 +131,7 @@ export const AIDES: Aide[] = [
     montant: '130 € brut par mois',
     mensuel: 130,
     si: { ambu: true, km15: true },
-    saufSi: [{ dj: true }],
+    saufSi: [{ dj: true, zip: true, zipStricte: true }],
     demarche: 'Demande-la à ton CHU de rattachement, avec le modèle officiel de l’arrêté : il est prêt plus bas, à ton nom.',
     piege: 'Tu attestes ne toucher aucune autre prise en charge de tes trajets : c’est elle ou le remboursement de ton abonnement, pas les deux.',
     question: 'Qui a droit à l’indemnité de transport de 130 € de l’interne ?',
@@ -140,21 +144,22 @@ export const AIDES: Aide[] = [
     titre: 'Prime de responsabilité en SASPAS',
     montant: '125 € brut par mois',
     mensuel: 125,
-    si: { saspas: true },
+    si: { ambu: true, saspas: true },
+    saufSi: [{ dj: true }],
     demarche: 'Elle est versée avec ton salaire pendant le SASPAS : vérifie qu’elle apparaît sur ta fiche de paie dès le premier mois.',
     question: 'Combien vaut la prime de responsabilité d’un interne en SASPAS ?',
     reponse:
       '125 € brut par mois, versés chaque mois à l’interne de médecine générale pendant son stage autonome en soins primaires ambulatoires supervisé (SASPAS). C’est une autre prime que celle des internes de 4e et 5e année (2 154,10 € et 4 273,93 € brut par an).',
-    source: { texte: 'Arrêté du 4 mars 2014 fixant le montant de la prime de responsabilité des internes de médecine générale en SASPAS, article 1 ; article D6153-10-1 du code de la santé publique, 3°', url: 'https://www.fhf.fr/ressources-humaines-etudiants-en-sante/indemnites-pour-les-internes-de-medecine-dodontologie-et-de-pharmacie' },
+    source: { texte: 'Arrêté du 4 mars 2014 fixant le montant de la prime de responsabilité des internes de médecine générale en SASPAS, article 1 (copie du Journal officiel, FHF)', url: 'https://www.fhf.fr/sites/default/files/documents/Arr%C3%AAt%C3%A9%20du%204%20mars%202014%20prime%20de%20responsabilit%C3%A9.rtf' },
   },
   {
     id: 'dj-zip',
     titre: 'Prime des docteurs juniors en ZIP',
     montant: '1 000 € brut par mois',
     mensuel: 1000,
-    si: { dj: true, zip: true },
+    si: { dj: true, ambu: true, zip: true, zipStricte: true },
     demarche: 'Elle est versée avec ta rémunération pour chaque mois de stage en zone d’intervention prioritaire : vérifie qu’elle apparaît sur ta fiche de paie.',
-    piege: 'Elle remplace les indemnités de transport (130 €) et d’hébergement (300 €) : pas de cumul.',
+    piege: 'Elle remplace les indemnités de transport (130 €) et d’hébergement (300 €) : pas de cumul. Hors ZIP, ce sont elles que tu touches.',
     question: 'Combien touche un docteur junior de médecine générale en zone sous-dense ?',
     reponse:
       '1 000 € brut par mois de stage en zone d’intervention prioritaire, en plus de sa rémunération (environ 2 375 € brut par mois) et de sa prime d’autonomie supervisée de 5 000 € brut par an. Elle ne se cumule pas avec les indemnités de transport et d’hébergement des internes. S’y ajoute une prime de 500 € brut par semestre à partir de 200 actes ou consultations par mois en moyenne.',
@@ -206,10 +211,12 @@ export const AIDES: Aide[] = [
     id: 'abonnement',
     titre: 'Remboursement de ton abonnement',
     montant: '75 % de ton abonnement',
-    // 0 à 104 € par mois : le plafond (104,04 €, service-public.fr, fiche F12163).
+    // 75 % du prix saisi, au plus 104,04 € par mois (service-public.fr, fiche F12163) ; sans prix, 0 à 104 €.
     fourchette: [0, 104],
+    selonPrix: { taux: 0.75, plafond: 104.04 },
     si: { tc: true },
-    saufSi: [{ ambu: true, km15: true }],
+    // Pas pendant l'indemnité de transport de 130 € (D6153-10-1, 7°) : mêmes conditions que sa carte.
+    saufSi: [{ ambu: true, km15: true, dj: false }, { ambu: true, km15: true, zip: false }, { ambu: true, km15: true, zipStricte: false }],
     demarche: 'Donne ton titre d’abonnement, à ton nom, au service des affaires médicales : le remboursement arrive chaque mois sur ta paie.',
     piege: 'Si on te parle de 50 %, c’est l’ancien taux : il est de 75 % depuis le 1er septembre 2023.',
     question: 'L’hôpital rembourse-t-il l’abonnement de transport de l’interne ?',
@@ -224,11 +231,14 @@ export const AIDES: Aide[] = [
     // 100 à 300 € par an, ramenés au mois (arrondis).
     fourchette: [8, 25],
     si: { velo: true },
+    // L'indemnité de transport de 130 € n'est « cumulable avec aucun dispositif de prise en charge totale ou
+    // partielle de frais de transport directement versé » (D6153-10-1, 7°).
+    saufSi: [{ ambu: true, km15: true, dj: false }, { ambu: true, km15: true, zip: false }, { ambu: true, km15: true, zipStricte: false }],
     demarche: 'Déclaration sur l’honneur à ton hôpital employeur, avant le 31 décembre ; il est versé l’année suivante.',
     piege: 'Le nombre de jours que tu déclares engage ta parole : l’hôpital peut contrôler et demander des justificatifs.',
     question: 'Combien vaut le forfait mobilités durables pour un interne ?',
     reponse:
-      '100 € pour 30 à 59 jours de trajets à vélo, en covoiturage, en trottinette ou en engin partagé dans l’année, 200 € pour 60 à 99 jours, 300 € à partir de 100 jours. Les internes des hôpitaux publics y ont droit. Tu le demandes par une déclaration sur l’honneur, au plus tard le 31 décembre de l’année ; il est versé l’année suivante. Il se cumule avec le remboursement de ton abonnement.',
+      '100 € pour 30 à 59 jours de trajets à vélo, en covoiturage, en trottinette ou en engin partagé dans l’année, 200 € pour 60 à 99 jours, 300 € à partir de 100 jours. Les internes des hôpitaux publics y ont droit. Tu le demandes par une déclaration sur l’honneur, au plus tard le 31 décembre de l’année ; il est versé l’année suivante. Il se cumule avec le remboursement de ton abonnement, mais pas avec l’indemnité de transport de 130 € des stages ambulatoires.',
     source: { texte: 'Décret n° 2020-1554 du 9 décembre 2020, modifié par le décret n° 2022-1560', url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000042636881' },
   },
   {
@@ -254,7 +264,7 @@ export const AIDES: Aide[] = [
     piege: 'La limite est 28 ans, pas 30. Et l’APL ne va qu’à un logement conventionné ; sinon, c’est l’ALS.',
     question: 'Un interne a-t-il droit aux APL ?',
     reponse:
-      'Souvent oui avant 28 ans. Pour un étudiant qui loue son logement, la CAF ne compte pas ses revenus réels mais un forfait, qu’il soit salarié ou non : le salaire d’interne ne fait donc pas tomber l’aide. Inscrit en DES, tu poursuis des études : c’est la CAF qui le reconnaîtra, à ta demande. Après 28 ans, la CAF compte tes salaires des 12 derniers mois, et l’aide devient faible ou nulle. L’APL va aux logements conventionnés ; sinon, c’est l’ALS. Le montant dépend du loyer, de la ville et du foyer.',
+      'Souvent, avant 28 ans, si la CAF te reconnaît étudiant. Pour un étudiant qui loue son logement, la CAF ne compte pas ses revenus réels mais un forfait, qu’il soit salarié ou non : le salaire d’interne ne fait alors pas tomber l’aide. Inscrit en DES, tu poursuis des études : c’est la CAF qui le reconnaîtra, à ta demande. Après 28 ans, la CAF compte tes salaires des 12 derniers mois, et l’aide devient faible ou nulle. L’APL va aux logements conventionnés ; sinon, c’est l’ALS. Le montant dépend du loyer, de la ville et du foyer.',
     source: { texte: 'Article R822-20 du code de la construction et de l’habitation', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041419188' },
   },
   {
@@ -303,6 +313,11 @@ export const SALAIRE = {
   sujetion: 435.18,
   /** Prime de responsabilité, brut par an. */
   responsabilite: { '4e année': 2154.1, '5e année': 4273.93 } as Record<string, number>,
+  /** Retenues salariales 2026 d'un interne (agent contractuel de droit public, régime général et IRCANTEC),
+      pour le net avant impôt (outils/aides-internes/sources.md) : vieillesse 6,90 % plafonnée et 0,40 %
+      déplafonnée (tout salaire d'interne est sous le plafond de 4 005 € par mois), IRCANTEC tranche A
+      2,84 % (taux d'appel 2026), CSG 9,2 % et CRDS 0,5 % sur 98,25 % du brut. Ni maladie, ni chômage. */
+  retenues: { vieillesse: 0.073, ircantec: 0.0284, csgCrds: 0.097, assietteCsg: 0.9825 },
   /** Gardes (arrêté du 20 mai 2016, art. 1 et 2, montants du 1er janvier 2024) : brut par garde. */
   gardes: { semaine: 234.8, demiSemaine: 117.39, dimanche: 256.86, demiDimanche: 128.43 },
   /** Docteur junior, toutes spécialités, médecine générale comprise : annexe XI du même arrêté (année de
@@ -310,6 +325,12 @@ export const SALAIRE = {
       du 21 mai 2026 donne 2 375 € par mois pour la médecine générale, l'arrondi de ce montant. */
   docteurJunior: { annuel: 28495.49, primeAutonomie: 5000, primeAutonomie2: 6000 },
 };
+
+/** Le net mensuel avant impôt d'un brut mensuel, aux retenues de `SALAIRE.retenues`. */
+export function netAvantImpot(brut: number): number {
+  const r = SALAIRE.retenues;
+  return brut * (1 - r.vieillesse - r.ircantec - r.csgCrds * r.assietteCsg);
+}
 
 /** Un montant en euros à la française : « 1 617,20 € » (espaces insécables). */
 export const euros = (n: number, decimales = 2): string =>
@@ -323,6 +344,20 @@ export const AUTRES_AIDES: NonAide[] = [
     reponse:
       'Une allocation de 1 200 € brut par mois pendant tes études, contre l’engagement d’exercer ensuite en zone sous-dense, en secteur 1, aussi longtemps que tu l’as touchée et deux ans au moins. Tu candidates auprès de ta faculté ; une commission où siège l’ARS choisit. Rompre le contrat coûte cher : tu rembourses l’allocation, avec une pénalité.',
     source: { texte: 'Arrêté du 16 octobre 2026 relatif au contrat d’engagement de service public, article 7', url: 'https://www.fhf.fr/sites/default/files/2026-10/Arr%C3%AAt%C3%A9%20du%2016%20octobre%20-%20CESP.pdf' },
+  },
+  {
+    id: 'outre-mer',
+    question: 'Quelles aides pour un stage outre-mer ?',
+    reponse:
+      'Une indemnité spéciale égale à 40 % de tes émoluments, chaque mois du stage, pour l’interne qui exerce dans un lieu de stage agréé outre-mer. Et si tu habitais en métropole, ton voyage en avion est remboursé à l’aller et au retour, en classe économique.',
+    source: { texte: 'Article D6153-10-1 du code de la santé publique, 9° ; article R6153-10, 11°', url: 'https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072665' },
+  },
+  {
+    id: 'famille',
+    question: 'Un interne avec des enfants touche-t-il un supplément ?',
+    reponse:
+      'Oui : tes émoluments sont majorés du supplément familial de traitement, calculé comme pour les agents de la fonction publique, selon le nombre d’enfants à ta charge. Demande-le au service des affaires médicales, avec un justificatif de ta situation familiale.',
+    source: { texte: 'Article R6153-10 du code de la santé publique, 1°', url: 'https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072665' },
   },
   {
     id: 'collectivites',
@@ -377,7 +412,13 @@ for (const a of [...AIDES, ...AUTRES_AIDES, ...NON_AIDES]) {
   vus.add(a.id);
   if (!a.source?.texte || !/^https:\/\//.test(a.source.url)) throw new Error(`aidesInternes.ts : « ${a.id} » sans source`);
 }
+const parQuestion = new Map(GROUPES.flatMap((g) => g.questions).map((q) => [q.id, q]));
 for (const a of AIDES) {
+  for (const [q, v] of Object.entries(a.si)) {
+    for (const parent of (v && parQuestion.get(q)?.sous) || []) {
+      if (a.si[parent] !== true) throw new Error(`aidesInternes.ts : « ${a.id} » demande « ${q} » sans sa question parente « ${parent} »`);
+    }
+  }
   for (const q of Object.keys(Object.assign({ ...a.si }, ...(a.saufSi ?? [])))) {
     if (!idsQuestions.has(q)) throw new Error(`aidesInternes.ts : « ${a.id} » dépend d'une question inconnue (« ${q} »)`);
   }
@@ -401,5 +442,10 @@ const reponses = (r: Record<string, boolean>) =>
 export function reglesDuQuestionnaire(): string {
   const quand = (a: Aide) => `.ai${reponses(a.si)}${(a.saufSi ?? []).map((x) => `:not(${reponses(x)})`).join('')}`;
   const regles = AIDES.map((a) => `${quand(a)} .ai-aide[data-aide="${a.id}"] { display: flex; }`);
-  return `@supports selector(:has(*)) {\n.ai .ai-aide { display: none; }\n${regles.join('\n')}\n}`;
+  // Une sous-question n'apparaît qu'avec ses cases ; ses aides les demandent aussi (`si`), donc une case
+  // restée cochée sous une question décochée ne compte pas.
+  const sous = GROUPES.flatMap((g) => g.questions)
+    .filter((q) => q.sous)
+    .map((q) => `${q.sous!.map((x) => `.ai:has(#q-${x}:not(:checked)) .ai-q[data-q="${q.id}"]`).join(', ')} { display: none; }`);
+  return `@supports selector(:has(*)) {\n.ai .ai-aide { display: none; }\n${regles.join('\n')}\n${sous.join('\n')}\n}`;
 }

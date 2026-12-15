@@ -21,6 +21,8 @@ export interface AidePourTotal {
   mensuel?: number;
   fourchette?: [number, number];
   parGarde?: number;
+  /** Remboursement d'abonnement : `taux` du prix saisi, au plus `plafond` (sinon, la fourchette). */
+  selonPrix?: { taux: number; plafond: number };
   caf?: boolean;
 }
 
@@ -29,6 +31,8 @@ export interface Reponses {
   coches: ReadonlySet<string>;
   /** 1 à 4 ; 4 vaut « 4 ou plus ». */
   gardes: number;
+  /** Prix mensuel de l'abonnement saisi (0 ou absent : inconnu). */
+  prixAbonnement?: number;
 }
 
 export const GARDES_MAX = 4;
@@ -65,7 +69,11 @@ export function calculer(aides: AidePourTotal[], r: Reponses): Total {
       bas += a.mensuel;
       haut += a.mensuel;
     }
-    if (a.fourchette) {
+    if (a.selonPrix && r.prixAbonnement && r.prixAbonnement > 0) {
+      const m = Math.min(r.prixAbonnement * a.selonPrix.taux, a.selonPrix.plafond);
+      bas += m;
+      haut += m;
+    } else if (a.fourchette) {
       bas += a.fourchette[0];
       haut += a.fourchette[1];
     }

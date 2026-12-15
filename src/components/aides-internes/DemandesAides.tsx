@@ -15,9 +15,36 @@
  */
 import { useEffect, useState } from 'react';
 import { trackEvent } from '@/lib/analytics';
-import { DEMANDES, champsDe, lienMessagerie, remplir, texte, type Champ, type Demande, type Morceau, type Valeurs } from '@/lib/aides-internes/demandes';
+import { DEMANDES, champsDe, lienItineraire, lienMessagerie, remplir, texte, type Champ, type Demande, type Morceau, type Valeurs } from '@/lib/aides-internes/demandes';
 
 const CLE = 'hippodoc-aides-internes';
+const ZONE_IMPRESSION = 'ai-impression-zone';
+
+/** Copie dans le presse-papiers ; repli par une zone de texte sélectionnée pour les navigateurs qui
+    refusent l'API (vieux Safari, page hors HTTPS). */
+async function copierTexte(t: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(t);
+    return true;
+  } catch {
+    try {
+      const zone = document.createElement('textarea');
+      zone.value = t;
+      zone.setAttribute('readonly', '');
+      zone.style.position = 'fixed';
+      zone.style.top = '0';
+      zone.style.opacity = '0';
+      document.body.appendChild(zone);
+      zone.select();
+      zone.setSelectionRange(0, t.length);
+      const ok = document.execCommand('copy');
+      zone.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+}
 
 function lire(): Valeurs {
   try {
@@ -33,6 +60,7 @@ function champsUtilises(id: string): Champ[] {
   const d = DEMANDES.find((x) => x.id === id)!;
   const modeles = `${d.destinataire ?? ''} ${d.objet ?? ''} ${d.modele ?? ''}`;
   const utilises = new Set([...modeles.matchAll(/\{([a-zA-Z]+)\}/g)].map((m) => m[1]));
+  for (const c of d.champsEnPlus ?? []) utilises.add(c);
   return champsDe(d).filter((c) => utilises.has(c.id));
 }
 
@@ -56,6 +84,13 @@ export default function DemandesAides() {
   const [valeurs, setValeurs] = useState<Valeurs>({});
   const [choix, setChoix] = useState(DEMANDES[0].id);
   const [annonce, setAnnonce] = useState('');
+  /** Le retour d'une action, sous les boutons de sa demande (pas en bas de l'îlot, hors de la vue). */
+  const [retour, setRetour] = useState<{ id: string; texte: string; copie?: boolean } | null>(null);
+  useEffect(() => {
+    if (!retour?.copie) return;
+    const t = window.setTimeout(() => setRetour((r) => (r === retour ? { ...r, copie: false } : r)), 4000);
+    return () => window.clearTimeout(t);
+  }, [retour]);
 
   useEffect(() => {
     setValeurs(lire());
@@ -65,7 +100,17 @@ export default function DemandesAides() {
     };
     suivre();
     window.addEventListener('hashchange', suivre);
-    return () => window.removeEventListener('hashchange', suivre);
+    // Un lien « Préparer ma demande » recliqué ne change pas l'ancre : on lit aussi le clic.
+    const clic = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href^="#demande-"]');
+      const id = a?.getAttribute('href')?.slice('#demande-'.length);
+      if (id && DEMANDES.some((d) => d.id === id)) setChoix(id);
+    };
+    document.addEventListener('click', clic);
+    return () => {
+      window.removeEventListener('hashchange', suivre);
+      document.removeEventListener('click', clic);
+    };
   }, []);
 
   const changer = (id: string, v: string) => {
@@ -104,23 +149,46 @@ export default function DemandesAides() {
 
     const copier = async () => {
       const t = `Objet : ${texte(objet)}\n\n${texte(corps)}`;
-      try {
-        await navigator.clipboard.writeText(t);
-        setAnnonce('Demande copiée. Colle-la dans ton e-mail.');
-      } catch {
-        setAnnonce('La copie n’a pas marché : sélectionne le texte et copie-le.');
-      }
+      const ok = await copierTexte(t);
       mesurer('copier');
+      if (!ok) {
+        setRetour({ id: d.id, texte: 'Ton navigateur a refusé la copie : sélectionne le texte de la lettre et copie-le.' });
+        return;
+      }
+      setRetour({
+        id: d.id,
+        texte: vides.length
+          ? 'Demande copiée. Remplace les crochets avant de l’envoyer.'
+          : 'Demande copiée : colle-la dans ton e-mail.',
+        copie: true,
+      });
     };
 
+    /* L'impression ne garde que la lettre : une zone faite pour elle, posée dans <body> le temps de
+       l'impression (la feuille masque tout le reste par `display: none`, sans pages blanches). */
     const imprimer = () => {
       mesurer('imprimer');
-      document.documentElement.classList.add('ai-impression');
-      const retirer = () => {
-        document.documentElement.classList.remove('ai-impression');
-        window.removeEventListener('afterprint', retirer);
+      document.getElementById(ZONE_IMPRESSION)?.remove();
+      const zone = document.createElement('div');
+      zone.id = ZONE_IMPRESSION;
+      const ligne = (cls: string, t: string) => {
+        const el = document.createElement('p');
+        el.className = cls;
+        el.textContent = t;
+        zone.appendChild(el);
       };
-      window.addEventListener('afterprint', retirer);
+      ligne('ai-imp-exp', texte(remplir('{prenom} {nom}\n{domicile}', valeurs, tous)));
+      if (destinataire.length) ligne('ai-imp-dest', texte(destinataire));
+      ligne('ai-imp-objet', `Objet : ${texte(objet)}`);
+      ligne('ai-imp-corps', texte(corps));
+      document.body.appendChild(zone);
+      document.documentElement.classList.add('ai-impression');
+      const nettoyer = () => {
+        document.documentElement.classList.remove('ai-impression');
+        zone.remove();
+        window.removeEventListener('afterprint', nettoyer);
+      };
+      window.addEventListener('afterprint', nettoyer);
       window.print();
     };
 
@@ -195,6 +263,46 @@ export default function DemandesAides() {
                 </p>
               )}
 
+              {d.distances && (
+
+                <div className="ai-dem-distances ph-no-capture">
+
+                  <p className="ai-dem-pieces-t">Prouver les 15 km</p>
+
+                  {(valeurs.domicile ?? '').trim() && (valeurs.stageAdresse ?? '').trim() && (valeurs.chu ?? '').trim() ? (
+
+                    <>
+
+                      <p className="ai-dem-dist-liens">
+
+                        <a className="btn btn-line" href={lienItineraire(valeurs.domicile, valeurs.stageAdresse)} target="_blank" rel="noopener" onClick={() => mesurer('itineraire_domicile')}>
+
+                          Domicile → stage
+
+                        </a>
+
+                        <a className="btn btn-line" href={lienItineraire(`CHU de ${valeurs.chu}`, valeurs.stageAdresse)} target="_blank" rel="noopener" onClick={() => mesurer('itineraire_chu')}>
+
+                          CHU → stage
+
+                        </a>
+
+                      </p>
+
+                      <p className="ai-dem-aide">Chaque bouton ouvre l’itinéraire en voiture dans Google Maps (tes adresses partent alors chez Google) : vérifie qu’il dépasse 15 km, puis imprime-le pour le joindre à ta demande.</p>
+
+                    </>
+
+                  ) : (
+
+                    <p className="ai-dem-aide">Remplis ton adresse, la ville de ton CHU et l’adresse du stage : deux boutons t’ouvriront les itinéraires à imprimer.</p>
+
+                  )}
+
+                </div>
+
+              )}
+
               <div className="ai-dem-pieces">
                 <p className="ai-dem-pieces-t">À joindre</p>
                 <ul role="list">
@@ -206,12 +314,12 @@ export default function DemandesAides() {
 
               <div className="ai-dem-actions">
                 <button type="button" className="btn btn-brand" data-ph={`aides_internes_demande_copier_${d.id}`} onClick={copier}>
-                  Copier la demande
+                  {retour?.id === d.id && retour.copie ? 'Demande copiée' : 'Copier la demande'}
                 </button>
                 {/* ph-no-capture : l'autocapture enverrait l'adresse du lien, qui porte toute la lettre. */}
                 <a
                   className="btn btn-line ph-no-capture"
-                  href={lienMessagerie(texte(objet), texte(corps))}
+                  href={lienMessagerie(texte(objet), d.noteMessage ? `${texte(corps)}\n\n${d.noteMessage}` : texte(corps))}
                   data-ph={`aides_internes_demande_messagerie_${d.id}`}
                   onClick={() => mesurer('messagerie')}
                 >
@@ -221,6 +329,10 @@ export default function DemandesAides() {
                   Imprimer pour signer
                 </button>
               </div>
+              <p className="ai-dem-aide">« Ouvrir dans ma messagerie » ouvre ton application de mail, si tu en as une ; sinon, copie la demande et colle-la dans ton e-mail.</p>
+              <p className="ai-dem-retour" role="status">
+                {retour?.id === d.id ? retour.texte : ''}
+              </p>
             </>
           ) : (
             <ol className="ai-dem-etapes" role="list">

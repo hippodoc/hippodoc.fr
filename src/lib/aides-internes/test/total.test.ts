@@ -11,7 +11,7 @@ const AIDES: AidePourTotal[] = [
   { id: 'logement-repas', mensuel: 84, si: { loge: false, nourri: false } },
   { id: 'logement', mensuel: 28, si: { loge: false, nourri: true } },
   { id: 'repas', mensuel: 56, si: { loge: true, nourri: false } },
-  { id: 'abonnement', fourchette: [0, 104], si: { tc: true }, saufSi: [{ ambu: true, km15: true }] },
+  { id: 'abonnement', fourchette: [0, 104], selonPrix: { taux: 0.75, plafond: 104.04 }, si: { tc: true }, saufSi: [{ ambu: true, km15: true }] },
   { id: 'mobilite', fourchette: [8, 25], si: { velo: true } },
   { id: 'gardes', parGarde: 256.86, si: { gardes: true } },
   { id: 'apl', caf: true, si: { loyer: true, age: true } },
@@ -45,4 +45,10 @@ test('les milliers prennent une espace insécable', () => {
   assert.equal(entier(1084), '1 084');
   assert.equal(entier(12345), '12 345');
   assert.equal(entier(84), '84');
+});
+
+test('le prix de l’abonnement rend le total exact (75 %, au plus 104,04 €)', () => {
+  assert.equal(montant(calculer(AIDES, { coches: new Set(['tc']), gardes: 1, prixAbonnement: 50 })), '122\u00a0€'); // 84 + 37,50
+  assert.equal(montant(calculer(AIDES, { coches: new Set(['tc']), gardes: 1, prixAbonnement: 200 })), '188\u00a0€'); // 84 + 104,04
+  assert.equal(montant(calculer(AIDES, { coches: new Set(['tc']), gardes: 1 })), '84 à 188\u00a0€');
 });

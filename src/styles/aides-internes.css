@@ -32,9 +32,11 @@
 /* Les questions : une fiche par groupe, une case par ligne. */
 .ai-questions { display: grid; gap: 14px; }
 .ai-groupe { min-width: 0; margin: 0; padding: 14px 18px 6px; border: 0; border-radius: 24px; background: var(--paper); box-shadow: var(--clay-sm); }
-.ai .ai-groupe .ai-groupe-t { padding: 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; color: var(--ink-3); }
+.ai .ai-groupe .ai-groupe-t { float: left; width: 100%; padding: 0 0 4px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; color: var(--ink-3); }
 .ai-q { position: relative; display: flex; gap: 12px; align-items: flex-start; min-height: 52px; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; }
-.ai-groupe-t + .ai-q { border-top: 0; }
+.ai-groupe-t + .ai-q { clear: left; border-top: 0; }
+/* Une sous-question : sous sa question, en retrait. */
+.ai-q-sous { margin-left: 38px; border-top-style: dashed; }
 /* La vraie case reste dans la page (clavier, lecteur d'écran), sous son dessin. */
 .ai-q input { position: absolute; top: 12px; left: 0; width: 26px; height: 26px; margin: 0; opacity: 0; cursor: pointer; }
 .ai-case { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 26px; height: 26px; border: 2px solid var(--ink-3); border-radius: 8px; background: var(--paper); transition: background-color 0.15s, border-color 0.15s; }
@@ -46,6 +48,9 @@
 .ai-q-txt { display: grid; gap: 2px; padding-top: 1px; }
 .ai-q-t { font-weight: 560; line-height: 1.4; color: var(--ink); }
 .ai-q-p { font-size: 0.9375rem; line-height: 1.45; color: var(--ink-2); }
+
+/* Tant que la bannière cookies est là (premier passage), la barre passe au-dessus d'elle. */
+body:has(#cookie-banner:not([hidden])) .ai .ai-recap { bottom: 170px; }
 
 /* La barre du téléphone : collée au bas de l'écran tant que les questions défilent ; 72 px libres
    à droite pour la bulle de chat (CLAUDE.md, « Bulle de chat sur téléphone »). Masquée sans
@@ -69,6 +74,15 @@
 @supports selector(:has(*)) {
   .ai-gardes-n { display: none; }
   .ai:has(#q-gardes:checked) .ai-gardes-n { display: flex; }
+}
+
+/* Le prix de l'abonnement : un vrai champ, sous la case de l'abonnement quand elle est cochée. */
+.ai .ai-prix { cursor: default; align-items: center; justify-content: space-between; }
+.ai .ai-prix .ai-prix-champ { display: inline-flex; flex: none; align-items: center; gap: 6px; font-weight: 560; color: var(--ink); }
+.ai .ai-prix input { position: static; width: 6.5em; height: 44px; padding: 0 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); font: inherit; font-size: 1rem; color: var(--ink); opacity: 1; cursor: text; }
+.ai .ai-prix input:focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+@supports selector(:has(*)) {
+  .ai:has(#q-tc:not(:checked)) [data-q="tcPrix"] { display: none; }
 }
 
 /* Le résultat : une fiche blanche ; le total (îlot TotalAides.tsx) sous le titre. */
@@ -107,6 +121,7 @@
 .ai-table thead th { border-top: 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
 .ai-table tbody th { font-weight: var(--tb); }
 .ai-table td { white-space: nowrap; }
+.ai-table .ai-net { font-weight: var(--tb); }
 .ai-plus { display: block; margin-top: 2px; font-size: 0.875rem; color: var(--ink-2); white-space: normal; }
 .ai-faq-seule { margin-top: 14px; }
 .ai .ai-gardes-tarifs { margin: 14px 0 0; font-size: 0.96875rem; line-height: 1.55; color: var(--ink-2); }
@@ -154,6 +169,8 @@
 .ai-dem-etapes li:first-child { border-top: 0; }
 .ai-dem-n { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 0.875rem; font-weight: var(--tb); }
 .ai .ai-dem-fiche .ai-dem-source { font-size: 0.875rem; color: var(--ink-2); }
+.ai .ai-dem-fiche .ai-dem-aide { margin-top: -6px; font-size: 0.875rem; line-height: 1.45; color: var(--ink-2); }
+.ai .ai-dem-fiche .ai-dem-retour { min-height: 1.5em; margin-top: -6px; font-size: 0.9375rem; font-weight: var(--tb); color: var(--ink); }
 .ai-dem-annonce { min-height: 1.5em; margin: 0; font-size: 0.9375rem; font-weight: var(--tb); color: var(--ink); }
 @media (min-width: 640px) {
   .ai-dem-champs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -165,13 +182,28 @@
 astro-island[ssr] .ai-dem-ile { cursor: progress; }
 astro-island[ssr] .ai-dem-ile :is(button, input, select, textarea, label, [tabindex]:not([tabindex="-1"])) { pointer-events: none; }
 
-/* « Imprimer pour signer » : la lettre seule (classe posée par l'îlot le temps de l'impression). */
+/* « Imprimer pour signer » : la lettre seule, dans une zone posée par l'îlot le temps de l'impression ;
+   tout le reste en `display: none` (avec `visibility`, la place gardée donnait 9 pages blanches). */
+#ai-impression-zone { display: none; }
 @media print {
-  html.ai-impression body * { visibility: hidden; }
-  html.ai-impression .ai-dem-lettre, html.ai-impression .ai-dem-lettre * { visibility: visible; }
-  html.ai-impression .ai-dem-lettre { position: absolute; top: 0; left: 0; right: 0; border: 0; padding: 0; font-size: 12pt; }
-  html.ai-impression .ai-dem-vide { background: none; }
+  html.ai-impression body > *:not(#ai-impression-zone) { display: none !important; }
+  html.ai-impression #ai-impression-zone { display: block; color: #000; font-size: 11.5pt; line-height: 1.55; }
+  #ai-impression-zone p { margin: 0; white-space: pre-wrap; }
+  #ai-impression-zone .ai-imp-exp { margin-bottom: 18pt; }
+  #ai-impression-zone .ai-imp-dest { margin: 0 0 24pt 50%; }
+  #ai-impression-zone .ai-imp-objet { margin-bottom: 18pt; font-weight: 700; }
 }
+
+/* Les itinéraires de la demande de transport. */
+.ai-dem-distances { display: grid; gap: 8px; }
+.ai .ai-dem-distances .ai-dem-dist-liens { display: flex; flex-wrap: wrap; gap: 10px; }
+.ai-dem-dist-liens .btn { min-height: 44px; padding: 6px 18px; font-size: 0.9375rem; }
+
+/* À chaque changement de stage : des pastilles numérotées. */
+.ai-etapes { margin: 0; padding: 6px 20px; border-radius: 26px; background: var(--paper); box-shadow: var(--clay-sm); list-style: none; }
+.ai-etapes li { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); line-height: 1.55; color: var(--ink); }
+.ai-etapes li:first-child { border-top: 0; }
+.ai-etape-n { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 0.9375rem; font-weight: var(--tb); }
 
 /* La suite : des lignes fléchées. */
 .ai-suite { display: grid; margin: 0; padding: 4px 20px; border-radius: 26px; background: var(--paper); box-shadow: var(--clay-sm); }
@@ -195,6 +227,9 @@ astro-island[ssr] .ai-dem-ile :is(button, input, select, textarea, label, [tabin
 .ai .ai-fin { margin-bottom: -1px; }
 
 @media (max-width: 559px) {
+  /* Le tableau des salaires tient sans défiler : le brut par an (dans le HTML, et dans la question qui suit) laisse sa place au net. */
+  .ai-table :is(th, td):nth-child(2) { display: none; }
+  .ai-table th, .ai-table td { padding: 10px 10px; }
   .ai .ai-tete { padding-bottom: 76px; }
   .ai-res, .ai-groupe { padding-inline: 16px; }
 }

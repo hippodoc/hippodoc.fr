@@ -18,7 +18,8 @@ function lireReponses(): Reponses {
     if (el.id.startsWith('q-')) coches.add(el.id.slice(2));
   }
   const g = document.querySelector<HTMLInputElement>('.ai-questions input[name="gardes-n"]:checked');
-  return { coches, gardes: Number(g?.value ?? 1) };
+  const prix = document.querySelector<HTMLInputElement>('#q-tc-prix');
+  return { coches, gardes: Number(g?.value ?? 1), prixAbonnement: Number((prix?.value ?? '').replace(',', '.')) || 0 };
 }
 
 export default function TotalAides({ forme }: { forme: 'carte' | 'barre' }) {
@@ -29,7 +30,11 @@ export default function TotalAides({ forme }: { forme: 'carte' | 'barre' }) {
     suivre();
     const questions = document.querySelector('.ai-questions');
     questions?.addEventListener('change', suivre);
-    return () => questions?.removeEventListener('change', suivre);
+    questions?.addEventListener('input', suivre);
+    return () => {
+      questions?.removeEventListener('change', suivre);
+      questions?.removeEventListener('input', suivre);
+    };
   }, []);
 
   const t = calculer(AIDES, reponses);
@@ -51,8 +56,8 @@ export default function TotalAides({ forme }: { forme: 'carte' | 'barre' }) {
     <div className="ai-total" aria-live="polite">
       <p className="ai-total-n">{somme}</p>
       <p className="ai-total-p">
-        brut par mois en plus de ton salaire
-        {t.bas !== t.haut && !t.auMoins ? ', selon ton abonnement et tes trajets' : ''}.
+        brut par mois en plus de ton salaire et des gardes de ton service normal
+        {t.bas !== t.haut && !t.auMoins ? ', selon le prix de ton abonnement et tes trajets' : ''}.
       </p>
       {t.caf && <p className="ai-total-caf">Et peut-être la CAF (APL, prime d’activité) : seule ta demande le dira.</p>}
     </div>
