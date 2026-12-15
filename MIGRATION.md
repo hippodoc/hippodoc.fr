@@ -19894,7 +19894,298 @@ seulement les 7 pages des cotations, les 4 articles, `llms.txt`, `sitemap-0.xml`
 et la feuille des cotations (`lien.*.css`) ; la feuille commune garde son nom. Lighthouse local (téléphone) : moyeu
 99 / 100 / 100 / 100, ECG 100 / 100 / 100 / 100. Titres ≤ 53 signes, descriptions ≤ 154.
 
-### 9.jm Nouvel outil : « Mon premier rempla » (15 décembre 2026)
+### 9.jm Cotations : la deuxième vague de pages d'actes (15 décembre 2026)
+
+Audit SEO des cotations (§ 9.jl), phase B, point B1 ; accord du propriétaire : « Go, fais tout ce qu'il faut pour
+être le mieux référencé, je te fais confiance. » Sept pages d'actes de plus, pour des codes déjà dans la base,
+dans l'ordre de priorité de l'audit (volumes du Keyword Planner du 14 décembre 2026) : 13 pages d'actes en tout.
+Adresses en mots français, sans code (« Adresses et requêtes des outils suivants ») ; figées dès leur mise en ligne.
+
+| Adresse | Codes | Requêtes visées |
+|---|---|---|
+| `/outils/cotations/sortie-hospitalisation` | MSH, MIC | cotation msh 1 600, msh cotation 480, cotation mic 210 |
+| `/outils/cotations/inscription-medecin-traitant` | IMT | cotation imt 720 |
+| `/outils/cotations/examens-obligatoires-enfant` | COE, COD, COB | cotation coe 720 |
+| `/outils/cotations/personne-agee` | MOP | cotation mop 590 |
+| `/outils/cotations/sante-sexuelle-jeunes` | CCP | cotation ccp 590 |
+| `/outils/cotations/soins-non-programmes` | SNP, MRT, SHE, MVR | cotation snp 390, sas 210, mrt 170 |
+| `/outils/cotations/teleconsultation` | TCG, TE2, RQD | cotation téléconsultation 210, téléexpertise 320 |
+
+**Pas de page, et pourquoi** :
+- **avis ponctuel de consultant** (APC, APV ; « cotation apc » 480) : leurs cas sont dans la feuille
+  `docs/cotations/validation-cas-complement.html`, en attente de la validation du propriétaire ; de même le RDV
+  (« cotation rdv » 590, et la question G + RDV attend un document d'ameli), l'EPG, CSO, CSE, ASE, CTE. Une page
+  se fera après la validation.
+- urgence (MU, MN, MM, F), suture, implant contraceptif (rangs 9 à 11 de l'audit) : plus tard (volumes plus faibles ;
+  les gestes de la tâche 2b sont eux aussi en attente de validation).
+
+**Cannibalisation** : `/sortie-hospitalisation` vise MSH et MIC (titre « Cotation MSH et MIC… »), `/consultation-longue`
+garde GL1 (titre « Cotation GL1, GL2, GL3… ») ; chacune renvoie à l'autre (« Les actes voisins »), et la ligne
+« Patient de plus de 80 ans : GL1, ou G et MSH » montre les deux cotations sans choisir.
+
+**Gabarit** (`src/pages/outils/cotations/[acte].astro`, `src/lib/cotations/pages.ts`) : la MOP, la MSH et la MIC ne
+se facturent pas en secteur 2 sans OPTAM (hors C2S pour les deux dernières, NGAP p. 48 et p. 51). Jusqu'ici, des
+codes qui changent de secteur arrêtaient la construction ; une phrase ou une association marquée `s2Autre` les
+admet, et la page écrit la cotation du secteur 2 à part : sous le total de la phrase (« G = … en secteur 2 sans
+OPTAM »), et sous la cotation d'une association (« secteur 2 sans OPTAM : G »). Le tarif d'un code absent du
+secteur 2 s'écrit « en secteur 1 ou OPTAM » seulement. Un drapeau qui ne sert à rien (mêmes codes, mêmes « non
+notés ») est refusé ; `sans` ne se vérifie alors qu'en secteur 1. Les six pages existantes ne changent pas d'un
+octet (comparer-builds).
+
+**Ce qui en dérive sans rien écrire** : « Les fiches par acte » du moyeu (13 liens), le sitemap (`lastmod` :
+`lastmodDeLaPage`, 15 décembre 2026, la date du texte), `llms.txt` (une ligne par page), `PLANCHER_FAQ` (+ 29
+questions), l'image de partage (`PARTAGE_PAGES` ; poses dans `POSE_ACTE`, aucune `appareils`). Écrits à la main :
+`PAGES_D_ACTES` (le tableau du moyeu renvoie à la page depuis la cellule de chacun des 18 codes : 28 liens en tout),
+la liste de `pages.test.ts`. L'aide-mémoire avait déjà une ligne pour chacun de ces actes et situations : rien à
+ajouter. Articles du blog : aucun lien ajouté (aucun article ne parle de ces cotations ; le seul candidat,
+`maitrise-ton-logiciel-metier-en-30-min`, parle de la téléconsultation comme matériel, pas comme cotation).
+
+**Textes nouveaux, à relire par le propriétaire** (mot pour mot ; aucun montant écrit : les montants sont calculés
+par le moteur au build, chacun porte ses réponses, « cotations : exemples » les recote) :
+
+- **`/outils/cotations/sortie-hospitalisation`** (codes MSH, MIC)
+  - `<title>` : « Cotation MSH et MIC : sortie d’hospitalisation » (46) ; `<h1>` : « Cotation après une sortie d’hospitalisation (MSH, MIC) » ; fil : « Sortie d’hospitalisation » ; image de partage : « MSH et MIC après une sortie d’hospitalisation »
+  - description (151) : « La MSH dans les 30 jours après un séjour avec notion de sévérité, la MIC pour l’insuffisant cardiaque : qui les cote, en quel secteur, et des exemples. »
+  - phrase : « En sus de la consultation G, par le médecin traitant, dans les 30 jours après l’hospitalisation ; en secteur 2 sans OPTAM, seulement pour un patient bénéficiaire de la complémentaire santé solidaire. »
+  - associations : « MSH : séjour avec notion de sévérité, dans les 30 jours » ; « MIC : insuffisant cardiaque, avant la fin du 2e mois » ; « Secteur 2 sans OPTAM, patient bénéficiaire de la C2S » ; « Patient de plus de 80 ans : GL1, ou G et MSH » ; « En visite justifiée, premier patient vu » ; « Au-delà de 30 jours, hors insuffisance cardiaque »
+  - conditions :
+    - « MSH : le médecin traitant, en consultation ou en visite, dans les 30 jours après une hospitalisation avec notion de sévérité (complication, comorbidités), en court séjour ou en psychiatrie, pour une intervention chirurgicale ou une pathologie chronique grave. Le patient est polypathologique, son autonomie altérée demande un suivi médical rapproché et la coordination avec au moins un intervenant paramédical. »
+    - « MIC : le médecin traitant, au cabinet ou à domicile, en présence des aidants habituels, pour un insuffisant cardiaque polypathologique et polymédicamenté, hospitalisé en court séjour pour une décompensation, avant la fin du 2e mois après sa sortie. »
+    - « Les deux se cotent à tarif opposable, en secteur 1 ou en OPTAM ; en secteur 2 sans OPTAM, seulement pour un bénéficiaire de la complémentaire santé solidaire. »
+    - « Une seule des deux par séjour hospitalier ; et une seule de GL1, MIC ou MSH pour une même hospitalisation. »
+    - « Si tu remplaces le médecin traitant, ces codes te sont ouverts pour ses patients : le remplaçant « adopte la situation du remplacé ». L’outil le signale en « À vérifier ». »
+  - pièges :
+    - « Les coter pour le patient d’un autre médecin traitant : elles sont réservées au médecin traitant du patient. »
+    - « Coter la MSH au-delà de 30 jours : passé ce délai, la consultation reste G. Seule la MIC (insuffisance cardiaque) va jusqu’à la fin du 2e mois. »
+    - « Plus de 80 ans : la GL1 (consultation longue de sortie d’hospitalisation, dans les 45 jours) est possible aussi. Une seule des trois pour la même hospitalisation ; quand deux sont possibles, l’outil montre les deux cotations, sans choisir. »
+    - « À domicile, la nuit ou le dimanche : avec la MSH ou la MIC, pas de MDN ni de MDD. »
+    - « Ajouter un ECG ou un autre acte technique : le texte ne dit pas si une consultation qui porte la MSH ou la MIC reste la consultation de référence ; l’outil ne couvre pas ce cas. »
+  - ce qu’on saisit :
+    - « Le dossier montre le séjour : MSH, une intervention chirurgicale ou une pathologie chronique grave diagnostiquée ou décompensée ; MIC, une décompensation de l’insuffisance cardiaque en court séjour. »
+    - « MIC : le texte décrit ce que tu fais (information du patient, efficacité et tolérance du traitement, plan de soins avec le cardiologue correspondant). »
+  - questions :
+    - « Qui peut coter la MSH ? » « Le médecin traitant du patient, à tarif opposable, en secteur 1 ou en OPTAM ; en secteur 2 sans OPTAM, seulement pour un patient bénéficiaire de la complémentaire santé solidaire (NGAP, article 15.5). Si tu remplaces le médecin traitant, tu adoptes sa situation. »
+    - « Dans quel délai après la sortie ? » « MSH : dans les 30 jours suivant l’hospitalisation. MIC : avant la fin du 2e mois suivant la sortie. GL1, pour un patient de plus de 80 ans : dans les 45 jours. »
+    - « MSH, MIC ou GL1 ? » « Une seule pour une même hospitalisation (décision de l’UNCAM du 29 octobre 2024, GL1 ; NGAP, article 15.5). Quand deux sont possibles, l’outil montre les deux cotations avec leurs conditions, sans choisir pour toi. »
+    - « Et en visite à domicile ? » « La MSH vaut pour une consultation ou une visite, la MIC au cabinet ou à domicile. En visite justifiée, la ligne porte VG, MD et la majoration ; la nuit, le dimanche et le samedi après-midi, pas de MDN ni de MDD avec elles. »
+  - voisines : consultation-longue, visite-a-domicile, personne-agee ; assistant pré-rempli : `{"actes":["apres-hospit"]}`
+- **`/outils/cotations/inscription-medecin-traitant`** (codes IMT)
+  - `<title>` : « Cotation IMT : inscription médecin traitant en ALD » (50) ; `<h1>` : « Cotation de l’inscription comme médecin traitant (IMT) » ; fil : « Inscription médecin traitant » ; image de partage : « IMT : inscription comme médecin traitant »
+  - description (150) : « L’IMT se cote une fois, quand un patient en ALD exonérante te déclare médecin traitant : à la place de G, sans MEG ni MCG, ses pièges et des exemples. »
+  - phrase : « À la place de la consultation G, une seule fois par patient, à tarif opposable. »
+  - associations : « Patient en ALD qui te déclare médecin traitant » ; « Patient qui n’est pas en ALD exonérante » ; « Enfant de moins de 6 ans : pas de MEG » ; « Avec un ECG : seul l’acte le plus élevé » ; « Adressé par le SAS : pas de SNP »
+  - conditions :
+    - « L’IMT est la consultation initiale d’inscription d’un médecin en tant que médecin traitant pour un patient relevant d’une ALD exonérante. »
+    - « Elle se facture quand tu es déclaré médecin traitant d’un patient en affection longue durée ouvrant droit à une exonération du ticket modérateur, à tarif opposable, une seule fois par patient. »
+    - « La déclaration de choix du médecin traitant se fait lors d’une consultation physique, en ligne avec l’accord du patient ou sur le formulaire cosigné ; elle ne peut pas être réalisée en téléconsultation. »
+    - « C’est une consultation très complexe : pas de majoration de coordination (MCG), pas de MEG pour l’enfant de moins de 6 ans. »
+  - pièges :
+    - « La coter pour un patient qui n’est pas en ALD exonérante : la consultation reste G. »
+    - « La coter deux fois pour le même patient : elle n’est facturable qu’une seule fois par patient. »
+    - « Ajouter la MEG ou la MCG : l’IMT n’y ouvre pas droit. »
+    - « En téléconsultation : la déclaration doit être faite en consultation physique, et les consultations très complexes n’entrent pas dans le champ de la téléconsultation. L’outil met la TCG seule. »
+    - « Ajouter un ECG ou la SNP : l’IMT n’est pas la consultation de référence, seul l’acte le plus élevé est noté ; et la SNP ne se cumule pas avec les consultations très complexes. »
+  - ce qu’on saisit :
+    - « La déclaration de choix du médecin traitant, en ligne ou sur le formulaire cosigné par le patient et toi. »
+    - « Le changement de médecin traitant prend effet à la date de signature du formulaire. »
+  - questions :
+    - « Quand coter l’IMT ? » « Quand un patient en affection longue durée exonérante te déclare médecin traitant : la consultation se cote IMT, à la place de G, à tarif opposable (NGAP, article 18.2). »
+    - « Combien de fois ? » « Une seule fois par patient (NGAP, article 18.2). L’outil te demande si c’est la première. »
+    - « Peut-on l’ajouter à la MEG ou à la MCG ? » « Non. Consultation très complexe, elle ne se cumule pas avec une majoration de coordination et n’ouvre pas droit à la MEG (NGAP, article 18.2). »
+    - « Et en téléconsultation ? » « Non : la déclaration de choix du médecin traitant s’effectue lors d’une consultation physique (convention, article 18-2), et les consultations très complexes n’entrent pas dans le champ de la téléconsultation. »
+  - voisines : personne-agee, teleconsultation, dossier-mdph ; assistant pré-rempli : `{"actes":["imt"]}`
+- **`/outils/cotations/examens-obligatoires-enfant`** (codes COE, COD, COB)
+  - `<title>` : « Cotation COE : examens obligatoires de l’enfant » (47) ; `<h1>` : « Cotation des examens obligatoires de l’enfant (COE, COD, COB) » ; fil : « Examens obligatoires de l’enfant » ; image de partage : « COE, COD, COB : examens obligatoires de l’enfant »
+  - description (138) : « COE pour les trois examens du nourrisson (8 jours, 9e mois, 24e mois), COD avant 6 ans, COB après : fenêtres, MEG, certificat et exemples. »
+  - phrase : « À la place de la consultation G, à tarif opposable, sans la MEG. »
+  - associations : « Examen du 9e ou du 10e mois » ; « Examen des huit premiers jours » ; « Examen du 24e ou du 25e mois » ; « Autre examen obligatoire, avant 6 ans » ; « Autre examen obligatoire, de 6 à 15 ans »
+  - conditions :
+    - « COE : les trois consultations du nourrisson pour les examens obligatoires, dans les huit jours suivant la naissance, du jour des 8 mois à la veille des 10 mois, du jour des 23 mois à la veille des 25 mois, par le pédiatre ou le généraliste. »
+    - « Pour les autres examens obligatoires de l’enfant, le généraliste facture COD avant 6 ans et COB à partir de 6 ans, en secteur 1, en OPTAM, ou en secteur 2 au tarif opposable. »
+    - « Les COE se facturent à tarif opposable ; les consultations obligatoires de l’enfant ne se cumulent pas avec la MEG. »
+    - « L’examen des huit premiers jours est pris en charge au titre de l’assurance maternité, les suivants au titre de l’assurance maladie. »
+  - pièges :
+    - « Ajouter la MEG : les consultations obligatoires de l’enfant ne se cumulent pas avec elle. »
+    - « Coter une COE hors de ses fenêtres (après la veille des 10 mois, ou des 25 mois) : ce n’est plus un examen du nourrisson ; selon l’âge, COD ou COB si c’est un autre examen obligatoire, sinon G. »
+    - « En secteur 2 sans OPTAM, avec dépassement : le généraliste facture COV avant 6 ans et COA ensuite, des codes que l’outil ne couvre pas (il compte au tarif opposable). »
+    - « Ajouter un ECG ou un autre acte technique : l’examen obligatoire n’est pas la consultation de référence, seul l’acte le plus élevé est noté. »
+    - « À domicile ou en téléconsultation : le texte parle de consultations, il ne dit rien du lieu ; l’outil ne couvre pas ce cas. »
+  - ce qu’on saisit :
+    - « Les résultats de l’examen dans le carnet de santé ; le cas échéant, le certificat de santé de l’âge de l’enfant, adressé dans les huit jours au médecin de la PMI du département. »
+    - « Le mémo d’ameli rappelle les codes : COD pour les moins de 6 ans, COB pour les 6 ans et plus, pour les autres examens obligatoires. »
+  - questions :
+    - « Quand coter une COE ? » « Pour les trois examens obligatoires du nourrisson : dans les huit jours après la naissance, du jour des 8 mois à la veille des 10 mois, du jour des 23 mois à la veille des 25 mois (NGAP, article 14.9). »
+    - « COE et MEG ? » « Non : les consultations obligatoires de l’enfant ne sont pas cumulables avec la MEG du médecin généraliste (NGAP, article 14.9). La COE se facture à tarif opposable. »
+    - « Et les autres examens obligatoires ? » « Le généraliste facture COD pour les enfants de moins de 6 ans, COB à partir de 6 ans ; en secteur 2 sans OPTAM avec dépassement, COV et COA (décision de l’UNCAM du 29 octobre 2024). »
+    - « Qui prend en charge l’examen des huit jours ? » « L’assurance maternité ; les examens suivants sont pris en charge au titre de l’assurance maladie (NGAP, article 14.9). »
+    - « Faut-il envoyer le certificat de santé ? » « Le cas échéant, oui : établi sur l’imprimé du carnet de santé, il s’adresse dans les huit jours au médecin responsable de la PMI du département de résidence des parents (NGAP, article 14.9). »
+  - voisines : sante-sexuelle-jeunes, ecg, teleconsultation ; assistant pré-rempli : `{"actes":["examen-enfant"],"age":"0-5"}`
+- **`/outils/cotations/personne-agee`** (codes MOP)
+  - `<title>` : « Cotation MOP : majoration personne âgée de plus de 80 ans » (57) ; `<h1>` : « Cotation de la majoration personne âgée (MOP) » ; fil : « Personne âgée (MOP) » ; image de partage : « MOP : patient de plus de 80 ans »
+  - description (153) : « La MOP s’ajoute à la consultation ou à la visite d’un patient de plus de 80 ans dont tu n’es pas le médecin traitant, en secteur 1 ou OPTAM : les pièges. »
+  - phrase : « En sus de la consultation, de la téléconsultation ou de la visite, en secteur 1 ou en OPTAM, quand tu n’es pas le médecin traitant du patient. »
+  - associations : « Patient de 81 ans sans médecin traitant, au cabinet » ; « Le même, en visite justifiée » ; « Le même, avec un ECG : la MOP reste sur la consultation » ; « 80 ans, pas encore 81 : la MOP à vérifier » ; « Patient d’un autre médecin traitant, de passage »
+  - conditions :
+    - « La MOP s’ajoute aux consultations, téléconsultations ou visites des patients âgés de plus de 80 ans. »
+    - « Elle est réservée aux médecins en secteur à honoraires opposables et à ceux qui ont adhéré à l’OPTAM ou à l’OPTAM-ACO : en secteur 2 sans OPTAM, pas de MOP. »
+    - « Elle bénéficie aux médecins pour les patients dont ils ne sont pas le médecin traitant, et aux généralistes en l’absence du médecin traitant. Pour un patient sans médecin traitant, toutes les lectures la donnent. »
+  - pièges :
+    - « La coter pour ton propre patient : tu en es le médecin traitant, elle ne s’applique pas. »
+    - « Le patient de 80 ans, pas encore 81 : le texte dit « plus de 80 ans ». Dès 80 ans ou à partir de 81 ans, il ne le tranche pas : l’outil laisse la MOP hors de la ligne et donne les deux lectures en « À vérifier ». »
+    - « Le remplaçant, pour un patient du remplacé : il voit le patient en l’absence du médecin traitant, mais il adopte aussi la situation du remplacé et son activité est assimilée à la sienne. Deux lectures : l’outil les donne en « À vérifier ». »
+    - « Le patient d’un autre médecin traitant, de passage, ou d’un associé : la seconde phrase du texte se lit comme un ajout ou comme une restriction. L’outil laisse la MOP hors de la ligne et donne les lectures. »
+    - « La mettre sur un acte de la CCAM : une majoration de la NGAP ne s’applique pas à un acte technique, elle reste sur la consultation. »
+  - ce qu’on saisit :
+    - « La MOP se saisit en plus de la consultation (G), de la téléconsultation (TCG) ou de la visite (VG). »
+    - « Si tu remplaces, ton secteur est celui du remplacé : tu adoptes sa situation. »
+  - questions :
+    - « Qui peut coter la MOP ? » « Un médecin en secteur 1 ou en OPTAM, pour un patient de plus de 80 ans dont il n’est pas le médecin traitant, ou, pour un généraliste, en l’absence du médecin traitant (NGAP, article 15.2.5). »
+    - « À partir de quel âge ? » « Le texte dit « plus de 80 ans ». À 81 ans et plus, aucun doute. À 80 ans, pas encore 81, il se lit de deux façons : l’outil n’ajoute pas la MOP et donne les deux lectures. »
+    - « En téléconsultation ou en visite ? » « Oui : elle est facturable en sus des consultations, téléconsultations ou visites (NGAP, article 15.2.5). »
+    - « Je remplace : MOP pour les patients du médecin remplacé ? » « Deux lectures. Tu vois le patient en l’absence de son médecin traitant ; mais tu adoptes la situation du remplacé, et ton activité est assimilée à la sienne pour la facturation (convention, article 10-4). L’outil ne tranche pas : il donne les deux lectures en « À vérifier ». »
+  - voisines : sortie-hospitalisation, consultation-longue, visite-a-domicile ; assistant pré-rempli : `{"age":"81-plus"}`
+- **`/outils/cotations/sante-sexuelle-jeunes`** (codes CCP)
+  - `<title>` : « Cotation CCP : santé sexuelle et contraception des jeunes » (57) ; `<h1>` : « Cotation de la consultation de santé sexuelle et contraception (CCP) » ; fil : « Santé sexuelle (CCP) » ; image de partage : « CCP : santé sexuelle et contraception »
+  - description (146) : « La CCP, consultation de santé sexuelle, de contraception et de prévention des moins de 26 ans : une fois par patient, à la place de G, l’anonymat. »
+  - phrase : « À la place de la consultation G, une seule fois par patient de moins de 26 ans. »
+  - associations : « Patiente ou patient de 16 à 25 ans » ; « Moins de 16 ans » ; « 26 ans ou plus : une consultation G » ; « Avec la pose d’un implant : seul l’acte le plus élevé » ; « Adressée par le SAS : pas de SNP »
+  - conditions :
+    - « La CCP est la consultation de santé sexuelle, de contraception et de prévention, réservée aux jeunes de moins de 26 ans. »
+    - « Elle peut être réalisée par un généraliste, un gynécologue, un pédiatre ou une sage-femme, et ne se facture qu’une seule fois par patient. »
+    - « Le mémo d’ameli la dit facturée à tarif opposable ; le médecin y donne des informations sur la contraception et les infections sexuellement transmissibles, conseille, prescrit et explique la méthode choisie. »
+    - « Le médecin informe du droit à l’anonymat et respecte la décision du patient, au besoin avec un NIR anonyme. »
+  - pièges :
+    - « La coter une deuxième fois pour le même patient : une seule CCP par patient ; les consultations suivantes sont des G. »
+    - « Ajouter une majoration de coordination : consultation complexe, la CCP ne se cumule pas avec elle. »
+    - « En téléconsultation : les consultations complexes n’entrent pas dans le champ de la téléconsultation. L’outil met la TCG, si le parcours est respecté. »
+    - « Ajouter un acte technique (implant, stérilet, ECG) : la CCP n’est pas la consultation de référence, seul l’acte le plus élevé est noté. Avec un frottis ou une biopsie, l’outil ne couvre pas le cas. »
+    - « Adressée par le SAS : la SNP ne se cumule pas avec les consultations complexes. »
+  - ce qu’on saisit :
+    - « Si le patient demande l’anonymat : le NIR anonyme que donne le mémo d’ameli, un pour la mineure, un pour le mineur. »
+    - « La CCP ne se facture qu’une fois : l’outil te demande si c’est la première pour ce patient. »
+  - questions :
+    - « Qui peut bénéficier de la CCP ? » « Les jeunes de moins de 26 ans, filles et garçons (NGAP, article 14.8). À 26 ans et plus, la consultation se cote G. »
+    - « Combien de fois par patient ? » « Une seule fois par patient (NGAP, article 14.8). Les consultations suivantes sont des consultations G. »
+    - « Comment respecter l’anonymat ? » « Tu informes du droit à l’anonymat et respectes la décision du patient, en utilisant le cas échéant un NIR anonyme (NGAP, article 14.8) ; le mémo d’ameli en donne deux, pour la mineure et pour le mineur. »
+    - « CCP et pose d’implant le même jour ? » « La CCP n’est pas la consultation de référence : seul l’acte dont les honoraires sont les plus élevés est noté (NGAP, article 11 A). L’outil compare et garde le plus élevé. »
+  - voisines : frottis, examens-obligatoires-enfant, teleconsultation ; assistant pré-rempli : `{"actes":["ccp"],"age":"16-25"}`
+- **`/outils/cotations/soins-non-programmes`** (codes SNP, MRT, SHE, MVR)
+  - `<title>` : « Cotation SNP, MRT, SHE : soins non programmés et SAS » (52) ; `<h1>` : « Cotation des soins non programmés : SAS et 15 (SNP, MRT, SHE) » ; fil : « Soins non programmés » ; image de partage : « SNP, MRT, SHE : soins non programmés »
+  - description (147) : « SNP quand le SAS t’adresse le patient d’un autre médecin, MRT quand le 15 t’envoie le tien, SHE de 19 h à 21 h, MVR en visite : cumuls et exemples. »
+  - phrase : « En sus de la consultation, quand le régulateur du SAS t’adresse un patient qui n’est pas de ta patientèle médecin traitant, vu dans les 48 heures. »
+  - associations : « SAS : patient d’un autre médecin traitant » ; « SAS : vu entre 19 h et 20 h » ; « SAS : ton propre patient » ; « Le 15 te demande de voir ton patient » ; « SAS : visite dans les 24 heures »
+  - conditions :
+    - « SNP : la consultation faite sous 48 heures par le médecin correspondant, non médecin traitant, sollicité par le médecin régulateur du SAS ; entre 19 h et 21 h, il facture en sus la SHE. »
+    - « Vingt SNP par semaine au plus, par médecin. »
+    - « MRT : la consultation en urgence du médecin traitant, dans les 48 heures après la demande du centre de régulation médicale des urgences, pendant ses horaires habituels de consultation ; à tarif opposable, quel que soit le secteur. Entre 19 h et 21 h, la SHE s’ajoute. »
+    - « MVR : la visite au domicile dans les 24 heures après l’appel de la régulation du SAS, à tarif opposable ; elle se cumule avec SNP et SHE. »
+  - pièges :
+    - « Coter la SNP pour un patient de ta patientèle médecin traitant : elle en est exclue. Pour ton patient envoyé par le 15, c’est la MRT. »
+    - « SNP avec la MCG, une majoration d’urgence (MU comprise) ou de permanence des soins, ou la MHP : elles ne se cumulent pas. »
+    - « SNP avec une consultation complexe ou très complexe (CCP, COE, MPH, IMT, visite longue) : pas de cumul ; la consultation seule. »
+    - « MRT et SNP ensemble, ou MRT avec une majoration de permanence des soins, d’urgence ou la MHP : pas de cumul. »
+    - « Le patient d’un associé, adressé par le SAS : la SNP exclut la patientèle médecin traitant, et l’associé peut être considéré comme médecin traitant dans le parcours de soins. Deux lectures : l’outil laisse la SNP hors de la ligne. »
+  - ce qu’on saisit :
+    - « MRT : tu dois pouvoir attester avoir été appelé par la régulation médicale. »
+    - « SNP : l’outil rappelle la limite de vingt par semaine et le délai de 48 heures. »
+  - questions :
+    - « SNP ou MRT ? » « SNP quand le régulateur du SAS t’adresse un patient qui n’est pas de ta patientèle médecin traitant (NGAP, article 14.1.3). MRT quand le centre de régulation des urgences te demande de voir ton propre patient dans les 48 heures (NGAP, article 22-2). Jamais les deux. »
+    - « Combien de SNP par semaine ? » « Vingt au plus, par médecin (NGAP, article 14.1.3). »
+    - « Et entre 19 h et 21 h ? » « La SHE s’ajoute, en sus de la SNP (demande du SAS) ou de la MRT (demande de la régulation médicale) (NGAP, articles 14.1.3 et 22-2). »
+    - « La SNP se cumule-t-elle avec la MHP ? » « Non. La SNP et la SHE ne se cumulent ni avec la MHP, ni avec les majorations d’urgence ou de permanence des soins, ni avec la MCG (NGAP, article 14.1.3). »
+  - voisines : visite-a-domicile, teleconsultation, inscription-medecin-traitant ; assistant pré-rempli : `{"adresse":"sas"}`
+- **`/outils/cotations/teleconsultation`** (codes TCG, TE2, RQD)
+  - `<title>` : « Cotation téléconsultation TCG et téléexpertise TE2 » (50) ; `<h1>` : « Cotation de la téléconsultation et de la téléexpertise (TCG, TE2, RQD) » ; fil : « Téléconsultation » ; image de partage : « TCG, TE2 : téléconsultation et téléexpertise »
+  - description (147) : « TCG pour la téléconsultation du généraliste dans le parcours de soins, TE2 et RQD pour la téléexpertise : les règles, les non-cumuls, des exemples. »
+  - phrase : « La téléconsultation du généraliste, dans le respect du parcours de soins : le patient est orienté par son médecin traitant quand ce n’est pas toi. »
+  - associations : « Ton patient (tu es son médecin traitant) » ; « Patient orienté par son médecin traitant » ; « Enfant de moins de 6 ans, ton patient » ; « La nuit, sans régulation : pas de MN » ; « Téléexpertise donnée, hors de la présence du patient » ; « Demande de téléexpertise »
+  - conditions :
+    - « La prise en charge de la téléconsultation suppose le respect cumulé de ses principes : le parcours de soins (le patient est orienté par son médecin traitant quand ce n’est pas lui qui la fait), l’alternance avec des consultations en présentiel, le territoire. »
+    - « Exceptions au parcours : moins de 16 ans, pas de médecin traitant ou médecin traitant indisponible dans un délai compatible, urgence, résidents d’établissement pour personnes âgées dépendantes ou pour adultes handicapés, patients écroués, dans un cadre territorial organisé. »
+    - « La TCG ouvre droit aux majorations d’une consultation de référence, sauf la MCS et les majorations d’urgence (F, MM, MN). »
+    - « TE2 : la téléexpertise donnée, hors de la présence du patient, à tarif opposable, quatre par an au plus pour un même patient, sans cumul avec aucun autre acte ou majoration. RQD : la demande du médecin requérant, quatre par an au plus pour un même patient. »
+  - pièges :
+    - « Le patient d’un autre médecin traitant qui ne l’a pas orienté, hors des exceptions : la téléconsultation n’est pas prise en charge. »
+    - « Ajouter une majoration d’urgence (F, MM, MN) : les codes de téléconsultation ne se cumulent pas avec elles. »
+    - « Coter en téléconsultation une consultation complexe ou très complexe (CCP, IMT, MPH) : elles n’entrent pas dans le champ de la téléconsultation ; la TCG seule. »
+    - « Dépasser 20 % de ton activité conventionnée en téléconsultation sur l’année : c’est le seuil que fixe la convention ; les téléconsultations de ta patientèle médecin traitant et les téléexpertises n’y entrent pas. »
+    - « Coter la TE2 pendant une consultation avec le patient : la téléexpertise se fait en dehors de sa présence. »
+  - ce qu’on saisit :
+    - « TE2 : un compte-rendu, archivé dans ton dossier et transmis au professionnel requérant et au médecin traitant ; une réponse dans les 7 jours. »
+    - « RQD : la demande rapportée dans le dossier médical du patient (et le DMP s’il est ouvert), après l’avoir informé et recueilli son consentement. »
+  - questions :
+    - « Puis-je téléconsulter un patient dont je ne suis pas le médecin traitant ? » « Oui, s’il est orienté par son médecin traitant, ou s’il relève d’une exception au parcours de soins : moins de 16 ans, pas de médecin traitant ou médecin traitant indisponible, urgence… (convention, articles 87-3 et 87-4). »
+    - « Quelles majorations avec la TCG ? » « Celles d’une consultation de référence (MEG, MOP, MHP…), sauf la MCS et les majorations d’urgence F, MM et MN (NGAP, article 14.9.3). La MOP, elle, vaut expressément pour les téléconsultations. »
+    - « Y a-t-il une limite de téléconsultations ? » « La convention fixe un seuil de 20 % du volume d’activité conventionnée sur l’année civile ; les téléconsultations du médecin traitant pour sa patientèle et les téléexpertises n’entrent pas dans ce compte (article 87-7). »
+    - « Comment coter une téléexpertise ? » « Le médecin requis cote TE2, hors de la présence du patient, quatre fois par an au plus pour un même patient ; le médecin qui la demande cote RQD, quatre fois par an au plus (NGAP, articles 14.9.4 et 14.9.6). »
+  - voisines : soins-non-programmes, personne-agee, inscription-medecin-traitant ; assistant pré-rempli : `{"lieu":"teleconsultation"}`
+- **Gabarit** : « secteur 2 sans OPTAM : … » (la cotation du secteur 2 quand ses codes diffèrent).
+
+
+Vérifié : `npm run test:cotations` (530 ; l'essai de `refusDesPages` couvre aussi `s2Autre`) ; `node outils/cotations/assembler.mjs
+--sec` ; build et `verify-site.mjs` avec puis sans `COTATIONS_APERCU=1` (130 pages, « 134 montants des 13 pages d'actes
+recotés par le moteur, tous égaux », 14 pages des cotations au sitemap ; un avertissement de plus, « 21 URLs
+partagent le lastmod 2026-12-15 » : c'est la vraie date des textes) ; `comparer-builds.mjs` contre `main` (`2558ffd`) :
+7 pages et 7 images de partage ajoutées, changent seulement le moyeu, `llms.txt` et `sitemap-0.xml` ; feuille commune
+et six pages d'actes existantes identiques. Navigateur (Chromium, 390 × 844 et 1 440 × 900, fonction construite
+servie en local) : sur chaque page, l'exemple de la phrase ouvert sur le moyeu rend par la fonction la cotation
+affichée (G + MSH = 53,00 € ; IMT = 60,00 € ; COE = 60,00 € ; G + MOP = 35,00 € ; CCP = 47,50 € ; G + SNP = 45,00 € ;
+TCG = 25,00 €, en secteur 1), l'assistant pré-rempli s'hydrate et recalcule par la fonction (200), aucune erreur.
+Lighthouse local (téléphone, `npx serve`) : sortie d'hospitalisation et téléconsultation 100 / 100 / 100 / 100,
+CLS 0. WebKit non passé (aucune règle de feuille ajoutée ; deux éléments de texte de classes existantes).
+
+#### Après la relecture indépendante (15 décembre 2026)
+
+Une relecture indépendante des sept pages (1 critique, 5 importants, 13 mineurs) a changé les textes suivants, tous
+repris des relevés cités (aucun relevé ajouté au registre). Textes nouveaux, mot pour mot (avant : plus haut) :
+
+- **C1, `personne-agee`** : la phrase et la description donnaient la lecture large de la MOP (« quand tu n’es pas le
+  médecin traitant du patient ») comme un fait, alors que l’outil, pour le patient d’un autre médecin traitant, ne
+  tranche pas (`verification-mop-autre-medecin-traitant`). Phrase : « En sus de la consultation, de la téléconsultation ou de la visite d’un patient de plus de 80 ans, en secteur 1 ou en OPTAM : « pour les patients dont ils ne sont pas le médecin traitant et pour les médecins généralistes en l’absence du médecin traitant » (NGAP, article 15.2.5). Pour un patient sans médecin traitant, toutes les lectures la donnent. » Description : « La MOP, patient de plus de 80 ans, secteur 1 ou OPTAM : quand le généraliste non médecin traitant la cote, les deux lectures du texte, les pièges. » Question « Qui peut
+  coter la MOP ? », réponse : « Un médecin en secteur 1 ou en OPTAM, pour un patient de plus de 80 ans dont il n’est pas le médecin traitant, ou, pour un généraliste, en l’absence du médecin traitant (NGAP, article 15.2.5). Cette seconde phrase se lit comme un ajout ou comme une restriction : pour le patient d’un autre médecin traitant, de passage, l’outil n’ajoute pas la MOP et donne les deux lectures. »
+- **I1, `teleconsultation`** : la question sur le patient dont on n’est pas le médecin traitant perdait le cadre
+  territorial des exceptions (article 87-4) et la territorialité (NGAP 14.9.3, relevé
+  `ameli-ngap-p-34-art-14-9-3-a-territorialite` ajouté à ses relevés). Réponse : « Oui, s’il est orienté par son médecin traitant, ou s’il relève d’une exception au parcours de soins (moins de 16 ans, pas de médecin traitant ou médecin traitant indisponible dans le délai compatible avec son état de santé, urgence…) ; dans ces situations, le recours aux téléconsultations « doit être organisé dans un cadre territorial » (CPTS, ESP, MSP… ; convention, articles 87-3 et 87-4). Et « seul un médecin du même territoire que le patient peut réaliser la téléconsultation », sauf exceptions (NGAP, article 14.9.3). » Condition :
+  « Exceptions au parcours : moins de 16 ans, pas de médecin traitant ou médecin traitant indisponible dans un délai compatible, urgence, résidents d’établissement pour personnes âgées dépendantes ou pour adultes handicapés, patients écroués ; dans ces situations, le recours aux téléconsultations doit être organisé dans un cadre territorial (CPTS, ESP, ESS, MSP du territoire, ou organisation territoriale de téléconsultation validée). »
+- **I2, `sortie-hospitalisation`** : le piège des 30 jours contredisait la GL1 (45 jours). Piège : « Coter la MSH au-delà de 30 jours : passé ce délai, plus de MSH. La MIC (insuffisance cardiaque) va jusqu’à la fin du 2e mois ; la GL1 (patient de plus de 80 ans), dans les 45 jours après la sortie ; sinon, G. »
+- **I3, `sortie-hospitalisation`** : le remplaçant n’était plus « lecture à confirmer » (règle
+  `verification-remplacant-codes-medecin-traitant`). Condition : « Si tu remplaces le médecin traitant : l’outil les ajoute, le remplaçant « adopte la situation du remplacé » et « Son activité est assimilée à celle du médecin remplacé au regard de la facturation à l’Assurance maladie » (convention, article 10-4) ; lecture à confirmer, signalée en « À vérifier ». » Question « Qui peut coter la MSH ? »,
+  réponse : « Le médecin traitant du patient, à tarif opposable, en secteur 1 ou en OPTAM ; en secteur 2 sans OPTAM, seulement pour un patient bénéficiaire de la complémentaire santé solidaire (NGAP, article 15.5). Si tu remplaces le médecin traitant, le remplaçant « adopte la situation du remplacé » (convention, article 10-4) : l’outil l’ajoute, lecture à confirmer, signalée en « À vérifier ». »
+- **I4, `soins-non-programmes`** : « SNP ou MRT ? » perdait les horaires habituels et le tarif opposable de la MRT.
+  Réponse : « SNP quand le régulateur du SAS t’adresse un patient qui n’est pas de ta patientèle médecin traitant (NGAP, article 14.1.3). MRT quand le centre de régulation des urgences te demande de voir ton propre patient : consultation dans les 48 heures, pendant les horaires habituels de tes consultations, à tarif opposable, quel que soit le secteur (NGAP, article 22-2). Jamais les deux. » Description (M11 aussi) : « SNP quand le SAS t’adresse un patient dont tu n’es pas le médecin traitant, MRT quand le 15 t’envoie le tien, SHE de 19 h à 21 h, MVR en visite. »
+- **I5, cannibalisation** : la question « MSH, MIC ou GL1 ? » reste sur `sortie-hospitalisation` seule ; sur
+  `consultation-longue`, « Après une hospitalisation : GL1, MSH ou MIC ? » devient « Combien de GL1 par an ? » « Une par an et par patient de plus de 80 ans, comme la GL2 et la GL3 (décision de l’UNCAM du 29 octobre 2024) ; le mémo d’ameli le redit : « une fois par an et par patient ». Et, pour une même hospitalisation, une seule de GL1, MIC ou MSH : la page de la sortie d’hospitalisation compare les trois. » (relevés
+  GL, MEMO_GL1, GL1). Même nombre de questions : `PLANCHER_FAQ` inchangé.
+- **M1** (`sortie-hospitalisation`, phrase) : « En sus de la consultation ou de la visite, par le médecin traitant, dans les 30 jours après une hospitalisation avec notion de sévérité ; en secteur 2 sans OPTAM, seulement pour un patient bénéficiaire de la complémentaire santé solidaire. »
+- **M2** (`sortie-hospitalisation`, « Et en visite à domicile ? ») : « le samedi après-midi » n’avait pas de relevé ;
+  réponse, avec `jo-convention-2024-06-04-p-188-annexe-1-art-2-note-2` : « La MSH vaut pour une consultation ou une visite, la MIC au cabinet ou à domicile. En visite justifiée, la ligne porte VG, MD et la majoration. Les consultations à domicile avec MSH ou MIC ne se facturent ni avec la MDN, ni avec la MDD, qui s’applique « à partir du samedi midi pour la visite à domicile justifiée ». »
+- **M3** (`sortie-hospitalisation`) : pièges « Plus de 80 ans : la GL1 (consultation longue de sortie d’hospitalisation, dans les 45 jours ; « une fois par an et par patient », précise le mémo d’ameli) est possible aussi. Une seule des trois pour la même hospitalisation ; quand deux sont possibles, l’outil montre les deux cotations, sans choisir. » et, nouveau, « En téléconsultation, ou pour le patient d’un associé : la TCG ouvre droit aux majorations d’une consultation de référence, mais la MSH et la MIC accompagnent une consultation « longue et complexe », et « Les consultations complexes, très complexes […] ne rentrent pas dans le champ de la téléconsultation » (mémo d’ameli) ; et l’associé n’est considéré comme médecin traitant, dans le parcours de soins, que « Lorsque le médecin traitant désigné est indisponible ». Deux lectures : l’outil ne les ajoute pas. »
+- **M4** (`personne-agee`) : « en secteur 2 sans OPTAM, pas de MOP » cite la note (6) de la page des tarifs
+  (`ameli-tarifs-mg-p-24-note-6`) à la place de la ligne de tarif `ameli-tarifs-mg-p-14-15-mop` (qui ne donne que des
+  montants) ; « ce qu’on saisit » ne cite plus que l’article 15.2.5.
+- **M5** (`personne-agee`) : « Le patient de 80 ans, pas encore 81 : le texte dit « plus de 80 ans ». Il ne dit pas si c’est dès 80 ans ou à partir de 81 ans : l’outil laisse la MOP hors de la ligne et donne les deux lectures en « À vérifier ». » À relire par le propriétaire : le mémo d’ameli lit « plus de 80 ans » comme
+  « 80 ans ou plus » pour la GL1 (MEMO_GL1) ; pour la MOP, aucun relevé ne le dit.
+- **M6** (`personne-agee`, piège nouveau, MOP et article 18-2) : « Le patient qui te choisit aujourd’hui comme médecin traitant : la MOP vaut pour les patients dont tu n’es pas le médecin traitant, et le changement prend effet à la date de signature du formulaire. Le texte ne dit pas si elle t’est encore ouverte : l’outil ne l’ajoute pas. »
+- **M7** (`inscription-medecin-traitant`, `sante-sexuelle-jeunes`) : aucune question de l’outil ne demande « si c’est
+  la première ». Réponse « Combien de fois ? » : « Une seule fois par patient (NGAP, article 18.2). L’acte de l’outil est la première consultation comme médecin traitant : à ne cocher qu’une fois pour ce patient. » « Ce qu’on saisit » de la CCP : « La CCP ne se facture qu’une fois : l’acte de l’outil est la première consultation de santé sexuelle, à ne cocher qu’une fois pour ce patient. »
+- **M8** (`inscription-medecin-traitant`, pièges nouveaux) : « À domicile : le texte de l’IMT parle d’une consultation et ne dit rien du lieu ; l’outil ne couvre pas ce cas. La visite longue (VL) vaut pour la première visite au domicile d’un patient qui va entrer dans ta patientèle médecin traitant, en incapacité de se déplacer pour raison médicale, en ALD exonérante ou âgé de plus de 80 ans. » (IMT, `ameli-ngap-p-44-art-15-2-3-d`) ; « Ajouter la MOP pour un patient de plus de 80 ans qui te choisit aujourd’hui : elle vaut pour les patients dont tu n’es pas le médecin traitant, et le changement prend effet à la date de signature du formulaire. Le texte ne dit pas si elle t’est encore ouverte : l’outil ne l’ajoute pas. »
+  (MOP, article 18-2). Et le piège de la SNP : « Ajouter un ECG ou la SNP : l’IMT n’est pas la consultation de référence, seul l’acte le plus élevé est noté ; et la SNP ne se cumule pas avec « les consultations complexes et très complexes du champ des soins non programmés ». »
+- **M9** (`examens-obligatoires-enfant`) : description « COE pour les trois examens du nourrisson (8 premiers jours, 9e ou 10e mois, 24e ou 25e mois), COD avant 6 ans, COB après : MEG, certificat, exemples. » ; piège « Coter une COE hors de ses trois fenêtres (les huit jours suivant la naissance, du jour des 8 mois à la veille des 10 mois, du jour des 23 mois à la veille des 25 mois), avant comme après : ce n’est pas un examen du nourrisson ; selon l’âge, COD ou COB si c’est un autre examen obligatoire, sinon G. » (COE, COE_MEMO, COD_COB).
+- **M10** (`teleconsultation`) : la MHP sort de la parenthèse de « Quelles majorations avec la TCG ? » (aucun relevé de
+  la MHP ne parle de téléconsultation) : « Celles d’une consultation de référence (MEG, MOP…), sauf la MCS et les majorations d’urgence F, MM et MN (NGAP, article 14.9.3). La MOP, elle, vaut expressément pour les téléconsultations. » Ligne d’exemple : « La nuit, sans régulation : MHP, pas de MN » Condition TE2 et RQD :
+  « TE2 : la téléexpertise donnée, hors de la présence du patient, à tarif opposable, quatre par an au plus, par médecin requis, pour un même patient, sans cumul avec aucun autre acte ou majoration. RQD : la demande du médecin requérant, quatre par an au plus, par médecin requérant, pour un même patient, à tarif opposable. » Question « Comment coter une téléexpertise ? » : « Le médecin requis cote TE2, hors de la présence du patient, quatre fois par an au plus, par médecin requis, pour un même patient, à tarif opposable ; le médecin qui la demande cote RQD, quatre fois par an au plus, par médecin requérant, pour un même patient, à tarif opposable (NGAP, articles 14.9.4 et 14.9.6). »
+- **M11** (`soins-non-programmes`) : pièges « SNP avec une consultation complexe ou très complexe : le texte exclut « les consultations complexes et très complexes du champ des soins non programmés » ; l’outil n’ajoute pas la SNP à la CCP, la COE, la MPH, l’IMT ou la visite longue, la consultation seule. » ; « Le patient d’un associé, adressé par le SAS : la SNP exclut la patientèle médecin traitant, et « Lorsque le médecin traitant désigné est indisponible », un médecin de même spécialité du même cabinet ou de la même maison de santé pluriprofessionnelle peut être considéré comme médecin traitant dans le parcours de soins, « dès lors qu’ils se sont enregistrés » auprès de l’Assurance maladie comme exerçant dans ce cadre. Deux lectures : l’outil laisse la SNP hors de la ligne. » Et sur `sante-sexuelle-jeunes` : « Adressée par le SAS : la SNP ne se cumule pas avec « les consultations complexes et très complexes du champ des soins non programmés ». »
+- **M12** (`sante-sexuelle-jeunes`) : `<h1>` « Cotation de la consultation de santé sexuelle et de contraception (CCP) » (et le lien du moyeu) ; conditions « Le mémo d’ameli la dit facturée à tarif opposable ; tu y donnes des informations sur la contraception et les infections sexuellement transmissibles, conseilles, prescris et expliques la méthode choisie. » ; « Tu informes du droit à l’anonymat et respectes la décision du patient, au besoin avec un NIR anonyme. »
+- **M13, gabarit** (`[acte].astro`) : une espace entre « en secteur 1 ou OPTAM » et la ligne du secteur 2
+  (`co-reponse-s2`, en bloc : rien ne change à l’écran) ; le texte extrait lisait « OPTAM53,00 € ». Des six pages
+  d’avant, `ecg` et `frottis` ne changent que de cette espace, `visite-longue`, `dossier-mdph` et `visite-a-domicile`
+  sont identiques, `consultation-longue` change de cette question (I5).
+
+Vérifié : `npm run test:cotations` (530) ; build et `verify-site.mjs` avec puis sans `COTATIONS_APERCU=1` (130 pages,
+« 134 montants des 13 pages d'actes recotés par le moteur, tous égaux », FAQ visible = `FAQPage`) ;
+`comparer-builds.mjs` contre le build de `9c74672` : changent les sept pages, `consultation-longue`, `ecg` et
+`frottis` (l’espace), le moyeu (le `<h1>` de la CCP dans un lien) et `llms.txt` (quatre descriptions et ce titre).
+### 9.jn Nouvel outil : « Mon premier rempla » (15 décembre 2026)
 
 Demande du propriétaire : « Go pour mon premier rempla […] construis-la dans notre style parfait, stylé, épuré,
 complet, à jour, pertinent et SEO senior friendly ». Conception :
@@ -19933,7 +20224,7 @@ complet, à jour, pertinent et SEO senior friendly ». Conception :
 - Vérifié : essais (12), build, `verify-site.mjs`, feuille commune inchangée, Chromium 390 et 1 440 px (profil,
   cases gardées, fac, stockage corrompu), WebKit, Lighthouse 100 / 100 / 100 / 100, CLS 0.
 
-### 9.jn `/outils` rangé en parcours, la santé mentale dedans ; l'autorisation dite simplement (15 décembre 2026)
+### 9.jo `/outils` rangé en parcours, la santé mentale dedans ; l'autorisation dite simplement (15 décembre 2026)
 
 Demandes du propriétaire : « Je comprends pas ton histoire d'autorisation que le titulaire demande. Pour moi
 c'était le contrat et basta » (réponse : c'est le même envoi, « oui je préfère ») ; « il faut que tous ces outils

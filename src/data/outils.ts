@@ -59,7 +59,7 @@ export interface Outil {
 }
 
 /** Les groupes, dans l'ordre de la page : celui d'un parcours (démarrer, coter, déclarer, gagner, tenir ;
- *  § 9.jn, 15 décembre 2026). Un groupe sans outil en ligne ne s'affiche pas. */
+ *  § 9.jo, 15 décembre 2026). Un groupe sans outil en ligne ne s'affiche pas. */
 export const GROUPES: { id: GroupeOutil; titre: string; ligne: string }[] = [
   { id: 'demarches', titre: 'Contrats et démarches', ligne: 'Ce qu’il faut avant le premier jour.' },
   { id: 'coter', titre: 'Coter et facturer', ligne: 'Le bon code, le bon montant.' },

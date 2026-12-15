@@ -80,6 +80,14 @@ const POSE_ACTE: Record<string, Pick<PartagePage, 'pose' | 'garde'>> = {
   'visite-longue': { pose: 'f-tablette' },
   'dossier-mdph': { pose: 'checklist' },
   'visite-a-domicile': { pose: 'f-marche', ...EN_PIED },
+  // La deuxième vague (§ 9.jm).
+  'sortie-hospitalisation': { pose: 'checklist' },
+  'inscription-medecin-traitant': { pose: 'f-presente', ...EN_PIED },
+  'examens-obligatoires-enfant': { pose: 'f-checklist' },
+  'personne-agee': { pose: 'reflexion' },
+  'sante-sexuelle-jeunes': { pose: 'f-reflexion' },
+  'soins-non-programmes': { pose: 'calcul' },
+  'teleconsultation': { pose: 'f-tablette' },
 };
 
 /** Chemin de la page (comme la prop `path` de BaseLayout) → ce que montre son image. */
@@ -102,7 +110,7 @@ export const PARTAGE_PAGES: Record<string, PartagePage> = {
   // Les outils gratuits, rangés par besoin (§ 9.il) : elle montre la liste (pose large et en pied,
   // réglée comme pour la 2042-C-PRO).
   '/outils': { libelle: 'Outils gratuits', titre: 'Tes outils de médecin, gratuits et au même endroit', fond: 'ciel', pose: 'f-par-ici', hauteur: 0.66, ...EN_PIED },
-  // Mon premier rempla : sa liste à cocher, sur le sable des explications (§ 9.jm).
+  // Mon premier rempla : sa liste à cocher, sur le sable des explications (§ 9.jn).
   '/outils/premier-remplacement': { libelle: 'Outils gratuits', titre: 'Mon premier rempla\u00a0: tes démarches, dans l’ordre', fond: 'sable', pose: 'f-checklist' },
   // La santé mentale (§ 9.jk) : un salut, sur le ciel.
   '/sante-mentale-medecins': { libelle: 'Santé mentale', titre: 'Santé mentale des médecins et des internes\u00a0: à qui parler', fond: 'ciel', pose: 'salut' },

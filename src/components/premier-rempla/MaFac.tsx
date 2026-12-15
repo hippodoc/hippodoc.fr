@@ -1,5 +1,5 @@
 /**
- * « Mon premier rempla » : la licence de ta fac (MIGRATION.md § 9.jm). Îlot `client:visible`, dans la carte
+ * « Mon premier rempla » : la licence de ta fac (MIGRATION.md § 9.jn). Îlot `client:visible`, dans la carte
  * de la licence. Un choix parmi les conseils de la licence fac par fac (`facs`, tirés de CONSEILS_LICENCE au
  * build) : comment envoyer, la date de fin, et le lien vers la fiche du conseil. Le choix reste sur
  * l'appareil (`CLE_FAC`) ; rien ne part.

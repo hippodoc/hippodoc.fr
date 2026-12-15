@@ -1,5 +1,5 @@
 /**
- * « Mon premier rempla » (/outils/premier-remplacement ; MIGRATION.md § 9.jm ; conception :
+ * « Mon premier rempla » (/outils/premier-remplacement ; MIGRATION.md § 9.jn ; conception :
  * docs/superpowers/specs/2026-12-15-premier-remplacement-design.md).
  *
  * Chaque phrase reprend une « formulation retenue » des fichiers de vérification du guide du remplaçant

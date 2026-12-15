@@ -79,7 +79,7 @@ export const OUTILS_LAST_UPDATED_ISO = '2026-12-15';
  *  et `dateModified` du JSON-LD. Jamais la date d'un simple habillage. */
 export const AIDES_INTERNES_LAST_UPDATED_ISO = '2026-12-14';
 
-/** /outils/premier-remplacement (MIGRATION.md § 9.jm) : date du dernier changement des étapes ou du texte de la
+/** /outils/premier-remplacement (MIGRATION.md § 9.jn) : date du dernier changement des étapes ou du texte de la
  *  page ; `lastmod` du sitemap et `dateModified` du JSON-LD. La date de vérification affichée est
  *  `PREMIER_REMPLA_VERIFIE_ISO` (src/data/premierRempla.ts). */
 export const PREMIER_REMPLA_LAST_UPDATED_ISO = '2026-12-15';
