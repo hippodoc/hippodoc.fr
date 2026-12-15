@@ -39,7 +39,7 @@ brut, JSON-LD parsable. Le lancer avant tout commit qui touche aux pages.
   § 9.t), le script inline de tête de `BaseLayout.astro` (jetons de connexion Supabase
   renvoyés vers l'app — MIGRATION.md § 9.ea ; à garder en premier dans `<head>`), l'îlot
   des cotations (sans la base : il demande chaque calcul à la fonction `/api/cotations/coter`,
-  § 9.iy), les îlots des aides de l'interne (`DemandesAides.tsx`, § 9.jb ; `TotalAides.tsx`, § 9.jd), le script inline du moyeu `/outils/cotations` (après l'îlot : pose `data-lien`
+  § 9.iy), les îlots des aides de l'interne (`DemandesAides.tsx`, § 9.jb ; `TotalAides.tsx`, § 9.jd), ceux de « Mon premier rempla » (`Progression.tsx`, `MaFac.tsx`, § 9.jn), le script inline du moyeu `/outils/cotations` (après l'îlot : pose `data-lien`
   sur `#co-hote` quand le lien reçu porte une réponse, retiré par l'îlot au premier calcul, ou
   après 8 s — MIGRATION.md § 9.iv, § 9.iy) et
   le script inline de tête des pages des cotations (`SCRIPT_DU_LIEN`, créneau « head », après celui
@@ -512,9 +512,13 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
 - **Registre** : `src/data/outils.ts`, une entrée par outil, en ligne ou en préparation (`id`,
   titre, phrase, groupe, état, adresse, `profils`, `requete`, `articlesVoisins`, preuve). La page,
   son `ItemList` et son JSON-LD se construisent d'ici : le simulateur en carte, en tête, puis
-  une ligne par outil en ligne dans son groupe (ordre : « Coter et facturer », « Contrats et
-  démarches », « Cotisations et impôts », « Revenus et carrière » ; un groupe sans outil en
-  ligne ne s'affiche pas). L'état de `cotations` suit la garde de publication (`ETAT_COTATIONS` :
+  une ligne par outil en ligne dans son groupe (ordre d'un parcours depuis § 9.jo : « Contrats et
+  démarches », « Coter et facturer », « Cotisations et impôts », « Revenus et carrière », « Prendre
+  soin de toi » ; un groupe sans outil en ligne ne s'affiche pas ; à partir de 1 024 px, chaque
+  feuille garde sa hauteur). « Prendre soin de toi » range `/sante-mentale-medecins` (décision du
+  propriétaire du 15 décembre 2026 : « même outil santé mentale je le vois pas »), seule exception au
+  territoire de l'argent et de l'exercice ; son fil passe par « Outils gratuits » le 20 décembre 2026, comme
+  celui des autres outils. L'état de `cotations` suit la garde de publication (`ETAT_COTATIONS` :
   en ligne, avec adresse et preuve calculée de `moteur.json`, seulement si `cotationsIndexees()` ;
   sinon, aperçu compris, « en préparation » ; « 4 novodecies » compte de même). L'`id` fait le `data-ph` de la ligne (`outils_outil_<id>`) : il ne
   change pas, et un `id` retiré ne se réutilise pas. Un outil en ligne sans icône
@@ -646,6 +650,13 @@ page et feuille `aides-internes.*`, exclues du `content` de Tailwind. Chaque mon
 cité mot pour mot dans `outils/aides-internes/sources.md` ; le tableur du syndicat qui en est le point
 de départ n'est jamais recopié. `AIDES_INTERNES_LAST_UPDATED_ISO` ne se relève qu'après avoir relu
 les textes (gardes, émoluments, APL, prime d'activité : chaque revalorisation et chaque rentrée).
+
+## Mon premier rempla (§ 9.jn)
+
+`/outils/premier-remplacement` : les démarches du premier remplacement selon le profil (radios, sans script ;
+`reglesDuProfil`), à cocher. Textes `src/data/premierRempla.ts`, chacun repris d'une formulation retenue de
+`outils/guide-remplacant/verification/` : une règle qui change là change ici (et l'inverse). Un `id` d'étape ne
+change pas (case gardée sur l'appareil). Logique `src/lib/premier-rempla/`, `npm run test:premier-rempla`.
 
 ## La santé mentale des médecins (§ 9.jk)
 

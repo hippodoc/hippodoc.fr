@@ -23,7 +23,10 @@
  */
 import { CONSEILS_LICENCE, dateLongue } from '@/lib/licence-conseils';
 import { GUIDE_REMPLACANT } from '@/lib/guide-remplacant';
-import { OUTILS_LAST_UPDATED_ISO, SIMULATEUR_LAST_UPDATED_ISO } from '@/lib/pages-lastmod';
+import { ETAPES, PREMIER_REMPLA_VERIFIE_ISO } from '@/data/premierRempla';
+import { GROUPES as GROUPES_SANTE_MENTALE } from '@/data/santeMentale';
+import { plusGrandProfil } from '@/lib/premier-rempla/progression';
+import { OUTILS_LAST_UPDATED_ISO, SANTE_MENTALE_LAST_UPDATED_ISO, SIMULATEUR_LAST_UPDATED_ISO } from '@/lib/pages-lastmod';
 import { caseopedia, questionsFAQ } from '@/data/boussoleData';
 import { CALCULETTE_EXAMPLES } from '@/components/calculette/calculetteExamples';
 import { cotationsIndexees } from '@/lib/cotations/publication';
@@ -32,7 +35,7 @@ import { AIDES_INTERNES_LAST_UPDATED_ISO, NB_AIDES } from '@/data/aidesInternes'
 
 export { OUTILS_LAST_UPDATED_ISO };
 
-export type GroupeOutil = 'coter' | 'demarches' | 'impots' | 'carriere';
+export type GroupeOutil = 'coter' | 'demarches' | 'impots' | 'carriere' | 'soin';
 export type EtatOutil = 'en-ligne' | 'en-preparation';
 export type ProfilOutil = 'interne' | 'remplacant' | 'installe' | 'retraite';
 
@@ -55,12 +58,14 @@ export interface Outil {
   preuve?: string;
 }
 
-/** Les groupes, dans l'ordre de la page. Un groupe sans outil en ligne ne s'affiche pas. */
+/** Les groupes, dans l'ordre de la page : celui d'un parcours (démarrer, coter, déclarer, gagner, tenir ;
+ *  § 9.jo, 15 décembre 2026). Un groupe sans outil en ligne ne s'affiche pas. */
 export const GROUPES: { id: GroupeOutil; titre: string; ligne: string }[] = [
-  { id: 'coter', titre: 'Coter et facturer', ligne: 'Le bon code, le bon montant.' },
   { id: 'demarches', titre: 'Contrats et démarches', ligne: 'Ce qu’il faut avant le premier jour.' },
+  { id: 'coter', titre: 'Coter et facturer', ligne: 'Le bon code, le bon montant.' },
   { id: 'impots', titre: 'Cotisations et impôts', ligne: 'Ce que tu paies, et quand.' },
   { id: 'carriere', titre: 'Revenus et carrière', ligne: 'Ce que tu gagnes, et ce qui change.' },
+  { id: 'soin', titre: 'Prendre soin de toi', ligne: 'Quand ça ne va pas, à qui parler.' },
 ];
 
 /**
@@ -93,6 +98,18 @@ export const OUTILS: Outil[] = [
     requete: 'simulateur urssaf médecin',
     articlesVoisins: ['tout-comprendre-urssaf', 'simulateur-super-net-combien-reste'],
     preuve: `Vérifié le ${dateLongue(SIMULATEUR_LAST_UPDATED_ISO)} sur les sources officielles`,
+  },
+  {
+    id: 'premier-remplacement',
+    titre: 'Mon premier rempla',
+    phrase: 'Licence, RCP, CPAM, contrat, URSSAF, CARMF\u00a0: tes démarches dans l’ordre, selon ton statut, à cocher.',
+    groupe: 'demarches',
+    etat: 'en-ligne',
+    href: '/outils/premier-remplacement',
+    profils: ['interne', 'remplacant'],
+    requete: 'checklist premier remplacement médecin',
+    articlesVoisins: ['checklist-administrative-medecin-remplacant', 'checklist-ultime-medecin-remplacant'],
+    preuve: `Jusqu’à ${plusGrandProfil(ETAPES.filter((e) => e.moment === 'avant'))} démarches · vérifiées le ${dateLongue(PREMIER_REMPLA_VERIFIE_ISO)}`,
   },
   {
     id: 'licence',
@@ -169,6 +186,18 @@ export const OUTILS: Outil[] = [
     requete: 'prime interne médecine',
     articlesVoisins: ['frais-pros-medecins-salaries-internes-2026', 'guide-impots-internes-remplacants'],
     preuve: `${NB_AIDES} aides · vérifiées le ${dateLongue(AIDES_INTERNES_LAST_UPDATED_ISO)}`,
+  },
+  {
+    id: 'sante-mentale',
+    titre: 'Santé mentale',
+    phrase: '3114, Entraide de l’Ordre, MOTS, SPS, SOS Interne\u00a0: à qui parler quand ça ne va pas. Gratuit et confidentiel.',
+    groupe: 'soin',
+    etat: 'en-ligne',
+    href: '/sante-mentale-medecins',
+    profils: ['interne', 'remplacant', 'installe'],
+    requete: 'aide psychologique médecin',
+    articlesVoisins: ['syndrome-imposteur-5-astuces'],
+    preuve: `${GROUPES_SANTE_MENTALE.flatMap((g) => g.lignes).length} dispositifs · numéros vérifiés le ${dateLongue(SANTE_MENTALE_LAST_UPDATED_ISO)}`,
   },
   {
     id: 'contrat',

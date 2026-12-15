@@ -1,0 +1,233 @@
+---
+/**
+ * /outils/premier-remplacement — « Mon premier rempla » (MIGRATION.md § 9.jn ; conception :
+ * docs/superpowers/specs/2026-12-15-premier-remplacement-design.md). Les démarches du premier remplacement,
+ * dans l'ordre, selon le profil (radios, règles `reglesDuProfil` dans <head>, sans script), à cocher. Deux
+ * îlots : la progression (cases gardées sur l'appareil) et la licence de ta fac.
+ * Textes : src/data/premierRempla.ts, d'après les formulations vérifiées du guide du remplaçant.
+ * Habillage : src/styles/premier-rempla.css (`pr-*`), aucune classe utilitaire, exclu du `content` de Tailwind.
+ * Mesure : `premier_rempla_*` sur les liens ; profil, cases et fac sous `ph-no-capture`.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import '@/styles/premier-rempla.css';
+import { SITE_URL } from '@/lib/site';
+import { CONSEILS_LICENCE, dateLongue } from '@/lib/licence-conseils';
+import { PREMIER_REMPLA_LAST_UPDATED_ISO } from '@/lib/pages-lastmod';
+import { fr } from '@/data/aidesInternes';
+import { ETAPES, PREMIER_REMPLA_VERIFIE_ISO, QUESTIONS, type Etape } from '@/data/premierRempla';
+import { reglesDuProfil } from '@/lib/premier-rempla/progression';
+import Progression from '@/components/premier-rempla/Progression';
+import MaFac from '@/components/premier-rempla/MaFac';
+
+const path = '/outils/premier-remplacement';
+const title = 'Premier remplacement : la checklist des démarches';
+const description = fr(
+  'Licence, RCP, CPAM, contrat, URSSAF, CARMF : la checklist du premier remplacement, selon ton statut (interne, docteur junior ou thésé), à cocher.',
+);
+const verifie = dateLongue(PREMIER_REMPLA_VERIFIE_ISO);
+
+const avant = ETAPES.filter((e) => e.moment === 'avant');
+const chaque = ETAPES.filter((e) => e.moment === 'chaque');
+const annee = ETAPES.filter((e) => e.moment === 'annee');
+const questions = QUESTIONS.map((q) => ({ ...q, question: fr(q.question), reponse: fr(q.reponse) }));
+const facs = [...CONSEILS_LICENCE]
+  .sort((a, b) => a.ville.localeCompare(b.ville, 'fr'))
+  .map((c) => ({ slug: c.slug, libelle: c.ville, envoi: c.envoi, dateFin: c.dateFin }));
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${SITE_URL}${path}`,
+  name: title,
+  description,
+  inLanguage: 'fr-FR',
+  dateModified: PREMIER_REMPLA_LAST_UPDATED_ISO,
+  audience: { '@type': 'Audience', audienceType: 'Internes en médecine, docteurs juniors et jeunes médecins remplaçants' },
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+};
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Outils gratuits', item: `${SITE_URL}/outils` },
+    { '@type': 'ListItem', position: 3, name: 'Mon premier rempla', item: `${SITE_URL}${path}` },
+  ],
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: questions.map((q) => ({ '@type': 'Question', name: q.question, acceptedAnswer: { '@type': 'Answer', text: q.reponse } })),
+};
+
+const interne = (u: string) => u.startsWith('/');
+const lienPh = (e: Etape) => `premier_rempla_lien_${e.id.replace(/-/g, '_')}`;
+const fleche =
+  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+const plus =
+  '<svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg>';
+---
+
+<BaseLayout {title} {description} {path} jsonLd={[pageSchema, breadcrumbSchema, faqSchema]} bodyClass="da-fond">
+  <Fragment slot="head">
+    <meta name="theme-color" content="#C9DEFF" />
+    <style is:inline set:html={reglesDuProfil()} />
+  </Fragment>
+  <Header />
+  <main class="pr">
+    <section class="pr-tete da-bloc">
+      <div class="wrap">
+        <nav aria-label="Fil d'Ariane" class="pr-fil">
+          <ol role="list">
+            <li><a href="/" data-ph="premier_rempla_fil_accueil">Accueil</a></li>
+            <li aria-hidden="true">›</li>
+            <li><a href="/outils" data-ph="premier_rempla_fil_outils">Outils gratuits</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page">Mon premier rempla</li>
+          </ol>
+        </nav>
+        <div class="pr-intro">
+          <p class="pr-pastille">Démarches vérifiées sur les textes officiels le <span class="nb">{verifie}</span></p>
+          <h1 class="aff">{fr('Mon premier rempla : tes démarches, dans l’ordre')}</h1>
+          <p class="lead">
+            {fr('Dis-nous où tu en es : ta liste se fait sous tes yeux, avec le lien de chaque démarche et le piège à éviter. Coche au fur et à mesure : tes réponses et tes cases restent sur ton téléphone.')}
+          </p>
+        </div>
+
+        <div class="pr-profil">
+          <fieldset class="pr-choix ph-no-capture">
+            <legend>Tu es</legend>
+            <div class="pr-pills">
+              <label><input type="radio" name="statut" id="pr-interne" value="interne" checked /><span>Interne</span></label>
+              <label><input type="radio" name="statut" id="pr-dj" value="dj" /><span>Docteur junior</span></label>
+              <label><input type="radio" name="statut" id="pr-these" value="these" /><span>Thésé</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="pr-choix ph-no-capture">
+            <legend>Ton régime social</legend>
+            <div class="pr-pills">
+              <label><input type="radio" name="regime" id="pr-rspm" value="rspm" /><span>RSPM</span></label>
+              <label><input type="radio" name="regime" id="pr-pamc" value="pamc" /><span>PAMC</span></label>
+              <label><input type="radio" name="regime" id="pr-indecis" value="indecis" checked /><span>Pas encore choisi</span></label>
+            </div>
+            <p class="pr-choix-p">
+              {fr('RSPM ou PAMC ?')} <a href="/simulateur" data-ph="premier_rempla_simulateur_choix">{fr('Le simulateur compare les deux avec tes chiffres')}</a>.
+            </p>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section class="band da-bloc" aria-labelledby="avant">
+      <div class="wrap pr-deux">
+        <div class="band-head">
+          <h2 id="avant">Avant ton premier rempla</h2>
+          <p class="lead">{fr('Dans cet ordre. Presque tout se fait en ligne.')}</p>
+          <Progression client:idle />
+        </div>
+        <ol class="pr-liste" role="list">
+          {avant.map((e) => (
+            <li class="pr-etape" id={e.id} data-etape={e.id} data-statuts={e.statuts.join(' ')} data-regimes={e.regimes?.join(' ')}>
+              <div class="pr-etape-haut">
+                <div class="pr-etape-t">
+                  <p class="pr-quand">{fr(e.quand)}</p>
+                  <h3 class="pr-titre">{fr(e.titre)}</h3>
+                </div>
+                <label class="pr-fait ph-no-capture" for={`c-${e.id}`}>
+                  <input type="checkbox" id={`c-${e.id}`} data-case={e.id} />
+                  <span class="pr-fait-case" aria-hidden="true"></span>
+                  <span class="pr-fait-t"><span class="pr-sr">{fr(e.titre)} : </span>fait</span>
+                </label>
+              </div>
+              <p class="pr-texte">{fr(e.texte)}</p>
+              {e.id === 'licence' && <MaFac facs={facs} client:visible />}
+              {e.piege && <p class="pr-piege"><strong>Le piège</strong> {fr(e.piege)}</p>}
+              {e.lien && (
+                <a class="pr-lien" href={e.lien.url} data-ph={lienPh(e)} {...(interne(e.lien.url) ? {} : { target: '_blank', rel: 'noopener' })}>
+                  {fr(e.lien.texte)}<Fragment set:html={fleche} />
+                </a>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="band pr-ciel da-bloc" aria-labelledby="ensuite">
+      <div class="wrap pr-deux">
+        <div class="band-head">
+          <h2 id="ensuite">Ensuite, à chaque rempla et chaque année</h2>
+        </div>
+        <div class="pr-ensuite">
+          {[{ t: 'À chaque rempla', l: chaque }, { t: 'Chaque année', l: annee }].map((g) => (
+            <div class="pr-groupe" data-statuts={[...new Set(g.l.flatMap((e) => e.statuts))].join(' ')}>
+              <p class="pr-groupe-t">{g.t}</p>
+              <ul role="list">
+                {g.l.map((e) => (
+                  <li data-statuts={e.statuts.join(' ')}>
+                    <h3 class="pr-titre">{fr(e.titre)}</h3>
+                    <p class="pr-texte">{fr(e.texte)}</p>
+                    {e.lien && (
+                      <a class="pr-lien" href={e.lien.url} data-ph={lienPh(e)}>{fr(e.lien.texte)}<Fragment set:html={fleche} /></a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band da-bloc" aria-labelledby="questions">
+      <div class="wrap pr-deux">
+        <div class="band-head">
+          <h2 id="questions">Les questions du premier rempla</h2>
+        </div>
+        <div class="pr-faq">
+          {questions.map((q) => (
+            <details class="qa">
+              <summary>
+                <span class="qa-t">{q.question}</span>
+                <Fragment set:html={plus} />
+              </summary>
+              <div class="qa-in" id={`question-${q.id}`}>
+                <p>{q.reponse}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band pr-ciel pr-fin da-bloc" aria-labelledby="plus-loin">
+      <div class="wrap pr-deux">
+        <div class="band-head">
+          <h2 id="plus-loin">Pour aller plus loin</h2>
+        </div>
+        <div>
+          <div class="pr-suite">
+            <a href="/simulateur" class="pr-suite-l" data-ph="premier_rempla_suite_simulateur"><span>{fr('Ce qu’il te restera vraiment : le simulateur Super-Net')}</span><Fragment set:html={fleche} /></a>
+            <a href="/guide" class="pr-suite-l" data-ph="premier_rempla_suite_guide"><span>{fr('Le guide du remplaçant, en PDF')}</span><Fragment set:html={fleche} /></a>
+            <a href="/outils/aides-internes" class="pr-suite-l" data-ph="premier_rempla_suite_aides"><span>{fr('Les aides et le salaire de l’interne')}</span><Fragment set:html={fleche} /></a>
+            <a href="/blog/checklist-premier-jour-remplacement" class="pr-suite-l" data-ph="premier_rempla_suite_premier_jour"><span>{fr('Ton premier jour au cabinet')}</span><Fragment set:html={fleche} /></a>
+            <a href="/sante-mentale-medecins" class="pr-suite-l" data-ph="premier_rempla_suite_sante_mentale"><span>{fr('Ça ne va pas en ce moment ? Les lignes d’écoute')}</span><Fragment set:html={fleche} /></a>
+          </div>
+          <p class="pr-mention">
+            {fr('Hippodoc n’est ni l’Ordre ni l’Urssaf : cette liste reprend les textes en vigueur, avec le lien de chaque démarche. Ton conseil départemental et tes caisses ont le dernier mot.')}
+          </p>
+          <aside class="pr-appel" aria-label="Hippodoc pour ton premier rempla">
+            <div>
+              <p class="pr-appel-t">{fr('Et après les démarches ?')}</p>
+              <p class="pr-appel-p">{fr('Hippodoc prépare ton contrat, ta facture de rétrocession et calcule ce qu’il te reste vraiment, avec une offre faite pour les internes.')}</p>
+            </div>
+            <a href="/tarifs#internes-title" data-track="cta_tarifs_premier_rempla" class="btn btn-line">{fr('Voir l’offre internes')}</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -72,12 +72,17 @@ export const SIMULATEUR_LAST_UPDATED_ISO = '2026-11-22';
  *  changement de la liste des outils (registre `src/data/outils.ts`) ou du texte de la page,
  *  jamais celle d'une construction. Page créée le 7 décembre 2026 ; les aides de l'interne y
  *  entrent le 13 décembre 2026. */
-export const OUTILS_LAST_UPDATED_ISO = '2026-12-14';
+export const OUTILS_LAST_UPDATED_ISO = '2026-12-15';
 
 /** /outils/aides-internes : date de la dernière vérification des montants et des règles sur les
  *  textes officiels (outils/aides-internes/sources.md), affichée sur la page ; `lastmod` du sitemap
  *  et `dateModified` du JSON-LD. Jamais la date d'un simple habillage. */
 export const AIDES_INTERNES_LAST_UPDATED_ISO = '2026-12-14';
+
+/** /outils/premier-remplacement (MIGRATION.md § 9.jn) : date du dernier changement des étapes ou du texte de la
+ *  page ; `lastmod` du sitemap et `dateModified` du JSON-LD. La date de vérification affichée est
+ *  `PREMIER_REMPLA_VERIFIE_ISO` (src/data/premierRempla.ts). */
+export const PREMIER_REMPLA_LAST_UPDATED_ISO = '2026-12-15';
 
 /** /outils/cotations, le moyeu des cotations (plan 2, tâche 6) : date du dernier changement d'une valeur
  *  de la base qu'il affiche (tarif, libellé, règle) ou de son texte, jamais celle d'un contrôle mensuel sans
@@ -86,6 +91,7 @@ export const AIDES_INTERNES_LAST_UPDATED_ISO = '2026-12-14';
  *  publication est ouverte (astro.config.mjs l'ajoute alors ; verify-site.mjs, bloc « cotations », le
  *  vérifie). Page écrite le 13 décembre 2026 ; chapô et fiches par acte le 15 décembre 2026 (§ 9.jl). */
 export const COTATIONS_LAST_UPDATED_ISO = '2026-12-15';
+
 /** /sante-mentale-medecins (MIGRATION.md § 9.jk) : date du dernier relevé de TOUS les numéros et horaires
  *  sur leurs sources (outils/sante-mentale/sources.md), affichée sur la page ; `lastmod` du sitemap et
  *  `dateModified` du JSON-LD. Ne se relève qu'après avoir tout relu. */
@@ -110,4 +116,5 @@ export const STATIC_LASTMOD: Record<string, string> = {
   '/outils': OUTILS_LAST_UPDATED_ISO,
   '/outils/aides-internes': AIDES_INTERNES_LAST_UPDATED_ISO,
   '/sante-mentale-medecins': SANTE_MENTALE_LAST_UPDATED_ISO,
+  '/outils/premier-remplacement': PREMIER_REMPLA_LAST_UPDATED_ISO,
 };

@@ -267,9 +267,9 @@
   .ou .ou-sim .ou-sim-net { padding: 14px 26px calc(var(--eau) + 12px); }
   .ou-sim-net .ou-sim-m { --corps: 2.75rem; }
   .ou-sim-eau { background-size: 300px 28px, 100% 100%; background-position: 40px 0, 0 27px; }
-  /* Deux groupes côte à côte : leurs feuilles ont la même hauteur, leurs lignes aussi (les
-     filets de l'une sont à la hauteur de ceux de l'autre). */
-  .ou-groupe { display: grid; grid-template-rows: auto auto minmax(0, 1fr); }
+  /* Deux groupes côte à côte : chaque feuille garde sa hauteur (une ligne seule ne s'étire plus à la
+     hauteur de trois voisines, § 9.jo) ; dans une feuille, les lignes ont la même hauteur. */
+  .ou-groupe { display: grid; grid-template-rows: auto auto auto; align-content: start; }
   .ou-feuille { display: grid; grid-auto-rows: 1fr; }
   .ou-feuille, .ou-fin-feuille { --marge: 24px; --rayon: var(--r-lg); }
   .ou-ligne { padding-block: 20px; }

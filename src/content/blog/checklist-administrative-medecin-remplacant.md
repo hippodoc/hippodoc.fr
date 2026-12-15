@@ -2,7 +2,7 @@
 title: "Premier remplacement : les démarches de l’interne remplaçant"
 description: "Interne remplaçant : démarches du premier remplacement. Licence, RCP, contrat, inscription URSSAF (RSPM), CPAM, CARMF, carte CPS : qui fait quoi et quand."
 pubDate: "2026-12-09"
-updatedDate: "2026-12-09"
+updatedDate: "2026-12-15"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Fiche Pratique"
@@ -61,7 +61,7 @@ relatedArticles:
   - "cfe-medecin-remplacant"
 ---
 
-Tu as trouvé ton premier remplacement, ou tu vas le trouver. Avant ton premier jour à la place d’un autre médecin, il reste six démarches. Aucune n’est difficile. Ce qui fait perdre du temps, c’est de ne pas savoir dans quel ordre les faire, laquelle te revient, laquelle revient à ton titulaire (le médecin que tu remplaces), et combien de temps chacune demande.
+Tu as trouvé ton premier remplacement, ou tu vas le trouver. Avant ton premier jour à la place d’un autre médecin, il reste [six démarches](/outils/premier-remplacement). Aucune n’est difficile. Ce qui fait perdre du temps, c’est de ne pas savoir dans quel ordre les faire, laquelle te revient, laquelle revient à ton titulaire (le médecin que tu remplaces), et combien de temps chacune demande.
 
 Cet article répond à ces questions, une par une, pour un remplacement en libéral. Tout a été vérifié sur les sources officielles, listées à la fin. Quand un délai n’existe dans aucun texte, on te le dit, puis on te donne un repère prudent, présenté comme tel.
 
