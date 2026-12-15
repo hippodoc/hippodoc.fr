@@ -1173,7 +1173,7 @@ const estRepereFaq = (signes, chiffresAdmis) =>
    Compte du 13 novembre 2026, relevé le 13 décembre 2026 (aides de l’interne). Au-dessus (nouvel article, nouvelle question) : un
    avertissement, relever le plancher. En dessous : une erreur, ne l'abaisser que si la
    disparition est voulue. */
-const PLANCHER_FAQ = { pages: 103, questions: 645 };
+const PLANCHER_FAQ = { pages: 104, questions: 649 };
 /* Le moyeu des cotations (`/outils/cotations`, quatre questions) et les six pages d'actes (trois à cinq
    questions chacune, `src/data/cotations/pages.ts`) ne se construisent que si la garde de publication est
    ouverte : ils comptent alors en plus. */
@@ -2305,7 +2305,7 @@ const ADRESSES_DES_OUTILS = [];
         if (p.codes.some((c) => !termes.includes(c))) refus.push(`cotations : le WebPage de ${chemin} n'a pas chacun de ses codes en DefinedTerm`);
       }
       refus.push(...refusDuRelecteur(chemin, ldDe(page)));
-      /* « Relu par » à l'écran (§ 9.jk) : le `reviewedBy` du JSON-LD se lit aussi sur la page, le nom lié à sa fiche. */
+      /* « Relu par » à l'écran (§ 9.jl) : le `reviewedBy` du JSON-LD se lit aussi sur la page, le nom lié à sa fiche. */
       const lienReluPage = personneAttendue && `<a href="${relecteur(reluAttendu.nom).lien}" data-ph="cotations_page_relu_par">${reluAttendu.nom}</a>`;
       if (lienReluPage && !page.includes(lienReluPage)) refus.push(`cotations : « Relu par » de ${chemin} ne nomme pas ${reluAttendu.nom} avec le lien de sa fiche`);
       if (indexees && !personneAttendue && /class="[^"]*\bco-reponse-relu\b/.test(page)) refus.push(`cotations : ${chemin} affiche « Relu par » sans relecteur nommé`);

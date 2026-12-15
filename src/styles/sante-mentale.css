@@ -1,0 +1,93 @@
+/* Santé mentale des médecins (/sante-mentale-medecins, MIGRATION.md § 9.jk). Tout sous `.sm` (le
+   <main>). Un ciel (fil d'Ariane, titre, et la carte des urgences), des feuilles qui alternent blanc
+   et ciel doux, la fin. Aucune classe utilitaire, aucun jaune : une page de soin, pas de vente. */
+
+.sm { overflow-wrap: break-word; }
+.sm .nb { white-space: nowrap; }
+.sm .da-bloc { font-size: 1.0625rem; }
+.sm .lead { font-size: 1.125rem; line-height: 1.55; }
+.sm h2 { --corps: clamp(min(1.875rem, 9vw), 4vw, 3rem); }
+
+/* Le ciel : il passe sous la pastille de l'en-tête et lui réserve le haut. */
+.sm .sm-tete { position: relative; padding: 100px 0 76px; background: linear-gradient(var(--sky-1) 0, var(--sky) 460px); }
+.sm-fil { font-size: 0.90625rem; color: var(--ink-2); }
+.sm-fil ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin: 0; padding: 0; list-style: none; }
+.sm-fil a { display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0; border-radius: 6px; color: inherit; text-decoration: underline; text-decoration-color: rgba(58, 75, 120, 0.4); text-underline-offset: 4px; }
+.sm-fil a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.sm-fil [aria-current] { font-weight: var(--tb); color: var(--ink); }
+
+.sm-haut { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 18px; }
+.sm-intro { max-width: 46rem; }
+.sm-intro > * { margin: 0; }
+.sm .sm-intro .sm-pastille { display: inline-block; margin-bottom: 14px; padding: 5px 14px; border-radius: 18px; background: var(--paper); box-shadow: var(--clay-sm); font-size: 0.84375rem; font-weight: var(--tb); line-height: 1.5; color: var(--ink); }
+.sm-pastille a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.sm .sm-intro h1 { --corps: var(--h1-page); text-wrap-style: balance; }
+.sm .sm-intro .lead { margin-top: 14px; }
+
+/* La carte des urgences : la première chose à voir, sans crier. */
+.sm-urgence { display: grid; gap: 12px; align-content: start; padding: 22px 22px 18px; border-radius: 28px; background: var(--paper); box-shadow: var(--clay); }
+.sm-urgence p { margin: 0; }
+.sm .sm-urgence .sm-urgence-t { font-size: 1.125rem; font-weight: var(--tb); line-height: 1.35; color: var(--ink); text-wrap-style: balance; }
+.sm-urgence-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 6px 24px; border-radius: var(--r-pill); background: var(--ink); color: var(--paper); font-size: 1.1875rem; text-decoration: none; box-shadow: var(--clay-sm); transition: background-color 160ms; }
+.sm-urgence-btn strong { font-size: 1.375rem; letter-spacing: 0.02em; }
+.sm-urgence-btn:hover { background: var(--brand); }
+.sm-urgence-btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.sm .sm-urgence .sm-urgence-p { font-size: 0.96875rem; line-height: 1.5; color: var(--ink-2); }
+.sm-urgence-autres { display: grid; margin: 2px 0 0; padding: 0; list-style: none; }
+.sm-urgence-autres li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 48px; padding: 4px 0; border-top: 1px solid var(--line); font-size: 0.96875rem; line-height: 1.4; color: var(--ink-2); }
+.sm-urgence-autres a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 560; text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* Les feuilles : le titre à gauche, les lignes à droite à partir de 900 px. */
+.sm-ciel { background: var(--sky-soft); }
+.sm-deux { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.sm .sm-deux .band-head { margin-bottom: 22px; }
+
+/* Une ligne d'aide : une fiche blanche, le numéro en bouton. */
+.sm-lignes { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.sm-ligne { display: grid; gap: 10px; padding: 20px 20px 14px; border-radius: 26px; background: var(--paper); box-shadow: var(--clay-sm); scroll-margin-top: 110px; }
+.sm-ligne > * { margin: 0; }
+.sm .sm-ligne .sm-ligne-haut { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; }
+.sm .sm-ligne .sm-nom { font-size: 1.1875rem; font-weight: var(--tb); line-height: 1.3; letter-spacing: 0; color: var(--ink); }
+.sm-tel { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 18px; border-radius: var(--r-pill); background: var(--sky-soft); color: var(--ink); font-weight: var(--tb); font-variant-numeric: tabular-nums; text-decoration: none; box-shadow: inset 0 0 0 1.5px var(--sky-1); transition: background-color 160ms; }
+.sm-tel svg { color: var(--brand); }
+.sm-tel:hover { background: var(--sky-2); }
+.sm-tel:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.sm .sm-ligne .sm-quoi { line-height: 1.5; color: var(--ink); }
+.sm-infos { display: grid; gap: 6px; margin: 0; }
+.sm-infos div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 8px; font-size: 0.96875rem; line-height: 1.5; }
+.sm-infos dt { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; line-height: 1.85; text-transform: uppercase; color: var(--ink-3); }
+.sm-infos dd { margin: 0; color: var(--ink-2); }
+.sm .sm-ligne .sm-note { padding: 10px 12px; border-radius: 14px; background: var(--sand); font-size: 0.9375rem; line-height: 1.5; color: var(--ink); }
+.sm-site { display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 44px; font-size: 0.9375rem; font-weight: var(--tb); color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Les questions. */
+.sm-faq .qa-in p { max-width: none; }
+
+/* La suite : des lignes fléchées. */
+.sm-suite { display: grid; margin: 0; padding: 4px 20px; border-radius: 26px; background: var(--paper); box-shadow: var(--clay-sm); }
+.sm-lien { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 0; border-top: 1px solid var(--line); font-weight: 560; line-height: 1.4; color: var(--ink); text-decoration: none; }
+.sm-lien:first-child { border-top: 0; }
+.sm-lien:hover { color: var(--brand); }
+.sm-lien svg { flex: none; color: var(--brand); }
+.sm .sm-mention { margin: 18px 0 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-2); }
+.sm .sm-fin { margin-bottom: -1px; }
+
+@media (max-width: 559px) {
+  .sm-ligne, .sm-urgence { padding-inline: 16px; }
+  .sm-infos div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .sm-urgence-btn { width: 100%; }
+}
+@media (min-width: 900px) {
+  .sm .sm-tete { padding: 148px 0 112px; }
+  .sm-haut { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 48px; align-items: end; }
+  .sm-deux { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 28px 56px; align-items: start; }
+  .sm-deux > .band-head { position: sticky; top: 104px; }
+  .sm-deux > .sm-mention { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sm-urgence-btn, .sm-tel { transition: none; }
+}
+@media (forced-colors: active) {
+  .sm-urgence, .sm-ligne, .sm-suite, .sm-pastille, .sm-tel, .sm-note { border: 1px solid CanvasText; }
+  .sm-urgence-btn { border: 2px solid ButtonText; }
+}

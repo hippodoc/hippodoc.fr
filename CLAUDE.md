@@ -647,6 +647,14 @@ cité mot pour mot dans `outils/aides-internes/sources.md` ; le tableur du syndi
 de départ n'est jamais recopié. `AIDES_INTERNES_LAST_UPDATED_ISO` ne se relève qu'après avoir relu
 les textes (gardes, émoluments, APL, prime d'activité : chaque revalorisation et chaque rentrée).
 
+## La santé mentale des médecins (§ 9.jk)
+
+`/sante-mentale-medecins` : les lignes d'écoute des médecins, remplaçants et internes. Page de service, hors de
+`/outils` : sans mesure (`ph-no-capture` sur le `<main>`), sans essai ni jaune. Chaque numéro vient de
+`outils/sante-mentale/sources.md` (page officielle du dispositif ou sante.fr), données
+`src/data/santeMentale.ts` ; `SANTE_MENTALE_LAST_UPDATED_ISO` ne se relève qu'après avoir relu TOUS les numéros
+(chaque trimestre). Aucun numéro ni horaire écrit de mémoire.
+
 ## Les cotations (§ 9.ir, § 9.iv)
 
 L'outil de cotations de médecine générale (conception : `docs/superpowers/specs/2026-12-07-cotations-design.md`).
@@ -830,7 +838,7 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   `src/lib/cotations/moyeu.ts`. Relevés servis un par un par la fonction `/api/cotations/releve?id=…` (§ 9.iy ;
   `/outils/cotations/releves.json`, qui les donnait tous, est retiré). Sous le `<h1>`, un chapô court
   (`TEXTES.chapo`), et sous les pastilles des groupes du tableau « Les fiches par acte », un lien par page d'acte au titre
-  de son `<h1>` (`data-ph="cotations_fiches_page"`) : audit SEO, § 9.jk ; à 390 × 844, la recherche de l'assistant
+  de son `<h1>` (`data-ph="cotations_fiches_page"`) : audit SEO, § 9.jl ; à 390 × 844, la recherche de l'assistant
   commence à 434 px (225 avant le chapô) : ne pas l'allonger sans le remesurer. Tableau : `content-visibility: auto` par groupe,
   rendu entier dès qu'une ancre est visée (`.co-page:has(:target) .co-groupe`) et à l'impression ; ne pas
   retirer l'un sans l'autre (`#code-deqp003` arrivait 3 000 px trop haut). Feuille ciel (retouche du 14 décembre
@@ -845,7 +853,7 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   (`PAGES_ACTES`, aucun montant écrit), fonctions `src/lib/cotations/pages.ts` (`refusDesPages` arrête la
   construction : relevé absent, réponse d'exemple invalide, exemple qui n'est pas une cotation complète en
   S1 et S2…). Sous la date de vérification, « Relu par » (le nom de `RELU_PAR` lié à sa fiche,
-  `data-ph="cotations_page_relu_par"`, § 9.jk) : le `reviewedBy` du JSON-LD se lit à l'écran, et `verify-site.mjs`
+  `data-ph="cotations_page_relu_par"`, § 9.jl) : le `reviewedBy` du JSON-LD se lit à l'écran, et `verify-site.mjs`
   l'exige une fois publiées. Titres : le code le plus cherché en tête. Chaque montant affiché porte `data-cotations-exemple` (l'adresse `versAdresse` de ses
   réponses, date et secteur compris) ; exemples datés du jour de la construction. `lastmod` :
   `lastmodDeLaPage`.

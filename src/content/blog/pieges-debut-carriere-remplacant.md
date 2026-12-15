@@ -2,7 +2,7 @@
 title: "Remplaçant débutant : 8 pièges à éviter"
 description: "Contrat trop long, flou sur la rétro, CARMF oubliée, CFE en ligne, régularisation URSSAF : les 8 pièges que trop de remplaçants découvrent trop tard."
 pubDate: "2025-12-25"
-updatedDate: "2026-09-25"
+updatedDate: "2026-12-15"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Guide et Conseil"
@@ -96,7 +96,7 @@ Sans vision financière claire, même les pauses deviennent stressantes.
 ✅ **Le réflexe pro :**\
 Raisonne en année : [rythme, semaines off](/blog/medecin-remplacant-travailler-6-mois-par-an), [super-net](/blog/simulateur-super-net-combien-reste) lissé.
 
-👉 La vision financière protège aussi ta santé mentale.
+👉 La vision financière protège aussi ta [santé mentale](/sante-mentale-medecins).
 
 ## 6. Ne pas oser parler de la rétro et des délais
 

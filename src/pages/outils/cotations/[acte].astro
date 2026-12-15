@@ -100,7 +100,7 @@ const url = `${SITE_URL}${path}`;
 const documents = [...new Map(ids.map((id) => lesReleves[id]).map((r) => [r.document, r])).values()];
 const relu = relecture(RELU_PAR, etatDesCas());
 /* Le relecteur nommé, affiché sous la date de vérification (audit SEO du 14 décembre 2026, A3 ; MIGRATION.md
-   § 9.jk) : le `reviewedBy` du JSON-LD se lit aussi à l'écran, avec le lien vers sa fiche, comme au moyeu. */
+   § 9.jl) : le `reviewedBy` du JSON-LD se lit aussi à l'écran, avec le lien vers sa fiche, comme au moyeu. */
 const fiche = relu ? relecteur(relu.nom) : null;
 const webPage = {
   '@context': 'https://schema.org',

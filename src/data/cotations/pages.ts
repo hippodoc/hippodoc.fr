@@ -79,7 +79,7 @@ const B = (texte: string, ...releves: string[]): Bloc => ({ texte: t(texte), rel
 const Q = (q: string, r: string, ...releves: string[]) => ({ q: t(q), r: t(r), releves });
 
 /** La date des textes des pages : celle de leur dernier changement (le 15 décembre 2026 : « Relu par », titres et
-    descriptions de l'audit SEO, MIGRATION.md § 9.jk ; écrites le 13 décembre 2026). */
+    descriptions de l'audit SEO, MIGRATION.md § 9.jl ; écrites le 13 décembre 2026). */
 const TEXTE_LE = '2026-12-15';
 
 /** La visite justifiée, premier patient vu au domicile. */
@@ -380,7 +380,7 @@ export const TEXTES_PAGE = {
   colonneS1: 'Secteur 1 ou OPTAM',
   colonneS2: 'Secteur 2 sans OPTAM',
   vigueur: (depuis: string, verifie: string) => t(`En vigueur depuis le ${depuis} · vérifié le ${verifie}`),
-  /** « Relu par » en deux morceaux, comme au moyeu : le nom, entre les deux, est un lien vers sa fiche (§ 9.jk). */
+  /** « Relu par » en deux morceaux, comme au moyeu : le nom, entre les deux, est un lien vers sa fiche (§ 9.jl). */
   reluParAvant: 'Relu par ',
   reluParApres: (le: string) => `, le ${le}.`,
   bouton: 'Coter ma consultation',
