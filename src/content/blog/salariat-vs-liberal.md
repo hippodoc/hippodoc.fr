@@ -92,7 +92,7 @@ Les revenus varient **ENORMÉMENT** selon ta spé, ton secteur, ton rythme, ton 
 **Autre spécialistes secteur 1 ou 2** (psy, pédiatre, dermato…) : ~ 5 000 à 10 000+ € net avant impôt\
 **Spécialités techniques** (ophtalmo, radio, anesthésie...) : ~ 10 000 à 20 000+ € net avant impôt
 
-« Net avant impôt » veut dire après cotisations URSSAF et CARMF : l'impôt sur le revenu reste à retirer. Pour savoir ce qu'il te reste vraiment, [simule ton super-net](/simulateur).
+« Net avant impôt » veut dire après cotisations URSSAF et CARMF : l'impôt sur le revenu reste à retirer. Pour savoir ce qu'il te reste vraiment, [simule tes cotisations URSSAF et CARMF et ton revenu net](/simulateur).
 
 ## Ce que tu gagnes = ce que tu gardes
 

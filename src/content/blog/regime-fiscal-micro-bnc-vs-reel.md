@@ -93,7 +93,7 @@ Rappel utile : rester en micro-BNC n'est pas toujours la bonne affaire. Si tes c
 ## 💡 Conseils pour choisir facilement
 
 💡 Commence avec le **Micro-BNC** si tu débutes et que tu as **peu de frais professionnels**. C'est simple, rapide, et parfaitement adapté pour te lancer sereinement !\
-💡 Passe au **Régime Réel** dès que tes charges deviennent **significatives** (supérieures à 34% de tes revenus, cotisations sociales comprises). Le [simulateur Hippodoc](/simulateur) fait ce total pour toi et compare les deux régimes. Tu pourras ainsi **optimiser ta fiscalité** et maximiser tes économies. N'hésite pas à te faire accompagner par un **expert-comptable** pour garantir une gestion optimale.
+💡 Passe au **Régime Réel** dès que tes charges deviennent **significatives** (supérieures à 34% de tes revenus, cotisations sociales comprises). Le [simulateur micro-BNC ou réel d'Hippodoc](/simulateur) fait ce total pour toi et compare les deux régimes. Tu pourras ainsi **optimiser ta fiscalité** et maximiser tes économies. N'hésite pas à te faire accompagner par un **expert-comptable** pour garantir une gestion optimale.
 
 💡 Au réel, l'outil qui tient tes écritures compte autant que le comptable qui les relit : le [comparatif Indy, Pennylane et Hippodoc](/comparatif) détaille ce que chacun prend en charge.
 
@@ -104,7 +104,7 @@ En micro-BNC, tout se joue sur une seule ligne du 2042-C-PRO : [la case 5HQ, dé
 ## 🔥 Astuce Hippodoc : simplifie ta gestion fiscale !
 
 :::tip
-Avec Hippodoc, enregistre facilement toutes tes **charges quotidiennes** (déplacements, matériel, formations, etc.) et utilise notre **[simulateur intégré](/simulateur)** pour estimer automatiquement tes **cotisations sociales** et ton revenu **"[Super-Net](/blog/simulateur-super-net-combien-reste)"** après impôts. Optimise ta fiscalité en toute sérénité et fais les bons choix pour ton avenir ! 📊✨
+Avec Hippodoc, enregistre facilement toutes tes **charges quotidiennes** (déplacements, matériel, formations, etc.) et utilise notre **[simulateur URSSAF et CARMF](/simulateur)** pour estimer automatiquement tes **cotisations sociales** et ton revenu **"[Super-Net](/blog/simulateur-super-net-combien-reste)"** après impôts. Optimise ta fiscalité en toute sérénité et fais les bons choix pour ton avenir ! 📊✨
 :::
 
 ## 📚 Sources (vérifiées au 25 septembre 2026)

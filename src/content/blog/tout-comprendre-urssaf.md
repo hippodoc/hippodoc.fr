@@ -90,6 +90,8 @@ Pourquoi tant de médecins croient le contraire ? Parce que deux régimes brouil
 • en **micro-BNC**, l'assiette sociale est estimée à **66 % des recettes** (l'abattement fiscal de 34 % tient lieu de frais) — le point de départ est le CA, mais l'assiette reste un revenu.\
 Au PAMC en régime réel, la base est ton bénéfice **recalculé sans déduire tes cotisations sociales ni la CSG déductible**, puis diminué d'un abattement de 26 % (voir ci-dessous). Deux médecins au même CA mais avec des charges différentes ne paieront donc **pas** les mêmes cotisations.
 
+Pour voir ce que ça donne avec tes chiffres, au RSPM comme au PAMC : [simule tes cotisations URSSAF et CARMF](/simulateur).
+
 ## 🆕 La réforme de l'assiette 2026 (revenus 2025)
 
 La loi de financement de la sécurité sociale pour 2024 (art. 18) a créé une **assiette unique** pour toutes les cotisations et contributions des indépendants — l'assiette, c'est simplement le montant sur lequel on applique les taux. Elle s'applique **à partir des revenus 2025** — donc concrètement lors de la **régularisation effectuée en 2026**, après ta déclaration de revenus.\

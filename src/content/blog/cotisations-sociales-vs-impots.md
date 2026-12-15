@@ -125,7 +125,7 @@ Grâce à Hippodoc, oublie les calculs compliqués ! Le **Super-Net** (revenu ap
 
 ## 📚 Pour aller plus loin
 
-Le décryptage détaillé des cotisations est en ligne : [tout comprendre sur l'URSSAF](/blog/tout-comprendre-urssaf) et [les cotisations CARMF 2026](/blog/tout-comprendre-carmf). Les chiffres de cette fiche viennent du [simulateur Hippodoc](/simulateur) (cas-type à 72 000 € par an : 18 124 € de cotisations, 7 360 € d'impôt).
+Le décryptage détaillé des cotisations est en ligne : [tout comprendre sur l'URSSAF](/blog/tout-comprendre-urssaf) et [les cotisations CARMF 2026](/blog/tout-comprendre-carmf). Les chiffres de cette fiche viennent du [simulateur de cotisations URSSAF et CARMF](/simulateur) (cas-type à 72 000 € par an : 18 124 € de cotisations, 7 360 € d'impôt).
 
 ## 📚 Sources (vérifiées au 25 septembre 2026)
 

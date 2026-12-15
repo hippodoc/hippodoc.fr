@@ -93,7 +93,7 @@ Les rémunérations en libéral varient fortement selon le volume d'activité, l
 • Chirurgie (toutes spés) : **10 000–15 000+ €/mois**\
 • Anesthésie : **10 000–16 000+ €/mois**
 
-Avant de comparer ces chiffres à une annonce, vérifie s'il s'agit de ce que tu encaisses ou de ce qu'il te reste : entre les deux, il y a tes cotisations et ton impôt (voir plus haut). Pour une proposition précise, [simule ton propre super-net](/simulateur).
+Avant de comparer ces chiffres à une annonce, vérifie s'il s'agit de ce que tu encaisses ou de ce qu'il te reste : entre les deux, il y a tes cotisations et ton impôt (voir plus haut). Pour une proposition précise, [simule tes cotisations et ton revenu net](/simulateur).
 
 ## 🏢 SALARIAT (nets mensuels, hors primes)
 

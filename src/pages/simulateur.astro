@@ -47,9 +47,9 @@ import { getMicroBncCeiling, getPlafondEpargneRetraite } from '@/lib/baremes-ir'
 import { SIMULATEUR_LAST_UPDATED_ISO } from '@/lib/pages-lastmod';
 import { elementsDuFil } from '@/lib/fil-des-outils';
 
-const title = 'Simulateur revenus médecin gratuit | Hippodoc';
+const title = 'Simulateur URSSAF médecin remplaçant 2026 : RSPM, PAMC';
 const description =
-  "Simule gratuitement ton revenu net de médecin. Compare Micro-BNC et Régime Réel, calcule tes cotisations URSSAF et ton Super-Net en quelques clics.";
+  "Calcule tes cotisations URSSAF et CARMF 2026 de médecin remplaçant, au RSPM ou en PAMC, et ton revenu net après impôt, en Micro-BNC ou au réel. Gratuit, sans inscription.";
 const path = '/simulateur';
 const signupUrl = `${APP_URL}/auth?tab=signup`;
 
@@ -128,6 +128,18 @@ const FAQ: { q: string; a: string }[] = [
     a: "Le régime social change. Le RSPM (taux simplifiés) est ouvert jusqu'à 19 000 € d'honoraires ; on le perd au 1er janvier suivant après deux années de suite au-dessus de 19 000 €, ou une seule au-dessus de 38 000 €. Le RSPM est une option réservée aux remplaçants (et aux régulateurs) sans autre activité libérale. Pour une année type, aux recettes stables, il ne tient que jusqu'à 19 000 € : en mode Auto, recommandé, le simulateur le retient pour un remplaçant jusqu'à ce seuil, et le PAMC (barème classique) au-delà. Déjà au RSPM et au-dessus de 19 000 € cette année ? Tu y restes jusqu'au 31 décembre : choisis RSPM à la main.",
   },
   {
+    q: 'Comment se calculent les cotisations URSSAF d\'un médecin remplaçant ?',
+    a: "Au RSPM, l'Urssaf applique 13,5 % à tes rétrocessions brutes jusqu'à 19 000 €, 21,2 % sur la part au-dessus, plus l'invalidité-décès (158 € par an à 25 %, 631 € à 100 %) : tout se paie à l'Urssaf, part de la CARMF comprise. En PAMC, les cotisations se calculent pour l'essentiel sur ton bénéfice, diminué d'un abattement forfaitaire de 26 % (plafonné) depuis les revenus 2025 : l'Urssaf appelle la maladie, les allocations familiales et la CSG-CRDS, la CARMF la retraite de base, la complémentaire, l'ASV et l'invalidité-décès. Le simulateur fait le calcul avec tes chiffres.",
+  },
+  {
+    q: 'RSPM ou PAMC : lequel coûte le moins cher ?',
+    a: "Ça dépend de tes recettes et de tes charges : au RSPM, le taux s'applique à tes rétrocessions brutes, sans déduire tes charges ; en PAMC, les cotisations suivent ton bénéfice. Le simulateur calcule dans le régime que tu choisis (« Modifier », puis le régime social), et pour un remplaçant il montre aussi l'autre régime, avec l'écart en euros, quand les deux sont possibles.",
+  },
+  {
+    q: 'Le résultat est-il le même que sur le simulateur de l\'Urssaf ?',
+    a: "Au régime classique (PAMC), les cotisations sont calculées par l'API officielle de l'Urssaf, réforme de l'assiette des revenus 2025 comprise : pour un remplaçant, nos essais tombent sur le même montant que son moteur de calcul. L'écart le plus fréquent vient des deux premières années : la complémentaire de la CARMF n'est pas due (sauf si tu avais plus de 40 ans au début de ton activité libérale), et le simulateur de l'Urssaf n'en tient compte que si tu lui donnes ta date de début d'activité.",
+  },
+  {
     q: 'Compare-t-il le Micro-BNC et le Régime Réel ?',
     a: "Oui, le calcul est fait dans les deux régimes pour que tu puisses les comparer. En Micro-BNC, un abattement forfaitaire de 34 % remplace tes charges réelles ; au Régime Réel, ce sont tes dépenses professionnelles déductibles qui sont prises en compte.",
   },
@@ -141,6 +153,7 @@ const webAppSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   name: 'Simulateur Super-Net',
+  alternateName: 'Simulateur URSSAF et CARMF du médecin remplaçant',
   description,
   url: `${SITE_URL}${path}`,
   applicationCategory: 'FinanceApplication',
@@ -209,12 +222,12 @@ const fleche =
       <div class="wrap">
         <!-- Titre de la page (statique) -->
         <section class="band-head intro">
-          {/* « Super-Net » sur du jaune, comme partout dans la DA. Les <span class="num">
-               ne changent pas le texte : ils gardent le « : » sur la ligne du mot. */}
-          <h1 class="aff">Simulateur <span class="num"><span class="hl">Super-Net</span> :</span> ton revenu net de médecin</h1>
+          {/* Les mots de la recherche dans le titre (audit SEO du 15 décembre 2026, § 9.jq) ;
+               « Super-Net » reste dans le chapô, sur du jaune comme partout dans la DA. */}
+          <h1 class="aff">Simulateur URSSAF, CARMF et impôt du médecin remplaçant</h1>
 
           <p class="lead">
-            Renseigne ta situation en 2 min, découvre <strong>ce qu'il te reste vraiment</strong> après charges, cotisations et impôt, et laisse le simulateur te montrer <strong>le régime le plus rentable</strong> entre Micro-BNC et Réel, au RSPM comme en PAMC.
+            Renseigne ta situation en 2 min : le simulateur calcule tes cotisations URSSAF et CARMF, ton impôt, puis ton <span class="hl">Super-Net</span>, <strong>ce qu'il te reste vraiment</strong>. Il te montre aussi <strong>le régime le plus rentable</strong> entre Micro-BNC et Réel, au RSPM comme en PAMC.
           </p>
 
           <div class="gages">

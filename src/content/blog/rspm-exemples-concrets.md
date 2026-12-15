@@ -127,7 +127,7 @@ Tout passe par **medecins-remplacants.urssaf.fr**. Tu y crées ton espace, tu y 
 
 ## ⚖️ RSPM ou régime classique : l'écart en euros
 
-Mêmes hypothèses, mêmes honoraires, mais au **régime classique** (PAMC) : cotisations calculées avec le moteur du [simulateur Hippodoc](/simulateur), secteur 1, hors deux premières années d'activité. Le tableau compare les **cotisations** annuelles. L'impôt ne change pas, car le micro-BNC s'applique pareil dans les deux cas.
+Mêmes hypothèses, mêmes honoraires, mais au **régime classique** (PAMC) : cotisations calculées avec le moteur du [simulateur de cotisations URSSAF et CARMF](/simulateur), secteur 1, hors deux premières années d'activité. Le tableau compare les **cotisations** annuelles. L'impôt ne change pas, car le micro-BNC s'applique pareil dans les deux cas.
 
 | Honoraires | RSPM | Classique | Gain |
 |---|---|---|---|
