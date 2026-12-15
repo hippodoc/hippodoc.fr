@@ -19817,6 +19817,11 @@ doit être déculpabilisante et stylée, complète, à jour, pertinente, intuiti
   Pied de page non touché (à décider : il se mesure à sept largeurs).
 - Vérifié : build, `verify-site.mjs`, Chromium (390 et 1 440 px, sans défilement de côté, aucune erreur),
   WebKit, Lighthouse 100 / 100 / 100 / 100, CLS 0.
+- Audit SEO (même jour, avant la fusion) : « épuisement, burn-out » dans le chapô (requêtes du public) ;
+  « SOS Interne, de l'ISNI » (nom de l'ISNI) ; `mentions` du WebPage : chaque dispositif en `Organization`, avec
+  son numéro et son site ; liens entrants posés sur des mots déjà là, dans deux articles (`updatedDate` du
+  15 décembre 2026, blog-meta.json) : « une ligne dédiée » (syndrome-imposteur-5-astuces), « santé mentale »
+  (pieges-debut-carriere-remplacant).
 - À relire chaque trimestre : numéros et horaires (MOTS à relire sur son propre site, injoignable le jour du relevé).
 
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)

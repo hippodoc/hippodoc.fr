@@ -81,7 +81,7 @@ export const GROUPES: Groupe[] = [
     lignes: [
       {
         id: 'sos-internes',
-        nom: 'SOS Internes',
+        nom: 'SOS Interne, de l’ISNI',
         quoi: 'Des structures créées par des internes, en psychiatrie pour la plupart : écoute, orientation, soutien.',
         quand: 'Dans presque toutes les subdivisions.',
         pourQui: 'Les internes, de toutes les spécialités.',

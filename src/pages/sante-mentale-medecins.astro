@@ -43,6 +43,14 @@ const pageSchema = {
   reviewedBy: relecteur,
   audience: { '@type': 'Audience', audienceType: 'Médecins, médecins remplaçants et internes en médecine' },
   isPartOf: { '@id': `${SITE_URL}/#website` },
+  /* Les dispositifs de la page, avec leur numéro : ce que la page présente, pas un partenariat. */
+  mentions: GROUPES.flatMap((g) => g.lignes).map((l) => ({
+    '@type': 'Organization',
+    name: l.nom.replace(/’/g, "'"),
+    ...(l.numero ? { telephone: l.numero.affiche } : {}),
+    // Le site du dispositif seulement, pas la liste du ministère qui sert de source.
+    ...(l.lien.url.includes('sante.fr/') ? {} : { url: l.lien.url }),
+  })),
 };
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -93,7 +101,7 @@ const plus =
             <p class="sm-pastille">Numéros vérifiés le {verifie}, relus par <a href="/qui-sommes-nous#ryan-goburdhun">Dr Ryan Goburdhun</a>, médecin</p>
             <h1 class="aff">{fr('Santé mentale des médecins et des internes : à qui parler')}</h1>
             <p class="lead">
-              {fr('Fatigue qui ne passe plus, une garde difficile, un doute qui tourne en boucle, ou un coup dur sans nom : en parler n’est ni un échec, ni une faiblesse. Tu prends soin des autres toute la journée ; ces lignes sont là pour prendre soin de toi.')}
+              {fr('Épuisement, burn-out, une garde difficile, un doute qui tourne en boucle, ou un coup dur sans nom : en parler n’est ni un échec, ni une faiblesse. Tu prends soin des autres toute la journée ; ces lignes sont là pour prendre soin de toi.')}
             </p>
           </div>
 
