@@ -85,6 +85,11 @@ export const AIDES_INTERNES_LAST_UPDATED_ISO = '2026-12-14';
  *  `dateModified` du JSON-LD. Hors de `STATIC_LASTMOD` : la page ne se construit que si la garde de
  *  publication est ouverte (astro.config.mjs l'ajoute alors ; verify-site.mjs, bloc « cotations », le
  *  vérifie). Page écrite le 13 décembre 2026. */
+/** /sante-mentale-medecins (MIGRATION.md § 9.jk) : date du dernier relevé de TOUS les numéros et horaires
+ *  sur leurs sources (outils/sante-mentale/sources.md), affichée sur la page ; `lastmod` du sitemap et
+ *  `dateModified` du JSON-LD. Ne se relève qu'après avoir tout relu. */
+export const SANTE_MENTALE_LAST_UPDATED_ISO = '2026-12-15';
+
 export const COTATIONS_LAST_UPDATED_ISO = '2026-12-14';
 
 export const STATIC_LASTMOD: Record<string, string> = {
@@ -104,4 +109,5 @@ export const STATIC_LASTMOD: Record<string, string> = {
   '/simulateur': SIMULATEUR_LAST_UPDATED_ISO,
   '/outils': OUTILS_LAST_UPDATED_ISO,
   '/outils/aides-internes': AIDES_INTERNES_LAST_UPDATED_ISO,
+  '/sante-mentale-medecins': SANTE_MENTALE_LAST_UPDATED_ISO,
 };
