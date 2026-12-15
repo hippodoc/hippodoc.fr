@@ -11,6 +11,9 @@
  * ⚠️ Tailwind ne lit pas ce fichier (exclu du `content`).
  */
 
+/** Date de la vérification des formulations reprises ici (édition du guide du remplaçant), affichée sur la page. */
+export const PREMIER_REMPLA_VERIFIE_ISO = '2026-11-15';
+
 export type Statut = 'interne' | 'dj' | 'these';
 export type Regime = 'rspm' | 'pamc' | 'indecis';
 

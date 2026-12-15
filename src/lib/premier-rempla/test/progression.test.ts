@@ -1,7 +1,7 @@
 /** « Mon premier rempla » : `npm run test:premier-rempla`. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compte, lireCoches, reglesDuProfil, visibles } from '../progression.ts';
+import { compte, lireCoches, lireProfil, reglesDuProfil, visibles } from '../progression.ts';
 import { ETAPES } from '../../../data/premierRempla.ts';
 
 const ids = (l: { id: string }[]) => l.map((e) => e.id);
@@ -66,4 +66,11 @@ test('les règles du profil masquent les étapes hors profil', () => {
   assert.match(css, /data-statuts~="these"/);
   assert.match(css, /#pr-rspm:checked/);
   assert.match(css, /data-regimes~="rspm"/);
+});
+
+test('profil gardé : seules des valeurs connues, sinon le défaut', () => {
+  assert.deepEqual(lireProfil(null), { statut: 'interne', regime: 'indecis' });
+  assert.deepEqual(lireProfil('{'), { statut: 'interne', regime: 'indecis' });
+  assert.deepEqual(lireProfil('{"statut":"these","regime":"pamc"}'), { statut: 'these', regime: 'pamc' });
+  assert.deepEqual(lireProfil('{"statut":"chef","regime":"rspm"}'), { statut: 'interne', regime: 'rspm' });
 });

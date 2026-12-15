@@ -27,6 +27,23 @@ export function lireCoches(brut: string | null, ids: string[]): Set<string> {
   }
 }
 
+/** La clé du profil gardé : `{ statut, regime }`. */
+export const CLE_PROFIL = 'hippodoc-premier-rempla-profil';
+
+/** Le profil gardé. Une valeur inconnue reprend le défaut (interne, régime pas encore choisi). */
+export function lireProfil(brut: string | null): { statut: Statut; regime: Regime } {
+  const p = { statut: 'interne' as Statut, regime: 'indecis' as Regime };
+  if (!brut) return p;
+  try {
+    const v = JSON.parse(brut) as { statut?: unknown; regime?: unknown };
+    if (v && ['interne', 'dj', 'these'].includes(v.statut as string)) p.statut = v.statut as Statut;
+    if (v && ['rspm', 'pamc', 'indecis'].includes(v.regime as string)) p.regime = v.regime as Regime;
+  } catch {
+    /* illisible : le défaut */
+  }
+  return p;
+}
+
 export function compte(coches: Set<string>, etapes: { id: string }[]): { faites: number; total: number } {
   return { faites: etapes.filter((e) => coches.has(e.id)).length, total: etapes.length };
 }

@@ -103,6 +103,7 @@ export const PARTAGE_PAGES: Record<string, PartagePage> = {
   // réglée comme pour la 2042-C-PRO).
   '/outils': { libelle: 'Outils gratuits', titre: 'Tes outils de médecin, gratuits et au même endroit', fond: 'ciel', pose: 'f-par-ici', hauteur: 0.66, ...EN_PIED },
   // Les aides de l'interne : sa liste à cocher, sur le sable des explications.
+  '/outils/premier-remplacement': { libelle: 'Outils gratuits', titre: 'Mon premier rempla\u00a0: tes démarches, dans l’ordre', fond: 'sable', pose: 'f-checklist' },
   '/sante-mentale-medecins': { libelle: 'Santé mentale', titre: 'Santé mentale des médecins et des internes\u00a0: à qui parler', fond: 'ciel', pose: 'salut' },
   '/outils/aides-internes': { libelle: 'Outils gratuits', titre: 'Aides, primes et salaire de l’interne\u00a0: à quoi as-tu droit\u00a0?', fond: 'sable', pose: 'checklist' },
   /* Les cotations (plan 2, tâche 6) : seulement quand leurs pages sont publiées (garde de publication,

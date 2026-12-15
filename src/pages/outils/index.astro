@@ -68,8 +68,8 @@ const faq: { question: string; lien?: { href: string; ph: string; texte: string 
     question: 'D’où viennent les chiffres\u00a0?',
     suite:
       cotationsEnLigne
-        ? 'Des sources officielles\u00a0: URSSAF, CARMF, Assurance Maladie, impots.gouv.fr, BOFiP, Légifrance et les conseils de l’Ordre. Le simulateur, le guide des déclarations, les cotations, les fiches de licence, les aides de l’interne et le guide du remplaçant disent quand ils ont été vérifiés pour la dernière fois.'
-        : 'Des sources officielles\u00a0: URSSAF, CARMF, impots.gouv.fr, BOFiP, Légifrance et les conseils de l’Ordre. Le simulateur, le guide des déclarations, les fiches de licence, les aides de l’interne et le guide du remplaçant disent quand ils ont été vérifiés pour la dernière fois.',
+        ? 'Des sources officielles\u00a0: URSSAF, CARMF, Assurance Maladie, impots.gouv.fr, BOFiP, Légifrance et les conseils de l’Ordre. Le simulateur, le guide des déclarations, les cotations, les fiches de licence, les aides de l’interne, la liste du premier rempla et le guide du remplaçant disent quand ils ont été vérifiés pour la dernière fois.'
+        : 'Des sources officielles\u00a0: URSSAF, CARMF, impots.gouv.fr, BOFiP, Légifrance et les conseils de l’Ordre. Le simulateur, le guide des déclarations, les fiches de licence, les aides de l’interne, la liste du premier rempla et le guide du remplaçant disent quand ils ont été vérifiés pour la dernière fois.',
   },
   {
     question: 'Qui fait ces outils\u00a0?',
@@ -134,6 +134,8 @@ const ICONES: Record<string, string> = {
   // Une feuille de soins : un ticket à bord dentelé, ses lignes.
   cotations: trace('<path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8h6M9 12h6M9 16h3"/>'),
   // Une pièce, le signe euro.
+  // Une liste cochée.
+  'premier-remplacement': trace('<rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="m8 9 1.5 1.5L12 8"/><path d="M14 9.5h2.5"/><path d="m8 14.5 1.5 1.5L12 13.5"/><path d="M14 15h2.5"/>'),
   'aides-internes': trace('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.6a4.5 4.5 0 1 0 0 6.8"/><path d="M7 10.8h6M7 13.4h6"/>'),
 };
 for (const o of OUTILS_EN_LIGNE) if (!ICONES[o.id]) throw new Error(`/outils : l'outil « ${o.id} » n'a pas d'icône`);
