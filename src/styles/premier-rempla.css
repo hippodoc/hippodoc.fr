@@ -74,7 +74,7 @@
 .pr-fait input:focus-visible + .pr-fait-case { outline: 3px solid var(--brand); outline-offset: 2px; }
 .pr-fait:hover .pr-fait-case { border-color: var(--brand); }
 .pr-etape:has(.pr-fait input:checked) .pr-titre { text-decoration: line-through; text-decoration-color: var(--ok); text-decoration-thickness: 2px; }
-.pr-etape:has(.pr-fait input:checked) > :not(.pr-etape-haut) { opacity: 0.6; }
+.pr-etape:has(.pr-fait input:checked) :is(.pr-texte, .pr-piege) { color: var(--ink-2); }
 .pr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
 /* La licence de ta fac (îlot). */
@@ -120,6 +120,10 @@
   .pr-profil { grid-template-columns: auto auto; justify-content: start; gap: 18px 40px; max-width: 60rem; }
   .pr-deux { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 28px 56px; align-items: start; }
   .pr-deux > .band-head { position: sticky; top: 104px; }
+}
+/* Sans script, ni compte ni fac : rien ne s'y garderait. */
+@media (scripting: none) {
+  .pr-prog, .pr-fac { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pr-pills span, .pr-prog-barre span, .pr-etape { transition: none; }

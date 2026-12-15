@@ -1,6 +1,6 @@
 ---
 /**
- * /outils/premier-remplacement — « Mon premier rempla » (MIGRATION.md § 9.jl ; conception :
+ * /outils/premier-remplacement — « Mon premier rempla » (MIGRATION.md § 9.jm ; conception :
  * docs/superpowers/specs/2026-12-15-premier-remplacement-design.md). Les démarches du premier remplacement,
  * dans l'ordre, selon le profil (radios, règles `reglesDuProfil` dans <head>, sans script), à cocher. Deux
  * îlots : la progression (cases gardées sur l'appareil) et la licence de ta fac.
@@ -96,8 +96,8 @@ const plus =
           </p>
         </div>
 
-        <div class="pr-profil ph-no-capture">
-          <fieldset class="pr-choix">
+        <div class="pr-profil">
+          <fieldset class="pr-choix ph-no-capture">
             <legend>Tu es</legend>
             <div class="pr-pills">
               <label><input type="radio" name="statut" id="pr-interne" value="interne" checked /><span>Interne</span></label>
@@ -105,7 +105,7 @@ const plus =
               <label><input type="radio" name="statut" id="pr-these" value="these" /><span>Thésé</span></label>
             </div>
           </fieldset>
-          <fieldset class="pr-choix">
+          <fieldset class="pr-choix ph-no-capture">
             <legend>Ton régime social</legend>
             <div class="pr-pills">
               <label><input type="radio" name="regime" id="pr-rspm" value="rspm" /><span>RSPM</span></label>
@@ -127,15 +127,15 @@ const plus =
           <p class="lead">{fr('Dans cet ordre. Presque tout se fait en ligne.')}</p>
           <Progression client:idle />
         </div>
-        <ol class="pr-liste ph-no-capture" role="list">
+        <ol class="pr-liste" role="list">
           {avant.map((e) => (
             <li class="pr-etape" id={e.id} data-etape={e.id} data-statuts={e.statuts.join(' ')} data-regimes={e.regimes?.join(' ')}>
               <div class="pr-etape-haut">
                 <div class="pr-etape-t">
                   <p class="pr-quand">{fr(e.quand)}</p>
-                  <h3 class="pr-titre" id={`t-${e.id}`}>{fr(e.titre)}</h3>
+                  <h3 class="pr-titre">{fr(e.titre)}</h3>
                 </div>
-                <label class="pr-fait" for={`c-${e.id}`}>
+                <label class="pr-fait ph-no-capture" for={`c-${e.id}`}>
                   <input type="checkbox" id={`c-${e.id}`} data-case={e.id} />
                   <span class="pr-fait-case" aria-hidden="true"></span>
                   <span class="pr-fait-t"><span class="pr-sr">{fr(e.titre)} : </span>fait</span>

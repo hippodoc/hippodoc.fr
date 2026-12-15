@@ -44,6 +44,12 @@ export function lireProfil(brut: string | null): { statut: Statut; regime: Regim
   return p;
 }
 
+/** Le plus grand nombre de démarches qu'un profil voit (un régime choisi) : la preuve de /outils. */
+export function plusGrandProfil<E extends EtapeDuProfil>(etapes: E[]): number {
+  const statuts: Statut[] = ['interne', 'dj', 'these'];
+  return Math.max(...statuts.flatMap((s) => (['rspm', 'pamc'] as const).map((r) => visibles(etapes, s, r).length)));
+}
+
 export function compte(coches: Set<string>, etapes: { id: string }[]): { faites: number; total: number } {
   return { faites: etapes.filter((e) => coches.has(e.id)).length, total: etapes.length };
 }

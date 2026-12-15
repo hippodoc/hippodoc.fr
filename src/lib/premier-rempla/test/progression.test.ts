@@ -1,7 +1,7 @@
 /** « Mon premier rempla » : `npm run test:premier-rempla`. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compte, lireCoches, lireProfil, reglesDuProfil, visibles } from '../progression.ts';
+import { compte, lireCoches, lireProfil, plusGrandProfil, reglesDuProfil, visibles } from '../progression.ts';
 import { ETAPES } from '../../../data/premierRempla.ts';
 
 const ids = (l: { id: string }[]) => l.map((e) => e.id);
@@ -73,4 +73,26 @@ test('profil gardé : seules des valeurs connues, sinon le défaut', () => {
   assert.deepEqual(lireProfil('{'), { statut: 'interne', regime: 'indecis' });
   assert.deepEqual(lireProfil('{"statut":"these","regime":"pamc"}'), { statut: 'these', regime: 'pamc' });
   assert.deepEqual(lireProfil('{"statut":"chef","regime":"rspm"}'), { statut: 'interne', regime: 'rspm' });
+});
+
+test('revue : la dispense CARMF dit ses trois conditions', () => {
+  const p = ETAPES.find((e) => e.id === 'carmf-pamc')!.piege!;
+  assert.match(p, /que des remplacements/);
+  assert.match(p, /CFE/);
+  assert.match(p, /15 000/);
+});
+
+test('revue : la déclaration initiale de CFE et la note de rétrocession sont dans la liste', () => {
+  const cfe = ETAPES.find((e) => e.id === 'cfe');
+  assert.ok(cfe && /1447-C-SD/.test(cfe.texte) && /31 décembre/.test(cfe.quand + cfe.texte));
+  const note = ETAPES.find((e) => e.id === 'note-retrocession');
+  assert.ok(note && note.moment === 'chaque' && /261, 4, 1°/.test(note.texte));
+  assert.match(ETAPES.find((e) => e.id === 'urssaf-pamc')!.texte, /« remplaçant »/);
+});
+
+test('revue : le plus grand nombre de démarches d’un profil (preuve de /outils)', () => {
+  const avantes = ETAPES.filter((e) => e.moment === 'avant');
+  const max = Math.max(...(['interne', 'dj', 'these'] as const).flatMap((s) => (['rspm', 'pamc'] as const).map((r) => visibles(avantes, s, r).length)));
+  assert.equal(plusGrandProfil(avantes), max);
+  assert.ok(plusGrandProfil(avantes) < avantes.length);
 });

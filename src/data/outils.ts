@@ -24,6 +24,7 @@
 import { CONSEILS_LICENCE, dateLongue } from '@/lib/licence-conseils';
 import { GUIDE_REMPLACANT } from '@/lib/guide-remplacant';
 import { ETAPES, PREMIER_REMPLA_VERIFIE_ISO } from '@/data/premierRempla';
+import { plusGrandProfil } from '@/lib/premier-rempla/progression';
 import { OUTILS_LAST_UPDATED_ISO, SIMULATEUR_LAST_UPDATED_ISO } from '@/lib/pages-lastmod';
 import { caseopedia, questionsFAQ } from '@/data/boussoleData';
 import { CALCULETTE_EXAMPLES } from '@/components/calculette/calculetteExamples';
@@ -181,7 +182,7 @@ export const OUTILS: Outil[] = [
     profils: ['interne', 'remplacant'],
     requete: 'checklist premier remplacement médecin',
     articlesVoisins: ['checklist-administrative-medecin-remplacant', 'checklist-ultime-medecin-remplacant'],
-    preuve: `${ETAPES.filter((e) => e.moment === 'avant').length} démarches · vérifiées le ${dateLongue(PREMIER_REMPLA_VERIFIE_ISO)}`,
+    preuve: `Jusqu’à ${plusGrandProfil(ETAPES.filter((e) => e.moment === 'avant'))} démarches · vérifiées le ${dateLongue(PREMIER_REMPLA_VERIFIE_ISO)}`,
   },
   {
     id: 'contrat',

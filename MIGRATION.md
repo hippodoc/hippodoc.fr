@@ -19894,7 +19894,7 @@ seulement les 7 pages des cotations, les 4 articles, `llms.txt`, `sitemap-0.xml`
 et la feuille des cotations (`lien.*.css`) ; la feuille commune garde son nom. Lighthouse local (téléphone) : moyeu
 99 / 100 / 100 / 100, ECG 100 / 100 / 100 / 100. Titres ≤ 53 signes, descriptions ≤ 154.
 
-### 9.jl Nouvel outil : « Mon premier rempla » (15 décembre 2026)
+### 9.jm Nouvel outil : « Mon premier rempla » (15 décembre 2026)
 
 Demande du propriétaire : « Go pour mon premier rempla […] construis-la dans notre style parfait, stylé, épuré,
 complet, à jour, pertinent et SEO senior friendly ». Conception :
@@ -19910,7 +19910,8 @@ complet, à jour, pertinent et SEO senior friendly ». Conception :
 - Profil sans script (radios, `reglesDuProfil` dans <head>) : interne, docteur junior ou thésé ; RSPM, PAMC ou pas
   encore choisi. Dix démarches au plus, dans l'ordre (licence ou inscription au tableau, tableau spécial des
   docteurs juniors, RCP, CPAM, carte et e-CPS, contrat, URSSAF selon le régime, CARMF selon le régime, compte et
-  espace professionnel), puis « à chaque rempla » et « chaque année ». Chaque phrase reprend une formulation
+  espace professionnel, déclaration initiale de CFE), puis « à chaque rempla » (CPAM, note de rétrocession, taux) et
+  « chaque année ». Chaque phrase reprend une formulation
   retenue de `outils/guide-remplacant/verification/` (date affichée : celle de cette vérification, 15 novembre
   2026). Textes de liaison nouveaux (chapô, intertitres, « Le piège ») : à relire par le propriétaire.
 - Îlots : `Progression.tsx` (`client:idle` : il rend le profil gardé, en haut de page ; cases et profil dans
@@ -19921,7 +19922,15 @@ complet, à jour, pertinent et SEO senior friendly ». Conception :
 - `/outils` : la question « D'où viennent les chiffres ? » nomme la liste ; `OUTILS_LAST_UPDATED_ISO` au
   15 décembre 2026 ; `llms.txt`, image de partage (sable, `f-checklist`), sitemap (`PREMIER_REMPLA_LAST_UPDATED_ISO`).
   En-tête et pied non touchés (la liste du menu est pleine ; à décider).
-- Vérifié : essais (9), build, `verify-site.mjs`, feuille commune inchangée, Chromium 390 et 1 440 px (profil,
+- Revue indépendante (fin de plan), corrigé : `ph-no-capture` sur les seuls contrôles (profil, cases, fac), plus
+  sur toute la liste (les liens des démarches n'étaient plus mesurés) ; dispense de la CARMF avec ses trois
+  conditions (carmf.md, 6) ; déclaration initiale de CFE et note de rétrocession ajoutées (impots.md, 8a, 8b, 11) ;
+  case « remplaçant » du guichet (urssaf.md, 7b) ; choix de l'invalidité-décès « à ta première déclaration »
+  (urssaf.md, 3b) ; preuve de /outils « Jusqu'à N démarches » (le plus grand profil) ; démarche faite grisée par
+  la couleur, plus par l'opacité (contraste des liens) ; sans script, ni compte ni fac. Laissés : décalage à
+  l'arrivée d'un visiteur qui revient (profil et fac gardés), annonce du compte à l'hydratation, « six démarches »
+  de l'article (ses mots).
+- Vérifié : essais (12), build, `verify-site.mjs`, feuille commune inchangée, Chromium 390 et 1 440 px (profil,
   cases gardées, fac, stockage corrompu), WebKit, Lighthouse 100 / 100 / 100 / 100, CLS 0.
 
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)

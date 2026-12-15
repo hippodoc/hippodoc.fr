@@ -1,5 +1,5 @@
 /**
- * « Mon premier rempla » (/outils/premier-remplacement ; MIGRATION.md § 9.jl ; conception :
+ * « Mon premier rempla » (/outils/premier-remplacement ; MIGRATION.md § 9.jm ; conception :
  * docs/superpowers/specs/2026-12-15-premier-remplacement-design.md).
  *
  * Chaque phrase reprend une « formulation retenue » des fichiers de vérification du guide du remplaçant
@@ -123,7 +123,7 @@ export const ETAPES: Etape[] = [
     texte:
       'Tu t’inscris et tu déclares sur urssaf.fr, rubrique du service simplifié pour les médecins. Cette inscription vaut déclaration de début d’activité : pas de guichet.',
     piege:
-      'À ton premier paiement de l’année, tu choisis ta couverture invalidité-décès : 158 € (25 %) ou 631 € (100 %) en 2026.',
+      'À ta première déclaration de l’année, tu choisis ta couverture invalidité-décès : 158 € (couverture à 25 %) ou 631 € (couverture complète) en 2026.',
     lien: { texte: 'urssaf.fr', url: 'https://www.urssaf.fr/' },
     statuts: TOUS,
     regimes: ['rspm'],
@@ -133,7 +133,7 @@ export const ETAPES: Etape[] = [
     id: 'urssaf-pamc',
     titre: 'L’Urssaf : ton début d’activité (PAMC)',
     quand: 'Dans les 8 jours qui suivent ton début',
-    texte: 'Déclare ton début d’activité sur formalites.entreprises.gouv.fr, le guichet des formalités des entreprises.',
+    texte: 'Déclare ton début d’activité sur formalites.entreprises.gouv.fr, le guichet des formalités des entreprises. Coche la case « remplaçant » : tu ne paieras pas la contribution aux URPS.',
     lien: { texte: 'formalites.entreprises.gouv.fr', url: 'https://formalites.entreprises.gouv.fr/' },
     statuts: TOUS,
     regimes: ['pamc'],
@@ -141,7 +141,7 @@ export const ETAPES: Etape[] = [
   },
   {
     id: 'carmf-rspm',
-    titre: 'La CARMF : rien à faire',
+    titre: 'La CARMF : une affiliation automatique',
     quand: 'À ton premier paiement',
     texte:
       'Au RSPM, toutes les cotisations, CARMF comprise, se paient à l’Urssaf, et ton affiliation à la CARMF est automatique : elle est prononcée au premier jour du trimestre de ton premier paiement. La CARMF peut te demander de confirmer ton adhésion.',
@@ -156,7 +156,7 @@ export const ETAPES: Etape[] = [
     texte:
       'Fais ta déclaration en vue de l’affiliation : ton affiliation est prononcée au premier jour du trimestre civil qui suit ton début. Étudiant qui remplace, le visa du conseil de l’Ordre ne t’est pas demandé.',
     piege:
-      'Sous 15 000 € de revenu net, tu peux demander une dispense d’affiliation : elle n’est pas automatique, et sans affiliation, tu n’as ni couverture invalidité-décès ni trimestres.',
+      'Tu ne fais que des remplacements, tu ne paies pas de CFE et ton revenu net de l’année restera sous 15 000 € ? Tu peux demander à ne pas être affilié (case à cocher sur la déclaration d’affiliation). Ce n’est jamais automatique, et ces périodes ne comptent alors pas pour ta retraite, sans couverture invalidité-décès.',
     lien: { texte: 'Le formulaire d’affiliation (CARMF)', url: 'https://carmf.fr/doc/formulaires/cotisants/formulaire-affiliation.pdf' },
     statuts: TOUS,
     regimes: ['pamc'],
@@ -173,6 +173,15 @@ export const ETAPES: Etape[] = [
     moment: 'avant',
   },
   {
+    id: 'cfe',
+    titre: 'Ta déclaration initiale de CFE',
+    quand: 'Au plus tard le 31 décembre de ta première année',
+    texte:
+      'Dépose ta déclaration initiale de CFE (formulaire 1447-C-SD), sur papier à ton SIE, au plus tard le 31 décembre de l’année où tu commences. Pas de CFE l’année où tu commences ; l’année suivante, ta base est divisée par deux.',
+    statuts: TOUS,
+    moment: 'avant',
+  },
+  {
     id: 'signaler-cpam',
     titre: 'Signale-le à la CPAM',
     quand: '',
@@ -181,8 +190,17 @@ export const ETAPES: Etape[] = [
     moment: 'chaque',
   },
   {
+    id: 'note-retrocession',
+    titre: 'Ta note de rétrocession',
+    quand: '',
+    texte:
+      'Le code des impôts ne t’oblige pas à faire une facture pour tes rétrocessions, parce que ce sont des soins exonérés de TVA. Fais quand même une note de rétrocession à chaque remplacement : c’est la preuve de tes recettes en cas de contrôle. Mets-y : la date, un numéro qui se suit, ton nom suivi de « EI », ton adresse et ton SIREN, le nom et l’adresse du médecin remplacé, la période du remplacement, le montant, la date de paiement, et « Exonération de TVA, article 261, 4, 1° du CGI ».',
+    statuts: TOUS,
+    moment: 'chaque',
+  },
+  {
     id: 'retrocession',
-    titre: 'Ta rétrocession',
+    titre: 'Ton taux de rétrocession',
     quand: '',
     texte:
       'Aucun texte ne la fixe : c’est une négociation, en rapport avec les charges du cabinet. En médecine générale, l’usage tourne autour de 70 à 80 %. Le forfait d’astreinte revient à celui qui assure la garde. Écris-le dans ton contrat.',

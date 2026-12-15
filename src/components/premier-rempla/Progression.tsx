@@ -1,5 +1,5 @@
 /**
- * « Mon premier rempla » : la progression (MIGRATION.md § 9.jl). Îlot `client:visible`.
+ * « Mon premier rempla » : la progression (MIGRATION.md § 9.jm). Îlot `client:visible`.
  *
  * Les cases et le profil sont dans la page, rendus sans script (`.pr-liste`, `.pr-profil`). L'îlot relit les
  * cases gardées sur l'appareil (`localStorage`, clé `CLE`), les recoche, enregistre chaque changement, et dit

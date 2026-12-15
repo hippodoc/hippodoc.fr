@@ -39,7 +39,7 @@ brut, JSON-LD parsable. Le lancer avant tout commit qui touche aux pages.
   § 9.t), le script inline de tête de `BaseLayout.astro` (jetons de connexion Supabase
   renvoyés vers l'app — MIGRATION.md § 9.ea ; à garder en premier dans `<head>`), l'îlot
   des cotations (sans la base : il demande chaque calcul à la fonction `/api/cotations/coter`,
-  § 9.iy), les îlots des aides de l'interne (`DemandesAides.tsx`, § 9.jb ; `TotalAides.tsx`, § 9.jd), ceux de « Mon premier rempla » (`Progression.tsx`, `MaFac.tsx`, § 9.jl), le script inline du moyeu `/outils/cotations` (après l'îlot : pose `data-lien`
+  § 9.iy), les îlots des aides de l'interne (`DemandesAides.tsx`, § 9.jb ; `TotalAides.tsx`, § 9.jd), ceux de « Mon premier rempla » (`Progression.tsx`, `MaFac.tsx`, § 9.jm), le script inline du moyeu `/outils/cotations` (après l'îlot : pose `data-lien`
   sur `#co-hote` quand le lien reçu porte une réponse, retiré par l'îlot au premier calcul, ou
   après 8 s — MIGRATION.md § 9.iv, § 9.iy) et
   le script inline de tête des pages des cotations (`SCRIPT_DU_LIEN`, créneau « head », après celui
@@ -647,7 +647,7 @@ cité mot pour mot dans `outils/aides-internes/sources.md` ; le tableur du syndi
 de départ n'est jamais recopié. `AIDES_INTERNES_LAST_UPDATED_ISO` ne se relève qu'après avoir relu
 les textes (gardes, émoluments, APL, prime d'activité : chaque revalorisation et chaque rentrée).
 
-## Mon premier rempla (§ 9.jl)
+## Mon premier rempla (§ 9.jm)
 
 `/outils/premier-remplacement` : les démarches du premier remplacement selon le profil (radios, sans script ;
 `reglesDuProfil`), à cocher. Textes `src/data/premierRempla.ts`, chacun repris d'une formulation retenue de
