@@ -20565,3 +20565,11 @@ la méthode du régime classique (API officielle de l'Urssaf). Les montants sont
 autre activité libérale. Ce que tu paies à l'Urssaf pour l'année, part de la CARMF comprise, selon la
 couverture d'invalidité-décès que tu choisis. »), le tableau et la note, tels qu'à l'écran. À relire chaque
 année avec les taux et les montants de l'invalidité-décès (§ 9.gp).
+
+**Retouche du même jour** (le propriétaire : « tu ne l'as même pas centré […] ce n'est pas joli ») : la
+section reprend la forme des six repères. Tête centrée (`.reperes-tete`), titre raccourci « Tes cotisations
+au RSPM en 2026 », chapô « Ce que tu paies à l'Urssaf pour l'année, part de la CARMF comprise, selon tes
+rétrocessions et ta couverture d'invalidité-décès. » ; le tableau dans une fiche de papier centrée (40rem,
+rayon 26 px, `--clay`), en-tête de groupe « Invalidité-décès à », puis « 25 % » et « 100 % » ; les deux notes
+centrées sous la fiche, au style de la ligne des sources. La phrase « Le RSPM est une option des remplaçants
+et des régulateurs sans autre activité libérale. » passe du chapô à la seconde note.
