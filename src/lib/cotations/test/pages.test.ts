@@ -21,8 +21,13 @@ const MOTEUR = JSON.parse(readFileSync(join(RACINE, 'src/data/cotations/moteur.j
 const RELEVES = JSON.parse(readFileSync(join(RACINE, 'src/data/cotations/releves.json'), 'utf8'));
 const LUNDI = '2026-12-14';
 
-test('les six pages : chaque texte cite un relevé qui existe, chaque exemple est une cotation, à plusieurs dates', () => {
-  assert.deepEqual(PAGES_ACTES.map((p) => p.slug), ['ecg', 'consultation-longue', 'frottis', 'visite-longue', 'dossier-mdph', 'visite-a-domicile']);
+test('les treize pages : chaque texte cite un relevé qui existe, chaque exemple est une cotation, à plusieurs dates', () => {
+  assert.deepEqual(PAGES_ACTES.map((p) => p.slug), [
+    'ecg', 'consultation-longue', 'frottis', 'visite-longue', 'dossier-mdph', 'visite-a-domicile',
+    // La deuxième vague (§ 9.jm).
+    'sortie-hospitalisation', 'inscription-medecin-traitant', 'examens-obligatoires-enfant', 'personne-agee',
+    'sante-sexuelle-jeunes', 'soins-non-programmes', 'teleconsultation',
+  ]);
   // Un lundi, un samedi, un dimanche férié : le jour n'est pas lu de la date par le moteur, l'exemple reste le même.
   for (const date of [LUNDI, '2026-12-19', '2026-12-25', '2027-03-01']) assert.deepEqual(refusDesPages(MOTEUR, RELEVES, PAGES_ACTES, date), [], date);
 });
@@ -65,6 +70,9 @@ test('refusDesPages : une réponse mal écrite, un exemple qui ne cote pas, un �
   r({ phrase: { codes: ['DEQP003', 'XX'], cumul: { texte: 'x', releves: ['ameli-ngap-p-15-art-11-a'] } } }, /XX, qui n'est pas un code de la page/);
   // Les codes changent de secteur : la MOP (secteur 1 seulement) pour un patient sans médecin traitant de 81 ans.
   r({ associations: [{ libelle: 'a', reponses: { actes: ['ecg'], age: '81-plus', relation: 'sans-mt' } }, { libelle: 'b', reponses: {} }] }, /diffèrent entre les deux secteurs/);
+  // Déclarés (`s2Autre`, § 9.jm) : la page les écrit, ils passent ; un drapeau qui ne sert à rien est refusé.
+  assert.deepEqual(refus({ associations: [{ libelle: 'a', reponses: { actes: ['ecg'], age: '81-plus', relation: 'sans-mt' }, s2Autre: true }, { libelle: 'b', reponses: {} }] }), []);
+  r({ associations: [{ libelle: 'a', reponses: { actes: ['ecg'] }, s2Autre: true }, { libelle: 'b', reponses: {} }] }, /s2Autre, alors que les deux secteurs ont les mêmes codes/);
 });
 
 test('les textes : aucun mot interdit, aucun montant écrit à la main, typographie', () => {

@@ -27,7 +27,11 @@ import type { Base, Iso, Reponses, Resultat } from './types.ts';
 /** Un texte de la page et les relevés qui le disent (au moins un). */
 export interface Bloc { texte: string; releves: string[] }
 
-export type SlugActe = 'ecg' | 'consultation-longue' | 'frottis' | 'visite-longue' | 'dossier-mdph' | 'visite-a-domicile';
+export type SlugActe =
+  | 'ecg' | 'consultation-longue' | 'frottis' | 'visite-longue' | 'dossier-mdph' | 'visite-a-domicile'
+  // La deuxième vague (audit SEO, phase B, MIGRATION.md § 9.jm).
+  | 'sortie-hospitalisation' | 'inscription-medecin-traitant' | 'examens-obligatoires-enfant' | 'personne-agee'
+  | 'sante-sexuelle-jeunes' | 'soins-non-programmes' | 'teleconsultation';
 
 export interface PageActe {
   slug: SlugActe;
@@ -46,10 +50,19 @@ export interface PageActe {
   texteLe: Iso;
   /** La situation de la phrase-réponse (sans date ni secteur : la page les pose). */
   reponse: Reponses;
-  /** La phrase-réponse : les codes dont elle donne le tarif, et ce qu'elle dit du cumul. */
-  phrase: { codes: string[]; cumul: Bloc };
-  /** Le petit tableau des associations, calculé par le moteur. `sans` : les codes « non notés » à montrer. */
-  associations: { libelle: string; reponses: Reponses; sans?: string[] }[];
+  /**
+   * La phrase-réponse : les codes dont elle donne le tarif, et ce qu'elle dit du cumul. `s2Autre` : voir
+   * les associations.
+   */
+  phrase: { codes: string[]; cumul: Bloc; s2Autre?: true };
+  /**
+   * Le petit tableau des associations, calculé par le moteur. `sans` : les codes « non notés » à montrer.
+   * `s2Autre` (§ 9.jm) : le secteur 2 sans OPTAM n'a pas les mêmes codes (la MOP, la MSH, la MIC ne s'y
+   * facturent pas, NGAP p. 48 et p. 51) ; la page l'écrit (la ligne du secteur 2 à part) et `sans` ne se
+   * vérifie qu'en secteur 1. Sans ce drapeau, des codes qui changent de secteur arrêtent la construction ;
+   * avec lui, des codes et des « non notés » identiques aussi (le drapeau ne sert à rien).
+   */
+  associations: { libelle: string; reponses: Reponses; sans?: string[]; s2Autre?: true }[];
   conditions: Bloc[];
   pieges: Bloc[];
   /** Ce qu'on saisit et ce que la caisse peut demander. */
@@ -171,12 +184,12 @@ export function refusDesPages(base: BaseMoteur, releves: Record<string, unknown>
     for (const v of p.voisines) if (!slugs.has(v) || v === p.slug) refus.push(`${de} voisine ${v} inconnue`);
     if (p.associations.length < 2) refus.push(`${de} moins de deux associations`);
 
-    const situations: [string, Reponses, string[]][] = [
-      ['la phrase', p.reponse, []],
-      ...p.associations.map((a): [string, Reponses, string[]] => [`l'association « ${a.libelle} »`, a.reponses, a.sans ?? []]),
-      ['le pré-remplissage', p.preRempli, []],
+    const situations: [string, Reponses, string[], boolean][] = [
+      ['la phrase', p.reponse, [], p.phrase.s2Autre === true],
+      ...p.associations.map((a): [string, Reponses, string[], boolean] => [`l'association « ${a.libelle} »`, a.reponses, a.sans ?? [], a.s2Autre === true]),
+      ['le pré-remplissage', p.preRempli, [], false],
     ];
-    for (const [nom, reponses, sans] of situations) {
+    for (const [nom, reponses, sans, s2Autre] of situations) {
       for (const [id, v] of Object.entries(reponses)) {
         const q = base.questions.find((x) => x.id === id);
         if (!q || id === Q_DATE_ACTE || id === Q_SECTEUR) refus.push(`${de} ${nom} : « ${id} » n'est pas une réponse que la page peut poser`);
@@ -187,9 +200,12 @@ export function refusDesPages(base: BaseMoteur, releves: Record<string, unknown>
       for (const [i, r] of parSecteur.entries()) {
         const complets = cotations(r);
         if (complets.length === 0 || complets.some((c) => c.statut !== 'ok')) refus.push(`${de} ${nom} ne rend pas une cotation en ${SECTEURS[i]} (statut ${r.statut})`);
+        if (s2Autre && SECTEURS[i] === 's2') continue;
         for (const c of sans) if (!r.nePasAjouter.some((n) => n.code === c)) refus.push(`${de} ${nom} : ${c} annoncé « non noté », absent de « Ne pas ajouter » en ${SECTEURS[i]}`);
       }
-      if (forme(parSecteur[0]) !== forme(parSecteur[1])) refus.push(`${de} ${nom} : les codes diffèrent entre les deux secteurs`);
+      const formesEgales = forme(parSecteur[0]) === forme(parSecteur[1]);
+      if (!s2Autre && !formesEgales) refus.push(`${de} ${nom} : les codes diffèrent entre les deux secteurs`);
+      if (s2Autre && formesEgales && sans.every((c) => parSecteur[1].nePasAjouter.some((n) => n.code === c))) refus.push(`${de} ${nom} : s2Autre, alors que les deux secteurs ont les mêmes codes`);
       if (nom === 'la phrase') {
         if (parSecteur.some((r) => r.statut !== 'ok')) refus.push(`${de} la phrase doit rendre une seule cotation`);
         for (const c of p.phrase.codes) if (montantDe(parSecteur[0], c) === undefined) refus.push(`${de} la phrase donne le tarif de ${c}, qui n'est pas sur sa ligne`);
