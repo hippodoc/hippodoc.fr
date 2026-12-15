@@ -20548,3 +20548,20 @@ remplaçant dans le titre ; un `<h1>` sur « Super-Net », que personne ne tape)
 l'audit : un tableau des cotisations par niveau de recettes calculé au build, des pages d'entrée par
 intention (simulateur RSPM, RSPM ou PAMC, micro-BNC ou réel), une section « Méthode et sources », des liens
 des syndicats partenaires ; mesurer l'effet sur la Search Console 4 à 6 semaines après la mise en ligne.
+
+### 9.jr `/simulateur` : le barème du RSPM selon les rétrocessions (15 décembre 2026)
+
+Suite de l'audit SEO (§ 9.jq, « si c'est pas trop long fait le » du propriétaire). Sous les six repères,
+une section « Tes cotisations au RSPM en 2026, selon tes rétrocessions » : un tableau à 10 000, 15 000,
+19 000, 25 000, 30 000 et 38 000 € de rétrocessions, avec l'invalidité-décès à 25 % et à 100 %, puis la
+règle entière (13,5 % jusqu'à 19 000 €, 21,2 % sur la part au-dessus, sans déduire les charges, 158 € ou
+631 € d'invalidité-décès ; entrée jusqu'à 19 000 €, maintien jusqu'au 31 décembre, sortie au 1er janvier
+qui suit une année au-dessus de 38 000 € ou la deuxième de suite au-dessus de 19 000 €) et une phrase sur
+la méthode du régime classique (API officielle de l'Urssaf). Les montants sont calculés au build par
+`calculateCotisationsRspm` (`useRspmCalculation.ts`, désormais exportée, sans autre changement) : aucun n'est
+écrit à la main. Nombres par `nombreFr` (U+00A0). Feuille commune inchangée (`_astro_assets.BW61kIOb.css`).
+
+**Contenu ajouté** : le titre, le chapô (« Le RSPM est une option des remplaçants et des régulateurs sans
+autre activité libérale. Ce que tu paies à l'Urssaf pour l'année, part de la CARMF comprise, selon la
+couverture d'invalidité-décès que tu choisis. »), le tableau et la note, tels qu'à l'écran. À relire chaque
+année avec les taux et les montants de l'invalidité-décès (§ 9.gp).
