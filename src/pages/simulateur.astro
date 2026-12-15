@@ -46,6 +46,8 @@ import { getDeclarationParams } from '@/lib/declarationParams';
 import { getMicroBncCeiling, getPlafondEpargneRetraite } from '@/lib/baremes-ir';
 import { SIMULATEUR_LAST_UPDATED_ISO } from '@/lib/pages-lastmod';
 import { elementsDuFil } from '@/lib/fil-des-outils';
+import { calculateCotisationsRspm } from '@/lib/simulateur/useRspmCalculation';
+import { nombreFr } from '@/lib/simulateur/nombres';
 
 const title = 'Simulateur URSSAF médecin remplaçant 2026 : RSPM, PAMC';
 const description =
@@ -108,6 +110,15 @@ const REPERES: { chiffre: string; titre: string; texte: string; soleil?: boolean
     texte: 'Même avec de petits revenus, en Micro-BNC comme au régime réel.',
   },
 ];
+
+/* Cotisations au RSPM selon les rétrocessions (§ 9.jr) : calculées au build par la fonction
+   du simulateur (13,5 % puis 21,2 %, CSS D642-4-2 et D642-4-3), plus l'invalidité-décès de l'offre
+   simplifiée (158 € à 25 %, 631 € à 100 %, § 9.gp). Aucun montant écrit à la main. */
+const RID_RSPM = { quart: 158, plein: 631 };
+const BAREME_RSPM = [10000, 15000, 19000, 25000, 30000, 38000].map((retro) => {
+  const urssaf = calculateCotisationsRspm(retro).total;
+  return { retro, quart: Math.round(urssaf + RID_RSPM.quart), plein: Math.round(urssaf + RID_RSPM.plein) };
+});
 
 /* FAQ — chaque réponse reformule un contenu DÉJÀ présent sur cette page
    (glossaire « Trois mots à connaître », guide d'utilisation, disclaimer).
@@ -307,6 +318,27 @@ const fleche =
             {SOURCES_BAREMES.map((s, i) => (
               <Fragment><a href={s.href} target="_blank" rel="noopener noreferrer">{s.nom}</a>{i < SOURCES_BAREMES.length - 1 ? ', ' : '.'}</Fragment>
             ))}
+          </p>
+        </section>
+
+        <section class="bareme" aria-labelledby="bareme-title">
+          <h2 id="bareme-title">Tes cotisations au RSPM en {ANNEE_REPERES}, selon tes rétrocessions</h2>
+          <p class="lead">Le RSPM est une option des remplaçants et des régulateurs sans autre activité libérale. Ce que tu paies à l'Urssaf pour l'année, part de la CARMF comprise, selon la couverture d'invalidité-décès que tu choisis.</p>
+          <div class="bareme-cadre">
+            <table>
+              <caption class="sr">Cotisations au RSPM en {ANNEE_REPERES} selon les rétrocessions de l'année</caption>
+              <thead>
+                <tr><th scope="col">Rétrocessions de l'année</th><th scope="col">Invalidité-décès à 25 %</th><th scope="col">À 100 %</th></tr>
+              </thead>
+              <tbody>
+                {BAREME_RSPM.map((l) => (
+                  <tr><th scope="row">{nombreFr(l.retro)} €</th><td>{nombreFr(l.quart)} €</td><td>{nombreFr(l.plein)} €</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="bareme-note">
+            Le calcul : 13,5 % de tes rétrocessions brutes jusqu'à 19 000 €, 21,2 % sur la part au-dessus, sans déduire tes charges, plus l'invalidité-décès ({nombreFr(RID_RSPM.quart)} € par an à 25 %, {nombreFr(RID_RSPM.plein)} € à 100 %). Le RSPM s'ouvre jusqu'à 19 000 € de rétrocessions ; au-dessus, tu y restes jusqu'au 31 décembre, et tu le quittes au 1er janvier qui suit une année au-dessus de 38 000 €, ou la deuxième de suite au-dessus de 19 000 €. Au régime classique (PAMC), les cotisations dépendent de ton bénéfice, de ton secteur et de ton année d'activité : le simulateur les demande à l'API officielle de l'Urssaf.
           </p>
         </section>
 
@@ -595,6 +627,18 @@ const fleche =
   /* Texte grossi : un mot plus large que sa fiche se coupe au lieu de la pousser
      (la propriété s'hérite : elle vaut aussi dans l'îlot). */
   main { overflow-wrap: break-word; }
+  /* Barème du RSPM (§ 9.jr) */
+  .bareme { margin-top: 3.5rem; }
+  .bareme .lead { margin-top: 0.5rem; }
+  .bareme-cadre { max-width: 46rem; margin-top: 1.25rem; overflow-x: auto; background: var(--paper); border-radius: 1.25rem; border: 1px solid var(--line); }
+  .bareme-cadre table { width: 100%; border-spacing: 0; font-size: 1rem; }
+  .bareme-cadre :is(th, td) { padding: 0.75rem 1rem; text-align: right; white-space: nowrap; }
+  .bareme-cadre :is(th, td):first-child { text-align: left; }
+  .bareme-cadre thead th { font-size: 0.875rem; font-weight: 660; color: var(--ink-2); white-space: normal; vertical-align: bottom; }
+  @media (max-width: 479px) { .bareme-cadre :is(th, td) { padding: 0.625rem 0.625rem; } .bareme-cadre table { font-size: 0.9375rem; } }
+  .bareme-cadre tbody th { font-weight: 660; }
+  .bareme-cadre tbody tr > * { border-top: 1px solid var(--line); }
+  .bareme-note { margin-top: 1rem; font-size: 0.9375rem; color: var(--ink-2); max-width: 46rem; }
   .num { white-space: nowrap; }
   /* Dans un libellé de pli : le groupe reste sur une ligne tant qu'il y tient ;
      plus large que sa fiche (texte grossi), il se coupe au lieu de la pousser. */

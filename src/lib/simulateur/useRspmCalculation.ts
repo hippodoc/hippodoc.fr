@@ -133,7 +133,7 @@ export interface CotisationsRspmDetail {
  * - Tranche 1 : 13,5% de 0 à 19 000€
  * - Tranche 2 : 21,2% au-delà de 19 000€
  */
-const calculateCotisationsRspm = (revenuLiberal: number): CotisationsRspmDetail => {
+export const calculateCotisationsRspm = (revenuLiberal: number): CotisationsRspmDetail => {
   if (revenuLiberal <= SEUIL_RSPM_TRANCHE_1) {
     // 100% dans la tranche 1
     const cotisation = revenuLiberal * TAUX_RSPM_TRANCHE_1;
