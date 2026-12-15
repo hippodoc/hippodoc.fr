@@ -458,7 +458,10 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   `sansBalisageDuGuide` (verify-site) ou à `reponsePourSchema`.
 - **Chiffres** : journées et lieux du bloc fondateur relevés en base par `count(*)`
   (MIGRATION.md § 9.u), datés dans l'en-tête de `Fondateur.astro` et dans MIGRATION.md
-  § 9.ec (la date n'est plus affichée sur la page), jamais écrits à la main. Le compte de la
+  § 9.ec (la date n'est plus affichée sur la page), jamais écrits à la main. Dernier relevé :
+  15 décembre 2026 (§ 9.jp). « 1 200+ médecins inscrits » (accueil, `/qui-sommes-nous`,
+  `/essai`) est une décision du propriétaire, au-dessus de la base (930 comptes ce jour-là) :
+  ce n'est pas un `count(*)`. Le compte de la
   fenêtre produit est fictif (`src/data/demoAccueil.ts`, année 2026), sans mention
   « Compte de démonstration » depuis le § 9.fn (décision du propriétaire). La fenêtre a
   cinq onglets (le quatrième, « Tes déclarations » : cases 5HQ, DSCS, DSAV, DSDE

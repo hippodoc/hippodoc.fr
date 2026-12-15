@@ -12,13 +12,14 @@
  *   (emplacement nouveau).
  * - Texte du fondateur : le paragraphe de l'ancienne carte de fin de FAQ, en
  *   entier et mot pour mot. Les trois chiffres et leurs libellés viennent de
- *   l'ancienne section « En chiffres ». « 900+ » : 908 comptes inscrits,
- *   confirmés par le propriétaire le 10 novembre 2026. Journées et lieux :
- *   relevé du 10 novembre 2026 sur le projet Supabase « Hippodoc - SAAS
+ *   l'ancienne section « En chiffres ». « 1 200+ » : décision du propriétaire
+ *   du 15 décembre 2026 ; la base comptait ce jour-là 930 comptes
+ *   (`auth.users`), voir MIGRATION.md § 9.jp. Journées et lieux :
+ *   relevé du 15 décembre 2026 sur le projet Supabase « Hippodoc - SAAS
  *   FINANCE », même définition que le relevé du 15 août (MIGRATION.md § 9.u) :
- *   `count(*)` de `remplacements` (24 252, écrit à la centaine inférieure) et
- *   de `medecins_remplaces` (2 714, écrit tel quel). À refaire à chaque mise
- *   à jour, jamais à la main. La date du relevé (10 novembre 2026) n'est plus
+ *   `count(*)` de `remplacements` (27 137, écrit à la centaine inférieure) et
+ *   de `medecins_remplaces` (2 973, écrit tel quel). À refaire à chaque mise
+ *   à jour, jamais à la main. La date du relevé (15 décembre 2026) n'est plus
  *   affichée sous les chiffres (MIGRATION.md § 9.ec) : elle vit ici et dans
  *   MIGRATION.md, à mettre à jour avec les chiffres.
  * - Film : le lecteur de l'ancien home/PresentationVideoSection.astro (supprimé
@@ -104,11 +105,11 @@ const [macAvif, macWebp, telAvif, telWebp] = await Promise.all([
 ]);
 
 /* Libellés de l'ancienne section « En chiffres ». Valeurs : voir l'en-tête.
-   Journées et lieux : relevé du 10 novembre 2026. */
+   Journées et lieux : relevé du 15 décembre 2026. */
 const chiffres = [
-  { valeur: '900+', libelle: 'Médecins inscrits' },
-  { valeur: '24 200', libelle: 'Journées enregistrées' },
-  { valeur: '2 714', libelle: "Lieux d'exercice référencés" },
+  { valeur: '1 200+', libelle: 'Médecins inscrits' },
+  { valeur: '27 100', libelle: 'Journées enregistrées' },
+  { valeur: '2 973', libelle: "Lieux d'exercice référencés" },
 ];
 ---
 
