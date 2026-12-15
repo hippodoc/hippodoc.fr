@@ -836,7 +836,10 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
   clé de `AUTEURS` de `src/lib/site.ts`, mène à sa fiche de /qui-sommes-nous, `relecteur()` sinon arrête
   la construction), fonctions
   `src/lib/cotations/moyeu.ts`. Relevés servis un par un par la fonction `/api/cotations/releve?id=…` (§ 9.iy ;
-  `/outils/cotations/releves.json`, qui les donnait tous, est retiré). Tableau : `content-visibility: auto` par groupe,
+  `/outils/cotations/releves.json`, qui les donnait tous, est retiré). Sous le `<h1>`, un chapô court
+  (`TEXTES.chapo`), et sous les pastilles des groupes du tableau « Les fiches par acte », un lien par page d'acte au titre
+  de son `<h1>` (`data-ph="cotations_fiches_page"`) : audit SEO, § 9.jl ; à 390 × 844, la recherche de l'assistant
+  commence à 434 px (225 avant le chapô) : ne pas l'allonger sans le remesurer. Tableau : `content-visibility: auto` par groupe,
   rendu entier dès qu'une ancre est visée (`.co-page:has(:target) .co-groupe`) et à l'impression ; ne pas
   retirer l'un sans l'autre (`#code-deqp003` arrivait 3 000 px trop haut). Feuille ciel (retouche du 14 décembre
   2026), une seule colonne (44rem, la largeur du chapô) : « Comment on vérifie », dont la ligne « Base vérifiée le
@@ -849,7 +852,9 @@ node outils/cotations/couverture-codes.mjs  # la liste des codes de la page des 
 - **Les pages d'actes** : `src/pages/outils/cotations/[acte].astro`, textes `src/data/cotations/pages.ts`
   (`PAGES_ACTES`, aucun montant écrit), fonctions `src/lib/cotations/pages.ts` (`refusDesPages` arrête la
   construction : relevé absent, réponse d'exemple invalide, exemple qui n'est pas une cotation complète en
-  S1 et S2…). Chaque montant affiché porte `data-cotations-exemple` (l'adresse `versAdresse` de ses
+  S1 et S2…). Sous la date de vérification, « Relu par » (le nom de `RELU_PAR` lié à sa fiche,
+  `data-ph="cotations_page_relu_par"`, § 9.jl) : le `reviewedBy` du JSON-LD se lit à l'écran, et `verify-site.mjs`
+  l'exige une fois publiées. Titres : le code le plus cherché en tête. Chaque montant affiché porte `data-cotations-exemple` (l'adresse `versAdresse` de ses
   réponses, date et secteur compris) ; exemples datés du jour de la construction. `lastmod` :
   `lastmodDeLaPage`.
 - **Les situations** (§ 9.iy, tâche 3) : `src/data/cotations/situations.ts` (ordre, libellés, réponses

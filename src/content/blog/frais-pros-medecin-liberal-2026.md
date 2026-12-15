@@ -2,7 +2,7 @@
 title: "Frais pros du médecin libéral 2026"
 description: "Plusieurs milliers d'euros par an entre déduire juste et passer au pifomètre. Guide complet 2026 : micro-BNC vs 2035, leviers secteur 1, ACRE, zones aidées, dossier anti-contrôle."
 pubDate: "2026-05-24"
-updatedDate: "2026-11-25"
+updatedDate: "2026-12-15"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Guide et Conseil"
@@ -173,7 +173,7 @@ Pour les **logiciels en abonnement** (Doctolib, Vidal, UpToDate, agenda, compta)
 
 ## 4.4 Voiture : barème kilométrique ou frais réels
 
-C'est l'un des postes les plus lourds pour un médecin libéral, en particulier les remplaçants et ceux qui font de la visite à domicile ou des gardes. Deux méthodes, **non cumulables** sur les mêmes coûts, et l'option est **annuelle pour tous tes véhicules de tourisme** (avec un calcul séparé par véhicule).
+C'est l'un des postes les plus lourds pour un médecin libéral, en particulier les remplaçants et ceux qui font de la [visite à domicile](/outils/cotations/visite-a-domicile) ou des gardes. Deux méthodes, **non cumulables** sur les mêmes coûts, et l'option est **annuelle pour tous tes véhicules de tourisme** (avec un calcul séparé par véhicule).
 
 ### Option 1 — Barème kilométrique 2026 (voiture)
 

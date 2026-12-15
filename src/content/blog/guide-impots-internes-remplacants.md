@@ -2,7 +2,7 @@
 title: "Impôts 2026 des internes qui remplacent"
 description: "Interne ayant fait des remplas en 2025 ? Salaire CHU + rétrocessions BNC : tout déclarer en 2026, étape par étape, sans confusion."
 pubDate: "2026-05-01"
-updatedDate: "2026-12-14"
+updatedDate: "2026-12-15"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Fiche Fiscalité"
@@ -273,7 +273,7 @@ L'exonération vise surtout :
 • les **rémunérations forfaitaires d'astreinte** ou de régulation ;\
 • les **majorations spécifiques de PDSA régulée**.
 
-Les actes de base, les actes techniques, les majorations non régulées et les indemnités kilométriques **restent imposables**.
+Les actes de base, les actes techniques, les majorations non régulées et les [indemnités kilométriques](/outils/cotations/visite-a-domicile) **restent imposables**.
 
 ### Comment savoir si ta garde est éligible ?
 

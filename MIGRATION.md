@@ -19823,6 +19823,76 @@ doit être déculpabilisante et stylée, complète, à jour, pertinente, intuiti
   15 décembre 2026, blog-meta.json) : « une ligne dédiée » (syndrome-imposteur-5-astuces), « santé mentale »
   (pieges-debut-carriere-remplacant).
 - À relire chaque trimestre : numéros et horaires (MOTS à relire sur son propre site, injoignable le jour du relevé).
+### 9.jl Cotations : gains rapides de l'audit SEO (15 décembre 2026)
+
+Audit SEO du moyeu et des six pages d'actes (14 décembre 2026) ; accord du propriétaire : « Go, fais tout ce qu'il
+faut pour être le mieux référencé, je te fais confiance. » Phase A seulement (gains rapides) ; les nouvelles pages
+d'actes (B1) viendront à part. **Textes nouveaux, à relire par le propriétaire** (mot pour mot ci-dessous).
+
+- **Chapô du moyeu** (A2), sous le `<h1>`, avant l'assistant (`TEXTES.chapo`, `src/data/cotations/moyeu.ts`) :
+  « Coche les actes de ta consultation : l'outil donne ta cotation de médecin généraliste en codes NGAP et CCAM,
+  avec ce qui se cumule, les majorations, le montant selon ton secteur et le texte officiel de chaque règle.
+  Gratuit, sans compte ; cas courants relus par un médecin. » À 390 × 844, la recherche de l'assistant passe de
+  225 à 434 px (première fiche toujours dans le premier écran, au-dessus de la bannière) ; CLS 0.
+- **Les fiches par acte** (B2, partie liens), sous les pastilles des groupes du tableau du moyeu : titre « Les fiches
+  par acte » (`TEXTES.fichesTitre`), puis un lien par page d'acte, au texte de son `<h1>`
+  (`data-ph="cotations_fiches_page"`, série nouvelle). Avant, le moyeu n'y menait que depuis les cellules du tableau.
+- **« Relu par » sur les six pages d'actes** (A3), sous « En vigueur depuis … · vérifié le … » : « Relu par
+  Dr. Ryan Goburdhun, le 13 décembre 2026. » (`RELU_PAR`, le nom lié à sa fiche de /qui-sommes-nous,
+  `data-ph="cotations_page_relu_par"`, série nouvelle) ; le `reviewedBy` du JSON-LD se lit désormais à l'écran.
+  Le 13 décembre 2026 est la date où le propriétaire a validé les cas courants et relu l'aperçu des six pages
+  (§ 9.iv, liste « Ce qui reste au propriétaire », point 2). `verify-site.mjs` exige ce lien sur chaque page d'acte
+  une fois publiées, et refuse la ligne sans relecteur nommé.
+- **Titres** (A4 ; adresses et `<h1>` inchangés, images de partage inchangées : elles lisent `partage`) :
+  - `/outils/cotations/consultation-longue` : « Consultation longue GL1, GL2, GL3 : cotation et tarif » →
+    « Cotation GL1, GL2, GL3 : consultation longue et tarif » (53 signes) ;
+  - `/outils/cotations/visite-longue` : « Visite longue VL et VSP : cotation, tarif et MD » → « Cotation VL
+    (visite longue) et VSP : tarif et MD » (48) ;
+  - `/outils/cotations/visite-a-domicile` : « Visite à domicile : cotation VG, MD et IK » → « Cotation de la visite
+    à domicile : VG, MD et IK » (47).
+- **Descriptions ramenées sous 155 signes** (A5 ; aussi le `description` du WebPage et la ligne de `llms.txt`) :
+  - ECG (160 → 150) : « … les associations courantes, les pièges et les textes. » (« calculées » retiré) ;
+  - consultations longues (164 → 146) : « … qui les facture, pour quel patient, leurs cumuls et des exemples. »
+    (au lieu de « avec quoi elles se cumulent, exemples calculés ») ;
+  - frottis (159 → 149) : « Le frottis de dépistage du col se cote JKHD001… » (« du cancer » retiré) ;
+  - visite longue (165 → 154) : « … les limites par an, les pièges, des exemples. » ;
+  - dossier MDPH (160 → 151) et visite à domicile (160 → 151) : « … et des exemples. » (« calculés » retiré).
+- **Dates** : `TEXTE_LE` des pages d'actes au 15 décembre 2026 (`lastmod` et `dateModified` des six pages) ;
+  `COTATIONS_LAST_UPDATED_ISO` au 15 décembre 2026. L'historique du moyeu (`CHANGEMENTS`) ne change pas : rien ne
+  touche la facturation.
+
+**Contenu modifié : quatre articles mènent aux cotations** (A6 ; procédure `nouvel-article`, « Modifier un
+article déjà en ligne » ; `updatedDate` au 15 décembre 2026, frontmatter et `src/generated/blog-meta.json`) :
+
+- `frais-pros-medecin-liberal-2026`, partie « Voiture » : « ceux qui font de la **visite à domicile** ou des
+  gardes » → `/outils/cotations/visite-a-domicile` (lien posé, aucun mot ajouté ; il distingue les IK de la NGAP
+  du barème kilométrique fiscal dont parle l'article).
+- `guide-impots-internes-remplacants`, partie PDSA : « les **indemnités kilométriques** restent imposables » →
+  `/outils/cotations/visite-a-domicile` (lien posé, aucun mot ajouté).
+- `retrocession-honoraires-medecin-remplacant` : « c'est par exemple **25 actes à 30 € en médecine générale** » →
+  `/outils/cotations` (lien posé, aucun mot ajouté ; l'article n'avait pas d'`updatedDate`, il en reçoit une).
+- `checklist-premier-jour-remplacement`, partie « Facturation fluide » : **une ligne ajoutée** (texte nouveau, à
+  relire), avant « Modes de paiement » : « ✅ **Cotations :** un ECG ou une visite à domicile dans la journée ?
+  [La cotation de l'ECG](/outils/cotations/ecg) et [celle de la visite à domicile](/outils/cotations/visite-a-domicile)
+  te donnent le code, le tarif et le texte qui les fonde. » Aucun mot existant de l'article ne portait ces deux liens
+  dans un contexte de facturation (« ECG » et « Visites à domicile » n'y paraissent que dans le matériel et
+  l'organisation).
+- `maitrise-ton-logiciel-metier-en-30-min` : inchangé (il lie déjà le moyeu).
+
+**Non fait, et pourquoi** :
+- l'accueil (A7) : l'accueil est épurée (§ 9.eu), un lien de plus y est une décision du propriétaire ; le menu mène
+  aux cotations à partir du 7 janvier 2027 (`MENU_COTATIONS_LE`) ;
+- `/outils` : il lie déjà le moyeu (ligne « Cotations ») ;
+- A1 et C5 (Search Console : demander l'indexation des 7 adresses, rapport filtré sur `/outils/cotations`) : à faire
+  par le propriétaire, la session n'y a pas accès ;
+- la FAQ du moyeu tournée vers la demande (B3), la plaquette imprimable (B5), les nouvelles pages (B1) : chantiers à
+  part (textes sourcés et relecture).
+
+Vérifié : `npm run test:cotations` (530 ; l'essai de `lastmodDeLaPage` attend le 15 décembre 2026) ; build et
+`verify-site.mjs` avec puis sans `COTATIONS_APERCU=1` ; `comparer-builds.mjs` contre `main` (`e6a751c`) : changent
+seulement les 7 pages des cotations, les 4 articles, `llms.txt`, `sitemap-0.xml` (11 `lastmod`), `sitemap-index.xml`
+et la feuille des cotations (`lien.*.css`) ; la feuille commune garde son nom. Lighthouse local (téléphone) : moyeu
+99 / 100 / 100 / 100, ECG 100 / 100 / 100 / 100. Titres ≤ 53 signes, descriptions ≤ 154.
 
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 

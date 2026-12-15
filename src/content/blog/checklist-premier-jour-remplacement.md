@@ -2,7 +2,7 @@
 title: "Premier remplacement médical : la checklist du jour J"
 description: "Ton premier remplacement approche ? L'administratif à régler avant, ta carte CPS, l'accès au cabinet, le logiciel, le matériel : la checklist du jour J."
 pubDate: "2025-10-06"
-updatedDate: "2026-11-15"
+updatedDate: "2026-12-15"
 author: "Dr. Ryan Goburdhun"
 authorRole: "Médecin remplaçant & fondateur d'Hippodoc"
 category: "Fiche Pratique"
@@ -85,6 +85,7 @@ relatedArticles:
 ✅ **Lecteur de carte Vitale testé** avec ta CPS/CPF (code précieusement noté !).\
 ⚠️ **Jamais la carte CPS du remplacé :** l'Assurance Maladie l'interdit. Ta propre carte t'est envoyée après ton enregistrement à l'Ordre des médecins, et le poste du cabinet doit être configuré pour la reconnaître — à faire **avant** le jour J.\
 ✅ **Feuilles de soins papier :** Prévues en cas de problème technique.\
+✅ **Cotations :** un ECG ou une visite à domicile dans la journée ? [La cotation de l'ECG](/outils/cotations/ecg) et [celle de la visite à domicile](/outils/cotations/visite-a-domicile) te donnent le code, le tarif et le texte qui les fonde.\
 ✅ **Modes de paiement :** Clarifie ce point essentiel (TPE, chèques, espèces).
 
 ## 🎯 Derniers conseils précieux
