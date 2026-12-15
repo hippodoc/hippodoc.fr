@@ -19933,6 +19933,29 @@ complet, à jour, pertinent et SEO senior friendly ». Conception :
 - Vérifié : essais (12), build, `verify-site.mjs`, feuille commune inchangée, Chromium 390 et 1 440 px (profil,
   cases gardées, fac, stockage corrompu), WebKit, Lighthouse 100 / 100 / 100 / 100, CLS 0.
 
+### 9.jn `/outils` rangé en parcours, la santé mentale dedans ; l'autorisation dite simplement (15 décembre 2026)
+
+Demandes du propriétaire : « Je comprends pas ton histoire d'autorisation que le titulaire demande. Pour moi
+c'était le contrat et basta » (réponse : c'est le même envoi, « oui je préfère ») ; « il faut que tous ces outils
+soient dispo de manière intuitive sur notre page d'outils. Range de manière pertinente. Même outil santé mentale
+je le vois pas. »
+
+- **Mon premier rempla** : le piège de la licence, la carte du contrat, l'étape du docteur junior et la question
+  « Qui demande l'autorisation… ? » disent que le titulaire envoie le contrat et la licence à son conseil
+  départemental avant le premier jour, que c'est sa demande d'autorisation (D4131-2), qu'il n'y a rien d'autre à
+  faire et qu'on peut commencer sans attendre la réponse (Ordre : « Le remplacement peut commencer sans attendre la
+  notification officielle de l'autorisation ordinale si le remplaçant est un étudiant », ordre.md, ligne 3).
+  « Contrat et licence dans le même envoi » vient de l'article `checklist-administrative-medecin-remplacant`, pas
+  d'un texte : à confirmer par le propriétaire.
+- **`/outils`** : groupes dans l'ordre d'un parcours (Contrats et démarches, Coter et facturer, Cotisations et
+  impôts, Revenus et carrière, puis le nouveau « Prendre soin de toi ») ; « Mon premier rempla » en tête de son
+  groupe ; la santé mentale entre au registre (`sante-mentale`, icône cœur, preuve « 7 dispositifs · numéros
+  vérifiés le … »), sans changer d'adresse ; son fil d'Ariane passe par « Outils gratuits » le 20 décembre 2026
+  (`elementsDuFil`, contrôle « 4 unvicies » essayé au 21 décembre). Chapô : « Premier rempla, cotations,
+  cotisations, impôts, aides de l'interne : … » (le bouton du simulateur reste à 690 px à 390 × 844, bannière à
+  704). Question « D'où viennent les chiffres ? » : les lignes d'écoute s'ajoutent. À partir de 1 024 px, une
+  feuille seule ne s'étire plus à la hauteur de sa voisine (une carte vide de 400 px). En-tête et pied non touchés.
+
 ## 10. Checklist go-live manuelle (à faire par un humain, pas par cette migration)
 
 1. **DNS** : pointer `hippodoc.fr` (+ `www`) vers Vercel ; créer `app.hippodoc.fr` vers le

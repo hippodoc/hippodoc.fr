@@ -44,7 +44,7 @@ export const ETAPES: Etape[] = [
     texte:
       'Demande-la au conseil départemental de l’Ordre du lieu de ta faculté (ou de ton CHU). En médecine générale : 3 semestres d’internat validés, dont un en cabinet chez un praticien agréé ; dans une autre spécialité, le nombre de semestres dépend de ton DES. Elle vaut un an.',
     piege:
-      'Ta licence ne suffit pas : pour chaque remplacement, le médecin que tu remplaces demande une autorisation à son conseil départemental, avant ton premier jour. Elle vaut 3 mois au plus et se renouvelle.',
+      'Pour chaque remplacement, le titulaire envoie ton contrat et ta licence à son conseil départemental avant ton premier jour : pour un interne, c’est sa demande d’autorisation (3 mois au plus, renouvelable). Tu n’as rien d’autre à faire, et tu peux commencer sans attendre la réponse.',
     lien: { texte: 'Ta licence, fac par fac', url: '/licence-remplacement' },
     statuts: ETUDIANTS,
     moment: 'avant',
@@ -54,7 +54,7 @@ export const ETAPES: Etape[] = [
     titre: 'Ton inscription au tableau spécial des docteurs juniors',
     quand: 'Dans les 3 mois qui suivent ta nomination',
     texte:
-      'Demande-la au conseil de l’Ordre du département de ton CHU de rattachement. Docteur junior, tu restes étudiant de 3e cycle : pour remplacer, il te faut aussi ta licence et, pour chaque remplacement, l’autorisation demandée par le médecin remplacé.',
+      'Demande-la au conseil de l’Ordre du département de ton CHU de rattachement. Docteur junior, tu restes étudiant de 3e cycle : pour remplacer, il te faut aussi ta licence, et pour chaque remplacement, le titulaire envoie ton contrat à son conseil départemental (c’est sa demande d’autorisation).',
     piege: 'Jamais sur tes obligations de service, ni pendant un repos de sécurité.',
     statuts: ['dj'],
     moment: 'avant',
@@ -109,7 +109,7 @@ export const ETAPES: Etape[] = [
     titre: 'Ton contrat de remplacement',
     quand: 'Signé avant ton premier jour',
     texte:
-      'Même pour une seule journée : un contrat écrit, signé avant ton premier jour. Le remplacé prévient son conseil départemental avant le remplacement et lui transmet le contrat. Garde ton exemplaire.',
+      'Même pour une seule journée : un contrat écrit, signé avant ton premier jour. Le titulaire l’envoie à son conseil départemental avant le remplacement ; si tu es interne ou docteur junior, cet envoi lui sert aussi de demande d’autorisation, et tu peux commencer sans attendre la réponse. Garde ton exemplaire.',
     piege:
       'Depuis le 30 juillet 2026, une restriction d’installation n’existe que si ton contrat contient une clause de non-réinstallation, et le modèle de l’Ordre pour les étudiants reprend encore l’ancienne règle. Fais écrire une durée et un périmètre précis, avant de signer.',
     lien: { texte: 'Signer ton contrat : les points à vérifier', url: '/blog/signer-contrat-remplacement' },
@@ -228,7 +228,7 @@ export const QUESTIONS: Question[] = [
     id: 'autorisation',
     question: 'Qui demande l’autorisation de remplacement d’un interne ?',
     reponse:
-      'Le médecin que tu remplaces, à son conseil départemental, avant ton premier jour. Elle vaut 3 mois au plus et se renouvelle. Tu ne remplaces que dans la spécialité de ton DES, et jamais sur ton temps de stage, ni pendant un repos de sécurité après une garde.',
+      'Le médecin que tu remplaces, en envoyant ton contrat et ta licence à son conseil départemental avant ton premier jour : tu n’as rien d’autre à faire, et tu peux commencer sans attendre la réponse. Elle vaut 3 mois au plus et se renouvelle. Tu ne remplaces que dans la spécialité de ton DES, et jamais sur ton temps de stage, ni pendant un repos de sécurité après une garde.',
   },
   {
     id: 'contrat-un-jour',

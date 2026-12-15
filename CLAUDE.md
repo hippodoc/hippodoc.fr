@@ -512,9 +512,13 @@ calculateur clinique. Les îlots des outils eux-mêmes : « Outils (îlots React
 - **Registre** : `src/data/outils.ts`, une entrée par outil, en ligne ou en préparation (`id`,
   titre, phrase, groupe, état, adresse, `profils`, `requete`, `articlesVoisins`, preuve). La page,
   son `ItemList` et son JSON-LD se construisent d'ici : le simulateur en carte, en tête, puis
-  une ligne par outil en ligne dans son groupe (ordre : « Coter et facturer », « Contrats et
-  démarches », « Cotisations et impôts », « Revenus et carrière » ; un groupe sans outil en
-  ligne ne s'affiche pas). L'état de `cotations` suit la garde de publication (`ETAT_COTATIONS` :
+  une ligne par outil en ligne dans son groupe (ordre d'un parcours depuis § 9.jn : « Contrats et
+  démarches », « Coter et facturer », « Cotisations et impôts », « Revenus et carrière », « Prendre
+  soin de toi » ; un groupe sans outil en ligne ne s'affiche pas ; à partir de 1 024 px, chaque
+  feuille garde sa hauteur). « Prendre soin de toi » range `/sante-mentale-medecins` (décision du
+  propriétaire du 15 décembre 2026 : « même outil santé mentale je le vois pas »), seule exception au
+  territoire de l'argent et de l'exercice ; son fil passe par « Outils gratuits » le 20 décembre 2026, comme
+  celui des autres outils. L'état de `cotations` suit la garde de publication (`ETAT_COTATIONS` :
   en ligne, avec adresse et preuve calculée de `moteur.json`, seulement si `cotationsIndexees()` ;
   sinon, aperçu compris, « en préparation » ; « 4 novodecies » compte de même). L'`id` fait le `data-ph` de la ligne (`outils_outil_<id>`) : il ne
   change pas, et un `id` retiré ne se réutilise pas. Un outil en ligne sans icône

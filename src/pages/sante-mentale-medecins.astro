@@ -12,6 +12,7 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import '@/styles/sante-mentale.css';
 import { SITE_URL } from '@/lib/site';
+import { elementsDuFil, filParLesOutils } from '@/lib/fil-des-outils';
 import { dateLongue } from '@/lib/licence-conseils';
 import { SANTE_MENTALE_LAST_UPDATED_ISO } from '@/lib/pages-lastmod';
 import { fr } from '@/data/aidesInternes';
@@ -52,13 +53,15 @@ const pageSchema = {
     ...(l.lien.url.includes('sante.fr/') ? {} : { url: l.lien.url }),
   })),
 };
+const parLesOutils = filParLesOutils();
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
-    { '@type': 'ListItem', position: 2, name: 'Santé mentale', item: `${SITE_URL}${path}` },
-  ],
+  /* Rangée dans /outils (§ 9.jn) : son fil passe par « Outils gratuits » le jour où celui des outils y passe. */
+  itemListElement: elementsDuFil([
+    { name: 'Accueil', item: SITE_URL },
+    { name: 'Santé mentale', item: `${SITE_URL}${path}` },
+  ], SITE_URL, parLesOutils),
 };
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -92,6 +95,7 @@ const plus =
         <nav aria-label="Fil d'Ariane" class="sm-fil">
           <ol role="list">
             <li><a href="/">Accueil</a></li>
+            {parLesOutils && <Fragment><li aria-hidden="true">›</li><li><a href="/outils">Outils gratuits</a></li></Fragment>}
             <li aria-hidden="true">›</li>
             <li aria-current="page">Santé mentale</li>
           </ol>

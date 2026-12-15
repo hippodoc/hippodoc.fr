@@ -68,8 +68,8 @@ const faq: { question: string; lien?: { href: string; ph: string; texte: string 
     question: 'D’où viennent les chiffres\u00a0?',
     suite:
       cotationsEnLigne
-        ? 'Des sources officielles\u00a0: URSSAF, CARMF, Assurance Maladie, impots.gouv.fr, BOFiP, Légifrance et les conseils de l’Ordre. Le simulateur, le guide des déclarations, les cotations, les fiches de licence, les aides de l’interne, la liste du premier rempla et le guide du remplaçant disent quand ils ont été vérifiés pour la dernière fois.'
-        : 'Des sources officielles\u00a0: URSSAF, CARMF, impots.gouv.fr, BOFiP, Légifrance et les conseils de l’Ordre. Le simulateur, le guide des déclarations, les fiches de licence, les aides de l’interne, la liste du premier rempla et le guide du remplaçant disent quand ils ont été vérifiés pour la dernière fois.',
+        ? 'Des sources officielles\u00a0: URSSAF, CARMF, Assurance Maladie, impots.gouv.fr, BOFiP, Légifrance et les conseils de l’Ordre. Le simulateur, le guide des déclarations, les cotations, les fiches de licence, les aides de l’interne, la liste du premier rempla, les lignes d’écoute et le guide du remplaçant disent quand ils ont été vérifiés pour la dernière fois.'
+        : 'Des sources officielles\u00a0: URSSAF, CARMF, impots.gouv.fr, BOFiP, Légifrance et les conseils de l’Ordre. Le simulateur, le guide des déclarations, les fiches de licence, les aides de l’interne, la liste du premier rempla, les lignes d’écoute et le guide du remplaçant disent quand ils ont été vérifiés pour la dernière fois.',
   },
   {
     question: 'Qui fait ces outils\u00a0?',
@@ -133,6 +133,8 @@ const ICONES: Record<string, string> = {
   calculette: trace('<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="3.5" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/>'),
   // Une feuille de soins : un ticket à bord dentelé, ses lignes.
   cotations: trace('<path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8h6M9 12h6M9 16h3"/>'),
+  // Un cœur.
+  'sante-mentale': trace('<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>'),
   // Une liste cochée.
   'premier-remplacement': trace('<rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="m8 9 1.5 1.5L12 8"/><path d="M14 9.5h2.5"/><path d="m8 14.5 1.5 1.5L12 13.5"/><path d="M14 15h2.5"/>'),
   // Une pièce, le signe euro.
@@ -202,7 +204,7 @@ const [mascotteAvif, mascotteWebp] = await Promise.all(
           <p class="ou-pastille"><span class="nb">Gratuits ·</span> <span class="nb">sans compte ·</span> <span class="nb">sources officielles</span></p>
           <h1 class="aff">Tes outils <span class="ou-h1-de">de médecin,</span> gratuits et au même endroit</h1>
           <p class="lead">
-            {cotationsEnLigne ? 'Cotations, cotisations' : 'Cotisations'}, impôts, déclarations, licence de remplacement&nbsp;: des outils conçus par un médecin, pour les internes, les
+            Premier rempla, {cotationsEnLigne ? 'cotations, cotisations' : 'cotisations'}, impôts, aides de l’interne&nbsp;: des outils conçus par un médecin, pour les internes, les
             remplaçants et les installés.
           </p>
         </div>
