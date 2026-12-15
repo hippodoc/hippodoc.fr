@@ -456,7 +456,8 @@ classe utilitaire (voir « Ce qui reste de Tailwind », plus bas).
   retire avant de comparer, la puce de début de ligne (« - » ou « • ») vaut la puce
   affichée : une syntaxe ou une réécriture ajoutée au composant s'ajoute à
   `sansBalisageDuGuide` (verify-site) ou à `reponsePourSchema`.
-- **Chiffres** : journées et lieux du bloc fondateur relevés en base par `count(*)`
+- **Chiffres** : journées (somme des jours de `remplacements`, périodes comprises, depuis
+  § 9.jp) et lieux (`count(*)`) du bloc fondateur relevés en base
   (MIGRATION.md § 9.u), datés dans l'en-tête de `Fondateur.astro` et dans MIGRATION.md
   § 9.ec (la date n'est plus affichée sur la page), jamais écrits à la main. Dernier relevé :
   15 décembre 2026 (§ 9.jp). « 1 200+ médecins inscrits » (accueil, `/qui-sommes-nous`,

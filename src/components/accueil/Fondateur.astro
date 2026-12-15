@@ -16,9 +16,12 @@
  *   du 15 décembre 2026 ; la base comptait ce jour-là 930 comptes
  *   (`auth.users`), voir MIGRATION.md § 9.jp. Journées et lieux :
  *   relevé du 15 décembre 2026 sur le projet Supabase « Hippodoc - SAAS
- *   FINANCE », même définition que le relevé du 15 août (MIGRATION.md § 9.u) :
- *   `count(*)` de `remplacements` (27 137, écrit à la centaine inférieure) et
- *   de `medecins_remplaces` (2 973, écrit tel quel). À refaire à chaque mise
+ *   FINANCE ». Journées : les JOURS de `remplacements` (une ligne vaut 1, une
+ *   période `est_periode` vaut `jours_travailles`, sinon date_fin − date + 1),
+ *   hors `planned` et hors dates à venir : 35 396,5, écrit 35 300 à la centaine
+ *   inférieure (requête en MIGRATION.md § 9.jp ; jusqu'au 10 novembre, c'était
+ *   le `count(*)` des lignes, qui compte une période pour un jour). Lieux :
+ *   `count(*)` de `medecins_remplaces` (2 973, écrit tel quel). À refaire à chaque mise
  *   à jour, jamais à la main. La date du relevé (15 décembre 2026) n'est plus
  *   affichée sous les chiffres (MIGRATION.md § 9.ec) : elle vit ici et dans
  *   MIGRATION.md, à mettre à jour avec les chiffres.
@@ -108,7 +111,7 @@ const [macAvif, macWebp, telAvif, telWebp] = await Promise.all([
    Journées et lieux : relevé du 15 décembre 2026. */
 const chiffres = [
   { valeur: '1 200+', libelle: 'Médecins inscrits' },
-  { valeur: '27 100', libelle: 'Journées enregistrées' },
+  { valeur: '35 300', libelle: 'Journées enregistrées' },
   { valeur: '2 973', libelle: "Lieux d'exercice référencés" },
 ];
 ---
