@@ -217,6 +217,9 @@ export const PAGES_D_ACTES: Record<string, { href: string; texte: string }> = Ob
     ['sante-sexuelle-jeunes', ['CCP']],
     ['soins-non-programmes', ['SNP', 'MRT', 'SHE', 'MVR']],
     ['teleconsultation', ['TCG', 'TE2', 'RQD']],
+    // La troisième vague (§ 9.jn).
+    ['avis-de-consultant', ['APC', 'APV']],
+    ['consultations-complexes-enfant', ['CSO', 'CTE', 'CSE', 'ASE']],
   ] as const).flatMap(([slug, codes]) => codes.map((c) => [c, lien(slug)(c)])),
 );
 

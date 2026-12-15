@@ -45,15 +45,16 @@ export const PUBLICATION_COTATIONS: string | null = '2026-12-13';
 export { DATE_DU_RENDU, estDateIso } from '../date-du-rendu.ts';
 
 export const MESSAGE_PUBLICATION =
-  "les pages des cotations ne se publient qu'après la validation des 56 cas courants (CLAUDE.md, « Les cotations »)";
+  "les pages des cotations ne se publient qu'après la validation des 131 cas courants (CLAUDE.md, « Les cotations »)";
 
 /**
  * Le nombre de cas courants que le propriétaire valide (arrêt B) : la garde ne s'ouvre par validation
  * qu'avec au moins autant de cas courants, tous validés. Le propriétaire peut en ajouter, jamais en
  * retirer : un cas non validé qu'on retire, ou qu'on passe à `courant: false`, ne doit pas ouvrir la
- * garde. Monter ce nombre quand des cas courants s'ajoutent ; ne jamais le baisser.
+ * garde. Monter ce nombre quand des cas courants s'ajoutent ; ne jamais le baisser. 56 le 13 décembre 2026,
+ * 131 le 15 décembre 2026 (75 cas de la feuille du complément, MIGRATION.md § 9.jn).
  */
-export const COURANTS_MINIMUM = 56;
+export const COURANTS_MINIMUM = 131;
 
 /** Le préfixe des adresses des cotations (le moyeu, les pages d'actes, les relevés à la demande). */
 const PREFIXE = '/outils/cotations';

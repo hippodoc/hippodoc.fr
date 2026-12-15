@@ -2,7 +2,7 @@
   {
     "id": "k1-cerumen",
     "titre": "Bouchon de cérumen retiré au cabinet, en semaine, secteur 1 : la consultation seule",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -36,12 +36,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k2-bouchon-epidermique-s1",
     "titre": "Bouchon épidermique extrait au cabinet, secteur 1 : l’acte seul",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -75,12 +77,14 @@
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k2-bouchon-epidermique-s2",
     "titre": "Bouchon épidermique extrait au cabinet, secteur 2 : la consultation seule",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -114,12 +118,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k3-oreille-a-preciser",
     "titre": "Bouchon d’oreille sans préciser lequel : la consultation, et « précise »",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -149,12 +155,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k4-canal-carpien",
     "titre": "Infiltration du canal carpien au cabinet, secteur 2 : l’acte seul",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -187,12 +195,14 @@
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k5-test-depression",
     "titre": "Test d’évaluation d’une dépression au cabinet, secteur 1",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -228,12 +238,14 @@
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
       "ameli-ccam-complete-l-439"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k5-test-cognitif-81-ans",
     "titre": "Test d’évaluation d’un déficit cognitif chez un patient de 85 ans sans médecin traitant, secteur 1 : ni G ni MOP",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -272,12 +284,14 @@
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
       "ameli-ccam-complete-l-439"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k6-test-a-preciser",
     "titre": "Test d’évaluation sans préciser lequel : la consultation, et « précise »",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -307,12 +321,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k7-surdite-s1",
     "titre": "Épreuves de dépistage de la surdité chez un enfant de 2 ans, secteur 1 : l’acte seul, sans G ni MEG",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -349,12 +365,14 @@
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k7-surdite-s2",
     "titre": "Le même dépistage de la surdité, secteur 2",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -391,12 +409,14 @@
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k7-surdite-4-ans",
     "titre": "Épreuves de dépistage de la surdité chez un enfant de 4 ans : avant 3 ans seulement, la consultation",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -434,12 +454,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k7-surdite-age-a-preciser",
     "titre": "Épreuves de dépistage de la surdité, enfant de moins de 6 ans, âge de 3 ans non précisé : la consultation, et « précise »",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -475,12 +497,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k8-surdite-7-ans",
     "titre": "Dépistage de la surdité chez un enfant de 7 ans : avant 3 ans seulement, la consultation",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -513,12 +537,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k9-vision",
     "titre": "Examen de la vision binoculaire chez un enfant de 4 ans : la consultation l’emporte",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -558,12 +584,14 @@
       "ameli-tarifs-mg-p-2-g",
       "ameli-ngap-p-31-art-14-7"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k10-surdite-et-vision",
     "titre": "Dépistage de la surdité et examen de la vision binoculaire chez un enfant de 2 ans et demi, secteur 1 : les deux actes, le second à 50 %",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -607,12 +635,14 @@
       "ameli-ngap-p-15-art-11-a",
       "mgfrance-plaquette-metropole-2026-p-11-cdrp002-blqp010"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k10-surdite-et-vision-s2",
     "titre": "Le même dépistage de la surdité et de la vision, secteur 2",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -656,12 +686,14 @@
       "ameli-ngap-p-15-art-11-a",
       "mgfrance-plaquette-metropole-2026-p-11-cdrp002-blqp010"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k10-surdite-et-vision-4-ans",
     "titre": "Dépistage de la surdité et examen de la vision chez un enfant de 4 ans : la surdité ne se cote plus, la consultation l’emporte",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -702,12 +734,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k10-surdite-et-vision-age-a-preciser",
     "titre": "Dépistage de la surdité et examen de la vision, enfant de moins de 6 ans, âge de 3 ans non précisé : la consultation l’emporte, et « précise »",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -747,12 +781,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k11-clavicule",
     "titre": "Contention d’une fracture de la clavicule au cabinet, secteur 1",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -788,12 +824,14 @@
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k12-clavicule-urgence",
     "titre": "Contention d’une fracture de la clavicule en urgence au cabinet, un lundi à 11 h : l’acte et M",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -834,12 +872,14 @@
       "ameli-ccam-complete-l-22769",
       "ameli-ccam-complete-l-22770"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k13-epaule-urgence-s2",
     "titre": "Réduction d’une luxation de l’épaule en urgence au cabinet, secteur 2 : l’acte et M",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -879,12 +919,14 @@
       "ameli-ccam-complete-l-23363",
       "ameli-ccam-complete-l-23364"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k14-pronation-enfant",
     "titre": "Réduction d’une pronation douloureuse chez un enfant de 3 ans : l’acte, sans G ni MEG",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -921,12 +963,14 @@
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k15-pronation-adulte",
     "titre": "Réduction d’une pronation douloureuse déclarée pour un adulte de 40 ans : réservée à l’enfant, la consultation",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -959,12 +1003,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k16-pronation-20-ans",
     "titre": "Réduction d’une pronation douloureuse à 20 ans : non couvert",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -988,12 +1034,14 @@
     "sources": [
       "ameli-ccam-complete-l-23549"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k17-attelle-poignet-s2",
     "titre": "Attelle du poignet au cabinet, secteur 2",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1029,12 +1077,14 @@
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
       "ameli-ccam-complete-l-24340"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k18-attelle-genou-s1",
     "titre": "Attelle du genou au cabinet, secteur 1",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1070,12 +1120,14 @@
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
       "ameli-ccam-complete-l-26592"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k19-genou-urgence",
     "titre": "Contention souple du genou en urgence au cabinet, un samedi à 10 h : l’acte et M",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-07",
@@ -1116,12 +1168,14 @@
       "ameli-ccam-complete-l-26596",
       "ameli-ccam-complete-l-26592"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k20-cheville",
     "titre": "Contention souple de la cheville au cabinet : la consultation l’emporte",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1156,12 +1210,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k21-cheville-urgence",
     "titre": "Contention souple de la cheville en urgence au cabinet : deux lectures, non couvert",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1188,12 +1244,14 @@
       "ameli-ccam-complete-l-26598",
       "ameli-ngap-p-15-art-11-a"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k22-membre-superieur",
     "titre": "Contention souple du coude au cabinet, secteur 1",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1230,12 +1288,14 @@
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
       "ameli-ccam-complete-l-24340"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k23-attelle-cheville-s2",
     "titre": "Attelle de la cheville au cabinet, secteur 2",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1271,12 +1331,14 @@
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a",
       "ameli-ccam-complete-l-26592"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k24-traumatologie-a-preciser",
     "titre": "Contention ou attelle sans préciser le geste : la consultation, et « précise »",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1307,12 +1369,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k25-panaris",
     "titre": "Incision d’un panaris superficiel au cabinet, secteur 1",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1346,12 +1410,14 @@
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k26-thrombose",
     "titre": "Excision d’une thrombose hémorroïdaire au cabinet, secteur 2",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1385,12 +1451,14 @@
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k27-corps-etranger-s2",
     "titre": "Ablation d’un corps étranger superficiel de la main, secteur 2",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1424,12 +1492,14 @@
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k28-tamponnement",
     "titre": "Tamponnement nasal antérieur au cabinet : la consultation l’emporte",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1464,12 +1534,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k29-tamponnement-urgence",
     "titre": "Tamponnement nasal antérieur en urgence au cabinet : deux lectures, non couvert",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1496,12 +1568,14 @@
       "ameli-ccam-complete-l-10349",
       "ameli-ngap-p-15-art-11-a"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k30-genou-20h",
     "titre": "Contention souple du genou à 20 h 30 un jour de semaine : non couvert",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1527,12 +1601,14 @@
       "ameli-ngap-p-15-art-11-a",
       "ameli-ccam-livres-1-3-p-16-art-iii-2-p"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k31-oreille-domicile",
     "titre": "Bouchon épidermique retiré à domicile : non couvert",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1558,12 +1634,14 @@
       "ameli-ngap-p-18-art-13-a-visite",
       "ameli-ngap-p-19-art-13-c"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k32-test-et-ecg",
     "titre": "Test d’évaluation d’une dépression et ECG dans la même séance : non couvert",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1588,12 +1666,14 @@
       "ameli-ccam-livres-1-3-p-22-art-iii-3-b-1",
       "ameli-ngap-p-15-art-11-a"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k33-canal-carpien-sas",
     "titre": "Infiltration du canal carpien pour un patient adressé par le SAS : non couvert",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1618,12 +1698,14 @@
       "ameli-ngap-p-26-art-14-1-3",
       "ameli-ngap-p-15-art-11-a"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k34-clavicule-mcu",
     "titre": "Contention de la clavicule, patient sans médecin traitant adressé dans les 4 jours ouvrés (MCU), secteur 2 : non couvert",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1650,12 +1732,14 @@
       "ameli-ngap-p-27-28-art-14-1-6",
       "ameli-ngap-p-15-art-11-a"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k35-test-mcu",
     "titre": "Test d’évaluation d’un déficit cognitif, patient d’un autre médecin traitant adressé dans les 4 jours ouvrés (MCU), secteur 1 : l’acte seul",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1694,12 +1778,14 @@
       "ameli-ccam-livres-1-3-p-173-art-iii-4-x-art-11-a",
       "ameli-ccam-livres-1-3-p-20-art-iii-3-a"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "k35-surdite-et-vision-mcu-s2",
     "titre": "Dépistage de la surdité et examen de la vision chez un enfant de 2 ans sans médecin traitant, adressé sous 4 jours ouvrés (MCU), secteur 2 : les deux actes, sans G ni MCU",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1744,6 +1830,8 @@
       "ameli-ccam-annexe-24-p-29-blqp010",
       "ameli-ngap-p-15-art-11-a"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   }
 ]

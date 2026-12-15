@@ -20245,3 +20245,154 @@ La source a reçu 33 commits après la migration initiale (snapshot `e024235` �
 
 - JS client : uniquement PostHog (module différé) + les îlots des 3 outils + le carrousel
   des 4 articles à slides. Pages marketing/blog/légales : zéro JS applicatif.
+
+### 9.jn Cotations : la validation des cas du complément, et deux pages d'actes (15 décembre 2026)
+
+**Comment la validation a été donnée.** Le 15 décembre 2026, après le message « Ta validation des cas dans
+`docs/cotations/validation-cas-complement.html` ouvre les fiches suivantes : avis de consultant (APC), rendez-vous
+prévention (RDV), EPG, CSO, CSE, ASE, CTE », le propriétaire (Dr. Ryan Goburdhun) a répondu dans la conversation :
+« Je valide et go pour tout ». C'est un **accord global**, donné en conversation après avoir été renvoyé à la feuille :
+**pas une relecture cas par cas** (aucune case « C'est juste » cochée, aucune réponse copiée de la feuille, aucune
+remarque). Le message ne nommait pas les actes de la CCAM des plaquettes de MG France ni l'ECG à domicile, que la
+feuille contient aussi (« Voici 91 situations ») ; « tout » est lu comme toute la feuille, sauf le RDV (plus bas).
+Si le propriétaire veut une relecture cas par cas, la feuille reste en place : un désaccord se règle sur le texte, et
+un cas qu'il refuse repasse à `valideParMedecin: null` en même temps qu'on le corrige (il reste `courant` : un cas
+courant ne se retire pas, CLAUDE.md).
+
+**Validés le 15 décembre 2026** (`courant: true`, `valideParMedecin: { "le": "2026-12-15" }`) : 75 cas, 43 négatifs.
+- examen du futur coparent, EPG (5) : `a24-epg`, `a24-epg-adresse-par-son-medecin-traitant`, `a24-epg-dimanche`,
+  `a25-epg-domicile`, `a25-epg-et-ecg` ;
+- avis ponctuel de consultant, APC et APV (9) : `a29-avis-ponctuel`, `a29-avis-ponctuel-biopsie`,
+  `a30-avis-ponctuel-sans-demande`, `a30-avis-ponctuel-son-medecin-traitant`, `a30-avis-ponctuel-ecg`,
+  `a30-avis-ponctuel-son-medecin-traitant-ecg`, `a30-avis-ponctuel-demande-a-preciser`, `bter-avis-ponctuel-visite`,
+  `bter-avis-ponctuel-associe` ;
+- CSO, CSE, ASE, CTE (14) : `a31-cso`, `a31-cso-moins-de-3-ans`, `a31-cso-pas-medecin-traitant`, `a31-cso-domicile`,
+  `a31-cso-patient-d-un-associe`, `a31-cso-adulte-ecg`, `a32-cse`, `a32-cse-enfant-4-ans`, `a32-cse-adulte`, `a33-ase`,
+  `a33-ase-17-ans`, `a33-ase-et-ecg`, `a34-cte`, `a34-cte-adresse-par-le-sas` ;
+- actes de la CCAM d'après les plaquettes de MG France (44, `k-actes-du-cabinet.json`) : `k1-cerumen` à
+  `k35-surdite-et-vision-mcu-s2` (bouchons d'oreille, canal carpien, tests d'évaluation, dépistage de l'enfant,
+  contentions, attelles et réductions, petits gestes) ;
+- ECG en visite (3) : `b13-visite-ecg`, `b13-visite-ecg-supplement`, `b13-visite-ecg-ehpad`.
+
+**Gardés en attente** (`courant: false`, `valideParMedecin: null`) : les 16 cas du rendez-vous prévention (cas 1 à 16 de
+la feuille : `a26-rdv-45-ans`, `a26-rdv-octobre`, `a26-rdv-et-consultation`, `a26-rdv-et-frottis`, `a26-rdv-et-ecg`,
+`a27-rdv-hors-tranche`, `a27-rdv-dimanche`, `a27-rdv-adresse-par-son-medecin-traitant`, `a27-rdv-consultation-majoration`,
+`a28-rdv-frottis-et-ecg`, `a28-rdv-et-spirometrie`, `a28-rdv-domicile`, `a28-rdv-teleconsultation`,
+`a27-rdv-garde-age-a-preciser`, `a28-rdv-age-et-tranche`, `a26-rdv-18-ans-age-par-defaut`). Raison : le propriétaire a
+dit plus tôt (§ 9.iy, retour sur le moyeu) qu'on ne facture pas G + RDV sur une même facture (« On peut pas faire
+G+RDV je crois. Faut d'abord facturer G puis refaire facturer RDV ») ; les cas, eux, mettent G + RDV sur un même total,
+d'après les arrêtés (« peut s'ajouter à la facturation du tarif… la facturation d'une consultation de base »). Son
+« go pour tout » ne tranche pas cette contradiction ; un document d'ameli est attendu (§ 9.iy). Rien n'a changé
+dans le moteur ni dans les fiches.
+
+**Ce qui change** : 131 cas courants, tous validés ; `COURANTS_MINIMUM` passe de 56 à 131
+(`src/lib/cotations/publication.ts`, avec `MESSAGE_PUBLICATION`) ; les essais de `publication.test.ts` et
+`moyeu.test.ts` se disent en `COURANTS_MINIMUM` (le dépôt : 131 et 131). « Relu par » du moyeu et des pages d'actes
+reste affiché (tous les cas courants validés). La feuille `docs/cotations/validation-cas-complement.html` porte une
+ligne « État au 15 décembre 2026 ». CLAUDE.md, « Les cotations », mis à jour.
+
+**Deux pages d'actes** (15 pages en tout ; volumes du Keyword Planner, France, interrogé le 15 décembre 2026) :
+
+| Adresse | Codes | Requêtes visées |
+|---|---|---|
+| `/outils/cotations/avis-de-consultant` | APC, APV | cotation apc 480, avis ponctuel de consultant 110, cotation apv 10 |
+| `/outils/cotations/consultations-complexes-enfant` | CSO, CTE, CSE, ASE | cotation cso 260, cotation cte 140, cotation cse 50, cotation ase 40 |
+
+- **Une page pour les quatre consultations de l'enfant**, pas quatre : la CSE et l'ASE n'ont qu'une quarantaine ou une
+  cinquantaine de recherches, et les quatre partagent leurs règles (tarif opposable, ni MEG ni coordination, pas de cumul
+  entre elles, code prestation CCX ou CCE). Le titre met en tête la CSO, la plus cherchée.
+- **Pas de page pour l'EPG** : « cotation epg » 10 recherches par mois, « examen futur coparent » aucune donnée ; ses
+  règles tiennent en trois phrases (la ligne du tableau du moyeu suffit). **Pas de page pour le RDV** (cas en attente).
+  Les actes de la CCAM validés (bouchon d'oreille, canal carpien, contentions…) : pas de page dans cette vague (non
+  demandé ; volumes à mesurer).
+- **Cannibalisation** : `/consultations-complexes-enfant` ne vise aucun code de `/examens-obligatoires-enfant` (COE, COD,
+  COB) ; chacune renvoie à l'autre (« Les actes voisins » de la nouvelle page). `/avis-de-consultant` n'a pas de voisine
+  sur ses codes.
+- **Ce qui en dérive** : « Les fiches par acte » du moyeu (15 liens), le sitemap (`lastmod` 15 décembre 2026),
+  `llms.txt`, `PLANCHER_FAQ` (+ 10 questions, + 2 pages), l'image de partage. **Écrit à la main** : `PAGES_D_ACTES`
+  (6 codes), `SlugActe`, `POSE_ACTE` (`reflexion`, `f-checklist`), la liste de `pages.test.ts`. L'aide-mémoire avait
+  déjà une ligne pour chacun de ces actes. Un relevé de l'article 18 B (`ameli-ngap-p-79-art-18-b-sollicitation`, le
+  médecin traitant qui ne sollicite pas un avis plus d'une fois tous les 4 mois) est dans les relevés mais pas dans la
+  base assemblée (aucune règle ne le cite) : la page ne le dit donc pas.
+
+**Relecture stricte (avant de pousser)**, chaque phrase relue contre son relevé : (1) les frottis parmi les exceptions
+de l'APC : « pris en charge seulement dans le cadre du dépistage du cancer du col utérin », comme le texte ;
+(2) « pas de nouvel avis dans les 4 mois » remplacé par les mots du texte (« ne pas le revoir dans les 4 mois suivants
+pour la même pathologie »), et les séquences de soins sans passage par le médecin traitant ajoutées à côté des soins
+protocolisés (la phrase du texte entière) ; (3) la CSO du patient d'un associé : les deux lectures écrites (ouverte à
+l'associé quand le médecin traitant est indisponible, ou réservée au médecin traitant désigné), plus seulement
+« deux lectures » ; (4) le retour au médecin traitant : obligatoire pour la CTE quand on n'est pas le médecin traitant,
+« le cas échéant » pour la CSE, comme les deux textes ; (5) l'exception de l'ECG et du frottis avec l'APC reste en deux
+lectures (50 % pour toutes les exceptions, ou pour les biopsies seules), l'outil ne la couvre pas ; la majoration et
+les frais de déplacement avec l'APC ou l'APV, en deux lectures, jamais ajoutés ; la CSE « une seule fois par an par un
+médecin » en deux lectures.
+
+**Point ouvert pour le propriétaire** : comme les sept pages du § 9.jm, les deux nouvelles pages affichent « Relu par
+Dr. Ryan Goburdhun, le 13 décembre 2026 » (`RELU_PAR`, le même pour toutes les pages) ; ce jour-là, il a validé les cas
+courants, pas le texte de ces pages, qu'il n'a pas encore lu. À trancher : relire ces textes (puis dater la relecture),
+ou dire sur ces pages ce que « Relu par » couvre.
+
+**Textes nouveaux, à relire par le propriétaire** (mot pour mot ; aucun montant écrit : les montants sont calculés par le
+moteur au build, chacun porte ses réponses, « cotations : exemples » les recote) :
+
+- **`/outils/cotations/avis-de-consultant`** (codes APC, APV)
+  - `<title>` : « Cotation APC : avis ponctuel de consultant du généraliste » (57) ; `<h1>` : « Cotation de l’avis ponctuel de consultant (APC, APV) » ; fil : « Avis ponctuel de consultant » ; image de partage : « APC : avis ponctuel de consultant »
+  - description (156) : « L’APC se cote à la place de G quand le médecin traitant du patient te demande explicitement ton avis : la règle des 4 mois, l’APV, les cumuls, des exemples. »
+  - phrase : « À la place de la consultation G, à la demande explicite du médecin traitant du patient, à qui tu adresses tes conclusions. »
+  - associations : « Demandé par son médecin traitant, au cabinet » ; « Adressé par son médecin traitant avec un retour écrit : pas de MCG » ; « En visite justifiée : APV, la MD à vérifier » ; « Avec une biopsie de peau : la biopsie à 50 % » ; « Sans demande de son médecin traitant : une consultation G » ; « Ton propre patient : pas d’avis ponctuel »
+  - conditions :
+    - « L’avis ponctuel de consultant est un avis donné par un médecin spécialiste à la demande explicite du médecin traitant. Il est accessible aux médecins spécialistes qualifiés en médecine générale par l’Ordre des médecins, agissant à titre de consultants. »
+    - « Tu ne dois pas avoir reçu le patient dans les 4 mois précédant l’avis, ni le revoir dans les 4 mois suivants pour la même pathologie. »
+    - « Tu adresses au médecin traitant tes conclusions et propositions thérapeutiques ; tu t’engages à ne pas donner au patient de soins continus et à laisser au médecin traitant la charge de surveiller l’application de tes prescriptions. »
+    - « APC pour une consultation au cabinet, APV pour une visite au domicile du malade ; la page des tarifs d’ameli leur donne une même ligne, hors gériatre, psychiatre ou neurologue. »
+    - « Ses honoraires ne se cumulent pas avec ceux d’autres actes faits dans le même temps, sauf des exceptions, dont l’électrocardiogramme, le prélèvement cervicovaginal (JKHD001, pris en charge seulement dans le cadre du dépistage du cancer du col utérin) et une liste de biopsies, parmi lesquelles la biopsie dermoépidermique (QZHA001). »
+    - « L’avis ponctuel de consultant n’entre pas dans le champ de la téléconsultation. »
+  - pièges :
+    - « Le coter pour ton propre patient, ou pour un patient sans médecin traitant : l’avis se donne à la demande explicite du médecin traitant. L’outil met la consultation G. »
+    - « Le coter sans demande explicite de son médecin traitant : pas d’avis ponctuel, l’outil met la consultation G. »
+    - « Suivre le patient : l’avis est ponctuel. Pas de soins continus, ne pas le revoir dans les 4 mois suivants pour la même pathologie ; et pas d’avis ponctuel dans une prise en charge protocolisée (soins itératifs) ni dans une séquence de soins qui fait intervenir plusieurs intervenants l’un après l’autre sans passage par le médecin traitant. »
+    - « Ajouter une majoration (nuit, dimanche, enfant…) ou des frais de déplacement : ses honoraires « ne se cumulent pas avec ceux d’autres actes effectués dans le même temps ». Deux lectures : une majoration ou une indemnité n’est pas un acte, elle s’ajoute ; ou rien ne s’ajoute. L’outil ne les ajoute pas et donne les deux lectures en « À vérifier ». »
+    - « Avec un ECG ou un frottis : ce sont des exceptions au non-cumul, mais « dans ce cas, l’acte technique est tarifé à 50% de sa valeur » se lit pour les biopsies seules ou pour toutes les exceptions. L’outil ne couvre pas ce cas ; avec une biopsie de peau, il met la biopsie à 50 %. »
+    - « Le patient d’un associé : la NGAP réserve l’avis à la demande explicite du médecin traitant et ne dit rien d’un associé du même cabinet. L’outil ne couvre pas ce cas. »
+  - ce qu’on saisit :
+    - « Tes conclusions et propositions thérapeutiques, adressées au médecin traitant. »
+    - « Besoin d’un bilan complémentaire par un autre professionnel de santé : le texte permet de revoir le patient lors d’une nouvelle consultation ; la première est cotée en avis ponctuel, et la seconde « est valorisée par une CS ». »
+  - questions :
+    - « Un généraliste peut-il coter l’APC ? » « Oui : l’avis ponctuel de consultant est accessible aux « médecins spécialistes qualifiés en médecine générale par l’Ordre des médecins, agissant à titre de consultants, à la demande explicite du médecin traitant » (NGAP, article 18 B). Pas pour ton propre patient. »
+    - « APC ou APV ? » « APC pour une consultation au cabinet, APV pour une visite au domicile du malade (NGAP, article 18 B). En visite, la MD et les indemnités de déplacement se lisent de deux façons : l’outil ne les ajoute pas et donne les deux lectures. »
+    - « Combien de fois pour un même patient ? » « L’avis est ponctuel : tu ne dois pas avoir reçu le patient dans les 4 mois précédant l’avis, ni le revoir dans les 4 mois suivants pour la même pathologie (NGAP, article 18 B). »
+    - « Peut-on y ajouter un acte technique ? » « Ses honoraires ne se cumulent pas avec ceux d’autres actes faits dans le même temps, sauf des exceptions, dont l’électrocardiogramme, le frottis de dépistage et des biopsies (NGAP, article 18 B). Avec une biopsie de peau, l’outil met l’APC et la biopsie à 50 % ; avec un ECG ou un frottis, le texte se lit de deux façons, et l’outil ne couvre pas ce cas. »
+    - « Et en téléconsultation ? » « Non : « Les consultations complexes, très complexes et l’avis ponctuel de consultant, par leur nature, ne rentrent pas dans le champ de la téléconsultation » (mémo d’ameli sur la télémédecine). »
+  - voisines : teleconsultation, ecg, visite-a-domicile ; assistant pré-rempli : `{"actes":["avis-consultant"]}`
+- **`/outils/cotations/consultations-complexes-enfant`** (codes CSO, CTE, CSE, ASE)
+  - `<title>` : « Cotation CSO, CTE, CSE, ASE : consultations de l’enfant » (55) ; `<h1>` : « Cotation des consultations complexes et très complexes de l’enfant (CSO, CTE, CSE, ASE) » ; fil : « Consultations complexes de l’enfant » ; image de partage : « CSO, CTE, CSE, ASE : consultations de l’enfant »
+  - description (157) : « CSO pour l’enfant de 3 à 12 ans en risque d’obésité, CTE pour un repérage, CSE pour l’enfant autiste, ASE à l’entrée en protection de l’enfance : les règles. »
+  - phrase : « À la place de la consultation G, à tarif opposable, par le médecin traitant d’un enfant de 3 à 12 ans inclus en risque avéré d’obésité ; deux fois par an au plus. »
+  - associations : « CSO : enfant de 3 à 12 ans, son médecin traitant » ; « CTE : repérage chez un enfant de moins de 6 ans, pas de MEG » ; « CSE : suivi annuel d’un enfant autiste » ; « ASE : bilan à l’entrée dans la protection de l’enfance » ; « CTE, enfant sans médecin traitant adressé par le SAS : pas de SNP » ; « CSO pour l’enfant d’un autre médecin traitant : une consultation G »
+  - conditions :
+    - « CSO : consultation complexe réalisée par le médecin traitant de l’enfant, réservée aux enfants de 3 à 12 ans inclus et en risque avéré d’obésité sur la base du suivi de la courbe de corpulence ; pas plus de deux fois par an et par enfant. »
+    - « CTE : consultation très complexe du médecin généraliste ou du pédiatre, pour confirmer ou infirmer un risque de trouble du neuro-développement (TND) chez un enfant présentant des signes inhabituels du développement, à partir de signes d’alerte selon les recommandations HAS, ou un risque de trouble de la relation précoce parents-enfant. Quel que soit le motif, une seule consultation de repérage CTE par enfant. »
+    - « Pour le repérage d’un TND, le médecin doit être en capacité de réaliser et interpréter les tests de repérage par le biais d’une formation spécifique. »
+    - « CSE : consultation annuelle complexe de suivi d’un enfant autiste, par le médecin généraliste, le pédiatre ou le psychiatre, en lien avec les professionnels de deuxième ligne. Elle « ne peut être facturée qu’une seule fois par an par un médecin généraliste, pédiatre ou psychiatre » : une par an pour chaque médecin, ou une par an pour l’enfant ; le texte se lit des deux façons. »
+    - « ASE : le bilan de santé et de prévention obligatoire prévu à l’entrée du mineur dans le dispositif de protection de l’enfance, par le médecin généraliste ou le pédiatre. »
+    - « Toutes se facturent à tarif opposable ; elles n’ouvrent pas droit aux majorations pédiatriques ni à la MEG, ne se cumulent pas avec les majorations de coordination, ni entre elles. »
+  - pièges :
+    - « La CSO pour l’enfant d’un autre médecin traitant : elle est réalisée par le médecin traitant de l’enfant. L’outil met la consultation G. »
+    - « La CSO pour l’enfant d’un associé : l’associé n’est considéré comme médecin traitant que « dans le cadre du parcours de soins », lorsque le médecin traitant désigné est indisponible. Deux lectures : la CSO lui est ouverte dans ce cas, ou elle reste celle du seul médecin traitant désigné. L’outil ne l’ajoute pas et le signale en « À vérifier ». »
+    - « Ajouter la MEG pour un enfant de moins de 6 ans, ou une majoration de coordination : ces consultations n’y ouvrent pas droit. »
+    - « Une seconde CTE pour le même enfant : une seule par enfant, que le repérage porte sur un TND ou sur la relation précoce parents-enfant. »
+    - « Ajouter un ECG ou un autre acte : seul l’acte dont les honoraires sont les plus élevés est noté, et les consultations complexes et très complexes ne se cumulent pas entre elles ; l’outil ne couvre pas ces paires. »
+    - « En téléconsultation : les consultations complexes et très complexes n’entrent pas dans le champ de la téléconsultation. L’outil met la TCG, si le parcours est respecté. »
+    - « L’ASE ou la CSE d’un patient de 16 ans ou plus : l’ASE est celle de l’entrée du mineur, et la CSE vise un enfant sans que la NGAP écrive jusqu’à quel âge. De 16 à 25 ans, l’outil ne les ajoute pas et le signale en « À vérifier ». »
+  - ce qu’on saisit :
+    - « Sur la feuille de soins, le code prestation transmis est CCX pour la CSO, la CSE et l’ASE, CCE pour la CTE ; la CSE, l’ASE et la CTE donnent lieu à l’inscription de leur code dans le dossier médical du patient. »
+    - « CTE : si tu n’es pas le médecin traitant de l’enfant, un retour au médecin traitant désigné pour son suivi, par courrier ou voie électronique sécurisée ; CSE : « le cas échéant », le même retour. »
+    - « CTE : le cas échéant, tu engages le parcours de bilan et d’intervention précoce et adresses la famille à la structure pluriprofessionnelle chargée de le coordonner, ou orientes vers la 2e ligne. »
+    - « ASE : le bilan repère les besoins en termes de prévention et de soins, inscrits dans le projet pour l’enfant (PPE). »
+  - questions :
+    - « Qui peut coter la CSO ? » « Le médecin traitant de l’enfant, pour un enfant de 3 à 12 ans inclus en risque avéré d’obésité sur la base du suivi de la courbe de corpulence, deux fois par an au plus, à tarif opposable (NGAP, article 15.8). »
+    - « Combien de CTE par enfant ? » « Une seule : « Quel que soit le motif médical de la consultation, une seule consultation de repérage CTE peut être facturée par enfant » (NGAP, article 15.9). »
+    - « Une CSE par an : pour qui ? » « Elle « ne peut être facturée qu’une seule fois par an par un médecin généraliste, pédiatre ou psychiatre » (NGAP, article 15.8). Deux lectures : une par an pour chaque médecin, ou une par an pour l’enfant, quel que soit le médecin. Si une autre a été facturée cette année pour cet enfant, vérifie avant de la coter. »
+    - « Avec la MEG ? » « Non : ces consultations n’ouvrent pas droit aux majorations pédiatriques ni à la MEG, et ne se cumulent pas avec les majorations de coordination (NGAP, articles 15.8 et 15.9). »
+    - « Quel code prestation transmettre ? » « CCX pour la CSO, la CSE et l’ASE ; CCE pour la CTE (NGAP, articles 15.8 et 15.9). »
+  - voisines : examens-obligatoires-enfant, sante-sexuelle-jeunes, inscription-medecin-traitant ; assistant pré-rempli : `{"age":"6-15"}`

@@ -1207,7 +1207,7 @@
   {
     "id": "a24-epg",
     "titre": "Examen médical du futur coparent, au cabinet, en semaine",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1238,12 +1238,14 @@
       "ameli-ngap-p-123-titre-xi-ch-2-epg-reference",
       "ameli-tarifs-mg-p-11-epg"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a24-epg-adresse-par-son-medecin-traitant",
     "titre": "Examen du futur coparent, adressé par son médecin traitant avec un retour écrit : pas de MCG",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1278,12 +1280,14 @@
       "ameli-ngap-p-123-titre-xi-ch-2-epg-reference",
       "ameli-tarifs-mg-p-11-epg"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a24-epg-dimanche",
     "titre": "Examen du futur coparent un dimanche, au cabinet, hors garde : pas de MHP",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-08",
@@ -1318,12 +1322,14 @@
       "ameli-ngap-p-123-titre-xi-ch-2-epg-reference",
       "ameli-tarifs-mg-p-11-epg"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a25-epg-domicile",
     "titre": "Examen du futur coparent à domicile : non couvert",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1345,12 +1351,14 @@
     "sources": [
       "ameli-ngap-p-123-titre-xi-ch-2-epg"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a25-epg-et-ecg",
     "titre": "Examen du futur coparent et électrocardiogramme : non couvert",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1374,7 +1382,9 @@
       "ameli-ngap-p-123-titre-xi-ch-2-epg-reference",
       "ameli-ngap-p-15-art-11-a"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a26-rdv-45-ans",
@@ -1954,7 +1964,7 @@
   {
     "id": "a29-avis-ponctuel",
     "titre": "Avis ponctuel de consultant demandé par écrit par le médecin traitant du patient, au cabinet",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -1992,12 +2002,14 @@
       "jo-convention-2024-06-04-p-127-art-79-1-apc",
       "ameli-ngap-p-78-79-art-18-b-non-cumul"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a29-avis-ponctuel-biopsie",
     "titre": "Avis ponctuel de consultant et biopsie de peau, secteur 1",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2042,12 +2054,14 @@
       "jo-convention-2024-06-04-p-127-art-79-1-apc",
       "ameli-ccam-annexe-24-p-246-qzha001"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a30-avis-ponctuel-sans-demande",
     "titre": "Avis ponctuel, mais sans demande du médecin traitant : une consultation",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2084,12 +2098,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a30-avis-ponctuel-son-medecin-traitant",
     "titre": "Avis ponctuel demandé pour un patient dont tu es le médecin traitant : pas d’APC",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2125,12 +2141,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a30-avis-ponctuel-ecg",
     "titre": "Avis ponctuel de consultant et électrocardiogramme : non couvert, deux lectures du demi-tarif",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2156,12 +2174,14 @@
     "sources": [
       "ameli-ngap-p-78-79-art-18-b-non-cumul"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a31-cso",
     "titre": "Suivi de l’obésité d’un enfant de 8 ans, par son médecin traitant",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2194,12 +2214,14 @@
       "ameli-tarifs-mg-p-7-cso",
       "ameli-ngap-p-55-art-15-8-cso-deux-fois"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a31-cso-moins-de-3-ans",
     "titre": "Suivi du poids d’un enfant de 2 ans par son médecin traitant : pas de CSO",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2236,12 +2258,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a31-cso-pas-medecin-traitant",
     "titre": "Suivi de l’obésité d’un enfant que tu ne suis pas comme médecin traitant : pas de CSO",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2273,12 +2297,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a31-cso-domicile",
     "titre": "Suivi de l’obésité d’un enfant à domicile : non couvert",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2302,12 +2328,14 @@
     "sources": [
       "ameli-ngap-p-55-art-15-8-cso"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a32-cse",
     "titre": "Consultation annuelle de suivi d’un enfant autiste de 9 ans, son médecin traitant",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2339,12 +2367,14 @@
       "ameli-ngap-p-56-art-15-8-cse-une-fois",
       "ameli-tarifs-mg-p-7-8-cse"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a32-cse-enfant-4-ans",
     "titre": "Suivi annuel d’un enfant autiste de 4 ans, d’un autre médecin traitant : pas de MEG",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2378,12 +2408,14 @@
       "ameli-ngap-p-56-art-15-8-cse-retour",
       "ameli-tarifs-mg-p-7-8-cse"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a32-cse-adulte",
     "titre": "Suivi d’un adulte autiste : pas de CSE",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2414,12 +2446,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a33-ase",
     "titre": "Bilan de santé d’un enfant de 10 ans à son entrée dans la protection de l’enfance",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2450,12 +2484,14 @@
       "ameli-ngap-p-54-art-15-8-ase-ccx",
       "ameli-tarifs-mg-p-7-ase"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a33-ase-17-ans",
     "titre": "Bilan d’entrée en protection de l’enfance, patient de 16 à 25 ans : non ajoutée, à vérifier",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2486,12 +2522,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a33-ase-et-ecg",
     "titre": "Bilan d’entrée en protection de l’enfance et électrocardiogramme : non couvert",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2515,12 +2553,14 @@
       "ameli-ngap-p-15-art-11-a",
       "ameli-ngap-p-54-art-15-8-a-a-non-cumul"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a34-cte",
     "titre": "Repérage d’un trouble du neuro-développement chez un enfant de 3 ans, son médecin traitant",
-    "courant": false,
+    "courant": true,
     "negatif": false,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2554,12 +2594,14 @@
       "ameli-tarifs-mg-p-9-cte-tnd",
       "ameli-ngap-p-67-art-15-9-a-meg-coordination"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a34-cte-adresse-par-le-sas",
     "titre": "Repérage d’un trouble du développement, enfant sans médecin traitant adressé par le SAS : pas de SNP",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2594,7 +2636,9 @@
       "ameli-ngap-p-71-art-15-9-a-cte-tnd",
       "ameli-tarifs-mg-p-9-cte-tnd"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a26-rdv-18-ans-age-par-defaut",
@@ -2636,7 +2680,7 @@
   {
     "id": "a30-avis-ponctuel-son-medecin-traitant-ecg",
     "titre": "Avis ponctuel et ECG pour un patient dont tu es le médecin traitant : la consultation et l’ECG, pas d’APC",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2676,12 +2720,14 @@
       "ameli-ccam-annexe-24-p-44-deqp003",
       "ameli-ccam-complete-l-3983"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a30-avis-ponctuel-demande-a-preciser",
     "titre": "Avis ponctuel, sans dire si le médecin traitant l’a demandé : la consultation, et « ? »",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2711,12 +2757,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a31-cso-patient-d-un-associe",
     "titre": "Suivi de l’obésité de l’enfant d’un associé : non ajoutée, deux lectures",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2749,12 +2797,14 @@
       "ameli-ngap-p-226-annexe-2-g",
       "ameli-tarifs-mg-p-2-g"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   },
   {
     "id": "a31-cso-adulte-ecg",
     "titre": "CSO cochée pour un adulte, avec un ECG : la consultation et l’ECG, pas de CSO",
-    "courant": false,
+    "courant": true,
     "negatif": true,
     "reponses": {
       "dateActe": "2026-03-02",
@@ -2794,6 +2844,8 @@
       "ameli-ccam-annexe-24-p-44-deqp003",
       "ameli-ccam-complete-l-3983"
     ],
-    "valideParMedecin": null
+    "valideParMedecin": {
+      "le": "2026-12-15"
+    }
   }
 ]

@@ -31,7 +31,9 @@ export type SlugActe =
   | 'ecg' | 'consultation-longue' | 'frottis' | 'visite-longue' | 'dossier-mdph' | 'visite-a-domicile'
   // La deuxième vague (audit SEO, phase B, MIGRATION.md § 9.jm).
   | 'sortie-hospitalisation' | 'inscription-medecin-traitant' | 'examens-obligatoires-enfant' | 'personne-agee'
-  | 'sante-sexuelle-jeunes' | 'soins-non-programmes' | 'teleconsultation';
+  | 'sante-sexuelle-jeunes' | 'soins-non-programmes' | 'teleconsultation'
+  // La troisième vague (MIGRATION.md § 9.jn).
+  | 'avis-de-consultant' | 'consultations-complexes-enfant';
 
 export interface PageActe {
   slug: SlugActe;

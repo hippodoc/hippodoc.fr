@@ -21,12 +21,14 @@ const MOTEUR = JSON.parse(readFileSync(join(RACINE, 'src/data/cotations/moteur.j
 const RELEVES = JSON.parse(readFileSync(join(RACINE, 'src/data/cotations/releves.json'), 'utf8'));
 const LUNDI = '2026-12-14';
 
-test('les treize pages : chaque texte cite un relevé qui existe, chaque exemple est une cotation, à plusieurs dates', () => {
+test('les quinze pages : chaque texte cite un relevé qui existe, chaque exemple est une cotation, à plusieurs dates', () => {
   assert.deepEqual(PAGES_ACTES.map((p) => p.slug), [
     'ecg', 'consultation-longue', 'frottis', 'visite-longue', 'dossier-mdph', 'visite-a-domicile',
     // La deuxième vague (§ 9.jm).
     'sortie-hospitalisation', 'inscription-medecin-traitant', 'examens-obligatoires-enfant', 'personne-agee',
     'sante-sexuelle-jeunes', 'soins-non-programmes', 'teleconsultation',
+    // La troisième vague (§ 9.jn).
+    'avis-de-consultant', 'consultations-complexes-enfant',
   ]);
   // Un lundi, un samedi, un dimanche férié : le jour n'est pas lu de la date par le moteur, l'exemple reste le même.
   for (const date of [LUNDI, '2026-12-19', '2026-12-25', '2027-03-01']) assert.deepEqual(refusDesPages(MOTEUR, RELEVES, PAGES_ACTES, date), [], date);
